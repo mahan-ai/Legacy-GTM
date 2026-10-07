@@ -85,13 +85,17 @@ SLACK_ALERTS_CHANNEL = os.environ.get("SLACK_ALERTS_CHANNEL", "")
 SLACK_WEBHOOK_URL = os.environ.get("SLACK_WEBHOOK_URL", "")
 
 
-def _slack_post(text: str) -> bool:
-    """chat.postMessage to #alerts as the bot. Never raises, never logs the
+def _slack_post(text: str, blocks: list | None = None) -> bool:
+    """chat.postMessage to #alerts as the bot: the Block Kit `blocks` when
+    given, `text` as the notification fallback. Never raises, never logs the
     token."""
+    message = {"channel": SLACK_ALERTS_CHANNEL, "text": text}
+    if blocks:
+        message["blocks"] = blocks
     try:
         req = urllib.request.Request(
             "https://slack.com/api/chat.postMessage",
-            data=json.dumps({"channel": SLACK_ALERTS_CHANNEL, "text": text}).encode(),
+            data=json.dumps(message).encode(),
             headers={"Content-Type": "application/json; charset=utf-8",
                      "Authorization": f"Bearer {SLACK_BOT_TOKEN}"},
             method="POST",
@@ -102,14 +106,14 @@ def _slack_post(text: str) -> bool:
         return False
 
 
-def _slack_notify(text: str) -> bool:
+def _slack_notify(text: str, blocks: list | None = None) -> bool:
     """POSTs `{"text": text}` to the incoming-webhook URL. Slack answers a
     delivered webhook with the literal body `ok`. Never raises, never logs
     the URL (it's a bearer credential in this scheme)."""
     try:
         req = urllib.request.Request(
             SLACK_WEBHOOK_URL,
-            data=json.dumps({"text": text}).encode(),
+            data=json.dumps({"text": text, **({"blocks": blocks} if blocks else {})}).encode(),
             headers={"Content-Type": "application/json"},
             method="POST",
         )

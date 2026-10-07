@@ -164,6 +164,10 @@ class EventSink:
         # bulk caller (the completion sweep) has it and `company_sweep_
         # state` reads from it instead of issuing a fresh query per row.
         self._sweep_state_cache: dict[str, object] | None = None
+        # The company record `company_sweep_state` already read on the
+        # webhook path, kept so the Slack alert can show the company's name
+        # without a second (slow) query.
+        self._company_records: dict[str, dict] = {}
 
     # ------------------------------------------------------------ lookups
 
@@ -252,7 +256,24 @@ class EventSink:
             rows = self.attio.query(COMPANIES, {"record_id": {"$eq": company_id}}, limit=1)
         except Exception:
             return None
+        if rows:
+            self._company_records[company_id] = rows[0]
         return Attio.value(rows[0], "sweep_state") if rows else None
+
+    def company_name(self, company_id: str | None) -> str | None:
+        """The company's name for the Slack alert: from the record
+        `company_sweep_state` already read when there is one, else one read
+        of its own. None on any failure; the alert then shows no company."""
+        if not company_id:
+            return None
+        record = self._company_records.get(company_id)
+        if record is None:
+            try:
+                rows = self.attio.query(COMPANIES, {"record_id": {"$eq": company_id}}, limit=1)
+            except Exception:
+                return None
+            record = rows[0] if rows else None
+        return Attio.value(record, "name") if record else None
 
     def preload_sweep_states(self, company_ids) -> list[str]:
         """Batch-read `sweep_state` for every id in `company_ids` in one
@@ -388,13 +409,90 @@ def _assignees() -> list[dict]:
 SLACK_NOTIFIER = None
 
 
-def notify_slack(text: str) -> bool:
+def notify_slack(text: str, blocks: list | None = None) -> bool:
+    """`text` is the plain fallback Slack shows in notifications; `blocks`,
+    when given, is the Block Kit message itself. A notifier installed by the
+    Lambda takes `(text, blocks)`; one that only takes `(text)` still works."""
     if SLACK_NOTIFIER is None:
         return False
     try:
-        return bool(SLACK_NOTIFIER(text))
+        if blocks is None:
+            return bool(SLACK_NOTIFIER(text))
+        try:
+            return bool(SLACK_NOTIFIER(text, blocks))
+        except TypeError:
+            return bool(SLACK_NOTIFIER(text))
     except Exception:
         return False
+
+
+def _mrkdwn(value: str) -> str:
+    """Slack mrkdwn needs &, <, > escaped. This also stops a reply that says
+    "<!channel>" from pinging everyone."""
+    return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+_ALERT_TITLES = {"reply_received": "Positive email reply",
+                 "lead_interested": "Lead marked interested",
+                 "lead_meeting_booked": "Meeting booked"}
+
+
+def _us_eastern(iso: str | None) -> str:
+    """'Tue, Oct 6, 2026, 7:07 PM EDT' from a provider timestamp; now when
+    it is missing or unreadable."""
+    try:
+        moment = datetime.fromisoformat(str(iso).replace("Z", "+00:00")) if iso else None
+    except ValueError:
+        moment = None
+    moment = moment or datetime.now(timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        local = moment.astimezone(ZoneInfo("America/New_York"))
+    except Exception:
+        return moment.strftime("%a, %b %-d, %Y, %-I:%M %p UTC")
+    return local.strftime("%a, %b %-d, %Y, %-I:%M %p %Z")
+
+
+def slack_alert_blocks(person: dict, company_name: str | None, event: str,
+                       enrollment: dict | None, reply_text: str = "",
+                       reply_class: dict | None = None, when: str | None = None) -> list:
+    """The Block Kit alert, laid out like the website voice-demo alerts in
+    #alerts (Luka, 2026-10-07): a header, a fields grid, a divider, the
+    reply's own words, and a grey context footer. No links, same as the
+    plain text."""
+    name = Attio.value(person, "name") or "Someone"
+    title = Attio.value(person, "job_title")
+    campaign = Attio.value(enrollment, "campaign_name") if enrollment else None
+    tokens = (campaign or "").split("/")
+    lane = f"{tokens[0].capitalize()} · {tokens[3]}" if len(tokens) > 3 else (campaign or "unknown")
+    who = f"{name}, {title}" if title else name
+    fields = [
+        {"type": "mrkdwn", "text": f"*Person*\n{_mrkdwn(who)}"},
+        {"type": "mrkdwn", "text": f"*Company*\n{_mrkdwn(company_name or 'not on file')}"},
+        {"type": "mrkdwn", "text": f"*Campaign*\n{_mrkdwn(lane)}"},
+        {"type": "mrkdwn", "text": f"*Received (US Eastern)*\n{_us_eastern(when)}"},
+    ]
+    label = _reply_label(reply_class)
+    if label:
+        fields.append({"type": "mrkdwn", "text": f"*Jev*\n{_mrkdwn(label.removeprefix('Jev: '))}"})
+    blocks: list = [
+        {"type": "header", "text": {"type": "plain_text",
+                                    "text": _ALERT_TITLES.get(event, "Positive reply"), "emoji": False}},
+        {"type": "section", "fields": fields},
+        {"type": "divider"},
+    ]
+    if reply_text:
+        first = name.split()[0] if name else "They"
+        words = _mrkdwn(_URLS.sub("[link]", reply_text))[:2900]
+        blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": f"*{_mrkdwn(first)}:* {words}"}})
+    else:
+        blocks.append({"type": "section", "text": {"type": "mrkdwn",
+                                                   "text": "_No reply text came with the event._"}})
+    footer = ["Answer from Smartlead's inbox, same thread", "Attio task created"]
+    if campaign:
+        footer.append(_mrkdwn(campaign))
+    blocks.append({"type": "context", "elements": [{"type": "mrkdwn", "text": " · ".join(footer)[:2900]}]})
+    return blocks
 
 
 def slack_dm_text(person: dict, company_id: str | None, event: str, enrollment: dict | None,
@@ -819,7 +917,10 @@ def _engage(sink: EventSink, person: dict, company_id: str | None,
     result["task_skipped_duplicate"] = task_id is None and sink.last_task_skip == "duplicate"
 
     text = slack_dm_text(person, company_id, event, enrollment, reply_text, reply_class)
-    sent = notify_slack(text)
+    blocks = slack_alert_blocks(person, sink.company_name(company_id), event, enrollment,
+                                reply_text, reply_class,
+                                when=_dig(payload, "time_replied", "event_timestamp"))
+    sent = notify_slack(text, blocks)
     result["slack_sent"] = sent
     if not sent:
         result["follow_up"] = {"channel": "slack_dm", "to": "Luka", "text": text}
@@ -2095,6 +2196,36 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     _check("reply text read from Smartlead's reply_message.html, tags stripped",
            _reply_text({"reply_message": {"html": "<p>Sure,&nbsp;call me</p>"}}) == "Sure, call me",
            failures)
+
+    alert = slack_alert_blocks(person_a, "Portico", "reply_received", enr_a,
+                               "Try back next week <!channel> https://x.example", 
+                               {"type": "interested", "confidence": 0.9},
+                               when="2026-10-06T23:07:00.000Z")
+    alert_json = json.dumps(alert)
+    _check("Block Kit: header, fields, divider, reply, context footer, in that order",
+           [b["type"] for b in alert] == ["header", "section", "divider", "section", "context"],
+           failures)
+    _check("Block Kit: header says 'Positive email reply'",
+           alert[0]["text"]["text"] == "Positive email reply", failures)
+    _check("Block Kit: fields carry Person, Company (by name), Campaign, Received, Jev",
+           all(k in alert_json for k in ("*Person*", "*Company*\\nPortico", "*Campaign*",
+                                         "*Received (US Eastern)*", "*Jev*\\ninterested (0.90)")),
+           failures)
+    _check("Block Kit: the reply is escaped (no <!channel> ping) and link-free",
+           "<!channel>" not in alert_json and "&lt;!channel&gt;" in alert_json
+           and "http" not in alert_json, failures)
+    sent_with = []
+    prior_notifier = SLACK_NOTIFIER
+    try:
+        SLACK_NOTIFIER = lambda text, blocks=None: sent_with.append(blocks) is None
+        notify_slack("fallback", alert)
+        _check("notify_slack hands the blocks to a (text, blocks) notifier",
+               sent_with == [alert], failures)
+        SLACK_NOTIFIER = lambda text: True
+        _check("a (text)-only notifier still works when blocks are passed",
+               notify_slack("fallback", alert) is True, failures)
+    finally:
+        SLACK_NOTIFIER = prior_notifier
 
     text = slack_dm_text(person_a, "co-enr-a", "lead_interested", enr_a)
     _check("mentions the person's name", "Ann Lee" in text, failures)
