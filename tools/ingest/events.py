@@ -67,6 +67,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 
@@ -395,16 +396,26 @@ def notify_slack(text: str) -> bool:
         return False
 
 
-def slack_dm_text(person: dict, company_id: str | None, event: str, enrollment: dict | None) -> str:
+def slack_dm_text(person: dict, company_id: str | None, event: str, enrollment: dict | None,
+                  reply_text: str = "") -> str:
     """Plain sentence, no links — person name, company, event, campaign
-    name. The Attio task is the durable artefact; this DM is only the
-    notification, so it never has to be actionable on its own."""
+    name, and the reply's own words when there are any (links inside them
+    replaced, so the DM stays link-free). The Attio task is the durable
+    artefact; this DM is only the notification."""
     name = Attio.value(person, "name") or "Someone"
     campaign = Attio.value(enrollment, "campaign_name") if enrollment else None
     event_text = event.replace("_", " ")
     campaign_part = f" on {campaign}" if campaign else ""
     company_part = f" (company {company_id})" if company_id else " (no company on file)"
-    return f"{name} just {event_text}{campaign_part}{company_part} — check Attio and reply."
+    text = f"{name} just {event_text}{campaign_part}{company_part} — check Attio and reply."
+    if reply_text:
+        text += f' They wrote: "{_reply_snippet(reply_text)}"'
+    return text
+
+
+def _reply_snippet(reply_text: str) -> str:
+    snippet = _URLS.sub("[link]", reply_text)
+    return snippet if len(snippet) <= REPLY_SNIPPET_CHARS else snippet[:REPLY_SNIPPET_CHARS] + "…"
 
 
 # ───────────────────────────────────────────────────────────── suppression
@@ -785,12 +796,15 @@ def _engage(sink: EventSink, person: dict, company_id: str | None,
 
     pid = Attio.record_id(person)
     name = Attio.value(person, "name") or pid
+    reply_text = _reply_text(payload) if event == "reply_received" else ""
     content = f"{event}: {name} — review and reply"
+    if reply_text:
+        content += f'\n\nThey wrote: "{_reply_snippet(reply_text)}"'
     task_id = sink.create_task(pid, content)
     result["task_id"] = task_id
     result["task_skipped_duplicate"] = task_id is None and sink.last_task_skip == "duplicate"
 
-    text = slack_dm_text(person, company_id, event, enrollment)
+    text = slack_dm_text(person, company_id, event, enrollment, reply_text)
     sent = notify_slack(text)
     result["slack_sent"] = sent
     if not sent:
@@ -847,14 +861,59 @@ def _reply_sentiment(payload: dict, interest: str | None = None) -> str | None:
     return REPLY_SENTIMENT.get(str(raw).strip().lower()) if raw else None
 
 
+# Every human reply engages (Luka, 2026-10-07, "Alert every human reply").
+# Smartlead leaves most real replies uncategorised (Clint Thomas, 2026-10-06:
+# lead_category None), so gating the alert on a positive sentiment meant a
+# real reply reached Luka nowhere. Now any reply that is not an auto-reply
+# gets the Attio task and the Slack DM, with the reply text. Auto-replies
+# (out of office, left the company, closed inbox, blocked, delivery notices)
+# stay quiet. A reply whose payload carries no text at all counts as human:
+# a missed reply costs more than one extra ping.
+AUTO_REPLY_CATEGORIES = frozenset({"out of office", "sender originated bounce"})
+_AUTO_REPLY = re.compile(
+    r"out of (the )?office|on vacation|on holiday|annual leave|automatic reply|"
+    r"auto-?reply|no longer (with|employed|at|working)|left the company|"
+    r"will be (closed|deactivated)|(mailbox|inbox|address) (is )?(no longer|not) "
+    r"(monitored|active|in use)|message blocked|has been blocked|"
+    r"delivery (status notification|has failed|failure)|undeliverable|"
+    r"returning to the office|limited access to (my )?email", re.IGNORECASE)
+_TAGS = re.compile(r"<[^>]+>")
+_URLS = re.compile(r"https?://\S+")
+REPLY_SNIPPET_CHARS = 400
+
+
+def _reply_text(payload: dict) -> str:
+    """The reply's own text, from whichever field the provider used, as one
+    plain line ('' when none). Smartlead's real EMAIL_REPLY field names are
+    unconfirmed (no live payload has been stored), so every known name is
+    tried; `handle_smartlead` logs the payload's KEY names (never values) so
+    the real shape can be pinned later."""
+    for path in ("reply_message.text", "reply_body", "reply_text", "preview_text",
+                 "reply_message.html", "email_body", "body", "text"):
+        value = _dig(payload, path)
+        if isinstance(value, str) and value.strip():
+            plain = _TAGS.sub(" ", value).replace("&nbsp;", " ")
+            return re.sub(r"\s+", " ", plain).strip()
+    return ""
+
+
+def _is_auto_reply(payload: dict, interest: str | None = None) -> bool:
+    category = str(interest or _dig(payload, "lead_category", "category") or "").strip().lower()
+    if category in AUTO_REPLY_CATEGORIES:
+        return True
+    return bool(_AUTO_REPLY.search(_reply_text(payload)))
+
+
 def _is_engagement(event: str, payload: dict, interest: str | None = None) -> bool:
-    """True for the events that mean a human is now engaged. `interest` is
-    only ever consulted through `_reply_sentiment` — the same passthrough,
-    for the same reason."""
+    """True for the events that mean a human is now engaged: the two
+    positive lead events, and every reply that is not an auto-reply.
+    `interest` is only consulted through `_reply_sentiment` and
+    `_is_auto_reply`."""
     if event in ("lead_interested", "lead_meeting_booked"):
         return True
     if event == "reply_received":
-        return _reply_sentiment(payload, interest) is not None
+        return (_reply_sentiment(payload, interest) is not None
+                or not _is_auto_reply(payload, interest))
     return False
 
 
@@ -944,8 +1003,13 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
                                         else "Replied - positive")
             person_values["contact_status"] = ("Meeting booked" if sentiment == "Meeting booked"
                                                else "Replied - positive")
-        elif Attio.value(person, "contact_status") in (None, "Not contacted", "In sequence"):
-            # No sentiment field at all: today's plain behaviour, untouched.
+        elif (_is_auto_reply(payload, interest)
+              and Attio.value(person, "contact_status") in (None, "Not contacted", "In sequence")):
+            # An auto-reply is not a reply from the person. A human reply with
+            # no sentiment yet writes no status: contact_status has no neutral
+            # "replied" option, and "Contacted - no reply" was simply wrong
+            # (Clint Thomas, 2026-10-06). Smartlead's category update, when it
+            # comes, sets positive or negative.
             person_values["contact_status"] = "Contacted - no reply"
 
     elif event == "lead_unsubscribed":
@@ -1074,6 +1138,10 @@ def handle_smartlead(sink: EventSink, stage, rid: str, payload: dict,
     # never imports events.py).
     from .smartlead import to_event as smartlead_to_event
     ev = smartlead_to_event(payload, headers)
+    if ev is not None and ev.name == "reply_received":
+        # Key NAMES only, never values: the real EMAIL_REPLY shape is still
+        # unconfirmed, and `_reply_text` guesses its text field from these.
+        print(f"smartlead reply payload keys: {sorted(payload)}")
     if ev is None:
         raw_category = (payload.get("lead_category") or payload.get("category")
                         or payload.get("lead_category_name") or payload.get("category_name"))
@@ -1892,6 +1960,14 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     finally:
         SLACK_NOTIFIER = prior_notifier
 
+    reply_dm = slack_dm_text(person_a, "co-enr-a", "reply_received", enr_a,
+                             "try back next week, see https://example.com/cal")
+    _check("a reply DM quotes the reply text", "try back next week" in reply_dm, failures)
+    _check("links inside the reply text are replaced", "http" not in reply_dm.lower(), failures)
+    _check("reply text read from Smartlead's reply_message.html, tags stripped",
+           _reply_text({"reply_message": {"html": "<p>Sure,&nbsp;call me</p>"}}) == "Sure, call me",
+           failures)
+
     text = slack_dm_text(person_a, "co-enr-a", "lead_interested", enr_a)
     _check("mentions the person's name", "Ann Lee" in text, failures)
     _check("mentions the campaign name from the enrollment",
@@ -1958,14 +2034,50 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     def company_merge_count() -> int:
         return len([m for m in fake.merged if m[0] == "companies"])
 
+    def task_posts() -> list:
+        return [r for r in fake.requests if r[0] == "POST" and r[1] == "/tasks"]
+
+    # An auto-reply (out of office) is not the person replying: no task, no
+    # company freeze, and the person reads "Contacted - no reply".
+    company_merges_before_auto = company_merge_count()
+    tasks_before_auto = len(task_posts())
+    r_auto = run("instantly", {"id": "evt-8a", "event_type": "reply_received", "lead_email": "a@x.com",
+                               "reply_body": "I am out of the office until Monday October 12."})
+    _check("an out-of-office reply_received merges zero companies",
+           company_merge_count() == company_merges_before_auto, failures)
+    _check("an out-of-office reply_received creates zero tasks",
+           len(task_posts()) == tasks_before_auto, failures)
+    _check("an out-of-office reply never engages",
+           "engage" not in r_auto, failures)
+    for auto_text in ("Please be advised that this individual is no longer employed by TAM Residential.",
+                      "As of August 12th 2026, I am no longer with PMC Property Group.",
+                      "Message blocked Your message to twelsh@x.com has been blocked.",
+                      "Please note that this email address will be closed permanently."):
+        _check(f"auto-reply detected: {auto_text[:40]}",
+               _is_auto_reply({"reply_body": auto_text}), failures)
+    _check("Smartlead category Out Of Office is an auto-reply",
+           _is_auto_reply({}, "Out Of Office"), failures)
+
+    # Every other reply engages (Luka, 2026-10-07), with or without a
+    # sentiment and with or without text: one task, the company frozen.
     company_merges_before_plain_reply = company_merge_count()
-    tasks_before_plain_reply = len([r for r in fake.requests if r[0] == "POST" and r[1] == "/tasks"])
-    run("instantly", {"id": "evt-8", "event_type": "reply_received", "lead_email": "a@x.com"})
-    _check("a plain reply_received (no sentiment) merges zero companies",
-           company_merge_count() == company_merges_before_plain_reply, failures)
-    _check("a plain reply_received (no sentiment) creates zero tasks",
-           len([r for r in fake.requests if r[0] == "POST" and r[1] == "/tasks"]) ==
-           tasks_before_plain_reply, failures)
+    tasks_before_plain_reply = len(task_posts())
+    r_plain = run("instantly", {"id": "evt-8", "event_type": "reply_received", "lead_email": "a@x.com"})
+    _check("a plain reply_received (no sentiment, no text) creates one task",
+           len(task_posts()) == tasks_before_plain_reply + 1, failures)
+    _check("a plain reply_received engages (company frozen at Engaged)",
+           "engage" in r_plain and company_merge_count() == company_merges_before_plain_reply + 1,
+           failures)
+    _check("a human reply with no sentiment never writes 'Contacted - no reply'",
+           r_plain["person_values"].get("contact_status") != "Contacted - no reply", failures)
+    tasks_before_human = len(task_posts())
+    r_human = run("instantly", {"id": "evt-8b", "event_type": "reply_received", "lead_email": "a@x.com",
+                                "reply_body": "You may be first I respond in years ... try back next week."})
+    human_tasks = task_posts()[tasks_before_human:]
+    _check("an uncategorised human reply creates one task", len(human_tasks) == 1, failures)
+    _check("the task carries the reply text",
+           bool(human_tasks) and "try back next week" in json.dumps(human_tasks[0]), failures)
+    _check("an uncategorised human reply engages", "engage" in r_human, failures)
 
     run("instantly", {"id": "evt-9", "event_type": "reply_received", "lead_email": "a@x.com",
                       "interest_status": "Interested"})
@@ -2162,9 +2274,8 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                r["person_values"].get("last_replied") == _today(), failures)
         _check(f"{fx_name}: enrollment replies bumped",
                r["enrollment_values"].get("replies", 0) >= 1, failures)
-        _check(f"{fx_name}: zero company merges",
-               len([m for m in sl_fake.merged if m[0] == "companies"]) ==
-               len([m for m in sl_fake.merged[:merges_before] if m[0] == "companies"]), failures)
+        _check(f"{fx_name}: a human reply engages (Luka, 2026-10-07: alert every human reply)",
+               "engage" in r, failures)
 
     # ---- 3. EMAIL_BOUNCE / EMAIL_BOUNCED / LEAD_BOUNCED -> email_bounced ----
     # The bounce PAYLOAD's own fields (bounce_type/bounce_reason) remain §7
