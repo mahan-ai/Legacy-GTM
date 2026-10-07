@@ -1,0 +1,229 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b5-find-dower-com",
+ "label": "loop-oct07-b5-find-dower-com",
+ "started": "2026-10-07T20:18:08Z",
+ "ended": "2026-10-07T20:18:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.208
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:dower.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:dower.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:dower.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:dower.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.151
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:dower.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:dower.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:dower.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 13.763
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:dower.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.007,
+  "llm_usd": 0.0,
+  "total_usd": 0.027,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.027,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 22.122,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.208,
+   "linkedin": 6.151,
+   "website": 13.763,
+   "extract": 0.0,
+   "label": 0.0,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-dower-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-dower-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.027,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "exa_search": 0.007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "dower.com",
+    "record_id": "8a99e585-9388-42fb-8569-ccc4e6ab392e",
+    "identity": {
+     "attio_name": "Dower Realty, Inc",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dower-realty-inc",
+     "linkedin": "https://www.linkedin.com/company/dower-realty-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "dower.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

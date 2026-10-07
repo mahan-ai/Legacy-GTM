@@ -1,0 +1,87 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-07-loop-oct07-b5-openers-2-openers-prepare",
+ "label": "loop-oct07-b5-openers-2-openers-prepare",
+ "started": "2026-10-07T20:50:31Z",
+ "ended": "2026-10-07T20:50:31Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 22,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "77ad3090-45c1-44fa-87f5-f8fd0d30e380",
+     "reason": "openers:held",
+     "detail": "row 2 (klsfinancial.com): pick is held"
+    },
+    {
+     "id": "86d4673c-e423-4de5-a112-de3d6a1b58d4",
+     "reason": "openers:held",
+     "detail": "row 3 (managevegas.com): pick is held"
+    },
+    {
+     "id": "b0dbb80a-8274-4df1-a403-54a34183c343",
+     "reason": "openers:not_sales",
+     "detail": "row 7 (nestfinders.com): lane content"
+    },
+    {
+     "id": "97d3920c-b6bd-44a1-90d4-d6b0065d87b9",
+     "reason": "openers:not_sales",
+     "detail": "row 10 (rentsolutions.com): lane content"
+    },
+    {
+     "id": "fe40460a-e79c-4bd1-b64f-73b6e1243e70",
+     "reason": "openers:held",
+     "detail": "row 12 (parknation.us): pick is held"
+    },
+    {
+     "id": "655c1e0c-8e7f-46d6-891e-4d7c1cc930cf",
+     "reason": "openers:held",
+     "detail": "row 14 (peacepropertiesaz.com): pick is held"
+    },
+    {
+     "id": "2d2ae3f8-0527-4f68-9268-d3b47b3667e1",
+     "reason": "openers:not_sales",
+     "detail": "row 15 (palmerproperty.org): lane content"
+    },
+    {
+     "id": "4fcd282f-f719-4fde-a062-41aeb2488000",
+     "reason": "openers:held",
+     "detail": "row 17 (gotpi.org): pick is held"
+    },
+    {
+     "id": "f12c58fe-bef5-4ea0-8773-b92eee3964e6",
+     "reason": "openers:not_sales",
+     "detail": "row 19 (managevegas.com): lane content"
+    },
+    {
+     "id": "25e1840a-da0e-4505-8e16-e0ed7c1a5841",
+     "reason": "openers:held",
+     "detail": "row 22 (urbanswcapital.com): pick is held"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.002,
+  "by_stage": {
+   "openers": 0.002
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-07-loop-oct07-b5-openers-2",
+  "today": "2026-10-07",
+  "source": "tools/planner/runs/2026-10-06-loop-oct07-b5-final-plan.json",
+  "prompts": [
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-07-loop-oct07-b5-openers-2/prompts/openers-01.md",
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-07-loop-oct07-b5-openers-2/prompts/openers-02.md"
+  ]
+ }
+}

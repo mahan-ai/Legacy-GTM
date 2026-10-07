@@ -1,0 +1,923 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-07-loop-oct07-b5-openers-2",
+ "label": "loop-oct07-b5-openers",
+ "started": "2026-10-07T20:50:31Z",
+ "today": "2026-10-07",
+ "source": "tools/planner/runs/2026-10-06-loop-oct07-b5-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-07-loop-oct07-b5-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "2965adcd-d1c8-4303-9375-620b1df66fc0": {
+   "record_id": "2965adcd-d1c8-4303-9375-620b1df66fc0",
+   "account_id": "996b2ca3-22aa-4b56-b5d3-ad6cc4d3d5fc",
+   "first_name": "Michael",
+   "job_title": "BROKER / CO-OWNER",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "midciti.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "622 Magdalena Ln",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "996b2ca3-22aa-4b56-b5d3-ad6cc4d3d5fc",
+     "domain": "midciti.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; midciti.com is the TREC brokerage MIDCITI Realty; its broker/owner Chad Barton also runs the affiliated property-management arm MIDCITI Property Management at midcitipm.com, whose public rental-search page embeds a TenantTurner widget (customer_id 43693) listing 8 live homes. Zillow's price history for 622 Magdalena Ln shows 'Listed for rent' 9/3/2026, i.e. 34 days old as of 2026-10-07, the oldest of the three under-70 candidates (231 Ottawa Way and 224 Mar Hill, Seguin are each 30 days per their own Zillow 'Listed for rent' 9/7/2026 rows). Two older listings, 3248 Northwest Blvd and 221 Tule Canyons, both show 'Listed for rent' 7/29/2026 (exactly 70 days today) and 1017 W Hopkins St shows 5/27/2026 (133 days), so all three are excluded as 70+ per the never-pick-70+ rule."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "996b2ca3-22aa-4b56-b5d3-ad6cc4d3d5fc",
+     "domain": "midciti.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "622 Magdalena Ln",
+     "source_url": "https://www.zillow.com/homes/622-Magdalena-Ln-New-Braunfels,-TX-78132_rb/",
+     "evidence": "Zillow's listing description opens 'MIDCITI Property Management presents 622 Magdalena Ln!' and the address, bed/bath count (4bd/2.5ba) and description template match the firm's own TenantTurner feed (customer_id 43693, embedded at midcitipm.com/rental-search/) pulled live today. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "996b2ca3-22aa-4b56-b5d3-ad6cc4d3d5fc",
+     "domain": "midciti.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "34",
+     "source_url": "https://www.zillow.com/homes/622-Magdalena-Ln-New-Braunfels,-TX-78132_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "03",
+    "07",
+    "09",
+    "10",
+    "27",
+    "29",
+    "30",
+    "34",
+    "70",
+    "133",
+    "221",
+    "224",
+    "231",
+    "622",
+    "1017",
+    "2026",
+    "3248",
+    "43693"
+   ],
+   "body": ""
+  },
+  "b152a19e-7949-4202-9612-c13c4efd2376": {
+   "record_id": "b152a19e-7949-4202-9612-c13c4efd2376",
+   "account_id": "8a46f347-8d55-4cf4-9637-247ec5a74bcf",
+   "first_name": "Todd",
+   "job_title": "Broker / Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "provestrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "20322 Skyline Ranch Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8a46f347-8d55-4cf4-9637-247ec5a74bcf",
+     "domain": "provestrealty.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Provest Realty's AppFolio feed (provest.appfolio.com/listings) lists 16 live single-family/unit addresses. Checked 8 of the lowest-listing-id (oldest-looking) addresses on Zillow with ZIP in the URL: 16352 Vine St (28 days), 20322 Skyline Ranch Dr (65 days), 9172 Ocotillo Ave (14 days), 13591 Monterey Way (19 days), 14601 Pony Trail Rd (15 days), 2300 Rattlesnake Gulch Rd (relisted 10/6/2026, 1 day), 21398 Powhatan Rd (Zillow resolved to an off-market sale record, not the rental unit), 12406 Pawnee Rd (126 days on Zillow, excluded as 70+). 20322 Skyline Ranch Dr at 65 days ('Listed for rent' 8/3/2026 in Price history) is the oldest attributable live listing under 70 days found."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8a46f347-8d55-4cf4-9637-247ec5a74bcf",
+     "domain": "provestrealty.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "20322 Skyline Ranch Dr",
+     "source_url": "https://www.zillow.com/homes/20322-Skyline-Ranch-Dr-Apple-Valley,-CA-92308_rb/",
+     "evidence": "Zillow listing description ends 'Listing Provided by: Provest Realty Inc.' and the address matches the active entry on provest.appfolio.com/listings (rent $2,900, 4bd/3ba, 2,914 sqft). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "8a46f347-8d55-4cf4-9637-247ec5a74bcf",
+     "domain": "provestrealty.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "65",
+     "source_url": "https://www.zillow.com/homes/20322-Skyline-Ranch-Dr-Apple-Valley,-CA-92308_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-03"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "6",
+    "8",
+    "03",
+    "07",
+    "08",
+    "10",
+    "14",
+    "15",
+    "16",
+    "19",
+    "28",
+    "65",
+    "70",
+    "126",
+    "900",
+    "914",
+    "2026",
+    "2300",
+    "9172",
+    "12406",
+    "13591",
+    "14601",
+    "16352",
+    "20322",
+    "21398"
+   ],
+   "body": ""
+  },
+  "aea1ab38-f733-4460-af00-8390be89b915": {
+   "record_id": "aea1ab38-f733-4460-af00-8390be89b915",
+   "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+   "first_name": "Cristina",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "rentsolutions.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "7605 N Dixon Avenue",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+     "domain": "rentsolutions.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Rent Solutions' own feed (rentsolutions.com/listings) shows 76 live rentals in Hillsborough/Pinellas/Pasco; 7605 N Dixon Ave, Tampa FL 33604 appears on that feed and on Zillow, where Price history's latest 'Listed for rent' row is 8/14/2026 -- 54 days before today (2026-10-07), matching Zillow's own 'on Zillow' counter in this case."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+     "domain": "rentsolutions.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "7605 N Dixon Avenue",
+     "source_url": "https://www.zillow.com/homes/7605-N-Dixon-Ave-Tampa,-FL-33604_rb/",
+     "evidence": "Address, beds (4), baths (2) and sqft (1,408) match exactly between Rent Solutions' own listings feed (rentsolutions.com/listings) and the Zillow rental page. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+     "domain": "rentsolutions.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "54",
+     "source_url": "https://www.zillow.com/homes/7605-N-Dixon-Ave-Tampa,-FL-33604_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "8",
+    "07",
+    "08",
+    "10",
+    "14",
+    "54",
+    "76",
+    "408",
+    "2026",
+    "7605",
+    "33604"
+   ],
+   "body": ""
+  },
+  "31601509-591d-40a2-9998-514800db8ef8": {
+   "record_id": "31601509-591d-40a2-9998-514800db8ef8",
+   "account_id": "8da72172-caa0-4710-983e-32297a3fa4a1",
+   "first_name": "Chris",
+   "job_title": "Co-Founder & Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "nxtrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Unit 2N at 4747 N Beacon St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8da72172-caa0-4710-983e-32297a3fa4a1",
+     "domain": "nxtrealty.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; NXT Realty is a Chicago multifamily investor/operator that manages its own small apartment buildings (3-11 units each) via building-specific pages on nxtrealty.com, each listing multiple numbered apartment units rather than per-address single-family homes -- classified apartment-community, so no per-unit days exist. Unit 2N at 4747 N Beacon St (available 10/01/2026 per a 2026-07-26 NXT LinkedIn post) is confirmed still actively marketed today. A second unit, a 3bd/2ba at 1900 W Ainslie St (posted 2026-07-17, from $4,495/mo), was also spotlighted by NXT but its current live status was not independently re-verified."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8da72172-caa0-4710-983e-32297a3fa4a1",
+     "domain": "nxtrealty.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "Unit 2N at 4747 N Beacon St",
+     "source_url": "https://www.nxtrealty.com/4745-n-beacon-st",
+     "evidence": "Listed as 'Apartment 4747 N Beacon St. - 2 North' on NXT Realty's own property page (nxtrealty.com/4745-n-beacon-st); third-party feeds rentable.co and ShowMeTheRent.com confirm the same unit (4747 N Beacon St - Unit 2N, 3bd/2ba, $3,895) is 'Managed By: NXT Realty' and currently has 1 unit available (rentable.co page timestamped 'Updated 5 minutes ago'). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "01",
+    "07",
+    "10",
+    "11",
+    "17",
+    "26",
+    "495",
+    "895",
+    "1900",
+    "2026",
+    "4745",
+    "4747"
+   ],
+   "body": ""
+  },
+  "f40ad9f0-f965-41f1-bf3a-32bb8ae0dd9c": {
+   "record_id": "f40ad9f0-f965-41f1-bf3a-32bb8ae0dd9c",
+   "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+   "first_name": "Steve",
+   "job_title": "PRESIDENT / BROKER / FOUNDER",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rentsolutions.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "7605 N Dixon Avenue",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+     "domain": "rentsolutions.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Rent Solutions' own feed (rentsolutions.com/listings) shows 76 live rentals in Hillsborough/Pinellas/Pasco; 7605 N Dixon Ave, Tampa FL 33604 appears on that feed and on Zillow, where Price history's latest 'Listed for rent' row is 8/14/2026 -- 54 days before today (2026-10-07), matching Zillow's own 'on Zillow' counter in this case."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+     "domain": "rentsolutions.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "7605 N Dixon Avenue",
+     "source_url": "https://www.zillow.com/homes/7605-N-Dixon-Ave-Tampa,-FL-33604_rb/",
+     "evidence": "Address, beds (4), baths (2) and sqft (1,408) match exactly between Rent Solutions' own listings feed (rentsolutions.com/listings) and the Zillow rental page. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+     "domain": "rentsolutions.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "54",
+     "source_url": "https://www.zillow.com/homes/7605-N-Dixon-Ave-Tampa,-FL-33604_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "8",
+    "07",
+    "08",
+    "10",
+    "14",
+    "54",
+    "76",
+    "408",
+    "2026",
+    "7605",
+    "33604"
+   ],
+   "body": ""
+  },
+  "503fdbc1-9ff2-4b04-84c7-ea42dd62e1c4": {
+   "record_id": "503fdbc1-9ff2-4b04-84c7-ea42dd62e1c4",
+   "account_id": "7d290b1e-1045-460b-a854-2330aa42915e",
+   "first_name": "Nir",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "witmanproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "164-178 High St #201",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7d290b1e-1045-460b-a854-2330aa42915e",
+     "domain": "witmanproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Witman's AppFolio feed (witmanproperties.appfolio.com/listings) shows 27 live rental listings today, including '164 High Street - TR-201, Holyoke, MA 01040'. Zillow's page for that unit (164-178 High St #201) shows price history '8/28/2026 | Listed for rent | $1,395', giving 40 days as of 2026-10-07."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7d290b1e-1045-460b-a854-2330aa42915e",
+     "domain": "witmanproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "164-178 High St #201",
+     "source_url": "https://www.zillow.com/homes/164-High-Street-Holyoke,-MA-01040_rb/",
+     "evidence": "Unit is in the same building (164-178 High St) as units TR-203, TR-309, TR-004, TR-005 that appear directly in Witman's own AppFolio feed (witmanproperties.appfolio.com/listings) as listing_1102 and others; the feed itself also lists a unit TR-201 at 164 High Street, matching this Zillow unit's #201 and $1,395 rent exactly. Rentable.co and Rentler.com both independently list the same building/unit/rent and name 'Witman Properties Inc.' as manager/contact. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "7d290b1e-1045-460b-a854-2330aa42915e",
+     "domain": "witmanproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "40",
+     "source_url": "https://www.zillow.com/homes/164-High-Street-Holyoke,-MA-01040_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-28"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "8",
+    "07",
+    "08",
+    "10",
+    "27",
+    "28",
+    "40",
+    "004",
+    "005",
+    "164",
+    "178",
+    "201",
+    "203",
+    "309",
+    "395",
+    "1102",
+    "2026",
+    "01040"
+   ],
+   "body": ""
+  },
+  "b9dcfa06-e474-417a-a34f-8c3ea756b3f3": {
+   "record_id": "b9dcfa06-e474-417a-a34f-8c3ea756b3f3",
+   "account_id": "88d3221a-96cf-4fdc-ab78-6c9804ea57ba",
+   "first_name": "Daisy",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "protearealestate.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Clove 1-bed at Spicewood Crossing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "88d3221a-96cf-4fdc-ab78-6c9804ea57ba",
+     "domain": "protearealestate.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Protea's own Properties page lists 7 multifamily communities it manages (Spicewood Crossing, Parkside Towns, Saturn Square, The Courts of Bedford, Whispering Oaks, Lakeview Apartments, Lakeview Estates) with no owned per-unit feed. Third-party community listing sites show Spicewood Crossing currently has multiple available units across floor plans, e.g. a Clove 1-bed/1-bath unit #435 at $1,200/mo (forrent.com) and a 1x1 unit at $1,200/mo (har.com)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "88d3221a-96cf-4fdc-ab78-6c9804ea57ba",
+     "domain": "protearealestate.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the Clove 1-bed at Spicewood Crossing",
+     "source_url": "https://www.forrent.com/tx/carrollton/spicewood-crossing/rv0eg50",
+     "evidence": "Spicewood Crossing Apartment is named on Protea Real Estate's own Properties page (protearealestate.com/properties) under Multifamily; a live available unit there is shown by third-party sites (forrent.com, har.com)."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "7",
+    "200",
+    "435"
+   ],
+   "body": ""
+  },
+  "6ec0cdb3-415b-41fb-94c9-a5690bc10937": {
+   "record_id": "6ec0cdb3-415b-41fb-94c9-a5690bc10937",
+   "account_id": "84a5d7b9-65c8-4200-8834-6a6ee7eaa9b8",
+   "first_name": "Kim",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "nestfinders.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "9091 India Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "84a5d7b9-65c8-4200-8834-6a6ee7eaa9b8",
+     "domain": "nestfinders.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Nest Finders' AppFolio feed lists 46 live rental listings today. Among a sampled subset checked on Zillow, 9091 India Ave shows price history '9/2/2026 | Listed for rent | $2,000', giving 35 days as of 2026-10-07; this was the oldest confirmed under-70-day listing found (others sampled: 2615 Tunbridge Ln at 32 days, 164-178/2803 Green St at 27 days, 3562 Hedrick St at 28 days, 1230 Lechlade St at 109 days/disqualified as 70+)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "84a5d7b9-65c8-4200-8834-6a6ee7eaa9b8",
+     "domain": "nestfinders.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "9091 India Ave",
+     "source_url": "https://www.zillow.com/homes/9091-India-Ave-Jacksonville,-FL-32211_rb/",
+     "evidence": "Zillow listing description explicitly reads 'Nest Finders Property Management 9889 Gate Pkwy N, #402 Jacksonville, FL 32246' and the exact address appears live on Nest Finders' own AppFolio feed (jaxrentalfinders.appfolio.com/listings) today. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "84a5d7b9-65c8-4200-8834-6a6ee7eaa9b8",
+     "domain": "nestfinders.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "35",
+     "source_url": "https://www.zillow.com/homes/9091-India-Ave-Jacksonville,-FL-32211_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-02"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "9",
+    "02",
+    "07",
+    "09",
+    "10",
+    "27",
+    "28",
+    "32",
+    "35",
+    "46",
+    "70",
+    "000",
+    "109",
+    "164",
+    "178",
+    "402",
+    "1230",
+    "2026",
+    "2615",
+    "2803",
+    "3562",
+    "9091",
+    "9889",
+    "32246"
+   ],
+   "body": ""
+  },
+  "3896785e-2e15-4386-8377-37a07ca85a70": {
+   "record_id": "3896785e-2e15-4386-8377-37a07ca85a70",
+   "account_id": "88d3221a-96cf-4fdc-ab78-6c9804ea57ba",
+   "first_name": "Lawrence",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "protearealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Clove 1-bed at Spicewood Crossing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "88d3221a-96cf-4fdc-ab78-6c9804ea57ba",
+     "domain": "protearealestate.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Protea's own Properties page lists 7 multifamily communities it manages (Spicewood Crossing, Parkside Towns, Saturn Square, The Courts of Bedford, Whispering Oaks, Lakeview Apartments, Lakeview Estates) with no owned per-unit feed. Third-party community listing sites show Spicewood Crossing currently has multiple available units across floor plans, e.g. a Clove 1-bed/1-bath unit #435 at $1,200/mo (forrent.com) and a 1x1 unit at $1,200/mo (har.com)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "88d3221a-96cf-4fdc-ab78-6c9804ea57ba",
+     "domain": "protearealestate.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the Clove 1-bed at Spicewood Crossing",
+     "source_url": "https://www.forrent.com/tx/carrollton/spicewood-crossing/rv0eg50",
+     "evidence": "Spicewood Crossing Apartment is named on Protea Real Estate's own Properties page (protearealestate.com/properties) under Multifamily; a live available unit there is shown by third-party sites (forrent.com, har.com)."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "7",
+    "200",
+    "435"
+   ],
+   "body": ""
+  },
+  "dbc0e7b6-1618-458c-a45c-3f94fb41ef11": {
+   "record_id": "dbc0e7b6-1618-458c-a45c-3f94fb41ef11",
+   "account_id": "7d290b1e-1045-460b-a854-2330aa42915e",
+   "first_name": "Anthony",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "witmanproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "164-178 High St #201",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7d290b1e-1045-460b-a854-2330aa42915e",
+     "domain": "witmanproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Witman's AppFolio feed (witmanproperties.appfolio.com/listings) shows 27 live rental listings today, including '164 High Street - TR-201, Holyoke, MA 01040'. Zillow's page for that unit (164-178 High St #201) shows price history '8/28/2026 | Listed for rent | $1,395', giving 40 days as of 2026-10-07."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7d290b1e-1045-460b-a854-2330aa42915e",
+     "domain": "witmanproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "164-178 High St #201",
+     "source_url": "https://www.zillow.com/homes/164-High-Street-Holyoke,-MA-01040_rb/",
+     "evidence": "Unit is in the same building (164-178 High St) as units TR-203, TR-309, TR-004, TR-005 that appear directly in Witman's own AppFolio feed (witmanproperties.appfolio.com/listings) as listing_1102 and others; the feed itself also lists a unit TR-201 at 164 High Street, matching this Zillow unit's #201 and $1,395 rent exactly. Rentable.co and Rentler.com both independently list the same building/unit/rent and name 'Witman Properties Inc.' as manager/contact. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "7d290b1e-1045-460b-a854-2330aa42915e",
+     "domain": "witmanproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "40",
+     "source_url": "https://www.zillow.com/homes/164-High-Street-Holyoke,-MA-01040_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-28"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "8",
+    "07",
+    "08",
+    "10",
+    "27",
+    "28",
+    "40",
+    "004",
+    "005",
+    "164",
+    "178",
+    "201",
+    "203",
+    "309",
+    "395",
+    "1102",
+    "2026",
+    "01040"
+   ],
+   "body": ""
+  },
+  "086985ef-adcd-48f8-9456-9610c6b1cd3a": {
+   "record_id": "086985ef-adcd-48f8-9456-9610c6b1cd3a",
+   "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+   "first_name": "Angel",
+   "job_title": "DIRECTOR OF OPERATIONS",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "rentsolutions.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "7605 N Dixon Avenue",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+     "domain": "rentsolutions.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Rent Solutions' own feed (rentsolutions.com/listings) shows 76 live rentals in Hillsborough/Pinellas/Pasco; 7605 N Dixon Ave, Tampa FL 33604 appears on that feed and on Zillow, where Price history's latest 'Listed for rent' row is 8/14/2026 -- 54 days before today (2026-10-07), matching Zillow's own 'on Zillow' counter in this case."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+     "domain": "rentsolutions.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "7605 N Dixon Avenue",
+     "source_url": "https://www.zillow.com/homes/7605-N-Dixon-Ave-Tampa,-FL-33604_rb/",
+     "evidence": "Address, beds (4), baths (2) and sqft (1,408) match exactly between Rent Solutions' own listings feed (rentsolutions.com/listings) and the Zillow rental page. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+     "domain": "rentsolutions.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "54",
+     "source_url": "https://www.zillow.com/homes/7605-N-Dixon-Ave-Tampa,-FL-33604_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "8",
+    "07",
+    "08",
+    "10",
+    "14",
+    "54",
+    "76",
+    "408",
+    "2026",
+    "7605",
+    "33604"
+   ],
+   "body": ""
+  },
+  "5a5dfb12-0682-4787-89ba-b5fbf025aaf2": {
+   "record_id": "5a5dfb12-0682-4787-89ba-b5fbf025aaf2",
+   "account_id": "84a5d7b9-65c8-4200-8834-6a6ee7eaa9b8",
+   "first_name": "Suzanne",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "nestfinders.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "9091 India Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "84a5d7b9-65c8-4200-8834-6a6ee7eaa9b8",
+     "domain": "nestfinders.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Nest Finders' AppFolio feed lists 46 live rental listings today. Among a sampled subset checked on Zillow, 9091 India Ave shows price history '9/2/2026 | Listed for rent | $2,000', giving 35 days as of 2026-10-07; this was the oldest confirmed under-70-day listing found (others sampled: 2615 Tunbridge Ln at 32 days, 164-178/2803 Green St at 27 days, 3562 Hedrick St at 28 days, 1230 Lechlade St at 109 days/disqualified as 70+)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "84a5d7b9-65c8-4200-8834-6a6ee7eaa9b8",
+     "domain": "nestfinders.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "9091 India Ave",
+     "source_url": "https://www.zillow.com/homes/9091-India-Ave-Jacksonville,-FL-32211_rb/",
+     "evidence": "Zillow listing description explicitly reads 'Nest Finders Property Management 9889 Gate Pkwy N, #402 Jacksonville, FL 32246' and the exact address appears live on Nest Finders' own AppFolio feed (jaxrentalfinders.appfolio.com/listings) today. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "84a5d7b9-65c8-4200-8834-6a6ee7eaa9b8",
+     "domain": "nestfinders.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "35",
+     "source_url": "https://www.zillow.com/homes/9091-India-Ave-Jacksonville,-FL-32211_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-02"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "9",
+    "02",
+    "07",
+    "09",
+    "10",
+    "27",
+    "28",
+    "32",
+    "35",
+    "46",
+    "70",
+    "000",
+    "109",
+    "164",
+    "178",
+    "402",
+    "1230",
+    "2026",
+    "2615",
+    "2803",
+    "3562",
+    "9091",
+    "9889",
+    "32246"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "2965adcd-d1c8-4303-9375-620b1df66fc0",
+    "b152a19e-7949-4202-9612-c13c4efd2376",
+    "aea1ab38-f733-4460-af00-8390be89b915",
+    "31601509-591d-40a2-9998-514800db8ef8",
+    "f40ad9f0-f965-41f1-bf3a-32bb8ae0dd9c",
+    "503fdbc1-9ff2-4b04-84c7-ea42dd62e1c4",
+    "b9dcfa06-e474-417a-a34f-8c3ea756b3f3",
+    "6ec0cdb3-415b-41fb-94c9-a5690bc10937",
+    "3896785e-2e15-4386-8377-37a07ca85a70",
+    "dbc0e7b6-1618-458c-a45c-3f94fb41ef11"
+   ],
+   [
+    "086985ef-adcd-48f8-9456-9610c6b1cd3a",
+    "5a5dfb12-0682-4787-89ba-b5fbf025aaf2"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "77ad3090-45c1-44fa-87f5-f8fd0d30e380",
+   "reason": "openers:held",
+   "detail": "row 2 (klsfinancial.com): pick is held"
+  },
+  {
+   "id": "86d4673c-e423-4de5-a112-de3d6a1b58d4",
+   "reason": "openers:held",
+   "detail": "row 3 (managevegas.com): pick is held"
+  },
+  {
+   "id": "b0dbb80a-8274-4df1-a403-54a34183c343",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (nestfinders.com): lane content"
+  },
+  {
+   "id": "97d3920c-b6bd-44a1-90d4-d6b0065d87b9",
+   "reason": "openers:not_sales",
+   "detail": "row 10 (rentsolutions.com): lane content"
+  },
+  {
+   "id": "fe40460a-e79c-4bd1-b64f-73b6e1243e70",
+   "reason": "openers:held",
+   "detail": "row 12 (parknation.us): pick is held"
+  },
+  {
+   "id": "655c1e0c-8e7f-46d6-891e-4d7c1cc930cf",
+   "reason": "openers:held",
+   "detail": "row 14 (peacepropertiesaz.com): pick is held"
+  },
+  {
+   "id": "2d2ae3f8-0527-4f68-9268-d3b47b3667e1",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (palmerproperty.org): lane content"
+  },
+  {
+   "id": "4fcd282f-f719-4fde-a062-41aeb2488000",
+   "reason": "openers:held",
+   "detail": "row 17 (gotpi.org): pick is held"
+  },
+  {
+   "id": "f12c58fe-bef5-4ea0-8773-b92eee3964e6",
+   "reason": "openers:not_sales",
+   "detail": "row 19 (managevegas.com): lane content"
+  },
+  {
+   "id": "25e1840a-da0e-4505-8e16-e0ed7c1a5841",
+   "reason": "openers:held",
+   "detail": "row 22 (urbanswcapital.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-07T21:01:30Z"
+}

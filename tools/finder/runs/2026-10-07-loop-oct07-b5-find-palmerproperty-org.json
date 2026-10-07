@@ -1,0 +1,252 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b5-find-palmerproperty-org",
+ "label": "loop-oct07-b5-find-palmerproperty-org",
+ "started": "2026-10-07T20:16:50Z",
+ "ended": "2026-10-07T20:17:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.069
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:palmerproperty.org:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:palmerproperty.org:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:palmerproperty.org:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.288
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:palmerproperty.org",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 15.927
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:palmerproperty.org:ACwAADekYWkBFsHckSEiTVXiO2XB3ktpq40MjVU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:palmerproperty.org:ACwAAAPS8CABBgs4sLTnEUMXTu5eWGz4yVDpmZ4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:palmerproperty.org:ACwAAAHkx84BWFHeyw4T6UQbwQgzmbVxGLxIVCI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:palmerproperty.org:ACwAABb5I_QBSogMyU1RApIZxA0F7JaMtoonsMw",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:palmerproperty.org:ACwAAAPS8CABBgs4sLTnEUMXTu5eWGz4yVDpmZ4",
+     "reason": "label:company_mismatch",
+     "detail": "Palmer Property Development, INc."
+    },
+    {
+     "id": "li:palmerproperty.org:ACwAAAHkx84BWFHeyw4T6UQbwQgzmbVxGLxIVCI",
+     "reason": "label:company_mismatch",
+     "detail": "Palmer Property Development, Inc."
+    }
+   ],
+   "seconds": 6.683
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:palmerproperty.org",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.044,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000206,
+  "total_usd": 0.0442,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0442,
+  "usd_per_person": 0.0221
+ },
+ "timings": {
+  "total_seconds": 30.967,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.069,
+   "linkedin": 6.288,
+   "website": 15.927,
+   "extract": 0.0,
+   "label": 6.683,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-palmerproperty-org-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-palmerproperty-org-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0442,
+   "by_kind": {
+    "persona_profile": 0.044,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000106,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "palmerproperty.org",
+    "record_id": "822d7a07-1fed-4940-be81-4489c0ff6bd0",
+    "identity": {
+     "attio_name": "Palmer Property Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/palmer-property-management",
+     "linkedin": "https://www.linkedin.com/company/palmer-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "palmerproperty.org",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "7b8113d6-2724-42e7-af93-9e455b0ae252",
+      "domain": "managevegas.com",
+      "name": "Southwestern Management And Realty Team (SMART)",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "managevegas.com's /available-properties/ page embeds an IDX widget (las.mlsmatrix.com) that pulls general GLVAR MLS rental search results, not a firm-specific feed; no listing-item attributable to SMART's own management portfolio was found, and no AppFolio/Buildium/Rentvine subdomain exists for the domain.",
+      "unknowns": "Could not confirm whether any individual MLS rental result inside the IDX widget is actually managed by SMART (the widget is a generic area search, not filtered to their listings), so none could be attributed."
+    },
+    {
+      "account_id": "7d290b1e-1045-460b-a854-2330aa42915e",
+      "domain": "witmanproperties.com",
+      "name": "Witman Properties Inc.",
+      "listing_model": "per-address",
+      "live_listings": 27,
+      "feed_url": "https://witmanproperties.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "164-178 High St #201",
+        "address_full": "164-178 High St #201, Holyoke, MA 01040",
+        "days": 40,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-28",
+        "source_url": "https://www.zillow.com/homes/164-High-Street-Holyoke,-MA-01040_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Unit is in the same building (164-178 High St) as units TR-203, TR-309, TR-004, TR-005 that appear directly in Witman's own AppFolio feed (witmanproperties.appfolio.com/listings) as listing_1102 and others; the feed itself also lists a unit TR-201 at 164 High Street, matching this Zillow unit's #201 and $1,395 rent exactly. Rentable.co and Rentler.com both independently list the same building/unit/rent and name 'Witman Properties Inc.' as manager/contact."
+      },
+      "evidence": "Witman's AppFolio feed (witmanproperties.appfolio.com/listings) shows 27 live rental listings today, including '164 High Street - TR-201, Holyoke, MA 01040'. Zillow's page for that unit (164-178 High St #201) shows price history '8/28/2026 | Listed for rent | $1,395', giving 40 days as of 2026-10-07.",
+      "unknowns": "Did not check all 27 listings individually for an even older still-live, under-70-day listing beyond this one; 40 days may not be the single oldest, but it is confirmed and within range."
+    },
+    {
+      "account_id": "846edaba-12ad-4631-87df-5ad9d89c498f",
+      "domain": "exitrealtynumberone.com",
+      "name": "EXIT Realty Number One",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "exitrealtynumberone.com is an iHouseWeb/IDX real-estate agent site with no AppFolio/Buildium/Rentvine property-management feed. The only live rental-adjacent results found on the firm's own idx pages (e.g. 7468 Morisset Avenue, 7465 Poppy Hills Court) are IDX cross-postings explicitly 'Listed By' other brokerages (Compass Realty & Management, Real Estate By Design), with EXIT's Dawn Houlf only as the inquiry contact, not the listing agent/owner.",
+      "unknowns": "Could not find any listing attributable to EXIT Realty Number One itself (vs. other brokers' MLS listings surfaced through their IDX search); their 'vpm-property-management-services' and 'property-management-services' pages render no content via fetch (JS-only shell)."
+    },
+    {
+      "account_id": "84a5d7b9-65c8-4200-8834-6a6ee7eaa9b8",
+      "domain": "nestfinders.com",
+      "name": "Nest Finders Property Management",
+      "listing_model": "per-address",
+      "live_listings": 46,
+      "feed_url": "https://jaxrentalfinders.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "9091 India Ave",
+        "address_full": "9091 India Ave, Jacksonville, FL 32211",
+        "days": 35,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/9091-India-Ave-Jacksonville,-FL-32211_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow listing description explicitly reads 'Nest Finders Property Management 9889 Gate Pkwy N, #402 Jacksonville, FL 32246' and the exact address appears live on Nest Finders' own AppFolio feed (jaxrentalfinders.appfolio.com/listings) today."
+      },
+      "evidence": "Nest Finders' AppFolio feed lists 46 live rental listings today. Among a sampled subset checked on Zillow, 9091 India Ave shows price history '9/2/2026 | Listed for rent | $2,000', giving 35 days as of 2026-10-07; this was the oldest confirmed under-70-day listing found (others sampled: 2615 Tunbridge Ln at 32 days, 164-178/2803 Green St at 27 days, 3562 Hedrick St at 28 days, 1230 Lechlade St at 109 days/disqualified as 70+).",
+      "unknowns": "Sampled only about 14 of the 46 live listings (budget-limited); an even older under-70-day listing may exist among the ones not checked, e.g. 235 Starnberg Ct showed multiple price drops back to July but its exact 'Listed for rent' date could not be retrieved (page truncated before that row)."
+    },
+    {
+      "account_id": "86a1b10b-ece2-49c0-8692-f04fa7b43dc6",
+      "domain": "parknation.us",
+      "name": "ParkNation",
+      "listing_model": "apartment-community",
+      "live_listings": 3,
+      "feed_url": "https://parknationliving.com/location/property-listing/?pid=35",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 17 at Triangle Mobile Home Park",
+        "address_full": "200 Raider Lane, Lumberton, TX 77657",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://parknationliving.com/location/property-listing/?pid=35",
+        "still_live_on_feed": true,
+        "attribution": "parknation.us is the B2B management/investment site for the 'ParkNation' brand; its resident-facing community sites (parknationliving.com, parknationhomes.com) use the same ParkNation name and the same contact phone number (832-422-7368) shown in both parknation.us's park-management materials and parknationliving.com's per-park listings. The Triangle Mobile Home Park property-listing page (pid=35) is one of these ParkNation-branded community pages and shows live manufactured-home units for lease today."
+      },
+      "evidence": "parknationliving.com/location/property-listing/?pid=35 (Triangle Mobile Home Park, Lumberton TX) lists three live units today: Unit 16 ('1995 Cavalier Homes ... for Lease/Rent'), Unit 17 ('Recently Remodeled 3 Bedroom/2 Bath Manufactured Home for Lease $1100 plus utilities'), and Unit 24 ('1996 Redman Homes New Moon ... for Lease/Rent'). ParkNation manages many such mobile-home-park communities (confirmed via parknationliving.com's 'Rent A Space' / 'Need A Home' pages listing 20+ parks with 'ParkNation Rental' unit counts), each is an apartment-community-style operator with no per-unit days data.",
+      "unknowns": "Could not formally confirm parknationliving.com/parknationhomes.com are the same legal entity as parknation.us beyond shared brand name and phone number (no corporate-registry check done); as a mobile-home-community operator, no per-unit 'days on market' figures exist on their platform for any park, including Triangle."
+    }
+  ]
+}

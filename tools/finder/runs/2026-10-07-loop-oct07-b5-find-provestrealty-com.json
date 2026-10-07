@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b5-find-provestrealty-com",
+ "label": "loop-oct07-b5-find-provestrealty-com",
+ "started": "2026-10-07T20:18:03Z",
+ "ended": "2026-10-07T20:18:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.607
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:provestrealty.com:E",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:provestrealty.com:L",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:provestrealty.com:O",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:provestrealty.com:X",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:provestrealty.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 2.48
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.946
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:provestrealty.com:weston-dusenberry",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:provestrealty.com:larissa-figuieredo",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:provestrealty.com:nichole-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:provestrealty.com:brooke-dusenberry",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:provestrealty.com:linda-leyva",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:provestrealty.com:kassidy-tennort",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:provestrealty.com:amanda-lopez",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:provestrealty.com:rocio-moreno",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:provestrealty.com:grace-rubio",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:provestrealty.com:raegan-shaw",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:provestrealty.com:ronda-hunt",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 3.813
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00067,
+  "total_usd": 0.0077,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0077,
+  "usd_per_person": 0.0077
+ },
+ "timings": {
+  "total_seconds": 51.849,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.607,
+   "linkedin": 2.48,
+   "website": 42.946,
+   "extract": 0.003,
+   "label": 3.813,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-provestrealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-provestrealty-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0077,
+   "by_kind": {
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 7.8e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "provestrealty.com",
+    "record_id": "8a46f347-8d55-4cf4-9637-247ec5a74bcf",
+    "identity": {
+     "attio_name": "Provest Realty & Property Management",
+     "site_name": "Provest Realty Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": null,
+     "linkedin_source": null,
+     "linkedin_action": "none",
+     "detail": "repair: exa has no company page on the domain"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.provestrealty.com/contact"
+    ],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "none": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": []
+ }
+}

@@ -1,0 +1,92 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+      "domain": "rentsolutions.com",
+      "name": "Rent Solutions",
+      "listing_model": "per-address",
+      "live_listings": 76,
+      "feed_url": "https://www.rentsolutions.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "7605 N Dixon Avenue",
+        "address_full": "7605 N Dixon Ave, Tampa, FL 33604",
+        "days": 54,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/7605-N-Dixon-Ave-Tampa,-FL-33604_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address, beds (4), baths (2) and sqft (1,408) match exactly between Rent Solutions' own listings feed (rentsolutions.com/listings) and the Zillow rental page."
+      },
+      "evidence": "Rent Solutions' own feed (rentsolutions.com/listings) shows 76 live rentals in Hillsborough/Pinellas/Pasco; 7605 N Dixon Ave, Tampa FL 33604 appears on that feed and on Zillow, where Price history's latest 'Listed for rent' row is 8/14/2026 -- 54 days before today (2026-10-07), matching Zillow's own 'on Zillow' counter in this case.",
+      "unknowns": "The feed's pagination beyond the first ~18 of 76 listings is JS-only and not reachable via fetch, so an older (but still under-70-day) listing may exist beyond the two addresses checked against Zillow within budget."
+    },
+    {
+      "account_id": "88d3221a-96cf-4fdc-ab78-6c9804ea57ba",
+      "domain": "protearealestate.com",
+      "name": "Protea Real Estate",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://www.protearealestate.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Clove 1-bed at Spicewood Crossing",
+        "address_full": "2925 Keller Springs Rd, Carrollton, TX 75006",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.forrent.com/tx/carrollton/spicewood-crossing/rv0eg50",
+        "still_live_on_feed": null,
+        "attribution": "Spicewood Crossing Apartment is named on Protea Real Estate's own Properties page (protearealestate.com/properties) under Multifamily; a live available unit there is shown by third-party sites (forrent.com, har.com)."
+      },
+      "evidence": "Protea's own Properties page lists 7 multifamily communities it manages (Spicewood Crossing, Parkside Towns, Saturn Square, The Courts of Bedford, Whispering Oaks, Lakeview Apartments, Lakeview Estates) with no owned per-unit feed. Third-party community listing sites show Spicewood Crossing currently has multiple available units across floor plans, e.g. a Clove 1-bed/1-bath unit #435 at $1,200/mo (forrent.com) and a 1x1 unit at $1,200/mo (har.com).",
+      "unknowns": "No per-unit days-on-market data exists for apartment communities, so this is no_days by definition. live_listings (10) is an approximate sum of 'Rentals Available' counts seen for Spicewood Crossing floor plans on forrent.com only; the other 6 communities were not individually checked for availability within budget."
+    },
+    {
+      "account_id": "8bea4d09-99ba-4937-8ea5-a50009fbaf99",
+      "domain": "peacepropertiesaz.com",
+      "name": "Peace Properties, LLC",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "",
+      "category": "no_days",
+      "listing": {
+        "name": "3924 E Yucca St",
+        "address_full": "3924 E Yucca St, Phoenix, AZ 85028",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.coldwellbankerhomes.com/az/phoenix/3924-e-yucca-st/pid_72879097/",
+        "still_live_on_feed": true,
+        "attribution": "Page states 'Listed by Peace Properties, LLC', status Active, Type: Rental; agent Lisa Hardesty is a licensed Associate Broker under Peace Properties per Arizona Dept. of Real Estate records."
+      },
+      "evidence": "Peace Properties has no public owned listings feed (its peacepropertiesaz.rentvine.com portal and peacepropertiesaz.com/Listings page render no listing content via fetch/curl -- both are JS-only or empty). An MLS mirror (Coldwell Banker, source ARMLS_Arizona_MLS_Phoenix_Area) shows 3924 E Yucca St, Phoenix AZ 85028 as an Active For Rent listing attributed to Peace Properties, LLC.",
+      "unknowns": "The page's 'Updated: 8/4/2026' and 'Added to Site: 2 day(s) ago' fields conflict, so no reliable list date/days figure could be sourced -- treated as a cached-counter case per the method's warning. A second candidate address (1346 E Peoria Ave) was found on Homefinder.com but that page showed visibly stale cached content (tour dates in June against an October 'today'), so it was excluded as unreliable rather than used. Could not confirm whether Peace Properties has other live listings beyond this one within budget."
+    },
+    {
+      "account_id": "918684aa-28f6-4e24-8049-e5070f74c071",
+      "domain": "plaxall.com",
+      "name": "Plaxall",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://plaxallproperties.com/property/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Plaxall's own real-estate listings site (plaxallproperties.com) shows only commercial/industrial office-flex space for lease in Long Island City (e.g. 47-40 21st Street 2nd Floor office/flex, 5-17 46th Road 2nd Floor office/flex, 5-26 46th Avenue 2nd Floor industrial/flex), both marked 'Available 3 years ago'; no residential rental units were found anywhere on the site.",
+      "unknowns": "None material -- Plaxall is a plastics-manufacturer-turned commercial/industrial real-estate landlord in Long Island City, not a residential property manager, so it is excluded per the never-commercial rule regardless."
+    },
+    {
+      "account_id": "98d4a639-7c1b-42e7-a067-e92b1ba92e66",
+      "domain": "gotpi.org",
+      "name": "TPI Management Services, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://gotpi.org/properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "TPI Management operates 25+ rent-restricted affordable-housing communities (Dillingham Apartments, Baker Manor Apartments, Magnolia Terrace Apartments, El Cid Apartments, and others listed at gotpi.org/properties). TPI's own FAQ says vacancies are filled from 'maintaining a waitlist of residents,' and the Dillingham Apartments community (a supportive-housing development TPI manages) is confirmed 'Fully leased' since April 2025 by its developer's site. No open-market, non-waitlist listing was found for any TPI property.",
+      "unknowns": "Did not individually check every one of TPI's ~10 listed communities for a stray open market-rate unit within budget; it is possible one not checked has a live listing, but the firm's own description of itself as waitlist-based affordable/subsidized housing makes this unlikely."
+    }
+  ]
+}

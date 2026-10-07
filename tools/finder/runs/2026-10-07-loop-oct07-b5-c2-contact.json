@@ -1,0 +1,419 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b5-c2-contact",
+ "label": "loop-oct07-b5-c2-contact",
+ "started": "2026-10-07T20:41:32Z",
+ "ended": "2026-10-07T20:43:13Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 7,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "8da18cc7-b494-4914-a822-f4bd6dd7d430",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "6b7afabd-5096-4bcd-9507-69509052bb88",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "3896785e-2e15-4386-8377-37a07ca85a70",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "6fa7aa2a-0441-4b0d-bcfb-252b5e46ba29",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "f12c58fe-bef5-4ea0-8773-b92eee3964e6",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.569
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "8da18cc7-b494-4914-a822-f4bd6dd7d430",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "6b7afabd-5096-4bcd-9507-69509052bb88",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "6fa7aa2a-0441-4b0d-bcfb-252b5e46ba29",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "8da18cc7-b494-4914-a822-f4bd6dd7d430",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "6b7afabd-5096-4bcd-9507-69509052bb88",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "6fa7aa2a-0441-4b0d-bcfb-252b5e46ba29",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 70.009
+  },
+  {
+   "name": "verify",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.098
+  },
+  {
+   "name": "outcome",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "8da18cc7-b494-4914-a822-f4bd6dd7d430",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "6b7afabd-5096-4bcd-9507-69509052bb88",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "6fa7aa2a-0441-4b0d-bcfb-252b5e46ba29",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.377
+  },
+  {
+   "name": "write",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.719
+  },
+  {
+   "name": "queue",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.166
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0333,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.0332,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 4,
+  "usd_per_found": 0.0083
+ },
+ "timings": {
+  "total_seconds": 97.938,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 11.569,
+   "finders": 70.009,
+   "verify": 6.098,
+   "outcome": 1.377,
+   "write": 2.719,
+   "queue": 6.166
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct07-b5-c2-input.json",
+  "today": "2026-10-07",
+  "rows": [
+   {
+    "record_id": "8da18cc7-b494-4914-a822-f4bd6dd7d430",
+    "account_id": "8bea4d09-99ba-4937-8ea5-a50009fbaf99",
+    "domain": "peacepropertiesaz.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "6b7afabd-5096-4bcd-9507-69509052bb88",
+    "account_id": "88d3221a-96cf-4fdc-ab78-6c9804ea57ba",
+    "domain": "protearealestate.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "f40ad9f0-f965-41f1-bf3a-32bb8ae0dd9c",
+    "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+    "domain": "rentsolutions.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "steveo@rentsolutions.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "steveo@rentsolutions.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "6fa7aa2a-0441-4b0d-bcfb-252b5e46ba29",
+    "account_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+    "domain": "rentsolutions.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "6ec0cdb3-415b-41fb-94c9-a5690bc10937",
+    "account_id": "84a5d7b9-65c8-4200-8834-6a6ee7eaa9b8",
+    "domain": "nestfinders.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "kim@nestfinders.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "kim@nestfinders.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "3896785e-2e15-4386-8377-37a07ca85a70",
+    "account_id": "88d3221a-96cf-4fdc-ab78-6c9804ea57ba",
+    "domain": "protearealestate.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "lawrence@protearealestate.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "lawrence@protearealestate.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "f12c58fe-bef5-4ea0-8773-b92eee3964e6",
+    "account_id": "7b8113d6-2724-42e7-af93-9e455b0ae252",
+    "domain": "managevegas.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "sophia@managevegas.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0206,
+    "writes": {
+     "email_addresses": [
+      "sophia@managevegas.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 4,
+   "found_catch_all": 0,
+   "not_found": 3,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "8da18cc7-b494-4914-a822-f4bd6dd7d430",
+   "6b7afabd-5096-4bcd-9507-69509052bb88",
+   "6fa7aa2a-0441-4b0d-bcfb-252b5e46ba29"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.56,
+   "spent_usd": 0.0333,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.0332,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "peacepropertiesaz.com": "No",
+   "protearealestate.com": "No",
+   "rentsolutions.com": "No",
+   "nestfinders.com": "No",
+   "managevegas.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [
+   {
+    "domain": "protearealestate.com",
+    "record_id": "88d3221a-96cf-4fdc-ab78-6c9804ea57ba",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "rentsolutions.com": "firstl",
+   "nestfinders.com": "first",
+   "managevegas.com": "first.last",
+   "protearealestate.com": "first"
+  }
+ }
+}

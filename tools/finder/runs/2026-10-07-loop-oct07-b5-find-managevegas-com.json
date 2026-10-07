@@ -1,0 +1,258 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b5-find-managevegas-com",
+ "label": "loop-oct07-b5-find-managevegas-com",
+ "started": "2026-10-07T20:16:50Z",
+ "ended": "2026-10-07T20:17:50Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.371
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:managevegas.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:managevegas.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:managevegas.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.521
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.478
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "xr:managevegas.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "Kiwi / Head of Security"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:managevegas.com:blaze-hansen",
+     "reason": "label:not_target",
+     "detail": "Salesperson / Property Manager"
+    },
+    {
+     "id": "web:managevegas.com:becky-bohn",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:managevegas.com:nicholas-dagostino",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:managevegas.com:sophia-ganatsios",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:managevegas.com:cindi-hall",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.099
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:managevegas.com:mark-hall",
+     "reason": "merge:duplicate",
+     "detail": "li:managevegas.com:ACwAAAN-AewBI2PoSEsOtOPSOmhlssd5mccZ0Q0"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:managevegas.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.024,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000667,
+  "total_usd": 0.0247,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0247,
+  "usd_per_person": 0.0062
+ },
+ "timings": {
+  "total_seconds": 59.47,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.371,
+   "linkedin": 11.521,
+   "website": 30.478,
+   "extract": 0.001,
+   "label": 17.099,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-managevegas-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-managevegas-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0247,
+   "by_kind": {
+    "persona_profile": 0.024,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000271,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "managevegas.com",
+    "record_id": "7b8113d6-2724-42e7-af93-9e455b0ae252",
+    "identity": {
+     "attio_name": "Southwestern Management And Realty Team",
+     "site_name": "Southwestern Management And Realty Team",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/southwestern-management-and-realty-team",
+     "linkedin": "https://www.linkedin.com/company/southwestern-management-and-realty-team",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'managevegas'; the site's og_site_name carries it"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://managevegas.com/about"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "managevegas.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

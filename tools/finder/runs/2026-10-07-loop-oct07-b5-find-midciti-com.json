@@ -1,0 +1,298 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b5-find-midciti-com",
+ "label": "loop-oct07-b5-find-midciti-com",
+ "started": "2026-10-07T20:19:33Z",
+ "ended": "2026-10-07T20:20:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.402
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:midciti.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:midciti.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:midciti.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:midciti.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.459
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.93
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:midciti.com:justin-booth",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:dirk-churchill",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:lacee-cruz",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:lisa-vigilgafford",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:marvely-gallegos",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:tracie-galvan",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:patrice-mikigoodger",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT - LOCKHART"
+    },
+    {
+     "id": "web:midciti.com:west-hensley",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:emily-king",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:shelley-southpennell",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:lorena-rios",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:marcus-rodriguez",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:steve-visage",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    },
+    {
+     "id": "web:midciti.com:patricia-zamudio",
+     "reason": "label:not_target",
+     "detail": "SALES AGENT"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:midciti.com:michael-jackson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 5.282
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:midciti.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000698,
+  "total_usd": 0.0207,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0207,
+  "usd_per_person": 0.0103
+ },
+ "timings": {
+  "total_seconds": 52.074,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.402,
+   "linkedin": 11.459,
+   "website": 34.93,
+   "extract": 0.001,
+   "label": 5.282,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-midciti-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-midciti-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0207,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 9.3e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "midciti.com",
+    "record_id": "996b2ca3-22aa-4b56-b5d3-ad6cc4d3d5fc",
+    "identity": {
+     "attio_name": "MIDCITI Property Management",
+     "site_name": "MIDCITI Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/midciti-realty",
+     "linkedin": "https://www.linkedin.com/company/midciti-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.midciti.com/team"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "midciti.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "run_id": "2026-10-07-loop-oct07-b5-listings2",
+ "generated_at": "2026-10-07T20:49:37Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "822d7a07-1fed-4940-be81-4489c0ff6bd0",
+   "domain": "palmerproperty.org",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Palmer Property Management (Hamden, CT, founded 1989) is primarily a condo/HOA association manager; its Residential page (palmerproperty.org/residential) says rentals go through MLS brokerage rather than a public listings feed, and no public listings page, AppFolio/Buildium/Rentvine subdomain, or available-rentals page could be found on the site."
+  },
+  {
+   "scope": "account",
+   "account_id": "8a46f347-8d55-4cf4-9637-247ec5a74bcf",
+   "domain": "provestrealty.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Provest Realty's AppFolio feed (provest.appfolio.com/listings) lists 16 live single-family/unit addresses. Checked 8 of the lowest-listing-id (oldest-looking) addresses on Zillow with ZIP in the URL: 16352 Vine St (28 days), 20322 Skyline Ranch Dr (65 days), 9172 Ocotillo Ave (14 days), 13591 Monterey Way (19 days), 14601 Pony Trail Rd (15 days), 2300 Rattlesnake Gulch Rd (relisted 10/6/2026, 1 day), 21398 Powhatan Rd (Zillow resolved to an off-market sale record, not the rental unit), 12406 Pawnee Rd (126 days on Zillow, excluded as 70+). 20322 Skyline Ranch Dr at 65 days ('Listed for rent' 8/3/2026 in Price history) is the oldest attributable live listing under 70 days found."
+  },
+  {
+   "scope": "account",
+   "account_id": "8a46f347-8d55-4cf4-9637-247ec5a74bcf",
+   "domain": "provestrealty.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "20322 Skyline Ranch Dr",
+   "source_url": "https://www.zillow.com/homes/20322-Skyline-Ranch-Dr-Apple-Valley,-CA-92308_rb/",
+   "evidence": "Zillow listing description ends 'Listing Provided by: Provest Realty Inc.' and the address matches the active entry on provest.appfolio.com/listings (rent $2,900, 4bd/3ba, 2,914 sqft). Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "8a46f347-8d55-4cf4-9637-247ec5a74bcf",
+   "domain": "provestrealty.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_days",
+   "value": "65",
+   "source_url": "https://www.zillow.com/homes/20322-Skyline-Ranch-Dr-Apple-Valley,-CA-92308_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-03"
+  },
+  {
+   "scope": "account",
+   "account_id": "8da72172-caa0-4710-983e-32297a3fa4a1",
+   "domain": "nxtrealty.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; NXT Realty is a Chicago multifamily investor/operator that manages its own small apartment buildings (3-11 units each) via building-specific pages on nxtrealty.com, each listing multiple numbered apartment units rather than per-address single-family homes -- classified apartment-community, so no per-unit days exist. Unit 2N at 4747 N Beacon St (available 10/01/2026 per a 2026-07-26 NXT LinkedIn post) is confirmed still actively marketed today. A second unit, a 3bd/2ba at 1900 W Ainslie St (posted 2026-07-17, from $4,495/mo), was also spotlighted by NXT but its current live status was not independently re-verified."
+  },
+  {
+   "scope": "account",
+   "account_id": "8da72172-caa0-4710-983e-32297a3fa4a1",
+   "domain": "nxtrealty.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "Unit 2N at 4747 N Beacon St",
+   "source_url": "https://www.nxtrealty.com/4745-n-beacon-st",
+   "evidence": "Listed as 'Apartment 4747 N Beacon St. - 2 North' on NXT Realty's own property page (nxtrealty.com/4745-n-beacon-st); third-party feeds rentable.co and ShowMeTheRent.com confirm the same unit (4747 N Beacon St - Unit 2N, 3bd/2ba, $3,895) is 'Managed By: NXT Realty' and currently has 1 unit available (rentable.co page timestamped 'Updated 5 minutes ago'). Still on the firm feed today."
+  }
+ ]
+}

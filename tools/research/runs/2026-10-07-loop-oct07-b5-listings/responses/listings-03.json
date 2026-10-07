@@ -1,0 +1,26 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "996b2ca3-22aa-4b56-b5d3-ad6cc4d3d5fc",
+      "domain": "midciti.com",
+      "name": "MIDCITI Realty and Property Management",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://midcitipm.com/rental-search/",
+      "category": "with_days",
+      "listing": {
+        "name": "622 Magdalena Ln",
+        "address_full": "622 Magdalena Ln, New Braunfels, TX 78132",
+        "days": 34,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-03",
+        "source_url": "https://www.zillow.com/homes/622-Magdalena-Ln-New-Braunfels,-TX-78132_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow's listing description opens 'MIDCITI Property Management presents 622 Magdalena Ln!' and the address, bed/bath count (4bd/2.5ba) and description template match the firm's own TenantTurner feed (customer_id 43693, embedded at midcitipm.com/rental-search/) pulled live today."
+      },
+      "evidence": "midciti.com is the TREC brokerage MIDCITI Realty; its broker/owner Chad Barton also runs the affiliated property-management arm MIDCITI Property Management at midcitipm.com, whose public rental-search page embeds a TenantTurner widget (customer_id 43693) listing 8 live homes. Zillow's price history for 622 Magdalena Ln shows 'Listed for rent' 9/3/2026, i.e. 34 days old as of 2026-10-07, the oldest of the three under-70 candidates (231 Ottawa Way and 224 Mar Hill, Seguin are each 30 days per their own Zillow 'Listed for rent' 9/7/2026 rows). Two older listings, 3248 Northwest Blvd and 221 Tule Canyons, both show 'Listed for rent' 7/29/2026 (exactly 70 days today) and 1017 W Hopkins St shows 5/27/2026 (133 days), so all three are excluded as 70+ per the never-pick-70+ rule.",
+      "unknowns": "Could not find a direct cross-link stating midciti.com and midcitipm.com are the same legal entity beyond the shared broker (Chad Barton) named on both sites and propertymanagement.com's listing of 'MIDCITI Realty and Property Management' as one firm; midciti.com itself carries no rentals/property-management section of its own."
+    }
+  ]
+}

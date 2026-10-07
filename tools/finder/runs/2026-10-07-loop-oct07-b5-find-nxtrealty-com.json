@@ -1,0 +1,266 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b5-find-nxtrealty-com",
+ "label": "loop-oct07-b5-find-nxtrealty-com",
+ "started": "2026-10-07T20:18:37Z",
+ "ended": "2026-10-07T20:19:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.06
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:nxtrealty.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:nxtrealty.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:nxtrealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.525
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.334
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:nxtrealty.com:julie-wedgeyousef",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nxtrealty.com:ashley-gilday",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nxtrealty.com:pamela-ponciano",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:nxtrealty.com:gerome-romero",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:nxtrealty.com:jollie-escario",
+     "reason": "label:not_target",
+     "detail": "Tenant Services Coordinator"
+    },
+    {
+     "id": "web:nxtrealty.com:alex-olvera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nxtrealty.com:rocio-guzman",
+     "reason": "label:not_target",
+     "detail": "Maintenance Engineer"
+    },
+    {
+     "id": "web:nxtrealty.com:daniel-ayala",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 8.206
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:nxtrealty.com:chris-titcomb",
+     "reason": "merge:duplicate",
+     "detail": "li:nxtrealty.com:ACwAAA6PRxgBmQcbTroRt4qHrkG63X3Yx5Wym0M"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:nxtrealty.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.024,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000502,
+  "total_usd": 0.0245,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0245,
+  "usd_per_person": 0.0082
+ },
+ "timings": {
+  "total_seconds": 44.127,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.06,
+   "linkedin": 11.525,
+   "website": 23.334,
+   "extract": 0.002,
+   "label": 8.206,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-nxtrealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-nxtrealty-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0245,
+   "by_kind": {
+    "persona_profile": 0.024,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000156,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nxtrealty.com",
+    "record_id": "8da72172-caa0-4710-983e-32297a3fa4a1",
+    "identity": {
+     "attio_name": "NXT Realty LLC",
+     "site_name": "Welcome Home",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nxtrealty",
+     "linkedin": "https://www.linkedin.com/company/nxtrealty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.nxtrealty.com/about"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "nxtrealty.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

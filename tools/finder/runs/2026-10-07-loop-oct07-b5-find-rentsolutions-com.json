@@ -1,0 +1,440 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b5-find-rentsolutions-com",
+ "label": "loop-oct07-b5-find-rentsolutions-com",
+ "started": "2026-10-07T20:17:51Z",
+ "ended": "2026-10-07T20:19:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.594
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:rentsolutions.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:rentsolutions.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.115
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rentsolutions.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 61.018
+  },
+  {
+   "name": "extract",
+   "arrived": 46,
+   "passed": 34,
+   "stopped": [
+    {
+     "id": "xr:rentsolutions.com:9",
+     "reason": "extract:duplicate",
+     "detail": "roberto verbel / PROPERTY MANAGEMENT DIRECTOR"
+    },
+    {
+     "id": "xr:rentsolutions.com:11",
+     "reason": "extract:duplicate",
+     "detail": "Steve Oehlerking / President & Broker"
+    },
+    {
+     "id": "xr:rentsolutions.com:12",
+     "reason": "extract:duplicate",
+     "detail": "Lynnette Remers / Business Development Director"
+    },
+    {
+     "id": "xr:rentsolutions.com:13",
+     "reason": "extract:duplicate",
+     "detail": "Steve Oehlerking / President / Broker"
+    },
+    {
+     "id": "xr:rentsolutions.com:14",
+     "reason": "extract:duplicate",
+     "detail": "Roberto Verbel / Property Management Director"
+    },
+    {
+     "id": "xr:rentsolutions.com:15",
+     "reason": "extract:duplicate",
+     "detail": "Angel Vongketmany / Director of Operations"
+    },
+    {
+     "id": "xr:rentsolutions.com:16",
+     "reason": "extract:duplicate",
+     "detail": "Barb Oehlerking / Director of Client Experience"
+    },
+    {
+     "id": "xr:rentsolutions.com:17",
+     "reason": "extract:duplicate",
+     "detail": "Lynnette Remers / Business Development Director"
+    },
+    {
+     "id": "xr:rentsolutions.com:20",
+     "reason": "extract:duplicate",
+     "detail": "Lisa Connors / Property Manager & Leasing"
+    },
+    {
+     "id": "xr:rentsolutions.com:21",
+     "reason": "extract:duplicate",
+     "detail": "Lynn Clyne / Property Manager & Leasing"
+    },
+    {
+     "id": "xr:rentsolutions.com:23",
+     "reason": "extract:duplicate",
+     "detail": "German Cordero / Property Manager & Leasing"
+    },
+    {
+     "id": "xr:rentsolutions.com:24",
+     "reason": "extract:duplicate",
+     "detail": "Carl Charles / Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 44,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "web:rentsolutions.com:roberto-verbel",
+     "reason": "label:not_target",
+     "detail": "Property Management Director"
+    },
+    {
+     "id": "web:rentsolutions.com:lynn-clyne",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Leasing"
+    },
+    {
+     "id": "web:rentsolutions.com:german-cordero",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Leasing"
+    },
+    {
+     "id": "web:rentsolutions.com:kris-knutson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rentsolutions.com:carl-charles",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rentsolutions.com:barb-oehlerking",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:lisa-connors",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER & LEASING"
+    },
+    {
+     "id": "web:rentsolutions.com:lynnette-remers",
+     "reason": "label:not_target",
+     "detail": "BUSINESS DEVELOPMENT DIRECTOR"
+    },
+    {
+     "id": "web:rentsolutions.com:alexander-zynski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:john-caruso",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:kristina-knutson",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Leasing"
+    },
+    {
+     "id": "web:rentsolutions.com:alexandra-cerar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:lauren-oehlerking",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:russell-calabrese",
+     "reason": "label:not_target",
+     "detail": "Field Agent"
+    },
+    {
+     "id": "web:rentsolutions.com:elena-bronzal",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:grace-arias",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:rachel-schmidt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:darvin-villaluna",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:christian-caranza",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:anne-delafuente",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:jonesa-camposano",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:sri-kurapati",
+     "reason": "label:not_target",
+     "detail": "Head Development Engineer"
+    },
+    {
+     "id": "web:rentsolutions.com:saket-sarin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:max-kilazi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:pedro-conde",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentsolutions.com:austin-oehlerking",
+     "reason": "label:not_target",
+     "detail": "Go To Market Engineer"
+    },
+    {
+     "id": "web:rentsolutions.com:mike-arias",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentsolutions.com:ACwAAAq76BMBiQo-CZYzyudz9jM-rj0kNg0untQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.503
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:rentsolutions.com:steve-oehlerking",
+     "reason": "merge:duplicate",
+     "detail": "li:rentsolutions.com:ACwAAALeZ-IBMFHM_ofBK8VhCParz5Z8nRNZ8UI"
+    },
+    {
+     "id": "web:rentsolutions.com:steven-godoy",
+     "reason": "merge:duplicate",
+     "detail": "li:rentsolutions.com:ACwAACtFMykB_IZ1SO0UdU8L_LAyOzuHpbX7UdY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:rentsolutions.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001777,
+  "total_usd": 0.0618,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.0618,
+  "usd_per_person": 0.0041
+ },
+ "timings": {
+  "total_seconds": 81.24,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.594,
+   "linkedin": 6.115,
+   "website": 61.018,
+   "extract": 0.009,
+   "label": 13.503,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-rentsolutions-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b5-find-rentsolutions-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0618,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0015,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000276,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentsolutions.com",
+    "record_id": "87c5cb60-3343-4a9d-8f92-5465ed564ba0",
+    "identity": {
+     "attio_name": "Rent Solutions",
+     "site_name": "Rent Solutions",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rent-solutions",
+     "linkedin": "https://www.linkedin.com/company/rent-solutions",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 7
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rentsolutions.com/",
+     "https://rentsolutions.com/about/our-team"
+    ],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin": 8,
+   "linkedin, website": 2,
+   "website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "rentsolutions.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-07-loop-oct07-b5-listings2-listings-ingest",
+ "label": "loop-oct07-b5-listings2-listings-ingest",
+ "started": "2026-10-07T20:49:37Z",
+ "ended": "2026-10-07T20:49:37Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-07-loop-oct07-b5-listings2",
+  "today": "2026-10-07",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-07-loop-oct07-b5-listings2-facts.json",
+  "facts_written": 6,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 1,
+   "none": 1
+  },
+  "accounts": [
+   {
+    "account_id": "822d7a07-1fed-4940-be81-4489c0ff6bd0",
+    "domain": "palmerproperty.org",
+    "name": "Palmer Property Management, Inc.",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "8a46f347-8d55-4cf4-9637-247ec5a74bcf",
+    "domain": "provestrealty.com",
+    "name": "Provest Realty Inc.",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "8da72172-caa0-4710-983e-32297a3fa4a1",
+    "domain": "nxtrealty.com",
+    "name": "NXT Realty, LLC",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
