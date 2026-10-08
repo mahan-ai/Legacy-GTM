@@ -34,6 +34,28 @@ LINKEDIN = 'LinkedIn'
 LINKEDIN_ACCOUNT_CAP = 2      # decisions.md: 2 people per account per 14 days on LinkedIn
 CHANNEL_WINDOW_DAYS = 14      # decisions.md: one channel per person per 14 days
 
+# Luka, 2026-10-08: "on linkedin i only care about l4 and l3. no l2 or l1".
+# A hard guard, whatever a Campaigns-tab row's `target_level` says: an L2/L1
+# person never matches a LinkedIn row (`allocate._channel_matches`, stop
+# `fill:linkedin_level`) and a LinkedIn pick below L3 never routes
+# (`route:linkedin_level`).
+LINKEDIN_LEVELS = ('L4', 'L3')
+
+# The strong-presence verdict (Luka, 2026-10-08): still at the account AND
+# (500+ connections OR posted/commented in the last 90 days), from one
+# Apify profile read per person (`tools/finder/presence.py`). It reaches
+# the planner as a person fact (`--facts`, scope person) named
+# `linkedin_presence`, valid 30 days. Only `strong` may go to LinkedIn;
+# `weak` goes to email; `left` stops `fill:left_company` on both channels.
+PRESENCE_FACT = 'linkedin_presence'
+PRESENCE_STRONG = 'strong'
+PRESENCE_WEAK = 'weak'
+PRESENCE_LEFT = 'left'
+PRESENCE_VERDICTS = (PRESENCE_STRONG, PRESENCE_WEAK, PRESENCE_LEFT)
+# presence-needed is capped at this many times the LinkedIn remaining: a
+# buffer for the people who come back weak or left, never the whole bank.
+PRESENCE_NEEDED_FACTOR = 3
+
 
 def lane_key(channel: str, lane: str) -> str:
     """THE key for lane demand, budgets, executed counts and KPI state from
@@ -405,6 +427,10 @@ class PersonPick:
     head_row: int | None = None
     vars: dict = field(default_factory=dict)
     vars_expire: str | None = None
+    # A LinkedIn pick's presence verdict (`PRESENCE_FACT`, always `strong`)
+    # and when it expires; None on an Email pick.
+    presence: str | None = None
+    presence_expires: str | None = None
 
     @property
     def ledger_id(self) -> str:
@@ -448,6 +474,9 @@ class PersonPick:
         }
         if self.vars_expire:   # absent when no R1 fact is used
             out['vars_expire'] = self.vars_expire
+        if self.presence:      # LinkedIn picks only (2026-10-08)
+            out[PRESENCE_FACT] = self.presence
+            out['linkedin_presence_expires'] = self.presence_expires
         return out
 
 

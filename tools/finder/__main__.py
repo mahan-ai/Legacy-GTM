@@ -1,5 +1,5 @@
 """
-`python3 -m tools.finder <run|find|identity|contact> ...` — argparse-only dispatch.
+`python3 -m tools.finder <run|find|identity|contact|presence> ...` — argparse-only dispatch.
 
 Each subcommand is imported only when it is asked for, so `find` (and
 `identity`, the free homepage check that lives in `find.py`) never loads
@@ -18,6 +18,7 @@ USAGE = (
     '  identity (--accounts-file PATH | --account DOMAIN) --label L [--fixtures DIR] [--no-icp] '
     '[--icp-recheck] [--icp-cap-usd N]   (free; the ICP pre-check ~$0.0002/account)\n'
     '  contact --picks PATH --label L [--apply] [--cap-usd N]\n'
+    '  presence --needed PATH --label L [--cap-usd N] [--fixtures DIR] [--today YYYY-MM-DD]\n'
     '  run     (--accounts N | --account DOMAIN) [--apply] [--label TEXT] [--cap-usd FLOAT] '
     '[--demand PATH] [--fixtures DIR] [--no-report] [--no-llm]'
 )
@@ -50,6 +51,9 @@ def main(argv: list[str] | None = None) -> int:
         return find.identity_main(rest)
     if command == 'contact':
         return _contact(rest)
+    if command == 'presence':
+        from . import presence
+        return presence.main(rest)
     print(USAGE, file=sys.stderr)
     return 2
 

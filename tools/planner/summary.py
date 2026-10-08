@@ -310,22 +310,27 @@ def picks_by_campaign(picks_docs: list[dict], shares: dict) -> tuple[list[dict],
     for p in picks:
         key = _pick_key(p, shares)
         level = str(p.get('level') or p.get('target_level') or '').strip().upper() or None
-        g = groups.setdefault(key, {'key': key, 'level': level, 'picks': 0})
+        g = groups.setdefault(key, {'key': key, 'level': level, 'picks': 0,
+                                    'channel': p.get('channel') or 'Email'})
         g['picks'] += 1
     for row in shares.values():
-        groups.setdefault(row['name'], {'key': row['name'], 'level': row['level'] or None, 'picks': 0})
+        groups.setdefault(row['name'], {'key': row['name'], 'level': row['level'] or None,
+                                        'picks': 0, 'channel': row.get('channel') or 'Email'})
+    # Share % applies within each channel (2026-10-08), so "% of level" is
+    # of that level on that channel.
     per_level = Counter()
     for g in groups.values():
-        per_level[g['level']] += g['picks']
+        per_level[(g['channel'], g['level'])] += g['picks']
     rows = []
     for g in groups.values():
         row = shares.get(g['key']) if g['key'] != NO_CAMPAIGN else None
-        total = per_level[g['level']]
+        total = per_level[(g['channel'], g['level'])]
         rows.append({
             'key': g['key'],
             'name': row['name'] if row else g['key'],
             'status': row['status'] if row else None,
             'level': g['level'],
+            'channel': g['channel'],
             'picks': g['picks'],
             'pct_of_level': int(round(g['picks'] * 100 / total)) if total else 0,
             'share': row['share'] if row else None,
@@ -333,6 +338,18 @@ def picks_by_campaign(picks_docs: list[dict], shares: dict) -> tuple[list[dict],
     rows.sort(key=lambda r: (r['key'] == NO_CAMPAIGN, -_level_rank(r['level']),
                              -(r['share'] if r['share'] is not None else -1), r['name']))
     return rows, still
+
+
+def picks_by_channel(picks_docs: list[dict]) -> dict[str, int]:
+    """Picks per channel (Luka, 2026-10-08: email and LinkedIn in parallel,
+    split by the daily totals); both channels always listed."""
+    out = {'Email': 0, 'LinkedIn': 0}
+    for doc in picks_docs:
+        for p in doc.get('picks') or []:
+            if isinstance(p, dict):
+                ch = p.get('channel') or 'Email'
+                out[ch] = out.get(ch, 0) + 1
+    return out
 
 
 # Luka, 2026-10-06: "whenever we run the batches i want an update in tables
@@ -458,14 +475,18 @@ def share_check(plan_docs: list[dict], shares: dict) -> tuple[list[dict], list[s
         if row['name'] in seen:
             continue
         seen.add(row['name'])
-        rows.append({'name': row['name'], 'level': row['level'],
-                     'label': campaign_label(row['name'], row['level']), 'share': row['share'],
+        channel = row.get('channel') or 'Email'
+        label = campaign_label(row['name'], row['level'])
+        rows.append({'name': row['name'], 'level': row['level'], 'channel': channel,
+                     'label': f'{label} · LinkedIn' if channel == 'LinkedIn' else label,
+                     'share': row['share'],
                      'allotted': quota[row['name']], 'final': landed[row['name']]})
+    # Share % applies within each channel (2026-10-08).
     per_level = Counter()
     for r in rows:
-        per_level[r['level']] += r['final']
+        per_level[(r['channel'], r['level'])] += r['final']
     for r in rows:
-        total = per_level[r['level']]
+        total = per_level[(r['channel'], r['level'])]
         r['final_pct'] = int(round(r['final'] * 100 / total)) if total else 0
     gaps = list(dict.fromkeys(rounding))
     for head in [r['name'] for r in rows if r['allotted']]:
@@ -650,6 +671,7 @@ def build_summary(date: str, label: str, inputs: list[Input], docs: dict, *,
         'banked_by_persona': dict(banked), 'banked_total': sum(banked.values()),
         'banked_label': 'banked' if bank_applied else 'would bank',
         'picks_total': sum(r['picks'] for r in picks_rows), 'still_need_email': still,
+        'picks_by_channel': picks_by_channel(picks_docs),
         'picks_by_campaign': picks_rows,
         'emails': dict(emails),
         'pushed': sum(n for n, _ in push),
@@ -688,13 +710,17 @@ def render(s: dict) -> str:
         people += ': ' + ' · '.join(f'{p} {n}' for p, n in personas)
     lines.append(people)
     lines.append(f"Picks: {s['picks_total']} ({s['still_need_email']} still need an email)")
+    by_channel = s.get('picks_by_channel') or {}
+    lines.append(f"Picks by channel: Email {by_channel.get('Email', 0)} · "
+                 f"LinkedIn {by_channel.get('LinkedIn', 0)}")
     for r in s['picks_by_campaign']:
         if r['key'] == NO_CAMPAIGN:
             continue
         level = r['level'] or '?'
+        of = f'LinkedIn {level}' if r.get('channel') == 'LinkedIn' else level
         share = f"share {r['share']}%" if r['share'] is not None else 'share n/a'
         held = ' (Planning, held)' if r['status'] == STATUS_PLANNING else ''
-        lines.append(f"  {level} {r['name']}: {r['picks']} picks = {r['pct_of_level']}% of {level}"
+        lines.append(f"  {level} {r['name']}: {r['picks']} picks = {r['pct_of_level']}% of {of}"
                      f" · {share}{held}")
     no_campaign = sum(r['picks'] for r in s['picks_by_campaign'] if r['key'] == NO_CAMPAIGN)
     if no_campaign:

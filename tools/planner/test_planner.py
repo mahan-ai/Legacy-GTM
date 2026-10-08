@@ -11,7 +11,8 @@ two things, in order:
      allocator), `test_chain` (the Fallback chain walk, facts, facts-needed,
      person_vars), `test_accounts_fill` (accounts/fill), `test_route_run`
      (route/research/run/CLI over `fixtures/allocation_oct_2026/`),
-     `test_loop` (the daily batch driver) — each is its own process-free
+     `test_loop` (the daily batch driver), `test_channels` (email and
+     LinkedIn in parallel, 2026-10-08) — each is its own process-free
      `main()` / `run_all()`, called here so one command proves the whole
      package green and one failing suite still reports its own failures by
      name.
@@ -42,6 +43,7 @@ from . import run, sheet
 from . import test_accounts_fill as _taf
 from . import test_allocate as _tal
 from . import test_chain as _tch
+from . import test_channels as _tcn
 from . import test_loop as _tl
 from . import test_route_run as _trr
 from . import test_sheet_writeback as _tsw
@@ -193,6 +195,7 @@ def main() -> int:
     rc_fill = _run_sibling('test_accounts_fill (accounts/fill)', _taf)
     rc_route = _run_sibling('test_route_run (route/run/CLI)', _trr)
     rc_loop = _run_sibling('test_loop (daily driver)', _tl)
+    rc_chan = _run_sibling('test_channels (email + LinkedIn split)', _tcn)
 
     print("=== test_planner: canonical fixtures -> route/research ===")
     for test in TESTS:
@@ -203,14 +206,14 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             FAILURES.append(f"{test.__name__} raised {type(e).__name__}: {e}")
 
-    if FAILURES or rc_sheet or rc_alloc or rc_chain or rc_fill or rc_route or rc_loop:
+    if FAILURES or rc_sheet or rc_alloc or rc_chain or rc_fill or rc_route or rc_loop or rc_chan:
         print(f"\n{len(FAILURES)} FAILURE(S) surfaced directly in test_planner.py:")
         for f in FAILURES:
             print(f"- {f}")
         return 1
 
-    print(f"\nOK — test_sheet_writeback, test_allocate, test_chain, test_accounts_fill, test_route_run, test_loop "
-          f"all green, plus {len(TESTS)} canonical-fixture route/research check(s)")
+    print(f"\nOK — test_sheet_writeback, test_allocate, test_chain, test_accounts_fill, test_route_run, test_loop, "
+          f"test_channels all green, plus {len(TESTS)} canonical-fixture route/research check(s)")
     return 0
 
 

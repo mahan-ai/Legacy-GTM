@@ -374,6 +374,8 @@ def _route_assigned(pick: models.PersonPick, by_row: dict[int, models.CampaignRo
     prefix = f'row {row.row} {row.name}'
     if row.channel != pick.channel:
         return None, 'route:channel_mismatch', f'{prefix} channel={pick.channel}'
+    if row.channel == models.LINKEDIN and pick.level not in models.LINKEDIN_LEVELS:
+        return None, 'route:linkedin_level', f'{prefix}: {pick.level}; LinkedIn takes L4/L3 only'
     if row.name_mismatch:
         return None, 'route:row_name_mismatch', f'{prefix}: {row.name_mismatch}'
     applies, failed = _sub_niche_applies(row, pick.sub_niches)
@@ -446,6 +448,11 @@ def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
                 stage.flag(pick, 'route:no_e_row',
                            detail=f'row {row.row} {row.name}: no {lane} row on the month tab; '
                                   f'write-back stops writeback:no_lane_row for its E')
+            continue
+        if pick.channel == models.LINKEDIN and pick.level not in models.LINKEDIN_LEVELS:
+            # Luka, 2026-10-08: LinkedIn is L4/L3 only, whatever a row says.
+            stage.stop(pick, 'route:linkedin_level',
+                       detail=f'{pick.level}; LinkedIn takes L4/L3 only')
             continue
         key = slice_key(pick)
 

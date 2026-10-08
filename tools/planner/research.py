@@ -39,7 +39,21 @@ def _person_list_entry(pick: models.PersonPick, hook_status: str) -> dict:
         'lane': _LANE_LABEL.get(pick.lane, pick.lane),
         'hook_status': hook_status,
         'target_level': pick.level,
+        # 2026-10-08: which channel the hook is for; `hookable` keeps a
+        # LinkedIn pick even with no email (message 1 is the hook).
+        'channel': pick.channel,
+        'linkedin': pick.linkedin or '',
     }
+
+
+def hookable(entries: list[dict]) -> list[dict]:
+    """The research entries a hook can ever reach: an email on file, or a
+    LinkedIn pick (its first message carries `{{outreach_hook}}`, no email
+    needed). The batch workflow's hook step reads this list (its Prep
+    step 3, `python3 -m tools.planner hookable`); until 2026-10-08 it kept
+    email only, so a LinkedIn pick never got a hook."""
+    return [e for e in entries if isinstance(e, dict) and (
+        str(e.get('email') or '').strip() or e.get('channel') == models.LINKEDIN)]
 
 
 def research_list(routed: list[models.Routed], stage) -> tuple[list[dict], list[dict]]:
@@ -55,7 +69,9 @@ def research_list(routed: list[models.Routed], stage) -> tuple[list[dict], list[
     `person_list` entries are exactly the `person_list` source shape
     `tools.research.intake.parse_source` reads:
     `{'record_id','name','email','company','domain','title','city','lane',
-    'hook_status','target_level'}`, so the file can be handed straight to
+    'hook_status','target_level'}` plus `channel` and `linkedin`
+    (2026-10-08; the reader ignores keys it does not know), so the file can
+    be handed straight to
     `python3 -m tools.research prepare --from <path> --label <date>-planner`.
     """
     person_list: list[dict] = []

@@ -87,6 +87,32 @@ facts are present and unexpired:
   give no unexpired `listing_category` (not researched, research failed,
   or expired: unknown, never "no listing"); dispatch then holds the pick
   `push:missing_variable` until the facts land.
+
+**2026-10-08, email and LinkedIn in parallel (Luka).** Each day the
+planner splits picks between the channels by the month tab's daily totals:
+LinkedIn takes the batch's LinkedIn-capable people first, up to the
+`LinkedIn total` remaining, and everyone else goes to the email rows. One
+person per level per account still holds across both channels. Why each
+new code exists:
+
+- `fill:left_company` (stop): the presence read found the person's current
+  job at another company; neither channel reaches them at this account.
+  After the contact-history screens, before `fill:lookup_failed`.
+- `fill:linkedin_level` (stop): the person is L2/L1 and the only rows the
+  tab would give them are LinkedIn rows. LinkedIn takes L4 and L3 only,
+  whatever a row's `target_level` says (Luka: "no l2 or l1").
+- `fill:linkedin_presence` (stop): the person's only rows are LinkedIn
+  rows and their presence verdict is not `strong` (none yet, or weak).
+- `route:linkedin_level` (stop): a pick on a LinkedIn row below L3 never
+  routes, the same guard at the last gate before dispatch (a hand-built
+  pick, an old plan). After `route:channel_mismatch`.
+- `fill:presence_needed` (flag): a LinkedIn-capable person with no
+  unexpired presence verdict, listed in `<date>-<label>-presence-needed.json`
+  for `python3 -m tools.finder presence`.
+
+`fill:lookup_failed` now applies to email only: a person whose email
+lookup failed may still go to LinkedIn, and stops `fill:lookup_failed`
+only when LinkedIn does not take them.
 """
 
 PLANNER_STAGES = ('demand', 'accounts', 'fill', 'route', 'research', 'writeback', 'sweep',
@@ -134,7 +160,7 @@ REASONS = {
     'route': frozenset({
         'route:no_live_row', 'route:sub_niche_excluded',
         'route:no_campaign_id', 'route:exhausted_use_cases',
-        'route:channel_mismatch', 'route:row_name_mismatch',
+        'route:channel_mismatch', 'route:row_name_mismatch', 'route:linkedin_level',
         # `route:segment_conflict` and `route:no_e_row` were stops until the
         # 2026-10-05 integration pass: dispatch now takes each pick's one
         # campaign from routing.json's `person_campaign` map, and a lane with
@@ -193,7 +219,8 @@ FLAGS = {
     # flag_unqueued`'s docstring.
     'fill': frozenset({'fill:catch_all_used', 'fill:not_in_queue', 'fill:slice_derived',
                        'fill:persona_from_title', 'fill:persona_from_level',
-                       'fill:needs_contact', 'fill:fell_back', 'fill:facts_pending'}),
+                       'fill:needs_contact', 'fill:fell_back', 'fill:facts_pending',
+                       'fill:presence_needed'}),
     # `route:no_e_row`: the pick routes, but its lane has no row on the
     # month tab, so write-back cannot record its E (`writeback:no_lane_row`).
     'route': frozenset({'route:multi_use_case', 'route:segment_merged', 'route:no_e_row'}),
@@ -212,13 +239,15 @@ FLAGS = {
 
 FILL_PRECEDENCE = (
     'fill:person_suppressed', 'fill:no_persona', 'fill:replied', 'fill:in_sequence',
-    'fill:contacted_recently', 'fill:lookup_failed', 'fill:no_row', 'fill:no_share',
+    'fill:contacted_recently', 'fill:left_company', 'fill:lookup_failed', 'fill:no_row',
+    'fill:linkedin_level', 'fill:linkedin_presence', 'fill:no_share',
     'fill:exhausted_use_cases', 'fill:level_taken', 'fill:catch_all_cap', 'fill:account_cap',
     'fill:no_row_fits', 'fill:held_planning', 'fill:over_daily_total',
 )
 REASONS['fill'] = frozenset(FILL_PRECEDENCE)
 ROUTE_PRECEDENCE = (
-    'route:no_live_row', 'route:channel_mismatch', 'route:row_name_mismatch',
+    'route:no_live_row', 'route:channel_mismatch', 'route:linkedin_level',
+    'route:row_name_mismatch',
     'route:sub_niche_excluded', 'route:no_campaign_id',
     'route:exhausted_use_cases',
 )

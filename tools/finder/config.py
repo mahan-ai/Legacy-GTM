@@ -75,6 +75,25 @@ DEFAULT: dict = {
         'llm_extract': 0.003,
         'llm_persona': 0.00005,
         'llm_icp': 0.0005,
+        # presence (2026-10-08): the profile scraper's $4 per 1k, and the
+        # posts / comments actors' $2 per 1k items (pay per item returned).
+        'presence_profile': 0.004,
+        'presence_post': 0.002,
+        'presence_comment': 0.002,
+    },
+    # `python3 -m tools.finder presence` (presence.py): actor names and the
+    # default soft cap. Field names confirmed by a 3-profile live read,
+    # 2026-10-08 ($0.008): profile `urls`/`profileIds` -> `connectionsCount`,
+    # `currentPosition[].companyName/companyLinkedinUrl`, `originalQuery`;
+    # posts `targetUrls` -> `postedAt.date`, `query.targetUrl`; comments
+    # `profiles` -> `createdAt`, `query.profile`.
+    'presence': {
+        'profile_actor': 'harvestapi~linkedin-profile-scraper',
+        'profile_mode': 'Profile details no email ($4 per 1k)',
+        'posts_actor': 'harvestapi~linkedin-profile-posts',
+        'comments_actor': 'harvestapi~linkedin-profile-comments',
+        'usd_per_run': 0.25,
+        'timeout_s': 600,
     },
     'persona_pulls': {
         'actor': 'harvestapi~linkedin-company-employees',

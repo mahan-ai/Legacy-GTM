@@ -725,9 +725,14 @@ def test_research_list() -> None:
     }])[0].__dict__.keys()) if False else {
         'record_id', 'name', 'email', 'company', 'domain', 'title', 'city',
         'lane', 'hook_status', 'target_level',
+        # 2026-10-08: the channel the hook is for (`research.hookable`).
+        'channel', 'linkedin',
     }
     for entry in person_list:
         check('person_list entry keys', set(entry.keys()), want_keys)
+    # tools.research's reader still takes the entries as they are.
+    parsed = parse_source(person_list)
+    check('person_list still parses', len(parsed), len(person_list))
 
     # Only the blank hook_status yields a stamp; 'draft' is already stamped.
     check('stamps: exactly one (blank hook_status)', len(stamps), 1)

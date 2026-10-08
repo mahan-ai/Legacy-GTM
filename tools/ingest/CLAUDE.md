@@ -858,6 +858,15 @@ superseded design doc) and `decisions.md`'s 2026-09-16 18:16 entry (plus
 its 18:18 amendment); the engine side is
 `context/process/12-linkedin-engine-prd.md`. The load-bearing facts:
 
+- **2026-10-08: the planner now fills LinkedIn for real** (Luka: email and
+  LinkedIn in parallel on different people; `tools/planner/CLAUDE.md`'s
+  2026-10-08 block). Each day it gives the `LinkedIn total` to L4/L3
+  people with a `strong` presence verdict and everyone else to email, so
+  `person_channel` / `channels` now carry `LinkedIn` for those picks and
+  `person_campaign` pins their one LinkedIn row. Nothing in dispatch
+  changed: it already reads both maps. A LinkedIn pick never appears in
+  `contact.json` (no email lookup), and a failed email lookup
+  (`contact_checked_at`) no longer keeps a person off LinkedIn.
 - **Reserved top-level keys in a routing.json.** Beside the existing
   `"people"` (the batch allowlist): `"channels"`
   (`{campaign_id: "Email" | "LinkedIn"}`, `dispatch.CHANNELS_KEY`) says which

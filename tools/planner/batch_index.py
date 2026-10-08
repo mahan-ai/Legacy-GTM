@@ -192,6 +192,7 @@ def _picks_block(plan_doc) -> dict | None:
         return None
     picks = plan_doc['picks']
     by: dict = {}
+    by_channel = {'Email': 0, 'LinkedIn': 0}   # 2026-10-08: email and LinkedIn in parallel
     with_email = 0
     for p in picks:
         if not isinstance(p, dict):
@@ -202,7 +203,9 @@ def _picks_block(plan_doc) -> dict | None:
         level = p.get('level') or 'unknown'
         by.setdefault(lane, {})
         by[lane][level] = by[lane].get(level, 0) + 1
-    return {'total': len(picks), 'by': by, 'with_email': with_email}
+        channel = p.get('channel') or 'Email'
+        by_channel[channel] = by_channel.get(channel, 0) + 1
+    return {'total': len(picks), 'by': by, 'by_channel': by_channel, 'with_email': with_email}
 
 
 def _share_check_block(plan_doc) -> dict | None:
@@ -558,9 +561,10 @@ def selftest() -> list[str]:
         _check('listing_groups: with_days/no_days/none/not_researched over the plan\'s accounts',
                row['listing_groups'] == {'with_days': 1, 'no_days': 0, 'none': 0, 'not_researched': 1},
                failures)
-        _check('picks: total, with_email, by lane/level',
+        _check('picks: total, with_email, by lane/level, by channel',
                row['picks'] == {'total': 2, 'with_email': 1,
-                                 'by': {'sales': {'L4': 1}, 'podcast': {'L3': 1}}}, failures)
+                                 'by': {'sales': {'L4': 1}, 'podcast': {'L3': 1}},
+                                 'by_channel': {'Email': 2, 'LinkedIn': 0}}, failures)
         _check('share_check: per-row share/quota/assigned from allocation.groups',
                row['share_check']['groups'][0]['rows'][0]
                == {'row': 'sales/.../slow-listing', 'status': 'Live', 'share': 50.0, 'quota': 1,

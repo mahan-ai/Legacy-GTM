@@ -324,11 +324,14 @@ def test_full_dry_day() -> None:
             'Accounts searched: 3 (1 found nobody)',
             'People: 5 found, 4 would bank: C-suite 2 · Head of leasing 1 · unlabelled 1',
             'Picks: 7 (2 still need an email)',
+            # 2026-10-08: picks per channel; a LinkedIn row's % is of its
+            # level on LinkedIn (Share % applies within each channel).
+            'Picks by channel: Email 7 · LinkedIn 0',
             '  L4 L4 Exec Email: 3 picks = 75% of L4 · share 60%',
             '  L4 L4 Exec Alt: 1 picks = 25% of L4 · share 40% (Planning, held)',
             '  L3 L3 Leasing Head: 1 picks = 33% of L3 · share 100%',
             '  L3 unknown-id: 1 picks = 33% of L3 · share n/a',
-            '  L2 L2 Mgr LI: 0 picks = 0% of L2 · share n/a',
+            '  L2 L2 Mgr LI: 0 picks = 0% of LinkedIn L2 · share n/a',
             '  no campaign: 1',
             'Emails: 3 found (2 verified, 1 catch-all) · 4 failed (2 not found, 1 invalid, '
             '1 catch-all cap) · 1 error · mystery_code 1',
@@ -1006,12 +1009,34 @@ def test_t1_empty() -> None:
         check_in('t1 empty: message', 'no loop reports', err.getvalue())
 
 
+def test_picks_per_channel() -> None:
+    """2026-10-08, email and LinkedIn in parallel: the summary counts picks
+    per channel, and a row's "% of level" is of that level on its own
+    channel (Share % applies within each channel)."""
+    shares = {
+        'L4 Email': {'name': 'L4 Email', 'status': 'Live', 'share': 100, 'level': 'L4',
+                     'channel': 'Email', 'email_id': 'c-e', 'linkedin_id': ''},
+        'L4 LI': {'name': 'L4 LI', 'status': 'Live', 'share': 100, 'level': 'L4',
+                  'channel': 'LinkedIn', 'email_id': '', 'linkedin_id': 'c-li'},
+    }
+    shares['c-e'], shares['c-li'] = shares['L4 Email'], shares['L4 LI']
+    docs = [{'picks': [{'level': 'L4', 'campaign_ids': ['c-e'], 'channel': 'Email'},
+                       {'level': 'L4', 'campaign_ids': ['c-e'], 'channel': 'Email'},
+                       {'level': 'L4', 'campaign_ids': ['c-li'], 'channel': 'LinkedIn'}]}]
+    check('picks_by_channel', sm.picks_by_channel(docs), {'Email': 2, 'LinkedIn': 1})
+    check('an old plan with no channel counts as Email',
+          sm.picks_by_channel([{'picks': [{'level': 'L4'}]}]), {'Email': 1, 'LinkedIn': 0})
+    rows, _still = sm.picks_by_campaign(docs, shares)
+    check('% of level per channel', {r['name']: (r['channel'], r['pct_of_level']) for r in rows},
+          {'L4 Email': ('Email', 100), 'L4 LI': ('LinkedIn', 100)})
+
+
 def run_all() -> int:
     tests = [test_classify, test_full_dry_day, test_second_run, test_post_ok,
              test_post_not_in_channel, test_post_not_configured, test_no_post_never_calls_slack,
              test_sheet_error, test_applied_dispatch, test_empty_runs_dir, test_no_label_day,
              test_no_label_empty, test_post_needs_label, test_metrics, test_batch_tables,
-             test_pick_shapes,
+             test_pick_shapes, test_picks_per_channel,
              test_t1_buckets, test_t1_summary, test_t1_report_and_rerun, test_t1_slack,
              test_t1_applied, test_t1_what_if_live, test_t1_empty]
     for t in tests:

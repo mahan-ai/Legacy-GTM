@@ -9,9 +9,10 @@ the point:
      record, else `tools.finder.persona.persona_for_title(job_title)`, else
      `target_level` + `role_type`); no persona, no group, no campaign row.
   2. **Screening** (`screen_person`, first match wins): suppressed, no
-     persona, replied, in a live sequence, contacted inside 90 days, a lookup
-     that failed inside 30 days. Cheap per-person facts first, so a bad
-     record never takes a level slot.
+     persona, replied, in a live sequence, contacted inside 90 days, the
+     presence read found them at another company, a lookup that failed
+     inside 30 days (email only, step 7). Cheap per-person facts first, so a
+     bad record never takes a level slot.
   3. **One person per level per account** (the Rules tab value), best first:
      the `personas.json` title priority, then an email already on file
      (cheaper), then record id. The catch-all and account caps apply here.
@@ -30,6 +31,17 @@ the point:
      for was not researched, so its picks keep their heads the same way.
      Either way `facts_needed` names the accounts whose chains need
      listing research.
+  7. **Email and LinkedIn in parallel, on different people** (Luka,
+     2026-10-08). Inside each account and level, LinkedIn goes first: the
+     best LinkedIn-capable person takes the slot on LinkedIn while the
+     day's `LinkedIn total` has room; the others go to email. One person
+     per level per account holds across both channels, and each channel's
+     Share % splits only its own rows. LinkedIn-capable = L4/L3, a
+     LinkedIn URL, a LinkedIn row that fits, and an unexpired `strong`
+     presence verdict (`--facts`, person fact `linkedin_presence`). A
+     failed email lookup (`fill:lookup_failed`) closes email only. A
+     LinkedIn-capable person with no verdict yet goes to email (when they
+     can) and is listed in `presence_needed` for `tools.finder presence`.
 
 Old lane tags (`slice`, `outreach_track`) are never read to choose a
 campaign; the slice on a pick is written from the row it got.
@@ -52,8 +64,9 @@ from tools.ingest.enrich import FUNCTION as ROLE_FUNCTION
 from . import allocate, reasons
 from .models import (
     BENCH_MAX_AGE_DAYS, CATCH_ALL_PER_ACCOUNT, L3_FALLBACK_NAME, L3_FIRST_NAME, LINKEDIN,
-    LOOKUP_RETRY_DAYS, PERSONA_LEVEL, PERSONAS, RECONTACT_DAYS, SENDABLE_VERIFICATION, Fact,
-    PersonPick, active_from, persona_from_level_role,
+    LINKEDIN_ACCOUNT_CAP, LOOKUP_RETRY_DAYS, PERSONA_LEVEL, PERSONAS, PRESENCE_FACT,
+    PRESENCE_LEFT, PRESENCE_NEEDED_FACTOR, PRESENCE_STRONG, PRESENCE_VERDICTS, RECONTACT_DAYS,
+    SENDABLE_VERIFICATION, Fact, PersonPick, active_from, persona_from_level_role,
 )
 
 PERSONA_SOURCES = ('record', 'title', 'level_role', 'none')
@@ -67,6 +80,19 @@ UNRANKED = 10_000             # title_rank when the rank function raises
 
 PersonaFn = Callable[[str], tuple[str | None, str]]
 RankFn = Callable[[str, str], int]          # (persona, job_title) -> rank
+EMAIL = allocate.EMAIL
+
+
+def presence_of(facts, record_id: str) -> tuple[str | None, str | None]:
+    """`(verdict, expires_at)` of the person's unexpired `linkedin_presence`
+    fact in a `facts.FactsIndex` (an expired fact never reaches it), or
+    `(None, None)`: no `--facts`, never checked, or a value that is not one
+    of `PRESENCE_VERDICTS` (never guessed)."""
+    fact = ((getattr(facts, 'person', None) or {}).get(record_id) or {}).get(PRESENCE_FACT)
+    if fact is None:
+        return None, None
+    verdict = (fact.value or '').strip().lower()
+    return (verdict, fact.expires_at) if verdict in PRESENCE_VERDICTS else (None, None)
 
 
 # ------------------------------------------------------------ persona inputs
@@ -205,8 +231,11 @@ class Screened:
 
 
 def _screen_stop(person: dict, rid: str, enrollments, active_ids: set[str], today: date,
-                 persona: str | None, persona_detail: str) -> tuple[str | None, str]:
-    """The first six `FILL_PRECEDENCE` codes, in order."""
+                 persona: str | None, persona_detail: str,
+                 presence: str | None = None) -> tuple[str | None, str]:
+    """The first seven `FILL_PRECEDENCE` codes, in order. `presence` is the
+    person's presence verdict: `left` (the profile read found their current
+    job at another company) stops them on both channels."""
     status = Attio.value(person, 'contact_status')
     if Attio.value(person, 'do_not_contact') is True:
         return 'fill:person_suppressed', 'do_not_contact'
@@ -221,6 +250,8 @@ def _screen_stop(person: dict, rid: str, enrollments, active_ids: set[str], toda
     contacted = last_contacted(person, rid, enrollments)
     if contacted is not None and (today - contacted).days < RECONTACT_DAYS:
         return 'fill:contacted_recently', contacted.isoformat()
+    if presence == PRESENCE_LEFT:
+        return 'fill:left_company', 'linkedin_presence=left: current job is at another company'
     checked = account_state.as_date(Attio.value(person, 'contact_checked_at'))
     if (checked is not None and (today - checked).days < LOOKUP_RETRY_DAYS
             and not _sendable_on_file(person)):
@@ -229,14 +260,15 @@ def _screen_stop(person: dict, rid: str, enrollments, active_ids: set[str], toda
 
 
 def screen_person(person: dict, enrollments, active_ids: set[str], *, today: date,
-                  persona_fn) -> Screened:
+                  persona_fn, presence: str | None = None) -> Screened:
     """Who in the bank may be picked at all. The persona is resolved for
     everyone (so the report can count how each was derived); the level is
-    the persona's, never the record's `target_level`."""
+    the persona's, never the record's `target_level`. `fill:lookup_failed`
+    closes email only: `fill` may still send such a person to LinkedIn."""
     rid = Attio.record_id(person)
     persona, source, persona_detail = resolve_persona(person, persona_fn)
     stop, detail = _screen_stop(person, rid, enrollments, active_ids, today,
-                                persona, persona_detail)
+                                persona, persona_detail, presence)
     level = PERSONA_LEVEL.get(persona) if persona else None
     return Screened(rid, persona, source, level, stop, detail)
 
@@ -320,15 +352,48 @@ class FillResult:
     # [{account_id, domain, names}]: accounts whose head allotments' chains
     # need listing facts (R3), in batch order — the facts-needed file.
     facts_needed: list[dict] = field(default_factory=list)
+    # LinkedIn-capable people with no unexpired presence verdict, in the
+    # order LinkedIn would take them, capped (2026-10-08): the input of
+    # `python3 -m tools.finder presence`.
+    presence_needed: list[dict] = field(default_factory=list)
 
 
 @dataclass
 class _Entry:
-    """Everything fill needs to turn an allocated candidate into a pick."""
+    """Everything fill needs to turn an allocated candidate into a pick.
+    `email_rows` / `linkedin_rows` are the rows each channel may give the
+    person (LinkedIn only with a `strong` verdict while the channel is
+    open); `lookup_failed` is the screen's detail when the email lookup
+    failed (email is closed to them, LinkedIn is not)."""
     person: dict
     account: object
     screened: Screened
     cand: allocate.Candidate
+    email_rows: tuple = ()
+    linkedin_rows: tuple = ()
+    presence: str | None = None
+    presence_expires: str | None = None
+    lookup_failed: str | None = None
+
+
+@dataclass
+class _LinkedIn:
+    """The batch's LinkedIn state while fill walks the accounts: the day's
+    `LinkedIn total` remaining, what is still open of it, and the split
+    report's counts."""
+    remaining: int
+    left: int
+    counts: dict = field(default_factory=lambda: {
+        'linkedin_rows_fit': 0, 'capable': 0, 'lookup_failed_capable': 0,
+        'presence': {'strong': 0, 'weak': 0, 'left': 0, 'none': 0}})
+    # [(record id, presence-needed entry, verdict or None)] for everyone a
+    # LinkedIn row fits, in the order LinkedIn walks them: the
+    # presence-needed file is cut from it after the last account.
+    seen: list = field(default_factory=list)
+
+    @property
+    def open(self) -> bool:
+        return self.remaining > 0
 
 
 def _first_email(person: dict) -> str:
@@ -350,19 +415,54 @@ def _candidate(person: dict, account, s: Screened, today: date,
     )
 
 
+def _linkedin_rank(cand: allocate.Candidate) -> tuple:
+    """Best first on LinkedIn: the title priority, persona order, record
+    id. `rank_key`'s email-on-file tie-break is an email cost and plays no
+    part on LinkedIn."""
+    return (cand.rank_key[0], cand.rank_key[2], cand.record_id)
+
+
+def _no_channel_stop(cand: allocate.Candidate, rows, e_stop: str | None, e_detail: str,
+                     lookup_failed: str | None, li_fit: tuple, linkedin: _LinkedIn,
+                     presence: str | None) -> tuple[str, str]:
+    """Why a screened person can go to neither channel. A failed lookup
+    stays `fill:lookup_failed`; a person with only LinkedIn rows stops on
+    the LinkedIn total or their presence; an L2/L1 whom only the L4/L3
+    guard keeps off a LinkedIn row stops `fill:linkedin_level`; anyone else
+    keeps the email rows' own reason."""
+    if lookup_failed is not None:
+        return 'fill:lookup_failed', lookup_failed
+    if li_fit:
+        if not linkedin.open:
+            return 'fill:over_daily_total', f'{LINKEDIN}: remaining 0 (no email row fits)'
+        return 'fill:linkedin_presence', (
+            f'linkedin_presence={presence or "none"} (needs {PRESENCE_STRONG}); no email row fits')
+    blocked = allocate.linkedin_level_rows(cand, rows)
+    if e_stop == 'fill:no_row' and blocked:
+        return 'fill:linkedin_level', (f'{cand.level}: LinkedIn row(s) '
+                                       f'{",".join(map(str, blocked))} take L4/L3 only')
+    return e_stop, e_detail
+
+
 def _arrive_and_screen(account, stage, *, today, rows, rank_fn, persona_fn,
-                       persona_counts, entries, l3_names) -> dict[str, list[allocate.Candidate]]:
+                       persona_counts, entries, l3_names, facts,
+                       linkedin: _LinkedIn) -> dict[str, list[allocate.Candidate]]:
     """Arrive the account's people, stop the unpickable, and return the rest
-    grouped by level. Also records the account's `l3_first_name` in
-    `l3_names` (every banked head, screened or not)."""
+    grouped by level, each entry carrying the rows each channel may give
+    them. Also records the account's `l3_first_name` in `l3_names` (every
+    banked head, screened or not), and everyone a LinkedIn row fits, with
+    their verdict, in `linkedin.seen` (the presence-needed file's source)."""
     people = sorted(account.people, key=Attio.record_id)
     stage.arrive(people)
     active_ids = set(account.view.active_person_ids)
     by_level: dict[str, list[allocate.Candidate]] = {}
     heads: list[tuple[dict, str]] = []
+    seen: list[tuple] = []
     for person in people:
+        rid = Attio.record_id(person)
+        presence, presence_expires = presence_of(facts, rid)
         s = screen_person(person, account.enrollments, active_ids, today=today,
-                          persona_fn=persona_fn)
+                          persona_fn=persona_fn, presence=presence)
         if s.persona in L3_NAME_PERSONAS:
             heads.append((person, s.persona))
         persona_counts[s.persona_source] += 1
@@ -370,34 +470,108 @@ def _arrive_and_screen(account, stage, *, today, rows, rank_fn, persona_fn,
             stage.flag(s.record_id, 'fill:persona_from_title', s.persona)
         elif s.persona_source == 'level_role':
             stage.flag(s.record_id, 'fill:persona_from_level', s.persona)
-        if s.stop:
+        if s.stop == 'fill:left_company':
+            linkedin.counts['presence']['left'] += 1
+        # A failed email lookup closes email only (Luka, 2026-10-08).
+        lookup_failed = s.detail if s.stop == 'fill:lookup_failed' and linkedin.open else None
+        if s.stop and lookup_failed is None:
             stage.stop(s.record_id, s.stop, s.detail)
             continue
         cand = _candidate(person, account, s, today, rank_fn)
-        elig, stop, detail = allocate.eligible_rows(cand, rows)
-        if stop:
+        li_fit = allocate.eligible_rows(cand, rows, channel=LINKEDIN)[0]
+        if lookup_failed is None:
+            email_rows, e_stop, e_detail = allocate.eligible_rows(cand, rows, channel=EMAIL)
+        else:
+            email_rows, e_stop, e_detail = (), None, ''
+        strong = presence == PRESENCE_STRONG
+        linkedin_rows = li_fit if (li_fit and strong and linkedin.open) else ()
+        if li_fit and linkedin.open:
+            linkedin.counts['linkedin_rows_fit'] += 1
+            linkedin.counts['presence'][presence or 'none'] += 1
+            seen.append((cand, person, presence))
+        if not email_rows and not linkedin_rows:
+            stop, detail = _no_channel_stop(cand, rows, e_stop, e_detail, lookup_failed,
+                                            li_fit, linkedin, presence)
             stage.stop(s.record_id, stop, detail)
             continue
-        cand = replace(cand, row_ids=tuple(r.row for r in elig))
-        entries[s.record_id] = _Entry(person, account, s, cand)
+        if linkedin_rows:
+            linkedin.counts['capable'] += 1
+            linkedin.counts['lookup_failed_capable'] += 1 if lookup_failed is not None else 0
+        entries[s.record_id] = _Entry(person, account, s, cand, tuple(email_rows),
+                                      tuple(linkedin_rows), presence, presence_expires,
+                                      lookup_failed)
         by_level.setdefault(s.level, []).append(cand)
     l3_names[account.record_id] = l3_first_name(heads, rank_fn)
+    # The order LinkedIn walks this account: L4 then L3, best title first.
+    seen.sort(key=lambda t: (LEVELS_BEST_FIRST.index(t[0].level), _linkedin_rank(t[0])))
+    linkedin.seen += [(cand.record_id, _presence_entry(cand, person, account), presence)
+                      for cand, person, presence in seen]
     return by_level
 
 
-def _choose_per_level(account, by_level, stage, *, today, max_per_level,
-                      entries) -> list[allocate.Candidate]:
-    """At most `max_per_level` per level, best first, under the account's
-    catch-all and total caps. The next-best takes a slot a capped person
-    could not."""
+def _presence_entry(cand: allocate.Candidate, person: dict, account) -> dict:
+    """One row of the presence-needed file: who to read, and the account
+    the read must find them still working at."""
+    company = account.company or {}
+    return {'record_id': cand.record_id, 'account_id': account.record_id,
+            'name': Attio.value(person, 'name'), 'linkedin': Attio.value(person, 'linkedin'),
+            'level': cand.level, 'persona': cand.persona,
+            'job_title': Attio.value(person, 'job_title'),
+            'company_name': Attio.value(company, 'name') or account.name,
+            'company_domain': account.domain,
+            'company_linkedin': Attio.value(company, 'linkedin')}
+
+
+def _choose_per_level(account, by_level, stage, *, today, max_per_level, entries,
+                      linkedin: _LinkedIn) -> list[tuple[allocate.Candidate, str]]:
+    """At most `max_per_level` per level across both channels, under the
+    account's catch-all and total caps; `(candidate, channel)` for each
+    chosen. In each level LinkedIn goes first (2026-10-08): the best
+    LinkedIn-capable people take the level's slots on LinkedIn while the
+    day's LinkedIn total has room (at most `LINKEDIN_ACCOUNT_CAP` an
+    account), then the rest are taken best first for email exactly as
+    before. The next-best takes a slot a capped person could not; a person
+    only LinkedIn could take, and did not, stops with the reason why."""
     account_total = len(account.view.active_person_ids)
     catch_all_used = 0
-    selected: list[allocate.Candidate] = []
+    linkedin_here = 0
+    selected: list[tuple[allocate.Candidate, str]] = []
     for level in LEVELS_BEST_FIRST:
         taken = 0
-        for cand in sorted(by_level.get(level, []), key=lambda c: c.rank_key):
+        on_linkedin: set[str] = set()
+        cands = by_level.get(level, [])
+        for cand in sorted((c for c in cands if entries[c.record_id].linkedin_rows),
+                           key=_linkedin_rank):
+            if (taken >= max_per_level or linkedin.left <= 0
+                    or linkedin_here >= LINKEDIN_ACCOUNT_CAP
+                    or account_total >= account_state.ACCOUNT_CAP):
+                break
+            taken += 1
+            account_total += 1
+            linkedin_here += 1
+            linkedin.left -= 1
+            on_linkedin.add(cand.record_id)
+            selected.append((cand, LINKEDIN))
+        for cand in sorted(cands, key=lambda c: c.rank_key):
             rid = cand.record_id
-            catch_all = _on_file_catch_all(entries[rid].person, today)
+            if rid in on_linkedin:
+                continue
+            entry = entries[rid]
+            if not entry.email_rows:
+                # Only LinkedIn could take them, and it did not.
+                if entry.lookup_failed is not None:
+                    stage.stop(rid, 'fill:lookup_failed', entry.lookup_failed)
+                elif taken >= max_per_level:
+                    stage.stop(rid, 'fill:level_taken', f'{level}: max {max_per_level} per account')
+                elif linkedin.left <= 0:
+                    stage.stop(rid, 'fill:over_daily_total',
+                               f'{LINKEDIN}: remaining {linkedin.remaining}')
+                else:
+                    stage.stop(rid, 'fill:account_cap',
+                               f'{LINKEDIN}: max {LINKEDIN_ACCOUNT_CAP} per account'
+                               if linkedin_here >= LINKEDIN_ACCOUNT_CAP else '')
+                continue
+            catch_all = _on_file_catch_all(entry.person, today)
             if taken >= max_per_level:
                 stage.stop(rid, 'fill:level_taken', f'{level}: max {max_per_level} per account')
             elif catch_all and catch_all_used >= CATCH_ALL_PER_ACCOUNT:
@@ -408,7 +582,7 @@ def _choose_per_level(account, by_level, stage, *, today, max_per_level,
                 taken += 1
                 account_total += 1
                 catch_all_used += 1 if catch_all else 0
-                selected.append(cand)
+                selected.append((cand, EMAIL))
     return selected
 
 
@@ -440,6 +614,8 @@ def _pick(entry: _Entry, a: allocate.Assignment, stage, today: date) -> PersonPi
         persona_source=s.persona_source, company_domain=account.domain,
         job_title=Attio.value(person, 'job_title'),
         head_row=(a.head or row).row, vars=dict(a.vars), vars_expire=a.vars_expire,
+        presence=entry.presence if row.channel == LINKEDIN else None,
+        presence_expires=entry.presence_expires if row.channel == LINKEDIN else None,
     )
 
 
@@ -448,6 +624,8 @@ def _reverify(picks: list[PersonPick], today: date) -> list[dict]:
     trust: the contact step re-checks them (old reverify shape)."""
     out = []
     for p in picks:
+        if p.channel == LINKEDIN:   # no email is sent to a LinkedIn pick
+            continue
         if not p.email or p.verification not in SENDABLE_VERIFICATION:
             continue
         if p.verified_on is not None and (today - p.verified_on).days <= BENCH_MAX_AGE_DAYS:
@@ -466,18 +644,34 @@ def fill(accounts: list, stage, *, today: date, rows: list, max_per_level: int,
     at once. `persona_fn=None` means the level + role fallback only;
     `rank_fn=None` means no title ranking. `facts` is a
     `facts.FactsIndex` (`plan --facts`), or None: no walk, every pick keeps
-    its chain head."""
+    its chain head, and nobody has a presence verdict (so nobody goes to
+    LinkedIn).
+
+    The LinkedIn remaining (`remaining['LinkedIn']`) is taken best first
+    over the batch's accounts in order (`_choose_per_level`); each chosen
+    person is then allocated over their channel's rows only, so Share %
+    splits each channel on its own. With the LinkedIn total at 0 nothing
+    here differs from the email-only plan."""
     assert reasons.FILL_PRECEDENCE[0] == 'fill:person_suppressed'  # lockstep with reasons.py
     persona_counts = {k: 0 for k in PERSONA_SOURCES}
     entries: dict[str, _Entry] = {}
     l3_names: dict[str, str] = {}
-    selected: list[allocate.Candidate] = []
+    li_remaining = max(0, int(remaining.get(LINKEDIN, 0) or 0))
+    linkedin = _LinkedIn(remaining=li_remaining, left=li_remaining)
+    chosen: list[tuple[allocate.Candidate, str]] = []
     for account in accounts:
         by_level = _arrive_and_screen(account, stage, today=today, rows=rows, rank_fn=rank_fn,
                                       persona_fn=persona_fn, persona_counts=persona_counts,
-                                      entries=entries, l3_names=l3_names)
-        selected += _choose_per_level(account, by_level, stage, today=today,
-                                      max_per_level=max_per_level, entries=entries)
+                                      entries=entries, l3_names=l3_names, facts=facts,
+                                      linkedin=linkedin)
+        chosen += _choose_per_level(account, by_level, stage, today=today,
+                                    max_per_level=max_per_level, entries=entries,
+                                    linkedin=linkedin)
+    # Each chosen person is allocated over their channel's rows only.
+    selected = [replace(c, row_ids=tuple(r.row for r in (
+        entries[c.record_id].linkedin_rows if ch == LINKEDIN else entries[c.record_id].email_rows)))
+        for c, ch in chosen]
+    presence_needed = _presence_needed(linkedin, stage)
 
     # The walk sees each account's unexpired facts plus its l3_first_name,
     # which is computed, so never missing.
@@ -506,11 +700,42 @@ def fill(accounts: list, stage, *, today: date, rows: list, max_per_level: int,
         stage.pass_on(a.candidate.record_id)
         picks.append(_pick(entries[a.candidate.record_id], a, stage, today))
 
-    allocation = {'groups': alloc.groups, 'channels': alloc.channels, 'walk': alloc.walk}
+    allocation = {'groups': alloc.groups, 'channels': alloc.channels, 'walk': alloc.walk,
+                  'channel_split': _channel_split(linkedin, chosen, picks, presence_needed)}
     if facts is not None:
         allocation['l3_first_name'] = dict(sorted(l3_names.items()))
     facts_needed = [{'account_id': acc.record_id, 'domain': acc.domain,
                      'names': alloc.facts_needed[acc.record_id]}
                     for acc in accounts if acc.record_id in alloc.facts_needed]
     return FillResult(picks=picks, reverify=_reverify(picks, today), allocation=allocation,
-                      persona_counts=persona_counts, facts_needed=facts_needed)
+                      persona_counts=persona_counts, facts_needed=facts_needed,
+                      presence_needed=presence_needed)
+
+
+def _presence_needed(linkedin: _LinkedIn, stage) -> list[dict]:
+    """The people a LinkedIn row fits whose presence is not known yet, in
+    the order LinkedIn walks them, capped at `PRESENCE_NEEDED_FACTOR` x the
+    LinkedIn remaining less the `strong` verdicts already in hand: enough
+    to fill the day after some come back weak or left, never the whole
+    bank. Each listed person is flagged `fill:presence_needed`."""
+    strong = sum(1 for _rid, _e, verdict in linkedin.seen if verdict == PRESENCE_STRONG)
+    cap = max(0, PRESENCE_NEEDED_FACTOR * linkedin.remaining - strong)
+    out = [entry for _rid, entry, verdict in linkedin.seen if verdict is None][:cap]
+    for entry in out:
+        stage.flag(entry['record_id'], 'fill:presence_needed',
+                   f"{entry['level']} {entry['persona']}: no unexpired linkedin_presence")
+    return out
+
+
+def _channel_split(linkedin: _LinkedIn, chosen, picks: list[PersonPick],
+                   presence_needed: list[dict]) -> dict:
+    """The plan report's per-channel line (2026-10-08): what the LinkedIn
+    total allowed, who could go, who was chosen and picked per channel."""
+    by = {EMAIL: 0, LINKEDIN: 0}
+    for p in picks:
+        by[p.channel] = by.get(p.channel, 0) + 1
+    chose = {EMAIL: 0, LINKEDIN: 0}
+    for _c, ch in chosen:
+        chose[ch] += 1
+    return {'linkedin_remaining': linkedin.remaining, **linkedin.counts,
+            'chosen': chose, 'picks': by, 'presence_needed': len(presence_needed)}

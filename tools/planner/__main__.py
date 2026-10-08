@@ -8,6 +8,7 @@ CLI for tools/planner.
             [--force] [--date YYYY-MM-DD] [--label writeback] [--fixtures DIR] [--no-report]
     python3 -m tools.planner loop [--apply] [--max-batches 20] [--label L]
             [--date YYYY-MM-DD] [--fixtures DIR] [--no-report] [--cohort PATH]
+    python3 -m tools.planner hookable <research.json> --out PATH
 
 `--cohort PATH` (Luka, 2026-09-15 evening — "I only care about the 25
 accounts, I don't want other test data in there"): the accounts stage picks
@@ -215,6 +216,11 @@ def cmd_plan(args) -> int:
     for key in ('plan', 'routing', 'research', 'refill', 'contact'):
         print(f"{key}: {artifacts.get(key)}")
     print(f"facts-needed: {artifacts.get('facts_needed')}")
+    print(f"presence-needed: {artifacts.get('presence_needed')} "
+          f"({(report.get('report') or {}).get('presence_needed', 0)} to read)")
+    by_channel = (report.get('report') or {}).get('picks_by_channel')
+    if by_channel:
+        print('picks by channel: ' + ', '.join(f'{ch} {n}' for ch, n in by_channel.items()))
     split = (report.get('report') or {}).get('size_split')
     if split:
         targets, got = split.get('targets') or {}, split.get('picked') or {}
@@ -333,7 +339,35 @@ def build_parser() -> argparse.ArgumentParser:
     p_loop.add_argument('--cohort', default=None)
     p_loop.set_defaults(func=cmd_loop)
 
+    # 2026-10-08: the batch workflow's hook input — the research entries
+    # with an email OR on LinkedIn (`research.hookable`). Local files only.
+    p_hook = sub.add_parser('hookable')
+    p_hook.add_argument('research', help="a plan's research.json")
+    p_hook.add_argument('--out', required=True)
+    p_hook.set_defaults(func=cmd_hookable)
+
     return parser
+
+
+def cmd_hookable(args) -> int:
+    """Write the research entries a hook can reach (an email on file, or a
+    LinkedIn pick) to `--out`, and print the count per channel."""
+    from .research import hookable
+    with open(args.research) as f:
+        entries = json.load(f)
+    if not isinstance(entries, list):
+        print(f'{args.research}: not a JSON list of research entries', file=sys.stderr)
+        return 2
+    keep = hookable(entries)
+    with open(args.out, 'w') as f:
+        f.write(json.dumps(keep, indent=1))
+        f.write('\n')
+    by = {}
+    for e in keep:
+        by[e.get('channel') or 'Email'] = by.get(e.get('channel') or 'Email', 0) + 1
+    print(f'hookable: {len(keep)} of {len(entries)} -> {args.out} '
+          + ', '.join(f'{ch} {n}' for ch, n in sorted(by.items())))
+    return 0
 
 
 def main(argv=None) -> int:

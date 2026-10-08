@@ -479,3 +479,38 @@ ICP_FLAGS: dict[str, frozenset[str]] = {
         'icp:not_checked',
     }),
 }
+
+# ------------------------------------------------------------------ presence
+# `python3 -m tools.finder presence` (presence.py, Luka 2026-10-08): one
+# Apify profile read per LinkedIn candidate the planner is about to pick,
+# turned into a verdict (strong / weak / left). One stage, one row per
+# person: a pass means a verdict was written to the facts file; a stop
+# means no verdict (the planner lists the person again next plan).
+PRESENCE_STAGES = ('presence',)
+PRESENCE_REASONS: dict[str, frozenset[str]] = {
+    'presence': frozenset({
+        # the needed row has no record_id: nothing to key a verdict on.
+        'presence:bad_input',
+        # the same record_id twice in the needed file; it arrives once.
+        'presence:duplicate',
+        # the person has no LinkedIn URL on record.
+        'presence:no_url',
+        # the --cap-usd budget refused the read (profile or activity).
+        'presence:budget_exceeded',
+        # an Apify run failed (profile, posts or comments); retried next plan.
+        'presence:actor_failed',
+    }),
+}
+PRESENCE_FLAGS: dict[str, frozenset[str]] = {
+    'presence': frozenset({
+        # an unexpired verdict from an earlier presence run was reused (no
+        # spend); detail = the run's found_at.
+        'presence:cached',
+        # Apify returned no profile for the URL (private, deleted, or
+        # unreadable): verdict weak until it is re-checked in 30 days.
+        'presence:profile_missing',
+        # the profile lists no current position: still at the account cannot
+        # be confirmed, verdict weak.
+        'presence:no_current_position',
+    }),
+}

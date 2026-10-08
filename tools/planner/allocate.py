@@ -42,8 +42,8 @@ from dataclasses import dataclass, field
 from typing import Mapping, Sequence
 
 from .models import (
-    ACCOUNT_FACT_NAMES, LINKEDIN, LISTING_CATEGORY, PERSONAS, STATUS_ARCHIVED, STATUS_LIVE,
-    STATUS_PLANNING, WALK_FACT_NAMES, CampaignRow, Fact,
+    ACCOUNT_FACT_NAMES, LINKEDIN, LINKEDIN_LEVELS, LISTING_CATEGORY, PERSONAS, STATUS_ARCHIVED,
+    STATUS_LIVE, STATUS_PLANNING, WALK_FACT_NAMES, CampaignRow, Fact,
 )
 from .route import _size_matches, _sub_niche_applies
 
@@ -133,15 +133,20 @@ def _department_matches(cand: Candidate, row: CampaignRow) -> bool:
 
 def _channel_matches(cand: Candidate, row: CampaignRow) -> bool:
     """Email reaches anyone (fill finds the address later); a LinkedIn row
-    needs a profile. Any other spelling is a sheet typo and never routes."""
+    needs a profile and an L4/L3 person (Luka, 2026-10-08: "no l2 or l1"),
+    whatever the row's `target_level` says, so a tab typo can never put an
+    L2/L1 on LinkedIn. Any other spelling is a sheet typo and never
+    routes."""
     if row.channel == EMAIL:
         return True
-    return row.channel == LINKEDIN and cand.has_linkedin
+    return row.channel == LINKEDIN and cand.has_linkedin and cand.level in LINKEDIN_LEVELS
 
 
-def row_matches(cand: Candidate, row: CampaignRow) -> bool:
+def row_matches(cand: Candidate, row: CampaignRow, *, level_guard: bool = True) -> bool:
     """Could this row ever take this person? Live and Planning both count,
-    because a Planning row's share is held, not handed to the Live rows."""
+    because a Planning row's share is held, not handed to the Live rows.
+    `level_guard=False` skips only the LinkedIn L4/L3 guard, to tell a
+    person the guard blocked (`linkedin_level_rows`) from one no row fits."""
     if row.status == STATUS_ARCHIVED:
         return False
     if cand.level not in (row.target_levels or (row.target_level,)):
@@ -153,14 +158,45 @@ def row_matches(cand: Candidate, row: CampaignRow) -> bool:
         return False
     if not _sub_niche_applies(row, cand.sub_niches)[0]:
         return False
+    if not level_guard and row.channel == LINKEDIN:
+        return cand.has_linkedin
     return _channel_matches(cand, row)
 
 
-def eligible_rows(cand: Candidate,
-                  rows: Sequence[CampaignRow]) -> tuple[tuple[CampaignRow, ...], str | None, str]:
+def linkedin_level_rows(cand: Candidate, rows: Sequence[CampaignRow]) -> list[int]:
+    """The LinkedIn rows that would take this person but for the L4/L3
+    guard (empty for an L4/L3 person): why an L2/L1 stops
+    `fill:linkedin_level` instead of `fill:no_row`."""
+    if cand.level in LINKEDIN_LEVELS:
+        return []
+    return sorted(r.row for r in rows if r.channel == LINKEDIN
+                  and row_matches(cand, r, level_guard=False))
+
+
+def linkedin_rows_below_l3(rows: Sequence[CampaignRow]) -> list[dict]:
+    """Every Live/Planning LinkedIn row whose `target_level` names a level
+    LinkedIn never takes: the guard means it reaches nobody at that level,
+    so the plan report lists it (`campaign_rows_linkedin_level`) even when
+    no pick reached it."""
+    out = []
+    for r in sorted(rows, key=lambda r: r.row):
+        bad = [lv for lv in (r.target_levels or (r.target_level,)) if lv not in LINKEDIN_LEVELS]
+        if r.channel == LINKEDIN and r.status != STATUS_ARCHIVED and bad:
+            out.append({'row': r.row, 'name': r.name, 'status': r.status,
+                        'reason': 'fill:linkedin_level',
+                        'detail': f'target_level {",".join(bad)}: LinkedIn takes L4/L3 only'})
+    return out
+
+
+def eligible_rows(cand: Candidate, rows: Sequence[CampaignRow],
+                  channel: str | None = None) -> tuple[tuple[CampaignRow, ...], str | None, str]:
     """`(rows, None, '')` or `((), reason, detail)`. The three reasons are
     told apart because each needs a different fix: a missing row, a row
-    with no share, or a person who already got every copy-angle."""
+    with no share, or a person who already got every copy-angle. `channel`
+    (2026-10-08) looks at that channel's rows only: fill asks once per
+    channel, so Share % splits each channel's people over its own rows."""
+    if channel is not None:
+        rows = [r for r in rows if r.channel == channel]
     matched = sorted((r for r in rows if row_matches(cand, r)), key=lambda r: r.row)
     if not matched:
         return (), 'fill:no_row', f'{cand.persona}/{cand.level}/role_type={cand.role_type or ""}'
@@ -183,8 +219,8 @@ def _levels(row: CampaignRow) -> frozenset[str]:
 def resolve_chain(head: CampaignRow, rows: Sequence[CampaignRow]) -> tuple[list[CampaignRow], dict | None]:
     """`([head, fallback, ...], bad)`. Each `Fallback` names the next row by
     its full name; the chain ends at a blank `Fallback`, or EARLY at a link
-    that names no non-Archived row at the same level, names two rows, or
-    loops back into the chain. `bad` describes that link (None when the
+    that names no non-Archived row at the same level, names a row on the
+    other channel, names two rows, or loops back into the chain. `bad` describes that link (None when the
     chain ended cleanly); it never raises."""
     chain = [head]
     while chain[-1].fallback:
@@ -197,6 +233,10 @@ def resolve_chain(head: CampaignRow, rows: Sequence[CampaignRow]) -> tuple[list[
             why = 'rows ' + ','.join(str(r.row) for r in hits) + ' share that name'
         elif _levels(hits[0]) != _levels(cur):
             why = f'row {hits[0].row} is {hits[0].target_level}, not {cur.target_level}'
+        elif hits[0].channel != cur.channel:
+            # A chain never changes channel (2026-10-08): the person was put
+            # on this channel by the daily split, not by the walk.
+            why = f'row {hits[0].row} is {hits[0].channel}, not {cur.channel}'
         elif any(r.row == hits[0].row for r in chain):
             why = f'cycle: row {hits[0].row} is already in the chain'
         if why:

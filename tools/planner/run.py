@@ -1,9 +1,9 @@
 """
 Orchestration (`context/process/04-decision-layer.md`, `06-instantly-dispatch.md`):
 wires nodes 1-6 to one `Ledger('planner', ...)`, in the order demand ->
-accounts -> fill (+ allocate) -> route -> research, then persists the six
-hand-off artifacts (plan, routing, research, refill, contact, facts-needed)
-and the run report. `writeback()` is the separate node-9 entry
+accounts -> fill (+ allocate) -> route -> research, then persists the seven
+hand-off artifacts (plan, routing, research, refill, contact, facts-needed,
+presence-needed) and the run report. `writeback()` is the separate node-9 entry
 point, run later against a dispatch `execute` report.
 
 Every ledger call this module makes DIRECTLY goes through `_ledger_safe`,
@@ -152,6 +152,15 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     pick walks its chain head's `Fallback` chain; without them nobody walks.
     Either way `<date>-<label>-facts-needed.json` lists the accounts whose
     chains need listing facts.
+
+    Email and LinkedIn run in parallel on different people (Luka,
+    2026-10-08): fill gives the `LinkedIn total` remaining to the batch's
+    LinkedIn-capable people first (L4/L3, a URL, a `strong` presence fact
+    from `--facts`), everyone else goes to email, and each channel's
+    Share % splits its own rows. `<date>-<label>-presence-needed.json`
+    lists the LinkedIn candidates with no presence verdict yet (input of
+    `python3 -m tools.finder presence`); the report carries
+    `picks_by_channel`, `routed_by_channel` and `allocation.channel_split`.
     """
     if what_if_live and apply:
         raise ValueError('--what-if-live is dry-run only')
@@ -237,6 +246,9 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         for bad in allocate.bad_fallbacks(rows):
             say(f'bad Fallback — row {bad["row"]} {bad["name"]} -> {bad["fallback"]!r}: '
                 f'{bad["detail"]}; its chain ends at row {bad["row"]}')
+        for bad in allocate.linkedin_rows_below_l3(rows):
+            say(f'fill:linkedin_level — row {bad["row"]} {bad["name"]} ({bad["status"]}): '
+                f'{bad["detail"]}; nobody below L3 ever takes it')
         if facts_index is not None:
             say(f'facts: {facts_index.summary}')
         persona_fn, persona_module = fill.load_persona_fn()
@@ -271,6 +283,10 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
             f'held {stops.get("fill:held_planning", 0)}, '
             f'trimmed {stops.get("fill:over_daily_total", 0)}, '
             f'no row fits {stops.get("fill:no_row_fits", 0)}; walk {result.allocation["walk"]}')
+        split = result.allocation['channel_split']
+        say(f"node 4: picks by channel {split['picks']}; LinkedIn remaining "
+            f"{split['linkedin_remaining']}, capable {split['capable']}, presence "
+            f"{split['presence']}, presence-needed {split['presence_needed']}")
 
         for d in demands:
             got = sum(1 for p in picks if models.lane_key(p.channel, p.lane)
@@ -328,6 +344,8 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     contact_path = os.path.join(out_directory, f'{date_str}-{_slugify(label)}-contact.json')
     facts_needed_path = os.path.join(out_directory,
                                      f'{date_str}-{_slugify(label)}-facts-needed.json')
+    presence_needed_path = os.path.join(out_directory,
+                                        f'{date_str}-{_slugify(label)}-presence-needed.json')
 
     routed_by_id = {r.pick.ledger_id: r for r in routed}
     pick_dicts = []
@@ -360,7 +378,10 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     allocation = result.allocation if result is not None else {}
     reverify = result.reverify if result is not None else []
     facts_needed = result.facts_needed if result is not None else []
+    presence_needed = result.presence_needed if result is not None else []
     facts_summary = facts_index.summary if facts_index is not None else None
+    picks_by_channel = _by_channel(p.channel for p in picks)
+    routed_by_channel = _by_channel(r.channel for r in routed)
 
     plan_doc = {
         'date': date_str,
@@ -384,6 +405,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'contact_path': contact_path,
         'facts_paths': list(facts_paths or []),
         'facts_needed_path': facts_needed_path,
+        'presence_needed_path': presence_needed_path,
     }
 
     _write_json(plan_path, plan_doc)
@@ -404,6 +426,9 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     # R3: research's input (`listings prepare --accounts`), written by every
     # plan, `[]` when no chain needs listing facts.
     _write_json(facts_needed_path, facts_needed)
+    # 2026-10-08: `tools.finder presence --needed`'s input, written by every
+    # plan, `[]` when LinkedIn is closed or every candidate has a verdict.
+    _write_json(presence_needed_path, presence_needed)
 
     # -------------------------------------------------------------- report
     ended = now_iso()
@@ -422,6 +447,12 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'reverify_candidates': len(reverify),
         'picks': len(picks),
         'routed': len(routed),
+        # Email and LinkedIn in parallel (Luka, 2026-10-08): the split the
+        # daily totals produced, and the LinkedIn-capable people whose
+        # presence still has to be read.
+        'picks_by_channel': picks_by_channel,
+        'routed_by_channel': routed_by_channel,
+        'presence_needed': len(presence_needed),
         'contact_picks': len(contact_dicts),
         'person_list': len(person_list),
         'stamps': stamp_results,
@@ -450,6 +481,9 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         # Every Live/Planning row whose Fallback ends its chain early (names
         # no Live/Planning row at its level, two rows, or loops back).
         'campaign_rows_bad_fallback': allocate.bad_fallbacks(rows),
+        # Every Live/Planning LinkedIn row whose target_level names L2/L1:
+        # LinkedIn takes L4/L3 only, so nobody at that level ever gets it.
+        'campaign_rows_linkedin_level': allocate.linkedin_rows_below_l3(rows),
     }
     if note:
         extra['note'] = note
@@ -469,9 +503,18 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'refill': refill_path,
         'contact': contact_path,
         'facts_needed': facts_needed_path,
+        'presence_needed': presence_needed_path,
         'run_report': report_path,
     }
     return report
+
+
+def _by_channel(channels) -> dict[str, int]:
+    """`{'Email': n, 'LinkedIn': n}`, both keys always present."""
+    out = {ch: 0 for ch in models.CHANNELS}
+    for ch in channels:
+        out[ch] = out.get(ch, 0) + 1
+    return out
 
 
 def writeback(*, attio, sheet, dispatch_report: dict, plan_doc: dict, today: date,
