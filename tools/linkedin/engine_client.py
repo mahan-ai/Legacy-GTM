@@ -63,6 +63,10 @@ ORDER_REFUSAL_CODES: frozenset[str] = frozenset({
     "order:key_conflict",
     "order:malformed",
     "engine:unauthorized",
+    # 2026-10-08: a `note` campaign on a seat with no LinkedIn Premium
+    # (orders.ts `create`, the note gate). Nothing was enrolled; the same
+    # order may be sent again once the seat shows Premium.
+    "sequence:note_needs_premium",
 })
 
 # The closed set of codes `cancel_order` may carry — checked BEFORE any

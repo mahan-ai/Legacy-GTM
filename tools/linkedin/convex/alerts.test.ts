@@ -968,7 +968,7 @@ describe("sweepStandingAlerts — the end-to-end wiring loadStandingFacts -> sta
     expect(runs[0].runId.startsWith("alert:row_stuck_sending:")).toBe(true);
   });
 
-  test("2026-10-08: a seat held on a non-UAE proxy posts one seat_proxy_mismatch alert naming the country and paging its owner", async () => {
+  test("2026-10-08: a seat held off its own proxy country posts one seat_proxy_mismatch alert naming both countries and paging its owner", async () => {
     const t = newT();
     await t.run((ctx) =>
       ctx.db.insert(
@@ -979,7 +979,8 @@ describe("sweepStandingAlerts — the end-to-end wiring loadStandingFacts -> sta
           owner: "mahan",
           governState: "paused",
           pauseReason: PROXY_MISMATCH_PAUSE,
-          proxyCountry: "fr",
+          proxyCountry: "de",
+          expectedProxyCountry: "fr",
         }),
       ),
     );
@@ -990,7 +991,8 @@ describe("sweepStandingAlerts — the end-to-end wiring loadStandingFacts -> sta
 
     expect(calls).toHaveLength(1);
     const text = JSON.parse(String(calls[0].init?.body)).text as string;
-    expect(text).toContain("`mahan-main`'s Unipile proxy reads `FR`, not the UAE (`AE`)");
+    expect(text).toContain("`mahan-main`'s Unipile proxy reads `DE`, not this seat's expected `FR`");
+    expect(text).toContain("until a health read shows `FR` again");
     expect(text).toContain("<@Mahan>:");
     const runs = await t.run((ctx) => ctx.db.query("runs").collect());
     expect(runs).toHaveLength(1);

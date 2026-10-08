@@ -623,3 +623,14 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
   - The lane weights. Proposed: sales 9, podcast 8, mentorship 8 per row.
   - Below 12 people of one persona a day, rows fill in tab order (sales first).
   - Both seats must be on a paid LinkedIn plan before the `/note` rows go Live (PRD D1). A free account sends about 5 notes a month.
+
+### 2026-10-08 · The two LinkedIn seats: per-seat proxy country, Mahan's main is the old throwaway account (Luka)
+
+- **luka-main** = Unipile `yq3k0xr5T3a58bCuEX6T1Q` (lukaeric, Premium). Its proxy is **GB** because Luka is in the UK for now; GB is correct.
+- **mahan-main** = Unipile `k199MovCTDSyNl5P-wajbQ` (mahan-javaheri-b70430173). The engine had it as `mahan-throwaway`, but it is Mahan's MAIN account. **Keep its France proxy.** Free LinkedIn for now; Mahan gets Premium later, and his `/note` rows must not run until then.
+- **Do not connect a new Mahan account.** The new link must not be used.
+- **Built (tools/linkedin, 2026-10-08):**
+  - The proxy country is a per-seat setting (`expectedProxyCountry`), set at registration and changed with `control:setSeatProxyCountry`. The hourly check pauses a seat and pages its owner when the proxy leaves that seat's own country, and resumes it when it is back.
+  - `mahan-main` took over the `mahan-throwaway` record in place (one seat record per Unipile account).
+  - A `note` campaign's order on a seat without Premium is refused `sequence:note_needs_premium`.
+  - Both seats registered with 0 invites a day; the planner's `LinkedIn total` stays 0 until Luka sets it. The 12 engine campaigns exist as drafts; every tab row stays Planning. dryRun stays on.

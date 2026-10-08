@@ -87,7 +87,16 @@ export default defineSchema({
       }),
     ),
     humanReserve: v.number(), // 8 of 80 on a daily driver, 0 on the throwaway
-    proxyCountry: v.string(), // must be "ae" (decisions.md 18:35, batch 4); since 2026-10-08 the last country a health read OBSERVED ("unknown" if none)
+    proxyCountry: v.string(), // since 2026-10-08 the last country a health read OBSERVED, lower-case ("unknown" if none)
+    // The country this seat's Unipile proxy must egress from, lower-case
+    // ISO 3166 alpha-2 (Luka 2026-10-08: luka-main "gb", mahan-main "fr").
+    // Set at registration, changed by control:setSeatProxyCountry. Absent on
+    // a seat registered before the setting existed, which reads as "ae".
+    expectedProxyCountry: v.optional(v.string()),
+    // Unipile's connection_params.im.premiumFeatures as last read (e.g.
+    // ["premium"]); [] is a free LinkedIn account. Absent = never read,
+    // treated as free: a `note` campaign's orders wait (sequence:note_needs_premium).
+    premiumFeatures: v.optional(v.array(v.string())),
     nextSlotAt: v.optional(v.number()), // cached pointer, not the source of the gap
     lastReserveAt: v.optional(v.number()), // audit only. NEVER the spacing input (F4)
     lastWriteAt: v.optional(v.number()), // the last COMPLETED write. 90s floor and 5-day dormancy

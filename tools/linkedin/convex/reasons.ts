@@ -100,6 +100,7 @@ export const SEQUENCE_STOPS = [
   "sequence:invite_pending",
   "sequence:invite_withdrawn",
   "sequence:no_provider_id",
+  "sequence:note_needs_premium",
   "sequence:order_cancelled",
   "sequence:replied",
   "sequence:reply_state_stale",

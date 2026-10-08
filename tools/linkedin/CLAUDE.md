@@ -2,18 +2,30 @@
 
 ## Two real seats: the runbook (Luka, 2026-10-08)
 
-**Where it stands (2026-10-08 evening, LinkedIn wiring pass).**
+**Where it stands (2026-10-08 night, seat setup pass).**
 
 - Done: copy approved and promoted (`context/strategy/linkedin-copy-2026-10.md`,
   12 sections); 12 Planning LinkedIn rows on the Campaigns tab (the 50/50
   note test, `tools/planner/CLAUDE.md`); `LinkedIn total` still 0.
-- Done: Step 4 on `fine-ladybug-452` (117 functions, `--smoke` A1-A5 true,
-  `--backup` snapshot `snap-481ae51bef7a`); `control.dryRun` true.
-- Done: Step 2 links minted for `luka-main` and `mahan-main` on request
-  (bearer secrets, never recorded anywhere).
-- Not done: Steps 1, 3, 5, 5b, 6, 7. No seat registered, no engine
-  campaign for the new rows, no daily number, nothing sent.
-- The old throwaway still reads proxy **FR** in Unipile (2026-10-08).
+- Done: Steps 3, 4, 5 and 5b on `fine-ladybug-452`, with `control.dryRun`
+  true throughout (backup `snap-1006736b3e51` taken before the seat writes).
+  Snapshot: `runs/2026-10-08-two-seats-status.json`.
+
+  | Seat | Unipile account | Handle | Proxy (expected) | Premium | Invites/day | State |
+  |---|---|---|---|---|---|---|
+  | `luka-main` | `yq3k0xr5T3a58bCuEX6T1Q` | lukaeric | GB (GB) | `["premium"]` | 0 | active |
+  | `mahan-main` | `k199MovCTDSyNl5P-wajbQ` | mahan-javaheri-b70430173 | FR (FR) | `[]` (free) | 0 | active |
+
+- `mahan-main` is the record the engine had as `mahan-throwaway` (Luka: it
+  is Mahan's MAIN account). `registerSeat` relabelled it in place: same
+  document, same Unipile account, one seat record. Its four old drafts
+  (`li-*-owner-no-note`, `li-sales-l3-ops-no-note`,
+  `li-content-l2-manager-no-note`) came with it; they were never live and
+  only Archived tab rows name them.
+- The 12 engine campaigns exist as drafts (`live: false`), ids in the tab's
+  `LinkedIn id` column, every row still Planning (table in Step 5b).
+- Not done: Step 1 (owners), Step 6 (Luka's number), Step 7 (go/no-go).
+  Nothing enrolled, nothing sent. Do not connect a new Mahan account.
 
 **What changed.** No trial and no throwaway. Two seats from day one: Luka's
 main LinkedIn (`luka-main`) and Mahan's main LinkedIn (`mahan-main`).
@@ -36,16 +48,28 @@ different people.
     The accept-rate floor now applies to `ramping` seats too.
 - **Day to day:** each day the engine draws 80 to 100% of the seat's number
   (5 means 4 or 5). Leftovers go out the next weekday.
-- **The proxy must be in the UAE, and it is checked every hour.**
-  - `registerSeat` refuses a real seat whose Unipile proxy is not AE, and
-    writes nothing.
+- **Each seat has its own proxy country, checked every hour** (Luka
+  2026-10-08: `luka-main` GB while he is in the UK, `mahan-main` FR).
+  - It is the seat's `expectedProxyCountry`, set at registration and changed
+    later with `control:setSeatProxyCountry`. A seat registered before this
+    setting existed expects AE.
+  - `registerSeat` refuses a seat whose Unipile proxy is not that country,
+    and writes nothing.
   - The hourly health read pauses a live seat's sending the moment its proxy
-    reads anything else. It posts `seat_proxy_mismatch` to #alerts, paging
-    the seat's owner.
-  - The pause lifts by itself on the first read that shows AE again.
+    reads anything else. It posts `seat_proxy_mismatch` to #alerts, naming
+    both countries and paging the seat's owner.
+  - The pause lifts by itself on the first read that shows the seat's
+    country again.
   - Why this is needed: Unipile moved the throwaway from AE to France
     silently between 09-18 and 09-24. Its automatic proxy can fall back to
     another country when none is free in the one asked for.
+- **Notes need Premium.** A free LinkedIn account sends about 5 notes a
+  month. The engine stores each seat's `premiumFeatures` (registration and
+  every hourly read). A `note` campaign's order on a seat with none is
+  refused `sequence:note_needs_premium` and nothing is enrolled; the seat's
+  no-note campaigns run normally. `mahan-main` is free today, so his three
+  `/note` rows cannot run until a health read shows Premium (Luka asks
+  Mahan to upgrade); keep them Planning anyway.
 - **Slack pings.** A prospect's first LinkedIn reply, or a first confirmed
   invite accept, posts one message to #alerts through the Nairon AI Agent
   bot. The layout is the email positive-reply alert's: person, company,
@@ -63,8 +87,9 @@ different people.
    signed in.
    - End every session that is not your own phone or laptop.
    - Note whether any automation tool showed up there.
-3. **Both:** be on your normal UAE network, with no VPN. Unipile picks the
-   proxy country from where you log in unless told otherwise.
+3. **Both:** be on your normal network, with no VPN. Unipile picks the
+   proxy country from where you log in unless told otherwise, and that
+   country becomes the seat's `expectedProxyCountry` at Step 5.
 
 ### Step 2 · Connect the seat in Unipile (operator mints, owner logs in, 10 min)
 
@@ -116,28 +141,36 @@ The new account must show:
 
 - every source `OK`;
 - the owner's own public identifier (the part after `linkedin.com/in/`);
-- proxy country `AE`;
-- a paid plan: `premiumFeatures` not empty (for example `premium` or
-  `sales_navigator`). An empty list (the throwaway reads `[]`) is a free
-  account. A free account sends about 5 notes a month (Unipile; PRD §7.2),
-  so the `/note` rows of that seat must not go Live. PRD D1 already says
-  every seat is paid. This read is Unipile account metadata, not a
-  LinkedIn-visible call.
+- the proxy country the seat should have (2026-10-08: `GB` for luka-main,
+  `FR` for mahan-main). Unipile reports ISO codes: the UK is `GB`, never
+  `UK` (`normalizeProxyCountry` refuses `UK`);
+- `premiumFeatures`: not empty (for example `premium` or
+  `sales_navigator`) means the seat's `/note` campaigns may run. An empty
+  list is a free account: a free account sends about 5 notes a month
+  (Unipile; PRD §7.2), so the engine refuses that seat's note orders
+  (`sequence:note_needs_premium`) until a read shows Premium. This read is
+  Unipile account metadata, not a LinkedIn-visible call.
 
-**Proxy not AE (the France problem).** Never register on it.
-`registerSeat` refuses anyway, and nothing is written. Fix it, then re-run
+Read 2026-10-08 (this pass): exactly two accounts, `luka-main` GB
+`["premium"]`, `mahan-main` FR `[]`, both sources `OK`. No new Mahan account
+was connected, and none should be.
+
+**Proxy not in the seat's country.** Never register on it.
+`registerSeat` refuses anyway, and nothing is written. If the owner has
+really moved, register with (or change to) the new country instead
+(`control:setSeatProxyCountry`). Otherwise fix the proxy, then re-run
 Step 3:
 
 1. **Ask Unipile to move the proxy:** `PATCH /api/v1/accounts/{id}` with
-   `{"country":"AE"}`.
+   `{"country":"<CC>"}`.
    - Unipile's v1 "Update account proxy" route picks a new automatic proxy in
      that country. It is a Unipile setting, not a LinkedIn action.
    - Not tried on our tenant yet. Make one call by hand and read the account
      back.
    - It does not work while the account is disconnected or paused.
-2. **Or the owner reconnects** from their normal UAE network. Mint the link
+2. **Or the owner reconnects** from their normal network. Mint the link
    with `"type":"reconnect","reconnect_account":"<id>"`.
-3. **Or ask Unipile support** to pin AE for this account.
+3. **Or ask Unipile support** to pin the country for this account.
 
 ### Step 4 · Deploy this code (operator, on Luka's go, 15 min)
 
@@ -151,20 +184,41 @@ npx convex codegen
 ./tools/linkedin/deploy/deploy.sh --backup   # same-day snapshot, outside git
 ```
 
-### Step 5 · Register each seat (operator, after Step 3 shows AE)
+### Step 5 · Register each seat (operator, after Step 3 shows the seat's country) — DONE 2026-10-08
+
+These two calls ran on 2026-10-08 (the planner number is 0 until Luka sets
+`LinkedIn total`):
 
 ```bash
-npx convex run control:registerSeat '{"seatKind":"daily_driver","unipileAccountId":"<id from Step 3>","publicIdentifier":"<owner handle>","seatId":"luka-main","owner":"luka","timezone":"Asia/Dubai","invitesPerDay":5,"by":"luka"}'
-npx convex run control:registerSeat '{"seatKind":"daily_driver","unipileAccountId":"<id>","publicIdentifier":"<handle>","seatId":"mahan-main","owner":"mahan","timezone":"Asia/Dubai","invitesPerDay":5,"by":"luka"}'
+npx convex run control:registerSeat '{"seatKind":"daily_driver","unipileAccountId":"yq3k0xr5T3a58bCuEX6T1Q","publicIdentifier":"lukaeric","seatId":"luka-main","owner":"luka","timezone":"Asia/Dubai","invitesPerDay":0,"expectedProxyCountry":"GB","by":"luka"}'
+npx convex run control:registerSeat '{"seatKind":"daily_driver","unipileAccountId":"k199MovCTDSyNl5P-wajbQ","publicIdentifier":"mahan-javaheri-b70430173","seatId":"mahan-main","owner":"mahan","timezone":"Asia/Dubai","invitesPerDay":0,"expectedProxyCountry":"FR","by":"luka"}'
 ```
 
-**Expect:**
+**Expect (and got):**
 
 - `registered: true` and `reason: null`.
-- Steps `verify`, `create`, `connect`, `activate`, all passed.
+- Steps `verify`, `create`, `connect`, `activate`, all passed. For
+  `mahan-main` the `create` detail reads `relabelled mahan-throwaway ->
+  mahan-main (same Unipile account, one seat record; 4 campaign(s) stay
+  bound)`.
 - `seat.governState: "active"`.
-- `verification.proxyCountry: "ae"`.
-- `dailyCap: {invitesPerDay: 5, clampedFrom: null}`.
+- `verification.proxyCountry` equal to `verification.expectedProxyCountry`
+  (`gb`, `fr`), and `verification.premiumFeatures` (`["premium"]`, `[]`).
+- `dailyCap: {invitesPerDay: 0, clampedFrom: null}`.
+
+**Arguments:** `expectedProxyCountry` is required for a daily driver (two
+letters, any case; stored lower-case). `invitesPerDay` is 0 to 16; 0 means
+no invitations (the day plan draws no slot).
+
+**The takeover.** `seats.ts` `DAILY_DRIVER_SEATS` gives `mahan-main` a
+`takesOver: {seatId: "mahan-throwaway", publicIdentifier:
+"mahan-javaheri-b70430173"}`. When the account already holds that record
+and it is still `provisioning` (it never wrote to LinkedIn), registration
+relabels it in place: seatId, owner, label, caps, human reserve, timezone,
+expected country, premium list; its campaigns, runs and any seat-scoped
+control row stay with it. A record that ever left `provisioning` is not
+taken over (`seat:not_provisioning`). The pinned throwaway identifier is
+refused for any other daily driver.
 
 **Defaults:** human reserve 8, Monday to Friday, caps from PRD §2.3 with
 the invite day cap set to the planner's number. A re-run answers
@@ -174,15 +228,37 @@ the invite day cap set to the planner's number. A re-run answers
 
 | Code | Fix |
 |---|---|
-| `seat:proxy_country_mismatch` | Step 3's fix. The detail names the country Unipile reports. |
+| `seat:proxy_country_mismatch` | Step 3's fix. The detail names the country Unipile reports and the one the seat expects. |
 | `seat:identifier_mismatch` | Wrong handle or wrong account. |
 | `seat:not_on_roster` | Only `luka-main`/luka and `mahan-main`/mahan; a new seat is a decisions.md entry first, then a row in `seats.ts` `DAILY_DRIVER_SEATS`. |
 | `seat:account_not_running` | A source is not `OK`: reconnect. |
+| `seat:not_provisioning` (takeover) | The old record already ran; a human decides before anything is relabelled. |
 
 From here the 30-minute poll reads the account. Reads continue in dry run;
 writes do not.
 
-### Step 5b · Create the 12 engine campaigns (operator, after both seats register)
+### Step 5b · Create the 12 engine campaigns (operator, after both seats register) — DONE 2026-10-08
+
+Created on 2026-10-08, all `live: false`, status `draft`, ids written into
+column Q (`LinkedIn id`) of the Campaigns tab by row name, every row still
+Planning:
+
+| Tab row | Engine id | Seat | Runs today? |
+|---|---|---|---|
+| `li/sales/L4/luka/no-note` | `li-sales-l4-luka-no-note` | luka-main | yes, once Live |
+| `li/sales/L4/luka/note` | `li-sales-l4-luka-note` | luka-main | yes, once Live |
+| `li/sales/L4/mahan/no-note` | `li-sales-l4-mahan-no-note` | mahan-main | yes, once Live |
+| `li/sales/L4/mahan/note` | `li-sales-l4-mahan-note` | mahan-main | no: `sequence:note_needs_premium` |
+| `li/podcast/L4/luka/no-note` | `li-podcast-l4-luka-no-note` | luka-main | yes, once Live |
+| `li/podcast/L4/luka/note` | `li-podcast-l4-luka-note` | luka-main | yes, once Live |
+| `li/podcast/L4/mahan/no-note` | `li-podcast-l4-mahan-no-note` | mahan-main | yes, once Live |
+| `li/podcast/L4/mahan/note` | `li-podcast-l4-mahan-note` | mahan-main | no: `sequence:note_needs_premium` |
+| `li/mentorship/L4/luka/no-note` | `li-mentorship-l4-luka-no-note` | luka-main | yes, once Live |
+| `li/mentorship/L4/luka/note` | `li-mentorship-l4-luka-note` | luka-main | yes, once Live |
+| `li/mentorship/L4/mahan/no-note` | `li-mentorship-l4-mahan-no-note` | mahan-main | yes, once Live |
+| `li/mentorship/L4/mahan/note` | `li-mentorship-l4-mahan-note` | mahan-main | no: `sequence:note_needs_premium` |
+
+The recipe, for a re-run (PUT is idempotent by content):
 
 One engine campaign per Campaigns-tab LinkedIn row, as a draft
 (`live: false`). The name is the copy heading (`_attach_copy` joins on it),
@@ -232,16 +308,45 @@ npx convex run control:setSeatDailyInvites '{"seatId":"luka-main","invitesPerDay
     the same evening. Today's plan is redrawn.
   - Made after the window opened: it applies from tomorrow. A mid-window
     redraw would fire every already-past slot at once.
-- To stop a seat, use `control:seatPause`, not 0.
+- 0 is allowed and means no invitations that day (both seats sit at 0
+  today). It does not stop follow-up messages or reads; to stop every
+  write on a seat, use `control:seatPause`.
 - Seat verbs that take a Convex id (`seatPause`, `release`) need the `_id`
   from `npx convex data seats`.
 
+### Step 6b · Change a seat's proxy country (when an owner moves)
+
+```bash
+npx convex run control:setSeatProxyCountry '{"seatId":"luka-main","country":"AE","by":"luka"}'
+```
+
+- Two letters, any case (`UK` is refused: use `GB`). A run row
+  `seat:proxy:set:<seat>=<cc>` records it.
+- Fail closed: if the seat is sending and its last read showed another
+  country, it is paused at once (`unipile:proxy_country_mismatch`) and the
+  owner is paged; the next hourly read showing the new country frees it.
+- A seat already held for its proxy is freed only by a fresh read, never
+  by this verb.
+
 ### Step 7 · Go/no-go before the first real invite (Luka)
 
+0. **What is left before the first real invite (2026-10-08).**
+   1. Owners do Step 1 (Luka: HeyReach disconnected; both: Where you're
+      signed in checked).
+   2. Luka sets `LinkedIn total` on the month tab (today 0), and the
+      operator carries each seat's share in with Step 6 (today 0/0).
+   3. Luka flips the rows he wants to Live. Mahan's three `/note` rows stay
+      Planning until his account shows Premium (the engine refuses their
+      orders anyway, `sequence:note_needs_premium`).
+   4. A dry day green with dryRun on (item 4 below).
+   5. Luka's go: `control:setDryRun` false (the switch below). Only then
+      can anything reach LinkedIn.
 1. **Seats.**
    - `npx convex run control:status '{"now":<epoch ms>}'` shows both seats
-     `active`, `running`, not locked, `proxyCountry: "ae"`, no
-     `pauseReason`, and the planner's number in `caps.invite.dayMax`.
+     `active`, `running`, not locked, `proxyCountry` equal to
+     `expectedProxyCountry` (`gb`, `fr`), no `pauseReason`, the planner's
+     number in `caps.invite.dayMax`, and `notesAllowed` (true for
+     luka-main; false for mahan-main until he has Premium).
 2. **One session per account.** Luka's HeyReach is disconnected. Both
    owners checked Where you're signed in after connecting.
 3. **What the planner sends, and in what words.** These are the go-live
@@ -290,12 +395,14 @@ npx convex run control:setDryRun '{"dryRun":false,"by":"luka","reason":"first re
 
 - `control:connectSeat`: the Hosted Auth / handoff-attestation path, which
   has no seat-insert step.
-- The `mahan-throwaway` seat: on dev it stays in `provisioning`, can never
-  send, and holds the four old draft campaigns (`live: false`).
-- `wpu11-probe-seat` was already removed from dev on 2026-09-24. Checked
-  read-only on 2026-10-08: dev has one seat, `mahan-throwaway`.
-- Optional cleanup: Mahan deletes the throwaway account in the Unipile
-  dashboard.
+- The `mahan-throwaway` seat no longer exists: on 2026-10-08 it became
+  `mahan-main` (same document, same Unipile account). There was never a
+  separate throwaway account to delete: k199MovCTDSyNl5P-wajbQ is Mahan's
+  main LinkedIn. Do not delete it in Unipile.
+- `wpu11-probe-seat` was already removed from dev on 2026-09-24. Dev now
+  has exactly two seats, `luka-main` and `mahan-main`.
+- The `throwaway` kind of `registerSeat` (WPU17 below) is history; nothing
+  registers as a throwaway any more.
 
 ---
 
@@ -634,7 +741,8 @@ and `convex.json` live — never from inside `tools/linkedin/`.
 - `./tools/linkedin/deploy/deploy.sh --release-pause` — guard only, never an operator: refuses (exit 3) while `ENGINE_RESTORED_FROM_SNAPSHOT` is set, otherwise prints (never runs) the manual `control:resume` command
 - `./tools/linkedin/deploy/deploy.sh --mark-restored` — stamps the restore marker; only WPU13's rehearsal calls this
 - `npx convex run control:registerSeat '{"seatKind":"daily_driver",...}'` — adopt a real seat (runbook Step 5)
-- `npx convex run control:setSeatDailyInvites '{"seatId":"luka-main","invitesPerDay":N,"by":"luka"}'` — the planner's number for one seat, capped at 16; today's plan redrawn only if its window has not opened yet (runbook Step 6)
+- `npx convex run control:setSeatDailyInvites '{"seatId":"luka-main","invitesPerDay":N,"by":"luka"}'` — the planner's number for one seat, 0 to 16 (0 = no invitations); today's plan redrawn only if its window has not opened yet (runbook Step 6)
+- `npx convex run control:setSeatProxyCountry '{"seatId":"luka-main","country":"GB","by":"luka"}'` — change a seat's expected proxy country; pauses a sending seat at once if its last read shows another country (runbook Step 6b)
 
 ## Seat onboarding (WPU17)
 
@@ -712,7 +820,8 @@ handoff gate is not on that path.
 ## Module map
 
 - `convex/governor.ts` — the root of trust: `decide(seat, actionType, now, windows, control)` behind the `peek`/`reserve` entry points, the six gate groups, the three verdicts
-- `convex/seats.ts` section F — the two real seats (2026-10-08): `DAILY_DRIVER_SEATS`, `clampInvitesPerDay`, `dailyDriverCaps`, `proxyCountryOf`; `PROXY_MISMATCH_PAUSE` is the engine pause `applyUnipileStatus` takes when a health read shows a non-AE proxy
+- `convex/seats.ts` section F — the two real seats (2026-10-08): `DAILY_DRIVER_SEATS` (with `takesOver` for mahan-main), `clampInvitesPerDay` (0..16), `dailyDriverCaps`, `proxyCountryOf`, `premiumFeaturesOf`; `PROXY_MISMATCH_PAUSE` is the engine pause `applyUnipileStatus` takes when a health read shows a proxy outside the seat's own country
+- `convex/seats.ts` section G — per-seat proxy country and the note gate: `expectedProxyCountryOf` (absent = "ae"), `normalizeProxyCountry`, `seatSendsNotes`, `NOTE_NEEDS_PREMIUM`; `orders.ts` `create` refuses a `note` campaign's order on a seat without Premium
 - `convex/alerts.ts` section G — the prospect pings: `renderProspectAlert` (pure), `loadProspectFacts`, `readAttioPersonFacts` (best-effort, read only), `prospectEvent` (scheduled by `detect.ts` on the first accept and the first reply only)
 - `convex/pacing.ts` — the day-plan draw (drawn cap, jittered window, slots, min-gap sweep) and the rolling budget sums the governor reads
 - `convex/timezones.ts` — mirror of `timezones.py`: the state-to-IANA lookup and the timezone feasibility check

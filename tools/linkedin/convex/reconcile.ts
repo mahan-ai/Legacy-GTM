@@ -88,7 +88,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 
 import { enrollmentIdFromActionKey, personIdFromActionKey, matchesOurBody, foldChatMessages } from "./detect";
 import { RECONCILE_HORIZON_MS, readControl } from "./control";
-import { clearActiveAttemptIf, applyUnipileStatus, proxyCountryOf, TERMINAL_ENROLLMENT_OUTCOMES } from "./seats";
+import { clearActiveAttemptIf, applyUnipileStatus, proxyCountryOf, premiumFeaturesOf, TERMINAL_ENROLLMENT_OUTCOMES } from "./seats";
 import { acceptRate, type InvitationRow, ACCEPT_MATURITY_DAYS, ACCEPT_WINDOW_DAYS } from "./pacing";
 import {
   getProfile,
@@ -955,6 +955,9 @@ export const applyFreshness = internalMutation({
     // 2026-10-08: the proxy country the account read reported (lower-case,
     // null when absent). Omitted by callers that made no account read.
     proxyCountry: v.optional(v.union(v.string(), v.null())),
+    // The same read's premiumFeatures (null when absent): the note gate's
+    // input (seats.ts seatSendsNotes). Omitted when no account read was made.
+    premiumFeatures: v.optional(v.union(v.array(v.string()), v.null())),
     now: v.number(),
   },
   returns: freshnessResultValidator,
@@ -977,6 +980,7 @@ export const applyFreshness = internalMutation({
         unipileStatus: (args.unipileStatus ?? "running") as Doc<"seats">["unipileStatus"],
         isLocked: args.isLocked ?? false,
         ...(args.proxyCountry !== undefined ? { proxyCountry: args.proxyCountry } : {}),
+        ...(args.premiumFeatures !== undefined ? { premiumFeatures: args.premiumFeatures } : {}),
         at: args.asOf,
       });
       return { patched: true, held: false, stop: null };
@@ -1564,6 +1568,7 @@ const APPLY_FRESHNESS_REF = makeFunctionReference<
     unipileStatus?: string;
     isLocked?: boolean;
     proxyCountry?: string | null;
+    premiumFeatures?: string[] | null;
     now: number;
   },
   FreshnessResult
@@ -2078,7 +2083,9 @@ export async function reconcilePass(
         // The same read carries the proxy country: checked every hour, not
         // only at registration (Unipile moved the throwaway from AE to FR
         // silently between 2026-09-18 and 09-24).
-        ...(ok && res.ok ? { proxyCountry: proxyCountryOf(res.data) } : {}),
+        // The same read carries premiumFeatures: a lapsed Premium holds the
+        // seat's note campaigns from the next order on (sequence:note_needs_premium).
+        ...(ok && res.ok ? { proxyCountry: proxyCountryOf(res.data), premiumFeatures: premiumFeaturesOf(res.data) } : {}),
         now: args.now,
       });
     } else if (row.enrollmentId !== null && row.chatId !== null && row.knownSince !== null) {

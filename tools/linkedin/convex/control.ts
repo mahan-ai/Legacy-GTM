@@ -162,6 +162,11 @@ import {
   clampInvitesPerDay,
   dailyDriverCaps,
   proxyMismatchDetail,
+  // Per-seat proxy country and the note gate (2026-10-08).
+  PROXY_MISMATCH_PAUSE,
+  expectedProxyCountryOf,
+  normalizeProxyCountry,
+  seatSendsNotes,
 } from "./seats";
 import type {
   GovernState,
@@ -1057,6 +1062,12 @@ type StatusSeat = {
   rampStageStartedOn: string;
   timezone: string;
   proxyCountry: string;
+  /** 2026-10-08: the country this seat's proxy must egress from. */
+  expectedProxyCountry: string;
+  /** Unipile's premiumFeatures as last read; null = never read. */
+  premiumFeatures: string[] | null;
+  /** Whether this seat's `note` campaigns take orders (the note gate). */
+  notesAllowed: boolean;
   caps: Record<string, { dayMax: number; weekMax?: number; randomisationFloorPct: number; hardStopDay: number; hardStopWeek?: number }>;
   humanReserve: number;
   localDate: string;
@@ -1108,6 +1119,9 @@ const statusSeatValidator = v.object({
   rampStageStartedOn: v.string(),
   timezone: v.string(),
   proxyCountry: v.string(),
+  expectedProxyCountry: v.string(),
+  premiumFeatures: v.union(v.array(v.string()), v.null()),
+  notesAllowed: v.boolean(),
   caps: capsValidator,
   humanReserve: v.number(),
   localDate: v.string(),
@@ -1273,6 +1287,9 @@ export const status = internalQuery({
         rampStageStartedOn: seat.rampStageStartedOn,
         timezone: seat.timezone,
         proxyCountry: seat.proxyCountry,
+        expectedProxyCountry: expectedProxyCountryOf(seat),
+        premiumFeatures: seat.premiumFeatures ?? null,
+        notesAllowed: seatSendsNotes(seat),
         caps: seat.caps,
         humanReserve: seat.humanReserve,
         localDate: localDateKey(now, seat.timezone),
@@ -2642,7 +2659,7 @@ export const PURGE_TABLES = [
 ] as const;
 type PurgeTable = (typeof PURGE_TABLES)[number];
 
-type SeatVerb = "register" | "remove" | "rebind" | "cap";
+type SeatVerb = "register" | "remove" | "rebind" | "cap" | "proxy";
 type SeatStep = { step: string; passed: boolean; reason: string | null; detail: string | null };
 type SeatStopRow = { id: string; reason: SeatStop; detail?: string };
 
@@ -2754,7 +2771,13 @@ const registrationResultValidator = v.object({
 type RegisteredSeat = { _id: Id<"seats">; seatId: string; unipileAccountId: string; governState: string; rampStage: number; rampStageStartedOn: string };
 type RegistrationResult = { registered: boolean; reason: string | null; seat: RegisteredSeat | null; steps: SeatStep[] };
 type RegisterSeatResult = RegistrationResult & {
-  verification: { presence: string; proxyCountry: string | null; sourceStatuses: string[] } | null;
+  verification: {
+    presence: string;
+    proxyCountry: string | null;
+    expectedProxyCountry: string;
+    premiumFeatures: string[] | null;
+    sourceStatuses: string[];
+  } | null;
 };
 
 function summarizeSeat(seat: Doc<"seats">): RegisteredSeat {
@@ -2861,12 +2884,17 @@ const seatKindValidator = v.union(v.literal("throwaway"), v.literal("daily_drive
  * - `daily_driver` (Luka, 2026-10-08: no trial, two real seats): a seatId and
  *   owner on seats.ts DAILY_DRIVER_SEATS (`luka-main`/luka,
  *   `mahan-main`/mahan), the planner's per-seat `invitesPerDay` (required,
- *   capped at 16), humanReserve 8, and Unipile's proxy must read AE before
- *   anything is written: a missing or foreign country refuses
- *   `seat:proxy_country_mismatch` with the observed country in
+ *   0 to 16; 0 = no invitations), humanReserve 8, and the seat's own
+ *   `expectedProxyCountry` (required, e.g. "GB"). Unipile's proxy must read
+ *   that country before anything is written: a missing or foreign country
+ *   refuses `seat:proxy_country_mismatch` with the observed country in
  *   `verification.proxyCountry` and the fix in the step's detail, and the
  *   engine holds no half-made seat. On success the seat is `active`: there
- *   is no ramp, the planner's number is the pace.
+ *   is no ramp, the planner's number is the pace. The account read's
+ *   `premiumFeatures` is stored (the note gate's input).
+ *   A roster row with `takesOver` relabels the existing seat record on the
+ *   same Unipile account in place (mahan-throwaway -> mahan-main), so one
+ *   account never holds two seat records; see applySeatRegistration.
  *
  * Both kinds verify the account live first (exists, every source OK,
  * `publicIdentifier` matches the account) and are idempotent on the Unipile
@@ -2887,6 +2915,9 @@ export const registerSeat = internalAction({
     seatKind: v.optional(seatKindValidator),
     /** daily_driver only: the planner's invites a day for this seat. */
     invitesPerDay: v.optional(v.number()),
+    /** The country this seat's proxy must egress from ("GB", "FR", ...).
+     * Required for a daily driver; a throwaway defaults to AE. */
+    expectedProxyCountry: v.optional(v.string()),
   },
   returns: v.object({
     registered: v.boolean(),
@@ -2894,7 +2925,13 @@ export const registerSeat = internalAction({
     seat: registeredSeatValidator,
     steps: v.array(seatStepValidator),
     verification: v.union(
-      v.object({ presence: v.string(), proxyCountry: v.union(v.string(), v.null()), sourceStatuses: v.array(v.string()) }),
+      v.object({
+        presence: v.string(),
+        proxyCountry: v.union(v.string(), v.null()),
+        expectedProxyCountry: v.string(),
+        premiumFeatures: v.union(v.array(v.string()), v.null()),
+        sourceStatuses: v.array(v.string()),
+      }),
       v.null(),
     ),
     /** daily_driver only: the invite day cap written, and what was asked
@@ -2907,6 +2944,7 @@ export const registerSeat = internalAction({
 
     let config: RegistrationConfig;
     let dailyCap: { invitesPerDay: number; clampedFrom: number | null } | null = null;
+    let expectedProxyCountry: string = PROXY_COUNTRY;
     if (seatKind === "daily_driver") {
       // Operator typos throw (as resolveRegistrationConfig does); a governed
       // refusal comes back as a stop code instead.
@@ -2914,11 +2952,15 @@ export const registerSeat = internalAction({
         throw new Error("registerSeat: a daily driver needs its roster seatId (luka-main or mahan-main)");
       }
       if (args.invitesPerDay === undefined) {
-        throw new Error("registerSeat: a daily driver needs invitesPerDay, the planner's number for this seat (1 to 16)");
+        throw new Error("registerSeat: a daily driver needs invitesPerDay, the planner's number for this seat (0 to 16)");
       }
       if (args.caps !== undefined) {
         throw new Error("registerSeat: a daily driver's caps come from invitesPerDay; do not pass caps");
       }
+      if (args.expectedProxyCountry === undefined) {
+        throw new Error('registerSeat: a daily driver needs expectedProxyCountry, the country its proxy must egress from (e.g. "GB")');
+      }
+      expectedProxyCountry = normalizeProxyCountry(args.expectedProxyCountry);
       dailyCap = clampInvitesPerDay(args.invitesPerDay);
       config = resolveRegistrationConfig({
         ...args,
@@ -2929,6 +2971,7 @@ export const registerSeat = internalAction({
       if (args.invitesPerDay !== undefined) {
         throw new Error("registerSeat: invitesPerDay is for daily drivers only (seatKind: \"daily_driver\")");
       }
+      if (args.expectedProxyCountry !== undefined) expectedProxyCountry = normalizeProxyCountry(args.expectedProxyCountry);
       config = resolveRegistrationConfig(args);
     }
 
@@ -2952,7 +2995,11 @@ export const registerSeat = internalAction({
         const roster = DAILY_DRIVER_SEATS.map((s) => `${s.seatId}/${s.owner}`).join(", ");
         return refused("seat:not_on_roster", `seatId=${config.seatId} owner=${config.owner} is not on the roster (${roster})`);
       }
-      if (PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
+      // A pinned throwaway identifier is never a daily driver, unless the
+      // roster row itself takes that account over (Luka 2026-10-08: the
+      // `mahan-throwaway` account is Mahan's main).
+      const takesOver = rosterSeat(config.seatId, config.owner)?.takesOver;
+      if (PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier) && takesOver?.publicIdentifier !== args.publicIdentifier) {
         return refused("seat:not_on_roster", "that publicIdentifier is the pinned throwaway, never a daily driver");
       }
     } else if (!PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
@@ -2970,13 +3017,20 @@ export const registerSeat = internalAction({
       result,
     });
     if (!verdict.ok) return refused(verdict.reason, verdict.detail);
-    const verification = { presence: verdict.presence, proxyCountry: verdict.proxyCountry, sourceStatuses: verdict.sourceStatuses };
+    const verification = {
+      presence: verdict.presence,
+      proxyCountry: verdict.proxyCountry,
+      expectedProxyCountry,
+      premiumFeatures: verdict.premiumFeatures,
+      sourceStatuses: verdict.sourceStatuses,
+    };
 
-    // A real seat never gets a seat row while its proxy is outside the UAE
-    // (or unreported): this is where the throwaway got stuck half-made in
-    // `provisioning` on 2026-09-24. Refuse here, write nothing, say why.
-    if (seatKind === "daily_driver" && verdict.proxyCountry !== PROXY_COUNTRY) {
-      return refused("seat:proxy_country_mismatch", proxyMismatchDetail(verdict.proxyCountry), verification);
+    // A real seat never gets a seat row while its proxy is outside its own
+    // expected country (or unreported): this is where the throwaway got
+    // stuck half-made in `provisioning` on 2026-09-24. Refuse here, write
+    // nothing, say why.
+    if (seatKind === "daily_driver" && verdict.proxyCountry !== expectedProxyCountry) {
+      return refused("seat:proxy_country_mismatch", proxyMismatchDetail(verdict.proxyCountry, expectedProxyCountry), verification);
     }
 
     const applied: RegistrationResult = await ctx.runMutation(internal.control.applySeatRegistration, {
@@ -2985,6 +3039,8 @@ export const registerSeat = internalAction({
       by: args.by,
       ...config,
       autoProxyCountry: verdict.proxyCountry,
+      expectedProxyCountry,
+      premiumFeatures: verdict.premiumFeatures ?? [],
       seatKind,
     });
     return { ...applied, verification, dailyCap };
@@ -3006,18 +3062,29 @@ export const applySeatRegistration = internalMutation({
     caps: capsValidator,
     humanReserve: v.number(),
     autoProxyCountry: v.union(v.string(), v.null()),
+    /** The seat's own expected proxy country (normalised by registerSeat);
+     * omitted = AE, the pre-2026-10-08 pin. */
+    expectedProxyCountry: v.optional(v.string()),
+    /** The account read's premiumFeatures ([] = free); omitted = not read. */
+    premiumFeatures: v.optional(v.array(v.string())),
     seatKind: v.optional(seatKindValidator),
   },
   returns: registrationResultValidator,
   handler: async (ctx, args): Promise<RegistrationResult> => {
     requireNamedHuman(args.by, "applySeatRegistration");
     const dailyDriver = args.seatKind === "daily_driver";
+    const expectedProxyCountry = normalizeProxyCountry(args.expectedProxyCountry ?? PROXY_COUNTRY);
+    const roster = dailyDriver ? rosterSeat(args.seatId, args.owner) : null;
+    const takesOver = roster?.takesOver;
     if (dailyDriver) {
-      if (rosterSeat(args.seatId, args.owner) === null || PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
+      if (
+        roster === null ||
+        (PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier) && takesOver?.publicIdentifier !== args.publicIdentifier)
+      ) {
         throw new Error("applySeatRegistration: a daily driver must be on seats.ts DAILY_DRIVER_SEATS");
       }
-      if (args.autoProxyCountry !== PROXY_COUNTRY) {
-        throw new Error("applySeatRegistration: a daily driver's proxy must read AE (registerSeat refuses first)");
+      if (args.autoProxyCountry !== expectedProxyCountry) {
+        throw new Error("applySeatRegistration: a daily driver's proxy must read its expected country (registerSeat refuses first)");
       }
     } else if (!PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
       throw new Error("applySeatRegistration: publicIdentifier is not pinned");
@@ -3040,7 +3107,63 @@ export const applySeatRegistration = internalMutation({
 
     // Step 2, create: enter `provisioning`, unless this account already
     // has a seat (idempotent on unipileAccountId).
-    if (seat !== null) {
+    //
+    // Step 2 as a TAKEOVER (Luka 2026-10-08): the roster row names the
+    // record this seat replaces on the same Unipile account
+    // (mahan-throwaway -> mahan-main). The record is relabelled in place:
+    // same document, same account, so one account never holds two seat
+    // records, and everything keyed to the document (its campaigns, runs,
+    // decisions) stays attached. Only a record that never left
+    // `provisioning` (it can never have written to LinkedIn) is taken over;
+    // anything else stops `seat:not_provisioning` for a human to look at.
+    if (seat !== null && takesOver !== undefined && seat.seatId === takesOver.seatId && seat.seatId !== args.seatId) {
+      const from = seat.seatId;
+      let reason: SeatStop | null = null;
+      let detail = "";
+      if (seat.governState !== "provisioning") {
+        reason = "seat:not_provisioning";
+        detail = `seatId=${from} governState=${seat.governState}: only a never-connected record is taken over`;
+      } else if (seatDocs.some((s) => s.seatId === args.seatId && s._id !== seat?._id)) {
+        reason = "seat:seat_id_taken";
+        detail = `seatId=${args.seatId} is held by another account`;
+      }
+      if (reason !== null) {
+        await writeSeatRun(ctx, {
+          ...base,
+          step: "create",
+          seatId: seat._id,
+          arrived: 1,
+          passed: 0,
+          stops: [{ id: args.unipileAccountId, reason, detail }],
+        });
+        steps.push(stoppedStep("create", reason, detail));
+        return { registered: false, reason, seat: summarizeSeat(seat), steps };
+      }
+      await ctx.db.patch("seats", seat._id, {
+        seatId: args.seatId,
+        owner: args.owner,
+        label: args.label,
+        timezone: args.timezone,
+        activeDays: args.activeDays,
+        caps: args.caps,
+        humanReserve: args.humanReserve,
+        rampStageStartedOn: localDateKey(now, args.timezone),
+        expectedProxyCountry,
+        proxyCountry: args.autoProxyCountry ?? "unknown",
+        ...(args.premiumFeatures !== undefined ? { premiumFeatures: args.premiumFeatures } : {}),
+        updatedAt: now,
+      });
+      // A seat-scoped kill-switch row is keyed by the business seatId: it
+      // moves with the seat, so a pause set on the old key still holds.
+      const controlRow = await readControlRow(ctx, from);
+      if (controlRow) await ctx.db.patch("control", controlRow._id, { scope: args.seatId });
+      const bound = (await campaignsBoundTo(ctx, seat._id)).length;
+      const relabel = `relabelled ${from} -> ${args.seatId} (same Unipile account, one seat record; ${bound} campaign(s) stay bound)`;
+      await writeSeatRun(ctx, { ...base, step: "create", seatId: seat._id, arrived: 1, passed: 1, stops: [] });
+      steps.push(passedStep("create", relabel));
+      seat = await ctx.db.get("seats", seat._id);
+      if (!seat) throw new Error("applySeatRegistration: the relabelled seat vanished mid-transaction");
+    } else if (seat !== null) {
       const detail = `seatId=${seat.seatId} governState=${seat.governState}`;
       await writeSeatRun(ctx, {
         ...base,
@@ -3078,7 +3201,11 @@ export const applySeatRegistration = internalMutation({
         activeDays: args.activeDays,
         caps: args.caps,
         humanReserve: args.humanReserve,
-        proxyCountry: PROXY_COUNTRY,
+        // The country the registration read observed (lower-case), and the
+        // seat's own expected country (2026-10-08, per seat).
+        proxyCountry: args.autoProxyCountry ?? "unknown",
+        expectedProxyCountry,
+        ...(args.premiumFeatures !== undefined ? { premiumFeatures: args.premiumFeatures } : {}),
         fence: 0,
         attemptsStarted: 0,
         attemptsResolved: 0,
@@ -3133,7 +3260,7 @@ export const applySeatRegistration = internalMutation({
       const reason = asSeatStop(connect.refused ?? "seat:not_provisioning");
       const detail =
         reason === "seat:proxy_country_mismatch"
-          ? proxyMismatchDetail(args.autoProxyCountry)
+          ? proxyMismatchDetail(args.autoProxyCountry, expectedProxyCountryOf(seat))
           : `governState=${connect.governState}`;
       await writeSeatRun(ctx, {
         ...base,
@@ -3322,6 +3449,70 @@ export const setSeatDailyInvites = internalMutation({
       appliesToday = true;
     }
     return { ...base, changed: true, invitesPerDay, previous, redrawScheduled, appliesToday };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// setSeatProxyCountry (2026-10-08) — change a seat's expected proxy country.
+//
+// Luka: the proxy country is per seat (luka-main GB while he is in the UK,
+// mahan-main FR), set at registration and changeable later. This verb is the
+// "later": when an owner moves, the operator sets the new country here. The
+// hourly health read then holds or frees the seat against the new value.
+//
+// Fail closed, never open: if the seat is sending and the country its last
+// read OBSERVED differs from the new setting, it is paused right now with the
+// same engine pause the hourly read uses (PROXY_MISMATCH_PAUSE), and the
+// owner is paged by the standing-alert sweep. A seat already held for its
+// proxy is NOT freed here even when the last observation matches the new
+// setting: only a fresh health read lifts the hold (within the hour).
+// ---------------------------------------------------------------------------
+
+export const setSeatProxyCountry = internalMutation({
+  args: { seatId: v.string(), country: v.string(), by: v.string() },
+  returns: v.object({
+    refused: v.union(v.string(), v.null()),
+    changed: v.boolean(),
+    seatId: v.string(),
+    expectedProxyCountry: v.union(v.string(), v.null()),
+    previous: v.union(v.string(), v.null()),
+    /** The country the seat's last health read observed. */
+    observedProxyCountry: v.union(v.string(), v.null()),
+    /** true when this call paused a sending seat (observed != new setting). */
+    pausedNow: v.boolean(),
+  }),
+  handler: async (ctx, args) => {
+    requireNamedHuman(args.by, "setSeatProxyCountry");
+    const country = normalizeProxyCountry(args.country);
+    const seat = await seatByKey(ctx, args.seatId);
+    const none = { seatId: args.seatId, expectedProxyCountry: null, previous: null, observedProxyCountry: null, pausedNow: false };
+    if (!seat) return { ...none, refused: "seat:unknown", changed: false };
+    if (seat.governState === "retired") return { ...none, refused: "seat:seat_retired", changed: false };
+    const previous = expectedProxyCountryOf(seat);
+    const result = { refused: null, seatId: seat.seatId, expectedProxyCountry: country, previous, observedProxyCountry: seat.proxyCountry };
+    if (seat.expectedProxyCountry === country) return { ...result, changed: false, pausedNow: false };
+
+    const now = Date.now();
+    await ctx.db.patch("seats", seat._id, { expectedProxyCountry: country, updatedAt: now });
+    let pausedNow = false;
+    if (isSendable(seat.governState) && seat.proxyCountry !== country) {
+      const fresh = await ctx.db.get("seats", seat._id);
+      if (!fresh) throw new Error("setSeatProxyCountry: the seat vanished mid-transaction");
+      await setGovernState(ctx, fresh, "paused", now, { pauseReason: PROXY_MISMATCH_PAUSE });
+      pausedNow = true;
+    }
+    await writeSeatRun(ctx, {
+      verb: "proxy",
+      step: "set",
+      subject: `${seat.seatId}=${country}`,
+      by: args.by,
+      at: now,
+      seatId: seat._id,
+      arrived: 1,
+      passed: 1,
+      stops: [],
+    });
+    return { ...result, changed: true, pausedNow };
   },
 });
 

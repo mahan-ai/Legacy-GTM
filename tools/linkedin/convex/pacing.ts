@@ -275,8 +275,11 @@ export function validateSeat(seat: SeatDescriptor): void {
   }
   for (const type of ["invite", "message", "profile_view"] as const) {
     const cap = seat.caps[type];
-    if (!(cap.dayMax > 0)) {
-      throw new Error(`validateSeat: caps.${type}.dayMax must be > 0, got ${cap.dayMax}`);
+    // 2026-10-08: invite may be 0, the planner's "no invitations today"
+    // (drawDayPlan draws no slot for it). Messages and profile views stay > 0.
+    const ok = type === "invite" ? Number.isInteger(cap.dayMax) && cap.dayMax >= 0 : cap.dayMax > 0;
+    if (!ok) {
+      throw new Error(`validateSeat: caps.${type}.dayMax must be ${type === "invite" ? "a whole number >= 0" : "> 0"}, got ${cap.dayMax}`);
     }
     if (!(cap.hardStopDay >= cap.dayMax)) {
       throw new Error(`validateSeat: caps.${type}.hardStopDay (${cap.hardStopDay}) must be >= dayMax (${cap.dayMax})`);
@@ -480,7 +483,13 @@ export function drawDayPlan(input: {
   // cold-seat ramp are both about invites; message and profile_view use
   // their configured dayMax directly, with no draw of their own — see
   // governor.ts's `effectiveDayCap` call site).
+  // A planner number of 0 (2026-10-08) draws 0 and an empty plan: the floor
+  // of 1 below is only for a positive number. The pct draw still happens, so
+  // the rng sequence under a seed is the same whatever the number.
   const pct = uniformInt(rng, CAP_FLOOR_PCT, CAP_CEIL_PCT);
+  if (seat.caps.invite.dayMax === 0) {
+    return emptyPlan({ seat, localDate, seed, drawnAt, drawnCap: 0 });
+  }
   const drawnCap = Math.max(1, Math.floor((seat.caps.invite.dayMax * pct) / 100));
 
   // (3) the base intersection: seat zone/date/sanity/activeDays/holidays x

@@ -538,6 +538,7 @@ def test_definite_statuses_and_order_refusal_codes_closed_sets():
     check("ORDER_REFUSAL_CODES", ORDER_REFUSAL_CODES, frozenset({
         "sequence:order_cancelled", "sequence:duplicate_profile",
         "order:key_conflict", "order:malformed", "engine:unauthorized",
+        "sequence:note_needs_premium",
     }))
     check("SUPPRESSION_REASONS", set(SUPPRESSION_REASONS), {
         "do_not_contact", "unsubscribed", "cross_channel_reply", "email_window_open",

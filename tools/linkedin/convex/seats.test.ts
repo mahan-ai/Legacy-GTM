@@ -75,6 +75,10 @@ import {
   dailyDriverCaps,
   proxyCountryOf,
   proxyMismatchDetail,
+  normalizeProxyCountry,
+  expectedProxyCountryOf,
+  premiumFeaturesOf,
+  seatSendsNotes,
 } from "./seats";
 import type { UnipileAccount, UnipileResult } from "./unipile";
 import type { UnipileClassification } from "./errors";
@@ -1804,7 +1808,13 @@ describe("WPU17 section E: pinned identifiers, synthetic marker, default caps, l
   });
 
   test("a healthy pinned account verifies, with the proxy country lower-cased for completeConnect's gate", () => {
-    expect(verify(ok(account()))).toEqual({ ok: true, presence: "running", proxyCountry: "ae", sourceStatuses: ["OK"] });
+    expect(verify(ok(account()))).toEqual({
+      ok: true,
+      presence: "running",
+      proxyCountry: "ae",
+      premiumFeatures: null,
+      sourceStatuses: ["OK"],
+    });
     const noProxy = verify(ok(account({ country: null })));
     expect(noProxy.ok && noProxy.proxyCountry).toBeNull();
   });
@@ -1845,9 +1855,11 @@ describe("WPU17 section E: pinned identifiers, synthetic marker, default caps, l
 
 describe("2026-10-08 section F: the roster, the planner's daily number, the proxy helpers", () => {
   test("the roster is exactly luka-main/luka and mahan-main/mahan, and the owner must match", () => {
+    // Luka 2026-10-08: mahan-main takes over the record the engine had as
+    // `mahan-throwaway` (it is Mahan's main account).
     expect(DAILY_DRIVER_SEATS).toEqual([
       { seatId: "luka-main", owner: "luka" },
-      { seatId: "mahan-main", owner: "mahan" },
+      { seatId: "mahan-main", owner: "mahan", takesOver: { seatId: "mahan-throwaway", publicIdentifier: "mahan-javaheri-b70430173" } },
     ]);
     expect(rosterSeat("luka-main", "luka")).toEqual({ seatId: "luka-main", owner: "luka" });
     expect(rosterSeat("luka-main", "mahan")).toBeNull();
@@ -1855,11 +1867,12 @@ describe("2026-10-08 section F: the roster, the planner's daily number, the prox
     expect(DAILY_DRIVER_HUMAN_RESERVE).toBe(8);
   });
 
-  test("clampInvitesPerDay: 1..16 pass, above 16 is cut to 16 and named, a typo throws", () => {
+  test("clampInvitesPerDay: 0..16 pass (0 = no invitations), above 16 is cut to 16 and named, a typo throws", () => {
+    expect(clampInvitesPerDay(0)).toEqual({ invitesPerDay: 0, clampedFrom: null });
     expect(clampInvitesPerDay(1)).toEqual({ invitesPerDay: 1, clampedFrom: null });
     expect(clampInvitesPerDay(16)).toEqual({ invitesPerDay: 16, clampedFrom: null });
     expect(clampInvitesPerDay(40)).toEqual({ invitesPerDay: 16, clampedFrom: 40 });
-    for (const bad of [0, -3, 2.5, Number.NaN]) expect(() => clampInvitesPerDay(bad)).toThrow(/whole number from 1 to 16/);
+    for (const bad of [-1, -3, 2.5, Number.NaN]) expect(() => clampInvitesPerDay(bad)).toThrow(/whole number from 0 to 16/);
   });
 
   test("dailyDriverCaps: only the invite day cap follows the planner; every hard stop stays at PRD §2.3", () => {
@@ -1878,10 +1891,101 @@ describe("2026-10-08 section F: the roster, the planner's daily number, the prox
     expect(proxyCountryOf({ connection_params: { im: {} } } as unknown as UnipileAccount)).toBeNull();
   });
 
-  test("proxyMismatchDetail names what Unipile reports, what the seat needs and the fix", () => {
-    expect(proxyMismatchDetail("fr")).toMatch(/Unipile reports the proxy in FR; every seat must egress from AE/);
-    expect(proxyMismatchDetail("fr")).toMatch(/"country":"AE"/);
-    expect(proxyMismatchDetail(null)).toMatch(/Unipile reports no proxy country at all/);
+  test("proxyMismatchDetail names what Unipile reports, what THIS seat expects and the fix", () => {
+    expect(proxyMismatchDetail("fr", "ae")).toMatch(/Unipile reports the proxy in FR; this seat must egress from AE/);
+    expect(proxyMismatchDetail("fr", "ae")).toMatch(/"country":"AE"/);
+    expect(proxyMismatchDetail("ae", "gb")).toMatch(/proxy in AE; this seat must egress from GB/);
+    expect(proxyMismatchDetail("ae", "gb")).toMatch(/"country":"GB"/);
+    expect(proxyMismatchDetail("ae", "gb")).toMatch(/control:setSeatProxyCountry/);
+    expect(proxyMismatchDetail(null, "fr")).toMatch(/Unipile reports no proxy country at all/);
+  });
+
+  test("normalizeProxyCountry: two letters, lower-cased; 'UK' and anything else malformed throw", () => {
+    expect(normalizeProxyCountry("GB")).toBe("gb");
+    expect(normalizeProxyCountry(" fr ")).toBe("fr");
+    expect(normalizeProxyCountry("ae")).toBe("ae");
+    for (const bad of ["UK", "uk", "", "G", "GBR", "g1", "United Kingdom"]) {
+      expect(() => normalizeProxyCountry(bad)).toThrow();
+    }
+  });
+
+  test("expectedProxyCountryOf: the seat's own setting, else the old AE pin", () => {
+    expect(expectedProxyCountryOf({ expectedProxyCountry: "gb" })).toBe("gb");
+    expect(expectedProxyCountryOf({})).toBe("ae");
+  });
+
+  test("premiumFeaturesOf and seatSendsNotes: an empty or unread list is a free account (fail closed)", () => {
+    const withFeatures = (f: unknown) => ({ connection_params: { im: { premiumFeatures: f } } }) as unknown as UnipileAccount;
+    expect(premiumFeaturesOf(withFeatures(["premium"]))).toEqual(["premium"]);
+    expect(premiumFeaturesOf(withFeatures([]))).toEqual([]);
+    expect(premiumFeaturesOf(withFeatures(undefined))).toBeNull();
+    expect(seatSendsNotes({ premiumFeatures: ["premium"] })).toBe(true);
+    expect(seatSendsNotes({ premiumFeatures: ["sales_navigator"] })).toBe(true);
+    expect(seatSendsNotes({ premiumFeatures: [] })).toBe(false);
+    expect(seatSendsNotes({})).toBe(false);
+  });
+});
+
+describe("2026-10-08: the proxy country is PER SEAT (luka-main GB, mahan-main FR) on every hourly read", () => {
+  const read = (t: T, seatId: Id<"seats">, proxyCountry: string | null, premiumFeatures?: string[] | null) =>
+    t.run((ctx) =>
+      applyUnipileStatus(ctx, {
+        seatId,
+        unipileStatus: "running",
+        isLocked: false,
+        proxyCountry,
+        ...(premiumFeatures !== undefined ? { premiumFeatures } : {}),
+        at: NOW,
+      }),
+    );
+
+  test("a GB seat reading GB keeps sending; reading AE (the old global pin) pauses it and pages its owner", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { seatId: "luka-main", owner: "luka", governState: "active", expectedProxyCountry: "gb" });
+    const ok = await read(t, seatId, "gb");
+    expect(ok.governState).toBe("active");
+    expect(ok.pauseApplied).toBeNull();
+    expect(ok.alerts.map((a) => a.id)).not.toContain("alert:proxy_country_mismatch");
+
+    const moved = await read(t, seatId, "ae");
+    expect(moved.governState).toBe("paused");
+    expect(moved.pauseApplied).toBe(PROXY_MISMATCH_PAUSE);
+    const alert = moved.alerts.find((a) => a.id === "alert:proxy_country_mismatch");
+    expect(alert?.severity).toBe("page");
+    expect(alert?.detail).toBe("proxyCountry=ae expected=gb");
+  });
+
+  test("an FR seat held off its country resumes by itself on the first read that shows FR again", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { seatId: "mahan-main", owner: "mahan", governState: "active", expectedProxyCountry: "fr" });
+    expect((await read(t, seatId, "de")).governState).toBe("paused");
+    expect((await read(t, seatId, "de")).autoRecovered).toBe(false);
+    const back = await read(t, seatId, "fr");
+    expect(back.autoRecovered).toBe(true);
+    expect(back.governState).toBe("ramping"); // the engine's own resume state; sends at the planner's pace
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.pauseReason).toBeUndefined();
+    expect(seat?.proxyCountry).toBe("fr");
+  });
+
+  test("a seat with no setting of its own still expects AE (every seat registered before 2026-10-08)", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { governState: "active" });
+    expect((await read(t, seatId, "ae")).governState).toBe("active");
+    expect((await read(t, seatId, "gb")).governState).toBe("paused");
+  });
+
+  test("the same read records premiumFeatures; a webhook-style observation (no read) leaves them alone", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { governState: "active", expectedProxyCountry: "fr" });
+    await read(t, seatId, "fr", []);
+    expect((await t.run((ctx) => ctx.db.get("seats", seatId)))?.premiumFeatures).toEqual([]);
+    await read(t, seatId, "fr", ["premium"]);
+    expect((await t.run((ctx) => ctx.db.get("seats", seatId)))?.premiumFeatures).toEqual(["premium"]);
+    await t.run((ctx) => applyUnipileStatus(ctx, { seatId, unipileStatus: "running", isLocked: false, at: NOW }));
+    expect((await t.run((ctx) => ctx.db.get("seats", seatId)))?.premiumFeatures).toEqual(["premium"]);
+    await read(t, seatId, "fr", null);
+    expect((await t.run((ctx) => ctx.db.get("seats", seatId)))?.premiumFeatures).toEqual([]);
   });
 });
 

@@ -176,6 +176,13 @@ REASONS: dict[str, frozenset[str]] = {
         # reconciler classifies it: ours clears the hold, a human's ends
         # the enrollment (§6.7).
         "sequence:attribution_hold",
+        # 2026-10-08 (Luka), an order-time refusal like
+        # `sequence:duplicate_profile`: a `note` campaign's order on a seat
+        # whose LinkedIn account has no Premium (Unipile `premiumFeatures`
+        # empty or never read). A free account sends about 5 notes a month,
+        # so `orders.ts` `create` enrolls nothing until a health read shows
+        # Premium. The seat's no-note campaigns are unaffected.
+        "sequence:note_needs_premium",
     }),
     "seat": frozenset({
         # registerSeat's live verification (GET /accounts/{id}). A refusal

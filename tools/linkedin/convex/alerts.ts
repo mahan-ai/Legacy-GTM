@@ -155,7 +155,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import schema from "./schema";
 import { localDateKey, zonedFields } from "./timezones";
 import { SENDING_SWEEP_AGE_MS } from "./sequence";
-import { evaluateSeatAlerts } from "./seats";
+import { evaluateSeatAlerts, expectedProxyCountryOf } from "./seats";
 import { ATTIO_BASE } from "./suppression";
 
 // ---------------------------------------------------------------------------
@@ -245,6 +245,9 @@ export type AlertFacts = {
   /** seat_proxy_mismatch: the country the seat's last health read showed
    * (lower-case, or "unknown"). */
   proxyCountry?: string;
+  /** seat_proxy_mismatch: the seat's own expected country (lower-case;
+   * per seat since 2026-10-08, "ae" for a seat with no setting). */
+  expectedProxyCountry?: string;
   // Free text a caller (raise()'s own `detail` argument, in particular) may
   // carry. renderAlert NEVER reads this field, for ANY kind, including the
   // "unknown kind" fallback below — it is exactly the field that might
@@ -310,10 +313,12 @@ export function renderAlert(kind: string, facts: AlertFacts): string {
     case "seat_proxy_mismatch":
       return (
         `:warning: LinkedIn engine, seat \`${f(facts.seatName)}\`'s Unipile proxy reads ` +
-        `\`${f(facts.proxyCountry).toUpperCase()}\`, not the UAE (\`AE\`), at \`${f(facts.time)}\`. ` +
-        `Sending on this seat is held (reads continue) until a health read shows AE again. ` +
+        `\`${f(facts.proxyCountry).toUpperCase()}\`, not this seat's expected ` +
+        `\`${f(facts.expectedProxyCountry ?? "ae").toUpperCase()}\`, at \`${f(facts.time)}\`. ` +
+        `Sending on this seat is held (reads continue) until a health read shows ` +
+        `\`${f(facts.expectedProxyCountry ?? "ae").toUpperCase()}\` again. ` +
         `<@${facts.owner ?? "Luka"}>: no VPN on this account; the operator fixes the proxy country ` +
-        `(tools/linkedin/CLAUDE.md, "Proxy not AE"), or you reconnect from your normal UAE network.`
+        `(tools/linkedin/CLAUDE.md, "Proxy not in the seat's country"), or you reconnect from your normal network.`
       );
 
     case "ramp_step_passed":
@@ -881,6 +886,7 @@ export async function runStandingAlertsSweep(ctx: ActionCtx, now: number): Promi
       // seat owner"); two real seats since 2026-10-08.
       owner: ownerDisplay(seat?.owner),
       proxyCountry: seat?.proxyCountry,
+      expectedProxyCountry: seat ? expectedProxyCountryOf(seat) : undefined,
     });
     const result = await postAndRecord(ctx, text, record);
     if (result.status === 429) rateLimited = result;

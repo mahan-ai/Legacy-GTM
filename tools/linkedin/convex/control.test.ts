@@ -39,7 +39,7 @@ import { FakeUnipile } from "./fakeUnipile";
 import { SEAT_STOPS } from "./reasons";
 import { PURGE_BATCH } from "./control";
 import { decide } from "./governor";
-import { DEFAULT_CAMPAIGN_WINDOW } from "./pacing";
+import { DEFAULT_CAMPAIGN_WINDOW, drawDayPlan } from "./pacing";
 import { seatDescriptorFromDoc } from "./sequence";
 
 const modules = import.meta.glob("./**/*.*s");
@@ -2392,7 +2392,13 @@ describe("WPU17 registerSeat: adopt an already-connected Unipile account", () =>
       ["create", true],
       ["connect", true],
     ]);
-    expect(result.verification).toEqual({ presence: "running", proxyCountry: "ae", sourceStatuses: ["OK"] });
+    expect(result.verification).toEqual({
+      presence: "running",
+      proxyCountry: "ae",
+      expectedProxyCountry: "ae",
+      premiumFeatures: [],
+      sourceStatuses: ["OK"],
+    });
 
     const seats = await t.run((ctx) => ctx.db.query("seats").collect());
     expect(seats).toHaveLength(1);
@@ -3001,13 +3007,17 @@ function dailyArgs(overrides: Record<string, unknown> = {}) {
     owner: "luka",
     timezone: "Asia/Dubai",
     invitesPerDay: 5,
+    // Luka 2026-10-08: luka-main's proxy is GB (he is in the UK for now).
+    expectedProxyCountry: "GB",
     by: "luka",
     ...overrides,
   };
 }
 
-function lukaAccount(overrides: { country?: string | null; sources?: unknown[] } = {}) {
-  const body = accountBody({ id: LUKA_ACCOUNT_ID, publicIdentifier: LUKA_IDENTIFIER, sources: overrides.sources }) as any;
+/** Luka's account as the live read shows it: proxy GB, Premium. */
+function lukaAccount(overrides: { country?: string | null; sources?: unknown[]; premiumFeatures?: string[] } = {}) {
+  const body = accountBody({ id: LUKA_ACCOUNT_ID, publicIdentifier: LUKA_IDENTIFIER, sources: overrides.sources, country: "GB" }) as any;
+  body.connection_params.im.premiumFeatures = overrides.premiumFeatures ?? ["premium"];
   if (overrides.country === null) delete body.connection_params.im.proxy;
   else if (overrides.country !== undefined) body.connection_params.im.proxy = { country: overrides.country };
   return body;
@@ -3039,7 +3049,13 @@ describe("2026-10-08 registerSeat daily_driver: a real seat registers straight i
       ["connect", true],
       ["activate", true],
     ]);
-    expect(result.verification).toEqual({ presence: "running", proxyCountry: "ae", sourceStatuses: ["OK"] });
+    expect(result.verification).toEqual({
+      presence: "running",
+      proxyCountry: "gb",
+      expectedProxyCountry: "gb",
+      premiumFeatures: ["premium"],
+      sourceStatuses: ["OK"],
+    });
     expect(result.dailyCap).toEqual({ invitesPerDay: 5, clampedFrom: null });
     expect(result.seat).toMatchObject({ seatId: "luka-main", governState: "active", rampStage: 4 });
 
@@ -3047,7 +3063,9 @@ describe("2026-10-08 registerSeat daily_driver: a real seat registers straight i
     expect(seat.governState).toBe("active");
     expect(seat.owner).toBe("luka");
     expect(seat.humanReserve).toBe(8);
-    expect(seat.proxyCountry).toBe("ae");
+    expect(seat.proxyCountry).toBe("gb");
+    expect(seat.expectedProxyCountry).toBe("gb");
+    expect(seat.premiumFeatures).toEqual(["premium"]);
     expect(seat.caps).toEqual({
       invite: { dayMax: 5, hardStopDay: 20, weekMax: 80, hardStopWeek: 90, randomisationFloorPct: 80 },
       message: { dayMax: 25, hardStopDay: 30, randomisationFloorPct: 80 },
@@ -3094,8 +3112,9 @@ describe("2026-10-08 registerSeat daily_driver: a real seat registers straight i
     expect(result.registered).toBe(false);
     expect(result.reason).toBe("seat:proxy_country_mismatch");
     expect(result.verification.proxyCountry).toBe("fr");
+    expect(result.verification.expectedProxyCountry).toBe("gb");
     expect(result.steps).toHaveLength(1);
-    expect(result.steps[0].detail).toMatch(/Unipile reports the proxy in FR; every seat must egress from AE/);
+    expect(result.steps[0].detail).toMatch(/Unipile reports the proxy in FR; this seat must egress from GB/);
     expect(result.seat).toBeNull();
     expect(await countAll(t)).toMatchObject({ seats: 0, runs: 0 });
   });
@@ -3110,12 +3129,13 @@ describe("2026-10-08 registerSeat daily_driver: a real seat registers straight i
     expect((await countAll(t)).seats).toBe(0);
   });
 
-  test("once the proxy reads AE the same call registers (the fix is a re-run, no half-made seat to clean up)", async () => {
+  test("the old global pin is gone: a GB seat reading AE is refused; once the proxy reads GB the same call registers", async () => {
     const t = newT();
-    stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount({ country: "FR" }));
-    expect((await t.action(REGISTER, dailyArgs())).registered).toBe(false);
-    vi.unstubAllGlobals();
     stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount({ country: "AE" }));
+    expect((await t.action(REGISTER, dailyArgs())).reason).toBe("seat:proxy_country_mismatch");
+    expect((await countAll(t)).seats).toBe(0);
+    vi.unstubAllGlobals();
+    stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount({ country: "GB" }));
     const ok = await t.action(REGISTER, dailyArgs());
     expect(ok.registered).toBe(true);
     expect(ok.seat.governState).toBe("active");
@@ -3142,8 +3162,13 @@ describe("2026-10-08 registerSeat daily_driver: a real seat registers straight i
     const { invitesPerDay: _omit, ...noNumber } = dailyArgs();
     void _omit;
     await expect(t.action(REGISTER, noNumber)).rejects.toThrow(/needs invitesPerDay/);
-    await expect(t.action(REGISTER, dailyArgs({ invitesPerDay: 0 }))).rejects.toThrow(/whole number from 1 to 16/);
-    await expect(t.action(REGISTER, dailyArgs({ invitesPerDay: 2.5 }))).rejects.toThrow(/whole number from 1 to 16/);
+    await expect(t.action(REGISTER, dailyArgs({ invitesPerDay: -1 }))).rejects.toThrow(/whole number from 0 to 16/);
+    await expect(t.action(REGISTER, dailyArgs({ invitesPerDay: 2.5 }))).rejects.toThrow(/whole number from 0 to 16/);
+    const { expectedProxyCountry: _c, ...noCountry } = dailyArgs();
+    void _c;
+    await expect(t.action(REGISTER, noCountry)).rejects.toThrow(/needs expectedProxyCountry/);
+    await expect(t.action(REGISTER, dailyArgs({ expectedProxyCountry: "UK" }))).rejects.toThrow(/use "GB"/);
+    await expect(t.action(REGISTER, dailyArgs({ expectedProxyCountry: "Britain" }))).rejects.toThrow(/two-letter/);
     await expect(
       t.action(REGISTER, dailyArgs({ caps: { invite: { dayMax: 16, hardStopDay: 20, randomisationFloorPct: 80 } } })),
     ).rejects.toThrow(/caps come from invitesPerDay/);
@@ -3176,7 +3201,7 @@ describe("2026-10-08 registerSeat daily_driver: a real seat registers straight i
       "mahan.json": {
         status: 200,
         headers: {},
-        body: accountBody({ id: "MahanMainAcct000000001", publicIdentifier: "mahan-main-handle" }),
+        body: accountBody({ id: "MahanMainAcct000000001", publicIdentifier: "mahan-main-handle", country: "FR" }),
         _source: "synthetic",
       },
     });
@@ -3187,13 +3212,235 @@ describe("2026-10-08 registerSeat daily_driver: a real seat registers straight i
     await t.action(REGISTER, dailyArgs({ invitesPerDay: 6 }));
     const mahan = await t.action(
       REGISTER,
-      dailyArgs({ unipileAccountId: "MahanMainAcct000000001", publicIdentifier: "mahan-main-handle", seatId: "mahan-main", owner: "mahan", invitesPerDay: 4, by: "mahan" }),
+      dailyArgs({
+        unipileAccountId: "MahanMainAcct000000001",
+        publicIdentifier: "mahan-main-handle",
+        seatId: "mahan-main",
+        owner: "mahan",
+        invitesPerDay: 4,
+        expectedProxyCountry: "FR",
+        by: "mahan",
+      }),
     );
     expect(mahan.registered).toBe(true);
     const seats = await t.run((ctx) => ctx.db.query("seats").collect());
-    expect(seats.map((s) => [s.seatId, s.governState, s.caps.invite.dayMax]).sort()).toEqual([
-      ["luka-main", "active", 6],
-      ["mahan-main", "active", 4],
+    expect(seats.map((s) => [s.seatId, s.governState, s.caps.invite.dayMax, s.expectedProxyCountry]).sort()).toEqual([
+      ["luka-main", "active", 6, "gb"],
+      ["mahan-main", "active", 4, "fr"],
+    ]);
+  });
+
+  test("invitesPerDay 0 (the planner's LinkedIn total is 0): the seat registers active and the governor lets no invite through", async () => {
+    const t = newT();
+    stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount());
+    const result = await t.action(REGISTER, dailyArgs({ invitesPerDay: 0 }));
+    expect(result.registered).toBe(true);
+    expect(result.dailyCap).toEqual({ invitesPerDay: 0, clampedFrom: null });
+    const seat = (await t.run((ctx) => ctx.db.query("seats").collect()))[0];
+    expect(seat.caps.invite.dayMax).toBe(0);
+    const now = Date.now();
+    const descriptor = seatDescriptorFromDoc(seat);
+    const plan = drawDayPlan({
+      seat: descriptor,
+      localDate: localDateKey(now, "Asia/Dubai"),
+      planRecipientZone: "America/New_York",
+      planCampaignWindow: DEFAULT_CAMPAIGN_WINDOW,
+      seed: "zero",
+      drawnAt: now,
+    });
+    expect(plan.drawnCap).toBe(0);
+    expect(plan.slots).toHaveLength(0);
+    const d = decide({
+      seat: descriptor,
+      actionType: "invite",
+      now,
+      control: { globalPaused: false, seatPaused: false, dryRun: true },
+      mode: "peek",
+      plan,
+      windows: { rows: [], atCap: false, asOf: now },
+      totals: { rows: [], atCap: false, asOf: now },
+      recipient: { zone: "America/New_York", tzSource: "state", campaignWindow: DEFAULT_CAMPAIGN_WINDOW },
+      health: { pendingInvites: 0, invitations: [], checkpointCooldownUntil: null, pollCooldownUntil: null },
+      seatAttemptInFlight: false,
+    });
+    expect(d.verdict).not.toBe("allow");
+  });
+});
+
+// ===========================================================================
+// 2026-10-08 (Luka) — Mahan's main account IS the account the engine had as
+// `mahan-throwaway`. registerSeat as `mahan-main` takes that record over in
+// place: same document, same Unipile account, never two seat records.
+// ===========================================================================
+
+describe("2026-10-08 registerSeat mahan-main takes over the mahan-throwaway record (one record per account)", () => {
+  beforeEach(() => {
+    vi.stubEnv("UNIPILE_DSN", "https://api.unipile.test:1234");
+    vi.stubEnv("UNIPILE_API_KEY", "test-key");
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  /** Mahan's main as the live read shows it: proxy FR, free LinkedIn. */
+  const mahanAccount = () => accountBody({ country: "FR" });
+  const mahanArgs = (overrides: Record<string, unknown> = {}) =>
+    dailyArgs({
+      unipileAccountId: THROWAWAY_ACCOUNT_ID,
+      publicIdentifier: PINNED_IDENTIFIER,
+      seatId: "mahan-main",
+      owner: "mahan",
+      invitesPerDay: 0,
+      expectedProxyCountry: "FR",
+      ...overrides,
+    });
+
+  test("relabels the provisioning record in place: same _id, mahan-main, daily-driver settings, FR, free, active; drafts stay bound", async () => {
+    const t = newT();
+    const oldId = await seedSeat(t, { seatId: "mahan-throwaway", unipileAccountId: THROWAWAY_ACCOUNT_ID, governState: "provisioning", humanReserve: 0 });
+    const campaignDocId = await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(oldId)));
+    await t.run((ctx) => ctx.db.insert("control", { scope: "mahan-throwaway", paused: false, dryRun: true, maxActionsPerTick: 1, updatedAt: 1 } as any));
+    stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, mahanAccount());
+
+    const result = await t.action(REGISTER, mahanArgs());
+
+    expect(result.registered).toBe(true);
+    expect(result.reason).toBeNull();
+    expect(result.steps.map((s: { step: string; passed: boolean }) => [s.step, s.passed])).toEqual([
+      ["verify", true],
+      ["create", true],
+      ["connect", true],
+      ["activate", true],
+    ]);
+    expect(result.steps[1].detail).toMatch(/relabelled mahan-throwaway -> mahan-main/);
+    expect(result.verification).toMatchObject({ proxyCountry: "fr", expectedProxyCountry: "fr", premiumFeatures: [] });
+
+    const seats = await t.run((ctx) => ctx.db.query("seats").collect());
+    expect(seats).toHaveLength(1);
+    const seat = seats[0];
+    expect(seat._id).toBe(oldId);
+    expect(seat.seatId).toBe("mahan-main");
+    expect(seat.owner).toBe("mahan");
+    expect(seat.label).toBe("mahan-main");
+    expect(seat.governState).toBe("active");
+    expect(seat.humanReserve).toBe(8);
+    expect(seat.caps.invite.dayMax).toBe(0);
+    expect(seat.expectedProxyCountry).toBe("fr");
+    expect(seat.proxyCountry).toBe("fr");
+    expect(seat.premiumFeatures).toEqual([]);
+    expect((await t.run((ctx) => ctx.db.get("campaigns", campaignDocId)))?.seatId).toBe(oldId);
+    const controlScopes = (await t.run((ctx) => ctx.db.query("control").collect())).map((c) => c.scope);
+    expect(controlScopes).toEqual(["mahan-main"]);
+    expectBalancedSeatRuns(await seatRuns(t));
+
+    // Idempotent afterwards, by either name: one record, unchanged.
+    const before = (await t.run((ctx) => ctx.db.query("seats").collect()))[0];
+    expect((await t.action(REGISTER, mahanArgs())).reason).toBe("seat:already_registered");
+    expect((await t.action(REGISTER, registerArgs())).reason).toBe("seat:already_registered");
+    const after = await t.run((ctx) => ctx.db.query("seats").collect());
+    expect(after).toHaveLength(1);
+    expect(after[0]).toEqual(before);
+  });
+
+  test("a record that ever left provisioning is not taken over: create stops seat:not_provisioning and nothing changes", async () => {
+    const t = newT();
+    const oldId = await seedSeat(t, { seatId: "mahan-throwaway", unipileAccountId: THROWAWAY_ACCOUNT_ID, governState: "ramping" });
+    const before = await t.run((ctx) => ctx.db.get("seats", oldId));
+    stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, mahanAccount());
+
+    const result = await t.action(REGISTER, mahanArgs());
+
+    expect(result.registered).toBe(false);
+    expect(result.reason).toBe("seat:not_provisioning");
+    expect(await t.run((ctx) => ctx.db.get("seats", oldId))).toEqual(before);
+    expectBalancedSeatRuns(await seatRuns(t));
+  });
+
+  test("Mahan's proxy is FR and stays FR: an FR expectation registers, a GB or AE expectation is refused with nothing written", async () => {
+    const t = newT();
+    await seedSeat(t, { seatId: "mahan-throwaway", unipileAccountId: THROWAWAY_ACCOUNT_ID, governState: "provisioning" });
+    stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, mahanAccount());
+    for (const wrong of ["GB", "AE"]) {
+      const refused = await t.action(REGISTER, mahanArgs({ expectedProxyCountry: wrong }));
+      expect(refused.reason).toBe("seat:proxy_country_mismatch");
+      expect((await t.run((ctx) => ctx.db.query("seats").collect()))[0].seatId).toBe("mahan-throwaway");
+    }
+    expect((await t.action(REGISTER, mahanArgs())).registered).toBe(true);
+  });
+
+  test("luka-main can never take over the throwaway's identifier (only the roster row that names it can)", async () => {
+    const t = newT();
+    const fake = stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, mahanAccount());
+    const result = await t.action(REGISTER, mahanArgs({ seatId: "luka-main", owner: "luka" }));
+    expect(result.reason).toBe("seat:not_on_roster");
+    expect(fake.calls).toHaveLength(0);
+  });
+});
+
+describe("2026-10-08 setSeatProxyCountry: the per-seat country, changeable later, fail closed", () => {
+  const SETP = internal.control.setSeatProxyCountry;
+
+  test("changing an active GB seat to AE while its last read showed GB pauses it now; a balanced run is written", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { seatId: "luka-main", owner: "luka", governState: "active", expectedProxyCountry: "gb", proxyCountry: "gb" });
+    const result = await t.mutation(SETP, { seatId: "luka-main", country: "AE", by: "luka" });
+    expect(result).toEqual({
+      refused: null,
+      changed: true,
+      seatId: "luka-main",
+      expectedProxyCountry: "ae",
+      previous: "gb",
+      observedProxyCountry: "gb",
+      pausedNow: true,
+    });
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.expectedProxyCountry).toBe("ae");
+    expect(seat?.governState).toBe("paused");
+    expect(seat?.pauseReason).toBe("unipile:proxy_country_mismatch");
+    expect(seat?.paused).toBe(false);
+    const runs = await seatRuns(t);
+    expect(runs[0].runId.startsWith("seat:proxy:set:luka-main=ae:by=luka:")).toBe(true);
+    expectBalancedSeatRuns(runs);
+
+    // The next health read showing AE frees it (the hourly check's own rule).
+    const back = await t.run((ctx) =>
+      applyUnipileStatus(ctx, { seatId, unipileStatus: "running", isLocked: false, proxyCountry: "ae", at: Date.now() }),
+    );
+    expect(back.autoRecovered).toBe(true);
+  });
+
+  test("a change that matches the last observed country does not pause; the same country is a no-op", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { seatId: "mahan-main", owner: "mahan", governState: "active", expectedProxyCountry: "ae", proxyCountry: "fr" });
+    const r = await t.mutation(SETP, { seatId: "mahan-main", country: "fr", by: "luka" });
+    expect(r.changed).toBe(true);
+    expect(r.pausedNow).toBe(false);
+    expect((await t.run((ctx) => ctx.db.get("seats", seatId)))?.governState).toBe("active");
+    const again = await t.mutation(SETP, { seatId: "mahan-main", country: "FR", by: "luka" });
+    expect(again.changed).toBe(false);
+    expect(await seatRuns(t)).toHaveLength(1);
+  });
+
+  test("refusals and typos: unknown seat, retired seat, 'UK', a non-human `by`", async () => {
+    const t = newT();
+    await seedSeat(t, { seatId: "old-seat", governState: "retired" });
+    expect((await t.mutation(SETP, { seatId: "nobody", country: "GB", by: "luka" })).refused).toBe("seat:unknown");
+    expect((await t.mutation(SETP, { seatId: "old-seat", country: "GB", by: "luka" })).refused).toBe("seat:seat_retired");
+    await expect(t.mutation(SETP, { seatId: "old-seat", country: "UK", by: "luka" })).rejects.toThrow(/use "GB"/);
+    await expect(t.mutation(SETP, { seatId: "old-seat", country: "GB", by: "agent" })).rejects.toThrow();
+    expect(await seatRuns(t)).toHaveLength(0);
+  });
+
+  test("control:status shows each seat's expected and observed country, its premium list and whether notes may run", async () => {
+    const t = newT();
+    await seedSeat(t, { seatId: "luka-main", owner: "luka", governState: "active", expectedProxyCountry: "gb", proxyCountry: "gb", premiumFeatures: ["premium"] });
+    await seedSeat(t, { seatId: "mahan-main", owner: "mahan", governState: "active", expectedProxyCountry: "fr", proxyCountry: "fr", premiumFeatures: [] });
+    const status = await t.query(internal.control.status, { now: Date.now() });
+    const rows = status.seats.map((s: any) => [s.seatId, s.proxyCountry, s.expectedProxyCountry, s.premiumFeatures, s.notesAllowed]);
+    expect(rows.sort()).toEqual([
+      ["luka-main", "gb", "gb", ["premium"], true],
+      ["mahan-main", "fr", "fr", [], false],
     ]);
   });
 });
@@ -3295,12 +3542,23 @@ describe("2026-10-08 setSeatDailyInvites: the planner's number reaches the seat,
     expect(await redrawJobs(t)).toHaveLength(0);
   });
 
-  test("refusals and typos: unknown seat, retired seat, 0 or 2.5, a non-human `by`", async () => {
+  test("0 is the planner's no-invitations number: written as the invite day cap, every other cap untouched", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { seatId: "luka-main", caps: CAPS });
+    const result = await t.mutation(SET, { seatId: "luka-main", invitesPerDay: 0, by: "luka" });
+    expect(result.changed).toBe(true);
+    expect(result.invitesPerDay).toBe(0);
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.caps.invite).toEqual({ ...CAPS.invite, dayMax: 0 });
+    expect(seat?.caps.message).toEqual(CAPS.message);
+  });
+
+  test("refusals and typos: unknown seat, retired seat, -1 or 2.5, a non-human `by`", async () => {
     const t = newT();
     await seedSeat(t, { seatId: "old-seat", governState: "retired", caps: CAPS });
     expect((await t.mutation(SET, { seatId: "nobody", invitesPerDay: 5, by: "luka" })).refused).toBe("seat:unknown");
     expect((await t.mutation(SET, { seatId: "old-seat", invitesPerDay: 5, by: "luka" })).refused).toBe("seat:seat_retired");
-    await expect(t.mutation(SET, { seatId: "old-seat", invitesPerDay: 0, by: "luka" })).rejects.toThrow(/whole number/);
+    await expect(t.mutation(SET, { seatId: "old-seat", invitesPerDay: -1, by: "luka" })).rejects.toThrow(/whole number/);
     await expect(t.mutation(SET, { seatId: "old-seat", invitesPerDay: 2.5, by: "luka" })).rejects.toThrow(/whole number/);
     await expect(t.mutation(SET, { seatId: "old-seat", invitesPerDay: 5, by: "agent" })).rejects.toThrow();
     expect(await seatRuns(t)).toHaveLength(0);

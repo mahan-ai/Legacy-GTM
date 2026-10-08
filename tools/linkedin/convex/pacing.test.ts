@@ -187,9 +187,21 @@ describe("validateSeat", () => {
     expect(() => validateSeat(seat({ rampStage: 0 as never }))).toThrow();
   });
 
-  test("dayMax must be > 0", () => {
-    expect(() => validateSeat(seat({ dayMax: 0 }))).toThrow();
+  test("invite dayMax is a whole number >= 0 (0 = the planner's no-invitations day); message and profile_view stay > 0", () => {
+    expect(() => validateSeat(seat({ dayMax: 0 }))).not.toThrow();
     expect(() => validateSeat(seat({ dayMax: -1 }))).toThrow();
+    expect(() => validateSeat(seat({ dayMax: 2.5 }))).toThrow();
+    const base = seat();
+    expect(() => validateSeat({ ...base, caps: { ...base.caps, message: { ...base.caps.message, dayMax: 0 } } })).toThrow();
+    expect(() => validateSeat({ ...base, caps: { ...base.caps, profile_view: { ...base.caps.profile_view, dayMax: 0 } } })).toThrow();
+  });
+
+  test("a planner number of 0 draws an empty plan: drawnCap 0, no slot, so no invitation can be reserved", () => {
+    const plan = drawDayPlan(drawInput({ seat: seat({ dayMax: 0 }) }));
+    expect(plan.drawnCap).toBe(0);
+    expect(plan.slots).toEqual([]);
+    // A positive number still floors at 1 (unchanged).
+    expect(drawDayPlan(drawInput({ seat: seat({ dayMax: 1 }) })).drawnCap).toBe(1);
   });
 
   test("humanReserve must be >= 0", () => {

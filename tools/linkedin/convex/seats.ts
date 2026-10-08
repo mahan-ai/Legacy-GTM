@@ -146,15 +146,22 @@ void PENDING_STOP;
 // A. Constants
 // ---------------------------------------------------------------------------
 
+/** The expected proxy country of a seat that carries no setting of its own
+ * (every seat registered before 2026-10-08, when both owners were in the
+ * UAE). Since 2026-10-08 the expected country is PER SEAT
+ * (`seats.expectedProxyCountry`, `expectedProxyCountryOf`): Luka is in the
+ * UK for now (luka-main "gb") and Mahan's main account keeps its French
+ * proxy (mahan-main "fr"). */
 export const PROXY_COUNTRY = "ae";
 /** The engine pause a seat takes when its own health read shows Unipile's
- * proxy egressing anywhere but PROXY_COUNTRY (2026-10-08). Unipile moved
- * the throwaway's automatic proxy from AE to FR silently between 09-18 and
- * 09-24 (its automatic proxy may fall back to another country when none is
- * available in the requested one), so the country is checked on every
- * hourly health read, not only at registration. The `unipile:` prefix makes
- * it an engine pause: `applyUnipileStatus` lifts it by itself on the first
- * read that shows AE again, and never lifts an operator pause. */
+ * proxy egressing anywhere but that seat's expected country (2026-10-08).
+ * Unipile moved the throwaway's automatic proxy from AE to FR silently
+ * between 09-18 and 09-24 (its automatic proxy may fall back to another
+ * country when none is available in the requested one), so the country is
+ * checked on every hourly health read, not only at registration. The
+ * `unipile:` prefix makes it an engine pause: `applyUnipileStatus` lifts it
+ * by itself on the first read that shows the expected country again, and
+ * never lifts an operator pause. */
 export const PROXY_MISMATCH_PAUSE = "unipile:proxy_country_mismatch";
 /** note 01 §1.2: the Hosted Auth / Custom Auth checkpoint intent lasts 5
  * minutes before a 408, then a 400 once it self-destructs. */
@@ -582,7 +589,9 @@ export function evaluateSeatAlerts(seat: Doc<"seats">, now: number): SeatAlert[]
   }
 
   if (seat.governState === "paused" && seat.pauseReason === PROXY_MISMATCH_PAUSE) {
-    alerts.push(makeAlert("alert:proxy_country_mismatch", seat.seatId, `proxyCountry=${seat.proxyCountry}`));
+    alerts.push(
+      makeAlert("alert:proxy_country_mismatch", seat.seatId, `proxyCountry=${seat.proxyCountry} expected=${expectedProxyCountryOf(seat)}`),
+    );
   }
 
   if (seat.governState === "halted" && seat.haltedReason === "halt:checkpoint") {
@@ -893,6 +902,7 @@ export async function applyUnipileStatus(
     detail,
     productsConnectionStatus,
     proxyCountry,
+    premiumFeatures,
     at,
   }: {
     seatId: Id<"seats">;
@@ -905,6 +915,10 @@ export async function applyUnipileStatus(
      * not include an account read (a webhook status event), so the stored
      * country is left alone and no proxy rule runs. */
     proxyCountry?: string | null;
+    /** The account read's `premiumFeatures` (null when the body carried
+     * none, which is stored as [] = free). `undefined`: no account read, the
+     * stored value is left alone. */
+    premiumFeatures?: string[] | null;
     at: number;
   },
 ): Promise<{
@@ -927,6 +941,8 @@ export async function applyUnipileStatus(
   // 2026-10-08: the stored proxyCountry is the last OBSERVED country once a
   // read carries one (it was only ever the "ae" pin before). "unknown" when
   // the read came back without a country: fail closed, same as a mismatch.
+  // It is compared with THIS seat's own expected country (per seat since
+  // 2026-10-08: luka-main gb, mahan-main fr), never one global pin.
   const observedProxy = proxyCountry === undefined ? undefined : (proxyCountry ?? "unknown");
   await ctx.db.patch("seats", seat._id, {
     unipileStatus,
@@ -934,8 +950,9 @@ export async function applyUnipileStatus(
     healthCheckedAt: at,
     updatedAt: at,
     ...(observedProxy !== undefined ? { proxyCountry: observedProxy } : {}),
+    ...(premiumFeatures !== undefined ? { premiumFeatures: premiumFeatures ?? [] } : {}),
   });
-  const proxyMismatch = observedProxy !== undefined && observedProxy !== PROXY_COUNTRY;
+  const proxyMismatch = observedProxy !== undefined && observedProxy !== expectedProxyCountryOf(seat);
 
   const eff = statusEffect(unipileStatus, isLocked);
   let haltApplied: HaltReason | null = null;
@@ -951,9 +968,9 @@ export async function applyUnipileStatus(
       pauseApplied = eff.pause;
     }
   } else if (proxyMismatch) {
-    // Unipile says running, but the account egresses outside the UAE: hold
-    // every write on this seat (an engine pause, reads continue) until a
-    // read shows AE again. A seat already engine-paused for another Unipile
+    // Unipile says running, but the account egresses outside the seat's
+    // expected country: hold every write on this seat (an engine pause,
+    // reads continue) until a read shows the expected country again. A seat already engine-paused for another Unipile
     // reason takes this reason instead, so a later "running" read cannot
     // lift it while the proxy is still wrong. Never moves a halted,
     // provisioning or retired seat; the operator's own switch
@@ -976,8 +993,8 @@ export async function applyUnipileStatus(
     // prefixed "unipile:" AND seats.paused === false (an operator/control
     // pause is mirrored on seats.paused by control.ts's seatPause and must
     // never be lifted by the engine). A proxy-country hold lifts only on a
-    // read that actually showed AE: a "running" webhook carries no country,
-    // so it never clears one.
+    // read that actually showed the seat's expected country: a "running"
+    // webhook carries no country, so it never clears one.
     const proxyHoldUnproven = seat.pauseReason === PROXY_MISMATCH_PAUSE && observedProxy === undefined;
     if (
       seat.governState === "paused" &&
@@ -1308,7 +1325,7 @@ export async function completeConnect(
   if (!firstReadOk || unipileStatus !== "running") {
     return { connected: false, refused: "seat:first_read_failed", governState: seat.governState };
   }
-  if (autoProxyCountry !== null && autoProxyCountry !== PROXY_COUNTRY) {
+  if (autoProxyCountry !== null && autoProxyCountry !== expectedProxyCountryOf(seat)) {
     return { connected: false, refused: "seat:proxy_country_mismatch", governState: seat.governState };
   }
 
@@ -1578,7 +1595,7 @@ export type AdoptionRefusal = Extract<
 >;
 
 export type AdoptionVerdict =
-  | { ok: true; presence: SeatPresence; proxyCountry: string | null; sourceStatuses: string[] }
+  | { ok: true; presence: SeatPresence; proxyCountry: string | null; premiumFeatures: string[] | null; sourceStatuses: string[] }
   | { ok: false; reason: AdoptionRefusal; detail: string };
 
 /** The three live checks WPU17 names, first failure wins: the account
@@ -1627,6 +1644,7 @@ export function verifyAdoptableAccount(input: {
     ok: true,
     presence,
     proxyCountry: proxyCountryOf(account),
+    premiumFeatures: premiumFeaturesOf(account),
     sourceStatuses,
   };
 }
@@ -1641,15 +1659,27 @@ export function proxyCountryOf(account: UnipileAccount): string | null {
   return typeof country === "string" && country.trim() !== "" ? country.trim().toLowerCase() : null;
 }
 
+/** `connection_params.im.premiumFeatures` as the live body carries it
+ * (["premium"], ["sales_navigator"], ...; [] on a free account), or null
+ * when the body has no such list. The one place this read lives:
+ * registration and the hourly health read (reconcile.ts) both call it. */
+export function premiumFeaturesOf(account: UnipileAccount): string[] | null {
+  const features = account.connection_params?.im?.premiumFeatures;
+  if (!Array.isArray(features)) return null;
+  return features.filter((f): f is string => typeof f === "string" && f.trim() !== "").map((f) => f.trim());
+}
+
 /** The operator-facing sentence for a proxy refusal: what Unipile reports,
- * what the seat needs, and the fix, so a refused registration (or a held
+ * what this seat expects, and the fix, so a refused registration (or a held
  * seat in the report) says why in plain words. */
-export function proxyMismatchDetail(observed: string | null): string {
+export function proxyMismatchDetail(observed: string | null, expected: string): string {
   const seen = observed === null ? "no proxy country at all" : `the proxy in ${observed.toUpperCase()}`;
+  const want = expected.toUpperCase();
   return (
-    `Unipile reports ${seen}; every seat must egress from ${PROXY_COUNTRY.toUpperCase()} (both owners are in the UAE). ` +
-    `Nothing was sent. Fix: PATCH /api/v1/accounts/{id} {"country":"AE"} (Unipile proxy update, no LinkedIn action) ` +
-    `or reconnect from the owner's normal UAE network, check proxy.country reads AE, then re-run.`
+    `Unipile reports ${seen}; this seat must egress from ${want} (its expected proxy country). ` +
+    `Nothing was sent. Fix: PATCH /api/v1/accounts/{id} {"country":"${want}"} (Unipile proxy update, no LinkedIn action), ` +
+    `or reconnect from the owner's normal network, check proxy.country reads ${want}, then re-run. ` +
+    `If the owner has moved country, change the seat's setting instead (control:setSeatProxyCountry).`
   );
 }
 
@@ -1664,14 +1694,31 @@ export function proxyMismatchDetail(observed: string | null): string {
 // first name from it.
 // ---------------------------------------------------------------------------
 
-export type RosterSeat = { seatId: string; owner: string };
+export type RosterSeat = {
+  seatId: string;
+  owner: string;
+  /** Set only when this seat takes over an existing seat record on the SAME
+   * Unipile account: that record's old seatId and the pinned identifier it
+   * was registered under. registerSeat relabels that record in place (one
+   * seat record per Unipile account, never two). */
+  takesOver?: { seatId: string; publicIdentifier: string };
+};
 
 /** The roster `control:registerSeat` checks a daily driver against: the
  * seat key and its owner must match one row. Adding a seat is a decisions.md
- * entry first, then a row here. */
+ * entry first, then a row here.
+ *
+ * Luka 2026-10-08: the Unipile account the engine registered as
+ * `mahan-throwaway` (k199MovCTDSyNl5P-wajbQ, mahan-javaheri-b70430173) is
+ * Mahan's MAIN account. `mahan-main` takes that record over: same account,
+ * same document, new seatId, daily-driver settings. */
 export const DAILY_DRIVER_SEATS: readonly RosterSeat[] = [
   { seatId: "luka-main", owner: "luka" },
-  { seatId: "mahan-main", owner: "mahan" },
+  {
+    seatId: "mahan-main",
+    owner: "mahan",
+    takesOver: { seatId: "mahan-throwaway", publicIdentifier: "mahan-javaheri-b70430173" },
+  },
 ];
 
 /** PRD §2.3: 8 of the 80 a week are left for invitations the owner sends by
@@ -1683,14 +1730,17 @@ export function rosterSeat(seatId: string, owner: string): RosterSeat | null {
 }
 
 /** The planner's per-seat invites a day, checked and capped. A whole number
- * of at least 1 (a typo throws: an operator error, not a governed outcome;
- * to stop a seat use `control:seatPause`); anything above the 16 ceiling
- * comes back as 16 with `clampedFrom` naming what was asked. */
+ * from 0 (a typo throws: an operator error, not a governed outcome). 0 is the
+ * planner's "no invitations today" (Luka 2026-10-08: `LinkedIn total` stays
+ * 0 until he raises it): the day plan draws no slot, so no invite goes out;
+ * follow-up messages and reads are untouched. To stop EVERY write on a seat
+ * use `control:seatPause`. Anything above the 16 ceiling comes back as 16
+ * with `clampedFrom` naming what was asked. */
 export function clampInvitesPerDay(requested: number): { invitesPerDay: number; clampedFrom: number | null } {
-  if (!Number.isInteger(requested) || requested < 1) {
+  if (!Number.isInteger(requested) || requested < 0) {
     throw new Error(
-      `invitesPerDay must be a whole number from 1 to ${INVITE_DAY_CEILING}, got ${String(requested)} ` +
-        "(to stop a seat sending, use control:seatPause)",
+      `invitesPerDay must be a whole number from 0 to ${INVITE_DAY_CEILING}, got ${String(requested)} ` +
+        "(0 = no invitations; to stop every write on a seat, use control:seatPause)",
     );
   }
   if (requested > INVITE_DAY_CEILING) return { invitesPerDay: INVITE_DAY_CEILING, clampedFrom: requested };
@@ -1706,4 +1756,57 @@ export function dailyDriverCaps(invitesPerDay: number) {
     message: { ...DEFAULT_SEAT_CAPS.message },
     profile_view: { ...DEFAULT_SEAT_CAPS.profile_view },
   };
+}
+
+// ---------------------------------------------------------------------------
+// G. Per-seat proxy country and the note gate (Luka, 2026-10-08).
+//
+// The proxy country is a per-seat setting, not one UAE pin: luka-main "gb"
+// (Luka is in the UK for now), mahan-main "fr" (Mahan's main account keeps
+// its French proxy). It is set at registration and changed later with
+// control:setSeatProxyCountry; the hourly health read pauses a seat whose
+// proxy leaves ITS OWN country and lifts the pause when it is back.
+//
+// The note gate: a free LinkedIn account sends about 5 notes a month, so a
+// `note` campaign's orders are refused `sequence:note_needs_premium` while its
+// seat's last read shows no Premium. The seat's no-note campaigns run.
+// ---------------------------------------------------------------------------
+
+/** The `/note` hold's code (reasons.py `sequence`, an order-time refusal). */
+export const NOTE_NEEDS_PREMIUM = "sequence:note_needs_premium" as const;
+
+/** The country a seat's proxy must egress from, lower-case. A seat with no
+ * setting of its own (registered before 2026-10-08) reads PROXY_COUNTRY. */
+export function expectedProxyCountryOf(seat: { expectedProxyCountry?: string }): string {
+  return seat.expectedProxyCountry ?? PROXY_COUNTRY;
+}
+
+/** Operator input to the stored form: two ASCII letters, lower-cased ("GB"
+ * -> "gb"). Throws on anything else, an operator typo and never a governed
+ * outcome. "UK" is refused by name: Unipile reports the ISO code "GB", so a
+ * seat set to "uk" would be held forever. */
+export function normalizeProxyCountry(input: string): string {
+  const code = input.trim().toLowerCase();
+  if (!/^[a-z]{2}$/.test(code)) {
+    throw new Error(`proxy country must be a two-letter ISO 3166 code such as "GB", "FR" or "AE", got ${JSON.stringify(input)}`);
+  }
+  if (code === "uk") {
+    throw new Error('proxy country "UK" is not the ISO code Unipile reports; use "GB"');
+  }
+  return code;
+}
+
+/** Whether a `note` campaign may take orders on this seat: its last account
+ * read showed at least one Premium feature. Never read (`undefined`) or an
+ * empty list is a free account: fail closed. */
+export function seatSendsNotes(seat: { premiumFeatures?: string[] }): boolean {
+  return Array.isArray(seat.premiumFeatures) && seat.premiumFeatures.length > 0;
+}
+
+/** The plain-words reason a note campaign's order is refused on a seat. */
+export function noteNeedsPremiumDetail(seatId: string): string {
+  return (
+    `seat ${seatId} has no LinkedIn Premium (Unipile premiumFeatures is empty); a free account sends about 5 notes a month, ` +
+    "so this note campaign takes no order until a health read shows Premium. Its no-note campaigns are unaffected."
+  );
 }

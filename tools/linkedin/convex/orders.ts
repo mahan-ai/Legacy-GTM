@@ -57,6 +57,7 @@ import schema from "./schema";
 import { readControl, readOrderTombstone } from "./control";
 import { localDateKey } from "./timezones";
 import { TERMINAL_STATES, type EnrollmentState } from "./sequence";
+import { NOTE_NEEDS_PREMIUM, noteNeedsPremiumDetail, seatSendsNotes } from "./seats";
 
 // ---------------------------------------------------------------------------
 // Bounded read caps (guidelines: .take(), never .collect()).
@@ -230,6 +231,15 @@ export const create = internalMutation({
       .take(CAMPAIGN_LOOKUP_CAP);
     if (campaignRows.length === 0) {
       return refused(order.orderKey, "order:malformed", "unknown campaign");
+    }
+
+    // (e2) The note gate (Luka 2026-10-08). A `note` campaign's invitation
+    // carries a note, and a free LinkedIn account sends about 5 a month: on
+    // a seat whose last account read shows no Premium the order is refused
+    // and nothing is enrolled, so the same order can be sent again once
+    // Premium shows up. The seat's no-note campaigns are not touched.
+    if (campaignRows[0].variant === "note" && !seatSendsNotes(seat)) {
+      return refused(order.orderKey, NOTE_NEEDS_PREMIUM, noteNeedsPremiumDetail(seat.seatId));
     }
 
     // (f) Insert. nextDueAt is left undefined for the tick to set — this

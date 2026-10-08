@@ -16,6 +16,7 @@ import schema from "./schema";
 import type { Id } from "./_generated/dataModel";
 import { ENGINE_KEY_HEADER, FACADE_ROUTES } from "./http";
 import type { OrderInput, CreateResult, CancelResult, OrderState, CampaignWithCapacity } from "./orders";
+import { SEQUENCE_STOPS } from "./reasons";
 
 const modules = import.meta.glob("./**/*.*s");
 
@@ -670,6 +671,9 @@ describe("11. fixture-named seed scenario (mahan-throwaway / luka-main / p_dupe 
       governState: "active",
       unipileStatus: "running",
       isLocked: false,
+      // It carries a live `note` campaign (camp-podcast-1), which since the
+      // 2026-10-08 note gate takes orders only on a Premium seat.
+      premiumFeatures: ["premium"],
     });
     seatIds["luka-daily-driver"] = await seedSeat(t, {
       seatId: "luka-daily-driver",
@@ -963,5 +967,68 @@ describe("12. cancel's CANCEL_CODE_TERMINAL_STATE covers every real code with it
     ]);
     expect(REAL_CANCEL_CODES.has("sequence:invite_withdrawn")).toBe(false);
     expect(REAL_CANCEL_CODES.has("sequence:unreachable")).toBe(false);
+  });
+});
+
+// ===========================================================================
+// 2026-10-08 — the note gate (Luka). Mahan's main LinkedIn is free for now: a
+// free account sends about 5 notes a month, so his `/note` campaigns must not
+// run until he has Premium. orders.create refuses a `note` campaign's order
+// on a seat whose last account read shows no Premium, with a clear code, and
+// enrolls nothing; no-note campaigns on the same seat are untouched.
+// ===========================================================================
+
+describe("2026-10-08 the note gate: a `note` campaign takes no order on a seat without LinkedIn Premium", () => {
+  async function seatWithBoth(t: T, premiumFeatures: string[] | undefined) {
+    const seatId = await seedSeat(t, {
+      seatId: "mahan-main",
+      governState: "active",
+      ...(premiumFeatures !== undefined ? { premiumFeatures } : {}),
+    });
+    await seedCampaign(t, seatId, { campaignId: "li-sales-l4-mahan-note", variant: "note", live: false, status: "draft" });
+    await seedCampaign(t, seatId, { campaignId: "li-sales-l4-mahan-no-note", variant: "no-note", live: false, status: "draft" });
+    return seatId;
+  }
+
+  const freeCases: { label: string; features: string[] | undefined }[] = [
+    { label: "an empty premiumFeatures list (free)", features: [] },
+    { label: "premiumFeatures never read", features: undefined },
+  ];
+  for (const c of freeCases) {
+    test(`${c.label}: the note order is refused sequence:note_needs_premium and nothing is enrolled`, async () => {
+      const t = newT();
+      await seatWithBoth(t, c.features);
+      const result = await t.mutation(ORDERS_CREATE_REF, {
+        order: orderInput({ orderKey: "k-note", campaignId: "li-sales-l4-mahan-note", seatId: "mahan-main" }),
+        now: FIXED_NOW,
+      });
+      expect(result).toMatchObject({ outcome: "refused", code: "sequence:note_needs_premium", created: false, enrollmentId: null });
+      expect(result.detail).toMatch(/mahan-main has no LinkedIn Premium/);
+      expect(await countEnrollments(t)).toBe(0);
+    });
+  }
+
+  test("the same free seat's no-note campaign takes its order", async () => {
+    const t = newT();
+    await seatWithBoth(t, []);
+    const result = await t.mutation(ORDERS_CREATE_REF, {
+      order: orderInput({ orderKey: "k-no-note", campaignId: "li-sales-l4-mahan-no-note", seatId: "mahan-main" }),
+      now: FIXED_NOW,
+    });
+    expect(result.outcome).toBe("created");
+    expect(await countEnrollments(t)).toBe(1);
+  });
+
+  test("once a read shows Premium the same order is accepted (the refusal left no tombstone)", async () => {
+    const t = newT();
+    const seatId = await seatWithBoth(t, []);
+    const order = orderInput({ orderKey: "k-note-later", campaignId: "li-sales-l4-mahan-note", seatId: "mahan-main" });
+    expect((await t.mutation(ORDERS_CREATE_REF, { order, now: FIXED_NOW })).code).toBe("sequence:note_needs_premium");
+    await t.run((ctx) => ctx.db.patch("seats", seatId, { premiumFeatures: ["premium"] }));
+    expect((await t.mutation(ORDERS_CREATE_REF, { order, now: FIXED_NOW + 1000 })).outcome).toBe("created");
+  });
+
+  test("the code is in the closed vocabulary (reasons.py `sequence`)", () => {
+    expect(SEQUENCE_STOPS as readonly string[]).toContain("sequence:note_needs_premium");
   });
 });

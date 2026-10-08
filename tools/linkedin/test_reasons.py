@@ -153,10 +153,12 @@ def main() -> int:
     # without a PRD update breaks this test.
     if len(py.GOVERN_STOPS) != 23:
         failures.append(f"govern stop count is {len(py.GOVERN_STOPS)}, PRD §3.8 states 23")
-    # 25 since WPU15d added `sequence:attribution_hold`; PRD §3.8 still
-    # reads "twenty-four" until the PRD owner applies the same edit.
-    if len(py.SEQUENCE_STOPS) != 25:
-        failures.append(f"sequence stop count is {len(py.SEQUENCE_STOPS)}, expected 25 (PRD §3.8's 24 + WPU15d)")
+    # 25 since WPU15d added `sequence:attribution_hold`, 26 since the
+    # 2026-10-08 note gate (`sequence:note_needs_premium`); PRD §3.8 still
+    # reads "twenty-four" until the PRD owner applies the same edits.
+    if len(py.SEQUENCE_STOPS) != 26:
+        failures.append(
+            f"sequence stop count is {len(py.SEQUENCE_STOPS)}, expected 26 (PRD §3.8's 24 + WPU15d + the note gate)")
     # WPU17's seat stage: 19 codes (5 verification, 2 create, 4 connect,
     # 5 removal, 3 rebind), plus `seat:not_on_roster` (2026-10-08, the
     # daily-driver roster check) = 20. Not in PRD §3.8 yet; pinned here so
