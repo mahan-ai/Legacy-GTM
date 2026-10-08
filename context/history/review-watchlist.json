@@ -1,0 +1,51 @@
+{
+  "_what": "What the daily outbound review (python3 -m tools.planner.daily_review) watches besides the run reports: the north star, balance floors, renewals, open tests, the 2026-10-08 baseline and the batches that ran before the loop. Edit by hand; the review only reads it.",
+  "north_star": {
+    "target": 100,
+    "deadline": "2026-12-31",
+    "set_on": "2026-10-07",
+    "count_from": "2026-09-01",
+    "_count_from": "Conversations before this date are the June/July Solar-era rows from the Close import, not this program."
+  },
+  "balance_floors": {
+    "findymail": 500,
+    "prospeo": 200,
+    "anymailfinder": 500,
+    "enrow": 100,
+    "apify_usd": 20,
+    "openrouter_usd": 3,
+    "inboxkit_credits": 429
+  },
+  "bad_plans": {"prospeo": ["FREE"]},
+  "renewals": [
+    {"vendor": "inboxkit", "date": "2026-10-17", "what": "143 mailboxes prepaid to 2026-10-17 17:28Z; 429 credits needed, auto top-up off; Luka funds it on Oct 16"}
+  ],
+  "open_tests": [
+    {"name": "LinkedIn connection note vs no note (50/50 per lane and seat)", "started": null, "readout": null,
+     "metric": "acceptance and reply rate per variant", "note": "starts when the engine leaves dry-run and the LinkedIn total is above 0"},
+    {"name": "Email waterfall after the 10-08 fix (Findymail, Prospeo, Anymailfinder)", "started": "2026-10-08", "readout": "2026-10-15",
+     "metric": "email find rate of lookups that ran", "note": "baseline 51% pre-fix; ~60% estimated post-fix (b10: 18 of 30)"}
+  ],
+  "baseline": {
+    "date": "2026-10-08",
+    "batches": ["T1", "T2", "T3", "loop-oct07-b1", "loop-oct07-b2", "loop-oct07-b3", "loop-oct07-b4", "loop-oct07-b5", "loop-oct07-b6", "loop-oct07-b7"],
+    "selected": 249,
+    "bad": 36,
+    "empty": 29,
+    "good": 184,
+    "good_share": 0.74,
+    "found_per_good": 5.6,
+    "found_per_good_11_50": 3.3,
+    "found_per_good_51_250": 14.1,
+    "sequenced_per_batch": 18.9,
+    "contactable_per_good": 2.5,
+    "sequenced_per_good": 1.04,
+    "email_find_rate": 0.51,
+    "cost_per_sequenced_usd": 0.07
+  },
+  "batches_before_loop": [
+    {"label": "T1", "cohort_txt": "tools/planner/runs/2026-09-15-cohort.txt"},
+    {"label": "T2", "accounts_csv": "tools/finder/runs/2026-10-05-proof-find-accounts.csv"},
+    {"label": "T3", "accounts_csv": "tools/finder/runs/2026-10-05-proof2-find-accounts.csv"}
+  ]
+}
