@@ -37,7 +37,8 @@ single bad campaign never costs the other 34 (`campaign_reconcile.
 copy_stage`, WP12 review, 2026-09-15) — see their docstrings.
 
 WPL3 Unit 1 adds a SECOND, independent pure parser below (`parse_linkedin*`)
-for `context/strategy/linkedin-sequences-2026-09-16.md` — a different doc
+for the LinkedIn copy doc (`LINKEDIN_COPY_DOC`, the approved October copy
+since 2026-10-08; first written for `linkedin-sequences-2026-09-16.md`) — a different doc
 shape entirely: `## ` headings (not `### `), no config table, no `Subject:`
 lines, no A/B variants, fenced blocks labelled `**Request**`/`**Message N**`,
 tokens already snake_case. It shares only `scan_tokens` (widened with
@@ -522,7 +523,10 @@ def validate_lines(specs: dict[str, CampaignSpec]) -> list[str]:
 # blocks labelled `**Request**`/`**Message N**`, already-snake_case tokens.
 # Nothing above this banner is changed by anything below it.
 
-LINKEDIN_COPY_DOC = "context/strategy/linkedin-sequences-2026-09-16.md"
+# The approved October copy (Luka, 2026-10-08): 12 sections, podcast /
+# mentorship / sales x luka / mahan x note / no-note. The 2026-09-16 doc
+# (`linkedin-sequences-2026-09-16.md`) is history only.
+LINKEDIN_COPY_DOC = "context/strategy/linkedin-copy-2026-10.md"
 
 # `sender_first_name` is known ONLY on the LinkedIn path — never added to
 # KNOWN_TOKENS itself, or an unmapped Smartlead token would silently become
@@ -987,7 +991,9 @@ def main(argv: list[str] | None = None) -> int:
     switches the whole command to the LinkedIn doc and parser;
     without it, behaviour is byte-identical to before this flag existed."""
     ap = argparse.ArgumentParser(prog="copy_doc")
-    ap.add_argument("--validate", metavar="PATH", default=None,
+    # `nargs="?"`: a bare `--validate` (no PATH) parses the default doc, so
+    # `--linkedin --validate` checks LINKEDIN_COPY_DOC (2026-10-08).
+    ap.add_argument("--validate", metavar="PATH", nargs="?", const=None, default=None,
                      help=f"doc to parse (default: {COPY_DOC}, or "
                           f"{LINKEDIN_COPY_DOC} with --linkedin)")
     ap.add_argument("--linkedin", action="store_true",

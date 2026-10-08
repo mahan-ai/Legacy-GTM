@@ -2,6 +2,19 @@
 
 ## Two real seats: the runbook (Luka, 2026-10-08)
 
+**Where it stands (2026-10-08 evening, LinkedIn wiring pass).**
+
+- Done: copy approved and promoted (`context/strategy/linkedin-copy-2026-10.md`,
+  12 sections); 12 Planning LinkedIn rows on the Campaigns tab (the 50/50
+  note test, `tools/planner/CLAUDE.md`); `LinkedIn total` still 0.
+- Done: Step 4 on `fine-ladybug-452` (117 functions, `--smoke` A1-A5 true,
+  `--backup` snapshot `snap-481ae51bef7a`); `control.dryRun` true.
+- Done: Step 2 links minted for `luka-main` and `mahan-main` on request
+  (bearer secrets, never recorded anywhere).
+- Not done: Steps 1, 3, 5, 5b, 6, 7. No seat registered, no engine
+  campaign for the new rows, no daily number, nothing sent.
+- The old throwaway still reads proxy **FR** in Unipile (2026-10-08).
+
 **What changed.** No trial and no throwaway. Two seats from day one: Luka's
 main LinkedIn (`luka-main`) and Mahan's main LinkedIn (`mahan-main`).
 LinkedIn is for L4 and L3 only; email and LinkedIn run in parallel on
@@ -96,14 +109,20 @@ curl -sS "$UNIPILE_DSN/api/v1/accounts?limit=20" -H "X-API-KEY: $UNIPILE_API_KEY
 import sys, json
 for a in json.load(sys.stdin)["items"]:
     im = (a.get("connection_params") or {}).get("im") or {}
-    print(a["id"], im.get("publicIdentifier"), (im.get("proxy") or {}).get("country"), [s.get("status") for s in a.get("sources", [])])'
+    print(a["id"], im.get("publicIdentifier"), (im.get("proxy") or {}).get("country"), [s.get("status") for s in a.get("sources", [])], im.get("premiumFeatures"), im.get("premiumId"))'
 ```
 
 The new account must show:
 
 - every source `OK`;
 - the owner's own public identifier (the part after `linkedin.com/in/`);
-- proxy country `AE`.
+- proxy country `AE`;
+- a paid plan: `premiumFeatures` not empty (for example `premium` or
+  `sales_navigator`). An empty list (the throwaway reads `[]`) is a free
+  account. A free account sends about 5 notes a month (Unipile; PRD §7.2),
+  so the `/note` rows of that seat must not go Live. PRD D1 already says
+  every seat is paid. This read is Unipile account metadata, not a
+  LinkedIn-visible call.
 
 **Proxy not AE (the France problem).** Never register on it.
 `registerSeat` refuses anyway, and nothing is written. Fix it, then re-run
@@ -163,10 +182,45 @@ the invite day cap set to the planner's number. A re-run answers
 From here the 30-minute poll reads the account. Reads continue in dry run;
 writes do not.
 
+### Step 5b · Create the 12 engine campaigns (operator, after both seats register)
+
+One engine campaign per Campaigns-tab LinkedIn row, as a draft
+(`live: false`). The name is the copy heading (`_attach_copy` joins on it),
+the id is the name lowercased with `/` as `-`, and the seat comes from the
+name. `campaignUpsert` refuses an unknown seat, so this waits for Step 5.
+
+```bash
+set -a; source .env; set +a
+ENGINE_URL=https://fine-ladybug-452.convex.site python3 - <<'PY'
+import time
+from tools.ingest import copy_doc
+from tools.linkedin.engine_client import EngineClient
+c = EngineClient(dry_run=False)          # dry_run=True first to see the 12 rows
+now = int(time.time() * 1000)
+for name, spec in copy_doc.parse_linkedin().items():
+    sender, variant = name.split("/")[3], name.split("/")[4]
+    steps = [{"stepId": ["invite", "m1", "m2", "m3"][m.index], "delayAfterDays": m.delay_after_days}
+             for m in spec.messages]
+    row = {"name": name, "channel": "linkedin", "seatId": f"{sender}-main", "live": False,
+           "steps": steps, "variant": variant, "noteRequiresHook": False,
+           "copyApprovedAt": now, "updatedBy": "luka"}
+    print(name, c.put_campaign(name.lower().replace("/", "-"), row))
+PY
+```
+
+Then write each id into the tab's `LinkedIn id` cell, found by the row's
+name (header-resolved, never by row number). Rows stay Planning until Luka's
+go.
+
 ### Step 6 · Set the daily number (whenever `LinkedIn total` changes)
 
 Split the planner's `LinkedIn total` between the two seats the way the
 Campaigns tab binds the LinkedIn rows (for example 10 → 5 + 5). Then:
+
+- The planner's own split is close to even, not exact: an odd count per
+  persona goes to `luka` first (`tools/planner/CLAUDE.md`, "The 50/50 note
+  test"). A seat given more than its number sends the rest the next
+  weekday.
 
 ```bash
 npx convex run control:setSeatDailyInvites '{"seatId":"luka-main","invitesPerDay":8,"by":"luka"}'

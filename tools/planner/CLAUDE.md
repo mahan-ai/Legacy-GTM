@@ -75,7 +75,46 @@ memory `email-linkedin-parallel-channels`, go-live plan items 6-11).
   later plan's `--facts`; and in Prep step 3 replace "entries whose email
   is non-empty" with `python3 -m tools.planner hookable <final-research>
   --out <final-research-emailable>`. Openers need no change (`openers
-  prepare` reads every sales pick, any channel).
+  prepare` reads every sales pick, any channel). **Built 2026-10-08** as
+  `batch-to-review-v4.js` in session ded05168's scratchpad (`linkedin/`,
+  generated from v3 by `make_v4.py`), plus two more edits: the presence
+  read passes `--today <T>` so its facts file name is predictable, and the
+  hook rules say a pick on Mahan's seat (`-mahan-` in its campaign id)
+  speaks as Mahan ("our podcast", never "my podcast").
+
+**2026-10-08, The 50/50 note test** (Luka: a 50/50 test of connection
+requests with a note vs without). Tests: `test_channels.py`'s
+`test_note_test_*`. The load-bearing facts:
+
+- **Two rows per lane per sender, never a variant.** The Campaigns tab
+  carries 12 LinkedIn rows, `li/<sales|podcast|mentorship>/L4/<luka|mahan>/
+  <no-note|note>`, one per approved copy section
+  (`context/strategy/linkedin-copy-2026-10.md`). One row per sender because
+  one engine campaign binds one seat. A request-step variant inside one
+  campaign cannot carry the test: `copy_doc` refuses a variant on a blank
+  request and a variant whose tokens differ from variant 1's.
+- **Every row:** Status Planning (until Luka flips it), channel LinkedIn,
+  Approach and copy-angle = the lane, Department `Leasing, Operations`,
+  target_level `L4,L3`, persona `C-suite, Head of leasing, Head of
+  operations`, required vars `first_name, outreach_hook`, `seat`
+  `luka-main` / `mahan-main` (description only), `LinkedIn id` blank until
+  the engine campaigns exist (id convention `li-sales-l4-luka-no-note`).
+- **Share %:** sales 9, podcast 8, mentorship 8 on every row, so 100 over
+  the LinkedIn rows and the note and no-note rows of a lane and sender
+  always equal. Lane weights are a proposal for Luka.
+- **How even it is.** Within one persona group and one plan, note and
+  no-note are exactly equal on an even count. An odd count leaves one over,
+  and it goes to the row that sorts first: no-note, then luka, then sales
+  (ties go to the lower sheet row; `sort_tab` orders by name). Below 12
+  people of one persona in a plan, rows also fill in tab order, so sales
+  comes first and mentorship last (10 C-suite: sales 4, podcast 4,
+  mentorship 2; luka 6, mahan 4). Nothing rotates between days.
+- **One person, one request.** Each pick gets one row (C3) and dispatch is
+  pinned to its one campaign (`person_campaign`). The engine refuses a
+  second order for the same person on any seat (`sequence:duplicate_profile`).
+  Both variants of a lane are one use case (`dispatch.use_case_token` gives
+  the lane), so a person who got either variant never gets the other later
+  (`fill:exhausted_use_cases` once all three lanes are used).
 
 **2026-10-08, every batch is half 51-250, half 11-50** (Luka: "i cant burn
 through 51-250 in the next few weeks only. need the 11-50 to test copy
@@ -497,7 +536,7 @@ via `python3 -m tools.planner.test_planner`, no network):
 (the Fallback chain walk, facts reader, facts-needed, `person_vars`; added
 2026-10-05), `test_accounts_fill.py` 47, `test_route_run.py` 47 (counts as of
 2026-10-08, the size split),
-`test_loop.py` 20, `test_channels.py` 11 (email + LinkedIn, 2026-10-08),
+`test_loop.py` 20, `test_channels.py` 15 (email + LinkedIn and the 50/50 note test, 2026-10-08),
 plus 1 canonical-fixture check in `test_planner.py` itself (the umbrella
 runner, not a separate suite). Run separately:
 `python3 -m tools.planner.test_summary` (24) and

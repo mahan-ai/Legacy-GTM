@@ -1,5 +1,7 @@
 # LinkedIn sequences — 2026-09-16
 
+**History only.** Never approved; superseded on 2026-10-08 by `linkedin-copy-2026-10.md` (12 sections, approved by Luka), which is `copy_doc.LINKEDIN_COPY_DOC`. No code reads this file.
+
 Eight LinkedIn sequences, one per campaign, per the 2026-09-16 18:16 decision (`context/process/decisions.md`) to go live today. Voice per `human-copy` and `outreach-hooks` skills; body copy adapted from the live email campaigns in `context/strategy/campaign-copy-review-2026-09-15.md` (podcast, mentorship, sales/Ops/L4/Owner owner-reporting, content/Ops/L2/Manager sections). Each of the 8 campaigns has its own copy end to end — no shared bodies, including between the no-note/note pair within a lane.
 
 **Shape.** Connection request (blank for `no-note`; a note under 280 characters for `note`) then message 1 on accept, message 2 three days later, message 3 seven days later. Message 1 stays under 60 words with no links and one ask; follow-ups stay under 40 words. Podcast and mentorship open message 1 with `{{first_name}}, {{outreach_hook}}` exactly like the email copy; sales and content use a plain opener. Every message signs off `{{sender_first_name}}` so each seat (Luka, Mahan) signs as itself; the connection note carries no sign-off, since a signed one-liner note reads templated on LinkedIn.

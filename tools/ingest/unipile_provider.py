@@ -305,9 +305,11 @@ def _attach_copy(campaign: Campaign, specs: dict) -> Campaign:
     engine-sourced `Campaign`'s steps, keyed by the campaign's own `name`
     — the doc's `## ` heading IS the campaign name
     (`copy_doc.LinkedInSpec.name`'s own docstring), and
-    `context/strategy/linkedin-sequences-2026-09-16.md`'s headings match
+    the copy doc's headings (`copy_doc.LINKEDIN_COPY_DOC`,
+    `context/strategy/linkedin-copy-2026-10.md` since 2026-10-08) match
     the engine's own campaign names verbatim (e.g.
-    `li/sales/L3/Ops/no-note`, confirmed against
+    `li/sales/L4/luka/no-note`; the 2026-09-16 doc's
+    `li/sales/L3/Ops/no-note` was confirmed against
     `fixtures/unipile/campaigns.json`).
 
     This exists because the engine's own campaign doc carries NO body text

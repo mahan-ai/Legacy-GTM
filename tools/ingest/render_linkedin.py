@@ -24,8 +24,9 @@ THE FOUR RENDERING RULES (PRD §7.3), in the order `render_campaign` checks
 them — first hit wins, because rules 1 and 4 both say "exclude the
 person" and only the order decides which reason gets reported:
 
-  1. A hook lane (podcast, mentorship) with no `outreach_hook` excludes
-     the person before enrollment, never only before dispatch.
+  1. A hook lane (podcast, mentorship, sales since 2026-10-08) with no
+     `outreach_hook` excludes the person before enrollment, never only
+     before dispatch.
   2/4. A blank `company_name` or `sender_first_name` excludes the person —
      every sales/content message references the company at least once and
      every message signs off with the sender's name.
@@ -58,7 +59,10 @@ from .report import now_iso, write_report
 
 # --------------------------------------------------------------- public API
 
-HOOK_LANES: frozenset[str] = frozenset({"podcast", "mentorship"})
+# Sales joined 2026-10-08: the approved October copy opens sales message 1
+# with `{{outreach_hook}}` too (context/strategy/linkedin-copy-2026-10.md),
+# so every LinkedIn lane is a hook lane today.
+HOOK_LANES: frozenset[str] = frozenset({"podcast", "mentorship", "sales"})
 
 NOTE_MAX_PLATFORM = 300   # PRD §7.3 rule 6, checked at LOAD — the platform's
                            # own 300-char cap on the UNRENDERED template.
@@ -172,9 +176,10 @@ def lane_of(campaign_name: str) -> str:
 
 
 def requires_hook(campaign_name: str) -> bool:
-    """Whether this campaign's lane is one of the two (podcast, mentorship)
-    whose first line is `{{outreach_hook}}` — PRD §7.3 rule 1, and the
-    reason those two lanes gate BEFORE enrollment, not only before send."""
+    """Whether this campaign's lane is a hook lane (`HOOK_LANES`: podcast,
+    mentorship, and sales since 2026-10-08) whose message 1 carries
+    `{{outreach_hook}}` — PRD §7.3 rule 1, and the reason those lanes
+    gate BEFORE enrollment, not only before send."""
     return lane_of(campaign_name) in HOOK_LANES
 
 

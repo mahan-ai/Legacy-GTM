@@ -1664,7 +1664,7 @@ def test_linkedin_campaign_unhealthy_status_fails() -> None:
 
 def test_linkedin_double_brace_variables() -> None:
     """LinkedIn copy is written in `{{token}}` syntax — the LinkedIn
-    engine's copy doc (context/strategy/linkedin-sequences-2026-09-16.md),
+    engine's copy doc (copy_doc.LINKEDIN_COPY_DOC),
     rendered by `render_linkedin` — the same syntax as Email copy, so one
     pattern reads both channels. `channel=` is kept on `copy_variables`/
     `copy_required_vars` for signature stability only."""

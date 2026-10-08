@@ -70,7 +70,7 @@ STATUS_LABEL = {"draft": "Draft", "active": "Active", "paused": "Paused",
 CHECKS = ("exists", "status", "delays", "bcc", "senders", "copy")
 # {{name}} and {{name|fallback}} — the syntax of every channel's copy: the
 # email copy, and the LinkedIn engine's copy doc
-# (context/strategy/linkedin-sequences-2026-09-16.md, rendered by
+# (copy_doc.LINKEDIN_COPY_DOC, context/strategy/linkedin-copy-2026-10.md, rendered by
 # `render_linkedin._VAR_RE`).
 _VAR = re.compile(r"\{\{\s*([A-Za-z0-9_]+)")
 _BAD_FIRST = set(',;:/()"')
@@ -215,7 +215,7 @@ def copy_variables(campaign: dict, *, channel: str = "Email") -> set[str]:
 # both are rendered by Instantly itself, never sent by us, and neither is a
 # lead fact a Required-variables list should ever name.
 # `sender_first_name` joined 2026-09-16: the LinkedIn copy's sender variable
-# (the approved LinkedIn copy, context/strategy/linkedin-sequences-2026-09-16.md,
+# (the approved LinkedIn copy, copy_doc.LINKEDIN_COPY_DOC,
 # uses it to have each seat sign as itself; the engine order renders it from
 # the campaign's assigned seat, `judge_campaign`'s `sender_first_name`) —
 # never a lead fact, so without this every LinkedIn lead would be held

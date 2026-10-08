@@ -854,9 +854,18 @@ def test_linkedin_cli_exit_0_on_the_real_doc():
     check("--linkedin exit code on the real doc", copy_doc_main(["--linkedin"]), 0)
 
 
+def test_linkedin_cli_bare_validate_reads_the_linkedin_constant():
+    # `--linkedin --validate` with no PATH parses LINKEDIN_COPY_DOC (2026-10-08).
+    check("--linkedin --validate (no PATH) exit code", copy_doc_main(["--linkedin", "--validate"]), 0)
+    check("--validate PATH still reads PATH",
+          copy_doc_main(["--linkedin", "--validate", _LI_BAD_FIXTURE]), 1)
+
+
 def test_linkedin_cli_default_path_is_the_linkedin_constant():
-    check("LINKEDIN_COPY_DOC points at the real 2026-09-16 doc", LINKEDIN_COPY_DOC,
-          "context/strategy/linkedin-sequences-2026-09-16.md")
+    # The approved October copy (Luka, 2026-10-08); the 2026-09-16 doc is
+    # history only.
+    check("LINKEDIN_COPY_DOC points at the approved October doc", LINKEDIN_COPY_DOC,
+          "context/strategy/linkedin-copy-2026-10.md")
 
 
 def test_linkedin_cli_without_the_flag_uses_the_old_parser_and_default_path():
@@ -869,35 +878,62 @@ def test_linkedin_cli_without_the_flag_uses_the_old_parser_and_default_path():
 
 
 
-def test_real_linkedin_doc_has_exactly_8_sections_named_for_the_8_tabs():
+_LI_LANES = ("podcast", "mentorship", "sales")
+_LI_SENDERS = ("luka", "mahan")
+
+
+def test_real_linkedin_doc_has_exactly_12_sections_lane_x_sender_x_note():
+    # 3 lanes x 2 senders (one engine seat each) x note / no-note: the
+    # 50/50 note test is two rows per lane per sender (2026-10-08).
     specs = parse_linkedin()
-    check("8 LinkedIn campaigns", len(specs), 8)
-    check("names match the tab", set(specs.keys()), {
-        "li/podcast/L4/Owner/no-note",
-        "li/podcast/L4/Owner/note",
-        "li/mentorship/L4/Owner/no-note",
-        "li/mentorship/L4/Owner/note",
-        "li/sales/L3/Ops/no-note",
-        "li/sales/L3/Ops/note",
-        "li/content/L2/Manager/no-note",
-        "li/content/L2/Manager/note",
+    check("12 LinkedIn campaigns", len(specs), 12)
+    check("names are li/<lane>/L4/<sender>/<note|no-note>", set(specs.keys()), {
+        f"li/{lane}/L4/{sender}/{variant}"
+        for lane in _LI_LANES for sender in _LI_SENDERS
+        for variant in ("no-note", "note")
     })
 
 
-def test_real_linkedin_doc_every_section_has_4_messages_with_delays_0_3_7_0():
+def test_real_linkedin_doc_every_section_has_3_messages_with_delays_0_3_0():
+    # Request, message 1 on accept, one follow-up 3 days later.
     specs = parse_linkedin()
     for name, spec in specs.items():
-        check(f"{name}: 4 messages", len(spec.messages), 4)
-        check(f"{name}: delays [0,3,7,0]",
-              [m.delay_after_days for m in spec.messages], [0, 3, 7, 0])
+        check(f"{name}: 3 messages", len(spec.messages), 3)
+        check(f"{name}: delays [0,3,0]",
+              [m.delay_after_days for m in spec.messages], [0, 3, 0])
 
 
 def test_real_linkedin_doc_no_note_sections_have_no_note():
     specs = parse_linkedin()
     no_note = [name for name in specs if name.endswith("/no-note")]
-    check("exactly 4 no-note sections", len(no_note), 4)
+    check("exactly 6 no-note sections", len(no_note), 6)
     for name in no_note:
         check(f"{name}: has_note False", specs[name].has_note, False)
+        check(f"{name}: request body blank", specs[name].messages[0].body, "")
+
+
+def test_real_linkedin_doc_note_and_no_note_differ_only_in_the_request():
+    # The 50/50 test isolates the note: within one lane and sender, the
+    # /note and /no-note sections carry byte-identical messages 1 and 2.
+    specs = parse_linkedin()
+    for lane in _LI_LANES:
+        for sender in _LI_SENDERS:
+            base = f"li/{lane}/L4/{sender}"
+            note, no_note = specs[f"{base}/note"], specs[f"{base}/no-note"]
+            check(f"{base}: note has a note", note.has_note, True)
+            check(f"{base}: note opens with first_name",
+                  note.messages[0].body.startswith("{{first_name}}, "), True)
+            check(f"{base}: messages 1-2 identical",
+                  [m.body for m in note.messages[1:]],
+                  [m.body for m in no_note.messages[1:]])
+
+
+def test_real_linkedin_doc_every_message_1_opens_with_the_hook():
+    # Every lane is a hook lane (render_linkedin.HOOK_LANES, 2026-10-08).
+    specs = parse_linkedin()
+    for name, spec in specs.items():
+        check(f"{name}: message 1 carries outreach_hook",
+              "{{outreach_hook}}" in spec.messages[1].body, True)
 
 
 def test_real_linkedin_doc_note_sections_stay_under_the_character_cap():
@@ -914,13 +950,12 @@ def test_real_linkedin_doc_has_no_unmapped_tokens_anywhere():
         check(f"{name}: no unmapped tokens", spec.unmapped_tokens, ())
 
 
-def test_real_linkedin_doc_approved_is_none_or_true_for_all_8():
-    # Written to survive Luka actually approving the doc: today every
-    # section is unmarked (None); once approved it flips to True, never
-    # False, and this assertion still holds either way.
+def test_real_linkedin_doc_every_section_is_approved():
+    # Luka approved all 12 on 2026-10-08 ("other than that its live").
     specs = parse_linkedin()
-    check("approved in (None, True) for all 8",
-          all(spec.approved in (None, True) for spec in specs.values()), True)
+    for name, spec in specs.items():
+        check(f"{name}: approved True", spec.approved, True)
+        check(f"{name}: approval note", spec.approval_note, "yes")
 
 
 def test_linkedin_parse_lenient_reads_the_good_fixture_with_no_errors():
@@ -936,13 +971,12 @@ def test_wpu8_max_variants_constant_is_3():
 
 
 def test_wpu8_real_linkedin_doc_variant_counts_all_1_and_descriptor_line_ignored():
-    # Every real section carries the standing `**Variant:** L4 Owner, ...`
-    # per-campaign descriptor line (a colon, no digit) — it must never be
-    # mistaken for a `**Variant 2**` label, so every real message's
-    # `bodies` tuple stays length 1 until Luka actually approves variant
-    # copy for one of these 8 campaigns.
+    # No real section carries a `**Variant N**` label: the note test is
+    # two campaigns, never a variant inside one (a blank request cannot
+    # carry a variant, `_li_collect_bodies`), so every real message's
+    # `bodies` tuple stays length 1.
     specs = parse_linkedin()
-    check("8 sections", len(specs), 8)
+    check("12 sections", len(specs), 12)
     for name, spec in specs.items():
         check(f"{name}: variant_counts is all 1s",
               spec.variant_counts, tuple(1 for _ in spec.messages))
@@ -1227,14 +1261,17 @@ TESTS = (
     test_linkedin_cli_exit_1_on_the_good_fixture_because_it_has_an_unmapped_token,
     test_linkedin_cli_exit_1_on_a_malformed_doc,
     test_linkedin_cli_exit_0_on_the_real_doc,
+    test_linkedin_cli_bare_validate_reads_the_linkedin_constant,
     test_linkedin_cli_default_path_is_the_linkedin_constant,
     test_linkedin_cli_without_the_flag_uses_the_old_parser_and_default_path,
-    test_real_linkedin_doc_has_exactly_8_sections_named_for_the_8_tabs,
-    test_real_linkedin_doc_every_section_has_4_messages_with_delays_0_3_7_0,
+    test_real_linkedin_doc_has_exactly_12_sections_lane_x_sender_x_note,
+    test_real_linkedin_doc_every_section_has_3_messages_with_delays_0_3_0,
     test_real_linkedin_doc_no_note_sections_have_no_note,
+    test_real_linkedin_doc_note_and_no_note_differ_only_in_the_request,
+    test_real_linkedin_doc_every_message_1_opens_with_the_hook,
     test_real_linkedin_doc_note_sections_stay_under_the_character_cap,
     test_real_linkedin_doc_has_no_unmapped_tokens_anywhere,
-    test_real_linkedin_doc_approved_is_none_or_true_for_all_8,
+    test_real_linkedin_doc_every_section_is_approved,
     test_linkedin_parse_lenient_reads_the_good_fixture_with_no_errors,
     test_wpu8_max_variants_constant_is_3,
     test_wpu8_real_linkedin_doc_variant_counts_all_1_and_descriptor_line_ignored,

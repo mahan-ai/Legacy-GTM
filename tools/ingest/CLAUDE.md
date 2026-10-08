@@ -130,7 +130,7 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `render_linkedin.py` | — | Pure LinkedIn copy rendering (PRD §7.3): the rendering rules, the post-render no-brace gate, the note-length check and deterministic variant assignment. The engine sends what it renders verbatim |
 | `campaign_reconcile.py` | — | Make the email provider match the Campaigns tab, and fail loudly while it doesn't. `--provider instantly\|smartlead`; LinkedIn rows are never reconciled here (an Email run excludes them by channel and lists them under `excluded_rows`). `--routing-only` for the e2e check, `--variant-policy all\|first-only\|refuse` (Smartlead only), `--content-copy doc\|placeholder` (default `doc`), `--rename-b-header` (renames the header-resolved Instantly id column's header), `--apply`, `--selftest`. Columns by header text; Archived rows stop `table:archived` and are never written, checked or reported as orphans |
 | `sort_tab.py` | — | Put the Campaigns tab in reading order (Luka, 2026-10-04): Live, Planning, Archived; then level L4→L1; then approach sales, podcast, mentorship, content; then channel and name. Moves whole rows (`gsheets batch` with `moveDimension`), then clears the horizontal lines inside the data and draws one solid line under the last row of each level, so separators always match the order; columns by header. Dry run by default, `--apply` to move, `--selftest`. Run it after anything adds rows; the sheet cannot keep a custom order by itself |
-| `copy_doc.py` | — | Pure parser for the campaign-copy-review doc, the verbatim source of all 35 campaigns' copy and config on Smartlead, plus a second parser (`copy_doc.parse_linkedin*`, mirroring `parse_text`/`parse`) for the LinkedIn sequence doc (`copy_doc.LINKEDIN_COPY_DOC`, `context/strategy/linkedin-sequences-2026-09-16.md`), a different shape entirely, whose `{{token}}` copy dispatch hands the LinkedIn engine. `--validate PATH` for the Smartlead shape; `--linkedin --validate PATH` for the LinkedIn one |
+| `copy_doc.py` | — | Pure parser for the campaign-copy-review doc, the verbatim source of all 35 campaigns' copy and config on Smartlead, plus a second parser (`copy_doc.parse_linkedin*`, mirroring `parse_text`/`parse`) for the LinkedIn copy doc (`copy_doc.LINKEDIN_COPY_DOC`, `context/strategy/linkedin-copy-2026-10.md` since 2026-10-08, approved by Luka; the 2026-09-16 doc is history), a different shape entirely, whose `{{token}}` copy dispatch hands the LinkedIn engine. `--validate PATH` for the Smartlead shape; `--linkedin --validate [PATH]` for the LinkedIn one (no PATH = `LINKEDIN_COPY_DOC`) |
 | `cutover.py` | — | The WP15 go checklist as a real, read-only tool. Live-evaluated items, channel-tagged (`'email'`, `'linkedin'` or `'both'`): the ten original email/both items plus two LinkedIn items (planner LinkedIn block, LinkedIn go), no `--apply` anywhere. `--channel email\|linkedin\|all` (default `all`) filters which rows run; `report['go_by_channel']` reports `{'email': ..., 'linkedin': ...}` separately. The routing row's go condition is the Live email rows (`judge_routing`); zero Live rows blocks the email go on Luka. `--strict` (exit 1 while go is false), `--min-mailboxes`, `--webhook-id`, `--label`, `--selftest` |
 | `enrollment_repair.py` | — | Closes false `Active` state a failed push leaves behind. `--cohort PATH`, `--failed-run PATH`, `--since`, `--apply` (nothing in the codebase calls this for it; standing instruction is dry only), `--selftest` |
 | `events.py` | — | Webhook event ingress; Instantly and Smartlead POST here. LinkedIn activity reaches Attio through the engine's own mirror, never here. `--report`, `--replay FILE`, `--label`, `--selftest` |
@@ -1103,6 +1103,26 @@ this section covers only what `tools/ingest` does for the channel.
   (`copy_doc.LINKEDIN_COPY_DOC`, parsed by `copy_doc.parse_linkedin` /
   `parse_linkedin_lenient`), `render_linkedin` and
   `preflight.copy_variables` all read doubled braces.
+- **The approved copy (2026-10-08).** `context/strategy/linkedin-copy-2026-10.md`,
+  12 sections: `li/<podcast|mentorship|sales>/L4/<luka|mahan>/<no-note|note>`,
+  each request + message 1 + one follow-up (delays `[0, 3, 0]`), every
+  section `**Approved:** yes`. The heading is the join key: the Campaigns
+  tab row name, the engine campaign name (`_attach_copy` matches on it) and
+  the copy section are one string. `render_linkedin.HOOK_LANES` is podcast,
+  mentorship AND sales since that day (the sales message 1 opens with
+  `{{outreach_hook}}` too), so a LinkedIn pick in any lane with no approved
+  hook stops `preflight:hook` before enrollment.
+- **The 50/50 note test is two campaigns, never a variant.** A `/note` and
+  a `/no-note` section differ only in the request. Each is its own tab row
+  and engine campaign (`variant: "note" | "no-note"` on the engine side),
+  split by equal Share % in the planner. A request-step variant inside one
+  campaign cannot carry it: `copy_doc` refuses a variant on a blank request
+  slot and a variant whose tokens differ from variant 1's. One person gets
+  one request: the planner gives each pick one row, `person_campaign` pins
+  it at dispatch, the engine refuses a second order for the same person on
+  any seat (`sequence:duplicate_profile`), and both variants share one use
+  case (the lane, `use_case_token`), so nobody is sent the other variant
+  later. Planner side: `tools/planner/CLAUDE.md`, "The 50/50 note test".
 - **Reason codes.** `dispatch:waiting_for_linkedin` replaces
   `dispatch:waiting_for_heyreach` with the same meaning, and `prepare()`'s
   payload key is `waiting_for_linkedin`. The old code stays declared in

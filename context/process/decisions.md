@@ -610,3 +610,16 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Objections and follow-ups live in prod (2026-10-08 ~15:46 UTC):** John (HiFi PM) got a soft-no draft through the objection replay. Clint Thomas has a follow-up registered for 2026-10-13. The daily follow-up rule runs weekdays at 13:00 UTC.
 - **Microsoft early-reply check, option (b) chosen by Luka:** hand test passed. With only `email_stats_id` + `email_body` (no reply ids), Smartlead's reply-email-thread accepted a reply before Smartlead had detected the lead's reply, and delivered it in the same Gmail thread with the CC. Being built.
 - **Website "voice demo call" 11:18 ET was internal (2026-10-08):** a scripted VSL recording harness (website-v2 `video/vsl-voice-agent`) whose fake visitor was "Jordan Reyes / jordan@example.com". There is no lead to follow up.
+
+### 2026-10-08 · LinkedIn copy approved; the note test is two campaigns per lane and seat (Luka)
+
+- **Copy (Luka, 2026-10-08):** "other than that its live". All 12 sections of `context/strategy/linkedin-copy-2026-10.md` are approved; it is now `copy_doc.LINKEDIN_COPY_DOC`. `linkedin-sequences-2026-09-16.md` is history. Sales joined the hook lanes (`render_linkedin.HOOK_LANES`), because its message 1 opens with the hook too.
+- **Note test (Luka):** a 50/50 test of connection requests with a note vs without.
+  - **Built as:** two Campaigns-tab rows and two engine campaigns per lane per seat. That makes 12 rows, Status Planning, with equal Share % inside each note / no-note pair.
+  - **Not a request variant:** `copy_doc` refuses a variant on a blank request.
+  - **One person, one request:** each pick gets one row, the engine refuses a second order for the same person, and both variants count as one use case per lane.
+  - **Where:** `tools/planner/CLAUDE.md`, "The 50/50 note test".
+- **Open for Luka:**
+  - The lane weights. Proposed: sales 9, podcast 8, mentorship 8 per row.
+  - Below 12 people of one persona a day, rows fill in tab order (sales first).
+  - Both seats must be on a paid LinkedIn plan before the `/note` rows go Live (PRD D1). A free account sends about 5 notes a month.

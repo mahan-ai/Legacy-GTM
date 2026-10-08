@@ -477,6 +477,162 @@ def test_hookable_cli() -> None:
                   ['a', 'c', 'd'])
 
 
+
+# ------------------------------------------- the 50/50 note test (2026-10-08)
+
+# The live Campaigns tab's header as read on 2026-10-08, in its order. Every
+# reader resolves columns by header text; the order only says how the rows
+# below were written.
+TAB_HEADER = ['name', 'Status', 'Approach', 'Share %', 'copy-angle', 'Offer', 'Department',
+              'niche', 'sub-niche', 'target_level', 'persona', 'Employee_range',
+              'required vars', 'Smartlead id', 'Instantly id', 'channel', 'LinkedIn id', 'seat',
+              'Fallback']
+NOTE_TEST_LANES = (('sales', 9), ('podcast', 8), ('mentorship', 8))
+NOTE_TEST_SEATS = (('luka', 'luka-main'), ('mahan', 'mahan-main'))
+
+
+def engine_campaign_id(name: str) -> str:
+    """`li/sales/L4/luka/no-note` -> `li-sales-l4-luka-no-note`, the engine
+    campaign id convention the 2026-09 drafts used."""
+    return name.lower().replace('/', '-')
+
+
+def note_test_tab_rows(status: str = 'Planning', *, with_ids: bool = False) -> list[dict]:
+    """The 12 LinkedIn rows of the 50/50 note test, exactly as written to the
+    Campaigns tab on 2026-10-08: lane x sender x note/no-note. One row per
+    sender because one engine campaign binds one seat. Share % sums to 100
+    over the LinkedIn rows, and a lane's note and no-note rows always carry
+    the same number, so the note test is 50/50 inside every lane and
+    sender. `LinkedIn id` stays blank until the engine campaigns exist."""
+    out = []
+    for lane, share in NOTE_TEST_LANES:
+        for sender, seat in NOTE_TEST_SEATS:
+            for variant in ('no-note', 'note'):
+                name = f'li/{lane}/L4/{sender}/{variant}'
+                out.append({
+                    'name': name, 'Status': status, 'Approach': lane, 'Share %': str(share),
+                    'copy-angle': lane, 'Offer': '30-day-voice-agent' if lane == 'sales' else '',
+                    'Department': 'Leasing, Operations', 'niche': 'Property Management',
+                    'sub-niche': 'Third-party PM, Owner-operator, Multifamily, Single Family',
+                    'target_level': 'L4,L3',
+                    'persona': 'C-suite, Head of leasing, Head of operations',
+                    'Employee_range': '11-250', 'required vars': 'first_name, outreach_hook',
+                    'Smartlead id': '', 'Instantly id': '', 'channel': 'LinkedIn',
+                    'LinkedIn id': engine_campaign_id(name) if with_ids else '',
+                    'seat': seat, 'Fallback': ''})
+    return out
+
+
+def _note_rows(status: str = 'Planning', *, with_ids: bool = False, first_row: int = 60):
+    """The note-test rows parsed by `sheet.read_campaigns` itself, renumbered
+    from `first_row` so they never collide with `live_rows()`'s 2-11."""
+    cells = note_test_tab_rows(status, with_ids=with_ids)
+    tab = [TAB_HEADER] + [[c[h] for h in TAB_HEADER] for c in cells]
+    rows = sheet.read_campaigns(sheet.FixtureSheet({sheet.CAMPAIGNS_RANGE: tab}),
+                                provider='smartlead')
+    return [dataclasses.replace(r, row=first_row + i) for i, r in enumerate(rows)]
+
+
+def test_note_test_tab_rows_parse() -> None:
+    from tools.ingest import copy_doc
+
+    rows = _note_rows()
+    check('12 LinkedIn rows', len(rows), 12)
+    check('the row names are the approved copy sections, one to one',
+          sorted(r.name for r in rows), sorted(copy_doc.parse_linkedin()))
+    for r in rows:
+        lane = r.name.split('/')[1]
+        check(f'{r.name}: parsed shape',
+              (r.channel, r.approach, r.use_case, r.variant, r.target_levels, r.departments,
+               r.status, r.name_mismatch, r.required_vars),
+              (LINKEDIN, lane, lane, r.name.rsplit('/', 1)[1], ('L4', 'L3'),
+               ('Leasing', 'Operations'), 'Planning', '', ('first_name', 'outreach_hook')))
+    check('Share % sums to 100 over the LinkedIn rows', sum(r.share for r in rows), 100.0)
+    by_name = {r.name: r for r in rows}
+    for lane, _share in NOTE_TEST_LANES:
+        for sender, _seat in NOTE_TEST_SEATS:
+            base = f'li/{lane}/L4/{sender}'
+            check(f'{base}: note and no-note carry the same Share %',
+                  by_name[f'{base}/note'].share, by_name[f'{base}/no-note'].share)
+    check('no LinkedIn row below L3', allocate.linkedin_rows_below_l3(rows), [])
+    check('no broken Fallback', allocate.bad_fallbacks(rows), [])
+
+
+def test_note_test_split_50_50_one_request_each() -> None:
+    """Equal Share % on each note / no-note pair splits LinkedIn picks evenly,
+    and every pick gets exactly one row, so exactly one request. An odd
+    group leaves one over; it goes to the row that sorts first (no-note,
+    luka, sales), because ties go to the lower sheet row."""
+    from collections import Counter
+
+    note_rows = _note_rows(STATUS_LIVE, with_ids=True)
+    by_row = {r.row: r for r in note_rows}
+    for n, want_variant, want_seat in ((12, {'no-note': 6, 'note': 6}, {'luka': 6, 'mahan': 6}),
+                                       (8, {'no-note': 4, 'note': 4}, {'luka': 4, 'mahan': 4}),
+                                       (3, {'no-note': 2, 'note': 1}, {'luka': 2, 'mahan': 1})):
+        accounts = [_account(f'acct-{i}', [_ceo(f'n{i}', f'acct-{i}')]) for i in range(n)]
+        stage, result = _fill(accounts, rows=live_rows() + note_rows,
+                              remaining={'Email': 440, LINKEDIN: n},
+                              facts=_presence(**{f'n{i}': 'strong' for i in range(n)}))
+        li = [p for p in result.picks if p.channel == LINKEDIN]
+        check(f'n={n}: every C-suite pick is on LinkedIn', len(li), n)
+        check(f'n={n}: one pick per person', len({p.record_id for p in li}), n)
+        check(f'n={n}: each pick has exactly one note-test row and one campaign id',
+              all(p.campaign_row in by_row and p.campaign_id ==
+                  engine_campaign_id(by_row[p.campaign_row].name) for p in li), True)
+        check(f'n={n}: note / no-note', dict(Counter(by_row[p.campaign_row].variant for p in li)),
+              want_variant)
+        check(f'n={n}: seats', dict(Counter(by_row[p.campaign_row].name.split('/')[3]
+                                            for p in li)), want_seat)
+        if n == 12:
+            check('n=12: every row exactly once', sorted(p.campaign_row for p in li),
+                  sorted(by_row))
+
+
+def test_note_test_one_variant_per_person() -> None:
+    """Both variants of a lane are one use case (the lane), so a person who
+    got either variant from either seat is never allotted the other later."""
+    from tools.ingest.dispatch import use_case_token
+
+    for lane, _share in NOTE_TEST_LANES:
+        tokens = {use_case_token(f'li/{lane}/L4/{sender}/{variant}')
+                  for sender, _seat in NOTE_TEST_SEATS for variant in ('note', 'no-note')}
+        check(f'{lane}: every variant and seat is one use case', tokens, {lane})
+    rows = _note_rows(STATUS_LIVE, with_ids=True)
+    cand = allocate.Candidate(record_id='t1', account_id='a1', persona='C-suite', level='L4',
+                              role_type='Executive / Owner', rank_key=(0,), has_linkedin=True,
+                              tried_use_cases=frozenset({'podcast'}))
+    got, reason, _detail = allocate.eligible_rows(cand, rows, LINKEDIN)
+    check('after a podcast request (either variant): no podcast row is left', reason, None)
+    check('only sales and mentorship rows remain', sorted({r.approach for r in got}),
+          ['mentorship', 'sales'])
+    done = dataclasses.replace(cand, tried_use_cases=frozenset({'podcast', 'sales', 'mentorship'}))
+    check('all three lanes received: exhausted', allocate.eligible_rows(done, rows, LINKEDIN)[1],
+          'fill:exhausted_use_cases')
+
+
+def test_note_test_planning_rows_hold_and_total_zero_is_the_email_plan() -> None:
+    """The rows go on the tab as Planning: a LinkedIn pick allotted to one is
+    held, and with `LinkedIn total` 0 the plan is the email plan exactly."""
+    base_stage, base = _fill(_three_accounts(), rows=live_rows(),
+                             remaining={'Email': 440, LINKEDIN: 0})
+    stage, result = _fill(_three_accounts(), rows=live_rows() + _note_rows(),
+                          remaining={'Email': 440, LINKEDIN: 0}, facts=_presence(**_STRONG_ALL))
+    got = [p.to_dict() for p in result.picks]
+    want = [p.to_dict() for p in base.picks]
+    for d in got + want:   # the facts walk adds l3_first_name to vars
+        d['vars'] = {}
+    check('LinkedIn total 0: identical picks', got, want)
+    check('LinkedIn total 0: identical stops',
+          [(x.id, x.reason, x.detail) for x in stage._stopped],
+          [(x.id, x.reason, x.detail) for x in base_stage._stopped])
+    stage, result = _fill(_three_accounts(), rows=live_rows() + _note_rows(),
+                          remaining={'Email': 440, LINKEDIN: 3}, facts=_presence(**_STRONG_ALL))
+    held = sorted(x.id for x in stage._stopped if x.reason == 'fill:held_planning')
+    check('LinkedIn total 3, rows Planning: the LinkedIn picks are held, nobody routes there',
+          (held, [p.record_id for p in result.picks if p.channel == LINKEDIN]),
+          (['a1-ceo', 'a1-hol', 'a2-ceo'], []))
+
 TESTS = [
     test_linkedin_takes_its_total_first_then_email,
     test_share_within_linkedin,
@@ -489,6 +645,10 @@ TESTS = [
     test_one_channel_at_a_time,
     test_plan_artifacts_carry_the_channel,
     test_hookable_cli,
+    test_note_test_tab_rows_parse,
+    test_note_test_split_50_50_one_request_each,
+    test_note_test_one_variant_per_person,
+    test_note_test_planning_rows_hold_and_total_zero_is_the_email_plan,
 ]
 
 

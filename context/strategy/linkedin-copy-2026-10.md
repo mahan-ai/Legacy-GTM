@@ -1,8 +1,10 @@
-# LinkedIn copy · Oct 2026 · DRAFT for Luka's approval
+# LinkedIn copy · Oct 2026 · APPROVED
 
-Shorter LinkedIn rewrite of the approved October email copy (`campaign-copy-2026-10.md`), 2026-10-08, for Luka's review. Nothing here is approved or live.
-Every lane: blank connection request, message 1 after they accept, one follow-up 3 days later, no sign-off. `{{outreach_hook}}` is the one personalized line; word counts below exclude it and `{{first_name}}`.
-Before sales goes live, add `sales` to `render_linkedin.HOOK_LANES` (today only podcast and mentorship). Check with `python3 -m tools.ingest.copy_doc --linkedin --validate context/strategy/linkedin-copy-2026-10-draft.md`.
+Shorter LinkedIn rewrite of the approved October email copy (`campaign-copy-2026-10.md`). Luka approved all 12 sections on 2026-10-08 ("other than that its live"). This is `copy_doc.LINKEDIN_COPY_DOC`; `linkedin-sequences-2026-09-16.md` is kept as history only.
+Every lane: message 1 after they accept, one follow-up 3 days later, no sign-off. `{{outreach_hook}}` is the one personalized line; word counts below exclude it and `{{first_name}}`.
+The 50/50 note test: each lane and sender has a `/no-note` section (blank connection request) and a `/note` section (a short note). The two differ only in the request. Each section is its own Campaigns-tab row and its own engine campaign, with the same Share %, so the planner splits people evenly and each person gets exactly one request (`tools/planner/CLAUDE.md`, "The 50/50 note test").
+Each `## ` heading is the join key: the Campaigns-tab row name, the engine campaign name and this heading are the same string.
+All three lanes are hook lanes (`render_linkedin.HOOK_LANES`): a person with no approved `outreach_hook` never enrolls. Check with `python3 -m tools.ingest.copy_doc --linkedin --validate`.
 
 ---
 
@@ -12,7 +14,8 @@ Before sales goes live, add `sales` to `render_linkedin.HOOK_LANES` (today only 
 
 **Ask:** A short intro call, angled at being a guest on Luka's podcast.
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```
@@ -49,7 +52,8 @@ Would a quick intro call work, or is there someone else you'd point me to?
 
 **Ask:** A short intro call, angled at being a guest on Luka's podcast.
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```
@@ -86,7 +90,8 @@ Would a quick intro call work, or is there someone else you'd point me to?
 
 **Ask:** A short intro call, angled at being a guest on the podcast Luka hosts. Hooks on this seat say "our podcast", never "my podcast".
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```
@@ -123,7 +128,8 @@ Would a quick intro call work, or is there someone else you'd point me to?
 
 **Ask:** A short intro call, angled at being a guest on the podcast Luka hosts. Hooks on this seat say "our podcast", never "my podcast".
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```
@@ -160,7 +166,8 @@ Would a quick intro call work, or is there someone else you'd point me to?
 
 **Ask:** 20 minutes of advice. Never a podcast invite in this lane.
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```
@@ -197,7 +204,8 @@ Would you give me 20 minutes, or just tell me in one line what you'd never let A
 
 **Ask:** 20 minutes of advice. Never a podcast invite in this lane.
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```
@@ -234,7 +242,8 @@ Would you give me 20 minutes, or just tell me in one line what you'd never let A
 
 **Ask:** 20 minutes of advice. Never a podcast invite in this lane.
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```
@@ -271,7 +280,8 @@ Would you give me 20 minutes, or just tell me in one line what you'd never let A
 
 **Ask:** 20 minutes of advice. Never a podcast invite in this lane.
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```
@@ -308,7 +318,8 @@ Would you give me 20 minutes, or just tell me in one line what you'd never let A
 
 **Ask:** A short video of it booking a tour, then a free 30-day start on two or three listings.
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```
@@ -349,7 +360,8 @@ Want to start with two or three listings?
 
 **Ask:** A short video of it booking a tour, then a free 30-day start on two or three listings.
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```
@@ -390,7 +402,8 @@ Want to start with two or three listings?
 
 **Ask:** A short video of it booking a tour, then a free 30-day start on two or three listings.
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```
@@ -431,7 +444,8 @@ Want to start with two or three listings?
 
 **Ask:** A short video of it booking a tour, then a free 30-day start on two or three listings.
 
-**Approved:** pending
+**Approved:** yes
+**Approved by:** Luka, 2026-10-08
 
 **Request**
 ```

@@ -116,9 +116,14 @@ def test_lane_of_and_requires_hook():
     check("lane_of sales", lane_of("li/sales/L3/Ops/note"), "sales")
     check("requires_hook podcast", requires_hook("li/podcast/L4/Owner/no-note"), True)
     check("requires_hook mentorship", requires_hook("li/mentorship/L4/Owner/note"), True)
-    check("requires_hook sales", requires_hook("li/sales/L3/Ops/no-note"), False)
+    # Sales joined the hook lanes 2026-10-08: the approved October copy
+    # (context/strategy/linkedin-copy-2026-10.md) opens sales message 1 with
+    # `{{outreach_hook}}` too.
+    check("requires_hook sales", requires_hook("li/sales/L4/luka/no-note"), True)
+    check("requires_hook sales (old name)", requires_hook("li/sales/L3/Ops/no-note"), True)
     check("requires_hook content", requires_hook("li/content/L2/Manager/note"), False)
-    check("HOOK_LANES is exactly the two", HOOK_LANES, frozenset({"podcast", "mentorship"}))
+    check("HOOK_LANES is podcast, mentorship and sales", HOOK_LANES,
+          frozenset({"podcast", "mentorship", "sales"}))
     _expect_raises("lane_of raises on a malformed name", lane_of, "not-a-campaign-name")
 
 
@@ -151,16 +156,34 @@ def test_hook_lane_none_hook_stops_and_produces_no_braces():
     check("mentorship None hook steps empty", res.steps, ())
 
 
-def test_sales_campaign_blank_hook_renders_fine():
-    # The hook gate is lane-scoped, not global: sales never even looks at
-    # outreach_hook.
-    spec = FakeSpec(name="li/sales/L3/Ops/no-note", messages=(
+def test_non_hook_lane_blank_hook_renders_fine():
+    # The hook gate is lane-scoped, not global: a lane outside HOOK_LANES
+    # (content) never even looks at outreach_hook.
+    spec = FakeSpec(name="li/content/L2/Manager/no-note", messages=(
         FakeMessage(0, ""), _SALES_HOOK_MESSAGE,
     ), approved=True)
-    inp = _with_campaign(_lead(outreach_hook=""), "li/sales/L3/Ops/no-note")
+    inp = _with_campaign(_lead(outreach_hook=""), "li/content/L2/Manager/no-note")
     res = render_campaign(spec, inp)
-    check("sales blank hook still ok", res.ok, True)
-    check("sales blank hook stop_reason None", res.stop_reason, None)
+    check("content blank hook still ok", res.ok, True)
+    check("content blank hook stop_reason None", res.stop_reason, None)
+
+
+def test_sales_campaign_blank_hook_stops_before_enrollment():
+    # 2026-10-08: sales is a hook lane. A sales pick with no approved hook
+    # stops `preflight:hook`, exactly like podcast and mentorship, so its
+    # `{{first_name}},\n\n{{outreach_hook}}` opener can never ship blank.
+    spec = FakeSpec(name="li/sales/L4/luka/no-note", messages=(
+        FakeMessage(0, ""),
+        FakeMessage(1, "{{first_name}},\n\n{{outreach_hook}}\n\nWant me to send a short video?"),
+    ), approved=True)
+    inp = _with_campaign(_lead(outreach_hook=""), "li/sales/L4/luka/no-note")
+    res = render_campaign(spec, inp)
+    check("sales blank hook stops", res.ok, False)
+    check("sales blank hook reason", res.stop_reason, "preflight:hook")
+    check("sales blank hook steps empty", res.steps, ())
+    ok = render_campaign(spec, _with_campaign(_lead(), "li/sales/L4/luka/no-note"))
+    check("sales with a hook renders", ok.ok, True)
+    check("sales m1 carries the hook", "pet-friendly" in ok.steps[1].text, True)
 
 
 # --------------------------------------------------------------- first name
@@ -437,22 +460,38 @@ def test_render_batch_sequence_missing_stop():
 
 # --------------------------------------------------------------- integration
 
-def test_integration_real_doc_all_8_campaigns_complete_lead_no_braces():
+def test_integration_real_doc_all_12_campaigns_complete_lead_no_braces():
     from . import copy_doc  # the ONLY test that imports copy_doc
 
     specs = copy_doc.parse_linkedin()
-    check("8 real campaigns", len(specs), 8)
+    check("12 real campaigns", len(specs), 12)
 
     for name, spec in specs.items():
         inp = _with_campaign(_lead(person_id=f"integration-{name}"), name)
         res = render_campaign(spec, inp)
         check(f"{name}: ok", res.ok, True)
+        check(f"{name}: approved, no copy_unapproved flag",
+              [c for c, _d in res.flags if c == "preflight:copy_unapproved"], [])
+        check(f"{name}: invite, m1, m2", [st.step_id for st in res.steps],
+              ["invite", "m1", "m2"])
         for step in res.steps:
             check(f"{name}/{step.step_id}: no brace",
                   bool(BRACE_RE.search(step.text)), False)
             if step.step_id == "invite":
                 check(f"{name}/invite: under 280",
                       len(step.text) <= NOTE_MAX_OURS, True)
+        invite = res.steps[0].text
+        # The 50/50 note test: a /no-note campaign sends a blank request, a
+        # /note campaign a short note that opens with the first name.
+        if name.endswith("/no-note"):
+            check(f"{name}: blank request", invite, "")
+        else:
+            check(f"{name}: note opens with the first name",
+                  invite.startswith("Jamie, "), True)
+        check(f"{name}: m1 carries the hook", "pet-friendly" in res.steps[1].text, True)
+        # Every lane is a hook lane: the same lead with no hook never enrolls.
+        no_hook = render_campaign(spec, _with_campaign(_lead(outreach_hook=""), name))
+        check(f"{name}: no hook stops", no_hook.stop_reason, "preflight:hook")
 
 
 # ---------------------------------------------------------------- CLI
@@ -532,7 +571,8 @@ TESTS = (
     test_lane_of_and_requires_hook,
     test_hook_lane_blank_hook_stops_and_produces_no_braces,
     test_hook_lane_none_hook_stops_and_produces_no_braces,
-    test_sales_campaign_blank_hook_renders_fine,
+    test_non_hook_lane_blank_hook_renders_fine,
+    test_sales_campaign_blank_hook_stops_before_enrollment,
     test_blank_first_name_drops_leading_clause_and_capitalises_no_filler,
     test_blank_first_name_via_render_campaign_flags_first_name_dropped,
     test_first_name_in_middle_with_no_value_stops_unrendered_variable,
@@ -546,7 +586,7 @@ TESTS = (
     test_blank_no_note_request_yields_empty_text_no_gate_no_length_check,
     test_render_batch_ledger_round_trip_and_persisted_report,
     test_render_batch_sequence_missing_stop,
-    test_integration_real_doc_all_8_campaigns_complete_lead_no_braces,
+    test_integration_real_doc_all_12_campaigns_complete_lead_no_braces,
     test_cli_main_runs_against_the_real_doc_in_a_tempdir_and_balances,
     test_render_stops_and_flags_are_disjoint_and_preflight_prefixed,
     test_no_network_import_by_construction,
