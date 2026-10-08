@@ -1,5 +1,250 @@
 # tools/linkedin — Nairon's LinkedIn engine on Unipile (Convex runtime)
 
+## Two real seats: the runbook (Luka, 2026-10-08)
+
+**What changed.** No trial and no throwaway. Two seats from day one: Luka's
+main LinkedIn (`luka-main`) and Mahan's main LinkedIn (`mahan-main`).
+LinkedIn is for L4 and L3 only; email and LinkedIn run in parallel on
+different people.
+
+- **The planner sets the pace.** The planner tab's `LinkedIn total` is the
+  daily number. Luka raises it by hand. Each seat's share goes into the
+  engine with `control:setSeatDailyInvites`.
+- **No ramp.** A seat registers straight into `active`. The 5/8/12/16 stage
+  table no longer caps anything. A `ramping` seat (one back from a halt, a
+  long pause or 5 quiet days) sends at the planner's number like an
+  `active` one.
+- **What the governor still enforces:**
+  - 16 invites a day per seat at most (`pacing.ts` `INVITE_DAY_CEILING`).
+  - 80 a week, minus 8 kept for the owner's own invites.
+  - 25 messages and 30 profile views a day.
+  - The send windows, the 90-second gap and the pending-invite ceiling.
+  - Every halt: checkpoint, 429/422, status flip, accept rate under 15%.
+    The accept-rate floor now applies to `ramping` seats too.
+- **Day to day:** each day the engine draws 80 to 100% of the seat's number
+  (5 means 4 or 5). Leftovers go out the next weekday.
+- **The proxy must be in the UAE, and it is checked every hour.**
+  - `registerSeat` refuses a real seat whose Unipile proxy is not AE, and
+    writes nothing.
+  - The hourly health read pauses a live seat's sending the moment its proxy
+    reads anything else. It posts `seat_proxy_mismatch` to #alerts, paging
+    the seat's owner.
+  - The pause lifts by itself on the first read that shows AE again.
+  - Why this is needed: Unipile moved the throwaway from AE to France
+    silently between 09-18 and 09-24. Its automatic proxy can fall back to
+    another country when none is free in the one asked for.
+- **Slack pings.** A prospect's first LinkedIn reply, or a first confirmed
+  invite accept, posts one message to #alerts through the Nairon AI Agent
+  bot. The layout is the email positive-reply alert's: person, company,
+  campaign, seat, time, the reply's own words. Nothing else pings.
+  - Replies arrive within about an hour (the messages poll).
+  - Accepts arrive within about four hours (the relations poll).
+  - The webhook only speeds this up once it covers the new accounts.
+
+### Step 1 · Before connecting (each owner, 10 min)
+
+1. **Luka only:** disconnect your LinkedIn from HeyReach (seat 210622).
+   Disconnect the account itself, not just its campaigns. Two tools on one
+   account is the strongest restriction signal we know of (PRD §9.5 rule 3).
+2. **Both:** on LinkedIn go to Settings → Sign in & security → Where you're
+   signed in.
+   - End every session that is not your own phone or laptop.
+   - Note whether any automation tool showed up there.
+3. **Both:** be on your normal UAE network, with no VPN. Unipile picks the
+   proxy country from where you log in unless told otherwise.
+
+### Step 2 · Connect the seat in Unipile (operator mints, owner logs in, 10 min)
+
+The operator (the agent, on Luka's go) mints a single-use Hosted Auth link.
+
+- It is a bearer secret. Send it to the owner privately, never in a channel
+  or a commit.
+- Links die at Unipile's daily restart, so mint one right before use.
+
+```bash
+set -a; source .env; set +a   # from the repo root; prints nothing
+curl -sS -X POST "$UNIPILE_DSN/api/v1/hosted/accounts/link" \
+  -H "X-API-KEY: $UNIPILE_API_KEY" -H "Content-Type: application/json" \
+  -d "{\"type\":\"create\",\"providers\":[\"LINKEDIN\"],\"api_url\":\"$UNIPILE_DSN\",\"expiresOn\":\"$(date -u -v+2H +%Y-%m-%dT%H:%M:%S.000Z)\",\"name\":\"luka-main\",\"success_redirect_url\":\"https://www.linkedin.com/feed/\",\"config\":{\"linkedin\":{\"auto_proxy_config\":{\"country\":\"ae\"}}}}"
+```
+
+Use `"name":"mahan-main"` for Mahan.
+
+- The `auto_proxy_config` field is the v2 docs' shape. On our v1 tenant it
+  did not stick on the throwaway's 09-29 reconnect. Step 3 is what actually
+  confirms the country.
+
+The owner opens the link on their own computer, in the browser where they
+already use LinkedIn, and picks LinkedIn.
+
+- **Prefer the cookie option** if the wizard offers it.
+  - Cookie auth rides your existing session, so LinkedIn sees no second
+    login (PRD §4.1).
+  - Copy the `li_at` cookie: Chrome DevTools → Application → Cookies →
+    linkedin.com.
+  - If the wizard asks for a user agent, use the same browser's. A wrong
+    one can log your own browser out.
+- **Otherwise, use email and password.** Expect a 2FA or in-app prompt, and
+  solve it within 5 minutes.
+  - This adds one "Unipile" session under Where you're signed in. Leave
+    that one; it is the engine.
+
+### Step 3 · Check the connection (operator, read only, 2 min)
+
+```bash
+curl -sS "$UNIPILE_DSN/api/v1/accounts?limit=20" -H "X-API-KEY: $UNIPILE_API_KEY" | python3 -c '
+import sys, json
+for a in json.load(sys.stdin)["items"]:
+    im = (a.get("connection_params") or {}).get("im") or {}
+    print(a["id"], im.get("publicIdentifier"), (im.get("proxy") or {}).get("country"), [s.get("status") for s in a.get("sources", [])])'
+```
+
+The new account must show:
+
+- every source `OK`;
+- the owner's own public identifier (the part after `linkedin.com/in/`);
+- proxy country `AE`.
+
+**Proxy not AE (the France problem).** Never register on it.
+`registerSeat` refuses anyway, and nothing is written. Fix it, then re-run
+Step 3:
+
+1. **Ask Unipile to move the proxy:** `PATCH /api/v1/accounts/{id}` with
+   `{"country":"AE"}`.
+   - Unipile's v1 "Update account proxy" route picks a new automatic proxy in
+     that country. It is a Unipile setting, not a LinkedIn action.
+   - Not tried on our tenant yet. Make one call by hand and read the account
+     back.
+   - It does not work while the account is disconnected or paused.
+2. **Or the owner reconnects** from their normal UAE network. Mint the link
+   with `"type":"reconnect","reconnect_account":"<id>"`.
+3. **Or ask Unipile support** to pin AE for this account.
+
+### Step 4 · Deploy this code (operator, on Luka's go, 15 min)
+
+Run from the repo root, against the dev deployment `fine-ladybug-452`:
+
+```bash
+./tools/linkedin/deploy/deploy.sh            # plan only: variables present, target, no npx call
+./tools/linkedin/deploy/deploy.sh --deploy   # the push (npx convex dev --once)
+npx convex codegen
+./tools/linkedin/deploy/deploy.sh --smoke    # control:status + a dry-run two-person slot
+./tools/linkedin/deploy/deploy.sh --backup   # same-day snapshot, outside git
+```
+
+### Step 5 · Register each seat (operator, after Step 3 shows AE)
+
+```bash
+npx convex run control:registerSeat '{"seatKind":"daily_driver","unipileAccountId":"<id from Step 3>","publicIdentifier":"<owner handle>","seatId":"luka-main","owner":"luka","timezone":"Asia/Dubai","invitesPerDay":5,"by":"luka"}'
+npx convex run control:registerSeat '{"seatKind":"daily_driver","unipileAccountId":"<id>","publicIdentifier":"<handle>","seatId":"mahan-main","owner":"mahan","timezone":"Asia/Dubai","invitesPerDay":5,"by":"luka"}'
+```
+
+**Expect:**
+
+- `registered: true` and `reason: null`.
+- Steps `verify`, `create`, `connect`, `activate`, all passed.
+- `seat.governState: "active"`.
+- `verification.proxyCountry: "ae"`.
+- `dailyCap: {invitesPerDay: 5, clampedFrom: null}`.
+
+**Defaults:** human reserve 8, Monday to Friday, caps from PRD §2.3 with
+the invite day cap set to the planner's number. A re-run answers
+`seat:already_registered` and changes nothing.
+
+**Refusals, and what to do:**
+
+| Code | Fix |
+|---|---|
+| `seat:proxy_country_mismatch` | Step 3's fix. The detail names the country Unipile reports. |
+| `seat:identifier_mismatch` | Wrong handle or wrong account. |
+| `seat:not_on_roster` | Only `luka-main`/luka and `mahan-main`/mahan; a new seat is a decisions.md entry first, then a row in `seats.ts` `DAILY_DRIVER_SEATS`. |
+| `seat:account_not_running` | A source is not `OK`: reconnect. |
+
+From here the 30-minute poll reads the account. Reads continue in dry run;
+writes do not.
+
+### Step 6 · Set the daily number (whenever `LinkedIn total` changes)
+
+Split the planner's `LinkedIn total` between the two seats the way the
+Campaigns tab binds the LinkedIn rows (for example 10 → 5 + 5). Then:
+
+```bash
+npx convex run control:setSeatDailyInvites '{"seatId":"luka-main","invitesPerDay":8,"by":"luka"}'
+```
+
+- Above 16 is written as 16, and `clampedFrom` says so.
+- **When it bites (`appliesToday` in the reply):**
+  - Made before the seat's send window opens (Dubai ~17:00): it applies
+    the same evening. Today's plan is redrawn.
+  - Made after the window opened: it applies from tomorrow. A mid-window
+    redraw would fire every already-past slot at once.
+- To stop a seat, use `control:seatPause`, not 0.
+- Seat verbs that take a Convex id (`seatPause`, `release`) need the `_id`
+  from `npx convex data seats`.
+
+### Step 7 · Go/no-go before the first real invite (Luka)
+
+1. **Seats.**
+   - `npx convex run control:status '{"now":<epoch ms>}'` shows both seats
+     `active`, `running`, not locked, `proxyCountry: "ae"`, no
+     `pauseReason`, and the planner's number in `caps.invite.dayMax`.
+2. **One session per account.** Luka's HeyReach is disconnected. Both
+   owners checked Where you're signed in after connecting.
+3. **What the planner sends, and in what words.** These are the go-live
+   plan's planner and copy items, not this tool:
+   - Each owner's copy is approved by Luka, in that owner's own voice.
+   - Per-seat engine campaigns exist, bound to `luka-main`/`mahan-main`
+     (`engine_client.put_campaign` with `seatId`).
+   - The Live LinkedIn rows are on the Campaigns tab.
+   - The planner sends only L4/L3 to LinkedIn.
+4. **Dry day green with dryRun on.**
+   - One batch dispatched: every send stops `control:dry_run`.
+   - The ledger balances.
+   - Message 1 renders with no `{{braces}}` and the right sender name.
+5. **Wiring.**
+   - A test alert lands in #alerts (the bot is in the channel).
+   - `deploy.sh --backup` was taken the same day.
+   - The kill switch was rehearsed: `control:pause` stops writes,
+     `control:resume` with a named human brings them back.
+6. **People.** The owners are reachable during the first send window
+   (US mornings are Dubai ~17:00 to 23:00).
+
+**The switch** (Luka's go):
+
+```bash
+npx convex run control:setDryRun '{"dryRun":false,"by":"luka","reason":"first real invites, Luka go <date>"}'
+```
+
+**Undo:**
+
+- `control:setDryRun` with `dryRun: true`, or
+- `npx convex run control:pause '{"by":"luka","reason":"..."}'`. This stops
+  every write on every seat; reads continue.
+
+### After a halt
+
+1. Follow PRD §9.3's human steps first: open LinkedIn directly, screenshot,
+   no appeal on an automated-activity suspension.
+2. **Lower that seat's number before releasing it.** There is no ramp
+   anymore to bring it back slowly, so the planner number is the brake
+   (for example 5 a day for a week).
+3. Release only with a named human, through `control:release`.
+4. A seat halted for an accept rate under 15% halts again at once until its
+   30-day rate recovers. This is by design.
+
+### Not used for these seats
+
+- `control:connectSeat`: the Hosted Auth / handoff-attestation path, which
+  has no seat-insert step.
+- The `mahan-throwaway` seat: on dev it stays in `provisioning`, can never
+  send, and holds the four old draft campaigns (`live: false`).
+- `wpu11-probe-seat` was already removed from dev on 2026-09-24. Checked
+  read-only on 2026-10-08: dev has one seat, `mahan-throwaway`.
+- Optional cleanup: Mahan deletes the throwaway account in the Unipile
+  dashboard.
+
+---
+
 **DEPLOYED FOR THE FIRST TIME, 2026-09-19 (WPU11 execution pass).** The
 engine's functions are live on the DEV deployment `fine-ladybug-452` and
 nowhere else. 105 functions pushed (94 Convex functions across 15 modules +
@@ -334,6 +579,8 @@ and `convex.json` live — never from inside `tools/linkedin/`.
 - `./tools/linkedin/deploy/deploy.sh --backup` — weekly `npx convex export`, written to `$HOME/backups/linkedin-engine/` (mode 600 in a 700 dir), 8 snapshots retained, oldest deleted on write; never touches git
 - `./tools/linkedin/deploy/deploy.sh --release-pause` — guard only, never an operator: refuses (exit 3) while `ENGINE_RESTORED_FROM_SNAPSHOT` is set, otherwise prints (never runs) the manual `control:resume` command
 - `./tools/linkedin/deploy/deploy.sh --mark-restored` — stamps the restore marker; only WPU13's rehearsal calls this
+- `npx convex run control:registerSeat '{"seatKind":"daily_driver",...}'` — adopt a real seat (runbook Step 5)
+- `npx convex run control:setSeatDailyInvites '{"seatId":"luka-main","invitesPerDay":N,"by":"luka"}'` — the planner's number for one seat, capped at 16; today's plan redrawn only if its window has not opened yet (runbook Step 6)
 
 ## Seat onboarding (WPU17)
 
@@ -401,12 +648,18 @@ campaign still points at the probe seat.
 
 Every step that writes is one `runs` document, kind `seat`, with one balanced
 `seat` stage row; its stop codes are `SEAT_STOPS` in `reasons.py` (source)
-and `convex/reasons.ts` (mirror). Only a pinned throwaway is adopted this way:
-a daily driver goes through `control:connectSeat` and its handoff gate.
+and `convex/reasons.ts` (mirror). **Superseded on 2026-10-08:** a daily driver
+is adopted by the same verb with `seatKind: "daily_driver"`, against the
+`seats.ts` `DAILY_DRIVER_SEATS` roster, and lands in `active` (see "Two real
+seats: the runbook" at the top). That adds the stop `seat:not_on_roster`
+(seat stage, 20 codes) and a fourth `activate` step. `control:connectSeat`'s
+handoff gate is not on that path.
 
 ## Module map
 
 - `convex/governor.ts` — the root of trust: `decide(seat, actionType, now, windows, control)` behind the `peek`/`reserve` entry points, the six gate groups, the three verdicts
+- `convex/seats.ts` section F — the two real seats (2026-10-08): `DAILY_DRIVER_SEATS`, `clampInvitesPerDay`, `dailyDriverCaps`, `proxyCountryOf`; `PROXY_MISMATCH_PAUSE` is the engine pause `applyUnipileStatus` takes when a health read shows a non-AE proxy
+- `convex/alerts.ts` section G — the prospect pings: `renderProspectAlert` (pure), `loadProspectFacts`, `readAttioPersonFacts` (best-effort, read only), `prospectEvent` (scheduled by `detect.ts` on the first accept and the first reply only)
 - `convex/pacing.ts` — the day-plan draw (drawn cap, jittered window, slots, min-gap sweep) and the rolling budget sums the governor reads
 - `convex/timezones.ts` — mirror of `timezones.py`: the state-to-IANA lookup and the timezone feasibility check
 - `convex/reasons.ts` — mirror of `reasons.py`: the closed reason and flag vocabulary every ledger stop cites

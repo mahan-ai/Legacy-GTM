@@ -183,6 +183,11 @@ REASONS: dict[str, frozenset[str]] = {
         # the publicIdentifier argument is not one decisions.md pinned
         # (2026-09-18 09:49); refused before any network call.
         "seat:identifier_not_pinned",
+        # a daily-driver registration whose seatId/owner pair is not on the
+        # roster (seats.ts DAILY_DRIVER_SEATS, Luka 2026-10-08: luka-main,
+        # mahan-main), or whose identifier is a pinned throwaway; refused
+        # before any network call.
+        "seat:not_on_roster",
         # Unipile answered 404 for the account id.
         "seat:account_not_found",
         # any other failed or malformed read: presence cannot be proven.

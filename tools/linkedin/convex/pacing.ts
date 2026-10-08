@@ -661,8 +661,17 @@ export function nextOpenAfter(input: {
 }
 
 // ---------------------------------------------------------------------------
-// The ramp (PRD §2.3's cold-seat ramp table).
+// The ramp (PRD §2.3's cold-seat ramp table): RETIRED as a cap on 2026-10-08.
+// Luka: no trial, two real seats from day one, "the planner will dictate the
+// pace". `RAMP_CAPS`/`rampCap` stay for the record and for the `rampStage`
+// field the schema still carries; no governor decision reads them.
 // ---------------------------------------------------------------------------
+
+/** The one hard per-seat safety ceiling on invitations per day (PRD §2.3's
+ * "16 configured max"). Whatever `caps.invite.dayMax` says (the planner's
+ * per-seat number, set by `control:setSeatDailyInvites`), the governor
+ * never lets more than this many invites through in a rolling 24 hours. */
+export const INVITE_DAY_CEILING = 16;
 
 export function rampCap(stage: number): number {
   const idx = stage - 1;
@@ -672,10 +681,15 @@ export function rampCap(stage: number): number {
   return RAMP_CAPS[idx];
 }
 
-/** The ramp cap wins while ramping; the drawn cap only applies once `active` (note 02 §(e.3)). */
+/** The invite day cap the governor gates on: the day's drawn cap (80 to
+ * 100% of `caps.invite.dayMax`, the planner's per-seat number), never above
+ * INVITE_DAY_CEILING. Since 2026-10-08 there is no ramp: a `ramping` seat
+ * (one back from a halt release, a long pause or 5 dormant days) is capped
+ * exactly like an `active` one. Slowing a seat down after an incident is
+ * the human's lever (the planner number), not a stage table. */
 export function effectiveDayCap(seat: SeatDescriptor, plan: DayPlan): number {
-  if (seat.state === "active") return plan.drawnCap;
-  return rampCap(seat.rampStage);
+  void seat;
+  return Math.min(plan.drawnCap, INVITE_DAY_CEILING);
 }
 
 // ---------------------------------------------------------------------------

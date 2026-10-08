@@ -130,6 +130,7 @@ export const SEAT_STOPS = [
   "seat:identifier_mismatch",
   "seat:identifier_not_pinned",
   "seat:locked",
+  "seat:not_on_roster",
   "seat:not_provisioning",
   "seat:not_retirable",
   "seat:not_synthetic",

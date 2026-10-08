@@ -355,6 +355,21 @@ const ATTIO_MIRROR_EVENT_REF = makeFunctionReference<
   null
 >("attio:mirrorEvent");
 
+// 2026-10-08: the prospect ping (alerts.ts section G), scheduled beside the
+// Attio mirror on exactly the same first-write branches, so it is
+// at-most-once per enrollment per event and silent for everything else.
+const PROSPECT_ALERT_REF = makeFunctionReference<
+  "action",
+  {
+    enrollmentId: Id<"enrollments">;
+    event: "replied" | "accepted";
+    occurredAt: number;
+    messageId?: string;
+    acceptSource?: string;
+  },
+  null
+>("alerts:prospectEvent");
+
 export const acceptSourceValidator = v.union(
   v.literal("webhook"),
   v.literal("relations_poll"),
@@ -576,6 +591,14 @@ export const resolveAccept = internalMutation({
           transition: "accepted",
           occurredAt: args.observedAt,
         });
+        // The Slack ping, on the same first-accept branch (never on an
+        // upgrade, an ended enrollment or a non-confirming source).
+        await ctx.scheduler.runAfter(0, PROSPECT_ALERT_REF, {
+          enrollmentId: enrollment._id,
+          event: "accepted",
+          occurredAt: args.observedAt,
+          acceptSource: args.source,
+        });
       } else {
         // acceptDetectedAt NEVER moves. acceptSource may only strengthen.
         const existing = enrollment.acceptSource as AcceptSource;
@@ -687,6 +710,13 @@ export const resolveReply = internalMutation({
       enrollmentId: args.enrollmentId,
       transition: "replied",
       occurredAt: args.observedAt,
+    });
+    // The Slack ping, on the same first-reply branch: one per enrollment.
+    await ctx.scheduler.runAfter(0, PROSPECT_ALERT_REF, {
+      enrollmentId: args.enrollmentId,
+      event: "replied",
+      occurredAt: args.observedAt,
+      messageId: args.messageId,
     });
 
     return { wrote: true, stop: "sequence:replied" };

@@ -131,7 +131,7 @@
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { localDateKey, assertIanaZone } from "./timezones";
-import { PENDING_ALARM, PENDING_STOP } from "./pacing";
+import { PENDING_ALARM, PENDING_STOP, INVITE_DAY_CEILING } from "./pacing";
 import type { UnipileErrorCode } from "./errors";
 import { seatPresenceOf } from "./unipile";
 import type { SeatPresence, UnipileAccount, UnipileResult } from "./unipile";
@@ -147,6 +147,15 @@ void PENDING_STOP;
 // ---------------------------------------------------------------------------
 
 export const PROXY_COUNTRY = "ae";
+/** The engine pause a seat takes when its own health read shows Unipile's
+ * proxy egressing anywhere but PROXY_COUNTRY (2026-10-08). Unipile moved
+ * the throwaway's automatic proxy from AE to FR silently between 09-18 and
+ * 09-24 (its automatic proxy may fall back to another country when none is
+ * available in the requested one), so the country is checked on every
+ * hourly health read, not only at registration. The `unipile:` prefix makes
+ * it an engine pause: `applyUnipileStatus` lifts it by itself on the first
+ * read that shows AE again, and never lifts an operator pause. */
+export const PROXY_MISMATCH_PAUSE = "unipile:proxy_country_mismatch";
 /** note 01 §1.2: the Hosted Auth / Custom Auth checkpoint intent lasts 5
  * minutes before a 408, then a 400 once it self-destructs. */
 export const CONNECT_INTENT_TTL_MS = 5 * 60_000;
@@ -220,9 +229,12 @@ export const SEAT_ALERTS = [
 
 // NOT §4.7's seven — §9.4's accept-rate text, second-pass G3's day-3 line,
 // and the api/inactive_subscription billing line. Comment must say so.
+// 2026-10-08 adds a fourth: a sending seat held because Unipile's proxy is
+// not in the UAE (PROXY_MISMATCH_PAUSE).
 export const SEAT_ALERTS_EXTRA = [
   "alert:accept_rate_floor",
   "alert:dormancy_day3",
+  "alert:proxy_country_mismatch",
   "alert:subscription_inactive",
 ] as const;
 
@@ -515,6 +527,7 @@ const ALERT_META: Readonly<Record<SeatAlertId, Pick<SeatAlert, "severity" | "lat
   "alert:halt_unattended": { severity: "escalate", latency: "daily_digest" },
   "alert:accept_rate_floor": { severity: "notify", latency: "same_business_day" },
   "alert:dormancy_day3": { severity: "notify", latency: "same_business_day" },
+  "alert:proxy_country_mismatch": { severity: "page", latency: "immediate" },
   "alert:subscription_inactive": { severity: "notify", latency: "same_business_day" },
 };
 
@@ -558,8 +571,18 @@ export function evaluateSeatAlerts(seat: Doc<"seats">, now: number): SeatAlert[]
     alerts.push(makeAlert("alert:dormancy_day3", seat.seatId, `daysSinceLastWrite=${dv.days}`));
   }
 
-  if (seat.governState === "active" && seat.acceptDenominator30d >= 30 && seat.acceptRate30d < 0.2) {
+  // Both sending states (2026-10-08): with the ramp retired, a ramping seat
+  // sends at the planner's pace and is gated like an active one.
+  if (
+    (seat.governState === "active" || seat.governState === "ramping") &&
+    seat.acceptDenominator30d >= 30 &&
+    seat.acceptRate30d < 0.2
+  ) {
     alerts.push(makeAlert("alert:accept_rate_floor", seat.seatId, `acceptRate30d=${seat.acceptRate30d}`));
+  }
+
+  if (seat.governState === "paused" && seat.pauseReason === PROXY_MISMATCH_PAUSE) {
+    alerts.push(makeAlert("alert:proxy_country_mismatch", seat.seatId, `proxyCountry=${seat.proxyCountry}`));
   }
 
   if (seat.governState === "halted" && seat.haltedReason === "halt:checkpoint") {
@@ -869,6 +892,7 @@ export async function applyUnipileStatus(
     isLocked,
     detail,
     productsConnectionStatus,
+    proxyCountry,
     at,
   }: {
     seatId: Id<"seats">;
@@ -876,6 +900,11 @@ export async function applyUnipileStatus(
     isLocked: boolean;
     detail?: string;
     productsConnectionStatus?: string;
+    /** The proxy country the account read reported, lower-case, or null
+     * when the read carried none. `undefined` means this observation did
+     * not include an account read (a webhook status event), so the stored
+     * country is left alone and no proxy rule runs. */
+    proxyCountry?: string | null;
     at: number;
   },
 ): Promise<{
@@ -895,7 +924,18 @@ export async function applyUnipileStatus(
   const seat = await ctx.db.get("seats", seatId);
   if (!seat) throw new Error(`applyUnipileStatus: no seat ${seatId}`);
 
-  await ctx.db.patch("seats", seat._id, { unipileStatus, isLocked, healthCheckedAt: at, updatedAt: at });
+  // 2026-10-08: the stored proxyCountry is the last OBSERVED country once a
+  // read carries one (it was only ever the "ae" pin before). "unknown" when
+  // the read came back without a country: fail closed, same as a mismatch.
+  const observedProxy = proxyCountry === undefined ? undefined : (proxyCountry ?? "unknown");
+  await ctx.db.patch("seats", seat._id, {
+    unipileStatus,
+    isLocked,
+    healthCheckedAt: at,
+    updatedAt: at,
+    ...(observedProxy !== undefined ? { proxyCountry: observedProxy } : {}),
+  });
+  const proxyMismatch = observedProxy !== undefined && observedProxy !== PROXY_COUNTRY;
 
   const eff = statusEffect(unipileStatus, isLocked);
   let haltApplied: HaltReason | null = null;
@@ -910,12 +950,41 @@ export async function applyUnipileStatus(
       await setGovernState(ctx, seat, "paused", at, { pauseReason: eff.pause });
       pauseApplied = eff.pause;
     }
+  } else if (proxyMismatch) {
+    // Unipile says running, but the account egresses outside the UAE: hold
+    // every write on this seat (an engine pause, reads continue) until a
+    // read shows AE again. A seat already engine-paused for another Unipile
+    // reason takes this reason instead, so a later "running" read cannot
+    // lift it while the proxy is still wrong. Never moves a halted,
+    // provisioning or retired seat; the operator's own switch
+    // (`seats.paused`) is never cleared here, exactly as the errored
+    // branch above treats it.
+    if (seat.governState === "ramping" || seat.governState === "active") {
+      await setGovernState(ctx, seat, "paused", at, { pauseReason: PROXY_MISMATCH_PAUSE });
+      pauseApplied = PROXY_MISMATCH_PAUSE;
+    } else if (
+      seat.governState === "paused" &&
+      seat.paused === false &&
+      (seat.pauseReason ?? "").startsWith("unipile:") &&
+      seat.pauseReason !== PROXY_MISMATCH_PAUSE
+    ) {
+      await ctx.db.patch("seats", seat._id, { pauseReason: PROXY_MISMATCH_PAUSE });
+      pauseApplied = PROXY_MISMATCH_PAUSE;
+    }
   } else {
     // running: auto-recovery lifts ONLY an engine pause — pauseReason
     // prefixed "unipile:" AND seats.paused === false (an operator/control
     // pause is mirrored on seats.paused by control.ts's seatPause and must
-    // never be lifted by the engine).
-    if (seat.governState === "paused" && (seat.pauseReason ?? "").startsWith("unipile:") && seat.paused === false) {
+    // never be lifted by the engine). A proxy-country hold lifts only on a
+    // read that actually showed AE: a "running" webhook carries no country,
+    // so it never clears one.
+    const proxyHoldUnproven = seat.pauseReason === PROXY_MISMATCH_PAUSE && observedProxy === undefined;
+    if (
+      seat.governState === "paused" &&
+      (seat.pauseReason ?? "").startsWith("unipile:") &&
+      seat.paused === false &&
+      !proxyHoldUnproven
+    ) {
       // Review finding 5: the 5-day rule is write-based, never pause-based
       // (control.seatResume's own comment, mirrored here) — the same
       // `seat.lastWriteAt` check that gates seatResume's manual path must
@@ -1470,8 +1539,10 @@ export async function writeHandoffRecord(ctx: MutationCtx, rec: HandoffRecord): 
  * public identifier, and every stage refuses any other identifier "until
  * Luka records a new seat in this log". This list IS that log's code-side
  * copy: add an identifier only after the decisions.md entry exists. Every
- * identifier here is a throwaway (humanReserve 0); a daily driver never
- * joins this list, it goes through `control:connectSeat`'s handoff gate. */
+ * identifier here is a throwaway (humanReserve 0). A daily driver never
+ * joins this list: since 2026-10-08 it registers with `seatKind:
+ * "daily_driver"` against DAILY_DRIVER_SEATS (section F), and a pinned
+ * throwaway identifier is refused there. */
 export const PINNED_PUBLIC_IDENTIFIERS: readonly string[] = ["mahan-javaheri-b70430173"];
 
 /** The marker on a hand-seeded probe seat's Unipile account id (WPU11's
@@ -1552,11 +1623,87 @@ export function verifyAdoptableAccount(input: {
   if (liveIdentifier !== publicIdentifier) {
     return { ok: false, reason: "seat:identifier_mismatch", detail: "connection_params.im.publicIdentifier differs from the pinned identifier" };
   }
-  const country = account.connection_params?.im?.proxy?.country;
   return {
     ok: true,
     presence,
-    proxyCountry: typeof country === "string" && country !== "" ? country.toLowerCase() : null,
+    proxyCountry: proxyCountryOf(account),
     sourceStatuses,
+  };
+}
+
+/** The proxy country a live `GET /accounts/{id}` body reports
+ * (`connection_params.im.proxy.country`, "AE" on the wire), lower-cased to
+ * compare with PROXY_COUNTRY; null when the body carries none. The one
+ * place this read lives: registration and the hourly health read
+ * (reconcile.ts) both call it. */
+export function proxyCountryOf(account: UnipileAccount): string | null {
+  const country = account.connection_params?.im?.proxy?.country;
+  return typeof country === "string" && country.trim() !== "" ? country.trim().toLowerCase() : null;
+}
+
+/** The operator-facing sentence for a proxy refusal: what Unipile reports,
+ * what the seat needs, and the fix, so a refused registration (or a held
+ * seat in the report) says why in plain words. */
+export function proxyMismatchDetail(observed: string | null): string {
+  const seen = observed === null ? "no proxy country at all" : `the proxy in ${observed.toUpperCase()}`;
+  return (
+    `Unipile reports ${seen}; every seat must egress from ${PROXY_COUNTRY.toUpperCase()} (both owners are in the UAE). ` +
+    `Nothing was sent. Fix: PATCH /api/v1/accounts/{id} {"country":"AE"} (Unipile proxy update, no LinkedIn action) ` +
+    `or reconnect from the owner's normal UAE network, check proxy.country reads AE, then re-run.`
+  );
+}
+
+// ---------------------------------------------------------------------------
+// F. The two real seats (Luka, 2026-10-08): no trial, no throwaway. Luka's
+// main LinkedIn and Mahan's main LinkedIn are the only daily drivers the
+// engine adopts. Each registers straight into `active` (there is no ramp:
+// the planner's `LinkedIn total` is the pace), with its invite day cap set
+// from the planner's per-seat number and never above INVITE_DAY_CEILING
+// (16, PRD §2.3). The seat ids lead with the owner's first name because
+// tools/ingest/unipile_provider.py `_seat_first_name` derives the sender's
+// first name from it.
+// ---------------------------------------------------------------------------
+
+export type RosterSeat = { seatId: string; owner: string };
+
+/** The roster `control:registerSeat` checks a daily driver against: the
+ * seat key and its owner must match one row. Adding a seat is a decisions.md
+ * entry first, then a row here. */
+export const DAILY_DRIVER_SEATS: readonly RosterSeat[] = [
+  { seatId: "luka-main", owner: "luka" },
+  { seatId: "mahan-main", owner: "mahan" },
+];
+
+/** PRD §2.3: 8 of the 80 a week are left for invitations the owner sends by
+ * hand from the same account. */
+export const DAILY_DRIVER_HUMAN_RESERVE = 8;
+
+export function rosterSeat(seatId: string, owner: string): RosterSeat | null {
+  return DAILY_DRIVER_SEATS.find((s) => s.seatId === seatId && s.owner === owner) ?? null;
+}
+
+/** The planner's per-seat invites a day, checked and capped. A whole number
+ * of at least 1 (a typo throws: an operator error, not a governed outcome;
+ * to stop a seat use `control:seatPause`); anything above the 16 ceiling
+ * comes back as 16 with `clampedFrom` naming what was asked. */
+export function clampInvitesPerDay(requested: number): { invitesPerDay: number; clampedFrom: number | null } {
+  if (!Number.isInteger(requested) || requested < 1) {
+    throw new Error(
+      `invitesPerDay must be a whole number from 1 to ${INVITE_DAY_CEILING}, got ${String(requested)} ` +
+        "(to stop a seat sending, use control:seatPause)",
+    );
+  }
+  if (requested > INVITE_DAY_CEILING) return { invitesPerDay: INVITE_DAY_CEILING, clampedFrom: requested };
+  return { invitesPerDay: requested, clampedFrom: null };
+}
+
+/** A daily driver's caps: the invite day cap is the planner's number; the
+ * hard stops, the 80-a-week ceiling, messages and profile views stay at
+ * PRD §2.3's values. */
+export function dailyDriverCaps(invitesPerDay: number) {
+  return {
+    invite: { ...DEFAULT_SEAT_CAPS.invite, dayMax: invitesPerDay },
+    message: { ...DEFAULT_SEAT_CAPS.message },
+    profile_view: { ...DEFAULT_SEAT_CAPS.profile_view },
   };
 }

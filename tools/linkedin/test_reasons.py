@@ -158,10 +158,11 @@ def main() -> int:
     if len(py.SEQUENCE_STOPS) != 25:
         failures.append(f"sequence stop count is {len(py.SEQUENCE_STOPS)}, expected 25 (PRD §3.8's 24 + WPU15d)")
     # WPU17's seat stage: 19 codes (5 verification, 2 create, 4 connect,
-    # 5 removal, 3 rebind). Not in PRD §3.8 yet; pinned here so a code
-    # added without this line changing is noticed.
-    if len(py.SEAT_STOPS) != 19:
-        failures.append(f"seat stop count is {len(py.SEAT_STOPS)}, expected 19 (WPU17)")
+    # 5 removal, 3 rebind), plus `seat:not_on_roster` (2026-10-08, the
+    # daily-driver roster check) = 20. Not in PRD §3.8 yet; pinned here so
+    # a code added without this line changing is noticed.
+    if len(py.SEAT_STOPS) != 20:
+        failures.append(f"seat stop count is {len(py.SEAT_STOPS)}, expected 20 (WPU17 + the 2026-10-08 roster)")
     # Every seat-stage code carries the `seat:` concept, so it can never be
     # mistaken for a stage-crossing code.
     for code in py.SEAT_STOPS:

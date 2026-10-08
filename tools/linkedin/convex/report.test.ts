@@ -516,6 +516,19 @@ describe("half two — continuity facts", () => {
 // ---------------------------------------------------------------------------
 
 describe("measurement — F12 and round two F6", () => {
+  // report.daily reads Date.now() for the trailing 30-day cohort window, and
+  // these fixtures are pinned to DATE (2026-09-18). Without a frozen clock
+  // the sent-10-days-ago fixture aged out of the window on 2026-10-08 and
+  // the withdrawal test began failing by calendar alone. Freeze `Date` only
+  // (real timers keep convex-test's scheduler working) just after DATE.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(DAY_END + 60 * 60 * 1000);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   test("ratio() renders '1 of 4', never a percentage", () => {
     expect(ratio(1, 4)).toEqual({ numerator: 1, denominator: 4, printed: "1 of 4" });
   });

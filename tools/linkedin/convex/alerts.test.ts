@@ -22,13 +22,17 @@ import {
   SLACK_POST_MESSAGE_URL,
   alertRunId,
   postSlack,
+  readAttioPersonFacts,
   renderAlert,
+  renderProspectAlert,
   slackErrorCode,
   standingAlerts,
   type AlertFacts,
   type AlertKind,
+  type ProspectAlertFacts,
   type StandingFacts,
 } from "./alerts";
+import { PROXY_MISMATCH_PAUSE } from "./seats";
 
 const modules = import.meta.glob("./**/*.ts");
 
@@ -715,7 +719,7 @@ describe("SLACK_BOT_TOKEN never leaks", () => {
 // ===========================================================================
 
 describe("ALERT_KINDS / ALERT_SEVERITY", () => {
-  test("ALERT_KINDS is sorted and has exactly the fifteen named kinds", () => {
+  test("ALERT_KINDS is sorted and has exactly the eighteen named kinds (15 + the 2026-10-08 three)", () => {
     const expected = [
       "accept_rate_collapse",
       "attio_mirror_failed",
@@ -724,6 +728,8 @@ describe("ALERT_KINDS / ALERT_SEVERITY", () => {
       "indeterminate",
       "ledger_unbalanced",
       "penalty",
+      "prospect_accepted",
+      "prospect_replied",
       "ramp_step_passed",
       "row_needs_human",
       "row_stuck_sending",
@@ -731,6 +737,7 @@ describe("ALERT_KINDS / ALERT_SEVERITY", () => {
       "seat_blocked_uncertain",
       "seat_disconnected",
       "seat_errored",
+      "seat_proxy_mismatch",
       "two_seat_incident",
     ];
     expect([...ALERT_KINDS]).toEqual(expected);
@@ -959,6 +966,318 @@ describe("sweepStandingAlerts — the end-to-end wiring loadStandingFacts -> sta
     const runs = await t.run((ctx) => ctx.db.query("runs").collect());
     expect(runs).toHaveLength(1);
     expect(runs[0].runId.startsWith("alert:row_stuck_sending:")).toBe(true);
+  });
+
+  test("2026-10-08: a seat held on a non-UAE proxy posts one seat_proxy_mismatch alert naming the country and paging its owner", async () => {
+    const t = newT();
+    await t.run((ctx) =>
+      ctx.db.insert(
+        "seats",
+        seatDoc({
+          seatId: "mahan-main",
+          label: "mahan-main",
+          owner: "mahan",
+          governState: "paused",
+          pauseReason: PROXY_MISMATCH_PAUSE,
+          proxyCountry: "fr",
+        }),
+      ),
+    );
+    const { fn, calls } = fetchStub([SLACK_OK]);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(SWEEP_REF, { now: FIXED_NOW });
+
+    expect(calls).toHaveLength(1);
+    const text = JSON.parse(String(calls[0].init?.body)).text as string;
+    expect(text).toContain("`mahan-main`'s Unipile proxy reads `FR`, not the UAE (`AE`)");
+    expect(text).toContain("<@Mahan>:");
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(1);
+    expect(runs[0].runId.startsWith("alert:seat_proxy_mismatch:mahan-main:")).toBe(true);
+  });
+});
+
+// ===========================================================================
+// 2026-10-08 — the prospect pings: a LinkedIn reply or an accepted invite,
+// mirroring the email positive-reply alert. renderProspectAlert is pure;
+// prospectEvent reads the engine's facts, best-effort Attio (person, company)
+// and posts once with Block Kit, recorded like every alert.
+// ===========================================================================
+
+const PROSPECT_REF = makeFunctionReference<
+  "action",
+  { enrollmentId: Id<"enrollments">; event: "replied" | "accepted"; occurredAt: number; messageId?: string; acceptSource?: string },
+  null
+>("alerts:prospectEvent");
+
+const OCCURRED_AT = Date.UTC(2026, 9, 6, 23, 7, 0); // Tue Oct 6 2026, 7:07 PM EDT
+
+function prospectFacts(overrides: Partial<ProspectAlertFacts> = {}): ProspectAlertFacts {
+  return {
+    event: "replied",
+    personName: "Dana Whitfield",
+    jobTitle: "VP Leasing",
+    companyName: "Harbor Point Residential",
+    publicIdentifier: "dana-whitfield-12ab",
+    campaignName: "li/podcast/L4",
+    seatKey: "mahan-main",
+    owner: "Mahan",
+    replyText: "Sounds good, see https://cal.com/dana. <!channel>",
+    occurredAt: OCCURRED_AT,
+    acceptSource: null,
+    ...overrides,
+  };
+}
+
+describe("renderProspectAlert — the LinkedIn twin of the email positive-reply alert", () => {
+  test("a reply: plain fallback text and the header/fields/words/footer blocks, links replaced, mrkdwn escaped", () => {
+    const { text, blocks } = renderProspectAlert(prospectFacts());
+    expect(text).toBe(
+      'Dana Whitfield replied on LinkedIn to li/podcast/L4 (seat mahan-main). Answer in LinkedIn as Mahan. They wrote: "Sounds good, see [link] <!channel>"',
+    );
+    const b = blocks as any[];
+    expect(b.map((x) => x.type)).toEqual(["header", "section", "divider", "section", "context"]);
+    expect(b[0].text.text).toBe("🚨 LinkedIn reply"); // the email alert's siren (Luka, 2026-10-08)
+    expect(b[1].fields.map((f: { text: string }) => f.text)).toEqual([
+      "*Person*\nDana Whitfield, VP Leasing",
+      "*Company*\nHarbor Point Residential",
+      "*Campaign*\nli/podcast/L4",
+      "*Seat*\nMahan · mahan-main",
+      "*Received (US Eastern)*\nTue, Oct 6, 2026, 7:07 PM EDT",
+    ]);
+    expect(b[3].text.text).toBe("*Dana:* Sounds good, see [link] &lt;!channel&gt;");
+    expect(b[4].elements[0].text).toBe(
+      "Answer in LinkedIn as Mahan, same conversation · The sequence stopped for this person · LinkedIn: dana-whitfield-12ab",
+    );
+    expect(JSON.stringify(blocks)).not.toContain("https://");
+  });
+
+  test("an accept says no action is needed; an already-connected accept says so", () => {
+    const accepted = renderProspectAlert(prospectFacts({ event: "accepted", replyText: null, acceptSource: "relations_poll" }));
+    expect(accepted.text).toBe(
+      "Dana Whitfield accepted Mahan's LinkedIn invite (li/podcast/L4, seat mahan-main). Message 1 goes out on the sequence's schedule.",
+    );
+    expect((accepted.blocks as any[])[0].text.text).toBe("LinkedIn invite accepted");
+    expect((accepted.blocks as any[])[4].elements[0].text).toBe("No action needed · LinkedIn: dana-whitfield-12ab");
+
+    const already = renderProspectAlert(prospectFacts({ event: "accepted", replyText: null, acceptSource: "already_connected" }));
+    expect((already.blocks as any[])[0].text.text).toBe("LinkedIn: already connected");
+    expect(already.text).toContain("is already connected to Mahan on LinkedIn");
+  });
+
+  test("with no Attio name it falls back to the LinkedIn handle and 'not on file'", () => {
+    const { text, blocks } = renderProspectAlert(prospectFacts({ personName: null, jobTitle: null, companyName: null, replyText: null }));
+    expect(text).toBe("dana-whitfield-12ab replied on LinkedIn to li/podcast/L4 (seat mahan-main). Answer in LinkedIn as Mahan.");
+    const fields = (blocks as any[])[1].fields.map((f: { text: string }) => f.text);
+    expect(fields[0]).toBe("*Person*\ndana-whitfield-12ab");
+    expect(fields[1]).toBe("*Company*\nnot on file");
+    expect((blocks as any[])[3].text.text).toBe("_No reply text came with the message._");
+  });
+});
+
+describe("prospectEvent — engine facts + best-effort Attio, one Slack post with blocks, one recorded run", () => {
+  beforeEach(() => {
+    Object.assign(env, { ATTIO_API_KEY: "test-attio-key" });
+  });
+  afterEach(() => {
+    Object.assign(env, { ATTIO_API_KEY: "" });
+  });
+
+  async function seedProspect(t: T) {
+    const seatId = await t.run((ctx) =>
+      ctx.db.insert("seats", seatDoc({ seatId: "mahan-main", label: "mahan-main", owner: "mahan" })),
+    );
+    await t.run((ctx) =>
+      ctx.db.insert("campaigns", {
+        campaignId: "li-podcast-l4",
+        name: "li/podcast/L4",
+        channel: "linkedin",
+        seatId,
+        live: true,
+        status: "active",
+        sendWindow: { startLocal: "09:00", endLocal: "17:00", days: [1, 2, 3, 4, 5], source: "default" },
+        steps: [{ stepId: "invite", delayAfterDays: 0 }],
+        variant: "no-note",
+        noteRequiresHook: false,
+        updatedAt: FIXED_NOW,
+        updatedBy: "test",
+      } as any),
+    );
+    const enrollmentId = await t.run((ctx) =>
+      ctx.db.insert("enrollments", {
+        enrollmentId: "li-podcast-l4#person-dana",
+        orderKey: "order-dana",
+        seatId,
+        campaignId: "li-podcast-l4",
+        personId: "person-dana",
+        attioRecordId: "attio-dana",
+        state: "replied",
+        stateSince: FIXED_NOW,
+        updatedAt: FIXED_NOW,
+        publicIdentifier: "dana-whitfield-12ab",
+        profileUrl: "https://www.linkedin.com/in/dana-whitfield-12ab/",
+        steps: [],
+        noteRequiresHook: false,
+        variantIndex: 0,
+        orderImmutableHash: "hash-dana",
+        orderAcceptedAt: FIXED_NOW,
+        recipientTimezone: "America/New_York",
+        recipientTzSource: "state",
+        campaignWindowAtOrder: { startLocal: "09:00", endLocal: "17:00", days: [1, 2, 3, 4, 5], source: "default" },
+        attempts: {},
+        verifyAttempts: 0,
+      } as any),
+    );
+    await t.run((ctx) =>
+      ctx.db.insert("messages", {
+        seatId,
+        chatId: "chat-dana",
+        messageId: "msg-dana-1",
+        enrollmentId,
+        isSender: false,
+        messageType: "MESSAGE",
+        text: "Happy to chat next week.",
+        sentAt: OCCURRED_AT,
+        source: "inbound",
+        expiresAt: OCCURRED_AT + 365 * DAY_MS,
+      } as any),
+    );
+    return { seatId, enrollmentId };
+  }
+
+  function routedFetch(attioPerson: StubReply, attioCompany: StubReply, slack: StubReply) {
+    const calls: Array<{ url: string; init: RequestInit | undefined }> = [];
+    const respond = (r: StubReply) => {
+      if (r instanceof Error) throw r;
+      return new Response(r.rawBody ?? JSON.stringify(r.body ?? {}), {
+        status: r.status,
+        headers: { "content-type": "application/json", ...(r.headers ?? {}) },
+      });
+    };
+    const fn = (async (url: string, init?: RequestInit) => {
+      calls.push({ url: String(url), init });
+      if (String(url).includes("/objects/people/records/")) return respond(attioPerson);
+      if (String(url).includes("/objects/companies/records/")) return respond(attioCompany);
+      return respond(slack);
+    }) as unknown as typeof fetch;
+    return { calls, fn };
+  }
+
+  const ATTIO_PERSON: StubReply = {
+    status: 200,
+    body: {
+      data: {
+        id: { record_id: "attio-dana" },
+        values: {
+          name: [{ full_name: "Dana Whitfield", first_name: "Dana", last_name: "Whitfield" }],
+          job_title: [{ value: "VP Leasing" }],
+          company: [{ target_object: "companies", target_record_id: "company-harbor" }],
+        },
+      },
+    },
+  };
+  const ATTIO_COMPANY: StubReply = { status: 200, body: { data: { values: { name: [{ value: "Harbor Point Residential" }] } } } };
+
+  test("a reply posts the Block Kit ping with the person, company and the reply's own words, and records it delivered", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedProspect(t);
+    const { fn, calls } = routedFetch(ATTIO_PERSON, ATTIO_COMPANY, SLACK_OK);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(PROSPECT_REF, { enrollmentId, event: "replied", occurredAt: OCCURRED_AT, messageId: "msg-dana-1" });
+
+    expect(calls.map((c) => c.url)).toEqual([
+      "https://api.attio.com/v2/objects/people/records/attio-dana",
+      "https://api.attio.com/v2/objects/companies/records/company-harbor",
+      SLACK_POST_MESSAGE_URL,
+    ]);
+    expect(headerOf(calls[0].init, "Authorization")).toBe("Bearer test-attio-key");
+    expect(calls[0].init?.method).toBe("GET");
+    expect(headerOf(calls[2].init, "Authorization")).toBe(`Bearer ${TEST_BOT_TOKEN}`);
+    const body = JSON.parse(String(calls[2].init?.body));
+    expect(body.channel).toBe(TEST_CHANNEL);
+    expect(body.text).toBe(
+      'Dana Whitfield replied on LinkedIn to li/podcast/L4 (seat mahan-main). Answer in LinkedIn as Mahan. They wrote: "Happy to chat next week."',
+    );
+    expect(body.blocks[0].text.text).toBe("🚨 LinkedIn reply");
+    expect(body.blocks[1].fields[1].text).toBe("*Company*\nHarbor Point Residential");
+    expect(body.blocks[3].text.text).toBe("*Dana:* Happy to chat next week.");
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(1);
+    expect(runs[0].kind).toBe(ALERT_RUN_KIND);
+    expect(runs[0].applied).toBe(true);
+    expect(runs[0].seatId).toEqual(seatId);
+    expect(runs[0].runId).toBe(`alert:prospect_replied:${enrollmentId}:${FIXED_NOW}`);
+  });
+
+  test("Attio unreachable: the ping still goes out, named by the LinkedIn handle", async () => {
+    const t = newT();
+    const { enrollmentId } = await seedProspect(t);
+    const { fn, calls } = routedFetch(new Error("network down"), ATTIO_COMPANY, SLACK_OK);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(PROSPECT_REF, { enrollmentId, event: "accepted", occurredAt: OCCURRED_AT, acceptSource: "relations_poll" });
+
+    expect(calls).toHaveLength(2); // person read failed, no company read, one Slack post
+    const body = JSON.parse(String(calls[1].init?.body));
+    expect(body.text).toBe(
+      "dana-whitfield-12ab accepted Mahan's LinkedIn invite (li/podcast/L4, seat mahan-main). Message 1 goes out on the sequence's schedule.",
+    );
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs[0].runId).toBe(`alert:prospect_accepted:${enrollmentId}:${FIXED_NOW}`);
+  });
+
+  test("no ATTIO_API_KEY: no Attio call at all, only the Slack post", async () => {
+    Object.assign(env, { ATTIO_API_KEY: "" });
+    const t = newT();
+    const { enrollmentId } = await seedProspect(t);
+    const { fn, calls } = routedFetch(ATTIO_PERSON, ATTIO_COMPANY, SLACK_OK);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(PROSPECT_REF, { enrollmentId, event: "replied", occurredAt: OCCURRED_AT, messageId: "msg-dana-1" });
+
+    expect(calls.map((c) => c.url)).toEqual([SLACK_POST_MESSAGE_URL]);
+  });
+
+  test("a vanished enrollment is recorded undelivered and nothing is fetched", async () => {
+    const t = newT();
+    const { enrollmentId } = await seedProspect(t);
+    await t.run((ctx) => ctx.db.delete("enrollments", enrollmentId));
+    const { fn, calls } = routedFetch(ATTIO_PERSON, ATTIO_COMPANY, SLACK_OK);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(PROSPECT_REF, { enrollmentId, event: "replied", occurredAt: OCCURRED_AT });
+
+    expect(calls).toHaveLength(0);
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(1);
+    expect(runs[0].applied).toBe(false);
+    expect(runs[0].runId).toBe(`alert:prospect_replied:${enrollmentId}:${FIXED_NOW}#enrollment_not_found`);
+  });
+});
+
+describe("readAttioPersonFacts — best effort, never throws", () => {
+  test("a 404 on the person leaves every field null", async () => {
+    const { fn } = fetchStub([{ status: 404, body: {} }]);
+    expect(await readAttioPersonFacts("key", "rec-1", fn)).toEqual({ personName: null, jobTitle: null, companyName: null });
+  });
+  test("an empty key or record id makes no call", async () => {
+    const { fn, calls } = fetchStub([SLACK_OK]);
+    expect(await readAttioPersonFacts("", "rec-1", fn)).toEqual({ personName: null, jobTitle: null, companyName: null });
+    expect(await readAttioPersonFacts("key", "", fn)).toEqual({ personName: null, jobTitle: null, companyName: null });
+    expect(calls).toHaveLength(0);
+  });
+});
+
+describe("postSlack with blocks", () => {
+  test("blocks ride in the body only when given; the plain call stays {channel, text}", async () => {
+    const { fn, calls } = fetchStub([SLACK_OK, SLACK_OK]);
+    await postSlack(TEST_SLACK, "plain", fn);
+    await postSlack(TEST_SLACK, "fallback", fn, [{ type: "divider" }]);
+    expect(JSON.parse(String(calls[0].init?.body))).toEqual({ channel: TEST_CHANNEL, text: "plain" });
+    expect(JSON.parse(String(calls[1].init?.body))).toEqual({ channel: TEST_CHANNEL, text: "fallback", blocks: [{ type: "divider" }] });
   });
 });
 

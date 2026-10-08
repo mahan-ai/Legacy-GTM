@@ -2979,3 +2979,330 @@ describe("WPU17 removeSyntheticSeat: retire and delete a synthetic seat and ever
     expect((await countAll(t)).seats).toBe(2);
   });
 });
+
+// ===========================================================================
+// 2026-10-08 — two real seats (Luka: no trial, no throwaway; Luka's main and
+// Mahan's main). registerSeat's `daily_driver` kind: the roster, the
+// planner's per-seat number capped at 16, the AE proxy enforced before any
+// write, straight into `active`. Then setSeatDailyInvites, the verb that
+// carries the planner's number to a seat. FakeUnipile serves the one live
+// read; nothing else touches the network.
+// ===========================================================================
+
+const LUKA_ACCOUNT_ID = "LukaMainAcct0000000001";
+const LUKA_IDENTIFIER = "luka-eric-main";
+
+function dailyArgs(overrides: Record<string, unknown> = {}) {
+  return {
+    seatKind: "daily_driver",
+    unipileAccountId: LUKA_ACCOUNT_ID,
+    publicIdentifier: LUKA_IDENTIFIER,
+    seatId: "luka-main",
+    owner: "luka",
+    timezone: "Asia/Dubai",
+    invitesPerDay: 5,
+    by: "luka",
+    ...overrides,
+  };
+}
+
+function lukaAccount(overrides: { country?: string | null; sources?: unknown[] } = {}) {
+  const body = accountBody({ id: LUKA_ACCOUNT_ID, publicIdentifier: LUKA_IDENTIFIER, sources: overrides.sources }) as any;
+  if (overrides.country === null) delete body.connection_params.im.proxy;
+  else if (overrides.country !== undefined) body.connection_params.im.proxy = { country: overrides.country };
+  return body;
+}
+
+describe("2026-10-08 registerSeat daily_driver: a real seat registers straight into active at the planner's pace", () => {
+  beforeEach(() => {
+    vi.stubEnv("UNIPILE_DSN", "https://api.unipile.test:1234");
+    vi.stubEnv("UNIPILE_API_KEY", "test-key");
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  test("verify, create, connect, activate: active, invite cap = the planner's 5, hard stops untouched, human reserve 8", async () => {
+    const t = newT();
+    const fake = stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount());
+
+    const result = await t.action(REGISTER, dailyArgs());
+
+    expect(fake.calls).toHaveLength(1);
+    expect(fake.calls[0].method).toBe("GET");
+    expect(result.registered).toBe(true);
+    expect(result.reason).toBeNull();
+    expect(result.steps.map((s: { step: string; passed: boolean }) => [s.step, s.passed])).toEqual([
+      ["verify", true],
+      ["create", true],
+      ["connect", true],
+      ["activate", true],
+    ]);
+    expect(result.verification).toEqual({ presence: "running", proxyCountry: "ae", sourceStatuses: ["OK"] });
+    expect(result.dailyCap).toEqual({ invitesPerDay: 5, clampedFrom: null });
+    expect(result.seat).toMatchObject({ seatId: "luka-main", governState: "active", rampStage: 4 });
+
+    const seat = (await t.run((ctx) => ctx.db.query("seats").collect()))[0];
+    expect(seat.governState).toBe("active");
+    expect(seat.owner).toBe("luka");
+    expect(seat.humanReserve).toBe(8);
+    expect(seat.proxyCountry).toBe("ae");
+    expect(seat.caps).toEqual({
+      invite: { dayMax: 5, hardStopDay: 20, weekMax: 80, hardStopWeek: 90, randomisationFloorPct: 80 },
+      message: { dayMax: 25, hardStopDay: 30, randomisationFloorPct: 80 },
+      profile_view: { dayMax: 30, hardStopDay: 50, randomisationFloorPct: 80 },
+    });
+
+    const runs = await seatRuns(t);
+    expect(runs.map((r) => r.runId.split(":")[2])).toEqual(["verify", "create", "connect", "activate"]);
+    expectBalancedSeatRuns(runs);
+
+    // The governor lets it write: a write is stopped only by the kill switch.
+    const now = Date.now();
+    const d = decide({
+      seat: seatDescriptorFromDoc(seat),
+      actionType: "invite",
+      now,
+      control: { globalPaused: true, seatPaused: false, dryRun: true },
+      mode: "peek",
+      plan: { seatId: seat.seatId, localDate: "2026-10-08", drawnCap: 5, seed: "s", drawnAt: now, windows: [], slots: [], pushedByMinGap: 0, droppedPastClose: 0 },
+      windows: { rows: [], atCap: false, asOf: now },
+      totals: { rows: [], atCap: false, asOf: now },
+      recipient: { zone: "America/New_York", tzSource: "state", campaignWindow: DEFAULT_CAMPAIGN_WINDOW },
+      health: { pendingInvites: 0, invitations: [], checkpointCooldownUntil: null, pollCooldownUntil: null },
+      seatAttemptInFlight: false,
+    });
+    expect(d.reason).toBe("govern:kill_switch_global");
+  });
+
+  test("a planner number above 16 is cut to the 16 ceiling and the cut is reported", async () => {
+    const t = newT();
+    stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount());
+    const result = await t.action(REGISTER, dailyArgs({ invitesPerDay: 30 }));
+    expect(result.dailyCap).toEqual({ invitesPerDay: 16, clampedFrom: 30 });
+    const seat = (await t.run((ctx) => ctx.db.query("seats").collect()))[0];
+    expect(seat.caps.invite.dayMax).toBe(16);
+  });
+
+  test("Unipile's proxy in FR: refused seat:proxy_country_mismatch, the country and the fix reported, NOTHING written", async () => {
+    const t = newT();
+    stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount({ country: "FR" }));
+
+    const result = await t.action(REGISTER, dailyArgs());
+
+    expect(result.registered).toBe(false);
+    expect(result.reason).toBe("seat:proxy_country_mismatch");
+    expect(result.verification.proxyCountry).toBe("fr");
+    expect(result.steps).toHaveLength(1);
+    expect(result.steps[0].detail).toMatch(/Unipile reports the proxy in FR; every seat must egress from AE/);
+    expect(result.seat).toBeNull();
+    expect(await countAll(t)).toMatchObject({ seats: 0, runs: 0 });
+  });
+
+  test("an account read with no proxy country at all is refused the same way (fail closed)", async () => {
+    const t = newT();
+    stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount({ country: null }));
+    const result = await t.action(REGISTER, dailyArgs());
+    expect(result.reason).toBe("seat:proxy_country_mismatch");
+    expect(result.verification.proxyCountry).toBeNull();
+    expect(result.steps[0].detail).toMatch(/no proxy country at all/);
+    expect((await countAll(t)).seats).toBe(0);
+  });
+
+  test("once the proxy reads AE the same call registers (the fix is a re-run, no half-made seat to clean up)", async () => {
+    const t = newT();
+    stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount({ country: "FR" }));
+    expect((await t.action(REGISTER, dailyArgs())).registered).toBe(false);
+    vi.unstubAllGlobals();
+    stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount({ country: "AE" }));
+    const ok = await t.action(REGISTER, dailyArgs());
+    expect(ok.registered).toBe(true);
+    expect(ok.seat.governState).toBe("active");
+  });
+
+  test("a seatId/owner pair off the roster, or the throwaway's identifier, is refused seat:not_on_roster before any read", async () => {
+    const t = newT();
+    const fake = stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount());
+
+    const wrongOwner = await t.action(REGISTER, dailyArgs({ owner: "mahan" }));
+    expect(wrongOwner.reason).toBe("seat:not_on_roster");
+    const offRoster = await t.action(REGISTER, dailyArgs({ seatId: "someone-main" }));
+    expect(offRoster.reason).toBe("seat:not_on_roster");
+    const throwaway = await t.action(REGISTER, dailyArgs({ publicIdentifier: PINNED_IDENTIFIER }));
+    expect(throwaway.reason).toBe("seat:not_on_roster");
+
+    expect(fake.calls).toHaveLength(0);
+    expect(await countAll(t)).toMatchObject({ seats: 0, runs: 0 });
+  });
+
+  test("operator typos throw: no invitesPerDay, a non-whole number, caps passed, no seatId, a non-human `by`", async () => {
+    const t = newT();
+    stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount());
+    const { invitesPerDay: _omit, ...noNumber } = dailyArgs();
+    void _omit;
+    await expect(t.action(REGISTER, noNumber)).rejects.toThrow(/needs invitesPerDay/);
+    await expect(t.action(REGISTER, dailyArgs({ invitesPerDay: 0 }))).rejects.toThrow(/whole number from 1 to 16/);
+    await expect(t.action(REGISTER, dailyArgs({ invitesPerDay: 2.5 }))).rejects.toThrow(/whole number from 1 to 16/);
+    await expect(
+      t.action(REGISTER, dailyArgs({ caps: { invite: { dayMax: 16, hardStopDay: 20, randomisationFloorPct: 80 } } })),
+    ).rejects.toThrow(/caps come from invitesPerDay/);
+    const { seatId: _s, ...noSeat } = dailyArgs();
+    void _s;
+    await expect(t.action(REGISTER, noSeat)).rejects.toThrow(/needs its roster seatId/);
+    await expect(t.action(REGISTER, dailyArgs({ by: "agent" }))).rejects.toThrow();
+    // invitesPerDay is a daily-driver argument only.
+    await expect(t.action(REGISTER, registerArgs({ invitesPerDay: 5 }))).rejects.toThrow(/daily drivers only/);
+    expect((await countAll(t)).seats).toBe(0);
+  });
+
+  test("idempotent: a second run answers seat:already_registered and changes nothing", async () => {
+    const t = newT();
+    stubAccountRead(LUKA_ACCOUNT_ID, 200, lukaAccount());
+    await t.action(REGISTER, dailyArgs());
+    const before = (await t.run((ctx) => ctx.db.query("seats").collect()))[0];
+    const again = await t.action(REGISTER, dailyArgs({ invitesPerDay: 9 }));
+    expect(again.registered).toBe(true);
+    expect(again.reason).toBe("seat:already_registered");
+    const after = (await t.run((ctx) => ctx.db.query("seats").collect()))[0];
+    expect(after).toEqual(before); // the daily number moves only through setSeatDailyInvites
+    expectBalancedSeatRuns(await seatRuns(t));
+  });
+
+  test("Mahan's main registers beside Luka's: two active seats, each its own number", async () => {
+    const t = newT();
+    const fake = new FakeUnipile({
+      "luka.json": { status: 200, headers: {}, body: lukaAccount(), _source: "synthetic" },
+      "mahan.json": {
+        status: 200,
+        headers: {},
+        body: accountBody({ id: "MahanMainAcct000000001", publicIdentifier: "mahan-main-handle" }),
+        _source: "synthetic",
+      },
+    });
+    fake.on("GET", `/api/v1/accounts/${LUKA_ACCOUNT_ID}`, "luka.json");
+    fake.on("GET", "/api/v1/accounts/MahanMainAcct000000001", "mahan.json");
+    vi.stubGlobal("fetch", fake.fetch);
+
+    await t.action(REGISTER, dailyArgs({ invitesPerDay: 6 }));
+    const mahan = await t.action(
+      REGISTER,
+      dailyArgs({ unipileAccountId: "MahanMainAcct000000001", publicIdentifier: "mahan-main-handle", seatId: "mahan-main", owner: "mahan", invitesPerDay: 4, by: "mahan" }),
+    );
+    expect(mahan.registered).toBe(true);
+    const seats = await t.run((ctx) => ctx.db.query("seats").collect());
+    expect(seats.map((s) => [s.seatId, s.governState, s.caps.invite.dayMax]).sort()).toEqual([
+      ["luka-main", "active", 6],
+      ["mahan-main", "active", 4],
+    ]);
+  });
+});
+
+describe("2026-10-08 setSeatDailyInvites: the planner's number reaches the seat, capped at 16", () => {
+  const SET = internal.control.setSeatDailyInvites;
+  const CAPS = {
+    invite: { dayMax: 5, hardStopDay: 20, weekMax: 80, hardStopWeek: 90, randomisationFloorPct: 80 },
+    message: { dayMax: 25, hardStopDay: 30, randomisationFloorPct: 80 },
+    profile_view: { dayMax: 30, hardStopDay: 50, randomisationFloorPct: 80 },
+  };
+
+  async function redrawJobs(t: T) {
+    const rows = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
+    return rows.filter((r) => r.name === "plan:redrawDay" && r.state.kind === "pending");
+  }
+
+  function todaysPlan(seatId: Id<"seats">, windowOpenMs: number) {
+    const now = Date.now();
+    return dayPlanDoc(seatId, {
+      localDate: localDateKey(now, "Asia/Dubai"),
+      windowOpen: new Date(windowOpenMs).toISOString(),
+      windowClose: new Date(windowOpenMs + 5 * 60 * 60 * 1000).toISOString(),
+    });
+  }
+
+  test("raises the invite day cap and records a balanced seat run; with no plan drawn yet today it applies today", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { seatId: "luka-main", owner: "luka", caps: CAPS });
+
+    const result = await t.mutation(SET, { seatId: "luka-main", invitesPerDay: 8, by: "luka" });
+
+    expect(result).toEqual({
+      refused: null,
+      changed: true,
+      seatId: "luka-main",
+      invitesPerDay: 8,
+      previous: 5,
+      clampedFrom: null,
+      redrawScheduled: false,
+      appliesToday: true,
+    });
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.caps.invite).toEqual({ ...CAPS.invite, dayMax: 8 });
+    expect(seat?.caps.message).toEqual(CAPS.message);
+    const runs = await seatRuns(t);
+    expect(runs).toHaveLength(1);
+    expect(runs[0].runId.startsWith("seat:cap:set:luka-main=8:by=luka:")).toBe(true);
+    expectBalancedSeatRuns(runs);
+    expect(await redrawJobs(t)).toHaveLength(0);
+  });
+
+  test("a plan drawn from the old number whose window has not opened yet is redrawn now", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { seatId: "luka-main", caps: CAPS });
+    await t.run((ctx) => ctx.db.insert("dayPlans", todaysPlan(seatId, Date.now() + 3 * 60 * 60 * 1000)));
+
+    const result = await t.mutation(SET, { seatId: "luka-main", invitesPerDay: 8, by: "luka" });
+
+    expect(result.redrawScheduled).toBe(true);
+    expect(result.appliesToday).toBe(true);
+    const jobs = await redrawJobs(t);
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0].args[0]).toMatchObject({ seatId, reason: "cap:planner_daily_invites" });
+    for (const job of jobs) await t.run((ctx) => ctx.scheduler.cancel(job._id));
+  });
+
+  test("a window already open is never redrawn mid-window (past slots would burst): the number applies from tomorrow", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { seatId: "luka-main", caps: CAPS });
+    await t.run((ctx) => ctx.db.insert("dayPlans", todaysPlan(seatId, Date.now() - 60 * 60 * 1000)));
+
+    const result = await t.mutation(SET, { seatId: "luka-main", invitesPerDay: 8, by: "luka" });
+
+    expect(result.changed).toBe(true);
+    expect(result.redrawScheduled).toBe(false);
+    expect(result.appliesToday).toBe(false);
+    expect(await redrawJobs(t)).toHaveLength(0);
+    expect((await t.run((ctx) => ctx.db.get("seats", seatId)))?.caps.invite.dayMax).toBe(8);
+  });
+
+  test("a number above 16 is written as 16 and the cut is reported", async () => {
+    const t = newT();
+    await seedSeat(t, { seatId: "luka-main", caps: CAPS });
+    const result = await t.mutation(SET, { seatId: "luka-main", invitesPerDay: 40, by: "luka" });
+    expect(result.invitesPerDay).toBe(16);
+    expect(result.clampedFrom).toBe(40);
+  });
+
+  test("the same number is a no-op; a provisioning seat takes the number and is never redrawn", async () => {
+    const t = newT();
+    await seedSeat(t, { seatId: "luka-main", caps: CAPS });
+    const mahanId = await seedSeat(t, { seatId: "mahan-main", governState: "provisioning", caps: CAPS });
+    await t.run((ctx) => ctx.db.insert("dayPlans", todaysPlan(mahanId, Date.now() + 3 * 60 * 60 * 1000)));
+    expect((await t.mutation(SET, { seatId: "luka-main", invitesPerDay: 5, by: "luka" })).changed).toBe(false);
+    const mahan = await t.mutation(SET, { seatId: "mahan-main", invitesPerDay: 7, by: "luka" });
+    expect(mahan.changed).toBe(true);
+    expect(mahan.redrawScheduled).toBe(false);
+    expect(await redrawJobs(t)).toHaveLength(0);
+  });
+
+  test("refusals and typos: unknown seat, retired seat, 0 or 2.5, a non-human `by`", async () => {
+    const t = newT();
+    await seedSeat(t, { seatId: "old-seat", governState: "retired", caps: CAPS });
+    expect((await t.mutation(SET, { seatId: "nobody", invitesPerDay: 5, by: "luka" })).refused).toBe("seat:unknown");
+    expect((await t.mutation(SET, { seatId: "old-seat", invitesPerDay: 5, by: "luka" })).refused).toBe("seat:seat_retired");
+    await expect(t.mutation(SET, { seatId: "old-seat", invitesPerDay: 0, by: "luka" })).rejects.toThrow(/whole number/);
+    await expect(t.mutation(SET, { seatId: "old-seat", invitesPerDay: 2.5, by: "luka" })).rejects.toThrow(/whole number/);
+    await expect(t.mutation(SET, { seatId: "old-seat", invitesPerDay: 5, by: "agent" })).rejects.toThrow();
+    expect(await seatRuns(t)).toHaveLength(0);
+  });
+});

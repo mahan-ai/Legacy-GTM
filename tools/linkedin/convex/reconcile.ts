@@ -88,7 +88,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 
 import { enrollmentIdFromActionKey, personIdFromActionKey, matchesOurBody, foldChatMessages } from "./detect";
 import { RECONCILE_HORIZON_MS, readControl } from "./control";
-import { clearActiveAttemptIf, applyUnipileStatus, TERMINAL_ENROLLMENT_OUTCOMES } from "./seats";
+import { clearActiveAttemptIf, applyUnipileStatus, proxyCountryOf, TERMINAL_ENROLLMENT_OUTCOMES } from "./seats";
 import { acceptRate, type InvitationRow, ACCEPT_MATURITY_DAYS, ACCEPT_WINDOW_DAYS } from "./pacing";
 import {
   getProfile,
@@ -952,6 +952,9 @@ export const applyFreshness = internalMutation({
     asOf: v.number(),
     unipileStatus: v.optional(v.string()),
     isLocked: v.optional(v.boolean()),
+    // 2026-10-08: the proxy country the account read reported (lower-case,
+    // null when absent). Omitted by callers that made no account read.
+    proxyCountry: v.optional(v.union(v.string(), v.null())),
     now: v.number(),
   },
   returns: freshnessResultValidator,
@@ -966,11 +969,14 @@ export const applyFreshness = internalMutation({
       // (control.ts is a different unit) — seats.ts's exported
       // `applyUnipileStatus` is the plain MutationCtx helper built for
       // exactly this. It already patches `healthCheckedAt = at` itself,
-      // so no second patch is needed here.
+      // so no second patch is needed here. A proxy outside the UAE pauses
+      // the seat's writes there (seats.ts PROXY_MISMATCH_PAUSE); the read
+      // itself is still fresh, so this observation is not held.
       await applyUnipileStatus(ctx, {
         seatId: args.seatId,
         unipileStatus: (args.unipileStatus ?? "running") as Doc<"seats">["unipileStatus"],
         isLocked: args.isLocked ?? false,
+        ...(args.proxyCountry !== undefined ? { proxyCountry: args.proxyCountry } : {}),
         at: args.asOf,
       });
       return { patched: true, held: false, stop: null };
@@ -1557,6 +1563,7 @@ const APPLY_FRESHNESS_REF = makeFunctionReference<
     asOf: number;
     unipileStatus?: string;
     isLocked?: boolean;
+    proxyCountry?: string | null;
     now: number;
   },
   FreshnessResult
@@ -2068,6 +2075,10 @@ export async function reconcilePass(
         asOf: args.now,
         unipileStatus: ok ? "running" : undefined,
         isLocked: ok ? false : undefined,
+        // The same read carries the proxy country: checked every hour, not
+        // only at registration (Unipile moved the throwaway from AE to FR
+        // silently between 2026-09-18 and 09-24).
+        ...(ok && res.ok ? { proxyCountry: proxyCountryOf(res.data) } : {}),
         now: args.now,
       });
     } else if (row.enrollmentId !== null && row.chatId !== null && row.knownSince !== null) {

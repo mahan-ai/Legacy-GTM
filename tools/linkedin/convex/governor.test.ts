@@ -318,11 +318,15 @@ describe("invariants", () => {
         }),
       },
       {
+        // Since 2026-10-08 a ramping seat's cap is the drawn cap like an
+        // active one (no stage table); `ramp_cap_spent` is the label for
+        // that cap spent while the lifecycle reads ramping.
         reason: "govern:ramp_cap_spent",
         input: makeInput({
           now,
           seat: makeSeat({ state: "ramping", rampStage: 1 }),
-          windows: { rows: [row({ chargeAt: now - MINUTE_MS, cost: 5 })], atCap: false, asOf: 0 },
+          plan: fixedPlan(makeSeat({ state: "ramping", rampStage: 1 }), localDateKeyUTC(now), Array.from({ length: 16 }, (_, i) => now + i * 1000)),
+          windows: { rows: [row({ chargeAt: now - MINUTE_MS, cost: 16 })], atCap: false, asOf: 0 },
         }),
       },
       {
@@ -1181,7 +1185,11 @@ describe("accept rate", () => {
     expect(d.flags).toContain("govern:cap_held_low_accept");
   });
 
-  it("a ramping seat is exempt at every level", () => {
+  // 2026-10-08 (Luka: no trial, "the planner will dictate the pace"): the
+  // ramp no longer caps or exempts. These two tests used to prove the
+  // opposite (a ramping seat exempt from the floor, capped at the stage's
+  // 5); they now pin the new rule.
+  it("a ramping seat is gated by the accept-rate floor exactly like an active one (no ramp exemption)", () => {
     const seat = makeSeat({ state: "ramping", rampStage: 2 });
     const d = tPeek(
       makeInput({
@@ -1190,47 +1198,46 @@ describe("accept rate", () => {
         health: { pendingInvites: 0, invitations: invitationsWithRate(0.05, 40), checkpointCooldownUntil: null, pollCooldownUntil: null },
       }),
     );
-    expect(d.verdict).toBe("allow");
-    expect(d.flags).not.toContain("govern:cap_held_low_accept");
+    expect(d.verdict).toBe("halt");
+    expect(d.reason).toBe("govern:accept_rate_floor");
   });
 
-  it("seat-throwaway (ramping, humanReserve 0): the ramp cap of 5 wins over the drawn cap, and a sub-floor accept rate does not gate it", () => {
-    // Fixture spec: same zone/caps as seat-daily but state 'ramping',
-    // rampStage 1, humanReserve 0 — proves two things at once: the ramp
-    // cap (RAMP_CAPS[0] = 5) governs while ramping regardless of dayMax's
-    // drawn 80-100% band, and the accept-rate floor is exempt for a seat
-    // still ramping (governor.ts's `seat.state === "active"` gate).
+  it("a ramping seat's invite cap is the drawn cap (the planner's number), not a ramp stage cap", () => {
     const seat = makeSeat({ state: "ramping", rampStage: 1, humanReserve: 0 });
-    const plan = fixedPlan(seat, localDateKeyUTC(now), Array.from({ length: 5 }, (_, i) => now + i * 1000));
-    const fourUsed: ActionRow[] = Array.from({ length: 4 }, () => row({ chargeAt: now - MINUTE_MS }));
-
-    // A well-below-floor accept rate (0.05 of 40) never halts a ramping seat.
-    const allowed = tPeek(
-      makeInput({
-        now,
-        seat,
-        plan,
-        windows: { rows: fourUsed, atCap: false, asOf: 0 },
-        health: { pendingInvites: 0, invitations: invitationsWithRate(0.05, 40), checkpointCooldownUntil: null, pollCooldownUntil: null },
-      }),
-    );
-    expect(allowed.verdict).toBe("allow");
-    expect(allowed.snapshot.dayCap).toBe(5); // the ramp cap, never a drawn 13-16
-
-    // The 5th of the ramp's own cap of 5 defers on govern:ramp_cap_spent —
-    // never govern:day_cap_spent, which is reserved for an 'active' seat.
+    const plan = fixedPlan(seat, localDateKeyUTC(now), Array.from({ length: 12 }, (_, i) => now + i * 1000));
     const fiveUsed: ActionRow[] = Array.from({ length: 5 }, () => row({ chargeAt: now - MINUTE_MS }));
-    const atCap = tPeek(
-      makeInput({
-        now,
-        seat,
-        plan,
-        windows: { rows: fiveUsed, atCap: false, asOf: 0 },
-        health: { pendingInvites: 0, invitations: invitationsWithRate(0.05, 40), checkpointCooldownUntil: null, pollCooldownUntil: null },
-      }),
-    );
+
+    // Stage 1 used to stop at 5; the 6th now passes, against a cap of 12.
+    const allowed = tPeek(makeInput({ now, seat, plan, windows: { rows: fiveUsed, atCap: false, asOf: 0 } }));
+    expect(allowed.verdict).toBe("allow");
+    expect(allowed.snapshot.dayCap).toBe(12);
+
+    const twelveUsed: ActionRow[] = Array.from({ length: 12 }, () => row({ chargeAt: now - MINUTE_MS }));
+    const atCap = tPeek(makeInput({ now, seat, plan, windows: { rows: twelveUsed, atCap: false, asOf: 0 } }));
     expect(atCap.verdict).toBe("defer");
     expect(atCap.reason).toBe("govern:ramp_cap_spent");
+  });
+
+  it("the 16-a-day ceiling binds even when the seat's own dayMax says more", () => {
+    // A seat mis-set to 20 a day (hard stop 25): the drawn plan carries 20
+    // slots, the governor still stops the 17th invite in 24 hours.
+    const seat = makeSeat({
+      caps: {
+        invite: { dayMax: 20, weekMax: 80, hardStopDay: 25, hardStopWeek: 90 },
+        message: { dayMax: 25, hardStopDay: 30 },
+        profile_view: { dayMax: 30, hardStopDay: 50 },
+      },
+    });
+    const plan = fixedPlan(seat, localDateKeyUTC(now), Array.from({ length: 20 }, (_, i) => now + i * 1000));
+    const fifteen: ActionRow[] = Array.from({ length: 15 }, () => row({ chargeAt: now - MINUTE_MS }));
+    const sixteenth = tPeek(makeInput({ now, seat, plan, windows: { rows: fifteen, atCap: false, asOf: 0 } }));
+    expect(sixteenth.verdict).toBe("allow");
+    expect(sixteenth.snapshot.dayCap).toBe(16);
+
+    const sixteen: ActionRow[] = Array.from({ length: 16 }, () => row({ chargeAt: now - MINUTE_MS }));
+    const seventeenth = tPeek(makeInput({ now, seat, plan, windows: { rows: sixteen, atCap: false, asOf: 0 } }));
+    expect(seventeenth.verdict).toBe("defer");
+    expect(seventeenth.reason).toBe("govern:day_cap_spent");
   });
 
   it("a denominator of 29 never gates", () => {

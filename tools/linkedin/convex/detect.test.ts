@@ -1392,3 +1392,91 @@ test("MANDATORY: joinByProviderId, resolveAccept, attributeMessage and reattribu
   expect(DETECT_SOURCE).not.toMatch(/export const \w+ = query\(/);
   expect(DETECT_SOURCE).not.toMatch(/export const \w+ = mutation\(/);
 });
+
+// ===========================================================================
+// 2026-10-08 — the prospect ping (alerts:prospectEvent) rides the same
+// first-write branches as the Attio mirror: one per enrollment per event,
+// nothing on a repeat, an upgrade, an ended enrollment or a non-confirming
+// source. Jobs are read off `_scheduled_functions` and cancelled, the same
+// no-leak discipline as the mirror tests above.
+// ===========================================================================
+
+async function scheduledProspectJobs(t: T) {
+  const rows = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
+  return rows.filter(
+    (r) => r.name === "alerts:prospectEvent" && (r.state.kind === "pending" || r.state.kind === "inProgress"),
+  );
+}
+
+async function cancelEverything(t: T) {
+  const rows = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
+  for (const job of rows) {
+    if (job.state.kind === "pending") await t.run((ctx) => ctx.scheduler.cancel(job._id));
+  }
+}
+
+describe("prospect pings — scheduled once, on the first accept and the first reply only (2026-10-08)", () => {
+  test("the first confirmed accept schedules ONE alerts:prospectEvent with event 'accepted' and its source; an upgrade adds none", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, { providerId: "provider-ping-1", state: "invite_sent" });
+
+    await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-ping-1",
+      source: "relations_poll",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-ping-1",
+      source: "already_connected", // a source upgrade: never a second ping
+      observedAt: FIXED_NOW + 1000,
+      now: FIXED_NOW + 1000,
+    });
+
+    const jobs = await scheduledProspectJobs(t);
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0].args[0]).toEqual({
+      enrollmentId,
+      event: "accepted",
+      occurredAt: FIXED_NOW,
+      acceptSource: "relations_poll",
+    });
+    await cancelEverything(t);
+  });
+
+  test("a non-confirming source (webhook) and an ended enrollment schedule no ping", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedEnrollment(t, seatId, { providerId: "provider-ping-2", state: "invite_sent" });
+    await seedEnrollment(t, seatId, {
+      providerId: "provider-ping-3",
+      state: "unsubscribed",
+      endedAt: FIXED_NOW - 5000,
+      stopReason: "sequence:unsubscribed",
+      terminalOutcome: "unsubscribed",
+    });
+
+    await t.mutation(RESOLVE_ACCEPT_REF, { seatId, providerId: "provider-ping-2", source: "webhook", observedAt: FIXED_NOW, now: FIXED_NOW });
+    await t.mutation(RESOLVE_ACCEPT_REF, { seatId, providerId: "provider-ping-3", source: "relations_poll", observedAt: FIXED_NOW, now: FIXED_NOW });
+
+    expect(await scheduledProspectJobs(t)).toHaveLength(0);
+    await cancelEverything(t);
+  });
+
+  test("the first reply schedules ONE ping carrying its messageId; a second inbound message adds none", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, { providerId: "provider-ping-4", state: "m1_sent" });
+
+    await t.mutation(RESOLVE_REPLY_REF, { enrollmentId, messageId: "msg-ping-1", chatId: "chat-ping", observedAt: FIXED_NOW, now: FIXED_NOW });
+    await t.mutation(RESOLVE_REPLY_REF, { enrollmentId, messageId: "msg-ping-2", chatId: "chat-ping", observedAt: FIXED_NOW + 1, now: FIXED_NOW + 1 });
+
+    const jobs = await scheduledProspectJobs(t);
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0].args[0]).toEqual({ enrollmentId, event: "replied", occurredAt: FIXED_NOW, messageId: "msg-ping-1" });
+    await cancelEverything(t);
+  });
+});

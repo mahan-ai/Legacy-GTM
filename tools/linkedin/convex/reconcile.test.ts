@@ -1127,6 +1127,54 @@ describe("2. freshness (F6, round two F1)", () => {
     const enrollment = await getEnrollment(t, enrollmentId);
     expect(enrollment?.replyStateAsOf).toBe(FIXED_NOW);
   });
+
+  // 2026-10-08: the hourly seat-health read carries the proxy country. The
+  // throwaway's proxy moved AE -> FR silently between 09-18 and 09-24, so a
+  // real seat is checked on every read, not only at registration.
+  function accountWithCountry(id: string, country: string | null) {
+    return {
+      object: "Account",
+      id,
+      name: "<redacted:name>",
+      type: "LINKEDIN",
+      created_at: "2026-10-08T05:00:00.000Z",
+      sources: [{ id: `${id}_MESSAGING`, status: "OK" }],
+      groups: [],
+      connection_params: { im: { publicIdentifier: "luka-eric-main", ...(country === null ? {} : { proxy: { country } }) } },
+    };
+  }
+
+  test("a stale seat-health read that shows the proxy in FR pauses the seat's writes (reads go on) and records the country", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { unipileAccountId: "acc-luka", healthCheckedAt: FIXED_NOW - 2 * 60 * MIN });
+    const fake = new FakeUnipile({ "acct.json": { status: 200, headers: {}, body: accountWithCountry("acc-luka", "FR"), _source: "s" } });
+    fake.on("GET", "/api/v1/accounts/acc-luka", "acct.json");
+    vi.stubGlobal("fetch", fake.fetch);
+
+    const report = await driveReconcile(t);
+
+    expect(report.freshness.passed).toBe(1); // the observation itself is fresh
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.governState).toBe("paused");
+    expect(seat?.pauseReason).toBe("unipile:proxy_country_mismatch");
+    expect(seat?.proxyCountry).toBe("fr");
+    expect(seat?.healthCheckedAt).toBe(FIXED_NOW);
+  });
+
+  test("the same read showing AE leaves an active seat sending", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { unipileAccountId: "acc-luka", healthCheckedAt: FIXED_NOW - 2 * 60 * MIN });
+    const fake = new FakeUnipile({ "acct.json": { status: 200, headers: {}, body: accountWithCountry("acc-luka", "AE"), _source: "s" } });
+    fake.on("GET", "/api/v1/accounts/acc-luka", "acct.json");
+    vi.stubGlobal("fetch", fake.fetch);
+
+    await driveReconcile(t);
+
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.governState).toBe("active");
+    expect(seat?.pauseReason).toBeUndefined();
+    expect(seat?.proxyCountry).toBe("ae");
+  });
 });
 
 // ===========================================================================

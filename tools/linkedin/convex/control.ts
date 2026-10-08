@@ -99,7 +99,7 @@ import { internalAction, internalMutation, internalQuery, MutationCtx, QueryCtx 
 import { Id, Doc } from "./_generated/dataModel";
 import { localDateKey } from "./timezones";
 import { getAccount, loadConfigFromEnv } from "./unipile";
-import { validateSeat } from "./pacing";
+import { validateSeat, RAMP_CAPS } from "./pacing";
 import { seatDescriptorFromDoc } from "./sequence";
 import { SEAT_STOPS } from "./reasons";
 import type { SeatStop } from "./reasons";
@@ -155,6 +155,13 @@ import {
   THROWAWAY_HUMAN_RESERVE,
   DEFAULT_ACTIVE_DAYS,
   verifyAdoptableAccount,
+  // The two real seats (2026-10-08).
+  DAILY_DRIVER_SEATS,
+  DAILY_DRIVER_HUMAN_RESERVE,
+  rosterSeat,
+  clampInvitesPerDay,
+  dailyDriverCaps,
+  proxyMismatchDetail,
 } from "./seats";
 import type {
   GovernState,
@@ -2635,7 +2642,7 @@ export const PURGE_TABLES = [
 ] as const;
 type PurgeTable = (typeof PURGE_TABLES)[number];
 
-type SeatVerb = "register" | "remove" | "rebind";
+type SeatVerb = "register" | "remove" | "rebind" | "cap";
 type SeatStep = { step: string; passed: boolean; reason: string | null; detail: string | null };
 type SeatStopRow = { id: string; reason: SeatStop; detail?: string };
 
@@ -2844,6 +2851,27 @@ function resolveRegistrationConfig(args: {
   return config;
 }
 
+const seatKindValidator = v.union(v.literal("throwaway"), v.literal("daily_driver"));
+
+/**
+ * Adopts an already-connected Unipile account as a seat. Two kinds:
+ *
+ * - `throwaway` (the default, WPU17): the pinned throwaway only
+ *   (PINNED_PUBLIC_IDENTIFIERS), humanReserve 0, lands in `ramping`.
+ * - `daily_driver` (Luka, 2026-10-08: no trial, two real seats): a seatId and
+ *   owner on seats.ts DAILY_DRIVER_SEATS (`luka-main`/luka,
+ *   `mahan-main`/mahan), the planner's per-seat `invitesPerDay` (required,
+ *   capped at 16), humanReserve 8, and Unipile's proxy must read AE before
+ *   anything is written: a missing or foreign country refuses
+ *   `seat:proxy_country_mismatch` with the observed country in
+ *   `verification.proxyCountry` and the fix in the step's detail, and the
+ *   engine holds no half-made seat. On success the seat is `active`: there
+ *   is no ramp, the planner's number is the pace.
+ *
+ * Both kinds verify the account live first (exists, every source OK,
+ * `publicIdentifier` matches the account) and are idempotent on the Unipile
+ * account id.
+ */
 export const registerSeat = internalAction({
   args: {
     unipileAccountId: v.string(),
@@ -2856,6 +2884,9 @@ export const registerSeat = internalAction({
     activeDays: v.optional(v.array(v.number())),
     caps: v.optional(capsValidator),
     humanReserve: v.optional(v.number()),
+    seatKind: v.optional(seatKindValidator),
+    /** daily_driver only: the planner's invites a day for this seat. */
+    invitesPerDay: v.optional(v.number()),
   },
   returns: v.object({
     registered: v.boolean(),
@@ -2866,22 +2897,67 @@ export const registerSeat = internalAction({
       v.object({ presence: v.string(), proxyCountry: v.union(v.string(), v.null()), sourceStatuses: v.array(v.string()) }),
       v.null(),
     ),
+    /** daily_driver only: the invite day cap written, and what was asked
+     * when the 16 ceiling cut it down. */
+    dailyCap: v.union(v.object({ invitesPerDay: v.number(), clampedFrom: v.union(v.number(), v.null()) }), v.null()),
   }),
-  handler: async (ctx, args): Promise<RegisterSeatResult> => {
+  handler: async (ctx, args): Promise<RegisterSeatResult & { dailyCap: { invitesPerDay: number; clampedFrom: number | null } | null }> => {
     requireNamedHuman(args.by, "registerSeat");
-    const config = resolveRegistrationConfig(args);
+    const seatKind: SeatKind = args.seatKind ?? "throwaway";
 
-    const refused = (reason: SeatStop, detail: string): RegisterSeatResult => ({
+    let config: RegistrationConfig;
+    let dailyCap: { invitesPerDay: number; clampedFrom: number | null } | null = null;
+    if (seatKind === "daily_driver") {
+      // Operator typos throw (as resolveRegistrationConfig does); a governed
+      // refusal comes back as a stop code instead.
+      if (args.seatId === undefined) {
+        throw new Error("registerSeat: a daily driver needs its roster seatId (luka-main or mahan-main)");
+      }
+      if (args.invitesPerDay === undefined) {
+        throw new Error("registerSeat: a daily driver needs invitesPerDay, the planner's number for this seat (1 to 16)");
+      }
+      if (args.caps !== undefined) {
+        throw new Error("registerSeat: a daily driver's caps come from invitesPerDay; do not pass caps");
+      }
+      dailyCap = clampInvitesPerDay(args.invitesPerDay);
+      config = resolveRegistrationConfig({
+        ...args,
+        caps: dailyDriverCaps(dailyCap.invitesPerDay),
+        humanReserve: args.humanReserve ?? DAILY_DRIVER_HUMAN_RESERVE,
+      });
+    } else {
+      if (args.invitesPerDay !== undefined) {
+        throw new Error("registerSeat: invitesPerDay is for daily drivers only (seatKind: \"daily_driver\")");
+      }
+      config = resolveRegistrationConfig(args);
+    }
+
+    const refused = (
+      reason: SeatStop,
+      detail: string,
+      verification: RegisterSeatResult["verification"] = null,
+    ) => ({
       registered: false,
       reason,
       seat: null,
       steps: [stoppedStep("verify", reason, detail)],
-      verification: null,
+      verification,
+      dailyCap,
     });
 
-    // decisions.md 2026-09-18 09:49: refuse any identifier Luka has not
-    // pinned, before the account is even read.
-    if (!PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
+    if (seatKind === "daily_driver") {
+      // Luka 2026-10-08 is the decisions.md entry for these two seats; the
+      // roster is its code-side copy. Refused before any network call.
+      if (rosterSeat(config.seatId, config.owner) === null) {
+        const roster = DAILY_DRIVER_SEATS.map((s) => `${s.seatId}/${s.owner}`).join(", ");
+        return refused("seat:not_on_roster", `seatId=${config.seatId} owner=${config.owner} is not on the roster (${roster})`);
+      }
+      if (PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
+        return refused("seat:not_on_roster", "that publicIdentifier is the pinned throwaway, never a daily driver");
+      }
+    } else if (!PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
+      // decisions.md 2026-09-18 09:49: refuse any identifier Luka has not
+      // pinned, before the account is even read.
       return refused("seat:identifier_not_pinned", "publicIdentifier is not in seats.ts PINNED_PUBLIC_IDENTIFIERS");
     }
 
@@ -2894,6 +2970,14 @@ export const registerSeat = internalAction({
       result,
     });
     if (!verdict.ok) return refused(verdict.reason, verdict.detail);
+    const verification = { presence: verdict.presence, proxyCountry: verdict.proxyCountry, sourceStatuses: verdict.sourceStatuses };
+
+    // A real seat never gets a seat row while its proxy is outside the UAE
+    // (or unreported): this is where the throwaway got stuck half-made in
+    // `provisioning` on 2026-09-24. Refuse here, write nothing, say why.
+    if (seatKind === "daily_driver" && verdict.proxyCountry !== PROXY_COUNTRY) {
+      return refused("seat:proxy_country_mismatch", proxyMismatchDetail(verdict.proxyCountry), verification);
+    }
 
     const applied: RegistrationResult = await ctx.runMutation(internal.control.applySeatRegistration, {
       unipileAccountId: args.unipileAccountId,
@@ -2901,11 +2985,9 @@ export const registerSeat = internalAction({
       by: args.by,
       ...config,
       autoProxyCountry: verdict.proxyCountry,
+      seatKind,
     });
-    return {
-      ...applied,
-      verification: { presence: verdict.presence, proxyCountry: verdict.proxyCountry, sourceStatuses: verdict.sourceStatuses },
-    };
+    return { ...applied, verification, dailyCap };
   },
 });
 
@@ -2924,11 +3006,20 @@ export const applySeatRegistration = internalMutation({
     caps: capsValidator,
     humanReserve: v.number(),
     autoProxyCountry: v.union(v.string(), v.null()),
+    seatKind: v.optional(seatKindValidator),
   },
   returns: registrationResultValidator,
   handler: async (ctx, args): Promise<RegistrationResult> => {
     requireNamedHuman(args.by, "applySeatRegistration");
-    if (!PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
+    const dailyDriver = args.seatKind === "daily_driver";
+    if (dailyDriver) {
+      if (rosterSeat(args.seatId, args.owner) === null || PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
+        throw new Error("applySeatRegistration: a daily driver must be on seats.ts DAILY_DRIVER_SEATS");
+      }
+      if (args.autoProxyCountry !== PROXY_COUNTRY) {
+        throw new Error("applySeatRegistration: a daily driver's proxy must read AE (registerSeat refuses first)");
+      }
+    } else if (!PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
       throw new Error("applySeatRegistration: publicIdentifier is not pinned");
     }
     const now = Date.now();
@@ -3026,9 +3117,24 @@ export const applySeatRegistration = internalMutation({
     if (connect.connected) {
       await writeSeatRun(ctx, { ...base, step: "connect", seatId: seat._id, arrived: 1, passed: 1, stops: [] });
       steps.push(passedStep("connect", `provisioning -> ${connect.governState}`));
+      if (dailyDriver) {
+        // Step 4, activate (2026-10-08): a real seat sends at the planner's
+        // pace from its first day. There is no ramp to climb, so it leaves
+        // completeConnect's `ramping` for `active` in the same transaction;
+        // rampStage reads 4 ("ramp complete") so no report shows a stage
+        // the engine no longer enforces.
+        const connected = await ctx.db.get("seats", seat._id);
+        if (!connected) throw new Error("applySeatRegistration: the seat vanished mid-transaction");
+        await setGovernState(ctx, connected, "active", now, { rampStage: RAMP_CAPS.length });
+        await writeSeatRun(ctx, { ...base, step: "activate", seatId: seat._id, arrived: 1, passed: 1, stops: [] });
+        steps.push(passedStep("activate", "ramping -> active (no ramp; the planner sets the pace)"));
+      }
     } else {
       const reason = asSeatStop(connect.refused ?? "seat:not_provisioning");
-      const detail = `governState=${connect.governState}`;
+      const detail =
+        reason === "seat:proxy_country_mismatch"
+          ? proxyMismatchDetail(args.autoProxyCountry)
+          : `governState=${connect.governState}`;
       await writeSeatRun(ctx, {
         ...base,
         step: "connect",
@@ -3126,6 +3232,96 @@ export const rebindCampaigns = internalMutation({
       rebound,
       stops: stops.map((s) => ({ id: s.id, reason: s.reason, detail: s.detail ?? null })),
     };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// setSeatDailyInvites (2026-10-08) — the planner's number reaches the seat.
+//
+// Luka: "the planner will dictate the pace". The planner tab's `LinkedIn
+// total` is the day's number, raised by hand; split across the two seats it
+// becomes each seat's invites a day. This verb writes that number into the
+// seat's `caps.invite.dayMax`, capped at the 16 ceiling (PRD §2.3), and
+// redraws today's plan when its window has not opened yet, so a morning
+// change applies the same evening. The governor draws 80 to 100% of it each day (PRD §2.3's daily
+// randomisation) and never lets more than 16 through. Every other cap and
+// halt is untouched. Keyed by the seat's business id (`luka-main`), the
+// same key orders and campaigns use.
+// ---------------------------------------------------------------------------
+
+export const setSeatDailyInvites = internalMutation({
+  args: { seatId: v.string(), invitesPerDay: v.number(), by: v.string() },
+  returns: v.object({
+    refused: v.union(v.string(), v.null()),
+    changed: v.boolean(),
+    seatId: v.string(),
+    invitesPerDay: v.union(v.number(), v.null()),
+    previous: v.union(v.number(), v.null()),
+    clampedFrom: v.union(v.number(), v.null()),
+    redrawScheduled: v.boolean(),
+    /** true: today's sends use the new number; false: from tomorrow's draw
+     * (today's window had already opened). */
+    appliesToday: v.boolean(),
+  }),
+  handler: async (ctx, args) => {
+    requireNamedHuman(args.by, "setSeatDailyInvites");
+    const { invitesPerDay, clampedFrom } = clampInvitesPerDay(args.invitesPerDay);
+    const seat = await seatByKey(ctx, args.seatId);
+    const base = { refused: null, seatId: args.seatId, clampedFrom, redrawScheduled: false, appliesToday: false };
+    if (!seat) return { ...base, refused: "seat:unknown", changed: false, invitesPerDay: null, previous: null };
+    if (seat.governState === "retired") {
+      return { ...base, refused: "seat:seat_retired", changed: false, invitesPerDay: null, previous: null };
+    }
+    const invite = seat.caps.invite;
+    if (invite === undefined) throw new Error(`setSeatDailyInvites: seat ${seat.seatId} carries no invite caps`);
+    const previous = invite.dayMax;
+    if (previous === invitesPerDay) return { ...base, changed: false, invitesPerDay, previous };
+
+    const now = Date.now();
+    const caps = {
+      ...seat.caps,
+      invite: { ...invite, dayMax: invitesPerDay, hardStopDay: Math.max(invite.hardStopDay, invitesPerDay) },
+    };
+    // The same adapter and validator the governor runs on every decision.
+    validateSeat(seatDescriptorFromDoc({ ...seat, caps }));
+    await ctx.db.patch("seats", seat._id, { caps, updatedAt: now });
+    await writeSeatRun(ctx, {
+      verb: "cap",
+      step: "set",
+      subject: `${seat.seatId}=${invitesPerDay}`,
+      by: args.by,
+      at: now,
+      seatId: seat._id,
+      arrived: 1,
+      passed: 1,
+      stops: [],
+    });
+
+    // When does the new number bite? No plan drawn yet today: at today's
+    // draw. A plan drawn from the old number whose window has NOT opened
+    // yet: redraw it now, so a morning change applies this evening. A
+    // window already open: from tomorrow's draw, never a mid-window redraw,
+    // because a redraw scatters slots across the WHOLE day's window and the
+    // ones already in the past would all fire at once (a burst spaced only
+    // by the 90-second floor, exactly the pattern pacing exists to avoid).
+    const localDate = localDateKey(now, seat.timezone);
+    const current = await ctx.db
+      .query("dayPlans")
+      .withIndex("by_seat_and_localDate_and_revision", (q) => q.eq("seatId", seat._id).eq("localDate", localDate))
+      .order("desc")
+      .first();
+    let redrawScheduled = false;
+    let appliesToday = current === null;
+    if (current !== null && !current.superseded && isSendable(seat.governState) && Date.parse(current.windowOpen) > now) {
+      await ctx.scheduler.runAfter(0, internal.plan.redrawDay, {
+        seatId: seat._id,
+        localDate,
+        reason: "cap:planner_daily_invites",
+      });
+      redrawScheduled = true;
+      appliesToday = true;
+    }
+    return { ...base, changed: true, invitesPerDay, previous, redrawScheduled, appliesToday };
   },
 });
 

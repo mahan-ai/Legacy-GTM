@@ -156,6 +156,7 @@ import schema from "./schema";
 import { localDateKey, zonedFields } from "./timezones";
 import { SENDING_SWEEP_AGE_MS } from "./sequence";
 import { evaluateSeatAlerts } from "./seats";
+import { ATTIO_BASE } from "./suppression";
 
 // ---------------------------------------------------------------------------
 // Bounded-read caps (guidelines.md: withIndex + .take(CAP), never .collect()).
@@ -178,6 +179,11 @@ export const ALERT_KINDS = [
   "indeterminate",
   "ledger_unbalanced",
   "penalty",
+  // 2026-10-08: the two prospect pings (a LinkedIn reply, an accepted
+  // invite), the LinkedIn twin of the email positive-reply alert, and the
+  // proxy-country hold on a real seat.
+  "prospect_accepted",
+  "prospect_replied",
   "ramp_step_passed",
   "row_needs_human",
   "row_stuck_sending",
@@ -185,6 +191,7 @@ export const ALERT_KINDS = [
   "seat_blocked_uncertain",
   "seat_disconnected",
   "seat_errored",
+  "seat_proxy_mismatch",
   "two_seat_incident",
 ] as const;
 
@@ -203,6 +210,8 @@ export const ALERT_SEVERITY: Record<AlertKind, "page" | "notify" | "escalate"> =
   indeterminate: "page", // a charged, uncertain send blocks the seat's one write lane
   ledger_unbalanced: "escalate", // a ledger-law violation surfaced by the daily report, not a live hazard
   penalty: "notify", // informational: a penalty charge already happened
+  prospect_accepted: "notify", // good news: a prospect accepted an invite
+  prospect_replied: "notify", // good news that needs a human answer, like the email positive reply
   ramp_step_passed: "notify", // a deliberate positive signal, not an incident
   row_needs_human: "notify", // a specific stuck row, same-day review
   row_stuck_sending: "page", // a crashed in-flight send, same urgency as a checkpoint
@@ -210,6 +219,7 @@ export const ALERT_SEVERITY: Record<AlertKind, "page" | "notify" | "escalate"> =
   seat_blocked_uncertain: "page", // the seat's one write lane is stuck until reconciled
   seat_disconnected: "page", // seats.ts ALERT_META["alert:seat_disconnected"] = page
   seat_errored: "notify", // seats.ts ALERT_META["alert:seat_errored_proxy"] = notify
+  seat_proxy_mismatch: "page", // seats.ts ALERT_META["alert:proxy_country_mismatch"] = page: a real seat's writes are held
   two_seat_incident: "page", // §9.5's all-seats halt: the highest urgency in the vocabulary
 };
 
@@ -232,6 +242,9 @@ export type AlertFacts = {
   nextN?: number;
   status?: "disconnected" | "errored" | "degraded";
   owner?: "Luka" | "Mahan";
+  /** seat_proxy_mismatch: the country the seat's last health read showed
+   * (lower-case, or "unknown"). */
+  proxyCountry?: string;
   // Free text a caller (raise()'s own `detail` argument, in particular) may
   // carry. renderAlert NEVER reads this field, for ANY kind, including the
   // "unknown kind" fallback below — it is exactly the field that might
@@ -292,6 +305,15 @@ export function renderAlert(kind: string, facts: AlertFacts): string {
         `\`${f(facts.seatA)}\`, \`${f(facts.seatB)}\`. All LinkedIn seats halted automatically pending a ` +
         `shared-cause check (Unipile status, proxy, webhook delivery). <@Luka>: this needs a human call ` +
         `before anything resumes.`
+      );
+
+    case "seat_proxy_mismatch":
+      return (
+        `:warning: LinkedIn engine, seat \`${f(facts.seatName)}\`'s Unipile proxy reads ` +
+        `\`${f(facts.proxyCountry).toUpperCase()}\`, not the UAE (\`AE\`), at \`${f(facts.time)}\`. ` +
+        `Sending on this seat is held (reads continue) until a health read shows AE again. ` +
+        `<@${facts.owner ?? "Luka"}>: no VPN on this account; the operator fixes the proxy country ` +
+        `(tools/linkedin/CLAUDE.md, "Proxy not AE"), or you reconnect from your normal UAE network.`
       );
 
     case "ramp_step_passed":
@@ -367,6 +389,10 @@ export async function postSlack(
   config: SlackConfig,
   text: string,
   fetchImpl: typeof fetch = globalThis.fetch,
+  // Block Kit, for the prospect pings (2026-10-08). `text` stays the
+  // notification fallback; the body carries `blocks` only when given, so
+  // every older alert posts exactly the `{channel, text}` it always did.
+  blocks?: readonly unknown[],
 ): Promise<SlackPostResult> {
   if (config.token === "" || config.channel === "") {
     return { ok: false, status: null, error: "not_configured", retryAfterSec: null };
@@ -379,7 +405,7 @@ export async function postSlack(
         "Content-Type": "application/json; charset=utf-8",
         Authorization: `Bearer ${config.token}`,
       },
-      body: JSON.stringify({ channel: config.channel, text }),
+      body: JSON.stringify(blocks === undefined ? { channel: config.channel, text } : { channel: config.channel, text, blocks }),
       signal: AbortSignal.timeout(8000),
     });
   } catch {
@@ -495,8 +521,13 @@ async function recordOutcome(ctx: ActionCtx, facts: AlertRecordFacts, result: Sl
 }
 
 /** The one path every entry point shares: post once, record once. */
-async function postAndRecord(ctx: ActionCtx, text: string, facts: AlertRecordFacts): Promise<SlackPostResult> {
-  const result = await postSlack(slackConfigFromEnv(), text);
+async function postAndRecord(
+  ctx: ActionCtx,
+  text: string,
+  facts: AlertRecordFacts,
+  blocks?: readonly unknown[],
+): Promise<SlackPostResult> {
+  const result = await postSlack(slackConfigFromEnv(), text, globalThis.fetch, blocks);
   await recordOutcome(ctx, facts, result);
   return result;
 }
@@ -676,6 +707,8 @@ export function standingAlerts(facts: StandingFacts): StandingCondition[] {
         out.push({ kind: "seat_disconnected", rowId: seat.seatId, detail: a.detail });
       } else if (a.id === "alert:seat_errored_proxy") {
         out.push({ kind: "seat_errored", rowId: seat.seatId, detail: a.detail });
+      } else if (a.id === "alert:proxy_country_mismatch") {
+        out.push({ kind: "seat_proxy_mismatch", rowId: seat.seatId, detail: a.detail });
       }
     }
     if (seat.activeAttemptState === "uncertain") {
@@ -844,6 +877,10 @@ export async function runStandingAlertsSweep(ctx: ActionCtx, now: number): Promi
       rowId: c.rowId,
       seatName: seat?.label ?? seat?.seatId,
       time: new Date(now).toISOString(),
+      // The seat's own owner is the one paged for it (PRD §4.7: "page the
+      // seat owner"); two real seats since 2026-10-08.
+      owner: ownerDisplay(seat?.owner),
+      proxyCountry: seat?.proxyCountry,
     });
     const result = await postAndRecord(ctx, text, record);
     if (result.status === 429) rateLimited = result;
@@ -855,6 +892,291 @@ export const sweepStandingAlerts = internalAction({
   returns: v.null(),
   handler: async (ctx, args) => {
     await runStandingAlertsSweep(ctx, args.now);
+    return null;
+  },
+});
+
+/** "mahan" -> "Mahan", "luka" -> "Luka"; anything else is left to the
+ * texts' own default (Luka). */
+export function ownerDisplay(owner: string | undefined): "Luka" | "Mahan" | undefined {
+  const o = (owner ?? "").trim().toLowerCase();
+  if (o === "mahan") return "Mahan";
+  if (o === "luka") return "Luka";
+  return undefined;
+}
+
+// ===========================================================================
+// G. THE PROSPECT PINGS (2026-10-08): a reply on LinkedIn, an accepted
+//    invite. The LinkedIn twin of the email positive-reply alert
+//    (tools/ingest/events.py `slack_alert_blocks`): a header, a fields grid
+//    (person, company, campaign, seat, time in US Eastern), the reply's own
+//    words, a grey footer. No links. Quiet for everything else: detect.ts
+//    schedules `prospectEvent` only on the branch that writes an
+//    enrollment's FIRST reply or FIRST confirmed accept, so each fires at
+//    most once per enrollment. One attempt, recorded like every alert.
+// ===========================================================================
+
+export type ProspectEventKind = "replied" | "accepted";
+
+export type ProspectAlertFacts = {
+  event: ProspectEventKind;
+  personName: string | null;
+  jobTitle: string | null;
+  companyName: string | null;
+  publicIdentifier: string;
+  campaignName: string;
+  seatKey: string;
+  owner: "Luka" | "Mahan" | undefined;
+  replyText: string | null;
+  occurredAt: number;
+  /** detect.ts's accept source; "already_connected" means they were a
+   * connection already (the invite was answered 422), not a fresh accept. */
+  acceptSource: string | null;
+};
+
+const URL_RE = /https?:\/\/\S+/g;
+export const PROSPECT_SNIPPET_CHARS = 300;
+
+/** Slack mrkdwn needs &, <, > escaped; this also stops a reply that says
+ * "<!channel>" from pinging everyone (events.py `_mrkdwn`). */
+export function slackEscape(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/** "Tue, Oct 6, 2026, 7:07 PM EDT", the email alert's own format. */
+export function usEastern(ms: number): string {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  }).format(new Date(ms));
+}
+
+/** PURE. The fallback text and the Block Kit message for one prospect
+ * event. Reply words have their links replaced, as the email alert does. */
+export function renderProspectAlert(facts: ProspectAlertFacts): { text: string; blocks: unknown[] } {
+  const owner = facts.owner ?? "Luka";
+  const name = facts.personName ?? facts.publicIdentifier;
+  const who = facts.jobTitle ? `${name}, ${facts.jobTitle}` : name;
+  const seat = `${owner} · ${facts.seatKey}`;
+  const words = facts.replyText ? facts.replyText.replace(URL_RE, "[link]").trim() : "";
+  const alreadyConnected = facts.event === "accepted" && facts.acceptSource === "already_connected";
+
+  let text: string;
+  if (facts.event === "replied") {
+    text = `${name} replied on LinkedIn to ${facts.campaignName} (seat ${facts.seatKey}). Answer in LinkedIn as ${owner}.`;
+    if (words) {
+      const snippet = words.length <= PROSPECT_SNIPPET_CHARS ? words : `${words.slice(0, PROSPECT_SNIPPET_CHARS)}…`;
+      text += ` They wrote: "${snippet}"`;
+    }
+  } else if (alreadyConnected) {
+    text = `${name} is already connected to ${owner} on LinkedIn (${facts.campaignName}, seat ${facts.seatKey}). The sequence moves to message 1.`;
+  } else {
+    text = `${name} accepted ${owner}'s LinkedIn invite (${facts.campaignName}, seat ${facts.seatKey}). Message 1 goes out on the sequence's schedule.`;
+  }
+
+  // The siren marks the one that needs a human answer, as on the email
+  // "🚨 Positive email reply" header (Luka, 2026-10-08); accepts carry none.
+  const header =
+    facts.event === "replied" ? "🚨 LinkedIn reply" : alreadyConnected ? "LinkedIn: already connected" : "LinkedIn invite accepted";
+  const fields = [
+    { type: "mrkdwn", text: `*Person*\n${slackEscape(who)}` },
+    { type: "mrkdwn", text: `*Company*\n${slackEscape(facts.companyName ?? "not on file")}` },
+    { type: "mrkdwn", text: `*Campaign*\n${slackEscape(facts.campaignName)}` },
+    { type: "mrkdwn", text: `*Seat*\n${slackEscape(seat)}` },
+    { type: "mrkdwn", text: `*${facts.event === "replied" ? "Received" : "Seen"} (US Eastern)*\n${usEastern(facts.occurredAt)}` },
+  ];
+  let body: string;
+  if (facts.event === "replied") {
+    const first = name.split(/\s+/)[0] || "They";
+    body = words ? `*${slackEscape(first)}:* ${slackEscape(words).slice(0, 2900)}` : "_No reply text came with the message._";
+  } else if (alreadyConnected) {
+    body = "_Already a first-degree connection, so no invite was needed. Message 1 goes out on the sequence's schedule._";
+  } else {
+    body = "_Accepted the invitation. Message 1 goes out on the sequence's own schedule; nothing to do unless you want to write first._";
+  }
+  const footer =
+    facts.event === "replied"
+      ? [`Answer in LinkedIn as ${owner}, same conversation`, "The sequence stopped for this person", `LinkedIn: ${facts.publicIdentifier}`]
+      : ["No action needed", `LinkedIn: ${facts.publicIdentifier}`];
+  const blocks: unknown[] = [
+    { type: "header", text: { type: "plain_text", text: header, emoji: false } },
+    { type: "section", fields },
+    { type: "divider" },
+    { type: "section", text: { type: "mrkdwn", text: body } },
+    { type: "context", elements: [{ type: "mrkdwn", text: slackEscape(footer.join(" · ")).slice(0, 2900) }] },
+  ];
+  return { text, blocks };
+}
+
+type ProspectBase = {
+  seatId: Id<"seats">;
+  seatKey: string;
+  owner: string;
+  campaignId: string;
+  campaignName: string | null;
+  attioRecordId: string;
+  publicIdentifier: string;
+  replyText: string | null;
+};
+
+/** The engine's own facts for one prospect event: the enrollment, its seat,
+ * its campaign's name and, for a reply, the message text (stored by
+ * poll.applyMessages before detect.resolveReply runs). */
+export const loadProspectFacts = internalQuery({
+  args: { enrollmentId: v.id("enrollments"), messageId: v.optional(v.string()) },
+  returns: v.union(
+    v.null(),
+    v.object({
+      seatId: v.id("seats"),
+      seatKey: v.string(),
+      owner: v.string(),
+      campaignId: v.string(),
+      campaignName: v.union(v.string(), v.null()),
+      attioRecordId: v.string(),
+      publicIdentifier: v.string(),
+      replyText: v.union(v.string(), v.null()),
+    }),
+  ),
+  handler: async (ctx, args): Promise<ProspectBase | null> => {
+    const enrollment = await ctx.db.get("enrollments", args.enrollmentId);
+    if (enrollment === null) return null;
+    const seat = await ctx.db.get("seats", enrollment.seatId);
+    const campaign = await ctx.db
+      .query("campaigns")
+      .withIndex("by_campaignId", (q) => q.eq("campaignId", enrollment.campaignId))
+      .first();
+    let replyText: string | null = null;
+    if (args.messageId !== undefined) {
+      const message = await ctx.db
+        .query("messages")
+        .withIndex("by_messageId", (q) => q.eq("messageId", args.messageId as string))
+        .first();
+      replyText = message?.text ?? null;
+    }
+    return {
+      seatId: enrollment.seatId,
+      seatKey: seat?.seatId ?? String(enrollment.seatId),
+      owner: seat?.owner ?? "",
+      campaignId: enrollment.campaignId,
+      campaignName: campaign?.name ?? null,
+      attioRecordId: enrollment.attioRecordId,
+      publicIdentifier: enrollment.publicIdentifier,
+      replyText,
+    };
+  },
+});
+
+const LOAD_PROSPECT_FACTS_REF = makeFunctionReference<
+  "query",
+  { enrollmentId: Id<"enrollments">; messageId?: string },
+  ProspectBase | null
+>("alerts:loadProspectFacts");
+
+export const ATTIO_READ_TIMEOUT_MS = 5000;
+
+/** One attribute's first value off a raw Attio record body, the shape
+ * tools/ingest/attio.py `Attio.value` reads (value, option title, or a
+ * personal name's full_name). */
+function attioFirst(record: unknown, slug: string): string | null {
+  const values = (record as { data?: { values?: Record<string, unknown> } } | null)?.data?.values;
+  const entries = values?.[slug];
+  if (!Array.isArray(entries) || entries.length === 0) return null;
+  const first = entries[0] as Record<string, unknown> | null;
+  if (first === null || typeof first !== "object") return null;
+  const candidates = [first.value, (first.option as { title?: unknown } | undefined)?.title, first.full_name];
+  for (const c of candidates) if (typeof c === "string" && c.trim() !== "") return c.trim();
+  return null;
+}
+
+function attioRefId(record: unknown, slug: string): string | null {
+  const values = (record as { data?: { values?: Record<string, unknown> } } | null)?.data?.values;
+  const entries = values?.[slug];
+  if (!Array.isArray(entries) || entries.length === 0) return null;
+  const id = (entries[0] as { target_record_id?: unknown } | null)?.target_record_id;
+  return typeof id === "string" && id !== "" ? id : null;
+}
+
+/** BEST EFFORT, read only: the person's name and title and their company's
+ * name, for the ping. At most two GETs (person, company), each with a
+ * timeout; any failure, a missing key or an empty record just leaves the
+ * field null and the ping falls back to the LinkedIn handle. Never throws:
+ * a ping with a handle beats no ping. */
+export async function readAttioPersonFacts(
+  apiKey: string,
+  attioRecordId: string,
+  fetchImpl: typeof fetch = globalThis.fetch,
+): Promise<{ personName: string | null; jobTitle: string | null; companyName: string | null }> {
+  const none = { personName: null, jobTitle: null, companyName: null };
+  if (apiKey === "" || attioRecordId === "") return none;
+  const get = async (path: string): Promise<unknown> => {
+    try {
+      const res = await fetchImpl(`${ATTIO_BASE}${path}`, {
+        method: "GET",
+        headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" },
+        signal: AbortSignal.timeout(ATTIO_READ_TIMEOUT_MS),
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  };
+  const person = await get(`/objects/people/records/${encodeURIComponent(attioRecordId)}`);
+  if (person === null) return none;
+  const companyId = attioRefId(person, "company");
+  const company = companyId === null ? null : await get(`/objects/companies/records/${encodeURIComponent(companyId)}`);
+  return {
+    personName: attioFirst(person, "name"),
+    jobTitle: attioFirst(person, "job_title"),
+    companyName: company === null ? null : attioFirst(company, "name"),
+  };
+}
+
+export const prospectEvent = internalAction({
+  args: {
+    enrollmentId: v.id("enrollments"),
+    event: v.union(v.literal("replied"), v.literal("accepted")),
+    occurredAt: v.number(),
+    messageId: v.optional(v.string()),
+    acceptSource: v.optional(v.string()),
+  },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const kind = `prospect_${args.event}`;
+    const at = Date.now();
+    const base = await ctx.runQuery(LOAD_PROSPECT_FACTS_REF, {
+      enrollmentId: args.enrollmentId,
+      ...(args.messageId !== undefined ? { messageId: args.messageId } : {}),
+    });
+    if (base === null) {
+      // Nothing to name: recorded undelivered, never a guess.
+      await recordOutcome(
+        ctx,
+        { kind, at, rowId: String(args.enrollmentId) },
+        { ok: false, status: null, error: "enrollment_not_found", retryAfterSec: null },
+      );
+      return null;
+    }
+    const vars: Readonly<Record<string, string | undefined>> = env;
+    const person = await readAttioPersonFacts(vars.ATTIO_API_KEY ?? "", base.attioRecordId);
+    const { text, blocks } = renderProspectAlert({
+      event: args.event,
+      ...person,
+      publicIdentifier: base.publicIdentifier,
+      campaignName: base.campaignName ?? base.campaignId,
+      seatKey: base.seatKey,
+      owner: ownerDisplay(base.owner),
+      replyText: base.replyText,
+      occurredAt: args.occurredAt,
+      acceptSource: args.acceptSource ?? null,
+    });
+    await postAndRecord(ctx, text, { kind, at, rowId: String(args.enrollmentId), seatId: base.seatId }, blocks);
     return null;
   },
 });

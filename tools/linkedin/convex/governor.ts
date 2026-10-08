@@ -437,9 +437,13 @@ function runBudgetHealthRhythm(
   }
 
   const dayUsedRaw = rollingCostBySource(rows, { at: now, windowMs: DAY_MS, actionType }).total;
-  // Invite's day cap is the plan's own drawn cap while active, or the ramp
-  // cap while ramping (PRD's cold-seat ramp table) — never a flat number.
-  // message and profile_view have no draw or ramp of their own, so their
+  // Invite's day cap is the plan's own drawn cap (80-100% of the planner's
+  // per-seat number), never above the 16 ceiling, in either sending state:
+  // the ramp table stopped capping on 2026-10-08 (pacing.ts
+  // `effectiveDayCap`). A ramping seat that spends it still stops
+  // `govern:ramp_cap_spent`, kept only as the label for "day cap spent while
+  // the seat's lifecycle says ramping" so the closed vocabulary and every
+  // past record stay valid. message and profile_view have no draw of their own, so their
   // configured `dayMax` applies directly. `withdraw` has no per-type day
   // cap to check at all (`cap` is null): Number.POSITIVE_INFINITY is a
   // sentinel for "not gated here", never compared against below.
@@ -550,7 +554,14 @@ function runBudgetHealthRhythm(
     const rate = acceptRate(health.invitations, now);
     snap = { ...snap, acceptRate: rate.value, acceptDenominator: rate.denominator };
 
-    if (rate.value !== null && seat.state === "active") {
+    // Both sending states are gated (2026-10-08). The ramp exemption existed
+    // because a ramping seat sent at most 5 to 12 a day under its own stage
+    // gate; with the ramp retired a `ramping` seat sends at the planner's
+    // pace like an `active` one, so exempting it would let a seat released
+    // from an accept-rate halt keep inviting with no floor at all. The
+    // 30-invitation denominator (acceptRate's own floor) still protects a
+    // brand-new seat from gating on noise.
+    if (rate.value !== null && (seat.state === "active" || seat.state === "ramping")) {
       if (rate.value < ACCEPT_RATE_HALT) {
         return { kind: "stop", verdict: "halt", reason: "govern:accept_rate_floor", nextEligibleAt: null, snapshot: snap, flags };
       }

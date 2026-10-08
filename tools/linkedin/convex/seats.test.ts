@@ -65,6 +65,17 @@ import {
   DEFAULT_ACTIVE_DAYS,
   verifyAdoptableAccount,
 } from "./seats";
+// 2026-10-08 section F and the proxy hold.
+import {
+  DAILY_DRIVER_SEATS,
+  DAILY_DRIVER_HUMAN_RESERVE,
+  PROXY_MISMATCH_PAUSE,
+  rosterSeat,
+  clampInvitesPerDay,
+  dailyDriverCaps,
+  proxyCountryOf,
+  proxyMismatchDetail,
+} from "./seats";
 import type { UnipileAccount, UnipileResult } from "./unipile";
 import type { UnipileClassification } from "./errors";
 import { seatDescriptorFromDoc } from "./sequence";
@@ -1825,4 +1836,161 @@ describe("WPU17 section E: pinned identifiers, synthetic marker, default caps, l
       expect(SEAT_STOPS as readonly string[]).toContain(code);
     }
   });
+});
+
+// ===========================================================================
+// 2026-10-08 — two real seats, no ramp, the proxy country enforced on every
+// health read.
+// ===========================================================================
+
+describe("2026-10-08 section F: the roster, the planner's daily number, the proxy helpers", () => {
+  test("the roster is exactly luka-main/luka and mahan-main/mahan, and the owner must match", () => {
+    expect(DAILY_DRIVER_SEATS).toEqual([
+      { seatId: "luka-main", owner: "luka" },
+      { seatId: "mahan-main", owner: "mahan" },
+    ]);
+    expect(rosterSeat("luka-main", "luka")).toEqual({ seatId: "luka-main", owner: "luka" });
+    expect(rosterSeat("luka-main", "mahan")).toBeNull();
+    expect(rosterSeat("mahan-throwaway", "mahan")).toBeNull();
+    expect(DAILY_DRIVER_HUMAN_RESERVE).toBe(8);
+  });
+
+  test("clampInvitesPerDay: 1..16 pass, above 16 is cut to 16 and named, a typo throws", () => {
+    expect(clampInvitesPerDay(1)).toEqual({ invitesPerDay: 1, clampedFrom: null });
+    expect(clampInvitesPerDay(16)).toEqual({ invitesPerDay: 16, clampedFrom: null });
+    expect(clampInvitesPerDay(40)).toEqual({ invitesPerDay: 16, clampedFrom: 40 });
+    for (const bad of [0, -3, 2.5, Number.NaN]) expect(() => clampInvitesPerDay(bad)).toThrow(/whole number from 1 to 16/);
+  });
+
+  test("dailyDriverCaps: only the invite day cap follows the planner; every hard stop stays at PRD §2.3", () => {
+    const caps = dailyDriverCaps(5);
+    expect(caps.invite).toEqual({ dayMax: 5, hardStopDay: 20, weekMax: 80, hardStopWeek: 90, randomisationFloorPct: 80 });
+    expect(caps.message).toEqual(DEFAULT_SEAT_CAPS.message);
+    expect(caps.profile_view).toEqual(DEFAULT_SEAT_CAPS.profile_view);
+  });
+
+  test("proxyCountryOf lower-cases the live country and answers null when there is none", () => {
+    const withCountry = (country: unknown) =>
+      ({ connection_params: { im: { proxy: { country } } } }) as unknown as UnipileAccount;
+    expect(proxyCountryOf(withCountry("AE"))).toBe("ae");
+    expect(proxyCountryOf(withCountry("FR"))).toBe("fr");
+    expect(proxyCountryOf(withCountry(""))).toBeNull();
+    expect(proxyCountryOf({ connection_params: { im: {} } } as unknown as UnipileAccount)).toBeNull();
+  });
+
+  test("proxyMismatchDetail names what Unipile reports, what the seat needs and the fix", () => {
+    expect(proxyMismatchDetail("fr")).toMatch(/Unipile reports the proxy in FR; every seat must egress from AE/);
+    expect(proxyMismatchDetail("fr")).toMatch(/"country":"AE"/);
+    expect(proxyMismatchDetail(null)).toMatch(/Unipile reports no proxy country at all/);
+  });
+});
+
+describe("2026-10-08: applyUnipileStatus enforces the UAE proxy on every account read", () => {
+  test("an active seat whose read shows FR is engine-paused, the country is recorded, and the proxy alert fires", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { governState: "active" });
+    const r = await t.run((ctx) =>
+      applyUnipileStatus(ctx, { seatId, unipileStatus: "running", isLocked: false, proxyCountry: "fr", at: NOW }),
+    );
+    expect(r.governState).toBe("paused");
+    expect(r.pauseApplied).toBe(PROXY_MISMATCH_PAUSE);
+    expect(r.alerts.map((a) => a.id)).toContain("alert:proxy_country_mismatch");
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.proxyCountry).toBe("fr");
+    expect(seat?.pauseReason).toBe(PROXY_MISMATCH_PAUSE);
+    expect(seat?.paused).toBe(false); // an engine pause, never the operator's switch
+
+    // The governor holds every write on it.
+    const d = decide({
+      seat: seatDescriptorFromDoc({ ...(seat as Doc<"seats">), caps: { ...DEFAULT_SEAT_CAPS } } as Doc<"seats">),
+      actionType: "invite",
+      now: NOW,
+      control: { globalPaused: false, seatPaused: false, dryRun: false },
+      mode: "peek",
+      plan: { seatId: "s", localDate: "2026-09-17", drawnCap: 5, seed: "s", drawnAt: NOW, windows: [], slots: [], pushedByMinGap: 0, droppedPastClose: 0 },
+      windows: { rows: [], atCap: false, asOf: NOW },
+      totals: { rows: [], atCap: false, asOf: NOW },
+      recipient: { zone: "America/New_York", tzSource: "state", campaignWindow: DEFAULT_CAMPAIGN_WINDOW },
+      health: { pendingInvites: 0, invitations: [], checkpointCooldownUntil: null, pollCooldownUntil: null },
+      seatAttemptInFlight: false,
+    });
+    expect(d.reason).toBe("govern:seat_paused");
+  });
+
+  test("a read with no proxy country at all fails closed the same way (recorded as 'unknown')", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { governState: "ramping" });
+    const r = await t.run((ctx) =>
+      applyUnipileStatus(ctx, { seatId, unipileStatus: "running", isLocked: false, proxyCountry: null, at: NOW }),
+    );
+    expect(r.pauseApplied).toBe(PROXY_MISMATCH_PAUSE);
+    expect((await t.run((ctx) => ctx.db.get("seats", seatId)))?.proxyCountry).toBe("unknown");
+  });
+
+  test("the hold lifts by itself on the first read that shows AE, and never on a webhook 'running' with no country", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { governState: "active" });
+    await t.run((ctx) => applyUnipileStatus(ctx, { seatId, unipileStatus: "running", isLocked: false, proxyCountry: "fr", at: NOW }));
+
+    const webhook = await t.run((ctx) => applyUnipileStatus(ctx, { seatId, unipileStatus: "running", isLocked: false, at: NOW + 1 }));
+    expect(webhook.governState).toBe("paused");
+    expect(webhook.autoRecovered).toBe(false);
+
+    const stillFr = await t.run((ctx) =>
+      applyUnipileStatus(ctx, { seatId, unipileStatus: "running", isLocked: false, proxyCountry: "fr", at: NOW + 2 }),
+    );
+    expect(stillFr.governState).toBe("paused");
+
+    const back = await t.run((ctx) =>
+      applyUnipileStatus(ctx, { seatId, unipileStatus: "running", isLocked: false, proxyCountry: "ae", at: NOW + 3 }),
+    );
+    expect(back.autoRecovered).toBe(true);
+    expect(back.governState).toBe("ramping"); // sends at the planner's pace: no ramp since 2026-10-08
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.pauseReason).toBeUndefined();
+    expect(seat?.proxyCountry).toBe("ae");
+    expect(back.alerts.map((a) => a.id)).not.toContain("alert:proxy_country_mismatch");
+  });
+
+  test("an errored pause that comes back running on a foreign proxy keeps holding, now for the proxy", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { governState: "active" });
+    await t.run((ctx) => applyUnipileStatus(ctx, { seatId, unipileStatus: "errored", isLocked: false, at: NOW }));
+    const r = await t.run((ctx) =>
+      applyUnipileStatus(ctx, { seatId, unipileStatus: "running", isLocked: false, proxyCountry: "fr", at: NOW + 1 }),
+    );
+    expect(r.governState).toBe("paused");
+    expect(r.autoRecovered).toBe(false);
+    expect((await t.run((ctx) => ctx.db.get("seats", seatId)))?.pauseReason).toBe(PROXY_MISMATCH_PAUSE);
+  });
+
+  test("a provisioning, halted or operator-paused seat is never moved by a proxy read (country still recorded)", async () => {
+    const t = newT();
+    const provisioning = await seedSeat(t, { governState: "provisioning" });
+    const halted = await seedSeat(t, { governState: "halted", haltedAt: NOW - 1, haltedReason: "halt:checkpoint" });
+    const operatorPaused = await seedSeat(t, { governState: "paused", paused: true, pauseReason: "operator: holiday" });
+    for (const seatId of [provisioning, halted, operatorPaused]) {
+      const before = await t.run((ctx) => ctx.db.get("seats", seatId));
+      await t.run((ctx) => applyUnipileStatus(ctx, { seatId, unipileStatus: "running", isLocked: false, proxyCountry: "fr", at: NOW }));
+      const after = await t.run((ctx) => ctx.db.get("seats", seatId));
+      expect(after?.governState).toBe(before?.governState);
+      expect(after?.pauseReason).toBe(before?.pauseReason);
+      expect(after?.proxyCountry).toBe("fr");
+      expect(evaluateSeatAlerts(after as Doc<"seats">, NOW).map((a) => a.id)).not.toContain("alert:proxy_country_mismatch");
+    }
+  });
+
+  test("an observation without a country (a webhook) leaves the stored country alone", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { governState: "active", proxyCountry: "ae" });
+    await t.run((ctx) => applyUnipileStatus(ctx, { seatId, unipileStatus: "running", isLocked: false, at: NOW }));
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.proxyCountry).toBe("ae");
+    expect(seat?.governState).toBe("active");
+  });
+});
+
+test("2026-10-08: the accept-rate floor alert covers a ramping seat too (no ramp exemption)", () => {
+  const ramping = seatDoc({ governState: "ramping", acceptDenominator30d: 30, acceptRate30d: 0.1 }) as unknown as Doc<"seats">;
+  expect(evaluateSeatAlerts(ramping, NOW).map((a) => a.id)).toContain("alert:accept_rate_floor");
 });

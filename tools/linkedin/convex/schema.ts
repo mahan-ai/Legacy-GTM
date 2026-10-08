@@ -87,7 +87,7 @@ export default defineSchema({
       }),
     ),
     humanReserve: v.number(), // 8 of 80 on a daily driver, 0 on the throwaway
-    proxyCountry: v.string(), // "ae" on every seat (decisions.md 18:35, batch 4)
+    proxyCountry: v.string(), // must be "ae" (decisions.md 18:35, batch 4); since 2026-10-08 the last country a health read OBSERVED ("unknown" if none)
     nextSlotAt: v.optional(v.number()), // cached pointer, not the source of the gap
     lastReserveAt: v.optional(v.number()), // audit only. NEVER the spacing input (F4)
     lastWriteAt: v.optional(v.number()), // the last COMPLETED write. 90s floor and 5-day dormancy
