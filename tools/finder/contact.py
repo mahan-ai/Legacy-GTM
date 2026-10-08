@@ -617,7 +617,7 @@ def _stop(stage, row: dict, code: str, detail: str = '') -> None:
 
 
 def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: date,
-                rows) -> list[PickPerson]:
+                rows, recheck_days: int = RECHECK_DAYS) -> list[PickPerson]:
     """First match wins, in the order the contract lists. Returns the picks
     that go on, in file order: a lookup (no email yet) or a re-check (a
     stale sendable address, preset on the person, for the `recheck` stage's
@@ -666,7 +666,7 @@ def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: da
                 _stop(stage, row, 'contact:no_name', f'first {first!r} last {last!r}')
                 continue
             checked = _date(Attio.value(record, 'contact_checked_at'))
-            if checked is not None and (today - checked).days < RECHECK_DAYS:
+            if checked is not None and (today - checked).days < recheck_days:
                 _stop(stage, row, 'contact:checked_recently', checked.isoformat())
                 continue
             claims = account.catch_all == 'Yes'
@@ -922,7 +922,7 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
                 attio=None, apify=None, vendor_env=None, transport=None, queue=None,
                 today: str | None = None, fixtures_dir: str | None = None,
                 runs_directory: str | None = None, no_report: bool = False,
-                config: dict | None = None) -> tuple[int, dict]:
+                config: dict | None = None, retry_failed: bool = False) -> tuple[int, dict]:
     """The contact step end to end; returns `(exit_code, report)`.
 
     `picks` is a path to the planner's contact.json or an in-memory list.
@@ -998,7 +998,8 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         # ---- 2. pick
         passed = _pick_stage(pick_list, pick_stage, people=people, companies=companies,
                              accounts=accounts, holders=holders,
-                             today=date.fromisoformat(today_s), rows=rows)
+                             today=date.fromisoformat(today_s), rows=rows,
+                             recheck_days=0 if retry_failed else RECHECK_DAYS)
 
     # A re-check is re-verified on its own stage first; it reaches the
     # convention and the finders only when vulnv rejects its address.
@@ -1144,6 +1145,9 @@ def main(argv: list[str] | None = None) -> int:
                         help='offline run: DIR holds attio.json and vendors.json')
     parser.add_argument('--no-report', action='store_true', dest='no_report')
     parser.add_argument('--today', default=None, help='YYYY-MM-DD (tests)')
+    parser.add_argument('--retry-failed', action='store_true', dest='retry_failed',
+                        help='look up again people whose lookup failed inside RECHECK_DAYS '
+                             '(after a vendor in the waterfall was broken or unfunded)')
     args = parser.parse_args(argv)
     if args.apply and args.fixtures:
         print('--apply and --fixtures cannot be combined: a fixture run never writes',
@@ -1151,7 +1155,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     exit_code, _report = run_contact(
         picks=args.picks, apply=args.apply, label=args.label, cap_usd=args.cap_usd,
-        today=args.today, fixtures_dir=args.fixtures, no_report=args.no_report)
+        today=args.today, fixtures_dir=args.fixtures, no_report=args.no_report,
+        retry_failed=args.retry_failed)
     return exit_code
 
 

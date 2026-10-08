@@ -43,6 +43,7 @@ python3 -m tools.finder find --accounts-file tools/finder/fixtures/find/accounts
 python3 -m tools.finder find --account acme.com --label acme --no-model    # LinkedIn + rules only (see gotchas)
 python3 -m tools.finder identity --accounts-file accounts.csv --label L   # free: homepages only, C9
 python3 -m tools.finder contact --picks tools/planner/runs/<date>-<label>-contact.json --label L   # C4, WP-B
+python3 -m tools.finder contact --picks failed.json --label L --apply --retry-failed   # re-look-up failures inside the 30-day window (after a broken/unfunded vendor)
 python3 -m tools.finder.persona --replay tools/finder/runs/2026-10-05-deep-linkedin.json \
     tools/finder/runs/2026-10-05-deep-website.json \
     --truth tools/finder/runs/2026-10-05-deep-merged.json                   # offline persona check, --cap-usd 1 by default
