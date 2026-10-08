@@ -1454,7 +1454,25 @@ def test_already_queued_pages() -> None:
     check("an exactly-full page asks once more", fake.entry_queries, [0, 500])
 
 
+def test_bin_never_overwrites_out() -> None:
+    """An unverified identity bins a blank or In ICP account, never one already
+    Out (2026-10-08, rh-45.com: Out - Not PM binned to Unreachable)."""
+    from .bank import AccountRow, identity_values
+    def rec(status):
+        values = {"name": [{"value": "Rhodium Management"}]}
+        if status:
+            values["icp_status"] = [{"option": {"title": status}}]
+        return {"id": {"record_id": "co-1"}, "values": values}
+    row = AccountRow(0, "co-1", "rh-45.com", None, attio_name="Rhodium Management",
+                     name_action="unverified")
+    for status, binned in (("Out - Not PM", False), ("Out - Commercial", False),
+                           (None, True), ("In ICP", True)):
+        values, fixed, _stale = identity_values(row, rec(status))
+        check(f"bin over {status or 'blank'}", values.get("icp_status") == "Unreachable", binned)
+
+
 TESTS = (
+    test_bin_never_overwrites_out,
     test_helpers, test_mapping_coverage, test_normalize_buckets, test_resolver_name_tier,
     test_bench_decision_bank, test_pipeline_dry, test_fresh_bank_account_not_exhausted,
     test_banked_people_are_account_supply,

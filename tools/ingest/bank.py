@@ -205,7 +205,10 @@ def identity_values(acct: AccountRow, record: dict) -> tuple[dict, dict, dict]:
     # like a name, when Attio's name changed after the finder read it.
     if acct.name_action == "unverified":
         old = Attio.value(record, "icp_status")
-        if old != UNREACHABLE:
+        # An Out verdict already keeps the account out of every batch and says
+        # why; binning over it lost that (2026-10-08: rh-45.com, Out - Not PM
+        # as a London firm, binned to Unreachable, later un-binned to In ICP).
+        if old != UNREACHABLE and not (old or "").startswith("Out"):
             if _name_as_read(record, acct.company_domain) == acct.attio_name:
                 values["icp_status"] = UNREACHABLE
                 fixed["binned"] = f"icp_status {old or '-'} -> {UNREACHABLE}"
