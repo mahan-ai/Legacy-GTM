@@ -1,0 +1,427 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-unbin-28",
+ "label": "unbin-28",
+ "started": "2026-10-08T15:10:11Z",
+ "ended": "2026-10-08T15:12:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 28,
+   "passed": 28,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 28,
+   "passed": 28,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:3lliving.com",
+     "reason": "identity:name_fix",
+     "detail": "820 Michigan -> 3L Living"
+    },
+    {
+     "id": "acct:birchstonecapital.com",
+     "reason": "identity:name_fix",
+     "detail": "Corporate Office -> Ashcroft Capital"
+    },
+    {
+     "id": "acct:harrisonpearson.com",
+     "reason": "identity:name_fix",
+     "detail": "Matthew Naderi, Realtor \u00ae | Property Management -> HP Real Estate"
+    },
+    {
+     "id": "acct:availablerentals.bfpminc.com",
+     "reason": "identity:name_fix",
+     "detail": "Pacific View Apartments -> Beach Front Property Management"
+    },
+    {
+     "id": "acct:mmpropmgt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> M & M Property Management Inc."
+    },
+    {
+     "id": "acct:thectgroupllc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> The CT Group"
+    },
+    {
+     "id": "acct:athomehere.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> At Home Real Estate Services"
+    },
+    {
+     "id": "acct:somliving.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> South Oxford Management"
+    },
+    {
+     "id": "acct:acorn-oak.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Acorn & Oak"
+    },
+    {
+     "id": "acct:detpro.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Metro Detroit Property Management"
+    },
+    {
+     "id": "acct:fandfinc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> F&F Properties"
+    },
+    {
+     "id": "acct:heritageproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Heritage Properties"
+    },
+    {
+     "id": "acct:onqpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> On Q Property Management"
+    },
+    {
+     "id": "acct:rh-45.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Rhodium Management"
+    },
+    {
+     "id": "acct:rpmcolo.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> RPM Colorado"
+    },
+    {
+     "id": "acct:fyve.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Intempus Realty, Inc."
+    },
+    {
+     "id": "acct:mnpre.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Mountain-n-Plains"
+    },
+    {
+     "id": "acct:ptmproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Personal Touch Property Management"
+    }
+   ],
+   "seconds": 10.803
+  },
+  {
+   "name": "icp",
+   "arrived": 28,
+   "passed": 28,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:3lliving.com",
+     "reason": "icp:in_icp",
+     "detail": "\"our affordable and stylish apartments are designed to host the experiences of your lifetime.\""
+    },
+    {
+     "id": "acct:robbinspropertyllc.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:reeapartments.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:birchstonecapital.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Fully Integrated Multifamily Investment Firm\""
+    },
+    {
+     "id": "acct:glenuna.com",
+     "reason": "icp:unclear",
+     "detail": "reply was not a JSON object: '{\"verdict\": \"unclear\", \"evidence\": \"[A\\x11EeSDCFu?U_[\"}'"
+    },
+    {
+     "id": "acct:s-h-m.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of multi-family properties\""
+    },
+    {
+     "id": "acct:cjproperties.org",
+     "reason": "icp:in_icp",
+     "detail": "\"Kansas City Property Management Built Around Your Investment\""
+    },
+    {
+     "id": "acct:flrentsource.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage single-family homes including apartments, condos, and duplexes\""
+    },
+    {
+     "id": "acct:harrisonpearson.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We offer a full range of management services for both commercial and residential owners.\""
+    },
+    {
+     "id": "acct:availablerentals.bfpminc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"America's Premier Third Party Property Management Company\""
+    },
+    {
+     "id": "acct:wrcompanies.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:nmresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential, Multi-Family Ownership & Management\""
+    },
+    {
+     "id": "acct:mmproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management for single-family and multifamily homes\""
+    },
+    {
+     "id": "acct:mmpropmgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"primary focus in multi-unit apartment rental properties and community associations.\""
+    },
+    {
+     "id": "acct:thectgroupllc.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:athomehere.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Providing our customers and clients, over 225 years of combined management experience for Homes, Duplexes, and Apartments\""
+    },
+    {
+     "id": "acct:somliving.com",
+     "reason": "icp:in_icp",
+     "detail": "\"portfolio of 48 communities across Texas, Florida and Connecticut with 12,164 apartment units\""
+    },
+    {
+     "id": "acct:acorn-oak.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Today we manage a growing roster of single-family homes and small multi-unit complexes throughout Durham, Raleigh, Chapel Hill and the surrounding cities.\""
+    },
+    {
+     "id": "acct:cottonwoodpropertiesnc.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:detpro.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manage and maintain your property\""
+    },
+    {
+     "id": "acct:fandfinc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"offering apartments in Encinitas, CA\""
+    },
+    {
+     "id": "acct:heritageproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Heritage Properties manages multifamily properties across the United States.\""
+    },
+    {
+     "id": "acct:onqpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"rent collection, leasing, maintenance management\""
+    },
+    {
+     "id": "acct:rh-45.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management company for the world's finest luxury residential and mixed-use developments.\""
+    },
+    {
+     "id": "acct:rpmcolo.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manages rental properties across Northern Colorado\""
+    },
+    {
+     "id": "acct:fyve.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Top Rated Property Management Company\""
+    },
+    {
+     "id": "acct:mnpre.com",
+     "reason": "icp:in_icp",
+     "detail": "\"successfully manages residential and commercial real estate.\""
+    },
+    {
+     "id": "acct:ptmproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"premier residential lease firm\""
+    }
+   ],
+   "seconds": 80.124
+  }
+ ],
+ "cost": {
+  "total_usd": 0.004964,
+  "llm_usd": 0.004964,
+  "accounts": 28
+ },
+ "timings": {
+  "total_seconds": 90.927,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 10.803,
+   "icp": 80.124
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-unbin-28-identity.csv",
+  "identity": {
+   "name_actions": {
+    "write": 18,
+    "keep": 10
+   },
+   "linkedin_actions": {
+    "keep": 28
+   },
+   "name_changes": [
+    {
+     "domain": "3lliving.com",
+     "old": "820 Michigan",
+     "new": "3L Living",
+     "source": "title"
+    },
+    {
+     "domain": "birchstonecapital.com",
+     "old": "Corporate Office",
+     "new": "Ashcroft Capital",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "harrisonpearson.com",
+     "old": "Matthew Naderi, Realtor \u00ae | Property Management",
+     "new": "HP Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "availablerentals.bfpminc.com",
+     "old": "Pacific View Apartments",
+     "new": "Beach Front Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "mmpropmgt.com",
+     "old": null,
+     "new": "M & M Property Management Inc.",
+     "source": "title"
+    },
+    {
+     "domain": "thectgroupllc.com",
+     "old": null,
+     "new": "The CT Group",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "athomehere.com",
+     "old": null,
+     "new": "At Home Real Estate Services",
+     "source": "title"
+    },
+    {
+     "domain": "somliving.com",
+     "old": null,
+     "new": "South Oxford Management",
+     "source": "title"
+    },
+    {
+     "domain": "acorn-oak.com",
+     "old": null,
+     "new": "Acorn & Oak",
+     "source": "title"
+    },
+    {
+     "domain": "detpro.com",
+     "old": null,
+     "new": "Metro Detroit Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "fandfinc.com",
+     "old": null,
+     "new": "F&F Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "heritageproperties.com",
+     "old": null,
+     "new": "Heritage Properties",
+     "source": "title"
+    },
+    {
+     "domain": "onqpm.com",
+     "old": null,
+     "new": "On Q Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "rh-45.com",
+     "old": null,
+     "new": "Rhodium Management",
+     "source": "title"
+    },
+    {
+     "domain": "rpmcolo.com",
+     "old": null,
+     "new": "RPM Colorado",
+     "source": "title"
+    },
+    {
+     "domain": "fyve.com",
+     "old": null,
+     "new": "Intempus Realty, Inc.",
+     "source": "title"
+    },
+    {
+     "domain": "mnpre.com",
+     "old": null,
+     "new": "Mountain-n-Plains",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "ptmproperties.com",
+     "old": null,
+     "new": "Personal Touch Property Management",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site_name": 8,
+    "linkedin": 4,
+    "site_name+linkedin": 10,
+    "site": 2,
+    "attio_name": 4
+   },
+   "linkedin_changes": []
+  },
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 26,
+   "verdicts": {
+    "in_icp": 22,
+    "unclear": 4
+   },
+   "not_asked": {
+    "no text": 2
+   },
+   "out": [],
+   "usd": 0.004964,
+   "cap_usd": 0.5
+  }
+ }
+}

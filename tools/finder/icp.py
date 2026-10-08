@@ -17,7 +17,8 @@ costs about $0.0002 an account.
 Rules (Luka, 2026-10-08): HOA / community-association, vacation-rental and
 commercial-only firms are out; long-term residential rentals (single-family
 or multifamily, third-party managers and owner-operators) are in. A firm
-that does both is in. Fail closed: a reply outside the closed set, an out
+that does both is in. Public housing authorities, nonprofit housing
+agencies and senior-living providers are out_not_pm (Luka, 2026-10-08). Fail closed: a reply outside the closed set, an out
 verdict without a quote that is on the page, a failed call, all read
 `unclear` or blank, never out. Nothing here writes anywhere: the verdict
 leaves through the identity CSV and `tools.ingest.run identity --apply`
@@ -57,7 +58,8 @@ SYSTEM = (
     'VRBO hosting).\n'
     'out_not_pm: it does not manage rental property at all (for example a brokerage that only '
     'sells homes, a builder, a lender, a vendor or software company, a law firm, a directory, a '
-    'parked or for-sale domain).\n'
+    'parked or for-sale domain), or it is a public housing authority, a nonprofit housing '
+    'agency or a senior-living provider, even if it leases homes.\n'
     'unclear: the page does not say enough to decide.\n\n'
     'Choose an out_ verdict only when the page clearly shows that is the whole business. If you '
     'are not sure, answer unclear. The evidence must be copied exactly from the page text.'
