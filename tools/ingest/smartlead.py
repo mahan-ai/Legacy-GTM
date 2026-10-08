@@ -124,7 +124,8 @@ PROMOTED_FIELDS = {"website": ("website", "company_domain", "domain"),
 
 SETTINGS_FIELDS = frozenset({"name", "send_as_plain_text", "track_settings",
     "stop_lead_settings", "unsubscribe_text", "add_unsubscribe_tag",
-    "enable_ai_esp_matching", "follow_up_percentage", "client_id"})
+    "enable_ai_esp_matching", "follow_up_percentage", "client_id",
+    "out_of_office_detection_settings"})
 SCHEDULE_FIELDS = frozenset({"timezone", "days_of_the_week", "start_hour", "end_hour",
     "min_time_btw_emails", "max_new_leads_per_day", "schedule_start_time"})
 POOL_FIELDS = frozenset({"email_account_ids", "email_list", "senders"})
@@ -541,6 +542,12 @@ def _write_verified(desired, actual) -> bool:
     a string-cast comparison so an int sent and a numeric string read back
     (or a bool sent and a 0/1 read back) still counts as verified without
     ever treating two merely-truthy-but-different values as a match."""
+    if isinstance(desired, dict):
+        # A nested settings object (`out_of_office_detection_settings`):
+        # every key we sent must read back; keys we never sent (Smartlead's
+        # own `reactivateOOOwithDelay: null`) don't count against it.
+        return isinstance(actual, dict) and all(
+            _write_verified(v, actual.get(k)) for k, v in desired.items())
     if isinstance(desired, (list, tuple)) or isinstance(actual, (list, tuple)):
         return {str(v) for v in (desired or [])} == {str(v) for v in (actual or [])}
     if desired == actual:

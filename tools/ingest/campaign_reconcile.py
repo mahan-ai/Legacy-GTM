@@ -1363,6 +1363,12 @@ def build_smartlead_config(spec: copy_doc.CampaignSpec, *,
             # config["settings"].items()`) both pick it up with no further
             # code change. `--apply` was never run for this change.
             "enable_ai_esp_matching": True,
+            # Luka, 2026-10-08: an out-of-office reply must not end the
+            # sequence for good. Smartlead's AI reads the return date and
+            # restarts the lead then (`autoReactivateOOO`; it cannot be on
+            # together with `autoCategorizeOOO`, a live 400 said so).
+            "out_of_office_detection_settings": {
+                "ignoreOOOasReply": False, "autoCategorizeOOO": False, "autoReactivateOOO": True},
         },
         "schedule": {
             "timezone": spec.timezone,
@@ -3049,11 +3055,14 @@ def selftest() -> bool:
           [s.delay_after_days for s in cfg["steps"]], list(clean_spec.delays))
     check("no senders key", "senders" in cfg, False)
     check("no status key", "status" in cfg, False)
-    check("settings forces plain text, the confirmed tracking spelling, and ESP matching on "
-          "(adopted mailbox-fleet plan)",
+    check("settings forces plain text, the confirmed tracking spelling, ESP matching on "
+          "(adopted mailbox-fleet plan) and the out-of-office auto-restart (2026-10-08)",
           cfg["settings"], {"send_as_plain_text": True,
                             "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"],
-                            "enable_ai_esp_matching": True})
+                            "enable_ai_esp_matching": True,
+                            "out_of_office_detection_settings": {
+                                "ignoreOOOasReply": False, "autoCategorizeOOO": False,
+                                "autoReactivateOOO": True}})
     check("schedule carries the doc's window plus the resolved Monday-Friday "
           "days_of_the_week (§7 Q5 resolved 2026-09-16, the incident fix)",
           cfg["schedule"], {"timezone": clean_spec.timezone,
