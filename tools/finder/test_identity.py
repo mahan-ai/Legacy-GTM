@@ -965,13 +965,134 @@ def test_retry_in_find() -> None:
               [(s['id'], s['reason'], s['detail']) for s in ident['stopped']],
               [('acct:irtliving.com', 'identity:homepage_unread',
                 "homepage not read (403); attio name shares no word with 'irtliving'; "
-                "searched again later, not binned")])
+                "searched again later, not binned (try 1 of 3)")])
         check('retry: no pulls', clients['apify'].calls, [])
         _hdr, rows = _rows(report['report']['accounts_csv'])
         check('retry: not in the accounts CSV (never binned, never stamped searched)', rows, [])
         check('retry: listed in the report, not under binned',
               ([r['domain'] for r in report['report']['identity']['retry']],
                report['report']['identity']['binned']), (['irtliving.com'], []))
+
+
+def _unread_clients():
+    """irtliving.com with its homepage answering 403 and no Attio LinkedIn
+    page: nothing confirms it, so the identity station says retry."""
+    clients, _fetched, _exa = _clients()
+    pages = {**PAGES, 'https://irtliving.com/': {'status': 403, 'url': 'https://irtliving.com/',
+                                                 'html': ''}}
+    clients['fetch'] = find_fixtures._fetcher(pages)
+    record = json.loads(json.dumps(RECORDS['irtliving.com']))
+    record['values']['linkedin'] = []
+    clients['attio'] = find_fixtures.FixtureFindAttio([record])
+    return clients
+
+
+def _prior_report(directory: str, name: str, started: str, domains: list[str], *,
+                  tool: str = 'finder', fixtures: str | None = None) -> None:
+    """An earlier run report as `report_mod.write_report` lays it out, with
+    only what `find.unread_history` reads."""
+    body = {'identity': {'retry': [{'domain': d, 'detail': 'homepage not read (403)'}
+                                   for d in domains]}}
+    if fixtures:
+        body['fixtures'] = fixtures
+    with open(os.path.join(directory, name), 'w') as f:
+        json.dump({'tool': tool, 'started': started, 'report': body}, f)
+
+
+def test_unread_history() -> None:
+    """The days a homepage was not read, from earlier finder reports: one
+    per day however many runs, never a replay, never another tool's file."""
+    with tempfile.TemporaryDirectory() as tmp:
+        _prior_report(tmp, 'a.json', '2026-01-01T09:00:00Z', ['irtliving.com', 'x.com'])
+        _prior_report(tmp, 'b.json', '2026-01-01T15:00:00Z', ['irtliving.com'])   # same day
+        _prior_report(tmp, 'c.json', '2026-01-02T09:00:00Z', ['www.IRTliving.com'])
+        _prior_report(tmp, 'd.json', '2026-01-03T09:00:00Z', ['irtliving.com'],
+                      fixtures='tools/finder/fixtures/find')                     # a replay
+        _prior_report(tmp, 'e.json', '2026-01-04T09:00:00Z', ['irtliving.com'], tool='ingest')
+        with open(os.path.join(tmp, 'f.json'), 'w') as f:
+            f.write('{"retry": not json')
+        with open(os.path.join(tmp, 'g-people.csv'), 'w') as f:
+            f.write('"retry"\n')
+        check('history: days per domain, replays and other tools left out',
+              find_mod.unread_history(tmp),
+              {'irtliving.com': {'2026-01-01', '2026-01-02'}, 'x.com': {'2026-01-01'}})
+        check('history: an empty or missing directory is no history',
+              find_mod.unread_history(os.path.join(tmp, 'nope')), {})
+
+
+def test_retry_cap_in_find() -> None:
+    """Luka's default, at most 3 tries (2026-10-08): the second day a
+    homepage is not read it is still retry; on the third it is binned like
+    an unverified account (in the accounts CSV with people_found blank and
+    name_action unverified, so the ingest stamp writes Unreachable), with
+    its own reason. A replay's days and a second run on one day never
+    count."""
+    from ..ingest import bank as bank_mod
+    with tempfile.TemporaryDirectory() as tmp:
+        _prior_report(tmp, 'p1.json', '2026-01-01T09:00:00Z', ['irtliving.com'])
+        _prior_report(tmp, 'p1b.json', '2026-01-01T17:00:00Z', ['irtliving.com'])
+        _prior_report(tmp, 'px.json', '2026-01-02T09:00:00Z', ['irtliving.com'],
+                      fixtures='tools/finder/fixtures/identity')
+        clients = _unread_clients()
+        (code, report), _out, _err = _quiet(find_mod.find_batch, account_domain='irtliving.com',
+                                            label='cap2', runs_directory=tmp, clients=clients)
+        ident = _stage(report, 'identity')
+        check('cap: day 2 is still retry, try 2 of 3',
+              (code, [(s['reason'], s['detail'][-12:]) for s in ident['stopped']]),
+              (0, [('identity:homepage_unread', '(try 2 of 3)')]))
+        check('cap: the report marks a real run as no replay', report['report']['fixtures'], None)
+
+        _prior_report(tmp, 'p2.json', '2026-01-03T09:00:00Z', ['irtliving.com'])
+        clients = _unread_clients()
+        (code, report), _out, _err = _quiet(find_mod.find_batch, account_domain='irtliving.com',
+                                            label='cap3', runs_directory=tmp, clients=clients)
+        check('cap: exits 0, balanced', (code, report.get('balanced')), (0, True))
+        ident = _stage(report, 'identity')
+        today = report['started'][:10]
+        check('cap: day 3 is binned with its own reason, the days named',
+              [(s['id'], s['reason'], s['detail']) for s in ident['stopped']],
+              [('acct:irtliving.com', 'identity:homepage_unread_cap',
+                "homepage not read (403); attio name shares no word with 'irtliving'; "
+                f"not read on 3 days (2026-01-01, 2026-01-03, {today}): binned")])
+        check('cap: no pulls', clients['apify'].calls, [])
+        _hdr, rows = _rows(report['report']['accounts_csv'])
+        check('cap: in the accounts CSV as a binned row',
+              [(r['company_domain'], r['people_found'], r['name_action']) for r in rows],
+              [('irtliving.com', '', 'unverified')])
+        block = report['report']['identity']
+        check('cap: listed under binned, not under retry',
+              ([b['domain'] for b in block['binned']], block['retry']), (['irtliving.com'], []))
+        # The existing stamp path bins it, never over an Out verdict (e72f735).
+        row = bank_mod.read_accounts_file(report['report']['accounts_csv'])[0]
+        attio_name = RECORDS['irtliving.com']['values']['name'][0]['value']
+        for status, binned in ((None, True), ('In ICP', True), ('Out - Commercial', False)):
+            record = {'id': {'record_id': row.record_id},
+                      'values': {'name': [{'value': attio_name}]}}
+            if status:
+                record['values']['icp_status'] = [{'option': {'title': status}}]
+            values, _fixed, _stale = bank_mod.identity_values(row, record)
+            check(f'cap: the stamp bins over {status or "blank"}: {binned}',
+                  values.get('icp_status') == 'Unreachable', binned)
+
+
+def test_retry_cap_in_identity_command() -> None:
+    """The pre-check counts the same days and bins on the third: its CSV
+    row is unverified, so `tools.ingest.run identity --apply` bins it."""
+    with tempfile.TemporaryDirectory() as tmp:
+        _prior_report(tmp, 'p1.json', '2026-01-01T09:00:00Z', ['irtliving.com'])
+        _prior_report(tmp, 'p2.json', '2026-01-02T09:00:00Z', ['irtliving.com'])
+        clients = _unread_clients()
+        (code, report), _out, _err = _quiet(find_mod.identity_batch, account_domain='irtliving.com',
+                                            label='capid', runs_directory=tmp, clients=clients,
+                                            icp=False)
+        check('cap (identity): exits 0', code, 0)
+        check('cap (identity): stops identity:homepage_unread_cap',
+              [s['reason'] for s in _stage(report, 'identity')['stopped']],
+              ['identity:homepage_unread_cap'])
+        _hdr, rows = _rows(report['report']['identity_csv'])
+        check('cap (identity): the CSV row is unverified',
+              [(r['company_domain'], r['name_action']) for r in rows],
+              [('irtliving.com', 'unverified')])
 
 
 # ------------------------------------------------------------ the ICP pre-check
@@ -1100,7 +1221,8 @@ TESTS = (
     test_real_name_cases, test_verification, test_candidates, test_review_cases, test_linkedin_rules,
     test_repair_unit, test_label_account_text, test_find_batch, test_no_budget_no_repair_search,
     test_identity_command, test_binned_batch_cases, test_spelled_rules, test_page_rules,
-    test_candidates_2026_10_08, test_retry_in_find, test_icp_unit, test_identity_command_icp,
+    test_candidates_2026_10_08, test_retry_in_find, test_unread_history, test_retry_cap_in_find,
+    test_retry_cap_in_identity_command, test_icp_unit, test_identity_command_icp,
 )
 
 

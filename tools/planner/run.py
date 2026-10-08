@@ -253,19 +253,22 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
             say(f'facts: {facts_index.summary}')
         persona_fn, persona_module = fill.load_persona_fn()
         rank_fn, rank_module = fill.load_rank_fn()
+        # People whose email lookup failed are account supply only while
+        # LinkedIn can take them (2026-10-08); off, the email-only bank.
+        linkedin_supply = accounts_mod.linkedin_on(rows, remaining)
 
         if cohort_ids is not None:
             say(f'node 2/3: picking the {len(cohort_ids)}-account cohort ({cohort_path})')
             picked, refill_candidates = accounts_mod.pick_cohort(
                 attio, cohort_ids, today=today, stage=accounts_stage, rows=rows,
-                persona_fn=persona_fn)
+                persona_fn=persona_fn, linkedin=linkedin_supply)
             size_split = accounts_mod.size_split(picked, None)
         else:
             say(f'node 2/3: picking up to {accounts} accounts, {share_51_250}% 51-250 '
                 f'({share_source})')
             picked, refill_candidates = accounts_mod.pick_accounts(
                 attio, accounts, today=today, stage=accounts_stage, rows=rows,
-                persona_fn=persona_fn, share_51_250=share_51_250)
+                persona_fn=persona_fn, share_51_250=share_51_250, linkedin=linkedin_supply)
             size_split = accounts_mod.size_split(
                 picked, accounts_mod.size_targets(accounts, share_51_250))
             size_split.update(share_51_250=share_51_250, share_source=share_source)

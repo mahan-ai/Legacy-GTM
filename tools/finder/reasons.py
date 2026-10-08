@@ -265,7 +265,16 @@ FIND_REASONS: dict[str, frozenset[str]] = {
     # account. An unread page is no evidence against a firm, so it is never
     # binned: no pulls, no spend, left out of the accounts CSV (not marked
     # searched), so the planner sends it to find again in a later batch.
-    'identity': frozenset({'identity:unverified', 'identity:homepage_unread'}),
+    #
+    # identity:homepage_unread_cap (2026-10-08): the same, on the third
+    # day the homepage could not be read (`identity.UNREAD_TRIES`, Luka's
+    # default of 3; earlier days come from the `identity.retry` lists of
+    # the finder's run reports). Binned like `identity:unverified` (the
+    # accounts CSV row has name_action unverified, so the ingest stamp
+    # writes icp_status Unreachable, never over an Out verdict); the reason
+    # says why it was binned. detail counts the days.
+    'identity': frozenset({'identity:unverified', 'identity:homepage_unread',
+                           'identity:homepage_unread_cap'}),
     'linkedin': frozenset({
         # the Attio company has no LinkedIn page, so no pull can run.
         'linkedin:no_company_linkedin',

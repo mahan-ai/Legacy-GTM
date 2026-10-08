@@ -139,7 +139,7 @@ python3 -m tools.finder.test_presence                                       # th
 | # | Station | Module | Ledger unit | What happens |
 |---|---|---|---|---|
 | 1 | `account` | `accounts.py` | `acct:<domain>` | read the accounts file (`.txt` one account a line, `.csv` with a `company_domain` or `domain` column, or the planner's `.json` with `refill_accounts` / `accounts`) or `--account`; dedupe it; resolve each Attio company by domain and read the people Attio already holds there (`load_bank`, read only). A company with no LinkedIn page is still searched: its website can name people. If the banked-people read fails, every account stops `account:bank_read_failed` before any spend |
-| 2 | `identity` | `identity.py`, `find._identity_station` | `acct:<domain>` | fetch the homepage once (`teampage.fetch_home`, the website station reuses it); read the firm's own name (`og:site_name`, JSON-LD organisation `name`, `<title>` segments) and its company LinkedIn links; decide `name_action` (`write` / `keep` / `unverified` / `retry`, rules in the gotchas) and the page the pulls use (Attio's; the homepage's only when Attio has none). `unverified` stops `identity:unverified` (binned); `retry` (homepage not read, nothing else confirms it) stops `identity:homepage_unread` (not binned, not marked searched); the rest pass, flags say what would be corrected |
+| 2 | `identity` | `identity.py`, `find._identity_station` | `acct:<domain>` | fetch the homepage once (`teampage.fetch_home`, the website station reuses it); read the firm's own name (`og:site_name`, JSON-LD organisation `name`, `<title>` segments) and its company LinkedIn links; decide `name_action` (`write` / `keep` / `unverified` / `retry`, rules in the gotchas) and the page the pulls use (Attio's; the homepage's only when Attio has none). `unverified` stops `identity:unverified` (binned); `retry` (homepage not read, nothing else confirms it) stops `identity:homepage_unread` (not binned, not marked searched) on its first two days, and `identity:homepage_unread_cap` (binned) on the third (`identity.UNREAD_TRIES`, days counted from earlier run reports); the rest pass, flags say what would be corrected |
 | 3 | `linkedin` | `pulls.py`, `find._repair_step` | `pull:<domain>:<E\|L\|O\|X>`, four per account; a repair's second set `...:<key>:r` | one Apify run per company per pull, filters from `config.json` `persona_pulls`, all launched at once (`max_concurrent` 50); each pull passes or stops once; its people become records, read from each profile's current position at the account (no current position -> `label:not_current` later); a profile two pulls return is one record. When all four answer `linkedin:empty` (or all stop `linkedin:no_company_linkedin`), one repair: the homepage's one company link, else one Exa company search; a different page -> the four pulls once more on it, and their status is the account's for `result`. Never a second repair |
 | 4 | `website` | `teampage.py` | `site:<domain>` | the identity station's homepage plus the usual team paths on the final host; keep pages with people words; one Exa site search when none qualify (for the site's own name when the identity station is fixing the Attio name); one cheap-model extraction call per account |
 | 5 | `extract` | `teampage.py` | `xr:<domain>:<i>`, one per extracted row | keep a row only when its name and title are written verbatim in the page text, and the title sits within 150 characters of the name with no other extracted name in between (a grid shifted by one is stopped `extract:title_not_near_name`) |
@@ -158,7 +158,7 @@ spine of this path.
 | Stage | Stop reasons | Flags (never affect balance) |
 |---|---|---|
 | `account` | `account:no_domain` · `account:not_in_attio` · `account:bank_read_failed` | `account:duplicate_in_file` · `account:record_id_mismatch` |
-| `identity` | `identity:unverified` (binned: no pulls, no spend; Luka 2026-10-05 "just bin them") · `identity:homepage_unread` (2026-10-08: no pulls, never binned, left out of the accounts CSV so it is searched again) | `identity:name_fix` (old -> new) · `identity:linkedin_from_homepage` |
+| `identity` | `identity:unverified` (binned: no pulls, no spend; Luka 2026-10-05 "just bin them") · `identity:homepage_unread` (2026-10-08: no pulls, not binned, left out of the accounts CSV so it is searched again; detail ends `(try N of 3)`) · `identity:homepage_unread_cap` (the third day the homepage was not read: binned like `unverified`, detail names the days) | `identity:name_fix` (old -> new) · `identity:linkedin_from_homepage` |
 | `icp` (the `identity` command only; `reasons.ICP_REASONS` / `ICP_FLAGS`, kept out of `FIND_STAGES`) | `icp:out_commercial` · `icp:out_hoa` · `icp:out_str` · `icp:out_not_pm` (detail = the page phrase quoted) | `icp:in_icp` · `icp:unclear` · `icp:status_set` · `icp:no_text` · `icp:not_checked` |
 | `linkedin` | `linkedin:no_company_linkedin` · `linkedin:budget_exceeded` · `linkedin:actor_failed` · `linkedin:empty` | `linkedin:capped` · `linkedin:duplicate_profile` · `linkedin:repaired` (old -> new) · `linkedin:repair_none`, both on the account's `pull:<domain>:E` row |
 | `website` | `website:model_unavailable` · `website:exa_failed` · `website:budget_exceeded` · `website:no_team_page` · `website:model_error` · `website:no_people` | `website:redirected` · `website:fetch_errors` · `website:exa_used` · `website:truncated` |
@@ -328,7 +328,7 @@ yet, the orchestrator's call):
    three rounds) until a round drops nothing.
 5. Pin the cohort from the last p1 minus any `retry` row (homepage not
    read: nothing was written for it, so the planner keeps picking it until
-   its homepage answers). On a dry run nothing persists, so the pin is the
+   its homepage answers, or until its third day unread bins it). On a dry run nothing persists, so the pin is the
    p1 picks minus every out, unverified and retry row, and the batch may be
    under 25.
 
@@ -497,9 +497,20 @@ larger). A pull that returns more people than expected still completes, so
   `identity:homepage_unread` with no pulls, is listed in the report's
   `identity.retry`, and is left out of the accounts CSV, so ingest neither
   bins it nor stamps it searched and the planner sends it to find again in
-  a later batch (the same mechanism as `result:source_failed`). Open: a
-  site that never answers comes back every batch (free, one slot); nothing
-  caps the retries yet.
+  a later batch (the same mechanism as `result:source_failed`).
+- **At most 3 tries, then binned** (Luka's default, 2026-10-08;
+  `identity.UNREAD_TRIES`). A try is a DAY with a failed read, not a run:
+  the pre-check rounds and a find on one day count once, so one bad
+  afternoon never bins a real firm. The days come from the run history,
+  `find.unread_history(<runs dir>)`: the `identity.retry` lists of every
+  earlier finder report (find and identity both write one), a replay
+  (`report.fixtures` set, `--fixtures`) never counting. No Attio field
+  holds the count, and none was created. On the third day the account
+  stops `identity:homepage_unread_cap` and goes to the CSV as an
+  `unverified` row (people_found blank), so the existing ingest path bins
+  it: `icp_status = Unreachable`, never over an Out verdict (e72f735), and
+  the planner stops it `accounts:unreachable`. Before that the detail ends
+  `(try 1 of 3)` / `(try 2 of 3)`.
 - **Title segments** (2026-10-08): " / ", a hyphen with a space on one side
   ("Homepage -NM Residential") and a capital I used as a bar ("... Company
   I Intempus Realty, Inc.") also split a title. A service phrase keeps

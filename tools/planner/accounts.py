@@ -208,18 +208,33 @@ def _has_routable_row(sub_niches: tuple[str, ...],
                for row in rows if row.status != models.STATUS_ARCHIVED)
 
 
+def linkedin_on(rows: list[models.CampaignRow] | None, remaining: dict | None) -> bool:
+    """LinkedIn can take people today: a Live or Planning LinkedIn row on
+    the tab and the day's `LinkedIn total` remaining above 0 (the number
+    fill gives LinkedIn). Off, account picking counts the email-only bank,
+    byte for byte as before 2026-10-08."""
+    if int((remaining or {}).get(models.LINKEDIN, 0) or 0) <= 0:
+        return False
+    return any(r.channel == models.LINKEDIN
+               and r.status in (models.STATUS_LIVE, models.STATUS_PLANNING)
+               for r in rows or ())
+
+
 def _assess(company: dict, people: list[dict], enrollments: list[dict], *, today: date,
-            persona_fn) -> tuple[object, list, bool]:
+            persona_fn, linkedin: bool = False) -> tuple[object, list, bool]:
     """(view, bank candidates, never_searched). Banked people carry no email
     by design, so the account state machine alone would read every bank-only
     account Exhausted; the bank (or a search that has not run yet) counts as
-    incoming emailable, the hook `account_view` already has for refills."""
+    incoming emailable, the hook `account_view` already has for refills.
+    With `linkedin` (`linkedin_on`) the bank also holds the L4/L3 people
+    with a LinkedIn URL whose email lookup failed (`fill.linkedin_supply`),
+    so an account whose people only LinkedIn can take is not Exhausted."""
     view = account_state.account_view(company, people, enrollments, today=today)
     never_searched = not Attio.value(company, 'people_found_at')
     cands: list = []
     if view.state in ('Available', 'Exhausted'):
         cands = fill.bank_candidates(people, enrollments, view, today=today,
-                                     persona_fn=persona_fn)
+                                     persona_fn=persona_fn, linkedin=linkedin)
         if view.state == 'Exhausted' and (cands or never_searched):
             incoming = len(cands) + (1 if never_searched else 0)
             view = account_state.account_view(company, people, enrollments, today=today,
@@ -370,7 +385,7 @@ def size_split(picked: list[AccountPick], targets: dict[str, int] | None) -> dic
 
 def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
                   rows: list[models.CampaignRow] | None = None, persona_fn=None,
-                  share_51_250: int = models.DEFAULT_SHARE_51_250
+                  share_51_250: int = models.DEFAULT_SHARE_51_250, linkedin: bool = False
                   ) -> tuple[list[AccountPick], list[dict]]:
     """(picked, refill_candidates). Node 2 + node 3.
 
@@ -403,6 +418,8 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
     `accounts:over_batch` (detail: the account's size), and the picked keep
     rank order. Picked accounts never searched flag
     `accounts:refill_needed` and are listed in `refill_candidates`.
+    `linkedin` (`linkedin_on`) lets the bank count people only LinkedIn can
+    take (`_assess`).
     """
     if universe is None:
         universe = load_universe(attio)
@@ -416,7 +433,7 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
         people = people_by_company.get(rid, [])
         enrollments = enrollments_by_company.get(rid, [])
         view, cands, never_searched = _assess(company, people, enrollments, today=today,
-                                              persona_fn=persona_fn)
+                                              persona_fn=persona_fn, linkedin=linkedin)
         stop, detail = _gate(company, view, rows)
         if stop:
             stage.stop(rid, stop, detail)
@@ -448,8 +465,8 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
 
 
 def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=None,
-                rows: list[models.CampaignRow] | None = None, persona_fn=None
-                ) -> tuple[list[AccountPick], list[dict]]:
+                rows: list[models.CampaignRow] | None = None, persona_fn=None,
+                linkedin: bool = False) -> tuple[list[AccountPick], list[dict]]:
     """(picked, refill_candidates) — the `--cohort PATH` variant of node 2
     (Luka, 2026-09-15: "I only care about the 25 accounts"). It arrives ONLY
     `cohort_ids`, in file order, because the cohort IS the batch.
@@ -479,7 +496,7 @@ def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=No
         people = people_by_company.get(rid, [])
         enrollments = enrollments_by_company.get(rid, [])
         view, cands, never_searched = _assess(company, people, enrollments, today=today,
-                                              persona_fn=persona_fn)
+                                              persona_fn=persona_fn, linkedin=linkedin)
         stop, detail = _gate(company, view, rows)
         if stop:
             stage.stop(rid, stop, detail)

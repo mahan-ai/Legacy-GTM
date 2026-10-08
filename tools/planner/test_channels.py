@@ -23,13 +23,16 @@ from tools.ingest.attio import Attio
 from tools.ingest.ledger import Ledger, LedgerError
 
 from . import __main__ as cli
+from . import accounts as accounts_mod
 from . import allocate, facts as facts_mod, reasons, research, route, run, sheet
 from .fill import fill
 from .models import (
-    LINKEDIN, LINKEDIN_ACCOUNT_CAP, PRESENCE_FACT, STATUS_LIVE, AccountPick, Fact, PersonPick,
+    LINKEDIN, LINKEDIN_ACCOUNT_CAP, PRESENCE_FACT, STATUS_ARCHIVED, STATUS_LIVE, STATUS_PLANNING,
+    AccountPick, Fact, PersonPick,
 )
 from .test_accounts_fill import (
-    PRIORITY, TODAY, _account, _company, _enrollment, _person, _row, fake_persona_fn, live_rows,
+    PRIORITY, TODAY, _account, _company, _enrollment, _grouped, _person, _row, fake_persona_fn,
+    live_rows,
 )
 
 FAILURES: list[str] = []
@@ -329,6 +332,95 @@ def test_lookup_failed_still_goes_to_linkedin() -> None:
                 facts=strong)[1].allocation['channel_split']['lookup_failed_capable'], 1)
 
 
+# ------------------------- a failed lookup is account supply for LinkedIn
+
+
+def _lookup_failed_universe():
+    """Three searched accounts whose only person had an email lookup fail on
+    2026-09-28 (inside 30 days of TODAY): an L4 with a LinkedIn URL, an L2
+    with one, an L4 without one."""
+    companies = [_company('acct-li', 'li.example.com'), _company('acct-l2', 'l2.example.com'),
+                 _company('acct-nourl', 'nourl.example.com')]
+    people = [_ceo('li-ceo', 'acct-li', checked_at='2026-09-28'),
+              _person('l2-lm', 'acct-l2', persona='Leasing manager', level='L2', role='Leasing',
+                      linkedin=f'{URL}l2-lm', checked_at='2026-09-28'),
+              _ceo('nourl-ceo', 'acct-nourl', linkedin=False, checked_at='2026-09-28')]
+    return _grouped(companies, people, [])
+
+
+def _pick_accounts(linkedin=None):
+    stage = Ledger('t', reasons.REASONS, reasons.FLAGS).stage('accounts')
+    kwargs = {} if linkedin is None else {'linkedin': linkedin}
+    picked, refill = accounts_mod.pick_accounts(
+        None, 25, today=TODAY, stage=stage, universe=_lookup_failed_universe(),
+        rows=live_rows() + li_rows(), persona_fn=fake_persona_fn, **kwargs)
+    stage.balance()
+    return ([(p.record_id, p.bank_candidates, p.levels_with_candidates, p.view.state)
+             for p in picked], [(x.id, x.reason, x.detail) for x in stage._stopped], refill)
+
+
+def test_linkedin_on() -> None:
+    """LinkedIn is on when a Live or Planning LinkedIn row is on the tab
+    and the day's LinkedIn total remaining is above 0."""
+    planning = [dataclasses.replace(r, status=STATUS_PLANNING) for r in li_rows()]
+    archived = [dataclasses.replace(r, status=STATUS_ARCHIVED) for r in li_rows()]
+    for label, rows, remaining, want in (
+            ('Live LinkedIn rows, total 1', live_rows() + li_rows(), {'Email': 5, LINKEDIN: 1}, True),
+            ('Planning LinkedIn rows, total 1', live_rows() + planning, {LINKEDIN: 1}, True),
+            ('LinkedIn total 0', live_rows() + li_rows(), {'Email': 5, LINKEDIN: 0}, False),
+            ('no LinkedIn total', live_rows() + li_rows(), {'Email': 5}, False),
+            ('only Archived LinkedIn rows', live_rows() + archived, {LINKEDIN: 1}, False),
+            ('no LinkedIn row', live_rows(), {LINKEDIN: 1}, False),
+            ('no rows', None, {LINKEDIN: 1}, False)):
+        check(f'linkedin_on: {label}', accounts_mod.linkedin_on(rows, remaining), want)
+
+
+def test_lookup_failed_is_supply_only_for_linkedin() -> None:
+    """Off: an account whose people all had a failed lookup reads Exhausted
+    and is never picked, exactly as before. On: an L4/L3 with a LinkedIn
+    URL and a failed lookup is bank, so the account is picked (fill then
+    lists them for the presence read); an L2, or no URL, is still not."""
+    off = _pick_accounts()
+    check('off: the default call is the email-only call', _pick_accounts(linkedin=False), off)
+    check('off: every account Exhausted, nothing picked', (off[0], [x[:2] for x in off[1]]),
+          ([], [('acct-li', 'accounts:not_available'), ('acct-l2', 'accounts:not_available'),
+                ('acct-nourl', 'accounts:not_available')]))
+    check('off: the stop names the state', off[1][0][2], 'Exhausted')
+    picked, stops, refill = _pick_accounts(linkedin=True)
+    check('on: the L4 with a URL makes its account Available and picked',
+          picked, [('acct-li', 1, ('L4',), 'Available')])
+    check('on: an L2, or an L4 with no URL, is still no supply',
+          [x[:3] for x in stops], [('acct-l2', 'accounts:not_available', 'Exhausted'),
+                                   ('acct-nourl', 'accounts:not_available', 'Exhausted')])
+    check('on: a searched account is never a refill', refill, [])
+    account = _account('acct-li', [_ceo('li-ceo', 'acct-li', checked_at='2026-09-28')])
+    stage, result = _fill([account], rows=live_rows() + li_rows(),
+                          remaining={'Email': 440, LINKEDIN: 1})
+    check('on: fill lists the picked person for the presence read, email stays closed',
+          (_where(stage, result), [e['record_id'] for e in result.presence_needed]),
+          ({'li-ceo': 'fill:lookup_failed'}, ['li-ceo']))
+
+
+def test_plan_passes_linkedin_on() -> None:
+    """`run.plan` hands account picking `linkedin_on(rows, remaining)`:
+    on with a Live LinkedIn row and a LinkedIn total, off at total 0."""
+    seen: list = []
+    original = accounts_mod.pick_accounts
+
+    def spy(*args, **kwargs):
+        seen.append(kwargs.get('linkedin'))
+        return original(*args, **kwargs)
+
+    run.accounts_mod.pick_accounts = spy
+    try:
+        for total in ('1', '0'):
+            with tempfile.TemporaryDirectory() as tmp:
+                _plan_with_linkedin(tmp, li_total=total)
+    finally:
+        run.accounts_mod.pick_accounts = original
+    check('plan: LinkedIn total 1 -> on, 0 -> off', seen, [True, False])
+
+
 # ------------------------------------------------------ 10: exclusivity
 
 
@@ -373,14 +465,14 @@ def test_one_channel_at_a_time() -> None:
 # ---------------------------------------- the artifacts (run.plan end to end)
 
 
-def _plan_with_linkedin(tmp: str, facts_paths=None):
+def _plan_with_linkedin(tmp: str, facts_paths=None, li_total: str = '1'):
     """`run.plan` over the allocation fixture with two Live LinkedIn rows,
     `LinkedIn total` 1, LinkedIn URLs on p-ceo and p-hol; returns the report
     and the artifacts as parsed JSON."""
     ranges = copy.deepcopy(sheet.FixtureSheet.from_dir(_ALLOC).ranges)
     for row in ranges["'Oct 2026'!A1:BM20"]:
         if row and row[0] == 'LinkedIn total':
-            row[9] = '1'
+            row[9] = li_total
     tab = ranges[sheet.CAMPAIGNS_RANGE]
     header = tab[0]
     for level, seg in (('L4', 'C-suite'), ('L3', 'Head')):
@@ -642,6 +734,9 @@ TESTS = [
     test_fallback_never_changes_channel,
     test_presence_gate,
     test_lookup_failed_still_goes_to_linkedin,
+    test_linkedin_on,
+    test_lookup_failed_is_supply_only_for_linkedin,
+    test_plan_passes_linkedin_on,
     test_one_channel_at_a_time,
     test_plan_artifacts_carry_the_channel,
     test_hookable_cli,

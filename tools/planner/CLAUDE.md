@@ -40,6 +40,20 @@ memory `email-linkedin-parallel-channels`, go-live plan items 6-11).
   the chain (`campaign_rows_bad_fallback`).
 - **A failed email lookup closes email only.** `fill:lookup_failed` now
   stops a person only when LinkedIn does not take them (same detail).
+- **...and such a person is account supply while LinkedIn is on**
+  (2026-10-08). `accounts.linkedin_on(rows, remaining)`: a Live or
+  Planning LinkedIn row on the tab AND the `LinkedIn total` remaining
+  above 0. Then `fill.bank_candidates(linkedin=True)` keeps an L4/L3 with
+  a LinkedIn URL whose only stop is `fill:lookup_failed`
+  (`fill.linkedin_supply`), so an account whose remaining people only
+  LinkedIn can take is Available (the `incoming_emailable` rescue in
+  `accounts._assess`), not Exhausted, and reaches a batch; fill then
+  lists them in presence-needed. No presence check at picking (presence
+  is the second pass). Off, the email-only bank byte for byte;
+  `account_state.py` is unchanged (it stays email-only and standalone).
+  Tests `test_channels.py`: `test_linkedin_on`,
+  `test_lookup_failed_is_supply_only_for_linkedin`,
+  `test_plan_passes_linkedin_on`.
 - **Presence is a two-pass, like listing facts.** Every plan writes
   `<date>-<label>-presence-needed.json`: the people a LinkedIn row fits
   with no unexpired verdict, in LinkedIn order, capped at 3 x the
@@ -536,7 +550,7 @@ via `python3 -m tools.planner.test_planner`, no network):
 (the Fallback chain walk, facts reader, facts-needed, `person_vars`; added
 2026-10-05), `test_accounts_fill.py` 47, `test_route_run.py` 47 (counts as of
 2026-10-08, the size split),
-`test_loop.py` 20, `test_channels.py` 15 (email + LinkedIn and the 50/50 note test, 2026-10-08),
+`test_loop.py` 20, `test_channels.py` 18 (email + LinkedIn, the 50/50 note test and failed lookups as LinkedIn supply, 2026-10-08),
 plus 1 canonical-fixture check in `test_planner.py` itself (the umbrella
 runner, not a separate suite). Run separately:
 `python3 -m tools.planner.test_summary` (24) and

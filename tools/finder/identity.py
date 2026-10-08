@@ -33,6 +33,9 @@ the firm the domain names, whatever Attio's name says. And a homepage that
 could not be read (an error, a block, a Cloudflare challenge) is never
 evidence against the firm: with nothing else to confirm it, the account is
 `retry`, not binned (2026-10-08; until then it was binned with the rest).
+A homepage that never answers is retried on at most UNREAD_TRIES days: on
+the third day it is not read, the find station bins it
+(`identity:homepage_unread_cap`, `find._identity_station`).
 
 Nothing here touches Attio. Corrections leave through the accounts CSV and
 the ingest stamp writes them under --apply (C10).
@@ -53,6 +56,11 @@ from .models import Account, bare_domain
 EXA_ENDPOINT = 'https://api.exa.ai/search'
 EXA_COMPANY_RESULTS = 3
 EXA_COMPANY_CHARS = 1500
+# Luka's default (2026-10-08): a homepage that could not be read is tried on
+# at most this many days; on the last one the account is binned. A try is a
+# DAY with a failed read, not a run: the pre-check rounds and a find on the
+# same day count once, so one bad afternoon never bins a real firm.
+UNREAD_TRIES = 3
 
 
 @dataclass

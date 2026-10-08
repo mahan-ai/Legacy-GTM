@@ -64,7 +64,7 @@ from tools.ingest.enrich import FUNCTION as ROLE_FUNCTION
 from . import allocate, reasons
 from .models import (
     BENCH_MAX_AGE_DAYS, CATCH_ALL_PER_ACCOUNT, L3_FALLBACK_NAME, L3_FIRST_NAME, LINKEDIN,
-    LINKEDIN_ACCOUNT_CAP, LOOKUP_RETRY_DAYS, PERSONA_LEVEL, PERSONAS, PRESENCE_FACT,
+    LINKEDIN_ACCOUNT_CAP, LINKEDIN_LEVELS, LOOKUP_RETRY_DAYS, PERSONA_LEVEL, PERSONAS, PRESENCE_FACT,
     PRESENCE_LEFT, PRESENCE_NEEDED_FACTOR, PRESENCE_STRONG, PRESENCE_VERDICTS, RECONTACT_DAYS,
     SENDABLE_VERIFICATION, Fact, PersonPick, active_from, persona_from_level_role,
 )
@@ -273,13 +273,31 @@ def screen_person(person: dict, enrollments, active_ids: set[str], *, today: dat
     return Screened(rid, persona, source, level, stop, detail)
 
 
-def bank_candidates(people, enrollments, view, *, today: date, persona_fn) -> list[Screened]:
+def bank_candidates(people, enrollments, view, *, today: date, persona_fn,
+                    linkedin: bool = False) -> list[Screened]:
     """The account's pickable bank (screening only, no rows), which is what
-    account picking ranks on."""
+    account picking ranks on. With `linkedin` (the caller's "LinkedIn is
+    on": a Live or Planning LinkedIn row on the tab and the day's LinkedIn
+    total remaining above 0) an L4/L3 with a LinkedIn URL whose only stop
+    is a failed email lookup is in the bank too: a failed lookup closes
+    email only, and LinkedIn can take them (2026-10-08). Without it, the
+    email-only bank exactly as before."""
     active_ids = set(view.active_person_ids)
-    screened = (screen_person(p, enrollments, active_ids, today=today, persona_fn=persona_fn)
-                for p in people)
-    return [s for s in screened if s.stop is None]
+    out = []
+    for p in people:
+        s = screen_person(p, enrollments, active_ids, today=today, persona_fn=persona_fn)
+        if s.stop is None or (linkedin and linkedin_supply(p, s)):
+            out.append(s)
+    return out
+
+
+def linkedin_supply(person: dict, s: Screened) -> bool:
+    """A person whose email lookup failed is still supply for LinkedIn: an
+    L4/L3 persona (`LINKEDIN_LEVELS`) with a LinkedIn URL on record and no
+    other stop. Presence is not asked here: the plan lists them in
+    presence-needed, and fill takes them only with a `strong` verdict."""
+    return (s.stop == 'fill:lookup_failed' and s.level in LINKEDIN_LEVELS
+            and bool(Attio.value(person, 'linkedin')))
 
 
 def tried_use_cases(person_id: str, enrollments: list[dict]) -> frozenset[str]:

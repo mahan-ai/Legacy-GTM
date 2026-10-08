@@ -35,10 +35,13 @@ from __future__ import annotations
 
 import argparse
 import csv
+import glob
+import json
 import os
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from datetime import datetime, timezone
 
 from ..ingest import report as report_mod
@@ -164,7 +167,36 @@ def _account_station(stage, pairs: list[tuple[dict, Account | None]],
     return searched
 
 
-def _identity_station(stage, searched: list[Account], *, fetch, config: dict
+def unread_history(directory: str) -> dict[str, set[str]]:
+    """{domain: the days its homepage could not be read}, from the
+    `identity.retry` lists of the finder's run reports in `directory` (find
+    and identity both write one). The run history is the durable count:
+    no Attio field holds it. A replay (`report.fixtures`) never counts; an
+    unreadable file is skipped (a count, never a gate). Days, not runs: a
+    try is a day with a failed read (`identity.UNREAD_TRIES`)."""
+    out: dict[str, set[str]] = {}
+    for path in glob.glob(os.path.join(directory, '*.json')):
+        try:
+            with open(path) as f:
+                text = f.read()
+            if '"retry"' not in text:
+                continue
+            doc = json.loads(text)
+            body = doc.get('report') or {}
+            if doc.get('tool') != 'finder' or body.get('fixtures'):
+                continue
+            day = str(doc.get('started') or '')[:10]
+            for item in (body.get('identity') or {}).get('retry') or []:
+                domain = bare_domain(item.get('domain'))
+                if domain and day:
+                    out.setdefault(domain, set()).add(day)
+        except (OSError, ValueError, AttributeError, TypeError):
+            continue
+    return out
+
+
+def _identity_station(stage, searched: list[Account], *, fetch, config: dict,
+                      unread_before: dict[str, set[str]] | None = None, today: str = ''
                       ) -> tuple[dict[str, Identity], dict[str, tuple[Page, int]], list[Account],
                                  list[Account]]:
     """The homepage is fetched here, once, in a thread pool; the website
@@ -175,7 +207,11 @@ def _identity_station(stage, searched: list[Account], *, fetch, config: dict
     and is binned: no pulls, no spend (Luka, 2026-10-05). One whose
     homepage could not be read and that nothing else confirms (`retry`)
     stops `identity:homepage_unread`: no pulls, not binned, not marked
-    searched, so it comes back in a later find (2026-10-08).
+    searched, so it comes back in a later find (2026-10-08), on at most
+    `identity.UNREAD_TRIES` days: on the last one (`unread_before`, the
+    earlier days from `unread_history`, plus `today`) it is binned instead,
+    stopping `identity:homepage_unread_cap` with name_action `unverified`,
+    so the ingest stamp writes Unreachable as for any binned account.
     Returns ({domain: Identity}, {domain: fetch_home answer}, binned, retry)."""
     stage.arrive([a.ledger_id for a in searched])
     workers = max(1, min(config['team_pages']['max_concurrent'], len(searched) or 1))
@@ -194,6 +230,19 @@ def _identity_station(stage, searched: list[Account], *, fetch, config: dict
             binned.append(account)
             continue
         if ident.name_action == 'retry':
+            days = set((unread_before or {}).get(account.domain, ()))
+            days |= {today} if today else set()
+            tries, cap = max(1, len(days)), identity_mod.UNREAD_TRIES
+            if tries >= cap:
+                ident = replace(ident, name_action='unverified', detail=ident.detail.replace(
+                    '; searched again later, not binned',
+                    f"; not read on {tries} days ({', '.join(sorted(days))}): binned"))
+                identities[account.domain] = ident
+                stage.stop(row, 'identity:homepage_unread_cap', detail=ident.detail[:300])
+                binned.append(account)
+                continue
+            ident = replace(ident, detail=f'{ident.detail} (try {tries} of {cap})')
+            identities[account.domain] = ident
             stage.stop(row, 'identity:homepage_unread', detail=ident.detail[:300])
             retry.append(account)
             continue
@@ -546,8 +595,9 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         pairs = accounts_mod.load_for_find(c['attio'], refs)
         bank, bank_error = _load_bank(c['attio'], [a for _, a in pairs if a is not None])
         searched = _account_station(ledger.stage('account'), pairs, bank_error)
-        identities, homes, binned, retry = _identity_station(ledger.stage('identity'), searched,
-                                                             fetch=c['fetch'], config=cfg)
+        identities, homes, binned, retry = _identity_station(
+            ledger.stage('identity'), searched, fetch=c['fetch'], config=cfg,
+            unread_before=unread_history(directory), today=date)
         searched = [a for a in searched if a not in binned and a not in retry]
         li, pull_status = pulls_mod.run_pulls(
             searched, ledger.stage('linkedin'), apify=c.get('apify'), config=cfg, budget=budget)
@@ -599,6 +649,8 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         'incomplete_accounts': incomplete,
         'partial_accounts': partial,
         'budget_skipped': skips,
+        # A replay's unread homepages are never counted as tries (unread_history).
+        'fixtures': fixtures_dir,
     }
     report_path, report = report_mod.write_report(
         tool='finder', label=label, ledger=ledger, started=started, ended=_now_iso(),
@@ -776,8 +828,9 @@ def identity_batch(*, accounts_file: str | None = None, account_domain: str | No
     try:
         pairs = accounts_mod.load_for_find(c['attio'], refs)
         searched = _account_station(ledger.stage('account'), pairs)
-        identities, homes, binned, retry = _identity_station(ledger.stage('identity'), searched,
-                                                             fetch=c['fetch'], config=cfg)
+        identities, homes, binned, retry = _identity_station(
+            ledger.stage('identity'), searched, fetch=c['fetch'], config=cfg,
+            unread_before=unread_history(directory), today=date)
         if icp:
             confirmed = [a for a in searched if a not in binned and a not in retry]
             verdicts = _icp_station(ledger.stage('icp'), confirmed, identities, homes,
@@ -799,7 +852,8 @@ def identity_batch(*, accounts_file: str | None = None, account_domain: str | No
                             'icp_evidence': verdict.evidence if verdict else ''})
                 writer.writerow(row)
     summary = _identity_summary(identities)
-    extra = {'identity_csv': csv_path if not ledger_errors else None, 'identity': summary}
+    extra = {'identity_csv': csv_path if not ledger_errors else None, 'identity': summary,
+             'fixtures': fixtures_dir}
     if icp:
         extra['icp'] = _icp_summary(verdicts, budget)
     usd = round(budget.spent_usd, 6) if budget else 0.0
