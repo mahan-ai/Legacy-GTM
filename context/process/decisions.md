@@ -606,3 +606,7 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
   - **Microsoft reply check:** our own 2-minute check on the Microsoft sender inboxes, because Smartlead polls them only every 30–60 min. Research first.
   - **Not chosen this round:** the landing-page facts update and the crash alarm.
   - **Also:** the agent stops writing the Smartlead Out Of Office category so it can't clash with the auto-reactivation turned on in 60d6cf9.
+- **CC on every reply (Luka, 2026-10-08):** "be sure that EACH reply CCs my main email luka@naironai.com i need this in my main inbox. ALL replies!" Every reply-email-thread call carries `cc` = REPLY_CC (prod luka@naironai.com). A hand test confirmed the CC is delivered. Live in prod.
+- **Objections and follow-ups live in prod (2026-10-08 ~15:46 UTC):** John (HiFi PM) got a soft-no draft through the objection replay. Clint Thomas has a follow-up registered for 2026-10-13. The daily follow-up rule runs weekdays at 13:00 UTC.
+- **Microsoft early-reply check, option (b) chosen by Luka:** hand test passed. With only `email_stats_id` + `email_body` (no reply ids), Smartlead's reply-email-thread accepted a reply before Smartlead had detected the lead's reply, and delivered it in the same Gmail thread with the CC. Being built.
+- **Website "voice demo call" 11:18 ET was internal (2026-10-08):** a scripted VSL recording harness (website-v2 `video/vsl-voice-agent`) whose fake visitor was "Jordan Reyes / jordan@example.com". There is no lead to follow up.

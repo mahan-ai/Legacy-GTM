@@ -142,7 +142,9 @@ INTENT_CATEGORY = {"yes": 1, "later": 1, "question": 5, "objection": 5}
 # never downgrades a meeting.
 AUTO_CATEGORIES = frozenset({6, 7, 9})
 HUMAN_CATEGORIES = frozenset({1, 2, 3, 5})
-JEV_CATEGORY = {"interested": 1, "meeting_request": 2, "question": 5, "out_of_office": 6,
+# No 6 (Out Of Office): Smartlead's autoReactivateOOO restarts those leads
+# itself (commit 60d6cf9); a category of ours would only get in its way.
+JEV_CATEGORY = {"interested": 1, "meeting_request": 2, "question": 5,
                 "left_company": 7, "referral": 7, "bounce_or_block": 9,
                 "not_interested": 3, "unsubscribe": 3}
 
@@ -221,6 +223,46 @@ start_local: the time as YYYY-MM-DDTHH:MM in tz (resolve weekdays from today's d
 Return only the JSON object."""
 
 
+# Objections (Luka, 2026-10-08: "turn neutral/light objections/not
+# interested into conversations, at least 25% of the time").
+OBJECTION_KINDS = ("hard_no", "soft_no", "objection", "other")
+OBJECTION_DRAFT_REASON = "objection: draft only"
+OBJECTION_HINT = "Draft in thread \u2193"
+FOLLOWUP_DRAFT_REASON = "follow-up: draft only"
+OBJECTION_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "properties": {"kind": {"type": "string", "enum": list(OBJECTION_KINDS)},
+                   "reason": {"type": "string"}, "timing": {"type": "boolean"},
+                   "reply_text": {"type": "string"}, "why": {"type": "string"}},
+    "required": ["kind", "reason", "timing", "reply_text", "why"],
+}
+OBJECTION_INSTRUCTIONS = """A lead declined or pushed back on Luka's cold email. Classify their reply and, unless it is a hard no, write a short reply as Luka.
+
+kind:
+- hard_no: remove me, stop, unsubscribe, never contact me, hostile or rude. Never answered.
+- soft_no: not interested, not right now, we're good, with no reason given.
+- objection: they give a reason (already have an answering service or a call center, too small, timing, budget, we don't miss calls, ...).
+- other: not a no at all (a thank-you, "who is this?", anything else). Never answered here.
+reason: for an objection, the reason in 2 to 6 plain words ("already have an answering service"); "" otherwise.
+timing: true when the no is about timing ("not right now", "busy season", "maybe next quarter").
+reply_text: for soft_no and objection only ("" for hard_no and other). 2 to 4 short lines in Luka's voice (voice.md). No sign-off: code adds "Best,\nLuka".
+- Curious, not a pitch. Answer their specific reason only with what this pack says (the lane playbook's Objections section). Never argue.
+- Sales: the only thing you may offer is the short tour video (its link is in the user message). Other lanes: no link and no ask beyond one curious question.
+- A timing no: ask when would be a better time.
+- Always end with an off-ramp, e.g. "Either way, I won't keep emailing."
+- Never an em dash, never a clock time, never a number or fact the pack does not give.
+why: one short line on the kind you picked.
+
+Return only the JSON object."""
+FOLLOWUP_INSTRUCTIONS_EXTRA = (
+    "FOLLOW-UP TURN: in this thread we promised to reach back out around {date}. That day has come "
+    "and they have not written since. Write the follow-up now, picking up their own words "
+    "(\"you said to try back this week\"), short and warm, intent later or yes, follow_up_date null. "
+    "Set offer_times true when the next step is a call.")
+_OFF_RAMP = re.compile(r"(?i)won.?t (keep )?(email|bother|follow|reach)|no more emails|last (email|note)"
+                       r"|leave (you|it) (be|there)|not (going to|gonna) keep")
+
+
 class ReplyAgentError(RuntimeError):
     """A failure with a short, safe, human reason (no key, no reply text)."""
 
@@ -267,6 +309,9 @@ class Config:
     referral_attio_writes: bool = False
     exa_key: str = ""
     apify_token: str = ""
+    # Luka, 2026-10-08: "be sure that EACH reply CCs my main email ... ALL
+    # replies!" Every reply-email-thread call carries it (comma-separated).
+    reply_cc: str = ""
     autobook: bool = False
     # Luka, 2026-10-08: podcast, mentorship and content are personal asks;
     # a referral there is noted on the sheet, never followed up.
@@ -310,6 +355,7 @@ class Config:
             referral_attio_writes=str(env.get("REFERRAL_ATTIO_WRITES", "off")).strip().lower() == "on",
             exa_key=env.get("EXA_API_KEY", ""),
             apify_token=env.get("APIFY_TOKEN", ""),
+            reply_cc=",".join(a.strip() for a in str(env.get("REPLY_CC", "")).split(",") if a.strip()),
             autobook=str(env.get("REPLY_AUTOBOOK", "off")).strip().lower() == "on",
             referral_lanes=_lanes(env.get("REFERRAL_LANES", "sales")),
             category_writes=str(env.get("SMARTLEAD_CATEGORY_WRITES", "off")).strip().lower() == "on",
@@ -539,7 +585,9 @@ def message_key(ev: dict) -> str:
     a hash of the address, the reply time and the text."""
     mid = _norm_id((ev.get("smartlead") or {}).get("message_id"))
     if mid:
-        return f"mid:{mid}"
+        # A replay has its own key: the live reply may already be processed
+        # (or never was); a second replay of the same message is a duplicate.
+        return f"replay:{mid}" if ev.get("replay") else f"mid:{mid}"
     basis = "|".join(str(ev.get(k) or "") for k in ("lead_email", "reply_time", "reply_raw"))
     return "h:" + hashlib.sha256(basis.encode()).hexdigest()[:24]
 
@@ -607,6 +655,16 @@ def is_empty_reply(ev: dict) -> bool:
     if ev.get("empty_reply"):
         return True
     return not _INVISIBLE.sub("", html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
+
+
+def objection_candidate(ev: dict) -> bool:
+    """A human non-positive reply that no other path owns: not positive, not
+    an auto-reply, not empty, not a referral / left-company / out-of-office /
+    bounce (the referral path and the quiet path own those)."""
+    if ev.get("is_positive") or ev.get("is_auto_reply") or is_empty_reply(ev):
+        return False
+    jev = str((ev.get("reply_class") or {}).get("type") or "")
+    return jev not in ("referral", "left_company", "out_of_office", "bounce_or_block")
 
 
 def needs_reply(ev: dict) -> bool:
@@ -1304,7 +1362,8 @@ def category_for(intent: str | None, booking_kind: str | None, booked: bool,
 def build_messages(*, pack: list[tuple[str, str]], assets: dict, lane: str | None,
                    asset: tuple[str | None, str], campaign_name: str | None, lead: dict,
                    thread: list[dict], reply_text: str, reply_class: dict | None,
-                   now: datetime, availability: str = "", tour_video: str = "") -> list[dict]:
+                   now: datetime, availability: str = "", tour_video: str = "",
+                   instructions: str = "", extra: str = "") -> list[dict]:
     system = ["# Context pack"]
     for name, text in pack:
         system.append(f"## {name}\n\n{text}")
@@ -1312,7 +1371,7 @@ def build_messages(*, pack: list[tuple[str, str]], assets: dict, lane: str | Non
         system.append("## playbook\n\nNo lane could be read from the campaign name. "
                       "Every reply is a draft: set auto_send_ok false.")
     system.append("## assets.json\n\n" + json.dumps(assets, indent=2, sort_keys=True))
-    system.append("# Instructions\n\n" + INSTRUCTIONS)
+    system.append("# Instructions\n\n" + (instructions or INSTRUCTIONS))
 
     key, value = asset
     lines = [
@@ -1341,6 +1400,8 @@ def build_messages(*, pack: list[tuple[str, str]], assets: dict, lane: str | Non
     label = events_mod._reply_label(reply_class)
     if label:
         lines.append(f"(reply classifier {label})")
+    if extra:
+        lines += ["", extra]
     lines += ["", "Return the JSON object."]
     return [{"role": "system", "content": "\n\n".join(system)},
             {"role": "user", "content": "\n".join(lines)}]
@@ -1484,6 +1545,7 @@ class Agent:
         if result.get("action") not in ("duplicate", "no_email") and not ev.get("replay"):
             # A replay's reply already has its row (Luka filled Oct 6-7 by hand).
             result["sheet_row"] = self._log_row(ev, email, result)
+            self._remember_row(email, result)
             self._link_referral_rows(result.get("sheet_row"))
         self.log(kind="reply", lead=email, person=ev.get("person_id"),
                  campaign=ev.get("campaign_id"), positive=ev.get("is_positive"),
@@ -1517,6 +1579,9 @@ class Agent:
                 self.store.put(self.thread_key(email), state)
             return {"ok": True, "action": "empty_reply"}
         if state is None and not needs_reply(ev):
+            if objection_candidate(ev) and not referral_candidate(ev, email):
+                # A "talk to my colleague <address>" is the referral path's.
+                return self._objection_turn(ev, email, key)
             return {"ok": True, "action": "quiet"}
         lead = self._safe_crm(ev)
         name = ev.get("lead_name") or (lead or {}).get("name") or email
@@ -1536,7 +1601,7 @@ class Agent:
                      "lead_email": email, "lead_name": name, "title": title,
                      "auto_sends": 0, "manual_sends": 0,
                      "processed_message_ids": [key], "parent_blocks": blocks,
-                     "opened_at": _iso(self.now())}
+                     "opened_at": _iso(self.now()), "last_reply_at": _iso(self.now())}
             self.store.put(self.thread_key(email), state)
             self._row["thread"] = slack_thread_link(state["channel"], ts)
             action = "thread_opened"
@@ -1552,6 +1617,24 @@ class Agent:
                 return {"ok": False, "action": "slack_failed", "error": str(e)}
             if ev.get("is_auto_reply"):
                 return {"ok": True, "action": "posted_auto_reply"}
+            state["last_reply_at"] = _iso(self.now())
+            self.store.put(self.thread_key(email), state)
+            objection = state.get("objection") if state.get("kind") == "objection" else None
+            if objection is not None:
+                if not ev.get("is_positive") and not needs_reply(ev):
+                    # One objection reply per thread, ever: a second no is a stop.
+                    objection.update(closed_at=_iso(self.now()), closed_reason="no again")
+                    self.store.put(self.thread_key(email), state)
+                    self._set_status(state, "they said no again: hard stop")
+                    self._row.update(type="hard no (second no)", how="no reply needed",
+                                     notes="consider DNC", category_override=3)
+                    return {"ok": True, "action": "objection_closed"}
+                if objection.get("sent_at") and not objection.get("re_engaged_at"):
+                    objection["re_engaged_at"] = _iso(self.now())
+                    self.store.put(self.thread_key(email), state)
+                    self._row["notes_extra"] = "re-engaged after objection reply"
+                    self._note_row(objection.get("sheet_row"), objection.get("sheet_notes"),
+                                   "re-engaged")
             action = "posted_in_thread"
             self._set_status(state, "drafting…")
         return {"ok": True, "action": action, **self._answer(ev, state, lead, name)}
@@ -1595,13 +1678,242 @@ class Agent:
         sent_at = r.get("sent_at")
         minutes = round((sent_at - moment).total_seconds() / 60) if sent_at and moment else ""
         notes = [n for n in (r.get("notes"), f"follow up {r['follow_up']}"
-                             if r.get("follow_up") else "") if n] + list(r.get("referral_notes") or [])
+                             if r.get("follow_up") else "", r.get("notes_extra")) if n] \
+            + list(r.get("referral_notes") or [])
         row = [_sheet_time(moment), r.get("name") or ev.get("lead_name") or "",
                r.get("company") or ev.get("company_name") or "", email, campaign,
                r.get("lane") or lane_of(campaign) or "", their[:SHEET_REPLY_CHARS], kind,
                r.get("ours") or "", how, _sheet_time(sent_at), minutes, r.get("thread") or "",
                None, " · ".join(notes)]
         return row
+
+    def _remember_row(self, email: str, result: dict) -> None:
+        """The sheet row of a reply that promised a follow-up, or of an
+        objection, onto the thread state (its Notes are updated later)."""
+        row = result.get("sheet_row")
+        if not row:
+            return
+        try:
+            state = self.store.get(self.thread_key(email))
+        except Exception:
+            return
+        if not state:
+            return
+        changed = False
+        follow = state.get("follow_up") or {}
+        if follow and not follow.get("sheet_row") and result.get("follow_up_date") == follow.get("date"):
+            follow.update(sheet_row=row, sheet_notes=self.sheet_notes_text())
+            changed = True
+        objection = state.get("objection") or {}
+        if result.get("action") == "objection_opened" and objection and not objection.get("sheet_row"):
+            objection.update(sheet_row=row, sheet_notes=self.sheet_notes_text())
+            changed = True
+        if changed:
+            self.store.put(self.thread_key(email), state)
+
+    # objections (Luka, 2026-10-08) ----------------------------------------
+
+    def _objection_turn(self, ev: dict, email: str, key: str) -> dict:
+        """A human no with no thread: classify (hard no / soft no / objection
+        / other). A hard no and "other" stay quiet; a soft no or an objection
+        opens a compact thread (2-line parent, their reply and a DRAFT ONLY
+        with Send in its thread)."""
+        name = ev.get("lead_name") or email
+        company = ev.get("company_name") or ""
+        self._row.update(name=name, company=company)
+        stub = {"lead_email": email, "campaign_id": ev.get("campaign_id"),
+                "campaign_name": ev.get("campaign_name")}
+        try:
+            ctx = self._gather(ev, stub)
+            lane = ctx["lane"]
+            video = str(self.config.assets.get("tour_video_url") or "") if lane == "sales" else ""
+            messages = build_messages(
+                pack=load_pack(self.config.context_dir, lane), assets=self.config.assets, lane=lane,
+                asset=lane_asset(lane, self.config.assets, offer_times=False),
+                campaign_name=ctx["campaign_name"], lead={}, thread=ctx["thread"],
+                reply_text=ctx["reply_text"], reply_class=ev.get("reply_class"), now=self.now(),
+                tour_video=video, instructions=OBJECTION_INSTRUCTIONS)
+            out, usage = self.model.complete_json(messages, OBJECTION_SCHEMA, "objection")
+        except Exception as e:
+            reason = str(e)[:120] if isinstance(e, ReplyAgentError) else type(e).__name__
+            self.log(kind="objection_failed", lead=email, error=reason)
+            return {"ok": True, "action": "quiet", "objection_error": reason}
+        kind = out.get("kind") if out.get("kind") in OBJECTION_KINDS else "other"
+        reason_text = " ".join(str(out.get("reason") or "").split())[:80]
+        self._row.update(campaign=ctx["campaign_name"], lane=lane, reply_text=ctx["reply_text"],
+                         reply_moment=ctx.get("reply_moment"))
+        base = {"objection": kind, "objection_reason": reason_text, "lane": lane, "usage": usage}
+        if kind == "other":
+            return {"ok": True, "action": "quiet", **base}
+        self._row["category_override"] = 3
+        if kind == "hard_no":
+            self._row.update(type="hard no", how="no reply needed", notes="consider DNC")
+            return {"ok": True, "action": "hard_no", **base}
+        label = "Soft no" if kind == "soft_no" else f"Objection: {reason_text or 'a reason'}"
+        self._row["type"] = "soft no" if kind == "soft_no" else f"objection: {reason_text}"
+        m = events_mod._mrkdwn
+        campaign = ctx["campaign_name"] or ev.get("campaign_name") or ""
+        head = (f"\U0001F7E1 *{m(label)}* · {m(name)}" + (f" ({m(company)})" if company else "")
+                + (f" · {m(campaign)}" if campaign else ""))
+        pblocks = [_section(head)]
+        title = f"{label} from {name}"
+        try:
+            ts = self.slack.post(self.config.channel, title, pblocks + [_context(OBJECTION_HINT)])
+        except ReplyAgentError as e:
+            return {"ok": False, "action": "slack_failed", "error": str(e), **base}
+        now = _iso(self.now())
+        state = {"channel": self.config.channel, "thread_ts": ts, "kind": "objection",
+                 "campaign_id": ev.get("campaign_id"), "campaign_name": campaign,
+                 "lead_email": email, "lead_name": name, "title": title,
+                 "auto_sends": 0, "manual_sends": 0, "processed_message_ids": [key],
+                 "parent_blocks": pblocks, "opened_at": now, "last_reply_at": now,
+                 "objection": {"type": kind, "reason": reason_text, "timing": bool(out.get("timing")),
+                               "opened_at": now}}
+        self.store.put(self.thread_key(email), state)
+        self._row["thread"] = slack_thread_link(state["channel"], ts)
+        their = html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
+        fallback, blocks = their_reply_blocks(name, their, ev.get("reply_class"), False)
+        self._post_in_thread(state, fallback, blocks)
+        text = compose(out.get("reply_text") or "")
+        reasons = [OBJECTION_DRAFT_REASON] + text_guards(
+            text, intent="objection", asset_value="",
+            allowed_links=cal_mod.asset_links(self.config.assets))
+        if not _OFF_RAMP.search(text):
+            reasons.append("no off-ramp line")
+        result = self._deliver(ev, state, ctx, text=text, intent=kind, reason=str(out.get("why") or "")[:200],
+                               reasons=reasons, base=base, first=_first_name(name), name=name)
+        state["objection"]["draft_id"] = result.get("draft_id")
+        self.store.put(self.thread_key(email), state)
+        return {"ok": True, "action": "objection_opened", **result}
+
+    def objection_stats(self) -> dict:
+        """Objection threads: drafted, sent, re-engaged, closed, the rate."""
+        drafted = sent = re_engaged = closed = 0
+        for key in self.store.list(f"{self.config.prefix}reply-threads/"):
+            state = self.store.get(key) or {}
+            obj = state.get("objection") if state.get("kind") == "objection" else None
+            if not obj:
+                continue
+            drafted += bool(obj.get("draft_id"))
+            sent += bool(obj.get("sent_at"))
+            re_engaged += bool(obj.get("re_engaged_at"))
+            closed += bool(obj.get("closed_at"))
+        rate = round(re_engaged / sent, 3) if sent else None
+        result = {"ok": True, "action": "objection_stats", "drafted": drafted, "sent": sent,
+                  "re_engaged": re_engaged, "closed": closed, "rate": rate, "goal": 0.25}
+        self.log(kind="objection_stats", **{k: v for k, v in result.items() if k != "ok"})
+        return result
+
+    # follow-up dates (2026-10-08) -----------------------------------------
+
+    def followups(self, apply: bool = False) -> dict:
+        """Every thread whose promised follow-up date has come (ET), not yet
+        drafted, and no word from them since the promise: the model drafts
+        the follow-up from the whole thread, posted as a DRAFT with Send in
+        the lead's thread; the original sheet row's Notes say so. Dry unless
+        `apply`; idempotent (`follow_up.drafted_at`)."""
+        today = _et(self.now()).date().isoformat()
+        items = []
+        for key in self.store.list(f"{self.config.prefix}reply-threads/"):
+            state = self.store.get(key) or {}
+            follow = state.get("follow_up") or {}
+            if not follow.get("date"):
+                continue
+            item = {"lead": state.get("lead_email"), "date": follow["date"]}
+            if follow.get("drafted_at"):
+                item["action"] = "skip: already drafted"
+            elif str(follow["date"]) > today:
+                item["action"] = "skip: not due"
+            elif state.get("last_reply_at") and follow.get("promised_at") \
+                    and str(state["last_reply_at"]) > str(follow["promised_at"]):
+                item["action"] = "skip: they wrote since"
+            elif not apply:
+                item["action"] = "would draft"
+            else:
+                item.update(self._followup_turn(state))
+            items.append(item)
+        self.log(kind="followups", apply=apply, due=sum(1 for i in items if i["action"] in
+                                                         ("would draft", "drafted")),
+                 drafted=sum(1 for i in items if i["action"] == "drafted"))
+        return {"ok": True, "action": "followups", "apply": apply, "today": today, "threads": items}
+
+    def add_followup(self, lead: str, campaign_id: str, date_text: str, apply: bool = False) -> dict:
+        """Register a follow-up promise made outside the agent (Luka: "I'll
+        circle back next week" to Clint, 2026-10-07). An existing thread
+        gets `follow_up`; else a minimal state (alerts channel, no Slack
+        message until it is due: the daily run opens a compact parent then).
+        Dry unless `apply`."""
+        email = str(lead or "").strip().lower()
+        try:
+            due = date.fromisoformat(str(date_text)).isoformat()
+        except ValueError:
+            return {"ok": False, "action": "add_followup", "error": f"bad date {date_text!r}"}
+        if not (email and campaign_id):
+            return {"ok": False, "action": "add_followup", "error": "lead and campaign required"}
+        state = self.store.get(self.thread_key(email))
+        created = state is None
+        if created:
+            data = self.smartlead._call("GET", "/leads/", params={"email": email})
+            if not isinstance(data, dict) or not data.get("id"):
+                return {"ok": False, "action": "add_followup", "error": f"{email} is not a Smartlead lead"}
+            name = " ".join(str(data.get(k) or "").strip() for k in ("first_name", "last_name")).strip()
+            state = {"channel": self.config.channel, "thread_ts": None, "kind": "followup",
+                     "campaign_id": str(campaign_id), "campaign_name": self.smartlead.campaign_name(campaign_id),
+                     "lead_email": email, "lead_name": name or email, "lead_id": str(data["id"]),
+                     "company_name": data.get("company_name"), "auto_sends": 0, "manual_sends": 0,
+                     "processed_message_ids": [], "opened_at": _iso(self.now())}
+        follow = {"date": due, "promised_at": _iso(self.now()), "source": "manual"}
+        result = {"ok": True, "action": "add_followup", "apply": apply, "lead": email, "date": due,
+                  "thread": "new (opened when due)" if created or not state.get("thread_ts")
+                  else "existing", "campaign_name": state.get("campaign_name"),
+                  "replaces": (state.get("follow_up") or {}).get("date")}
+        if apply:
+            state["follow_up"] = follow
+            self.store.put(self.thread_key(email), state)
+        self.log(kind="add_followup", lead=email, date=due, apply=apply, created=created)
+        return result
+
+    def _open_followup_parent(self, state: dict) -> None:
+        """A thread-less follow-up (added by hand): the compact parent first."""
+        m = events_mod._mrkdwn
+        name, company = state.get("lead_name") or state["lead_email"], state.get("company_name")
+        lane = lane_of(state.get("campaign_name")) or state.get("campaign_name") or ""
+        head = (f"\U0001F5D3 *Follow-up due* · {m(name)}" + (f" ({m(company)})" if company else "")
+                + (f" · {m(lane)}" if lane else ""))
+        blocks = [_section(head)]
+        title = f"Follow-up due: {name}"
+        ts = self.slack.post(state.get("channel") or self.config.channel, title,
+                             blocks + [_context(OBJECTION_HINT)])
+        state.update(channel=state.get("channel") or self.config.channel, thread_ts=ts,
+                     parent_blocks=blocks, title=title, kind=state.get("kind") or "followup")
+        self.store.put(self.thread_key(state["lead_email"]), state)
+
+    def _followup_turn(self, state: dict) -> dict:
+        email = state["lead_email"]
+        follow = state["follow_up"]
+        self._row = {}
+        if not state.get("thread_ts"):
+            try:
+                self._open_followup_parent(state)
+            except ReplyAgentError as e:
+                return {"action": "failed", "error": str(e)}
+        ev = {"lead_email": email, "lead_name": state.get("lead_name"),
+              "campaign_id": state.get("campaign_id"), "campaign_name": state.get("campaign_name"),
+              "smartlead": {"lead_id": state.get("lead_id")}, "is_positive": True,
+              "force_draft": True, "followup": True}
+        result = self._answer(ev, state, None, state.get("lead_name") or email,
+                              extra=FOLLOWUP_INSTRUCTIONS_EXTRA.format(date=follow["date"]))
+        if result.get("decision") != "draft":
+            return {"action": "failed", "error": result.get("error") or result.get("decision")}
+        try:
+            state = self.store.get(self.thread_key(email)) or state
+        except Exception:
+            pass
+        state.setdefault("follow_up", follow).update(drafted_at=_iso(self.now()),
+                                                     draft_id=result.get("draft_id"))
+        self.store.put(self.thread_key(email), state)
+        self._note_row(follow.get("sheet_row"), follow.get("sheet_notes"), "follow-up drafted")
+        return {"action": "drafted", "draft_id": result.get("draft_id")}
 
     # Smartlead categories (Luka, 2026-10-08) --------------------------------
 
@@ -1615,8 +1927,9 @@ class Agent:
         stands). Off unless SMARTLEAD_CATEGORY_WRITES=on; never raises."""
         if not self.config.category_writes:
             return None
-        wanted = category_for(self._row.get("intent"), result.get("booking_kind"),
-                              bool(result.get("booked")), ev.get("reply_class"))
+        wanted = self._row.get("category_override") or category_for(
+            self._row.get("intent"), result.get("booking_kind"), bool(result.get("booked")),
+            ev.get("reply_class"))
         cid = str(ev.get("campaign_id") or "").strip()
         if not wanted or not cid:
             return None
@@ -2036,8 +2349,18 @@ class Agent:
     def sheet_notes_text(self) -> str:
         r = self._row
         notes = [n for n in (r.get("notes"), f"follow up {r['follow_up']}"
-                             if r.get("follow_up") else "") if n] + list(r.get("referral_notes") or [])
+                             if r.get("follow_up") else "", r.get("notes_extra")) if n] \
+            + list(r.get("referral_notes") or [])
         return " · ".join(notes)
+
+    def _note_row(self, row_number, base: str | None, extra: str) -> None:
+        """Append `extra` to a sheet row's Notes (column O). Never raises."""
+        if not (self.sheet.enabled and row_number):
+            return
+        try:
+            self.sheet.update_notes(row_number, " · ".join(p for p in (base or "", extra) if p))
+        except Exception as e:
+            self.log(kind="sheet_failed", error=str(e) if isinstance(e, SheetError) else type(e).__name__)
 
     def _handle_referral_action(self, kind: str, value: str, user: str) -> dict:
         y_email, _, picked_level = str(value or "").partition("|")
@@ -2257,7 +2580,7 @@ class Agent:
         except Exception as e:
             return {"source": "error", "error": type(e).__name__}
 
-    def _answer(self, ev: dict, state: dict, lead: dict | None, name: str) -> dict:
+    def _answer(self, ev: dict, state: dict, lead: dict | None, name: str, extra: str = "") -> dict:
         first = _first_name(name)
         try:
             ctx = self._gather(ev, state)
@@ -2269,13 +2592,16 @@ class Agent:
                 campaign_name=ctx["campaign_name"], lead=lead or {}, thread=ctx["thread"],
                 reply_text=ctx["reply_text"], reply_class=ev.get("reply_class"), now=self.now(),
                 availability=avail["block"],
-                tour_video=str(self.config.assets.get("tour_video_url") or "") if lane == "sales" else "")
+                tour_video=str(self.config.assets.get("tour_video_url") or "") if lane == "sales" else "",
+                extra=extra)
             out, usage = self.model.complete(messages)
         except ReplyAgentError as e:
             return self._fail(state, str(e))
         except Exception as e:
             return self._fail(state, f"unexpected {type(e).__name__}")
 
+        if ctx.get("lead_id") and not state.get("lead_id"):
+            state["lead_id"] = str(ctx["lead_id"])
         self._row.update(campaign=ctx["campaign_name"], lane=lane, intent=out["intent"],
                          reply_text=ctx["reply_text"], reply_moment=ctx.get("reply_moment"),
                          follow_up=out["follow_up_date"])
@@ -2438,8 +2764,10 @@ class Agent:
         is set). `offered` (the availability we put in front of them) goes
         to the thread state once sent, for booking later. A replay with
         `force_draft` is always a draft."""
-        if ev.get("force_draft") and REPLAY_DRAFT_REASON not in reasons:
-            reasons = list(reasons) + [REPLAY_DRAFT_REASON]
+        if ev.get("force_draft"):
+            forced = FOLLOWUP_DRAFT_REASON if ev.get("followup") else REPLAY_DRAFT_REASON
+            if forced not in reasons:
+                reasons = list(reasons) + [forced]
         if not reasons:
             try:
                 when, scheduled = self._send(ctx, text, schedule=True)
@@ -2448,6 +2776,10 @@ class Agent:
             else:
                 state["auto_sends"] = int(state.get("auto_sends") or 0) + 1
                 state["last_sent_at"] = _iso(self.now())
+                if follow_up:
+                    # Promised "I'll reach back out around X": tracked for the
+                    # daily follow-up run (2026-10-08).
+                    state["follow_up"] = {"date": follow_up, "promised_at": _iso(self.now())}
                 if offered and offered.get("days"):
                     state["offered"] = offered
                 self._supersede_open(state, keep=None, header=REPLACED_BY_SEND)
@@ -2605,7 +2937,7 @@ class Agent:
             notes.append("already answered in Smartlead after this reply")
         for m in thread:
             m.pop("_raw", None)
-        return {"campaign_id": campaign_id, "campaign_name": campaign_name,
+        return {"campaign_id": campaign_id, "campaign_name": campaign_name, "lead_id": lead_id,
                 "lane": lane_of(campaign_name), "thread": thread, "reply_text": reply_text,
                 "reply_moment": reply_moment, "target": target, "guard_notes": notes,
                 "app_url": sl.get("app_url") or sl.get("inbox_link")}
@@ -2623,6 +2955,10 @@ class Agent:
         body = {"email_stats_id": target["stats_id"], "email_body": text_to_html(reply_text),
                 "reply_message_id": target["message_id"], "reply_email_time": target["time"],
                 "reply_email_body": target["email_body"], "add_signature": False}
+        if self.config.reply_cc:
+            # The one place a reply is sent: every path (auto, Send, Book it,
+            # objection, follow-up, replay) carries the cc.
+            body["cc"] = self.config.reply_cc
         scheduled = schedule and self.config.send_delay_seconds > 0
         if scheduled:
             base = ctx.get("reply_moment") or now
@@ -2692,12 +3028,16 @@ class Agent:
     def _set_status(self, state: dict, status: str) -> None:
         if not state.get("parent_blocks"):
             return
+        if state.get("kind") in ("objection", "followup"):
+            # The compact parent: its second line is the status.
+            line = OBJECTION_HINT if status.startswith("draft waiting") else status
+            blocks = list(state["parent_blocks"]) + [_context(line)]
+        else:
+            blocks = _with_status(state["parent_blocks"], status, state.get("campaign_name"))
         try:
             self.slack.update(state["channel"], state["thread_ts"],
                               state.get("title")
-                              or f"{POSITIVE_TITLE} from {state.get('lead_name')}",
-                              _with_status(state["parent_blocks"], status,
-                                           state.get("campaign_name")))
+                              or f"{POSITIVE_TITLE} from {state.get('lead_name')}", blocks)
         except ReplyAgentError as e:
             self.log(kind="slack_error", lead=state.get("lead_email"), error=str(e))
 
@@ -2836,6 +3176,15 @@ class Agent:
                 thread["offered"] = draft["offered"]
             if booked:
                 thread.setdefault("bookings", []).append(booked)
+            if draft.get("follow_up_date"):
+                thread["follow_up"] = {"date": draft["follow_up_date"], "promised_at": _iso(self.now()),
+                                       "sheet_row": draft.get("sheet_row")}
+            objection = thread.get("objection") if thread.get("kind") == "objection" else None
+            if objection and objection.get("draft_id") == draft_id and not objection.get("sent_at"):
+                objection.update(sent_at=_iso(self.now()), sent_by=user)
+            follow = thread.get("follow_up") or {}
+            if follow.get("draft_id") == draft_id and not follow.get("sent_at"):
+                follow["sent_at"] = _iso(self.now())
             self._supersede_open(thread, keep=None, header=REPLACED_BY_SEND)
             self.store.put(self.thread_key(draft["lead_email"]), thread)
             self._set_status(thread, f"sent by {user} {shown}")
@@ -2921,6 +3270,8 @@ class _Fakes:
     """One opener that answers Slack, Smartlead and OpenRouter from canned
     state, and records every call."""
 
+    all_reply_sends: list = []   # every reply-email-thread body, every fake
+
     def __init__(self) -> None:
         self.calls: list[dict] = []
         self.ts = 0
@@ -2970,6 +3321,7 @@ class _Fakes:
         self.category_posts: list[dict] = []
         self.category_status = 200
         self.lead_names: dict[str, tuple[str, str]] = {}   # email -> (first, last)
+        self.lead_companies: dict[str, str] = {}
         self.sheet_status = 200
         self.sheet_rows = 1  # row 1 is the header
 
@@ -3044,7 +3396,9 @@ class _Fakes:
                 return 200, b"{}"
             first, last = self.lead_names.get(asked, ("", ""))
             return 200, json.dumps({"id": 4713616226, "email": "x", "first_name": first,
-                                    "last_name": last, "lead_campaign_data": [
+                                    "last_name": last,
+                                    "company_name": self.lead_companies.get(asked),
+                                    "lead_campaign_data": [
                 {"campaign_id": int(c), "lead_category_id": v} for c, v in self.lead_cats.items()]}
             ).encode()
         if path.endswith("/leads") and method == "POST":
@@ -3064,6 +3418,7 @@ class _Fakes:
         if path.endswith("/message-history"):
             return self.history_status, json.dumps({"history": self.history}).encode()
         if path.endswith("/reply-email-thread"):
+            _Fakes.all_reply_sends.append(dict(body or {}))
             # Smartlead's real 200 body is a bare string, not JSON (verified
             # live 2026-10-08): "Email added to the queue, will be sent at ...".
             if self.reply_status != 200:
@@ -3121,7 +3476,7 @@ def selftest() -> list[str]:
                                         "link": "https://cal.com/luka-eric-vuqogn/mentor-call"},
                          "content": {"user": "luka-eric-vuqogn", "event": "content-advice-call",
                                      "link": "https://cal.com/luka-eric-vuqogn/content-advice-call"}}},
-                     dev_fixtures=True, context_dir=pack_dir)
+                     dev_fixtures=True, context_dir=pack_dir, reply_cc="luka-cc@naironai.com")
         for k, v in overrides.items():
             setattr(cfg, k, v)
         fakes, store = _Fakes(), MemoryStore()
@@ -3201,7 +3556,8 @@ def selftest() -> list[str]:
         model_after4 = len(f1.model_calls())
         # 5 · non-positive with no thread: nothing at all
         a5, f5, s5 = make()
-        r5 = a5.handle_reply(event(email="luka.eric@naironapp.com", positive=False))
+        r5 = a5.handle_reply(event(email="luka.eric@naironapp.com", positive=False,
+                                   reply_class={"type": "bounce_or_block", "confidence": 0.9}))
         # 6 · duplicate delivery: no-op
         calls_before = len(f1.calls)
         r6 = a1.handle_reply(event())
@@ -3984,6 +4340,149 @@ def selftest() -> list[str]:
         a69.handle_reply(event())
         posts69 = len(f69.slack("chat.postMessage"))
         r69 = a69.handle_reply(event(mid="<empty2@x>", text="", reply_raw="<p>&nbsp;</p>"))
+        # ---- objections (Luka, 2026-10-08): soft no / objection / hard no / other
+        john_text = "No thanks, not interested right now."
+
+        def obj_event(text, mid, email="john@hifipm.com", cid="4102459", jev="not_interested",
+                      needs=False, **extra):
+            return event(email=email, text=text, mid=mid, cid=cid, positive=False, needs=needs,
+                         reply_class={"type": jev, "confidence": 0.9}, lead_name="John Hifi",
+                         company_name="HiFi PM", **extra)
+
+        soft_out = {"kind": "soft_no", "reason": "", "timing": True,
+                    "reply_text": "Totally fair, John. When would be a better time to check back?\n\n"
+                                  "Either way, I won't keep emailing.", "why": "no reason given"}
+        a90, f90, s90 = make(category_writes=True, **sheet_cfg)
+        f90.history = history(mid="<john1@x>", text=john_text)
+        f90.model_outputs = [soft_out]
+        r90 = a90.handle_reply(obj_event(john_text, "<john1@x>"))
+        posts90 = f90.slack("chat.postMessage")
+        state90 = s90.data.get(a90.thread_key("john@hifipm.com")) or {}
+        row90 = (f90.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+        call90 = ((f90.model_calls() or [{}])[0].get("body") or {})
+        # Send it, then a second "no": a hard stop, no model call, no second draft
+        s90_send = a90.handle_action({"action": "send", "draft_id": r90.get("draft_id"), "user_name": "luka"})
+        state90b = s90.data.get(a90.thread_key("john@hifipm.com")) or {}
+        f90.history = history(mid="<john2@x>", text="Really, not interested.")
+        model_before90 = len(f90.model_calls())
+        r90b = a90.handle_reply(obj_event("Really, not interested.", "<john2@x>"))
+        state90c = s90.data.get(a90.thread_key("john@hifipm.com")) or {}
+        row90b = (f90.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+        # an objection with a reason, sent, then a question: re-engaged
+        obj_out = {"kind": "objection", "reason": "already have an answering service", "timing": False,
+                   "reply_text": f"Makes sense, Pat. It only covers the calls your service misses. "
+                                 f"Here's the short video: {video}\n\nEither way, I won't keep emailing.",
+                   "why": "answering service"}
+        a91, f91, s91 = make(category_writes=True, **sheet_cfg)
+        f91.history = history(mid="<pat1@x>", text="We already have an answering service.")
+        f91.model_outputs = [obj_out]
+        r91 = a91.handle_reply(obj_event("We already have an answering service.", "<pat1@x>",
+                                         email="pat@pmco.com"))
+        parent91 = next((c for c in f91.slack("chat.postMessage") if not c["body"].get("thread_ts")),
+                        {"body": {"blocks": []}})
+        a91.handle_action({"action": "send", "draft_id": r91.get("draft_id"), "user_name": "luka"})
+        f91.history = history(mid="<pat2@x>", text="How does it know which calls we missed?")
+        f91.model_outputs = [question_out]
+        notes_before91 = len([c for c in f91.sheet_calls() if "%21O" in c["url"]])
+        r91b = a91.handle_reply(obj_event("How does it know which calls we missed?", "<pat2@x>",
+                                          email="pat@pmco.com", needs=True, jev="question"))
+        state91 = s91.data.get(a91.thread_key("pat@pmco.com")) or {}
+        notes91 = [c for c in f91.sheet_calls() if "%21O" in c["url"]][notes_before91:]
+        row91b = (f91.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+        stats91 = a91.objection_stats()
+        # a hard no and a thank-you: quiet; a draft with no off-ramp is flagged
+        a92, f92, s92 = make(category_writes=True, **sheet_cfg)
+        f92.history = history(mid="<h1@x>", text="Remove me from your list.")
+        f92.model_outputs = [{"kind": "hard_no", "reason": "", "timing": False, "reply_text": "",
+                              "why": "asked to be removed"}]
+        r92 = a92.handle_reply(obj_event("Remove me from your list.", "<h1@x>", email="h@x.com",
+                                         jev="unsubscribe"))
+        row92 = (f92.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+        a93, f93, s93 = make()
+        f93.history = history(mid="<t1@x>", text="Thanks!")
+        f93.model_outputs = [{"kind": "other", "reason": "", "timing": False, "reply_text": "", "why": "thanks"}]
+        r93 = a93.handle_reply(obj_event("Thanks!", "<t1@x>", email="t@x.com", jev="other_human"))
+        a94, f94, s94 = make()
+        f94.history = history(mid="<o1@x>", text="We're good.")
+        f94.model_outputs = [dict(soft_out, reply_text="No worries, John.")]
+        r94 = a94.handle_reply(obj_event("We're good.", "<o1@x>", email="o@x.com"))
+        a95, f95, s95 = make()
+        f95.history = history(mid="<m1@x>", text="Not interested.")
+        f95.model_outputs = [{"status": 500}]
+        r95 = a95.handle_reply(obj_event("Not interested.", "<m1@x>", email="m@x.com"))
+
+        # ---- follow-up dates: an auto "later" promise, drafted when the day comes
+        later_out = {"intent": "later", "auto_send_ok": True, "reason": "try back next week",
+                     "reply_text": "Totally get it, I'll reach back out the week of the 12th.",
+                     "follow_up_date": "2026-10-12", "offer_times": False, "booking": {"kind": "none"}}
+        a96, f96, s96 = make(**sheet_cfg)
+        f96.history = history(text="Busy this week, try me next week.")
+        f96.model_outputs = [later_out]
+        r96 = a96.handle_reply(event(text="Busy this week, try me next week."))
+        state96 = s96.data.get(a96.thread_key("lukaeric@naironapp.com")) or {}
+        fu_early = a96.followups(apply=True)
+        a96.now = lambda: datetime(2026, 10, 12, 13, 0, tzinfo=timezone.utc)
+        fu_dry = a96.followups(apply=False)
+        f96.history = history(text="Busy this week, try me next week.") + [
+            {"type": "SENT", "time": "2026-10-08T07:43:40.000Z", "stats_id": "st-1",
+             "message_id": "<s3@naironscale.com>", "email_body": "<p>I'll reach back out the week of the 12th.</p>"}]
+        f96.model_outputs = [dict(yes_out, reply_text="Hi Dana, you said to try back this week. "
+                                  "Still up for the podcast?", offer_times=True)]
+        posts96_before = len(f96.slack("chat.postMessage"))
+        sends96_before = len(f96.sends())
+        fu_apply = a96.followups(apply=True)
+        posts96 = f96.slack("chat.postMessage")[posts96_before:]
+        state96b = s96.data.get(a96.thread_key("lukaeric@naironapp.com")) or {}
+        notes96 = [c for c in f96.sheet_calls() if "%21O" in c["url"]]
+        fu_again = a96.followups(apply=True)
+        # they wrote after the promise: skipped
+        a97, f97, s97 = make()
+        s97.put(a97.thread_key("x@y.com"), {"lead_email": "x@y.com", "channel": "C-TEST", "thread_ts": "1.1",
+                                            "follow_up": {"date": "2026-10-01", "promised_at": "2026-09-30T10:00:00Z"},
+                                            "last_reply_at": "2026-10-02T10:00:00Z"})
+        fu97 = a97.followups(apply=True)
+
+        # replay --objection (John): the objection path, its own dedupe key
+        f_r2 = _Fakes()
+        f_r2.history = history(text=john_text)
+        rev_no = replay_event(Smartlead(Http(f_r2.opener), "k"), "lukaeric@naironapp.com", "4102459",
+                              objection=True)
+        a98, f98, s98 = make(**sheet_cfg)
+        f98.history = history(text=john_text)
+        f98.model_outputs = [soft_out]
+        r98 = a98.handle_reply(rev_no)
+        r98b = a98.handle_reply(rev_no)
+        a98h, f98h, _ = make()
+        f98h.history = history(text="Remove me.")
+        f98h.model_outputs = [{"kind": "hard_no", "reason": "", "timing": False, "reply_text": "", "why": "x"}]
+        r98h = a98h.handle_reply(dict(rev_no))
+        # a live reply already processed does not block its replay
+        a98p, f98p, s98p = make()
+        s98p.put(a98p.thread_key("lukaeric@naironapp.com"), {
+            "channel": "C-TEST", "thread_ts": "1700000000.000050", "lead_email": "lukaeric@naironapp.com",
+            "campaign_id": "4102456", "processed_message_ids": ["mid:r1@mail.com"], "auto_sends": 0})
+        f98p.history = history()
+        f98p.model_outputs = [yes_out]
+        r98p = a98p.handle_reply(rev)
+        # add-followup (Clint): a minimal state, a compact parent when it is due
+        a99, f99, s99 = make(**sheet_cfg)
+        f99.lead_names = {"cthomas@porticopm.com": ("Clint", "Thomas")}
+        f99.lead_companies = {"cthomas@porticopm.com": "Portico"}
+        add_dry = a99.add_followup("cthomas@porticopm.com", "4102460", "2026-10-13", apply=False)
+        stored_after_dry = s99.data.get(a99.thread_key("cthomas@porticopm.com"))
+        add_bad = a99.add_followup("cthomas@porticopm.com", "4102460", "13/10/2026", apply=True)
+        add_apply = a99.add_followup("cthomas@porticopm.com", "4102460", "2026-10-13", apply=True)
+        state99 = s99.data.get(a99.thread_key("cthomas@porticopm.com")) or {}
+        slack_before99 = len(f99.slack("chat.postMessage"))
+        a99.now = lambda: datetime(2026, 10, 13, 13, 0, tzinfo=timezone.utc)
+        f99.history = history(text="You may be first I respond in years... try back next week.")
+        f99.model_outputs = [dict(yes_out, reply_text="Hi Clint, circling back like I said. "
+                                  "Still open to 20 minutes on where AI should never touch renters?",
+                                  offer_times=True)]
+        fu99 = a99.followups(apply=True)
+        posts99 = f99.slack("chat.postMessage")
+        state99b = s99.data.get(a99.thread_key("cthomas@porticopm.com")) or {}
+
         # Smartlead categories (Luka, 2026-10-08)
         a60, f60, s60 = make(category_writes=True)
         f60.history = history()
@@ -4715,11 +5214,112 @@ def selftest() -> list[str]:
     _check("replay CLI refuses without --draft-only", main(["replay", "--lead", "x@y.com",
                                                            "--campaign", "1"]) == 2, failures)
 
+    print("objections (Luka, 2026-10-08: turn a light no into a conversation)")
+    p90 = posts90[0]["body"] if posts90 else {"blocks": [], "text": ""}
+    _check("soft no (John): one model call with the objection schema, a compact 2-line parent, no siren",
+           r90.get("action") == "objection_opened" and r90.get("objection") == "soft_no"
+           and (call90.get("response_format") or {}).get("json_schema", {}).get("name") == "objection"
+           and "thread_ts" not in p90 and len(p90["blocks"]) == 2
+           and "Soft no" in json.dumps(p90["blocks"]) and "John Hifi" in json.dumps(p90["blocks"])
+           and "Draft in thread" in json.dumps(p90["blocks"]) and "\U0001F6A8" not in p90["text"], failures)
+    _check("...their reply, then a DRAFT with Send in the thread, never sent (objection: draft only)",
+           len(posts90) == 3 and all(c["body"].get("thread_ts") == state90.get("thread_ts") for c in posts90[1:])
+           and OBJECTION_DRAFT_REASON in r90.get("gate", []) and r90.get("decision") == "draft"
+           and "Either way, I won't keep emailing" in json.dumps(posts90[2]["body"]), failures)
+    _check("...sheet: Type 'soft no', How 'draft waiting'; category 3 (Not Interested)",
+           row90[7] == "soft no" and row90[9] == "draft waiting"
+           and [p_["category_id"] for p_ in f90.category_posts] == [3], failures)
+    _check("a second no in the thread: a quiet hard stop, no model call, no second draft",
+           s90_send.get("action") == "sent" and (state90b.get("objection") or {}).get("sent_at")
+           and r90b.get("action") == "objection_closed" and len(f90.model_calls()) == model_before90
+           and (state90c.get("objection") or {}).get("closed_at")
+           and row90b[7] == "hard no (second no)" and "consider DNC" in (row90b[14] or ""), failures)
+    _check("objection with a reason: 'Objection: already have an answering service', the video allowed",
+           r91.get("action") == "objection_opened" and r91.get("decision") == "draft"
+           and "Objection: already have an answering service" in json.dumps(parent91["body"]["blocks"])
+           and not any("not a configured asset" in g for g in r91.get("gate", [])), failures)
+    _check("re-engaged: they reply again after our sent objection reply -> answered as usual, "
+           "new row 're-engaged after objection reply', the original row 're-engaged'",
+           r91b.get("action") == "posted_in_thread" and r91b.get("decision") == "draft"
+           and (state91.get("objection") or {}).get("re_engaged_at")
+           and "re-engaged after objection reply" in (row91b[14] or "")
+           and any("re-engaged" in json.dumps(c["body"]) for c in notes91), failures)
+    _check("objection-stats: drafted 1, sent 1, re-engaged 1, rate 1.0",
+           (stats91.get("drafted"), stats91.get("sent"), stats91.get("re_engaged"), stats91.get("rate"))
+           == (1, 1, 1, 1.0), failures)
+    _check("hard no: quiet (no Slack, no send), sheet 'hard no' + 'consider DNC', category 3, no DNC",
+           r92.get("action") == "hard_no" and f92.slack("chat.postMessage") == [] and f92.sends() == []
+           and row92[7] == "hard no" and "consider DNC" in (row92[14] or "")
+           and [p_["category_id"] for p_ in f92.category_posts] == [3]
+           and not any(p_["category_id"] == 4 for p_ in f92.category_posts), failures)
+    _check("not a no at all ('Thanks!'): quiet, nothing posted",
+           r93.get("action") == "quiet" and f93.slack("chat.postMessage") == [], failures)
+    _check("a draft with no off-ramp line is flagged", "no off-ramp line" in r94.get("gate", []), failures)
+    _check("the model fails: quiet as before, the error logged, nothing posted",
+           r95.get("action") == "quiet" and r95.get("objection_error")
+           and f95.slack("chat.postMessage") == [], failures)
+
+    print("replay --objection and add-followup (2026-10-08)")
+    _check("replay --objection (John): soft no -> compact thread + draft (replay + objection reasons), "
+           "no sheet row, no send",
+           rev_no.get("is_positive") is False and rev_no.get("needs_reply") is False
+           and r98.get("action") == "objection_opened" and r98.get("decision") == "draft"
+           and OBJECTION_DRAFT_REASON in r98.get("gate", []) and REPLAY_DRAFT_REASON in r98.get("gate", [])
+           and f98.sends() == [] and f98.sheet_calls(":append") == [], failures)
+    _check("replaying it twice: the second is a duplicate (its own replay key)",
+           r98b.get("action") == "duplicate", failures)
+    _check("replay --objection of a hard no: nothing posted", r98h.get("action") == "hard_no"
+           and f98h.slack("chat.postMessage") == [], failures)
+    _check("a live reply already processed does not block its replay (replay key)",
+           r98p.get("action") == "posted_in_thread" and r98p.get("decision") == "draft"
+           and REPLAY_DRAFT_REASON in r98p.get("gate", []), failures)
+    _check("add-followup dry: a new thread planned, nothing saved; a bad date is refused",
+           add_dry.get("thread") == "new (opened when due)" and stored_after_dry is None
+           and add_bad.get("ok") is False, failures)
+    _check("add-followup apply: a minimal state (alerts channel, no Slack yet) with the promise",
+           add_apply.get("ok") and state99.get("follow_up", {}).get("date") == "2026-10-13"
+           and state99.get("thread_ts") is None and state99.get("channel") == "C-TEST"
+           and state99.get("lead_name") == "Clint Thomas" and slack_before99 == 0, failures)
+    p99 = posts99[0]["body"] if posts99 else {"blocks": [], "text": ""}
+    _check("due: a compact parent '🗓 Follow-up due · Clint Thomas (Portico) · mentorship', then the "
+           "draft in its thread",
+           [t["action"] for t in fu99["threads"]] == ["drafted"]
+           and "thread_ts" not in p99 and len(p99["blocks"]) == 2
+           and "Follow-up due" in json.dumps(p99["blocks"])
+           and "Clint Thomas (Portico) \u00b7 mentorship" in p99["blocks"][0]["text"]["text"]
+           and p99["blocks"][0]["text"]["text"].startswith("\U0001F5D3")
+           and all(c["body"].get("thread_ts") == state99b.get("thread_ts") for c in posts99[1:])
+           and len(posts99) >= 2 and f99.sends() == []
+           and (state99b.get("follow_up") or {}).get("drafted_at"), failures)
+
+    print("follow-up dates (2026-10-08)")
+    _check("an auto 'later' records the promise (date, promised_at) and its sheet row",
+           r96.get("decision") == "auto_sent"
+           and (state96.get("follow_up") or {}).get("date") == "2026-10-12"
+           and (state96.get("follow_up") or {}).get("sheet_row"), failures)
+    _check("before the date: not due; on the date (dry): would draft",
+           [t["action"] for t in fu_early["threads"]] == ["skip: not due"]
+           and [t["action"] for t in fu_dry["threads"]] == ["would draft"], failures)
+    _check("on the date: a DRAFT in the lead's existing thread (follow-up: draft only), never sent",
+           [t["action"] for t in fu_apply["threads"]] == ["drafted"]
+           and len(f96.sends()) == sends96_before == 1, failures)
+    _check("...posted under the existing thread, sheet Notes 'follow-up drafted', marked drafted",
+           posts96 and all(c["body"].get("thread_ts") == state96.get("thread_ts") for c in posts96)
+           and any(FOLLOWUP_DRAFT_REASON in json.dumps(s96.data.get(a96.draft_key(
+               (state96b.get("follow_up") or {}).get("draft_id") or "x")) or {}) for _ in [0])
+           and (state96b.get("follow_up") or {}).get("drafted_at")
+           and any("follow-up drafted" in json.dumps(c["body"]) for c in notes96), failures)
+    _check("idempotent: a second run skips it", [t["action"] for t in fu_again["threads"]]
+           == ["skip: already drafted"], failures)
+    _check("they wrote after the promise: skipped", [t["action"] for t in fu97["threads"]]
+           == ["skip: they wrote since"], failures)
+
     print("Smartlead categories (Luka, 2026-10-08)")
     jev_ = lambda t, c=0.9: {"type": t, "confidence": c}
     _check("mapping: yes/later 1, a time we did not book 1, an accepted booking 2, question/objection 5, "
            "objection Jev "
-           "not-interested 3; Jev only: OOO 6, left/referral 7, bounce 9, unsubscribe 3",
+           "not-interested 3; Jev only: OOO none (Smartlead restarts those), left/referral 7, bounce 9, "
+           "unsubscribe 3",
            [category_for("yes", "none", False, None), category_for("later", "none", False, None),
             category_for("yes", "new_time_no_tz", False, None), category_for("yes", "none", True, None),
             category_for("question", "none", False, None), category_for("objection", "none", False, None),
@@ -4729,7 +5329,7 @@ def selftest() -> list[str]:
             category_for("other", "none", False, jev_("referral")),
             category_for(None, None, False, jev_("bounce_or_block")),
             category_for(None, None, False, jev_("unsubscribe"))]
-           == [1, 1, 1, 2, 5, 5, 3, 6, 7, 7, 9, 3], failures)
+           == [1, 1, 1, 2, 5, 5, 3, None, 7, 7, 9, 3], failures)
     _check("no category for an unsure or 'other' Jev reading; never 4 (code refuses it)",
            category_for(None, None, False, jev_("out_of_office", 0.4)) is None
            and category_for(None, None, False, jev_("other_human")) is None
@@ -4747,8 +5347,8 @@ def selftest() -> list[str]:
                                    "pause_lead": False}]
            and (r60.get("category") or {}).get("written") is True
            and (ours60.get("4102456") or {}).get("id") == 1, failures)
-    _check("a quiet out-of-office (no thread): Jev -> Out Of Office (6)",
-           r61.get("action") == "quiet" and [p_["category_id"] for p_ in f61.category_posts] == [6],
+    _check("a quiet out-of-office (no thread): no category at all (Smartlead's autoReactivateOOO)",
+           r61.get("action") == "quiet" and f61.category_posts == [] and "category" not in r61,
            failures)
     _check("a category someone else set stands: no POST, 'kept'",
            f62.category_posts == [] and (r62.get("category") or {}).get("why")
@@ -4762,9 +5362,8 @@ def selftest() -> list[str]:
            and (click66.get("category") or {}).get("id") == 2, failures)
     _check("the slot was taken (nothing booked): Interested (1), never Meeting Request",
            "taken" in r67 and [p_["category_id"] for p_ in f67.category_posts] == [1], failures)
-    _check("a later out-of-office never downgrades Meeting Request; a yes never downgrades it either",
-           [p_["category_id"] for p_ in f63.category_posts] == [1, 2]
-           and (r63c.get("category") or {}).get("why") == "kept: a person's reply outranks an auto-reply"
+    _check("a later out-of-office writes nothing; a yes never downgrades Meeting Request",
+           [p_["category_id"] for p_ in f63.category_posts] == [1, 2] and "category" not in r63c
            and (r63d.get("category") or {}).get("why") == "kept: Meeting Request", failures)
     _check("a Smartlead failure never blocks the reply",
            r64.get("decision") == "auto_sent" and (r64.get("category") or {}).get("written") is False
@@ -4883,6 +5482,22 @@ def selftest() -> list[str]:
            (lambda c: (c.autosend, c.send_delay_seconds, c.max_auto_sends, c.model))(
                Config.from_env({})) == (False, 180, 2, DEFAULT_MODEL), failures)
 
+    print("every reply CCs Luka (2026-10-08: \"ALL replies!\")")
+    _check("every reply-email-thread call in this run (auto, Send, Book it, booking confirmations, "
+           "objection, follow-up, replay) carries cc = REPLY_CC",
+           len(_Fakes.all_reply_sends) >= 20
+           and all(b.get("cc") == "luka-cc@naironai.com" for b in _Fakes.all_reply_sends), failures)
+    f_cc = _Fakes()
+    a_cc = Agent(Config(slack_token="x", smartlead_key="k", openrouter_key="o", channel="C",
+                        reply_cc=""), MemoryStore(), opener=f_cc.opener, now=lambda: now, log=lambda l: None)
+    a_cc._send({"target": {"stats_id": "st", "message_id": "<m>", "time": _iso(now), "email_body": ""},
+                "campaign_id": "1"}, "Hi", schedule=False)
+    _check("REPLY_CC empty: no cc key; REPLY_CC 'a@x.com, b@x.com' is read comma-separated",
+           "cc" not in ((f_cc.sends() or [{}])[0].get("body") or {})
+           and Config.from_env({"REPLY_CC": " a@x.com, b@x.com ,"}).reply_cc == "a@x.com,b@x.com", failures)
+    _check("referral campaign pushes carry no cc (campaign emails, not replies)",
+           not any("cc" in json.dumps(push) for push in f40.lead_pushes), failures)
+
     print("nothing private in logs or output")
     printed = out.getvalue() + "\n".join(logs)
     _check("no key in any log line (Slack, Smartlead, OpenRouter, Google, Exa)",
@@ -4950,7 +5565,7 @@ def cmd_backfill_categories(args) -> int:
     return 0
 
 
-def replay_event(sl: "Smartlead", lead: str, campaign_id: str) -> dict:
+def replay_event(sl: "Smartlead", lead: str, campaign_id: str, *, objection: bool = False) -> dict:
     """The hand-off event for a lead's latest REPLY in a campaign, rebuilt
     from Smartlead (the shape `events.reply_handoff_event` sends), marked
     `replay` + `force_draft`: the agent drafts it, never sends it."""
@@ -4971,8 +5586,8 @@ def replay_event(sl: "Smartlead", lead: str, campaign_id: str) -> dict:
             "reply_text": html_to_text(raw), "reply_time": reply.get("time"),
             "smartlead": {"lead_id": lead_id, "message_id": reply.get("message_id"),
                           "stats_id": reply.get("stats_id")},
-            "reply_class": None, "is_positive": True, "is_auto_reply": False, "needs_reply": True,
-            "replay": True, "force_draft": True}
+            "reply_class": None, "is_positive": not objection, "is_auto_reply": False,
+            "needs_reply": not objection, "replay": True, "force_draft": True}
 
 
 def cmd_replay(args) -> int:
@@ -4984,9 +5599,10 @@ def cmd_replay(args) -> int:
         print("refused: replay is draft-only, pass --draft-only")
         return 2
     sl = Smartlead(Http(_default_opener), os.environ.get("SMARTLEAD_API_KEY", ""))
-    ev = replay_event(sl, args.lead, args.campaign)
+    ev = replay_event(sl, args.lead, args.campaign, objection=args.objection)
     print(f"{ev['lead_email']}: campaign {ev['campaign_id']} ({ev['campaign_name']}), reply "
-          f"{ev['reply_time']}, message {ev['smartlead']['message_id']} -> "
+          f"{ev['reply_time']}, message {ev['smartlead']['message_id']}"
+          + (" [objection path]" if args.objection else "") + " -> "
           + (f"invoke {args.function} (draft only)" if args.apply else
              f"would invoke {args.function} (draft only; dry run)"))
     if not args.apply:
@@ -4998,6 +5614,55 @@ def cmd_replay(args) -> int:
                     "--payload", f"file://{f.name}", os.devnull], check=True)
     os.unlink(f.name)
     return 0
+
+
+def _invoke(function: str, payload: dict) -> dict:
+    """One synchronous invoke of the agent Lambda (ops CLIs only)."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        src, out = os.path.join(tmp, "in.json"), os.path.join(tmp, "out.json")
+        with open(src, "w") as f:
+            json.dump(payload, f)
+        subprocess.run(["aws", "lambda", "invoke", "--function-name", function,
+                        "--cli-binary-format", "raw-in-base64-out", "--payload", f"file://{src}", out],
+                       check=True, stdout=subprocess.DEVNULL)
+        with open(out) as f:
+            return json.load(f)
+
+
+def _agent_function(env: str) -> str:
+    return "gtm-reply-agent" if env == "prod" else "gtm-reply-agent-dev"
+
+
+def cmd_objection_stats(args) -> int:
+    r = _invoke(_agent_function(args.env), {"kind": "objection_stats"})
+    rate = r.get("rate")
+    print(f"objections: drafted {r.get('drafted')}, sent {r.get('sent')}, re-engaged "
+          f"{r.get('re_engaged')}, closed after a second no {r.get('closed')}; re-engagement rate "
+          + (f"{rate:.0%}" if isinstance(rate, (int, float)) else "n/a (none sent yet)") + " (goal 25%)")
+    return 0 if r.get("ok") else 1
+
+
+def cmd_add_followup(args) -> int:
+    r = _invoke(args.function, {"kind": "add_followup", "lead": args.lead, "campaign_id": str(args.campaign),
+                                "date": args.date, "apply": bool(args.apply)})
+    if not r.get("ok"):
+        print(f"refused: {r.get('error') or r}")
+        return 1
+    print(f"{r.get('lead')}: follow-up {r.get('date')} on the {r.get('thread')} thread "
+          f"({r.get('campaign_name')})" + (f", replaces {r['replaces']}" if r.get("replaces") else "")
+          + (" -> saved" if args.apply else " -> dry run, nothing saved"))
+    return 0
+
+
+def cmd_followups(args) -> int:
+    r = _invoke(_agent_function(args.env), {"kind": "followups", "apply": bool(args.apply)})
+    for t in r.get("threads") or []:
+        print(f"{t.get('lead')}: follow up {t.get('date')} -> {t.get('action')}")
+    print(f"{_agent_function(args.env)} (today {r.get('today')}): "
+          + ("applied" if args.apply else "dry run, nothing drafted"))
+    return 0 if r.get("ok") else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -5013,11 +5678,31 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--lead", required=True)
     r.add_argument("--campaign", required=True)
     r.add_argument("--draft-only", action="store_true")
+    r.add_argument("--objection", action="store_true",
+                   help="a no: route it through the objection path (soft no / objection -> "
+                        "compact thread + draft; hard no -> nothing)")
     r.add_argument("--function", default="gtm-reply-agent")
     r.add_argument("--apply", action="store_true")
+    o = sub.add_parser("objection-stats", help="objection replies: drafted / sent / re-engaged / rate")
+    o.add_argument("--env", choices=("dev", "prod"), required=True)
+    af = sub.add_parser("add-followup", help="register a follow-up promise (dry unless --apply)")
+    af.add_argument("--lead", required=True)
+    af.add_argument("--campaign", required=True)
+    af.add_argument("--date", required=True, help="YYYY-MM-DD, the day the draft should appear")
+    af.add_argument("--function", default="gtm-reply-agent")
+    af.add_argument("--apply", action="store_true")
+    fu = sub.add_parser("followups", help="draft due follow-ups now (dry unless --apply)")
+    fu.add_argument("--env", choices=("dev", "prod"), required=True)
+    fu.add_argument("--apply", action="store_true")
     args = parser.parse_args(argv)
     if args.selftest:
         return 0 if not selftest() else 1
+    if args.cmd == "objection-stats":
+        return cmd_objection_stats(args)
+    if args.cmd == "followups":
+        return cmd_followups(args)
+    if args.cmd == "add-followup":
+        return cmd_add_followup(args)
     if args.cmd == "backfill-categories":
         return cmd_backfill_categories(args)
     if args.cmd == "replay":

@@ -22,3 +22,10 @@ link and an offer to use their calendar link right after your lines.
 - objection or other: short and gracious. Draft.
 
 Never pitch the leasing assistant or the podcast here unless they ask.
+
+## Objections (Luka, 2026-10-08: turn a light no into a conversation)
+
+One reply, short and gracious, never a pitch and no link: thank them, one
+curious line about their answer or what they would want from it, then an
+off-ramp ("Either way, I won't keep emailing."). Not right now: ask when
+would be a better time to check back.

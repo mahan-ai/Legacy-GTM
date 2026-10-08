@@ -2828,8 +2828,11 @@ after every reply it receives (quiet ones included):
   Book it pending, slot taken) → 1; **2 Meeting Request only when Cal.com
   accepted a booking** (the same moment Attio reads "Meeting booked"), and
   a successful Book it click upgrades the lead to 2; question/objection → 5 Information Request (an objection Jev
-  reads as not interested → 3); Jev only: out of office → 6, left company /
-  wrong person / referral → 7, not interested / unsubscribe → 3, bounce → 9.
+  reads as not interested → 3); Jev only: left company / wrong person /
+  referral → 7, not interested / unsubscribe → 3, bounce → 9. **Out of
+  office gets no category** (2026-10-08): Smartlead's autoReactivateOOO
+  restarts those leads itself (commit 60d6cf9). Objection-path replies (hard
+  no, soft no, objection) → 3.
   **4 (Do Not Contact) is never written by code** (`set_category` refuses it).
 - Read first (`GET /leads/?email=` → `lead_campaign_data[].lead_category_id`),
   write only when it is empty or the one we wrote last
@@ -2852,6 +2855,66 @@ after every reply it receives (quiet ones included):
   kind `category`, same empty-or-ours rule). Greg, Clint → 1; Sharee,
   Jonathan, April, Adriane → 7; Jody, Kathleen → 6. Dry run 2026-10-08: all
   8 empty, all 8 would be written. NOT run.
+
+**Objections (Luka 2026-10-08: "turn neutral/light objections/not
+interested into conversations, at least 25% of the time").** A human
+non-positive reply with no thread (not an auto-reply, not empty, not a
+referral / left-company / out-of-office / bounce, not a "talk to my
+colleague <address>") gets one model call with the context pack and
+`OBJECTION_INSTRUCTIONS` / `OBJECTION_SCHEMA` (kind, reason, timing,
+reply_text). Kinds:
+- `hard_no` (remove me, stop, hostile): quiet, never answered; sheet Type
+  "hard no", Notes "consider DNC" (no DNC is automated); category 3.
+- `soft_no` / `objection`: a compact thread in #alerts, no siren: a 2-line
+  parent ("🟡 Soft no · Name (Company) · campaign" or "🟡 Objection:
+  <reason> · …" + "Draft in thread ↓"), their reply, and a DRAFT with Send
+  (gate "objection: draft only"; "no off-ramp line" flags a draft without
+  "I won't keep emailing"); sheet Type "soft no" / "objection: <reason>";
+  category 3. The draft answers the reason only from the lane playbook's
+  Objections section; sales may offer the tour video.
+- `other` (not a no, e.g. "Thanks!"): quiet, as before.
+- One objection reply per thread, ever: a second non-positive human reply in
+  that thread is a quiet hard stop (no model call; Type "hard no (second
+  no)"). A positive reply or a question is answered as usual.
+- Re-engagement: when the objection draft was SENT and the lead replies again
+  (not an auto-reply, not a second no), the new row's Notes say "re-engaged
+  after objection reply" and the original row's Notes get "re-engaged".
+  `python3 -m tools.ingest.reply_agent objection-stats --env prod|dev`
+  (Lambda kind `objection_stats`, reads the thread states): drafted / sent /
+  re-engaged / closed / rate (goal 25%).
+- Live check, 2026-10-08 (read-only): John (john@hifipm.com, campaign
+  4086413, "No thanks, not interested right now.") reads soft_no, timing,
+  draft "John, totally get it… When would be a better time for me to check
+  back? Either way, I won't keep emailing.", guards clean, $0.03.
+
+**Follow-up dates (2026-10-08).** A reply that promises "I'll reach back out
+around X" (an auto-sent `later`, or a draft with a follow-up date sent by
+Send) stores `follow_up {date, promised_at, sheet_row}` on the thread.
+Weekdays 13:00 UTC (9am ET) EventBridge rule `gtm-reply-agent-followups`
+invokes the agent `{"kind": "followups", "apply": true}` (created
+idempotently by `deploy.sh`; dev has no rule, run it by hand):
+`python3 -m tools.ingest.reply_agent followups --env prod|dev [--apply]`.
+Every thread whose date has come (ET), not yet drafted, and with no reply
+from them since the promise (`last_reply_at`) gets a follow-up written by
+the model from the whole thread ("you said to try back this week…"),
+posted as a DRAFT with Send in the lead's existing thread (gate
+"follow-up: draft only"); the original row's Notes get "follow-up drafted";
+`follow_up.drafted_at` makes it once. Threads that promised a date before
+this shipped carry no `follow_up`; register those by hand:
+`python3 -m tools.ingest.reply_agent add-followup --lead EMAIL --campaign ID
+--date YYYY-MM-DD [--apply]` (Lambda kind `add_followup`; dry unless
+`--apply`). With no thread yet it saves a minimal state (alerts channel, no
+Slack message); when the day comes the run opens a compact parent ("🗓
+Follow-up due · Name (Company) · lane" + "Draft in thread ↓") and drafts in
+its thread. Clint Thomas (Portico, 4091647, "I'll circle back next week",
+2026-10-07) is the first: date 2026-10-13.
+
+**Replay a past no as an objection:** `python3 -m tools.ingest.reply_agent
+replay --lead EMAIL --campaign ID --draft-only --objection [--apply]` sends the
+reply through the objection path (soft no / objection → compact thread +
+draft; hard no → nothing). A replay is deduped on its own key
+(`replay:<message id>`), so a live reply already processed never blocks it
+and a second replay of the same message is a no-op.
 
 **Referral follow-up (Luka 2026-10-08).** A reply saying "X left, contact
 Y" or "talk to my colleague Y" (Jev left_company / out_of_office /
@@ -2962,6 +3025,14 @@ Smartlead plus `force_draft` and `replay`: the thread opens in Slack with
 a draft headed by gate reason "replay: draft only", nothing auto-sends or
 auto-books, and no sheet row is added (the old reply already has one). The
 event has no Attio ids, so the agent works from the Smartlead thread alone.
+
+**Every reply CCs Luka** (2026-10-08, "be sure that EACH reply CCs my main
+email luka@naironai.com ... ALL replies!"): `_send`, the only place a
+reply-email-thread call is built, adds `cc = REPLY_CC` (comma-separated)
+for every path: auto-send, Send, Book it, booking confirmations, objection
+and follow-up drafts, replays. Prod `REPLY_CC` defaults to
+luka@naironai.com in `deploy.sh`; dev uses lukaeric@naironteam.com (a test
+inbox). Referral campaign emails are campaign sends, never cc'd.
 
 **Smartlead contract (verified live 2026-10-08 by the orchestrator).**
 `GET /campaigns/{cid}/leads/{lead_id}/message-history` → `history[]`, NOT

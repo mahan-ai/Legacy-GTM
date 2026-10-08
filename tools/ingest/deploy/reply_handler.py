@@ -10,6 +10,9 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "category", "event": {...}}       from `reply_agent backfill-categories --apply`
     {"kind": "rebuild_cards", "apply": bool}   from `referrals rebuild-cards`
     {"kind": "refresh_cards", "apply": bool}   from `referrals refresh-cards`
+    {"kind": "followups", "apply": bool}       EventBridge (weekdays 13:00 UTC) / `reply_agent followups`
+    {"kind": "objection_stats"}                from `reply_agent objection-stats`
+    {"kind": "add_followup", "lead", "campaign_id", "date", "apply"}  from `reply_agent add-followup`
 
 Both arrive as async invokes. Deploy it with retries off (deploy-dev.sh sets
 MaximumRetryAttempts 0): a reply that sends email is handled at most once,
@@ -82,6 +85,16 @@ def handler(event: dict, context) -> dict:
     if kind == "referral":
         # `referrals backfill --apply`: the referral flow alone for a past reply.
         return agent.handle_referral(event.get("event") or {})
+    if kind == "followups":
+        # EventBridge weekdays 13:00 UTC ({"apply": true}), or `reply_agent followups`.
+        return agent.followups(apply=bool(event.get("apply")))
+    if kind == "add_followup":
+        # `reply_agent add-followup`: a promise made outside the agent.
+        return agent.add_followup(event.get("lead"), event.get("campaign_id"), event.get("date"),
+                                  apply=bool(event.get("apply")))
+    if kind == "objection_stats":
+        # `reply_agent objection-stats`: drafted / sent / re-engaged / rate.
+        return agent.objection_stats()
     if kind == "refresh_cards":
         # `referrals refresh-cards [--apply]`: the title lookup again for pending cards.
         return agent.refresh_cards(apply=bool(event.get("apply")))

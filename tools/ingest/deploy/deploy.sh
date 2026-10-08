@@ -34,6 +34,8 @@
 #   REPLY_AUTOBOOK=on   book a time the lead picks on Luka's Cal.com. Default off.
 #   SMARTLEAD_CATEGORY_WRITES=off  stop writing Smartlead lead categories. Default on.
 #   REFERRAL_LANES      lanes whose referrals are followed up. Default "sales".
+#   REPLY_CC            every reply the agent sends CCs this (Luka, 2026-10-08:
+#                       "ALL replies!"). Default luka@naironai.com.
 # Referral follow-up rides the same agent and is off until .env carries
 # REFERRAL_CAMPAIGNS_JSON (the four referral/Leasing/L1..L4 ids, from
 # `referrals campaigns --env prod --apply` with REFERRAL_PROD_GO=1);
@@ -229,6 +231,7 @@ if [ "$FAST_REPLY" = on ]; then
   REFERRAL_FIELD_FORMAT="html" \
   REFERRAL_ATTIO_WRITES="${REFERRAL_ATTIO_WRITES:-on}" \
   APIFY_TOKEN="${APIFY_TOKEN:-}" \
+  REPLY_CC="${REPLY_CC:-luka@naironai.com}" \
   REFERRAL_LANES="${REFERRAL_LANES:-sales}" \
   EXA_API_KEY="${EXA_API_KEY:-}" \
   REPLY_AUTOBOOK="${REPLY_AUTOBOOK:-off}" \
@@ -242,7 +245,7 @@ keys = ["INGEST_BUCKET", "ATTIO_API_KEY", "SMARTLEAD_API_KEY", "OPENROUTER_API_K
         "REPLY_SEND_DELAY_SECONDS", "REPLY_MAX_AUTO_SENDS", "REPLY_AGENT_MODEL",
         "REPLY_SHEET_ID", "REPLY_SHEET_TAB", "REFERRAL_CAMPAIGNS_JSON", "REFERRAL_FIELD_FORMAT",
         "REFERRAL_ATTIO_WRITES", "REFERRAL_LANES", "EXA_API_KEY", "REPLY_AUTOBOOK",
-        "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN"]
+        "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN", "REPLY_CC"]
 env = {k: os.environ.get(k, "") for k in keys}
 try:
     client = json.load(open(os.environ["GSHEETS_CLIENT_FILE"]))
@@ -285,7 +288,30 @@ json.dump({"Variables": env}, sys.stdout)
   # posts its own failures into Slack instead.
   aws lambda put-function-event-invoke-config --function-name "$REPLY_FUNCTION" --region "$REGION" \
     --maximum-retry-attempts 0 --maximum-event-age-in-seconds 3600 >/dev/null
+  # Follow-up dates (2026-10-08): weekdays 13:00 UTC (9am ET), EventBridge
+  # invokes the agent with {"kind": "followups", "apply": true}: every
+  # thread whose promised follow-up date has come gets a DRAFT in its thread.
+  # Idempotent: put-rule / put-targets replace, add-permission once.
+  FOLLOWUP_RULE="gtm-reply-agent-followups"
+  aws events put-rule --name "$FOLLOWUP_RULE" --region "$REGION" --state ENABLED \
+    --schedule-expression "cron(0 13 ? * MON-FRI *)" >/dev/null
+  RULE_ARN=$(aws events describe-rule --name "$FOLLOWUP_RULE" --region "$REGION" --query Arn --output text)
+  AGENT_ARN=$(aws lambda get-function --function-name "$REPLY_FUNCTION" --region "$REGION" \
+    --query Configuration.FunctionArn --output text)
+  aws lambda add-permission --function-name "$REPLY_FUNCTION" --region "$REGION" \
+    --statement-id followups-schedule --action lambda:InvokeFunction \
+    --principal events.amazonaws.com --source-arn "$RULE_ARN" >/dev/null 2>&1 || true
+  TARGETS_FILE=$(mktemp -t gtm-followup-targets)
+  AGENT_ARN="$AGENT_ARN" python3 -c '
+import json, os, sys
+json.dump([{"Id": "reply-agent", "Arn": os.environ["AGENT_ARN"],
+            "Input": json.dumps({"kind": "followups", "apply": True})}], sys.stdout)
+' > "$TARGETS_FILE"
+  aws events put-targets --rule "$FOLLOWUP_RULE" --region "$REGION" \
+    --targets "file://$TARGETS_FILE" >/dev/null
+  rm -f "$TARGETS_FILE"
   echo "fast reply: $REPLY_FUNCTION ready (autosend $REPLY_AUTOSEND), gtm-ingest hands replies to it"
+  echo "follow-ups: $FOLLOWUP_RULE weekdays 13:00 UTC"
 else
   echo "fast reply: OFF (FAST_REPLY=off), gtm-ingest alerts as before"
 fi

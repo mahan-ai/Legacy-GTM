@@ -44,3 +44,10 @@ calendar link right after your lines.
   referral ask for the intro. Draft.
 
 Never pitch the leasing assistant here. Never say "no prep".
+
+## Objections (Luka, 2026-10-08: turn a light no into a conversation)
+
+One reply, short and gracious, never a pitch and no link: thank them, one
+curious line about their answer or what they would want from it, then an
+off-ramp ("Either way, I won't keep emailing."). Not right now: ask when
+would be a better time to check back.

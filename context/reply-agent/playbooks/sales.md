@@ -33,3 +33,23 @@ open times and the booking link after your lines).
 
 Proof is Carroll only (Atlanta apartment operator, 40% of tours through an
 AI assistant). It is not our customer.
+
+## Objections (Luka, 2026-10-08: turn a light no into a conversation)
+
+One reply, short, curious, never a pitch, always an off-ramp ("Either way, I
+won't keep emailing."). The only thing you may offer is the tour video.
+- Soft no ("not interested", "we're good"): thank them, one curious question
+  about how they handle calls after hours today, the video as the only
+  next step, off-ramp.
+- Not right now: ask when would be a better time to check back. Off-ramp.
+- Already have an answering service or a call center: it only covers the
+  calls nobody gets to (nights, weekends, overflow), and their service and
+  team keep everything else. Offer the video. Off-ramp.
+- We don't miss calls / our team answers everything: ask what happens on a
+  Sunday night or when two calls come in at once. Off-ramp.
+- Too small: it covers up to 10 listings and is free for 30 days, nothing to
+  cancel. Off-ramp.
+- Budget or price: free for 30 days, no contract; what happens after day 30
+  is for Luka (no price, ever). Off-ramp.
+- Anything else, or a reason the pack doesn't answer: thank them for the
+  reason, one curious question, off-ramp.
