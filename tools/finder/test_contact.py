@@ -874,6 +874,83 @@ def test_stale_invalid_falls_through():
               round(2 * unit['verify'] + unit.get('findymail_find', 0.0), 6))
 
 
+class EntryAttio(FixtureContactAttio):
+    """`email_verification` as Attio stores it (probed live 2026-10-08 on a
+    real person): writing the option the select already holds keeps its
+    value entry and `active_from`; `[]` clears it; any other option opens a
+    new entry dated now."""
+
+    def merge(self, obj, record_id, values):
+        super().merge(obj, record_id, values)
+        record = self.by_ids(obj, [record_id]).get(record_id)
+        grade = values.get('email_verification')
+        if record is None or grade is None:
+            return None
+        held = record['values'].get('email_verification') or []
+        if grade == []:
+            record['values']['email_verification'] = []
+        elif not held or held[0]['option']['title'] != grade:
+            record['values']['email_verification'] = [
+                {'option': {'title': grade}, 'active_from': f'{TODAY}T12:00:00.000000000Z'}]
+        return None
+
+
+def test_regrade_reads_fresh():
+    """2026-10-08: a stale Verified re-verified Verified was written back
+    with the same option, Attio kept the August entry, and pre-flight held
+    12 approved picks `gate:stale_verification` ("set 66 days ago") on the
+    day they were re-checked. A grade equal to the one held is cleared, then
+    written, so it reads 0 days old; a changed grade needs no clear."""
+    from datetime import date
+    from ..ingest.preflight import verification_age_days
+    attio = {
+        'companies': [_company('c-r', 'r.example.com', catch_all='No')],
+        'people': [
+            # re-verified on file, same grade
+            _person('r-same', 'Ron', 'Reed', 'c-r', emails=['ron@r.example.com'],
+                    verification='Verified', verified_on='2026-08-01'),
+            # old address rejected, a new one found Verified: same grade too
+            _person('r-moved', 'Sue', 'Ray', 'c-r', emails=['sue.old@r.example.com'],
+                    verification='Verified', verified_on='2026-08-01'),
+            # Catch-all re-graded Verified: the grade changes, one write
+            _person('r-changed', 'Tia', 'Tam', 'c-r', emails=['tia@r.example.com'],
+                    verification='Catch-all', verified_on='2026-08-01'),
+        ],
+        'queue': [],
+    }
+    vendors = {'verify': {'ron@r.example.com': 'valid', 'tia@r.example.com': 'valid',
+                          'sue.ray@r.example.com': 'valid'},
+               'garbage': {}, 'vendor_errors': [],
+               'finds': {'findymail': {'sue ray@r.example.com': 'sue.ray@r.example.com'}}}
+    picks = [{'record_id': r, 'campaign_ids': ['1']} for r in ('r-same', 'r-moved', 'r-changed')]
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(attio, vendors, dry_run=False)
+        fakes['attio'] = EntryAttio(attio, dry_run=False)
+        code, report = run_contact(picks=picks, apply=True, label='t', today=TODAY,
+                                   runs_directory=d, **fakes)
+        check('regrade: exit 0', code, 0)
+        _balanced('regrade', report)
+        rows = _rows(report)
+        check('regrade: all three found Verified',
+              {r: (rows[r]['outcome'], rows[r]['reason']) for r in rows},
+              {r: ('found_verified', 'found') for r in ('r-same', 'r-moved', 'r-changed')})
+        after = fakes['attio'].by_ids('people', list(rows))
+        check("regrade: pre-flight's age reads 0 days for every re-graded pick",
+              {r: verification_age_days(after[r], date.fromisoformat(TODAY)) for r in after},
+              {'r-same': 0, 'r-moved': 0, 'r-changed': 0})
+        calls: dict[str, list] = {}
+        for obj, rid, values in fakes['attio'].merge_calls:
+            if obj == 'people':
+                calls.setdefault(rid, []).append(list(values))
+        check('regrade: a same grade is cleared first; a changed grade is one write', calls,
+              {'r-same': [['email_verification'], ['email_verification', 'contact_checked_at']],
+               'r-moved': [['email_verification'],
+                           ['email_addresses', 'email_verification', 'contact_checked_at']],
+               'r-changed': [['email_verification', 'contact_checked_at']]})
+        check('regrade: write flags', [f['id'] for f in _stage(report, 'write')['flags']],
+              ['r-same', 'r-moved'])
+
+
 def test_reverify_age_matches_preflight():
     from ..ingest.preflight import STALE_VERIFICATION_DAYS
     from .contact import STALE_DAYS
@@ -950,6 +1027,7 @@ TESTS = [
     test_probed_catch_all_cap,
     test_stale_on_file,
     test_stale_invalid_falls_through,
+    test_regrade_reads_fresh,
     test_reverify_age_matches_preflight,
     test_duplicate_record_id,
     test_apply_with_fixtures_refused,

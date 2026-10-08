@@ -1,0 +1,640 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-oct08-stale-refresh-contact",
+ "label": "oct08-stale-refresh-contact",
+ "started": "2026-10-08T13:38:48Z",
+ "ended": "2026-10-08T13:39:57Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 12,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "93b8d672-7d33-47ec-bb67-0580c4e895c3",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    }
+   ],
+   "flags": [
+    {
+     "id": "b96e5617-3d77-4a64-87f3-d28755363b82",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    },
+    {
+     "id": "9b231605-3477-47df-baca-35df0d4d0c0b",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    },
+    {
+     "id": "2b00d99b-e4a2-4bef-9c5f-ddd42fb6c297",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    },
+    {
+     "id": "fd6f033f-7ec8-4a9a-a3d0-98a1d05a4d9e",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    },
+    {
+     "id": "ac3356a2-7f5e-4d18-bfb7-87d81c1b4ee1",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    },
+    {
+     "id": "58e7af49-e2ff-47bd-ba51-86a1d4659a60",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    },
+    {
+     "id": "3e9d633b-97d3-4091-a432-097d574b350b",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    },
+    {
+     "id": "8caf0e61-d6e3-441a-aa53-3b4eff47e1d3",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    },
+    {
+     "id": "81bb6c41-b956-4513-b1d7-8defbdf77dea",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    },
+    {
+     "id": "fb30002a-423c-4108-9308-97d93c4c1b4e",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    },
+    {
+     "id": "3f2e7e24-726a-473d-b136-5591d51f08ab",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 35 days ago"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "recheck",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.124
+  },
+  {
+   "name": "convention",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.383
+  },
+  {
+   "name": "write",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "b96e5617-3d77-4a64-87f3-d28755363b82",
+     "reason": "contact:grade_refreshed",
+     "detail": "Verified cleared, then written again"
+    },
+    {
+     "id": "9b231605-3477-47df-baca-35df0d4d0c0b",
+     "reason": "contact:grade_refreshed",
+     "detail": "Verified cleared, then written again"
+    },
+    {
+     "id": "2b00d99b-e4a2-4bef-9c5f-ddd42fb6c297",
+     "reason": "contact:grade_refreshed",
+     "detail": "Verified cleared, then written again"
+    },
+    {
+     "id": "fd6f033f-7ec8-4a9a-a3d0-98a1d05a4d9e",
+     "reason": "contact:grade_refreshed",
+     "detail": "Verified cleared, then written again"
+    },
+    {
+     "id": "ac3356a2-7f5e-4d18-bfb7-87d81c1b4ee1",
+     "reason": "contact:grade_refreshed",
+     "detail": "Verified cleared, then written again"
+    },
+    {
+     "id": "58e7af49-e2ff-47bd-ba51-86a1d4659a60",
+     "reason": "contact:grade_refreshed",
+     "detail": "Verified cleared, then written again"
+    },
+    {
+     "id": "3e9d633b-97d3-4091-a432-097d574b350b",
+     "reason": "contact:grade_refreshed",
+     "detail": "Verified cleared, then written again"
+    },
+    {
+     "id": "8caf0e61-d6e3-441a-aa53-3b4eff47e1d3",
+     "reason": "contact:grade_refreshed",
+     "detail": "Verified cleared, then written again"
+    },
+    {
+     "id": "81bb6c41-b956-4513-b1d7-8defbdf77dea",
+     "reason": "contact:grade_refreshed",
+     "detail": "Verified cleared, then written again"
+    },
+    {
+     "id": "fb30002a-423c-4108-9308-97d93c4c1b4e",
+     "reason": "contact:grade_refreshed",
+     "detail": "Verified cleared, then written again"
+    },
+    {
+     "id": "3f2e7e24-726a-473d-b136-5591d51f08ab",
+     "reason": "contact:grade_refreshed",
+     "detail": "Verified cleared, then written again"
+    }
+   ],
+   "seconds": 13.827
+  },
+  {
+   "name": "queue",
+   "arrived": 12,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "93b8d672-7d33-47ec-bb67-0580c4e895c3",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "b96e5617-3d77-4a64-87f3-d28755363b82",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "9b231605-3477-47df-baca-35df0d4d0c0b",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "2b00d99b-e4a2-4bef-9c5f-ddd42fb6c297",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "fd6f033f-7ec8-4a9a-a3d0-98a1d05a4d9e",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "ac3356a2-7f5e-4d18-bfb7-87d81c1b4ee1",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "58e7af49-e2ff-47bd-ba51-86a1d4659a60",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "3e9d633b-97d3-4091-a432-097d574b350b",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "8caf0e61-d6e3-441a-aa53-3b4eff47e1d3",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "81bb6c41-b956-4513-b1d7-8defbdf77dea",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "fb30002a-423c-4108-9308-97d93c4c1b4e",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "3f2e7e24-726a-473d-b136-5591d51f08ab",
+     "reason": "contact:already_queued",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.912
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0001,
+  "by_kind": {
+   "verify": 0.0001
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 62.248,
+  "by_stage": {
+   "pick": 0.002,
+   "recheck": 6.124,
+   "convention": 0.0,
+   "finders": 0.0,
+   "verify": 0.0,
+   "outcome": 31.383,
+   "write": 13.827,
+   "queue": 10.912
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/oct08-stale-refresh-picks.json",
+  "today": "2026-10-08",
+  "rows": [
+   {
+    "record_id": "93b8d672-7d33-47ec-bb67-0580c4e895c3",
+    "account_id": "f6e68cce-2fc8-426d-a362-727959a009d7",
+    "domain": "rpmpinnacle.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "scott@rpmpinnacle.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "b96e5617-3d77-4a64-87f3-d28755363b82",
+    "account_id": "c77b8208-2278-438b-bf70-3f205bc80841",
+    "domain": "hifipm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "john@hifipm.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "9b231605-3477-47df-baca-35df0d4d0c0b",
+    "account_id": "69587b49-b449-4ef5-9401-1db474517a25",
+    "domain": "robertsflorida.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "croberts@robertsflorida.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "2b00d99b-e4a2-4bef-9c5f-ddd42fb6c297",
+    "account_id": "852e96dc-9261-4a52-be07-fa4de428317c",
+    "domain": "julianproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "bojulian@julianproperties.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "fd6f033f-7ec8-4a9a-a3d0-98a1d05a4d9e",
+    "account_id": "9307b36f-2f33-4574-ae49-049a3a055cfa",
+    "domain": "santerraproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "kim@santerraproperties.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "ac3356a2-7f5e-4d18-bfb7-87d81c1b4ee1",
+    "account_id": "f1c0fc9a-d43b-44b8-ac88-f8ac50cd2835",
+    "domain": "bobschmitzproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "info@bobschmitzproperties.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "58e7af49-e2ff-47bd-ba51-86a1d4659a60",
+    "account_id": "b2d51b03-269f-4067-ad90-8cef81485485",
+    "domain": "rpmtoday.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "lee@rpmtoday.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "3e9d633b-97d3-4091-a432-097d574b350b",
+    "account_id": "ed5efafb-1ff9-42d5-88b0-6ae34660c7d5",
+    "domain": "seedpropertygroup.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "tammy@seedpropertygroup.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "8caf0e61-d6e3-441a-aa53-3b4eff47e1d3",
+    "account_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+    "domain": "centrerealtygroup.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jack.foster@centrerealtygroup.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "81bb6c41-b956-4513-b1d7-8defbdf77dea",
+    "account_id": "49e2c701-5672-45f3-a497-452f4c59e5a5",
+    "domain": "century21elite.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "patty@century21elite.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "fb30002a-423c-4108-9308-97d93c4c1b4e",
+    "account_id": "1f8b195c-1931-4b42-b335-76fd1ef17971",
+    "domain": "northbaycos.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "daniel@northbaycos.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "3f2e7e24-726a-473d-b136-5591d51f08ab",
+    "account_id": "4cba66f3-b501-464e-97f8-3cc3313af697",
+    "domain": "greenzang.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "david@greenzang.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 12,
+   "found_catch_all": 0,
+   "not_found": 0,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [],
+  "rechecked": {
+   "picks": 11,
+   "still_sendable": 11,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0001,
+   "by_kind": {
+    "verify": 0.0001
+   }
+  },
+  "catch_all": {
+   "hifipm.com": "No",
+   "robertsflorida.com": "No",
+   "julianproperties.com": "No",
+   "santerraproperties.com": "No",
+   "bobschmitzproperties.com": "No",
+   "rpmtoday.com": "No",
+   "seedpropertygroup.com": "No",
+   "centrerealtygroup.com": "No",
+   "century21elite.com": "No",
+   "northbaycos.com": "No",
+   "greenzang.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {
+   "hifipm.com": "first",
+   "robertsflorida.com": "flast",
+   "santerraproperties.com": "first",
+   "rpmtoday.com": "first",
+   "seedpropertygroup.com": "first",
+   "centrerealtygroup.com": "first.last",
+   "century21elite.com": "first",
+   "northbaycos.com": "first",
+   "greenzang.com": "first"
+  },
+  "vendor_http_status": {}
+ }
+}

@@ -689,6 +689,16 @@ behaviour exactly.
   find was recorded `not_found`: 4 finds in three weeks with 9,976 credits
   untouched. It now reads `email_status` first; a hand test on 3 Findymail
   misses found 1 valid address.
+- **Writing a select the option it already holds does not re-date it**
+  (probed live 2026-10-08). Pre-flight, the planner and `contact` age a
+  grade by its value entry's `active_from`; a PUT or PATCH of the same
+  `email_verification` keeps the old entry, so 12 picks re-verified that
+  morning were still held `gate:stale_verification` ("set 66 days ago").
+  Clearing it (`merge` with `[]`) and then writing it opens a new entry
+  dated now. `contact._same_grade` does this for any `found` pick whose
+  grade equals the one held (flag `contact:grade_refreshed`), never for a
+  pick the verifier did not grade this run. `test_regrade_reads_fresh`
+  models Attio's behaviour and is the regression lock.
 - **`'Error'` and `'Unknown'` are different failures and grade
   differently.** `probe_catch_all` returns `'Error'` for every domain in a
   control run that failed outright (FAILED/TIMED-OUT/ABORTED/ERROR) —

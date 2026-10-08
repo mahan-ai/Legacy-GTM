@@ -11,8 +11,9 @@ address on file was verified more than `STALE_DAYS` ago (or on no known
 date) is not reused as found: pre-flight blocks a benched address that old
 (`gate:stale_verification`), so the stored address is re-verified first, on
 its own stage (`recheck`, the vulnv verifier only, no new finding). Still
-sendable, it is written back with its fresh grade and `contact_checked_at`
-(so the grade's `active_from` is today). Rejected (`verify:invalid`), the
+sendable, it is written back with its fresh grade and `contact_checked_at`;
+a grade equal to the one held is cleared first, because only a new value
+entry moves its `active_from` to today. Rejected (`verify:invalid`), the
 address is dropped and the pick falls through to the convention and the
 waterfall like any other lookup; if that finds nothing, `Invalid` is still
 written so the dead address is never re-checked again. At
@@ -128,7 +129,9 @@ FLAGS: dict[str, frozenset[str]] = {
     'finders': FINDER_FLAGS['finders'],
     'verify': FINDER_FLAGS['verify'],
     'outcome': frozenset(),
-    'write': frozenset(),
+    # the grade Attio already held was cleared and written again, so its
+    # value entry (and `active_from`) is today's (`_same_grade`)
+    'write': frozenset({'contact:grade_refreshed'}),
     'queue': frozenset(),
 }
 
@@ -831,6 +834,18 @@ def _planned_write(row: dict, record: dict | None, today: str) -> dict | None:
     return values
 
 
+def _same_grade(row: dict, record: dict | None, values: dict) -> bool:
+    """True when a grade the verifier gave this run is the one Attio already
+    holds. Attio keeps a select's value entry when it is written the option
+    it holds (PUT or PATCH, probed live 2026-10-08), so `active_from`, the
+    date pre-flight and the planner age a grade by, would not move and the
+    pick would be held `gate:stale_verification`. Only a `found` pick was
+    re-graded today; nothing else is ever re-dated."""
+    grade = values.get('email_verification')
+    return (row['reason'] == 'found' and grade is not None
+            and grade == Attio.value(record or {}, 'email_verification'))
+
+
 def _write_stage(picks, stage, *, attio, people, rows, today: str, apply: bool) -> set[str]:
     planned = [(p.record_id, _planned_write(rows[p.record_id], people.get(p.record_id), today))
                for p in picks]
@@ -840,11 +855,20 @@ def _write_stage(picks, stage, *, attio, people, rows, today: str, apply: bool) 
     for rid, values in planned:
         row = rows[rid]
         row['writes'] = values
+        refresh = _same_grade(row, people.get(rid), values)
+        if refresh:
+            stage.flag(rid, 'contact:grade_refreshed',
+                       detail=f"{values['email_verification']} cleared, then written again")
         if apply:
+            cleared = False
             try:
+                if refresh:
+                    # only a new value entry carries today's active_from
+                    attio.merge(PEOPLE, rid, {'email_verification': []})
+                    cleared = True
                 attio.merge(PEOPLE, rid, values)
             except AttioError as error:
-                detail = str(error)[:200]
+                detail = str(error)[:200] + ('; email_verification left blank' if cleared else '')
                 stage.stop(rid, 'contact:write_failed', detail=detail)
                 row['detail'] = f"{row['detail']}; write failed: {detail}".lstrip('; ')
                 if row['reason'] == 'found':
