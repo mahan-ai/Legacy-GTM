@@ -1,0 +1,213 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b7-find-ppmgmtonline-com",
+ "label": "loop-oct07-b7-find-ppmgmtonline-com",
+ "started": "2026-10-08T08:17:04Z",
+ "ended": "2026-10-08T08:18:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.433
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:ppmgmtonline.com:E",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:ppmgmtonline.com:L",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:ppmgmtonline.com:O",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:ppmgmtonline.com:X",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:ppmgmtonline.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 2.137
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:ppmgmtonline.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 55.199
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000167,
+  "total_usd": 0.0072,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0072,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 59.769,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.433,
+   "linkedin": 2.137,
+   "website": 55.199,
+   "extract": 0.0,
+   "label": 0.0,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct07-b7-find-ppmgmtonline-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct07-b7-find-ppmgmtonline-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0072,
+   "by_kind": {
+    "exa_company": 0.007,
+    "llm_extract": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ppmgmtonline.com",
+    "record_id": "c0209827-4575-4547-a14b-9353c7a628b2",
+    "identity": {
+     "attio_name": "Premier Property Management Services, LLC",
+     "site_name": "Premier Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": null,
+     "linkedin_source": null,
+     "linkedin_action": "none",
+     "detail": "attio name shares no word with 'ppmgmtonline'; the site's title carries it; repair: exa has no company page on the domain"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "none": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": []
+ }
+}

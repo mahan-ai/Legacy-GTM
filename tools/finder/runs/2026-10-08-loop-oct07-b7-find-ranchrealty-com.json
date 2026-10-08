@@ -1,0 +1,279 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b7-find-ranchrealty-com",
+ "label": "loop-oct07-b7-find-ranchrealty-com",
+ "started": "2026-10-08T08:20:29Z",
+ "ended": "2026-10-08T08:22:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.247
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:ranchrealty.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:ranchrealty.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:ranchrealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.976
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 55.255
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "xr:ranchrealty.com:6",
+     "reason": "extract:title_not_near_name",
+     "detail": "Ken Jacobson / Sales, & Leasing Agent"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:ranchrealty.com:ACwAABLvg80BToMb5sa7otfPlI-_Oi7pdlPcqLM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:ranchrealty.com:reinhard-aberer",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ranchrealty.com:ACwAAAQ90y4BRCywGKB_TzIHi2UUzrot1KReIwg",
+     "reason": "label:company_mismatch",
+     "detail": "Ranch Realty"
+    },
+    {
+     "id": "li:ranchrealty.com:ACwAAAQ90y4BRCywGKB_TzIHi2UUzrot1KReIwg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ranchrealty.com:ACwAAAgl4NUBFxqs2fZwfUTFRbTy-UyWJ69RrAE",
+     "reason": "label:company_mismatch",
+     "detail": "Ranch Realty"
+    },
+    {
+     "id": "li:ranchrealty.com:ACwAAAgl4NUBFxqs2fZwfUTFRbTy-UyWJ69RrAE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:ranchrealty.com:leo-berg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.006
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:ranchrealty.com:leo-berg",
+     "reason": "merge:duplicate",
+     "detail": "li:ranchrealty.com:ACwAAAQ90y4BRCywGKB_TzIHi2UUzrot1KReIwg"
+    },
+    {
+     "id": "web:ranchrealty.com:mike-berg",
+     "reason": "merge:duplicate",
+     "detail": "li:ranchrealty.com:ACwAAAgl4NUBFxqs2fZwfUTFRbTy-UyWJ69RrAE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ranchrealty.com:ACwAAAgl4NUBFxqs2fZwfUTFRbTy-UyWJ69RrAE",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Leasing agent"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:ranchrealty.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0475,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000701,
+  "total_usd": 0.0482,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0482,
+  "usd_per_person": 0.0048
+ },
+ "timings": {
+  "total_seconds": 92.488,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.247,
+   "linkedin": 16.976,
+   "website": 55.255,
+   "extract": 0.003,
+   "label": 17.006,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct07-b7-find-ranchrealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct07-b7-find-ranchrealty-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0482,
+   "by_kind": {
+    "persona_profile": 0.0475,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000225,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ranchrealty.com",
+    "record_id": "ebf81351-5b99-4ffe-b8e3-2bce35d85afb",
+    "identity": {
+     "attio_name": "Ranch Realty & Ranch Realty Property Management",
+     "site_name": "Ranch Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ranch-realty",
+     "linkedin": "https://www.linkedin.com/company/ranch-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ranchrealty.com/about-us"
+    ],
+    "people_found": 10,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "ranchrealty.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

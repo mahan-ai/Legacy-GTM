@@ -1,0 +1,259 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b7-find-rstrents-com",
+ "label": "loop-oct07-b7-find-rstrents-com",
+ "started": "2026-10-08T08:18:49Z",
+ "ended": "2026-10-08T08:19:43Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.931
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:rstrents.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:rstrents.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:rstrents.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.62
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.246
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:rstrents.com:ACwAAAHVluYByBlGmlZjZXEXIwG10LCIoFgwsLg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rstrents.com:ACwAAAAmLW4BZIqS8Jke9sgRK-u6dlH0gq73z5E",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rstrents.com:ACwAAAU7i3oBFnTMjgtjhUd6jRs0hBPn5DBuGvM",
+     "reason": "label:company_mismatch",
+     "detail": "RST and Associates LLC"
+    },
+    {
+     "id": "li:rstrents.com:ACwAAAU7i3oBFnTMjgtjhUd6jRs0hBPn5DBuGvM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rstrents.com:ACwAAA_RbFMBHcN8QJ8dX_P-thwLmxztBaa0tk4",
+     "reason": "label:company_mismatch",
+     "detail": "RST and Associates"
+    },
+    {
+     "id": "li:rstrents.com:ACwAAA_RbFMBHcN8QJ8dX_P-thwLmxztBaa0tk4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rstrents.com:ACwAAAHVluYByBlGmlZjZXEXIwG10LCIoFgwsLg",
+     "reason": "label:company_mismatch",
+     "detail": "Sea Breeze Maintenance Co"
+    },
+    {
+     "id": "li:rstrents.com:ACwAAAAmLW4BZIqS8Jke9sgRK-u6dlH0gq73z5E",
+     "reason": "label:company_mismatch",
+     "detail": "KASAMA\u00ae"
+    }
+   ],
+   "seconds": 15.395
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:rstrents.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.048,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00049,
+  "total_usd": 0.0485,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0485,
+  "usd_per_person": 0.0061
+ },
+ "timings": {
+  "total_seconds": 51.195,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.931,
+   "linkedin": 11.62,
+   "website": 23.246,
+   "extract": 0.002,
+   "label": 15.395,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct07-b7-find-rstrents-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct07-b7-find-rstrents-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0485,
+   "by_kind": {
+    "persona_profile": 0.048,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000208,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rstrents.com",
+    "record_id": "dc38373a-fa76-4e58-a5ac-cb6196f253b6",
+    "identity": {
+     "attio_name": "RST & Associates",
+     "site_name": "RST & Assoc.",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rst-associates",
+     "linkedin": "https://www.linkedin.com/company/rst-associates",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rstrents.com/about-us"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "rstrents.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

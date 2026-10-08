@@ -1,0 +1,305 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b7-find-apertoliving-com",
+ "label": "loop-oct07-b7-find-apertoliving-com",
+ "started": "2026-10-08T08:19:02Z",
+ "ended": "2026-10-08T08:20:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.616
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:apertoliving.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:apertoliving.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 12.438
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 49.603
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "web:apertoliving.com:terry-liddiard",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:apertoliving.com:jeff-peach",
+     "reason": "label:not_target",
+     "detail": "Operations Controller"
+    },
+    {
+     "id": "web:apertoliving.com:malia-mendiola",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:apertoliving.com:lyzz-kirk",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:apertoliving.com:ACwAADu8NEwB-euVOA_-iEdr8dRaKlzr7vEh5kE",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:apertoliving.com:ACwAABfcXSwBHF3_UQ8NNlEslN5NNaeC5cLqWpA",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:apertoliving.com:ACwAACqFyr0B0IdoyAgrM4EaKTJis0aLasTg0E4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:apertoliving.com:ACwAABmMv94BS1KlrtRe0uacKswqE6TL-flmjXw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:apertoliving.com:ACwAAEHW9WcBlZub6EfUoRB7R2Ih5Hf_jG2WnrE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:apertoliving.com:shellee-rader",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:apertoliving.com:darren-geare",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:apertoliving.com:candy-navarro",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:apertoliving.com:laura-ontiveros",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:apertoliving.com:stacie-martin",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:apertoliving.com:dan-lisenby",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 22.223
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "web:apertoliving.com:ed-quigley",
+     "reason": "merge:duplicate",
+     "detail": "li:apertoliving.com:ACwAAAGHCpgBvWiIlSCpuJhmQ8_wBGoT4WOGcQU"
+    },
+    {
+     "id": "web:apertoliving.com:dan-lisenby",
+     "reason": "merge:duplicate",
+     "detail": "li:apertoliving.com:ACwAADu8NEwB-euVOA_-iEdr8dRaKlzr7vEh5kE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:apertoliving.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000815,
+  "total_usd": 0.0728,
+  "accounts_searched": 1,
+  "people": 18,
+  "usd_per_account": 0.0728,
+  "usd_per_person": 0.004
+ },
+ "timings": {
+  "total_seconds": 85.885,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.616,
+   "linkedin": 12.438,
+   "website": 49.603,
+   "extract": 0.003,
+   "label": 22.223,
+   "merge": 0.002,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct07-b7-find-apertoliving-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct07-b7-find-apertoliving-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0728,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000288,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "apertoliving.com",
+    "record_id": "e05c8b18-3907-48fa-9ff8-0f08d33e64d5",
+    "identity": {
+     "attio_name": "Aperto Property Management",
+     "site_name": "Aperto Property Management, Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/aperto-property-management",
+     "linkedin": "https://www.linkedin.com/company/aperto-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.apertoliving.com/leadership/"
+    ],
+    "people_found": 18,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 7,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 7,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin": 11,
+   "linkedin, website": 2,
+   "website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "apertoliving.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

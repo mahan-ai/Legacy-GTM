@@ -1,0 +1,694 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-08-loop-oct07-b7-openers",
+ "label": "loop-oct07-b7-openers",
+ "started": "2026-10-08T08:52:28Z",
+ "today": "2026-10-08",
+ "source": "tools/planner/runs/2026-10-06-loop-oct07-b7-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-08-loop-oct07-b7-listings-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "4fd747b2-52ca-4cd7-9a11-2b6f70ec5555": {
+   "record_id": "4fd747b2-52ca-4cd7-9a11-2b6f70ec5555",
+   "account_id": "e05c8b18-3907-48fa-9ff8-0f08d33e64d5",
+   "first_name": "Casey",
+   "job_title": "Principal Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "apertoliving.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Alexander Station",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e05c8b18-3907-48fa-9ff8-0f08d33e64d5",
+     "domain": "apertoliving.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Aperto is an apartment-community operator, not a per-address manager (280 communities per its own site; 44/7,226 units per Apartments.com's PMC page), so per the method this is a no_days case: the most specific open thing is a community, Alexander Station, shown with live pricing."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e05c8b18-3907-48fa-9ff8-0f08d33e64d5",
+     "domain": "apertoliving.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Alexander Station",
+     "source_url": "https://www.apartments.com/pmc/aperto-property-management/3zqs1nf/",
+     "evidence": "Apartments.com's 'Aperto Property Management Community Portfolio' page (44 communities, 7,226 units) lists Alexander Station with current rent pricing ($2,199-$3,000, 1-4 beds) as one of Aperto's managed communities. Aperto's own apertoliving.com/our_communities/ page confirms Aperto operates as a multi-market apartment-community manager across CA/AZ/OR/NV/KS/NE, but the page is JS-rendered and did not return unit-level data via fetch."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "7",
+    "44",
+    "000",
+    "199",
+    "226",
+    "280"
+   ],
+   "body": ""
+  },
+  "4986aafe-6fe5-40b6-a8a2-640e757cfc3b": {
+   "record_id": "4986aafe-6fe5-40b6-a8a2-640e757cfc3b",
+   "account_id": "e05c8b18-3907-48fa-9ff8-0f08d33e64d5",
+   "first_name": "Shellee",
+   "job_title": "Senior Vice President",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "apertoliving.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Alexander Station",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e05c8b18-3907-48fa-9ff8-0f08d33e64d5",
+     "domain": "apertoliving.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Aperto is an apartment-community operator, not a per-address manager (280 communities per its own site; 44/7,226 units per Apartments.com's PMC page), so per the method this is a no_days case: the most specific open thing is a community, Alexander Station, shown with live pricing."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e05c8b18-3907-48fa-9ff8-0f08d33e64d5",
+     "domain": "apertoliving.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Alexander Station",
+     "source_url": "https://www.apartments.com/pmc/aperto-property-management/3zqs1nf/",
+     "evidence": "Apartments.com's 'Aperto Property Management Community Portfolio' page (44 communities, 7,226 units) lists Alexander Station with current rent pricing ($2,199-$3,000, 1-4 beds) as one of Aperto's managed communities. Aperto's own apertoliving.com/our_communities/ page confirms Aperto operates as a multi-market apartment-community manager across CA/AZ/OR/NV/KS/NE, but the page is JS-rendered and did not return unit-level data via fetch."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "7",
+    "44",
+    "000",
+    "199",
+    "226",
+    "280"
+   ],
+   "body": ""
+  },
+  "6c8ff263-9146-438f-97d2-eabfc35f0d40": {
+   "record_id": "6c8ff263-9146-438f-97d2-eabfc35f0d40",
+   "account_id": "c3cc56f5-6649-43fa-a2b4-99fb1ac675de",
+   "first_name": "Bob",
+   "job_title": "Senior Vice President - Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "clearworthresidential.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Woodside Flats",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c3cc56f5-6649-43fa-a2b4-99fb1ac675de",
+     "domain": "clearworthresidential.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; clearworthresidential.com/communities lists Woodside Flats (Dallas, TX) among ClearWorth's ~17-22 Texas communities; Apartments.com's company page for Clearworth Residential, LLC confirms it manages Woodside Flats today with live unit pricing, i.e. open availability."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c3cc56f5-6649-43fa-a2b4-99fb1ac675de",
+     "domain": "clearworthresidential.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Woodside Flats",
+     "source_url": "https://www.apartments.com/pmc/clearworth-residential-llc/jmm9tv5/",
+     "evidence": "Woodside Flats is listed on clearworthresidential.com/communities as one of ClearWorth's own communities, and appears today on Apartments.com's 'Clearworth Residential, LLC' portfolio page (22 communities, 5,772 units) with current unit pricing shown ($714-$1,660). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "5",
+    "17",
+    "22",
+    "660",
+    "714",
+    "772"
+   ],
+   "body": ""
+  },
+  "faefec4f-a53a-4829-ae14-abc73a6c9509": {
+   "record_id": "faefec4f-a53a-4829-ae14-abc73a6c9509",
+   "account_id": "e05c8b18-3907-48fa-9ff8-0f08d33e64d5",
+   "first_name": "Rose",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "apertoliving.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Alexander Station",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e05c8b18-3907-48fa-9ff8-0f08d33e64d5",
+     "domain": "apertoliving.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Aperto is an apartment-community operator, not a per-address manager (280 communities per its own site; 44/7,226 units per Apartments.com's PMC page), so per the method this is a no_days case: the most specific open thing is a community, Alexander Station, shown with live pricing."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e05c8b18-3907-48fa-9ff8-0f08d33e64d5",
+     "domain": "apertoliving.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Alexander Station",
+     "source_url": "https://www.apartments.com/pmc/aperto-property-management/3zqs1nf/",
+     "evidence": "Apartments.com's 'Aperto Property Management Community Portfolio' page (44 communities, 7,226 units) lists Alexander Station with current rent pricing ($2,199-$3,000, 1-4 beds) as one of Aperto's managed communities. Aperto's own apertoliving.com/our_communities/ page confirms Aperto operates as a multi-market apartment-community manager across CA/AZ/OR/NV/KS/NE, but the page is JS-rendered and did not return unit-level data via fetch."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "7",
+    "44",
+    "000",
+    "199",
+    "226",
+    "280"
+   ],
+   "body": ""
+  },
+  "d7a2b1da-301f-4030-b3a7-cafab372d6f9": {
+   "record_id": "d7a2b1da-301f-4030-b3a7-cafab372d6f9",
+   "account_id": "c3cc56f5-6649-43fa-a2b4-99fb1ac675de",
+   "first_name": "Mya",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "clearworthresidential.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Woodside Flats",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c3cc56f5-6649-43fa-a2b4-99fb1ac675de",
+     "domain": "clearworthresidential.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; clearworthresidential.com/communities lists Woodside Flats (Dallas, TX) among ClearWorth's ~17-22 Texas communities; Apartments.com's company page for Clearworth Residential, LLC confirms it manages Woodside Flats today with live unit pricing, i.e. open availability."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c3cc56f5-6649-43fa-a2b4-99fb1ac675de",
+     "domain": "clearworthresidential.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Woodside Flats",
+     "source_url": "https://www.apartments.com/pmc/clearworth-residential-llc/jmm9tv5/",
+     "evidence": "Woodside Flats is listed on clearworthresidential.com/communities as one of ClearWorth's own communities, and appears today on Apartments.com's 'Clearworth Residential, LLC' portfolio page (22 communities, 5,772 units) with current unit pricing shown ($714-$1,660). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "5",
+    "17",
+    "22",
+    "660",
+    "714",
+    "772"
+   ],
+   "body": ""
+  },
+  "183fcc3d-f5a7-474c-8b0b-803a67adf884": {
+   "record_id": "183fcc3d-f5a7-474c-8b0b-803a67adf884",
+   "account_id": "cd6d768f-21e6-4c51-876b-110f24e7f28d",
+   "first_name": "Jamie",
+   "job_title": "Lead Leasing Coordinator",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "coloradorpm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "5402 Carr St APT 204",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cd6d768f-21e6-4c51-876b-110f24e7f28d",
+     "domain": "coloradorpm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 5402 Carr St APT 204, Arvada shows the latest 'Listed for rent' row dated 8/5/2026, which is 64 days before today (2026-10-08) and still shown as 'Available now' (checked 8 hours ago). The listing text names Colorado Realty and Property Management's Resident Benefits Package directly, confirming attribution."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cd6d768f-21e6-4c51-876b-110f24e7f28d",
+     "domain": "coloradorpm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "5402 Carr St APT 204",
+     "source_url": "https://www.zillow.com/homedetails/5402-Carr-St-APT-204-Arvada-CO-80002/68063987_zpid/",
+     "evidence": "Zillow listing text explicitly requires applicants to enroll in \"The Colorado Realty and Property Management Resident Benefits Package (RBP)\", naming the firm directly; Arvada is within CRPM's stated Denver-metro service area. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "cd6d768f-21e6-4c51-876b-110f24e7f28d",
+     "domain": "coloradorpm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "64",
+     "source_url": "https://www.zillow.com/homedetails/5402-Carr-St-APT-204-Arvada-CO-80002/68063987_zpid/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-05"
+    }
+   },
+   "allowed_numbers": [
+    "5",
+    "8",
+    "05",
+    "08",
+    "10",
+    "64",
+    "204",
+    "2026",
+    "5402"
+   ],
+   "body": ""
+  },
+  "2fec8236-5a25-4e24-b9c3-5048ac1d6e12": {
+   "record_id": "2fec8236-5a25-4e24-b9c3-5048ac1d6e12",
+   "account_id": "cd6d768f-21e6-4c51-876b-110f24e7f28d",
+   "first_name": "Charity",
+   "job_title": "Leasing Coordinator",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "coloradorpm.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "5402 Carr St APT 204",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cd6d768f-21e6-4c51-876b-110f24e7f28d",
+     "domain": "coloradorpm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 5402 Carr St APT 204, Arvada shows the latest 'Listed for rent' row dated 8/5/2026, which is 64 days before today (2026-10-08) and still shown as 'Available now' (checked 8 hours ago). The listing text names Colorado Realty and Property Management's Resident Benefits Package directly, confirming attribution."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cd6d768f-21e6-4c51-876b-110f24e7f28d",
+     "domain": "coloradorpm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "5402 Carr St APT 204",
+     "source_url": "https://www.zillow.com/homedetails/5402-Carr-St-APT-204-Arvada-CO-80002/68063987_zpid/",
+     "evidence": "Zillow listing text explicitly requires applicants to enroll in \"The Colorado Realty and Property Management Resident Benefits Package (RBP)\", naming the firm directly; Arvada is within CRPM's stated Denver-metro service area. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "cd6d768f-21e6-4c51-876b-110f24e7f28d",
+     "domain": "coloradorpm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "64",
+     "source_url": "https://www.zillow.com/homedetails/5402-Carr-St-APT-204-Arvada-CO-80002/68063987_zpid/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-05"
+    }
+   },
+   "allowed_numbers": [
+    "5",
+    "8",
+    "05",
+    "08",
+    "10",
+    "64",
+    "204",
+    "2026",
+    "5402"
+   ],
+   "body": ""
+  },
+  "de2796f4-80de-4322-9a24-1c93d21f8d37": {
+   "record_id": "de2796f4-80de-4322-9a24-1c93d21f8d37",
+   "account_id": "bd02662b-bb06-49e7-a02d-365fc2a02326",
+   "first_name": "Joey",
+   "job_title": "Managing Partner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "freshwatergroupllc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Apt.105 at 2001 N. Fitzhugh Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "bd02662b-bb06-49e7-a02d-365fc2a02326",
+     "domain": "freshwatergroupllc.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; freshwatergroup.appfolio.com/listings shows 93 live units today spread across ~15 multi-unit Dallas and North Miami Beach/Hialeah buildings (e.g. 2001 N. Fitzhugh Ave has 8 open units, 100 N. Henderson Ave has 5), matching Freshwater Group's stated TX/FL multifamily portfolio. None of the unit detail pages show a move-in or listed date, and Zillow lookups for several units (2001 N. Fitzhugh Ave #105, 16701 NE 21st Ave #202) returned no active for-rent price history or resolved to the wrong city, so no explicit days-on-market figure was found for this operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "bd02662b-bb06-49e7-a02d-365fc2a02326",
+     "domain": "freshwatergroupllc.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Apt.105 at 2001 N. Fitzhugh Ave",
+     "source_url": "https://freshwatergroup.appfolio.com/listings/detail/56fca6d0-d355-4023-9e82-c64cf010509a",
+     "evidence": "Unit is live today on freshwatergroup.appfolio.com/listings, Freshwater Group's own AppFolio feed (93 units across Dallas, TX and North Miami Beach/Hialeah, FL buildings); Freshwater's own site (freshwatergroupllc.com) states it is a multifamily owner/operator active in Texas and Florida. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "5",
+    "8",
+    "15",
+    "21",
+    "93",
+    "100",
+    "105",
+    "202",
+    "2001",
+    "16701"
+   ],
+   "body": ""
+  },
+  "b93b6982-6336-4d6b-b8cb-85dac0e99d14": {
+   "record_id": "b93b6982-6336-4d6b-b8cb-85dac0e99d14",
+   "account_id": "cd49b492-f762-4ce2-9f5c-9d6cf2d24dae",
+   "first_name": "Roy",
+   "job_title": "Director Of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "goldenwestmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "8835 N 3rd St #14",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cd49b492-f762-4ce2-9f5c-9d6cf2d24dae",
+     "domain": "goldenwestmanagement.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; goldenwest.appfolio.com/listings shows 44 live single-family/small-apartment units today across Las Vegas, Phoenix and San Diego. Zillow's price history for 8835 N 3rd St #14, Phoenix shows the latest 'Listed for rent' row dated 9/3/2026, which is 35 days before today (2026-10-08) - inside the 30-69 day with_days window. Other checked units (217 Snow Dome Ave, 9533 Swiss Stone Ct, 3629 E Sexton St, 7120 Whitford St, 1134 Majestic Canyon St, 1601 S 4th St #1, 852 Sagman St #D) were all listed within the last 1-15 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cd49b492-f762-4ce2-9f5c-9d6cf2d24dae",
+     "domain": "goldenwestmanagement.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "8835 N 3rd St #14",
+     "source_url": "https://www.zillow.com/homes/8835-N-3rd-St-UNIT-14-Phoenix,-AZ-85020_rb/",
+     "evidence": "Address matches a listing (id 1780) live today on goldenwest.appfolio.com/listings, GoldenWest Management's own AppFolio feed; GoldenWest's site states it manages rentals in the Las Vegas, Phoenix, and San Diego areas, matching this Phoenix address. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "cd49b492-f762-4ce2-9f5c-9d6cf2d24dae",
+     "domain": "goldenwestmanagement.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "35",
+     "source_url": "https://www.zillow.com/homes/8835-N-3rd-St-UNIT-14-Phoenix,-AZ-85020_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "4",
+    "9",
+    "03",
+    "08",
+    "09",
+    "10",
+    "14",
+    "15",
+    "30",
+    "35",
+    "44",
+    "69",
+    "217",
+    "852",
+    "1134",
+    "1601",
+    "1780",
+    "2026",
+    "3629",
+    "7120",
+    "8835",
+    "9533"
+   ],
+   "body": ""
+  },
+  "c64ac261-4b9e-4a1e-8883-593912976179": {
+   "record_id": "c64ac261-4b9e-4a1e-8883-593912976179",
+   "account_id": "e1aed4d9-954d-4e5d-930a-a77dd8a9a8cb",
+   "first_name": "Andrea",
+   "job_title": "Managing Broker",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "millerchicagorealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "1609 N Lawndale Ave #3S",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e1aed4d9-954d-4e5d-930a-a77dd8a9a8cb",
+     "domain": "millerchicagorealestate.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1609 N Lawndale Ave #3S shows 'Listed for rent 9/3/2026'; today is 2026-10-08, so 35 days -- within the 30-69 window. Both units at 7711 S Evans Ave were listed 7/24/2026 (76 days, excluded as 70+ per the rule). 36 S Ashland Ave (listed 9/25/2026, 13 days) and 2120 W Washington Blvd #205/#203 (listed 9/11/2026 and 10/1/2026, 27 and 7 days) are all younger than Lawndale, making it the oldest attributable live listing under 70 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e1aed4d9-954d-4e5d-930a-a77dd8a9a8cb",
+     "domain": "millerchicagorealestate.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "1609 N Lawndale Ave #3S",
+     "source_url": "https://www.zillow.com/homes/1609-Lawndale-Ave-Chicago,-IL-60647_rb/",
+     "evidence": "The Zillow listing's description text matches verbatim the unit '1609 Lawndale Avenue - 3S' on Miller Chicago's own Buildium feed (millerchicago.managebuilding.com/Resident/public/rentals), same address, layout, and highlights ('Spacious 2-Bedroom/1-Bathroom Top Floor Apartment... Logan Square/Humboldt Park area'). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "e1aed4d9-954d-4e5d-930a-a77dd8a9a8cb",
+     "domain": "millerchicagorealestate.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "35",
+     "source_url": "https://www.zillow.com/homes/1609-Lawndale-Ave-Chicago,-IL-60647_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "9",
+    "03",
+    "08",
+    "09",
+    "10",
+    "11",
+    "13",
+    "24",
+    "25",
+    "27",
+    "30",
+    "35",
+    "36",
+    "69",
+    "70",
+    "76",
+    "203",
+    "205",
+    "1609",
+    "2026",
+    "2120",
+    "7711"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "4fd747b2-52ca-4cd7-9a11-2b6f70ec5555",
+    "4986aafe-6fe5-40b6-a8a2-640e757cfc3b",
+    "6c8ff263-9146-438f-97d2-eabfc35f0d40",
+    "faefec4f-a53a-4829-ae14-abc73a6c9509",
+    "d7a2b1da-301f-4030-b3a7-cafab372d6f9",
+    "183fcc3d-f5a7-474c-8b0b-803a67adf884",
+    "2fec8236-5a25-4e24-b9c3-5048ac1d6e12",
+    "de2796f4-80de-4322-9a24-1c93d21f8d37",
+    "b93b6982-6336-4d6b-b8cb-85dac0e99d14",
+    "c64ac261-4b9e-4a1e-8883-593912976179"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "a9490ee9-ebcf-4b56-be04-9161c89191d5",
+   "reason": "openers:held",
+   "detail": "row 2 (ranchrealty.com): pick is held"
+  },
+  {
+   "id": "16179c0d-7299-40f8-8e09-da653ff41fdd",
+   "reason": "openers:held",
+   "detail": "row 6 (skylinerealty.com): pick is held"
+  },
+  {
+   "id": "570f3cab-6f5a-413a-8974-014da49f3c7f",
+   "reason": "openers:no_listing",
+   "detail": "row 7 (wishtan.com): listing_category missing or expired"
+  },
+  {
+   "id": "85ae546d-f330-4b5a-8ceb-fb47df6332d8",
+   "reason": "openers:not_sales",
+   "detail": "row 8 (ranchrealty.com): lane content"
+  },
+  {
+   "id": "9c0521e6-d0c4-4716-8a97-f222c094793c",
+   "reason": "openers:no_listing",
+   "detail": "row 10 (rstrents.com): listing_category missing or expired"
+  },
+  {
+   "id": "170d66f9-1eb3-4b57-a094-617a183ba10a",
+   "reason": "openers:not_sales",
+   "detail": "row 12 (coloradorpm.com): lane content"
+  },
+  {
+   "id": "238d5d67-6b61-402b-bef7-03087d904957",
+   "reason": "openers:not_sales",
+   "detail": "row 13 (eugenecolt.com): lane content"
+  },
+  {
+   "id": "2c1f5b48-ae46-4c28-8700-ef0e1357bd66",
+   "reason": "openers:held",
+   "detail": "row 14 (goldenwestmanagement.com): pick is held"
+  },
+  {
+   "id": "9615af0d-4026-4aa1-bac9-bc3a5821b5c3",
+   "reason": "openers:held",
+   "detail": "row 16 (penler.com): pick is held"
+  },
+  {
+   "id": "cf566904-5c91-49c3-a918-8f8e157672f2",
+   "reason": "openers:held",
+   "detail": "row 20 (rootrealty.com): pick is held"
+  },
+  {
+   "id": "d70437a7-bbab-4345-86ac-a5cf70658fad",
+   "reason": "openers:held",
+   "detail": "row 21 (judwin.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-08T09:01:56Z"
+}

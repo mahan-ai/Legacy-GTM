@@ -1,0 +1,303 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b7-find-penler-com",
+ "label": "loop-oct07-b7-find-penler-com",
+ "started": "2026-10-08T08:19:47Z",
+ "ended": "2026-10-08T08:20:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.242
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:penler.com:E",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:penler.com:L",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:penler.com:O",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:penler.com:X",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:penler.com:O:r",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:penler.com:X:r",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:penler.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:penler.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/penler"
+    }
+   ],
+   "seconds": 14.317
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.891
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:penler.com:douglas-howard",
+     "reason": "label:not_target",
+     "detail": "Senior Construction Manager"
+    },
+    {
+     "id": "web:penler.com:riley-haynie",
+     "reason": "label:not_target",
+     "detail": "Investment Analyst"
+    },
+    {
+     "id": "web:penler.com:mason-valk",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:penler.com:wyatt-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:penler.com:daniel-harari",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:penler.com:chris-doscher",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Construction & Development"
+    },
+    {
+     "id": "web:penler.com:drew-gaffney",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "web:penler.com:alex-geeslin",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Asset Management"
+    },
+    {
+     "id": "web:penler.com:connor-mcadams",
+     "reason": "label:not_target",
+     "detail": "Director of Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:penler.com:jon-gilliam",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 5.987
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:penler.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.024,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000455,
+  "total_usd": 0.0315,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0315,
+  "usd_per_person": 0.0158
+ },
+ "timings": {
+  "total_seconds": 53.441,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.242,
+   "linkedin": 14.317,
+   "website": 32.891,
+   "extract": 0.004,
+   "label": 5.987,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct07-b7-find-penler-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct07-b7-find-penler-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0315,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.024,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 8e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "penler.com",
+    "record_id": "e7998318-71cb-4829-a2aa-899b1f7e95f5",
+    "identity": {
+     "attio_name": "PENLER",
+     "site_name": "Penler",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/penler",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/penler"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://penler.com/team/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": [
+    {
+     "domain": "penler.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/penler",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "penler.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

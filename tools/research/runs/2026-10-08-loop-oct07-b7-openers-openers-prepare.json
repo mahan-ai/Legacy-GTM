@@ -1,0 +1,91 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-08-loop-oct07-b7-openers-openers-prepare",
+ "label": "loop-oct07-b7-openers-openers-prepare",
+ "started": "2026-10-08T08:52:28Z",
+ "ended": "2026-10-08T08:52:28Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 21,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "a9490ee9-ebcf-4b56-be04-9161c89191d5",
+     "reason": "openers:held",
+     "detail": "row 2 (ranchrealty.com): pick is held"
+    },
+    {
+     "id": "16179c0d-7299-40f8-8e09-da653ff41fdd",
+     "reason": "openers:held",
+     "detail": "row 6 (skylinerealty.com): pick is held"
+    },
+    {
+     "id": "570f3cab-6f5a-413a-8974-014da49f3c7f",
+     "reason": "openers:no_listing",
+     "detail": "row 7 (wishtan.com): listing_category missing or expired"
+    },
+    {
+     "id": "85ae546d-f330-4b5a-8ceb-fb47df6332d8",
+     "reason": "openers:not_sales",
+     "detail": "row 8 (ranchrealty.com): lane content"
+    },
+    {
+     "id": "9c0521e6-d0c4-4716-8a97-f222c094793c",
+     "reason": "openers:no_listing",
+     "detail": "row 10 (rstrents.com): listing_category missing or expired"
+    },
+    {
+     "id": "170d66f9-1eb3-4b57-a094-617a183ba10a",
+     "reason": "openers:not_sales",
+     "detail": "row 12 (coloradorpm.com): lane content"
+    },
+    {
+     "id": "238d5d67-6b61-402b-bef7-03087d904957",
+     "reason": "openers:not_sales",
+     "detail": "row 13 (eugenecolt.com): lane content"
+    },
+    {
+     "id": "2c1f5b48-ae46-4c28-8700-ef0e1357bd66",
+     "reason": "openers:held",
+     "detail": "row 14 (goldenwestmanagement.com): pick is held"
+    },
+    {
+     "id": "9615af0d-4026-4aa1-bac9-bc3a5821b5c3",
+     "reason": "openers:held",
+     "detail": "row 16 (penler.com): pick is held"
+    },
+    {
+     "id": "cf566904-5c91-49c3-a918-8f8e157672f2",
+     "reason": "openers:held",
+     "detail": "row 20 (rootrealty.com): pick is held"
+    },
+    {
+     "id": "d70437a7-bbab-4345-86ac-a5cf70658fad",
+     "reason": "openers:held",
+     "detail": "row 21 (judwin.com): pick is held"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-08-loop-oct07-b7-openers",
+  "today": "2026-10-08",
+  "source": "tools/planner/runs/2026-10-06-loop-oct07-b7-final-plan.json",
+  "prompts": [
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-08-loop-oct07-b7-openers/prompts/openers-01.md"
+  ]
+ }
+}

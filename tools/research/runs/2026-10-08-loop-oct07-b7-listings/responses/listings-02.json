@@ -1,0 +1,83 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "d2d83629-80b2-46d7-abc3-3a14b916e9a9",
+      "domain": "eugenecolt.com",
+      "name": "Eugene Colt Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://eugenecolt.managebuilding.com/Resident/public/rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "Checked eugenecolt.com/rental-search/ (which embeds the same database) and the firm's own Buildium feed at eugenecolt.managebuilding.com/Resident/public/rentals; the feed states 'There are no available rentals at this time' as of 2026-10-08.",
+      "unknowns": "Checked the feed once; did not confirm how often listings rotate on/off it."
+    },
+    {
+      "account_id": "e05c8b18-3907-48fa-9ff8-0f08d33e64d5",
+      "domain": "apertoliving.com",
+      "name": "Aperto Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.apertoliving.com/our_communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "Alexander Station",
+        "address_full": "200 E 10th St, Gilroy, CA 95020",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/aperto-property-management/3zqs1nf/",
+        "still_live_on_feed": null,
+        "attribution": "Apartments.com's 'Aperto Property Management Community Portfolio' page (44 communities, 7,226 units) lists Alexander Station with current rent pricing ($2,199-$3,000, 1-4 beds) as one of Aperto's managed communities. Aperto's own apertoliving.com/our_communities/ page confirms Aperto operates as a multi-market apartment-community manager across CA/AZ/OR/NV/KS/NE, but the page is JS-rendered and did not return unit-level data via fetch."
+      },
+      "evidence": "Aperto is an apartment-community operator, not a per-address manager (280 communities per its own site; 44/7,226 units per Apartments.com's PMC page), so per the method this is a no_days case: the most specific open thing is a community, Alexander Station, shown with live pricing.",
+      "unknowns": "Could not render apertoliving.com/our_communities/ client-side to confirm availability directly on Aperto's own site; relied on Apartments.com's third-party portfolio page which attributes the community to Aperto by name."
+    },
+    {
+      "account_id": "e1555502-4829-4d37-9e14-3e5aa0db7794",
+      "domain": "apex-management.com",
+      "name": "Apex Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://apexman.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "Apex Management's own AppFolio feed (apexman.appfolio.com/listings) has exactly 3 live listings, all commercial: 73 E. Broad St. (office, Bethlehem PA) and 5050 Tilghman Street EQ09/EQ11 (shared professional office suites inside the Commerce Corporate Center, Allentown PA -- confirmed as 'Commercial Lease' office space via Coldwell Banker/Weichert MLS mirrors, MLS #782532). No residential rentals are live on the feed.",
+      "unknowns": "Did not search beyond the Lehigh Valley, PA service area the site itself describes."
+    },
+    {
+      "account_id": "e1aed4d9-954d-4e5d-930a-a77dd8a9a8cb",
+      "domain": "millerchicagorealestate.com",
+      "name": "Miller Chicago Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 10,
+      "feed_url": "https://millerchicago.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "1609 N Lawndale Ave #3S",
+        "address_full": "1609 N Lawndale Ave #3S, Chicago, IL 60647",
+        "days": 35,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-03",
+        "source_url": "https://www.zillow.com/homes/1609-Lawndale-Ave-Chicago,-IL-60647_rb/",
+        "still_live_on_feed": true,
+        "attribution": "The Zillow listing's description text matches verbatim the unit '1609 Lawndale Avenue - 3S' on Miller Chicago's own Buildium feed (millerchicago.managebuilding.com/Resident/public/rentals), same address, layout, and highlights ('Spacious 2-Bedroom/1-Bathroom Top Floor Apartment... Logan Square/Humboldt Park area')."
+      },
+      "evidence": "Zillow price history for 1609 N Lawndale Ave #3S shows 'Listed for rent 9/3/2026'; today is 2026-10-08, so 35 days -- within the 30-69 window. Both units at 7711 S Evans Ave were listed 7/24/2026 (76 days, excluded as 70+ per the rule). 36 S Ashland Ave (listed 9/25/2026, 13 days) and 2120 W Washington Blvd #205/#203 (listed 9/11/2026 and 10/1/2026, 27 and 7 days) are all younger than Lawndale, making it the oldest attributable live listing under 70 days.",
+      "unknowns": "Did not pull Zillow pages for 4010 N Lincoln Ave-405, 1734 W 35th St unit-level, or the 416-420 Adelia Ave unit (Sarasota, FL); each showed 'Available [future date]' language on the firm's own feed suggesting new listings, so unlikely to be older than Lawndale, but unconfirmed."
+    },
+    {
+      "account_id": "e7998318-71cb-4829-a2aa-899b1f7e95f5",
+      "domain": "penler.com",
+      "name": "Penler",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Penler.com describes itself as a multifamily real estate investment, development, and asset-management platform (acquisitions, development, asset management), with no apartment search, community locator, or available-rentals page of its own. Its portfolio pages (e.g. Reserve Decatur, Trace Midtown, Creston Circle) describe properties it acquired/developed but point to separate community-branded sites (e.g. reservedecatur.com) rather than a Penler-branded leasing feed.",
+      "unknowns": "Did not check whether any individual community site under Penler's portfolio shows Penler itself (vs. a separate on-site manager) as the leasing contact, since the firm's own site gives no feed to check."
+    }
+  ]
+}

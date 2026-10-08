@@ -1,0 +1,47 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "ea84896a-414b-4b41-98aa-04d4fb78460a",
+      "domain": "tradewindproperties.net",
+      "name": "Tradewind Properties",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://www.tradewindproperties.net/rent-your-home/mn-home-rentals-featured-properties/?sortby=location_asc",
+      "category": "with_days",
+      "listing": {
+        "name": "9902 Switch Grass Ln",
+        "address_full": "9902 Switch Grass Ln, Eden Prairie, MN 55347",
+        "days": 59,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-10",
+        "source_url": "https://www.zillow.com/homes/9902-Switch-Grass-Ln-Eden-Prairie,-MN-55347_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on Tradewind Properties' own 'Rent Your Home' featured-properties page with matching address, bed/bath count, price, and description ('Wonderful 4 bed, 3.5 bath Townhome, 9902 Switch Grass Ln, Eden Prairie MN 55347'); the Zillow listing for the same address matches this description word-for-word."
+      },
+      "evidence": "Tradewind's own feed (rent-your-home/mn-home-rentals-featured-properties) lists 9 live houses/townhomes/apartments today, one per address. Checked all 9 on Zillow via the ZIP-qualified URL: 4179 Running Brook Rd Eagan (listed 9/8/2026, 30 days), 11040 Fergus St NE #E Blaine (9/22/2026, 16 days), 3108 Maryland Ave S St Louis Park (9/30/2026, 8 days), 8330 Cedar St #3 Rockford (9/1/2026, 37 days), 4205 Merrimac Ln N #57 Plymouth (7/15/2026, 85 days -- excluded, 70+), 9629 Scott Ln N Brooklyn Park (9/29/2026, 9 days), 9902 Switch Grass Ln Eden Prairie (8/10/2026, 59 days), 1010 20th Ave NE #2 Minneapolis (9/17/2026, 21 days). 9902 Switch Grass Ln is the oldest of these that stays under 70 days.",
+      "unknowns": "1302 Hewitt Ave, St. Paul MN 55104 is listed on Tradewind's own page as a $1,515 rental, but its Zillow page currently shows it as an active FOR-SALE listing at $222,000 (98 days), not a rental -- could not verify a rental days figure for it or whether it is genuinely still rentable, so it was excluded from the days comparison rather than picked despite possibly being older."
+    },
+    {
+      "account_id": "ebf81351-5b99-4ffe-b8e3-2bce35d85afb",
+      "domain": "ranchrealty.com",
+      "name": "Ranch Realty",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://www.zillow.com/profile/Ranch%20Realty%20Homes",
+      "category": "no_days",
+      "listing": {
+        "name": "8213 E Northland Dr",
+        "address_full": "8213 E Northland Dr, Scottsdale, AZ 85251",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/8213-E-Northland-Dr-Scottsdale,-AZ-85251_rb/",
+        "still_live_on_feed": true,
+        "attribution": "RentHop shows this exact address (8213 E Northland Drive, Scottsdale) posted by Michael B Berg of Ranch Realty; Zillow's price history for this same address shows a prior rental listing sourced directly as 'Ranch Realty #5770057', confirming Ranch Realty as the listing broker for this property."
+      },
+      "evidence": "Ranch Realty is a Scottsdale sales/leasing brokerage (no AppFolio/Buildium/Rentvine feed found; its 'residential-rentals' page is an MLS-wide IDX search widget, not a firm-specific feed). Checked ~10 of its agents' furnished/unfurnished rental listings found via search on Zillow: all were either off-market, 70+ days (e.g. 7129 N Via De Alegria 202 days, 8339 E Cholla St 99 days, 7771 E Foxmore Ln / 5334 E Friess Dr off-market), or had no Zillow rental page. 8213 E Northland Dr is the only one still live under 70 days: Zillow's latest 'Listed for rent' event is 9/12/2026, ~26 days before today (2026-10-08) -- under the 30-day with_days floor, so reported as no_days per instructions rather than stating the days figure.",
+      "unknowns": "No dedicated property-management listing feed exists for Ranch Realty (agents post individually to MLS/Zillow/RentHop/Zumper); could not do an exhaustive sweep of every agent's current listings within the call budget, so an older-but-still-live (30-69 day) listing may exist that this search did not surface."
+    }
+  ]
+}

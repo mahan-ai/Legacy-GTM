@@ -1,0 +1,110 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "bd02662b-bb06-49e7-a02d-365fc2a02326",
+      "domain": "freshwatergroupllc.com",
+      "name": "Freshwater Group",
+      "listing_model": "per-address",
+      "live_listings": 93,
+      "feed_url": "https://freshwatergroup.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Apt.105 at 2001 N. Fitzhugh Ave",
+        "address_full": "2001 N. Fitzhugh Ave, Apt.105, Dallas, TX 75204",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://freshwatergroup.appfolio.com/listings/detail/56fca6d0-d355-4023-9e82-c64cf010509a",
+        "still_live_on_feed": true,
+        "attribution": "Unit is live today on freshwatergroup.appfolio.com/listings, Freshwater Group's own AppFolio feed (93 units across Dallas, TX and North Miami Beach/Hialeah, FL buildings); Freshwater's own site (freshwatergroupllc.com) states it is a multifamily owner/operator active in Texas and Florida."
+      },
+      "evidence": "freshwatergroup.appfolio.com/listings shows 93 live units today spread across ~15 multi-unit Dallas and North Miami Beach/Hialeah buildings (e.g. 2001 N. Fitzhugh Ave has 8 open units, 100 N. Henderson Ave has 5), matching Freshwater Group's stated TX/FL multifamily portfolio. None of the unit detail pages show a move-in or listed date, and Zillow lookups for several units (2001 N. Fitzhugh Ave #105, 16701 NE 21st Ave #202) returned no active for-rent price history or resolved to the wrong city, so no explicit days-on-market figure was found for this operator.",
+      "unknowns": "No explicit days-on-market figure found for any unit (Zillow did not show an active price-history for-rent entry for the units checked); official community names for the buildings (e.g. whatever Freshwater calls the 2001 N. Fitzhugh Ave property) were not found."
+    },
+    {
+      "account_id": "c3cc56f5-6649-43fa-a2b4-99fb1ac675de",
+      "domain": "clearworthresidential.com",
+      "name": "ClearWorth Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 22,
+      "feed_url": "https://clearworthresidential.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "Woodside Flats",
+        "address_full": "13660 C F Hawn Fwy, Dallas, TX 75253",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/clearworth-residential-llc/jmm9tv5/",
+        "still_live_on_feed": true,
+        "attribution": "Woodside Flats is listed on clearworthresidential.com/communities as one of ClearWorth's own communities, and appears today on Apartments.com's 'Clearworth Residential, LLC' portfolio page (22 communities, 5,772 units) with current unit pricing shown ($714-$1,660)."
+      },
+      "evidence": "clearworthresidential.com/communities lists Woodside Flats (Dallas, TX) among ClearWorth's ~17-22 Texas communities; Apartments.com's company page for Clearworth Residential, LLC confirms it manages Woodside Flats today with live unit pricing, i.e. open availability.",
+      "unknowns": "No specific floor plan or per-unit days-on-market figure was found; ClearWorth operates whole apartment communities (via community leasing sites), not per-address listings, so no per-unit days data exists."
+    },
+    {
+      "account_id": "c90983f5-0751-4153-96cf-eca50b594747",
+      "domain": "rootrealty.com",
+      "name": "Root Property Group",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://rootrealty.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "5051 N. Kenmore Avenue - 304",
+        "address_full": "5051 N. Kenmore Avenue, Apt 304, Chicago, IL 60640",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/5051-N-Kenmore-Ave-APT-304-Chicago,-IL-60640_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow listing text states \"This property is professionally managed by: Root Property Group, Inc.\"; the same unit (listing id 702) is live today on rootrealty.appfolio.com/listings, Root's own AppFolio feed."
+      },
+      "evidence": "rootrealty.appfolio.com/listings shows 9 live Chicago-area units today; rootrealty.com confirms Root Property Group manages Chicago multi-unit residential buildings. Zillow price history for #304 (5051 N Kenmore Ave) shows its latest 'Listed for rent' on 9/16/2026 (22 days before 2026-10-08, under the 30-day with_days floor). Older-looking units on the same feed (3147 S Morgan St #1: listed 6/15/2026, 115 days; 5051 N Kenmore #401: listed 5/29/2026, 132 days; 3043 W Irving Park Rd #202: listed 7/1/2026, 99 days; #305: listed 6/11/2026, 119 days) were all 70+ days and excluded.",
+      "unknowns": "No live Root Realty unit was found with a sourced days figure in the 30-69 day band; the only live, dated unit under 70 days (Kenmore Ave #304, 22 days) falls under the 30-day no_days floor, so only the listing itself is named here."
+    },
+    {
+      "account_id": "cd49b492-f762-4ce2-9f5c-9d6cf2d24dae",
+      "domain": "goldenwestmanagement.com",
+      "name": "GoldenWest Management",
+      "listing_model": "per-address",
+      "live_listings": 44,
+      "feed_url": "https://goldenwest.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "8835 N 3rd St #14",
+        "address_full": "8835 N 3rd St, Apt 14, Phoenix, AZ 85020",
+        "days": 35,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-03",
+        "source_url": "https://www.zillow.com/homes/8835-N-3rd-St-UNIT-14-Phoenix,-AZ-85020_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address matches a listing (id 1780) live today on goldenwest.appfolio.com/listings, GoldenWest Management's own AppFolio feed; GoldenWest's site states it manages rentals in the Las Vegas, Phoenix, and San Diego areas, matching this Phoenix address."
+      },
+      "evidence": "goldenwest.appfolio.com/listings shows 44 live single-family/small-apartment units today across Las Vegas, Phoenix and San Diego. Zillow's price history for 8835 N 3rd St #14, Phoenix shows the latest 'Listed for rent' row dated 9/3/2026, which is 35 days before today (2026-10-08) - inside the 30-69 day with_days window. Other checked units (217 Snow Dome Ave, 9533 Swiss Stone Ct, 3629 E Sexton St, 7120 Whitford St, 1134 Majestic Canyon St, 1601 S 4th St #1, 852 Sagman St #D) were all listed within the last 1-15 days.",
+      "unknowns": "Only a sample of GoldenWest's 44 live units was checked on Zillow (budget-limited); an even older attributable listing under 70 days may exist among the unchecked units."
+    },
+    {
+      "account_id": "cd6d768f-21e6-4c51-876b-110f24e7f28d",
+      "domain": "coloradorpm.com",
+      "name": "Colorado Realty and Property Management, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://www.coloradorpm.com/available-rental-properties-denver/",
+      "category": "with_days",
+      "listing": {
+        "name": "5402 Carr St APT 204",
+        "address_full": "5402 Carr St, Apt 204, Arvada, CO 80002",
+        "days": 64,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-05",
+        "source_url": "https://www.zillow.com/homedetails/5402-Carr-St-APT-204-Arvada-CO-80002/68063987_zpid/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow listing text explicitly requires applicants to enroll in \"The Colorado Realty and Property Management Resident Benefits Package (RBP)\", naming the firm directly; Arvada is within CRPM's stated Denver-metro service area."
+      },
+      "evidence": "Zillow's price history for 5402 Carr St APT 204, Arvada shows the latest 'Listed for rent' row dated 8/5/2026, which is 64 days before today (2026-10-08) and still shown as 'Available now' (checked 8 hours ago). The listing text names Colorado Realty and Property Management's Resident Benefits Package directly, confirming attribution.",
+      "unknowns": "coloradorpm.com/available-rental-properties-denver/ loads its listings through a JS-rendered Rentvine widget that could not be crawled directly, so the firm's full live-listing count could not be verified; this one unit was confirmed instead via Zillow and corroborating Zumper listings for other CRPM-managed addresses (4066 S Atchison Way, 960 S Dawson Way) which currently show 0 units available."
+    }
+  ]
+}

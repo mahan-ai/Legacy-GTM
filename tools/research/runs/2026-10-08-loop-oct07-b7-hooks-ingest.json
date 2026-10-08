@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-08-loop-oct07-b7-hooks-ingest",
+ "label": "loop-oct07-b7-hooks-ingest",
+ "started": "2026-10-08T08:55:03Z",
+ "ended": "2026-10-08T08:55:03Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "identify",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "a9490ee9-ebcf-4b56-be04-9161c89191d5",
+     "reason": "identify:stale_title",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "tier",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "exa_searches": 12,
+  "exa_usd": 0.084,
+  "exa_usd_by_person": {
+   "a9490ee9-ebcf-4b56-be04-9161c89191d5": 0.014,
+   "16179c0d-7299-40f8-8e09-da653ff41fdd": 0.014,
+   "2c1f5b48-ae46-4c28-8700-ef0e1357bd66": 0.014,
+   "9615af0d-4026-4aa1-bac9-bc3a5821b5c3": 0.014,
+   "cf566904-5c91-49c3-a918-8f8e157672f2": 0.014,
+   "d70437a7-bbab-4345-86ac-a5cf70658fad": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.014
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "identify": 0.0,
+   "tier": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "tiered": 6
+  },
+  "dig_list": []
+ }
+}
