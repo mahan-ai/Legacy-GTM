@@ -36,6 +36,7 @@ urllib.request.urlopen = _no_network
 from . import __main__ as cli  # noqa: E402
 from . import find as find_mod  # noqa: E402
 from . import find_fixtures  # noqa: E402
+from . import icp as icp_mod  # noqa: E402
 from . import identity as idm  # noqa: E402
 from .accounts import _find_account_from_record  # noqa: E402
 from .config import load as load_config  # noqa: E402
@@ -150,7 +151,9 @@ def test_verification() -> None:
         ('Mosaic Campus Apartments', 'archwaycommunities.org', False),
         ('Property Management Inc', 'chesapeakepropertymanagement.com', False),  # stop words only
         ('Vision Real Estate & Property Management', 'realestate-elevated.com', False),
-        ('3L Living', '3lliving.com', False),                # '3l' is too short, living a stop word
+        # '3l' is too short for a shared word, but the label is spelled
+        # from the name: 3l + living (binned 2026-10-05, fixed 2026-10-08).
+        ('3L Living', '3lliving.com', True),
         ('1st Choice Property Management', '1stchoiceinc.com', True),
         (None, 'irtliving.com', False),
         # A word buried inside a longer word of the domain is not a match
@@ -257,14 +260,29 @@ def test_candidates() -> None:
     check('label text falls back to the domain-name', idm.label_account_text(no_name, got),
           'irtliving.com, which calls itself IRT Living on its website (irtliving.com)')
 
+    # A homepage that was not read is no evidence against the firm
+    # (2026-10-08): with nothing else to confirm it the account is retried
+    # later, never binned.
     for page_, why in ((None, 'not fetched'), (Page(status=0, url='https://x/', text=''), '0'),
-                       (Page(status=403, url='https://x/', text='<title>IRT Living</title>'), '403')):
+                       (Page(status=403, url='https://x/', text='<title>IRT Living</title>'), '403'),
+                       (Page(status=200, url='https://x/', text=''), 'empty'),
+                       (Page(status=200, url='https://x/',
+                             text='<title>Checking your browser - reCAPTCHA</title>'),
+                        'challenge page')):
         got = idm.site_identity(account('irtliving.com', 'Highland Ridge Apartments'), page_)
-        check(f'homepage {why}: unverified, says why', (got.name_action, got.site_name, got.detail),
-              ('unverified', None,
-               f"homepage not read ({why}); attio name shares no word with 'irtliving'"))
+        check(f'homepage {why}: retry, not binned, says why',
+              (got.name_action, got.site_name, got.confirmed_by, got.detail),
+              ('retry', None, '',
+               f"homepage not read ({why}); attio name shares no word with 'irtliving'; "
+               "searched again later, not binned"))
         got = idm.site_identity(account('irtliving.com', 'IRT Living'), page_)
         check(f'homepage {why}: a verified Attio name is kept', got.name_action, 'keep')
+        got = idm.site_identity(account('irtliving.com', 'Highland Ridge Apartments',
+                                        'https://www.linkedin.com/company/irt-living'), page_)
+        check(f'homepage {why}: a company page that spells the domain keeps it',
+              (got.name_action, got.confirmed_by, got.detail),
+              ('keep', 'linkedin', "attio name shares no word with 'irtliving'; the company page "
+                                   f"irt-living does (homepage not read: {why})"))
 
 
 def test_review_cases() -> None:
@@ -466,8 +484,15 @@ def test_label_account_text() -> None:
           idm.label_account_text(elevated, idm.site_identity(elevated, home(elevated.domain))),
           'Vision Real Estate & Property Management, which calls itself Emily Kelley on its '
           'website (realestate-elevated.com)')
-    check('unverified, no site name: the Attio name only',
+    # irt's Attio page is independence-realty-trust, whose initials spell
+    # 'irt': with the homepage unread, the page alone confirms the account,
+    # and the label model reads the page.
+    check('confirmed by its company page alone: the page rides along',
           idm.label_account_text(irt, idm.site_identity(irt, None)),
+          'Highland Ridge Apartments (irtliving.com, LinkedIn page independence-realty-trust)')
+    no_page = account('irtliving.com', 'Highland Ridge Apartments')
+    check('retry, no site name: the Attio name only',
+          idm.label_account_text(no_page, idm.site_identity(no_page, None)),
           'Highland Ridge Apartments (irtliving.com)')
     check('no identity: the old text', idm.label_account_text(irt, None),
           'Highland Ridge Apartments (irtliving.com)')
@@ -693,12 +718,14 @@ def test_identity_command() -> None:
     clients['exa_transport'] = lambda u, h, b: exa_asked.append(b) or transport(u, h, b)
     with tempfile.TemporaryDirectory() as tmp:
         (code, report), out, _err = _quiet(find_mod.identity_batch, accounts_file=_ACCOUNTS_TXT,
-                                           label='idcmd', runs_directory=tmp, clients=clients)
+                                           label='idcmd', runs_directory=tmp, clients=clients,
+                                           icp=False)
         check('identity command exits 0', code, 0)
-        check('only the account and identity stages',
+        check('--no-icp: only the account and identity stages',
               [s['name'] for s in report['stages']], ['account', 'identity'])
-        check('free: no pull, no Exa, no model',
-              (clients['apify'].calls, exa_asked, clients['model'].calls), ([], [], []))
+        check('--no-icp is free: no pull, no Exa, no model',
+              (clients['apify'].calls, exa_asked, clients['model'].calls, report['cost']['total_usd']),
+              ([], [], [], 0.0))
         path = report['report']['identity_csv']
         check('CSV path', os.path.basename(path), f"{report['started'][:10]}-idcmd-identity.csv")
         header, rows = _rows(path)
@@ -718,6 +745,11 @@ def test_identity_command() -> None:
         check('detail column carries the reason',
               by['beaufort.rent']['detail'],
               "attio name shares no word with 'beaufort'; the site's title carries it")
+        check('confirmed_by column; no ICP columns filled without the pre-check',
+              (by['beaufort.rent']['confirmed_by'], by['irtliving.com']['confirmed_by'],
+               by['realestate-elevated.com']['confirmed_by'],
+               {r['icp_verdict'] for r in rows}, by['cclmanagement.com']['attio_icp_status']),
+              ('site', 'site_name', '', {''}, 'In ICP'))
         check('prints every proposed name change', [line for line in out.splitlines()
                                                     if line.startswith('[identity] name ')], [
             "[identity] name  irtliving.com: 'Highland Ridge Apartments' -> 'IRT Living' "
@@ -742,10 +774,333 @@ def test_identity_command() -> None:
               True)
 
 
+# ------------------------------------------------ the 2026-10-08 identity fixes
+
+
+BINNED = _load('binned_2026-10-08.json')
+
+# The 36 accounts the identity station binned 2026-10-05..08 (Attio
+# icp_status Unreachable), with the homepage heads fetched 2026-10-08
+# (`fixtures/identity/binned_2026-10-08.json`). domain -> (action,
+# confirmed_by, site name). Four stay binned: nothing on the homepage, the
+# domain or the company page ties the Attio record to the domain.
+BINNED_WANT = {
+    'jewishhomelife.org': ('keep', 'linkedin', None),          # 403; jewish-homelife
+    '3lliving.com': ('write', 'site_name', '3L Living'),       # 3l + living
+    'aglivingapts.com': ('keep', 'attio_name', None),          # ag + living + apts
+    'realestate-elevated.com': ('unverified', '', 'Emily Kelley'),
+    'robbinspropertyllc.com': ('keep', 'linkedin', None),      # 403; robbins-p-a
+    '303rent.com': ('write', 'site_name+linkedin', 'RPM Colorado'),
+    'reeapartments.com': ('keep', 'linkedin', None),           # 502; r-e-e + apartments
+    'birchstonecapital.com': ('write', 'site_name+linkedin', 'Ashcroft Capital'),
+    'glenuna.com': ('keep', 'linkedin', None),                 # glen-una-management
+    's-h-m.com': ('keep', 'site', 'SOUTHHAMPTON MANAGEMENT, INC.'),   # one letter apart
+    'cjproperties.org': ('keep', 'attio_name', 'CJ Real Estate, Inc.'),
+    'flrentsource.com': ('keep', 'site', 'Palms Island Property Management'),
+    'harrisonpearson.com': ('write', 'site_name+linkedin', 'HP Real Estate'),
+    'jhmproperties.com': ('keep', 'attio_name', 'Prodigy Real Estate Group Inc.'),  # J H M
+    'availablerentals.bfpminc.com': ('write', 'site_name+linkedin',
+                                     'Beach Front Property Management'),
+    'wrcompanies.com': ('keep', 'attio_name', 'WindRiver Companies'),   # Wind River
+    'landlordaustin.com': ('unverified', '', None),
+    'nmresidential.com': ('keep', 'attio_name', 'NM Residential'),
+    'mmproperties.com': ('keep', 'attio_name', 'M&M Property Services & Management'),
+    'inv-rel.com': ('unverified', '', 'Real Estate and Apartment Complexes'),
+    'mmpropmgt.com': ('write', 'site_name', 'M & M Property Management Inc.'),
+    'thectgroupllc.com': ('write', 'site_name', 'The CT Group'),   # the + ct + group + llc
+    'athomehere.com': ('write', 'site_name+linkedin', 'At Home Real Estate Services'),
+    'somliving.com': ('write', 'site_name', 'South Oxford Management'),
+    'acorn-oak.com': ('write', 'site_name', 'Acorn & Oak'),
+    'cottonwoodpropertiesnc.com': ('keep', 'linkedin', None),  # challenge page
+    'detpro.com': ('write', 'site_name+linkedin', 'Metro Detroit Property Management'),
+    'fandfinc.com': ('write', 'site_name', 'F&F Properties'),
+    'heritageproperties.com': ('write', 'site_name', 'Heritage Properties'),
+    'onqpm.com': ('write', 'site_name', 'On Q Property Management'),
+    'rh-45.com': ('write', 'site_name+linkedin', 'Rhodium Management'),
+    'rpmcolo.com': ('write', 'site_name+linkedin', 'RPM Colorado'),
+    '899-rent.com': ('unverified', '', 'Rent'),
+    'fyve.com': ('write', 'site_name+linkedin', 'Intempus Realty, Inc.'),
+    'mnpre.com': ('write', 'site_name+linkedin', 'Mountain-n-Plains'),
+    'ptmproperties.com': ('write', 'site_name+linkedin', 'Personal Touch Property Management'),
+}
+
+
+def test_binned_batch_cases() -> None:
+    """Silent-failure audit finding #3: real firms the 10-07/08 batches
+    binned. Each homepage head is the live one; the expected verdicts are
+    checked by hand against the site and its company page."""
+    check('every binned account has an expectation', sorted(BINNED), sorted(BINNED_WANT))
+    for domain, entry in BINNED.items():
+        acct = account(domain, entry['attio_name'], entry['linkedin'])
+        page = Page(status=entry['status'], url=entry['final_url'], text=entry['html'])
+        got = idm.site_identity(acct, page)
+        check(f'binned {domain}', (got.name_action, got.confirmed_by, got.site_name),
+              BINNED_WANT.get(domain))
+    unbinned = sum(1 for want in BINNED_WANT.values() if want[0] != 'unverified')
+    check('32 of the 36 binned accounts are confirmed by the fixed rules', unbinned, 32)
+
+
+def test_spelled_rules() -> None:
+    """The spelled-out check (`_spelled` via `name_verified`): a domain
+    spelled entirely from a name's words and initials, never from industry
+    words alone."""
+    yes = (('Wind River Management', 'wrcompanies.com'),        # w r + companies
+           ('WindRiver Companies', 'wrcompanies.com'),          # camelCase split
+           ('On Q Property Management', 'onqpm.com'),           # on q + p m
+           ('NM Residential', 'nmresidential.com'),
+           ('CJ Real Estate', 'cjproperties.org'),
+           ('M&M Properties', 'mmproperties.com'),
+           ('F&F Properties', 'fandfinc.com'),                  # f and f + inc
+           ('South Oxford Management', 'somliving.com'),        # s o m + living
+           ('Jerome H Meyer & Co', 'jhmproperties.com'),        # j h m + properties
+           ('Cottonwood Properties', 'cottonwoodpropertiesnc.com'),   # a state at the end
+           ('Real Estate Equities', 'reeapartments.com'))       # r e e: a run with a firm word
+    no = (('Smith Property Management', 'pmhomes.com'),         # 'pm' is industry words only
+          ('Property Management', 'propertymanagementpros.com'),
+          ('Highland Ridge Apartments', 'irtliving.com'),
+          ('Louisiana Coastal Management', '899-rent.com'),
+          ('Investment Realty, Inc. - Ft. Leonard Wood', 'inv-rel.com'),   # prefixes are not words
+          ('The Willows Apartments', 'snowdenproperties.com'),
+          ('Ab', 'abrentals.com'))                              # one 2-letter word + a filler...
+    for name, domain in yes:
+        check(f'spelled: {name} / {domain}', idm.name_verified(name, domain), True)
+    for name, domain in no[:-1]:
+        check(f'not spelled: {name} / {domain}', idm.name_verified(name, domain), False)
+    check('two name letters are the floor: "Ab" spells abrentals', idm.name_verified(*no[-1]), True)
+    check('one name letter is not', idm.name_verified('A Rentals', 'arentals.com'), False)
+
+
+def test_page_rules() -> None:
+    """The company LinkedIn page as a second source (2026-10-08)."""
+    li = 'https://www.linkedin.com/company/'
+    check('slug words', idm.page_words(li + 'm&m-property-management-inc.'),
+          ['m', 'm', 'property', 'management', 'inc'])
+    check('a numeric page names nobody', idm.page_words(li + '10237494'), [])
+    check('not a company page', idm.page_words('https://www.linkedin.com/in/someone'), [])
+    for slug, domain, want in (('heritage-properties-inc', 'heritageproperties.com', True),
+                               ('glen-una-management', 'glenuna.com', True),
+                               ('real-estate-equities', 'reeapartments.com', True),
+                               ('the-ct-group', 'thectgroupllc.com', True),
+                               ('reliable-property-management-inc.', 'landlordaustin.com', False),
+                               ('property-management', 'propertymanagementpros.com', False),
+                               ('10237494', 'heritageproperties.com', False)):
+        check(f'page spells the domain: {slug} / {domain}', idm.page_verified(li + slug, domain),
+              want)
+    for name, slug, want in (
+            ('Rhodium Management', 'rhodium-residence-management', True),
+            ('RPM Colorado', 'real-property-management-colorado', True),
+            ('HP Real Estate', 'harrison-pearson-associates-inc.', True),
+            ('F&F Properties', 'fandfproperties', True),
+            ('Ashcroft Capital', 'ashcroft-capital-llc', True),
+            ('Intempus Realty, Inc.', 'intempus-realty', True),
+            # A title carrying the firm among other words never spells it.
+            ('Top Rated Property Management Company Intempus Realty', 'intempus-realty', False),
+            ('Sueba USA Corporation', 'southhampton-management', False),
+            ('Checking your browser', 'cottonwood-properties', False),
+            ('Rent', 'louisiana-coastal-management', False),
+            ('Property Management', 'property-management-pros', False),
+            ('Emily Kelley', 'agent-elite', False)):
+        check(f'name spells the page: {name} / {slug}', idm.name_on_page(name, li + slug), want)
+
+    # A page that spells the domain confirms the account but writes nothing;
+    # a junk homepage title next to it is never written.
+    got = idm.site_identity(account('glenuna.com', 'Calumet Business Center', li + 'glen-una-management'),
+                            html_page('<title>Rent</title>'))
+    check('page only: keep, nothing written, the junk title shown',
+          (got.name_action, got.confirmed_by, got.site_name), ('keep', 'linkedin', 'Rent'))
+    # The homepage's own single link counts when Attio has none.
+    got = idm.site_identity(account('detpro.com', 'detpro.com'),
+                            html_page('<title>Metro Detroit Property Management</title>'
+                                      f'<a href="{li}metro-detroit-property-management">in</a>'))
+    check("no Attio page: the homepage's one link is the page the name spells",
+          (got.name_action, got.confirmed_by, got.site_name, got.linkedin_action),
+          ('write', 'site_name+linkedin', 'Metro Detroit Property Management', 'write'))
+
+
+def test_candidates_2026_10_08() -> None:
+    """Separators and trims added for the real titles of 2026-10-08."""
+    d = 'x.com'
+    for title, want in (
+            ('Homepage -NM Residential', ['NM Residential']),
+            ('Homes for Rent in North Carolina / Acorn &amp; Oak', ['Acorn & Oak']),
+            ('Top Rated Property Management Company I Intempus Realty, Inc.',
+             ['Top Rated Property Management Company', 'Intempus Realty, Inc.']),
+            ('Heritage Properties in MS, TX, LA, AL, TN, ND', ['Heritage Properties']),
+            ('Palms Island Property Management Serving Tampa, FL',
+             ['Palms Island Property Management']),
+            ('At Home Real Estate Services Home | Missouri', ['At Home Real Estate Services']),
+            ('Apartments for Rent near Tampa', []),
+            ('Mountain-n-Plains', ['Mountain-n-Plains'])):
+        check(f'candidates: {title}', [c[0] for c in idm.site_candidates(f'<title>{title}</title>', d)],
+              want)
+    check('a home page named Home keeps its name', [c[0] for c in idm.site_candidates(
+        '<title>Sweet Home</title>', d)], ['Sweet Home'])
+    for html, why in (('<title>Just a moment...</title>', 'challenge page'),
+                      ('<script>window._cf_chl_opt={}</script>', 'challenge page'),
+                      ('<title>Attention Required! | Cloudflare</title>', 'challenge page'),
+                      ('<title>Acme Property Management</title>'
+                       '<script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js"></script>',
+                       None)):
+        check(f'challenge: {html[:40]}', idm.homepage_unread(html_page(html)), why)
+
+
+def test_retry_in_find() -> None:
+    """A homepage that could not be read and nothing else confirms: no pulls,
+    not binned (not in the accounts CSV, so the stamp never writes
+    Unreachable), not marked searched; the planner sends it back to find."""
+    clients, _fetched, _exa = _clients()
+    pages = {**PAGES, 'https://irtliving.com/': {'status': 403, 'url': 'https://irtliving.com/',
+                                                 'html': ''}}
+    clients['fetch'] = find_fixtures._fetcher(pages)
+    records = [dict(RECORDS['irtliving.com'])]
+    records[0] = json.loads(json.dumps(records[0]))
+    records[0]['values']['linkedin'] = []
+    clients['attio'] = find_fixtures.FixtureFindAttio(records)
+    with tempfile.TemporaryDirectory() as tmp:
+        (code, report), _out, _err = _quiet(find_mod.find_batch, account_domain='irtliving.com',
+                                            label='retry', runs_directory=tmp, clients=clients)
+        check('retry: exits 0, balanced', (code, report.get('balanced')), (0, True))
+        ident = _stage(report, 'identity')
+        check('retry: stops identity:homepage_unread, says why',
+              [(s['id'], s['reason'], s['detail']) for s in ident['stopped']],
+              [('acct:irtliving.com', 'identity:homepage_unread',
+                "homepage not read (403); attio name shares no word with 'irtliving'; "
+                "searched again later, not binned")])
+        check('retry: no pulls', clients['apify'].calls, [])
+        _hdr, rows = _rows(report['report']['accounts_csv'])
+        check('retry: not in the accounts CSV (never binned, never stamped searched)', rows, [])
+        check('retry: listed in the report, not under binned',
+              ([r['domain'] for r in report['report']['identity']['retry']],
+               report['report']['identity']['binned']), (['irtliving.com'], []))
+
+
+# ------------------------------------------------------------ the ICP pre-check
+
+
+def test_icp_unit() -> None:
+    text = 'Acme Property Management\nWe manage homes and apartments for owners in Austin.'
+    for reply, want in (
+            ('{"verdict": "in_icp", "evidence": "We manage homes and apartments for owners"}',
+             ('in_icp', 'We manage homes and apartments for owners')),
+            ('```json\n{"verdict": "OUT_HOA", "evidence": "apartments for owners"}\n```',
+             ('out_hoa', 'apartments for owners')),
+            ('{"verdict": "out_hoa", "evidence": "community association management"}',
+             ('unclear', 'community association management')),       # not on the page
+            ('{"verdict": "out_commercial", "evidence": ""}', ('unclear', '')),
+            ('{"verdict": "out_mobile_home", "evidence": "homes"}', ('unclear', 'homes')),
+            ('{"verdict": "unclear", "evidence": ""}', ('unclear', '')),
+            ('It is a property manager.', ('unclear', ''))):
+        verdict, evidence, _detail = icp_mod.parse(reply, text)
+        check(f'parse: {reply[:50]}', (verdict, evidence), want)
+    page = html_page('<meta name="description" content="Residential property management in Austin">'
+                     '<title>Acme PM</title><script>var x=1</script><p>Owners</p>')
+    check('page text: the description, then the visible text (title first), no script',
+          icp_mod.page_text(page), 'Residential property management in Austin\nAcme PM\nOwners')
+    check('page text: cut at max_chars', len(icp_mod.page_text(page, max_chars=10)), 10)
+    check('page text: an unread page has none',
+          icp_mod.page_text(Page(status=403, url='x', text='<p>x</p>')), '')
+    from .model import FixtureModel
+    model = FixtureModel(icp={'acme.com': {'verdict': 'out_str', 'evidence': 'Owners'}},
+                         usd_per_call=0.0002)
+    got = icp_mod.check('Acme', 'acme.com', page, model=model)
+    check('check: one call, the verdict, the cost', (got.verdict, got.evidence, got.usd,
+                                                      len(model.calls)),
+          ('out_str', 'Owners', 0.0002, 1))
+    check('check: the prompt names the account the finder way',
+          model.calls[0][1].splitlines()[:2], ['TASK: icp_verdict', 'ACCOUNT: Acme (acme.com)'])
+    got = icp_mod.check('Acme', 'acme.com', Page(status=200, url='x', text=''), model=model)
+    check('check: no text, no call', (got.verdict, got.detail, len(model.calls)),
+          ('', 'no text on the homepage', 1))
+    got = icp_mod.check('Acme', 'acme.com', page, model=FixtureModel(fail=True))
+    check('check: a failed call is blank, never out', (got.verdict, got.detail[:11]),
+          ('', 'model error'))
+
+
+def test_identity_command_icp() -> None:
+    """The pre-check inside `identity`: asked only for blank accounts that
+    passed identity; an out verdict stops the account; everything else
+    passes with a flag; the CSV and report carry the verdicts."""
+    clients = find_fixtures.build_fixture_clients(_FIX, CONFIG)
+    with tempfile.TemporaryDirectory() as tmp:
+        (code, report), out, _err = _quiet(find_mod.identity_batch, accounts_file=_ACCOUNTS_TXT,
+                                           label='idicp', runs_directory=tmp, clients=clients)
+        check('icp: exits 0, balanced', (code, report.get('balanced')), (0, True))
+        check('icp: three stages', [s['name'] for s in report['stages']],
+              ['account', 'identity', 'icp'])
+        icp = _stage(report, 'icp')
+        check('icp: every account that passed identity arrives (the binned one does not)',
+              (icp['arrived'], icp['passed']), (8, 7))
+        check('icp: the out verdict stops, with the quote',
+              [(s['id'], s['reason'], s['detail']) for s in icp['stopped']],
+              [('acct:chicagoapartmentfinders.com', 'icp:out_not_pm',
+                '"Free Apartment Locators in Chicago"')])
+        check('icp: flags', sorted((f['id'], f['reason']) for f in icp['flags']), sorted([
+            ('acct:irtliving.com', 'icp:in_icp'), ('acct:robbinspropertyllc.com', 'icp:in_icp'),
+            ('acct:beaufort.rent', 'icp:in_icp'),
+            ('acct:archwaycommunities.org', 'icp:unclear'),       # the model could not decide
+            ('acct:artisanproperties.com', 'icp:unclear'),        # its quote is not on the page
+            ('acct:oneshot-pm.com', 'icp:unclear'),               # not a JSON answer
+            ('acct:cclmanagement.com', 'icp:status_set')]))       # Attio says In ICP: not asked
+        asked = [u for t, u in clients['model'].calls if t == 'icp_verdict']
+        check('icp: one call per blank confirmed account, nothing else asked',
+              (len(asked), len(clients['model'].calls)), (7, 7))
+        block = report['report']['icp']
+        check('icp: report block', (block['asked'], block['verdicts'], block['not_asked'],
+                                    block['out'], block['usd'], report['cost']['total_usd']),
+              (7, {'in_icp': 3, 'out_not_pm': 1, 'unclear': 3}, {'icp_status set': 1},
+               [{'domain': 'chicagoapartmentfinders.com', 'verdict': 'out_not_pm',
+                 'evidence': 'Free Apartment Locators in Chicago'}], 0.007, 0.007))
+        _hdr, rows = _rows(report['report']['identity_csv'])
+        by = {r['company_domain']: r for r in rows}
+        check('icp: CSV columns', [(d, by[d]['attio_icp_status'], by[d]['icp_verdict'],
+                                    by[d]['icp_evidence'])
+                                   for d in ('chicagoapartmentfinders.com', 'cclmanagement.com',
+                                             'realestate-elevated.com')],
+              [('chicagoapartmentfinders.com', '', 'out_not_pm',
+                'Free Apartment Locators in Chicago'),
+               ('cclmanagement.com', 'In ICP', '', ''), ('realestate-elevated.com', '', '', '')])
+        check('icp: prints the out account',
+              [line for line in out.splitlines() if line.startswith('[identity] icp  ')],
+              ['[identity] icp  chicagoapartmentfinders.com: out_not_pm '
+               '"Free Apartment Locators in Chicago"'])
+
+        clients = find_fixtures.build_fixture_clients(_FIX, CONFIG)
+        (code, report), _out, _err = _quiet(find_mod.identity_batch, accounts_file=_ACCOUNTS_TXT,
+                                            label='idicp-cap', runs_directory=tmp,
+                                            clients=clients, icp_cap_usd=0.0015)
+        icp = _stage(report, 'icp')
+        check('icp cap: the gate stops asking, the rest pass not_checked (never out)',
+              (code, len(clients['model'].calls), report['report']['icp']['not_asked'],
+               sorted(f['id'] for f in icp['flags'] if f['reason'] == 'icp:not_checked')),
+              (0, 3, {'icp_status set': 1, 'budget': 4},
+               ['acct:archwaycommunities.org', 'acct:artisanproperties.com',
+                'acct:beaufort.rent', 'acct:oneshot-pm.com']))
+
+        clients = find_fixtures.build_fixture_clients(_FIX, CONFIG)
+        (code, report), _out, _err = _quiet(find_mod.identity_batch, accounts_file=_ACCOUNTS_TXT,
+                                            label='idicp-recheck', runs_directory=tmp,
+                                            clients=clients, icp_recheck=True)
+        check('icp --icp-recheck: the account with a status is asked too, still flagged',
+              (len(clients['model'].calls),
+               sorted(f['reason'] for f in _stage(report, 'icp')['flags']
+                      if f['id'] == 'acct:cclmanagement.com')),
+              (8, ['icp:status_set', 'icp:unclear']))
+
+        clients = find_fixtures.build_fixture_clients(_FIX, CONFIG)
+        clients['model'] = None
+        (code, report), _out, _err = _quiet(find_mod.identity_batch, accounts_file=_ACCOUNTS_TXT,
+                                            label='idicp-nomodel', runs_directory=tmp,
+                                            clients=clients)
+        check('icp with no model: every account passes not_checked, nothing stops',
+              (code, _stage(report, 'icp')['stopped'], report['report']['icp']['not_asked']),
+              (0, [], {'icp_status set': 1, 'no model': 7}))
+
+
 TESTS = (
     test_real_name_cases, test_verification, test_candidates, test_review_cases, test_linkedin_rules,
     test_repair_unit, test_label_account_text, test_find_batch, test_no_budget_no_repair_search,
-    test_identity_command,
+    test_identity_command, test_binned_batch_cases, test_spelled_rules, test_page_rules,
+    test_candidates_2026_10_08, test_retry_in_find, test_icp_unit, test_identity_command_icp,
 )
 
 

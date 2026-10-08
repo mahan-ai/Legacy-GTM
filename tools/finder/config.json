@@ -15,7 +15,8 @@
                    "prospeo_find": 0.0166, "anymailfinder_find": 0.02,
                    "llm_classify": 0.000025,
                    "persona_profile": 0.004, "persona_pull_run": 0.01, "exa_search": 0.01,
-                   "llm_extract": 0.003, "llm_persona": 0.00005, "exa_company": 0.007},
+                   "llm_extract": 0.003, "llm_persona": 0.00005, "exa_company": 0.007,
+                   "llm_icp": 0.0005},
  "persona_pulls": {
    "actor": "harvestapi~linkedin-company-employees",
    "common": {"companyBatchMode": "one_by_one", "profileScraperMode": "Short ($4 per 1k)",
@@ -44,4 +45,5 @@
    "max_concurrent": 10,
    "exa_num_results": 3,
    "exa_max_chars": 15000},
- "persona_model": {"batch": 40}}
+ "persona_model": {"batch": 40},
+ "icp": {"cap_usd": 0.5, "max_concurrent": 8, "max_chars": 4000}}

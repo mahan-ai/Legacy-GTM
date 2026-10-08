@@ -264,6 +264,7 @@ def _find_account_from_record(record: dict, domain: str) -> Account:
         sweep_state=Attio.value(record, 'sweep_state'),
         catch_all=Attio.value(record, 'catch_all'),
         email_convention=Attio.value(record, 'email_convention'),
+        icp_status=Attio.value(record, 'icp_status') or None,
     )
 
 

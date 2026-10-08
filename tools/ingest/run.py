@@ -469,11 +469,11 @@ def _print_fixes(led: Ledger, stage: str, limit: int = 20) -> None:
     the stale ones it held back (flags, and an identity row's stale stop)."""
     s = next((s for s in led.to_dict() if s["name"] == stage), {})
     fixes = [f for f in s.get("flags", [])
-             if f["reason"].endswith(("_fixed", "_stale", ":binned"))]
+             if f["reason"].endswith(("_fixed", "_stale", ":binned", ":icp_set"))]
     fixes += [x for x in s.get("stopped", []) if x["reason"].endswith(":stale")]
     for f in fixes[:limit]:
-        if f["reason"].endswith(":binned"):
-            print(f"             {'binned':<14}  {f['detail'][:220]}")
+        if f["reason"].endswith((":binned", ":icp_set")):
+            print(f"             {f['reason'].split(':', 1)[1]:<14}  {f['detail'][:220]}")
             continue
         field, _, kind = f["reason"].split(":", 1)[1].rpartition("_")
         label = field if kind == "fixed" else f"{field} stale".strip()
@@ -515,7 +515,8 @@ def cmd_identity(args) -> int:
         print(f"\nIDENTITY   {result['accounts']} accounts, {done} {verb}: "
               f"{result['names_fixed']} company names, "
               f"{result['linkedins_fixed']} company LinkedIn pages, "
-              f"{result['binned']} binned (icp_status Unreachable); "
+              f"{result['binned']} binned (icp_status Unreachable), "
+              f"{result['icp_set']} ICP verdicts on blank accounts; "
               f"{result['stale']} not written, Attio changed after the finder read it")
         for code, n in sorted(result["by_reason"].items(), key=lambda kv: -kv[1]):
             print(f"             {n:6}  {code}")
@@ -591,11 +592,14 @@ def main(argv: list[str] | None = None) -> int:
         s.set_defaults(fn=fn)
 
     s = sub.add_parser("identity", help="write the finder's company name / linkedin "
-                                        "corrections (C10); dry run unless --apply")
+                                        "corrections (C10), the bin, and the ICP "
+                                        "pre-check's verdict on blank accounts; dry run "
+                                        "unless --apply")
     s.add_argument("csv", help="the finder's identity CSV (record_id,company_domain,"
                                "attio_name,site_name,name_source,name_action,"
                                "attio_linkedin,linkedin,linkedin_source,"
-                               "linkedin_action,detail)")
+                               "linkedin_action,detail[,confirmed_by,attio_icp_status,"
+                               "icp_verdict,icp_evidence])")
     s.add_argument("--apply", action="store_true",
                    help="actually write to Attio (default: dry run)")
     s.add_argument("--label", help="run-report label (default: the csv basename)")

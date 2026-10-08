@@ -25,9 +25,11 @@ Eight ledger stations, one report:
 `find_batch(...)` takes every outside effect as an argument (or builds it
 from `--fixtures`), so tests run the whole thing offline.
 
-`python3 -m tools.finder identity` (C9) runs only the first two stations:
-free homepage fetches, no pulls, no Exa, no model, and writes the name and
-LinkedIn corrections it would make to `<date>-<label>-identity.csv`.
+`python3 -m tools.finder identity` (C9) runs only the first two stations
+(free homepage fetches, no pulls, no Exa) plus, since 2026-10-08, the ICP
+pre-check (`icp.py`: one cheap-model call per confirmed account whose
+icp_status is blank; `--no-icp` skips it), and writes the name and
+LinkedIn corrections and ICP verdicts to `<date>-<label>-identity.csv`.
 """
 from __future__ import annotations
 
@@ -44,6 +46,7 @@ from ..ingest.attio import Attio
 from ..ingest.ledger import Ledger, LedgerError
 from . import accounts as accounts_mod
 from . import http as http_mod
+from . import icp as icp_mod
 from . import identity as identity_mod
 from . import merge as merge_mod
 from . import persona as persona_mod
@@ -54,7 +57,7 @@ from .config import load as load_config
 from .http import Page
 from .identity import Identity
 from .models import Account, FoundPerson, SourceRecord, bare_domain
-from .reasons import FIND_FLAGS, FIND_REASONS, FIND_STAGES
+from .reasons import FIND_FLAGS, FIND_REASONS, FIND_STAGES, ICP_FLAGS, ICP_REASONS
 
 FIND_CSV_COLUMNS = ('first_name', 'last_name', 'full_name', 'job_title', 'linkedin',
                     'company_domain', 'company_name', 'persona', 'target_level', 'role_type',
@@ -63,9 +66,13 @@ FIND_CSV_COLUMNS = ('first_name', 'last_name', 'full_name', 'job_title', 'linked
 # rest carry the identity station's corrections for the ingest stamp (C10).
 ACCOUNTS_CSV_COLUMNS = ('record_id', 'company_domain', 'people_found', 'attio_name', 'site_name',
                         'name_action', 'attio_linkedin', 'linkedin', 'linkedin_action')
+# C9, plus (2026-10-08) how the account was confirmed and the ICP
+# pre-check: Attio's icp_status as read, the verdict and the page phrase the
+# model quoted (blank when it was not asked).
 IDENTITY_CSV_COLUMNS = ('record_id', 'company_domain', 'attio_name', 'site_name', 'name_source',
                         'name_action', 'attio_linkedin', 'linkedin', 'linkedin_source',
-                        'linkedin_action', 'detail')
+                        'linkedin_action', 'detail', 'confirmed_by', 'attio_icp_status',
+                        'icp_verdict', 'icp_evidence')
 BATCH_CAP = 25  # accounts per batch, the hard rule of 2026-09-15 (decisions.md)
 
 # A source that could not run (a budget stop, a failed actor, no model, a
@@ -158,20 +165,25 @@ def _account_station(stage, pairs: list[tuple[dict, Account | None]],
 
 
 def _identity_station(stage, searched: list[Account], *, fetch, config: dict
-                      ) -> tuple[dict[str, Identity], dict[str, tuple[Page, int]], list[Account]]:
+                      ) -> tuple[dict[str, Identity], dict[str, tuple[Page, int]], list[Account],
+                                 list[Account]]:
     """The homepage is fetched here, once, in a thread pool; the website
     reader reuses it. Flags say what the identity station would correct.
     When Attio has no company page and the homepage links exactly one, the
     pulls use it (`account.linkedin` is set to it). An account whose
     identity can't be confirmed (`unverified`) stops `identity:unverified`
-    and is binned: no pulls, no spend (Luka, 2026-10-05).
-    Returns ({domain: Identity}, {domain: fetch_home answer}, binned)."""
+    and is binned: no pulls, no spend (Luka, 2026-10-05). One whose
+    homepage could not be read and that nothing else confirms (`retry`)
+    stops `identity:homepage_unread`: no pulls, not binned, not marked
+    searched, so it comes back in a later find (2026-10-08).
+    Returns ({domain: Identity}, {domain: fetch_home answer}, binned, retry)."""
     stage.arrive([a.ledger_id for a in searched])
     workers = max(1, min(config['team_pages']['max_concurrent'], len(searched) or 1))
     with ThreadPoolExecutor(max_workers=workers) as pool:
         homes = list(pool.map(lambda a: teampage_mod.fetch_home(a, fetch=fetch), searched))
     identities: dict[str, Identity] = {}
     binned: list[Account] = []
+    retry: list[Account] = []
     for account, (home, _errors) in zip(searched, homes):
         ident = identity_mod.site_identity(account, home)
         identities[account.domain] = ident
@@ -181,13 +193,17 @@ def _identity_station(stage, searched: list[Account], *, fetch, config: dict
             stage.stop(row, 'identity:unverified', detail=(shown + ident.detail)[:300])
             binned.append(account)
             continue
+        if ident.name_action == 'retry':
+            stage.stop(row, 'identity:homepage_unread', detail=ident.detail[:300])
+            retry.append(account)
+            continue
         if ident.name_action == 'write':
             stage.flag(row, 'identity:name_fix', detail=f'{ident.attio_name} -> {ident.site_name}')
         if ident.linkedin_source == 'homepage':
             stage.flag(row, 'identity:linkedin_from_homepage', detail=ident.linkedin or '')
             account.linkedin = ident.linkedin
         stage.pass_on(row)
-    return identities, {a.domain: home for a, home in zip(searched, homes)}, binned
+    return identities, {a.domain: home for a, home in zip(searched, homes)}, binned, retry
 
 
 _REPAIR_ON = ('linkedin:empty', 'linkedin:no_company_linkedin')
@@ -399,6 +415,11 @@ def _identity_summary(identities: dict[str, Identity]) -> dict:
         'binned': [{'domain': i.domain, 'attio_name': i.attio_name,
                              'site_name': i.site_name, 'detail': i.detail}
                             for i in values if i.name_action == 'unverified'],
+        # Homepage not read and nothing else confirmed it: not binned, not
+        # searched, comes back in a later find (2026-10-08).
+        'retry': [{'domain': i.domain, 'attio_name': i.attio_name, 'detail': i.detail}
+                  for i in values if i.name_action == 'retry'],
+        'confirmed_by': _count(i.confirmed_by or 'none' for i in values),
         'linkedin_changes': [{'domain': i.domain, 'old': i.attio_linkedin, 'new': i.linkedin,
                               'source': i.linkedin_source}
                              for i in values if i.linkedin_action == 'write'],
@@ -525,9 +546,9 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         pairs = accounts_mod.load_for_find(c['attio'], refs)
         bank, bank_error = _load_bank(c['attio'], [a for _, a in pairs if a is not None])
         searched = _account_station(ledger.stage('account'), pairs, bank_error)
-        identities, homes, binned = _identity_station(ledger.stage('identity'), searched,
-                                                      fetch=c['fetch'], config=cfg)
-        searched = [a for a in searched if a not in binned]
+        identities, homes, binned, retry = _identity_station(ledger.stage('identity'), searched,
+                                                             fetch=c['fetch'], config=cfg)
+        searched = [a for a in searched if a not in binned and a not in retry]
         li, pull_status = pulls_mod.run_pulls(
             searched, ledger.stage('linkedin'), apify=c.get('apify'), config=cfg, budget=budget)
         li += _repair_step(ledger.stage('linkedin'), searched, identities, homes, pull_status,
@@ -601,18 +622,129 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
 # ------------------------------------------------- the identity command (C9)
 
 
+def _icp_name(account: Account, ident: Identity) -> str:
+    """The name the ICP model reads: the site's own name when it is being
+    written, else the Attio name, else whatever the site calls itself."""
+    if ident.name_action == 'write' and ident.site_name:
+        return ident.site_name
+    return ident.attio_name or ident.site_name or account.domain
+
+
+def _icp_station(stage, accounts: list[Account], identities: dict[str, Identity],
+                 homes: dict[str, tuple[Page, int]], *, model, budget: Budget, recheck: bool,
+                 config: dict) -> dict[str, icp_mod.Verdict]:
+    """The ICP pre-check (2026-10-08) over the accounts that passed identity.
+    Only an account whose Attio icp_status is blank is asked (every account
+    with `recheck`, for measuring; never written for a set one). Calls run
+    in a thread pool, gated in chunks against the run's cap; every ledger
+    write happens here in input order. An out verdict stops the account;
+    everything else passes with a flag saying what happened (fail closed:
+    no answer is never an out). Returns {domain: Verdict}."""
+    stage.arrive([a.ledger_id for a in accounts])
+    icp_cfg = config['icp']
+    verdicts: dict[str, icp_mod.Verdict] = {}
+    ask: list[Account] = []
+    for account in accounts:
+        home = homes[account.domain][0]
+        if account.icp_status and not recheck:
+            verdicts[account.domain] = icp_mod.Verdict('', '', f'icp_status {account.icp_status}',
+                                                       None)
+        elif not icp_mod.page_text(home, max_chars=icp_cfg['max_chars']).strip():
+            verdicts[account.domain] = icp_mod.Verdict('', '', 'no text on the homepage', None)
+        elif model is None or not model.available():
+            verdicts[account.domain] = icp_mod.Verdict('', '', 'no model (OPENROUTER_API_KEY)',
+                                                       None)
+        else:
+            ask.append(account)
+
+    def one(account: Account) -> icp_mod.Verdict:
+        return icp_mod.check(_icp_name(account, identities[account.domain]), account.domain,
+                             homes[account.domain][0], model=model,
+                             max_chars=icp_cfg['max_chars'])
+
+    pending = list(ask)
+    workers = max(1, min(icp_cfg['max_concurrent'], len(pending) or 1))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while pending:
+            chunk: list[Account] = []
+            while (pending and len(chunk) < workers
+                   and not budget.would_exceed('llm_icp', len(chunk) + 1)):
+                chunk.append(pending.pop(0))
+            if not chunk:
+                break
+            for account, verdict in zip(chunk, pool.map(one, chunk)):
+                verdicts[account.domain] = verdict
+                if verdict.usd is not None:
+                    budget.charge('llm_icp', usd=verdict.usd)
+                elif verdict.verdict:            # answered, no cost reported: the estimate
+                    budget.charge('llm_icp')
+    for account in pending:
+        verdicts[account.domain] = icp_mod.Verdict(
+            '', '', f'budget: the ${budget.cap_usd:.2f} cap is spent', None)
+
+    for account in accounts:
+        row, verdict = account.ledger_id, verdicts[account.domain]
+        if account.icp_status:
+            stage.flag(row, 'icp:status_set', detail=account.icp_status)
+        if verdict.verdict in icp_mod.OUT:
+            stage.stop(row, f'icp:{verdict.verdict}', detail=verdict.detail[:300])
+            continue
+        if verdict.verdict == 'in_icp':
+            stage.flag(row, 'icp:in_icp', detail=verdict.detail[:300])
+        elif verdict.verdict == 'unclear':
+            stage.flag(row, 'icp:unclear', detail=verdict.detail[:300])
+        elif _not_asked(verdict.detail) == 'no text':
+            stage.flag(row, 'icp:no_text', detail=verdict.detail)
+        elif not account.icp_status or recheck:
+            stage.flag(row, 'icp:not_checked', detail=verdict.detail[:300])
+        stage.pass_on(row)
+    return verdicts
+
+
+def _not_asked(detail: str) -> str:
+    """Why an account has no verdict, as a short count key."""
+    for prefix, key in (('icp_status', 'icp_status set'), ('no text', 'no text'),
+                        ('no model', 'no model'), ('model error', 'model error'),
+                        ('budget', 'budget')):
+        if detail.startswith(prefix):
+            return key
+    return 'other'
+
+
+def _icp_summary(verdicts: dict[str, icp_mod.Verdict], budget: Budget | None) -> dict:
+    """The report's icp block: verdict counts, what was not asked and why,
+    every out account with its quote, and the spend."""
+    from ..ingest import llm
+    asked = {d: v for d, v in verdicts.items() if v.verdict}
+    return {
+        'model': llm.model_name(),
+        'asked': len(asked),
+        'verdicts': _count(v.verdict for v in asked.values()),
+        'not_asked': _count(_not_asked(v.detail) for v in verdicts.values() if not v.verdict),
+        'out': [{'domain': d, 'verdict': v.verdict, 'evidence': v.evidence}
+                for d, v in asked.items() if v.verdict in icp_mod.OUT],
+        'usd': round(budget.spent_usd, 6) if budget else 0.0,
+        'cap_usd': budget.cap_usd if budget else None,
+    }
+
+
 def identity_batch(*, accounts_file: str | None = None, account_domain: str | None = None,
                    label: str, fixtures_dir: str | None = None,
-                   runs_directory: str | None = None,
-                   clients: dict | None = None) -> tuple[int, dict]:
-    """`python3 -m tools.finder identity`: the account and identity stations
-    only. Free: Attio reads and one homepage fetch per account, no pulls, no
-    Exa, no model, so no LinkedIn repair. Writes
-    `<date>-<label>-identity.csv` (IDENTITY_CSV_COLUMNS, every account that
-    resolved) and the ledgered report, and prints the name changes it
-    proposes. Nothing is written to Attio: `python3 -m tools.ingest.run
-    identity` does that (C10). No 25-account cap: it spends nothing.
-    Exit codes as `find_batch`."""
+                   runs_directory: str | None = None, clients: dict | None = None,
+                   icp: bool = True, icp_recheck: bool = False,
+                   icp_cap_usd: float | None = None) -> tuple[int, dict]:
+    """`python3 -m tools.finder identity`: the account and identity stations,
+    then the ICP pre-check. Attio reads and one homepage fetch per account
+    (free); no pulls, no Exa, so no LinkedIn repair. The ICP pre-check is
+    one cheap-model call per account that passed identity and whose Attio
+    icp_status is blank (about $0.0002 each, capped by `icp.cap_usd`);
+    `icp=False` (`--no-icp`) skips it and the command spends nothing.
+    Writes `<date>-<label>-identity.csv` (IDENTITY_CSV_COLUMNS, every
+    account that resolved) and the ledgered report, and prints the name
+    changes and out verdicts it found. Nothing is written to Attio:
+    `python3 -m tools.ingest.run identity` does that (C10, and the ICP
+    verdict for blank accounts). No 25-account cap: it spends next to
+    nothing. Exit codes as `find_batch`."""
     started = _now_iso()
     date = started[:10]
     cfg = load_config()
@@ -630,16 +762,27 @@ def identity_batch(*, accounts_file: str | None = None, account_domain: str | No
 
     if clients is None and not fixtures_dir:
         clients = {'attio': Attio(dry_run=True), 'fetch': http_mod.urllib_get}
+        if icp:
+            from .model import OpenRouterModel
+            clients['model'] = OpenRouterModel()
     c = _clients(clients, fixtures_dir, cfg)
-    ledger = Ledger('finder', FIND_REASONS, FIND_FLAGS)
+    ledger = Ledger('finder', {**FIND_REASONS, **ICP_REASONS}, {**FIND_FLAGS, **ICP_FLAGS})
+    budget = Budget(cfg['icp']['cap_usd'] if icp_cap_usd is None else icp_cap_usd,
+                    cfg['unit_cost_usd']) if icp else None
     searched: list[Account] = []
     identities: dict[str, Identity] = {}
+    verdicts: dict[str, icp_mod.Verdict] = {}
     ledger_errors: list[LedgerError] = []
     try:
         pairs = accounts_mod.load_for_find(c['attio'], refs)
         searched = _account_station(ledger.stage('account'), pairs)
-        identities, _homes, _binned = _identity_station(ledger.stage('identity'), searched,
-                                               fetch=c['fetch'], config=cfg)
+        identities, homes, binned, retry = _identity_station(ledger.stage('identity'), searched,
+                                                             fetch=c['fetch'], config=cfg)
+        if icp:
+            confirmed = [a for a in searched if a not in binned and a not in retry]
+            verdicts = _icp_station(ledger.stage('icp'), confirmed, identities, homes,
+                                    model=c.get('model'), budget=budget, recheck=icp_recheck,
+                                    config=cfg)
     except LedgerError as error:
         ledger_errors.append(error)
 
@@ -649,14 +792,21 @@ def identity_batch(*, accounts_file: str | None = None, account_domain: str | No
             writer = csv.DictWriter(f, fieldnames=IDENTITY_CSV_COLUMNS)
             writer.writeheader()
             for account in searched:
-                writer.writerow(_identity_row(account, identities[account.domain],
-                                              IDENTITY_CSV_COLUMNS))
+                row = _identity_row(account, identities[account.domain], IDENTITY_CSV_COLUMNS)
+                verdict = verdicts.get(account.domain)
+                row.update({'attio_icp_status': account.icp_status or '',
+                            'icp_verdict': verdict.verdict if verdict else '',
+                            'icp_evidence': verdict.evidence if verdict else ''})
+                writer.writerow(row)
     summary = _identity_summary(identities)
     extra = {'identity_csv': csv_path if not ledger_errors else None, 'identity': summary}
+    if icp:
+        extra['icp'] = _icp_summary(verdicts, budget)
+    usd = round(budget.spent_usd, 6) if budget else 0.0
     report_path, report = report_mod.write_report(
         tool='finder', label=label, ledger=ledger, started=started, ended=_now_iso(),
-        cost={'total_usd': 0.0, 'accounts': len(searched)}, applied=False, extra=extra,
-        directory=directory, ledger_errors=ledger_errors or None)
+        cost={'total_usd': usd, 'llm_usd': usd, 'accounts': len(searched)}, applied=False,
+        extra=extra, directory=directory, ledger_errors=ledger_errors or None)
 
     print(ledger.render())
     print(f"[identity] names: {summary['name_actions']}; linkedin: {summary['linkedin_actions']}")
@@ -666,6 +816,14 @@ def identity_batch(*, accounts_file: str | None = None, account_domain: str | No
     for change in summary['linkedin_changes']:
         print(f"[identity] linkedin  {change['domain']}: {change['old'] or 'none'} -> "
               f"{change['new']}")
+    for item in summary['retry']:
+        print(f"[identity] retry  {item['domain']}: {item['detail']}")
+    if icp:
+        block = extra['icp']
+        print(f"[identity] icp: {block['verdicts']} asked {block['asked']}, not asked "
+              f"{block['not_asked']}; ${block['usd']:.4f} of ${block['cap_usd']:.2f}")
+        for item in block['out']:
+            print(f"[identity] icp  {item['domain']}: {item['verdict']} \"{item['evidence']}\"")
     if not ledger_errors:
         print(f'[identity] {csv_path}', file=sys.stderr)
     balanced = ledger.balanced() and not ledger_errors
@@ -704,12 +862,20 @@ def identity_main(argv: list[str] | None = None) -> int:
     parser.add_argument('--label', required=True,
                         help='names the outputs: runs/<date>-<label>-identity.csv and the report')
     parser.add_argument('--fixtures', default=None,
-                        help='replay mode: Attio and pages answer from this directory')
+                        help='replay mode: Attio, pages and the model answer from this directory')
+    parser.add_argument('--no-icp', action='store_true', dest='no_icp',
+                        help='skip the ICP pre-check: no model call, the command spends nothing')
+    parser.add_argument('--icp-recheck', action='store_true', dest='icp_recheck',
+                        help='ask the ICP model even when Attio already holds an icp_status '
+                             '(for measuring; the apply path writes blank accounts only)')
+    parser.add_argument('--icp-cap-usd', type=float, default=None, dest='icp_cap_usd',
+                        help="override config.json's icp.cap_usd for this run")
     parser.add_argument('--runs-dir', default=None, dest='runs_dir', help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     exit_code, _report = identity_batch(
         accounts_file=args.accounts_file, account_domain=args.account, label=args.label,
-        fixtures_dir=args.fixtures, runs_directory=args.runs_dir)
+        fixtures_dir=args.fixtures, runs_directory=args.runs_dir, icp=not args.no_icp,
+        icp_recheck=args.icp_recheck, icp_cap_usd=args.icp_cap_usd)
     return exit_code
 
 

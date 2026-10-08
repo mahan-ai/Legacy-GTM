@@ -8,7 +8,10 @@ Attio). Two paths live here:
   emails. Process doc: `context/process/02-find-people.md`; build specs:
   `context/process/15-process-upgrade-build.md` (contracts C1, C4, C7),
   `context/process/16-account-identity-build.md` (C8, C9: the identity
-  station, repair on empty, the free `identity` command).
+  station, repair on empty, the free `identity` command). Since
+  2026-10-08 `identity` is also the batch pre-check: identity plus a
+  cheap-model ICP verdict per account, run before a batch picks (see
+  "The pre-check before a batch picks" below).
 - **`run`** (2026-09, kept for history and replays): the email-first finder,
   roster -> rank -> convention -> finders -> verify. Documented below the
   find path.
@@ -41,7 +44,9 @@ python3 -m tools.finder find --accounts-file accounts.txt --label wk41 --cap-usd
 python3 -m tools.finder find --accounts-file tools/finder/fixtures/find/accounts.txt --label fx \
     --fixtures tools/finder/fixtures/find                                   # zero-network replay
 python3 -m tools.finder find --account acme.com --label acme --no-model    # LinkedIn + rules only (see gotchas)
-python3 -m tools.finder identity --accounts-file accounts.csv --label L   # free: homepages only, C9
+python3 -m tools.finder identity --accounts-file accounts.csv --label L   # pre-check: identity (free) + ICP verdict (~$0.0002/account)
+python3 -m tools.finder identity --accounts-file accounts.csv --label L --no-icp   # identity only: free, no model
+python3 -m tools.finder identity --accounts-file accounts.csv --label L --icp-recheck --icp-cap-usd 0.2   # also ask accounts Attio already classified (measuring only)
 python3 -m tools.finder contact --picks tools/planner/runs/<date>-<label>-contact.json --label L   # C4, WP-B
 python3 -m tools.finder contact --picks failed.json --label L --apply --retry-failed   # re-look-up failures inside the 30-day window (after a broken/unfunded vendor)
 python3 -m tools.finder.persona --replay tools/finder/runs/2026-10-05-deep-linkedin.json \
@@ -51,7 +56,7 @@ python3 -m tools.finder.test_sources                                        # pu
 python3 -m tools.finder.test_persona                                        # personas.json rules, model tail, replay
 python3 -m tools.finder.test_teampage                                       # website + extract stations over fixtures/find
 python3 -m tools.finder.test_find                                           # CLI, merge, C1 files, ledger
-python3 -m tools.finder.test_identity                                       # C8 name/LinkedIn rules, repair, identity command
+python3 -m tools.finder.test_identity                                       # C8 name/LinkedIn rules, repair, the 36 binned accounts, ICP pre-check
 ```
 
 - **Accounts file.** `.txt` / `.tsv`: one account a line, a domain and/or an
@@ -76,7 +81,7 @@ python3 -m tools.finder.test_identity                                       # C8
 | # | Station | Module | Ledger unit | What happens |
 |---|---|---|---|---|
 | 1 | `account` | `accounts.py` | `acct:<domain>` | read the accounts file (`.txt` one account a line, `.csv` with a `company_domain` or `domain` column, or the planner's `.json` with `refill_accounts` / `accounts`) or `--account`; dedupe it; resolve each Attio company by domain and read the people Attio already holds there (`load_bank`, read only). A company with no LinkedIn page is still searched: its website can name people. If the banked-people read fails, every account stops `account:bank_read_failed` before any spend |
-| 2 | `identity` | `identity.py`, `find._identity_station` | `acct:<domain>` | fetch the homepage once (`teampage.fetch_home`, the website station reuses it); read the firm's own name (`og:site_name`, JSON-LD organisation `name`, `<title>` segments) and its company LinkedIn links; decide `name_action` (`write` / `keep` / `unverified`) and the page the pulls use (Attio's; the homepage's only when Attio has none). Every account passes; flags say what would be corrected |
+| 2 | `identity` | `identity.py`, `find._identity_station` | `acct:<domain>` | fetch the homepage once (`teampage.fetch_home`, the website station reuses it); read the firm's own name (`og:site_name`, JSON-LD organisation `name`, `<title>` segments) and its company LinkedIn links; decide `name_action` (`write` / `keep` / `unverified` / `retry`, rules in the gotchas) and the page the pulls use (Attio's; the homepage's only when Attio has none). `unverified` stops `identity:unverified` (binned); `retry` (homepage not read, nothing else confirms it) stops `identity:homepage_unread` (not binned, not marked searched); the rest pass, flags say what would be corrected |
 | 3 | `linkedin` | `pulls.py`, `find._repair_step` | `pull:<domain>:<E\|L\|O\|X>`, four per account; a repair's second set `...:<key>:r` | one Apify run per company per pull, filters from `config.json` `persona_pulls`, all launched at once (`max_concurrent` 50); each pull passes or stops once; its people become records, read from each profile's current position at the account (no current position -> `label:not_current` later); a profile two pulls return is one record. When all four answer `linkedin:empty` (or all stop `linkedin:no_company_linkedin`), one repair: the homepage's one company link, else one Exa company search; a different page -> the four pulls once more on it, and their status is the account's for `result`. Never a second repair |
 | 4 | `website` | `teampage.py` | `site:<domain>` | the identity station's homepage plus the usual team paths on the final host; keep pages with people words; one Exa site search when none qualify (for the site's own name when the identity station is fixing the Attio name); one cheap-model extraction call per account |
 | 5 | `extract` | `teampage.py` | `xr:<domain>:<i>`, one per extracted row | keep a row only when its name and title are written verbatim in the page text, and the title sits within 150 characters of the name with no other extracted name in between (a grid shifted by one is stopped `extract:title_not_near_name`) |
@@ -95,7 +100,8 @@ spine of this path.
 | Stage | Stop reasons | Flags (never affect balance) |
 |---|---|---|
 | `account` | `account:no_domain` · `account:not_in_attio` · `account:bank_read_failed` | `account:duplicate_in_file` · `account:record_id_mismatch` |
-| `identity` | `identity:unverified` (binned: no pulls, no spend; Luka 2026-10-05 "just bin them") | `identity:name_fix` (old -> new) · `identity:linkedin_from_homepage` |
+| `identity` | `identity:unverified` (binned: no pulls, no spend; Luka 2026-10-05 "just bin them") · `identity:homepage_unread` (2026-10-08: no pulls, never binned, left out of the accounts CSV so it is searched again) | `identity:name_fix` (old -> new) · `identity:linkedin_from_homepage` |
+| `icp` (the `identity` command only; `reasons.ICP_REASONS` / `ICP_FLAGS`, kept out of `FIND_STAGES`) | `icp:out_commercial` · `icp:out_hoa` · `icp:out_str` · `icp:out_not_pm` (detail = the page phrase quoted) | `icp:in_icp` · `icp:unclear` · `icp:status_set` · `icp:no_text` · `icp:not_checked` |
 | `linkedin` | `linkedin:no_company_linkedin` · `linkedin:budget_exceeded` · `linkedin:actor_failed` · `linkedin:empty` | `linkedin:capped` · `linkedin:duplicate_profile` · `linkedin:repaired` (old -> new) · `linkedin:repair_none`, both on the account's `pull:<domain>:E` row |
 | `website` | `website:model_unavailable` · `website:exa_failed` · `website:budget_exceeded` · `website:no_team_page` · `website:model_error` · `website:no_people` | `website:redirected` · `website:fetch_errors` · `website:exa_used` · `website:truncated` |
 | `extract` | `extract:no_title` · `extract:name_not_on_page` · `extract:title_not_on_page` · `extract:title_not_near_name` · `extract:incomplete_name` · `extract:duplicate` | |
@@ -168,10 +174,16 @@ cap is hit after every source ran).
   writes Attio.
 - `python3 -m tools.finder identity` writes only
   `tools/finder/runs/<date>-<label>-identity.csv`
-  (`record_id,company_domain,attio_name,site_name,name_source,name_action,attio_linkedin,linkedin,linkedin_source,linkedin_action,detail`)
-  and its report. Free: Attio reads and one homepage fetch per account; no
-  pulls, no Exa, no model, so no repair (`linkedin` is Attio's page, or the
-  homepage's when Attio has none). No 25-account cap: it spends nothing.
+  (`record_id,company_domain,attio_name,site_name,name_source,name_action,attio_linkedin,linkedin,linkedin_source,linkedin_action,detail,confirmed_by,attio_icp_status,icp_verdict,icp_evidence`;
+  the last four added 2026-10-08, readers that name their columns are
+  unaffected) and its report (with an `icp` block: model, asked, verdict
+  counts, why not asked, every out account with its quote, spend). Attio
+  reads and one homepage fetch per account (free); no pulls, no Exa, so no
+  repair (`linkedin` is Attio's page, or the homepage's when Attio has
+  none). The ICP pre-check is one cheap-model call per confirmed account
+  with a blank icp_status, capped by `icp.cap_usd` ($0.50 a run;
+  `--icp-cap-usd`); `--no-icp` makes the command free again. No 25-account
+  cap.
 - `tools/finder/runs/<date>-<label>.json`: the ledgered run report, written
   even when a stage does not balance (the CLI then exits 1). Beyond the
   ledger it carries spend by vendor and per account, persona and
@@ -181,6 +193,92 @@ cap is hit after every source ran).
   banked) and `budget_skipped` (what the cap stopped).
 - People are ordered by account (input order), then persona table order,
   then the persona's title priority, so the CSV reads best-first.
+
+### The pre-check before a batch picks (2026-10-08)
+
+**Why.** Luka (2026-10-08): a 25-account batch should be 25 real, in-ICP
+property-management accounts. Accounts with a blank `icp_status` are
+eligible (fc2677d; 1,580 of the 1,934 in the planner's universe were blank
+and never searched on 10-08) and are where the bad ones come from: about
+14% of the accounts the 10-06..08 batches picked turned out Out of ICP,
+Unreachable or Borderline only after find and listing research were paid
+for, and the identity station binned real firms (silent-failure audit
+finding #3, fixed above).
+
+**What.** `python3 -m tools.finder identity` on the candidate accounts:
+the account and identity stations (free), then the `icp` stage
+(`icp.py`): one call to the cheap model (`model.py`, `OPENROUTER_MODEL`,
+qwen3.7-flash) on the homepage text the identity station already fetched
+(meta description + visible text, first 4,000 characters), for each
+confirmed account whose Attio `icp_status` is blank. It answers one of a
+closed set:
+
+| Verdict | Means | Ledger | Attio option on apply |
+|---|---|---|---|
+| `in_icp` | manages long-term residential rentals (single-family or multifamily), for owners or as owner-operator; a firm that also does sales, HOA or commercial work is in | pass, flag `icp:in_icp` | In ICP |
+| `out_commercial` | commercial property only | stop `icp:out_commercial` | Out - Commercial |
+| `out_hoa` | homeowner / condo / community associations only | stop `icp:out_hoa` | Out - HOA |
+| `out_str` | vacation or short-term rentals only | stop `icp:out_str` | Out - STR |
+| `out_not_pm` | does not manage rental property at all | stop `icp:out_not_pm` | Out - Not PM |
+| `unclear` | the page does not say enough | pass, flag `icp:unclear` | nothing |
+
+Fail closed, never out on a guess: an out (or in) verdict needs a quote
+the model copied from the page (checked, case and punctuation aside);
+without one, or with a verdict outside the set, or a reply that is not
+JSON, it is `unclear`. A failed call, no key, the run's cap spent
+(`icp.cap_usd`, $0.50) or a page with no text leave the verdict blank and
+the account passes (`icp:not_checked` / `icp:no_text`). An account Attio
+already classified is not asked (`icp:status_set`; `--icp-recheck` asks
+it anyway, for measuring only).
+
+**Apply.** `python3 -m tools.ingest.run identity <identity.csv> --apply`
+(dry run without `--apply`) writes the verdict's option to `icp_status`
+on a blank account only, never over a status already set (one set after
+the finder read it blank is held back, `identity:icp_stale`), never for
+`unclear`; the same run bins `unverified` rows (Unreachable) and writes
+the name / LinkedIn corrections, as before. `retry` rows write nothing.
+See `tools/ingest/CLAUDE.md`, "The identity-only run".
+
+**Cost and accuracy, measured 2026-10-08** (`runs/2026-10-08-icp-dry*`,
+`--icp-recheck --icp-cap-usd 0.2`, 30 accounts: 20 blank never-searched
+accounts sampled from the universe, 10 that were blank when a 10-06..08
+batch picked them and that research has classified since): 28 asked (two
+homepages answered 403: no text), $0.0056, so $0.0002 an account. Blank
+sample: 5 of 20 out (2 commercial, 2 short-term, 1 developer). Research
+sample: 4 of 6 known outs caught (commercial, not-PM, STR, HOA), 0 of 3 In
+ICP accounts called out, the Borderline one in. The two misses follow the
+rules as given: Pacific Continental Realty also manages apartments (mixed
+is in), and Brookline Housing Authority is a public housing authority
+(research files those Out - Not PM; the rules say nothing about them).
+
+**Where the batch calls it** (`context/process/workflows/daily-loop.js`,
+batch loop step 1, between `plan(n, 'p1')` and the cohort pin; not wired
+yet, the orchestrator's call):
+
+1. `plan(n, 'p1')` (dry) picks 25; its `find_domains` (the refill file's
+   `refill_accounts`, the never-searched picks) are the candidates, the
+   ones with no bank yet and where the blank accounts are.
+2. `python3 -m tools.finder identity --accounts-file
+   tools/planner/runs/<D>-refill.json --label <b>-precheck` (the planner's
+   refill JSON is a valid accounts file).
+3. Approved apply run: `python3 -m tools.ingest.run identity
+   tools/finder/runs/<D>-<b>-precheck-identity.csv --apply`. The planner's
+   `_gate` then stops the out ones (`accounts:out_of_icp`) and the
+   unverified ones (`accounts:unreachable`).
+4. `plan(n, 'p1')` again: the gate drops what step 3 wrote and replacements
+   come in. Pre-check only the new never-searched picks; repeat (at most
+   three rounds) until a round drops nothing.
+5. Pin the cohort from the last p1 minus any `retry` row (homepage not
+   read: nothing was written for it, so the planner keeps picking it until
+   its homepage answers). On a dry run nothing persists, so the pin is the
+   p1 picks minus every out, unverified and retry row, and the batch may be
+   under 25.
+
+Then step 2 (find) searches only accounts the pre-check passed. Free
+identity plus about $0.0002 an account; a 25-account batch with three
+rounds is well under a cent. The loop's dry-run guard ("spend nothing")
+predates this: a dry loop either accepts that cent or passes `--no-icp`
+(identity only, and the ICP drop is skipped).
 
 ### `personas.json`: the strategy, as data
 
@@ -278,24 +376,82 @@ larger). A pull that returns more people than expected still completes, so
   name (`1stchoiceinc` holds `choice`, `meetatrium` holds `atrium`); a
   word buried inside a longer one does not count ("Apply Now" never
   verifies through snowdenproperties.com).
+- **Or the domain is spelled from the name** (`identity._spelled`,
+  2026-10-08). Initials and short brands have no 3-letter word to share:
+  wrcompanies.com is "Wind River Management", onqpm.com "On Q Property
+  Management", nmresidential.com "NM Residential", somliving.com "South
+  Oxford Management", fandfinc.com "F&F Properties", 3lliving.com "3L
+  Living", and the 10-07/08 batches binned all of them. The label verifies
+  when it is spelled entirely, left to right, from the name's words (whole,
+  or a run of initials; camelCase split, so "WindRiver" gives w r), with
+  industry words and their short forms (`_FILLERS`: pm, prop, co, ...)
+  anywhere and a state code at the end, and the name's own pieces cover at
+  least two letters. Industry words alone never verify: "Smith Property
+  Management" does not spell pmhomes.com (the run of initials p m is
+  industry words only). A word's prefix is not a piece, so inv-rel.com is
+  not "Investment Realty".
+- **The company LinkedIn page is a second source** (2026-10-08). Attio's
+  page (or the homepage's only link when Attio has none) confirms the
+  account when its slug spells the domain by the same two rules
+  (heritage-properties-inc on heritageproperties.com, glen-una-management
+  on glenuna.com, real-estate-equities on reeapartments.com): `keep`,
+  `confirmed_by` `linkedin`, nothing written, and the label model reads
+  the page beside the Attio name ("Calumet Business Center (glenuna.com,
+  LinkedIn page glen-una-management)"). A homepage name that spells the
+  slug ("Metro Detroit Property Management" and
+  metro-detroit-property-management on detpro.com; "RPM Colorado" and
+  real-property-management-colorado) is a firm's name confirmed by two
+  sources and is written (`confirmed_by` `site_name+linkedin`), even when
+  the domain shares no word with it (birchstonecapital.com now redirects
+  to Ashcroft Capital, whose page Attio holds). The slug is spelled from
+  the name, or the name from the slug with no word of the name left out,
+  so a title carrying the firm among other words ("Top Rated Property
+  Management Company I Intempus Realty") is never written. A numeric page
+  (`linkedin.com/company/10237494`) names nobody. Attio's name and Attio's
+  page agreeing proves nothing: both came from the same import.
 - **Identity never writes on a guess.** `write` needs the Attio name to
   fail against the domain AND be absent from the homepage's names, and a
   homepage name to pass that reads as a firm's: one with an industry or
-  legal word ("Kelley Realty"), or whose every word is in the domain. A
-  person ("Emily Kelley" in a RealEstateAgent JSON-LD on kelleyrealty.com,
-  "John Smith, Broker") or a call to action ("New Listings") is never
-  written; the run says so in the detail. Anything else is `keep` or
-  `unverified`, and an unverified account is BINNED (Luka, 2026-10-05:
-  "if couldn't be confirmed automatically just bin them"): it stops
-  `identity:unverified` before any pull, is listed in the report's
-  `identity.binned`, and goes to the accounts CSV with `people_found` blank
-  so the ingest stamp sets `companies.icp_status = Unreachable`; the
-  planner never picks it again (`accounts:unreachable`). Short brands ("3L Living", "3l" is under 3 characters) land
-  there by design; jkrsi.com and myapartmenthome.com are kept because
-  their homepages write the Attio name.
-- **Some homepages refuse the fetch (403):** robbinspropertyllc.com and
-  jewishhomelife.org on 10-05. The account is `unverified` with
-  `homepage not read (403)` in the detail; nothing is written.
+  legal word ("Kelley Realty"), or whose every word is in the domain, or
+  one that spells the company page. A person ("Emily Kelley" in a
+  RealEstateAgent JSON-LD on kelleyrealty.com, "John Smith, Broker") or a
+  call to action ("New Listings") is never written; the run says so in the
+  detail. Anything else is `keep`, `retry` or `unverified`, and an
+  unverified account is BINNED (Luka, 2026-10-05: "if couldn't be
+  confirmed automatically just bin them"): it stops `identity:unverified`
+  before any pull, is listed in the report's `identity.binned`, and goes
+  to the accounts CSV with `people_found` blank so the ingest stamp sets
+  `companies.icp_status = Unreachable`; the planner never picks it again
+  (`accounts:unreachable`). jkrsi.com and myapartmenthome.com are kept
+  because their homepages write the Attio name; Southampton Management on
+  s-h-m.com because the site writes "SOUTHHAMPTON" (a long word one letter
+  apart counts as the same word).
+- **A homepage that was not read never bins an account** (2026-10-08). Not
+  read means no answer, an error status (403 on robbinspropertyllc.com and
+  jewishhomelife.org, 502 on reeapartments.com), an empty body, or a bot
+  check served with 200 (`identity.homepage_unread`: Cloudflare "Just a
+  moment" / "Checking your browser" / "Attention Required", `cf_chl_opt`,
+  Sucuri, Incapsula; on cottonwoodpropertiesnc.com "Checking your browser
+  - reCAPTCHA" was read as the firm's name and binned it). The Cloudflare
+  bot script `/cdn-cgi/challenge-platform/` sits on normal pages too and
+  is not a marker. Such an account is still confirmed by its Attio name or
+  its company page; with neither it is `retry`: it stops
+  `identity:homepage_unread` with no pulls, is listed in the report's
+  `identity.retry`, and is left out of the accounts CSV, so ingest neither
+  bins it nor stamps it searched and the planner sends it to find again in
+  a later batch (the same mechanism as `result:source_failed`). Open: a
+  site that never answers comes back every batch (free, one slot); nothing
+  caps the retries yet.
+- **Title segments** (2026-10-08): " / ", a hyphen with a space on one side
+  ("Homepage -NM Residential") and a capital I used as a bar ("... Company
+  I Intempus Realty, Inc.") also split a title. A service phrase keeps
+  the text before its service word when that still reads as a firm (a
+  firm word and a word of its own: "Heritage Properties in MS, TX",
+  "Palms Island Property Management Serving Tampa, FL"); "Apartments for
+  Rent" and "Property Management in Beaufort SC" stay dropped. A trailing
+  "Home" after a firm word is cut ("At Home Real Estate Services Home"). A
+  two-letter state code before industry words is a brand ("NM
+  Residential", "The CT Group"); after them it is a place.
 - **The homepage is fetched once.** `teampage.fetch_home` runs in the
   identity station; `gather_pages(home=...)` reuses it. A test counts the
   fetches.
@@ -392,7 +548,15 @@ Coldwell Banker / chicagoapartmentfinders.com, Mosaic / archwaycommunities.org,
 Middleton Street / beaufort.rent, kept because its title writes the Attio
 name, "Home - Emily Kelley"), Artisan and CCL
 with their wrong LinkedIn pages and Exa answers, and one synthetic account
-for the one-repair rule. `fixtures/persona_replay/spec/` is the shape the build fixed:
+for the one-repair rule; its `model.json` `icp` block answers the ICP
+pre-check by domain (in, out_not_pm, a quote not on the page, a reply
+that is not JSON) and CCL carries `icp_status` In ICP (not asked).
+`fixtures/identity/binned_2026-10-08.json` holds the 36 accounts the
+identity station binned 2026-10-05..08, each with its Attio name and page
+and the homepage head fetched 2026-10-08 (title, og:site_name, JSON-LD
+names, company links, the challenge or lander marker; status and final
+URL); `test_binned_batch_cases` pins the verdict on every one (32
+confirmed, 4 still binned). `fixtures/persona_replay/spec/` is the shape the build fixed:
 four truth executives (LinkedIn only, website only, both, and an "Owner,
 X Co" the model decides), one C-only executive left out of truth, and
 three non-truth rows; `test_replay_spec_fixture` asserts its recall and

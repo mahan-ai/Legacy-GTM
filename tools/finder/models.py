@@ -85,6 +85,9 @@ class Account:
     email_convention: str | None   # from Attio
     # (first, last, email) of VERIFIED people at this account, from Attio.
     known_emails: list[tuple[str, str, str]] = field(default_factory=list)
+    # companies.icp_status as read ('In ICP', 'Out - HOA', ...; None when
+    # blank). The identity command's ICP pre-check asks only blank ones.
+    icp_status: str | None = None
 
     @property
     def ledger_id(self) -> str:

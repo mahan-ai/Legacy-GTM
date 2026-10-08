@@ -72,13 +72,17 @@ _ACCOUNT_DOMAIN = re.compile(r'\(([^()]*)\)\s*$')
 class FixtureModel:
     """A deterministic model for tests and `--fixtures` runs. `extract` maps
     a domain to the people rows the model "reads" off its pages; `labels`
-    maps a title to the persona label the model "answers"."""
+    maps a title to the persona label the model "answers"; `icp` maps a
+    domain to the ICP pre-check's answer (a {"verdict", "evidence"} dict,
+    or a string sent back as the raw reply; a domain not listed answers
+    unclear)."""
 
     def __init__(self, *, extract: dict[str, list[dict]] | None = None,
-                 labels: dict[str, str] | None = None, available: bool = True,
-                 fail: bool = False, usd_per_call: float = 0.0) -> None:
+                 labels: dict[str, str] | None = None, icp: dict | None = None,
+                 available: bool = True, fail: bool = False, usd_per_call: float = 0.0) -> None:
         self.extract = extract or {}
         self.labels = labels or {}
+        self.icp = icp or {}
         self._available = available
         self.fail = fail
         self.usd_per_call = usd_per_call
@@ -94,9 +98,15 @@ class FixtureModel:
         self.calls.append((task, user))
         if self.fail:
             raise ModelError('fixture model set to fail')
-        if task == 'extract_people':
+        if task in ('extract_people', 'icp_verdict'):
             match = _ACCOUNT_DOMAIN.search(lines[1]) if len(lines) > 1 else None
             domain = match.group(1).strip() if match else ''
+            if task == 'icp_verdict':
+                answer = self.icp.get(domain)
+                if isinstance(answer, str):
+                    return answer, self.usd_per_call
+                return (json.dumps(answer or {'verdict': 'unclear', 'evidence': ''}),
+                        self.usd_per_call)
             return json.dumps({'people': self.extract.get(domain, [])}), self.usd_per_call
         if task == 'label_personas':
             out = []

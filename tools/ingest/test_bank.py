@@ -594,7 +594,7 @@ def test_pipeline_dry() -> None:
            for x in s["stopped"] if x["id"] == "acct:4"], ["row 0"])
     check("stamp summary (dry: would_stamp, zero-people account included)",
           result["stamp"], {"accounts": 6, "would_stamp": 3, "date": TODAY,
-                            "names_fixed": 0, "linkedins_fixed": 0, "binned": 0, "stale": 0,
+                            "names_fixed": 0, "linkedins_fixed": 0, "binned": 0, "icp_set": 0, "stale": 0,
                             "by_reason": {"stamp:no_record_id": 1, "stamp:duplicate": 1,
                                           "stamp:no_company": 1}})
     check("report on disk carries the stamp summary", on_disk["report"]["stamp"],
@@ -812,7 +812,7 @@ def test_stamp_direct() -> None:
           "boom" in next(s.detail for s in stage._stopped if s.id == "acct:1"), True)
     check("direct: nothing stamped", fake.merges, [])
     check("direct: summary", summary, {"accounts": 2, "stamped": 0, "date": TODAY,
-                                       "names_fixed": 0, "linkedins_fixed": 0, "binned": 0, "stale": 0,
+                                       "names_fixed": 0, "linkedins_fixed": 0, "binned": 0, "icp_set": 0, "stale": 0,
                                        "by_reason": {"stamp:people_write_failed": 1,
                                                      "stamp:failed": 1}})
 
@@ -830,7 +830,7 @@ def test_stamp_direct() -> None:
     check("no accounts: no read, empty stage",
           (summary, led.stage("stamp").balance()),
           ({"accounts": 0, "would_stamp": 0, "date": TODAY, "names_fixed": 0,
-            "linkedins_fixed": 0, "binned": 0, "stale": 0, "by_reason": {}}, None))
+            "linkedins_fixed": 0, "binned": 0, "icp_set": 0, "stale": 0, "by_reason": {}}, None))
 
 
 def test_accounts_file() -> None:
@@ -1042,7 +1042,7 @@ def test_stamp_identity() -> None:
            ("acct:3", "stamp:binned", f"{CO_CCL} icp_status - -> Unreachable")])
     check("stamp identity: summary", summary,
           {"accounts": 5, "stamped": 4, "date": TODAY, "names_fixed": 1,
-           "linkedins_fixed": 1, "binned": 1, "stale": 0, "by_reason": {"stamp:no_company": 1}})
+           "linkedins_fixed": 1, "binned": 1, "icp_set": 0, "stale": 0, "by_reason": {"stamp:no_company": 1}})
 
     led = Ledger("ingest", REASONS, FLAGS)
     fake = FakeAttio([], _identity_crm(), dry_run=True)
@@ -1094,7 +1094,7 @@ def test_write_identity() -> None:
           [("acct:0", "identity:name_fixed"), ("acct:2", "identity:linkedin_fixed"),
            ("acct:3", "identity:binned")])
     check("identity: summary", summary,
-          {"accounts": 7, "written": 3, "names_fixed": 1, "linkedins_fixed": 1, "binned": 1,
+          {"accounts": 7, "written": 3, "names_fixed": 1, "linkedins_fixed": 1, "binned": 1, "icp_set": 0,
            "stale": 0,
            "by_reason": {"identity:nothing_to_write": 1, "identity:duplicate": 1,
                          "identity:no_record_id": 1, "identity:no_company": 1}})
@@ -1125,6 +1125,81 @@ def test_write_identity() -> None:
           ({s.reason for s in led.stage("identity")._stopped},
            len(led.stage("identity")._stopped), fake.merges),
           ({"identity:failed"}, 7, []))
+
+
+def test_identity_icp() -> None:
+    """The ICP pre-check's apply path (2026-10-08): the identity CSV's
+    icp_verdict becomes icp_status on a blank account only, never over a
+    status already set, never for 'unclear', never for an unverified or a
+    retry row; a status set after the finder read it blank is held back
+    stale. Rows built after the 2026-10-06..08 research verdicts."""
+    cols = IDENTITY_CSV_COLUMNS + ("confirmed_by", "attio_icp_status", "icp_verdict",
+                                   "icp_evidence")
+    ids = [f"00000000-0000-4000-8000-00000000c0{i:02d}" for i in range(9)]
+    domains = ["communityassoc.example", "rentalsco.example", "unsure.example",
+               "raced.example", "binned.example", "unread.example", "renamed.example",
+               "setalready.example", "commercialco.example"]
+    crm = [_company(rid, d, f"Firm {i}") for i, (rid, d) in enumerate(zip(ids, domains))]
+    crm[3]["values"]["icp_status"] = [{"option": {"title": "In ICP"}}]   # set after the read
+    crm[7]["values"]["icp_status"] = [{"option": {"title": "In ICP"}}]   # set before the read
+
+    def row(i, action, verdict, read_status="", site=""):
+        return {"record_id": ids[i], "company_domain": domains[i], "attio_name": f"Firm {i}",
+                "site_name": site or f"Firm {i}", "name_source": "title", "name_action": action,
+                "attio_linkedin": "", "linkedin": "", "linkedin_source": "",
+                "linkedin_action": "none", "detail": "", "confirmed_by": "attio_name",
+                "attio_icp_status": read_status, "icp_verdict": verdict,
+                "icp_evidence": "quoted"}
+    rows_in = [row(0, "keep", "out_hoa"), row(1, "keep", "in_icp"), row(2, "keep", "unclear"),
+               row(3, "keep", "out_str"), row(4, "unverified", "out_commercial"),
+               row(5, "retry", "out_hoa"), row(6, "write", "out_not_pm", site="Renamed Co"),
+               row(7, "keep", "out_hoa", read_status="In ICP"), row(8, "keep", "out_commercial")]
+    with tempfile.TemporaryDirectory() as tmp:
+        rows = read_identity_file(_write_csv(os.path.join(tmp, "identity.csv"), cols, rows_in))
+    check("icp: the verdict and the status as read are read",
+          (rows[0].icp_verdict, rows[7].attio_icp_status, rows[2].attio_icp_status),
+          ("out_hoa", "In ICP", None))
+    led = Ledger("ingest", IDENTITY_REASONS, IDENTITY_FLAGS)
+    fake = FakeAttio([], crm, dry_run=False)
+    summary = write_identity(fake, rows, led)
+    stage = led.stage("identity")
+    check("icp: balances", stage.balance(), None)
+    check("icp: blank accounts get the verdict's option; a name fix rides the same PUT",
+          [(rid, v) for _, rid, v in fake.merges],
+          [(ids[0], {"icp_status": "Out - HOA"}), (ids[1], {"icp_status": "In ICP"}),
+           (ids[4], {"icp_status": "Unreachable"}),
+           (ids[6], {"name": "Renamed Co", "icp_status": "Out - Not PM"}),
+           (ids[8], {"icp_status": "Out - Commercial"})])
+    check("icp: unclear, a status set after the read, retry and a status set before write nothing",
+          {s.id: s.reason for s in stage._stopped},
+          {"acct:2": "identity:nothing_to_write", "acct:3": "identity:stale",
+           "acct:5": "identity:nothing_to_write", "acct:7": "identity:nothing_to_write"})
+    check("icp: the raced row says what it held back",
+          next(s.detail for s in stage._stopped if s.id == "acct:3"),
+          f"{ids[3]} Out - STR not written: Attio now holds 'In ICP', the file read it blank")
+    check("icp: flags",
+          [(f.id, f.reason, f.detail) for f in stage._flags if f.reason == "identity:icp_set"],
+          [("acct:0", "identity:icp_set", f"{ids[0]} icp_status - -> Out - HOA (out_hoa)"),
+           ("acct:1", "identity:icp_set", f"{ids[1]} icp_status - -> In ICP (in_icp)"),
+           ("acct:6", "identity:icp_set", f"{ids[6]} icp_status - -> Out - Not PM (out_not_pm)"),
+           ("acct:8", "identity:icp_set",
+            f"{ids[8]} icp_status - -> Out - Commercial (out_commercial)")])
+    check("icp: summary counts", (summary["icp_set"], summary["binned"], summary["stale"]),
+          (4, 1, 1))
+
+    # The same rows through the stamp (an accounts file never carries a
+    # verdict today; if one did, the stamp would write it the same way).
+    acct_cols = ("record_id", "company_domain", "people_found") + IDENTITY_COLUMNS
+    with tempfile.TemporaryDirectory() as tmp:
+        accts = read_accounts_file(_write_csv(os.path.join(tmp, "accounts.csv"), acct_cols,
+                                              [dict(r, people_found="0") for r in rows_in[:2]]))
+    led = Ledger("ingest", REASONS, FLAGS)
+    fake = FakeAttio([], crm, dry_run=False)
+    stamp_people_found(fake, accts, led, today=TODAY)
+    check("icp: the stamp writes a verdict the same way, flagged stamp:icp_set",
+          ([v.get("icp_status") for _, _, v in fake.merges],
+           [f.reason for f in led.stage("stamp")._flags]),
+          (["Out - HOA", "In ICP"], ["stamp:icp_set", "stamp:icp_set"]))
 
 
 def test_identity_cli() -> None:
@@ -1386,7 +1461,8 @@ TESTS = (
     test_pipeline_apply_writes, test_first_banking_label_set,
     test_limit_with_accounts_file_refused,
     test_pipeline_write_failure_holds_the_account, test_stamp_direct, test_accounts_file,
-    test_cli, test_identity_file, test_stamp_identity, test_write_identity, test_identity_cli,
+    test_cli, test_identity_file, test_stamp_identity, test_write_identity, test_identity_icp,
+    test_identity_cli,
     test_identity_stale, test_identity_duplicate, test_identity_csv_refused_as_accounts_file,
     test_enqueue, test_already_queued_pages,
 )

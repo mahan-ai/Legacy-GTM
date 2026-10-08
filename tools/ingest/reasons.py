@@ -313,6 +313,8 @@ FLAGS: dict[str, frozenset[str]] = {
         'stamp:linkedin_stale',   # not written: Attio's LinkedIn changed after the finder read it
         'stamp:binned',           # identity unverified: icp_status set to Unreachable, never picked again
         'stamp:binned_stale',     # not binned: Attio's name changed after the finder read it
+        'stamp:icp_set',          # the ICP pre-check's verdict written to a blank icp_status (only the identity CSV carries one)
+        'stamp:icp_stale',        # not written: icp_status was set after the finder read it blank
     }),
     'dispatch': frozenset(),
     'route': frozenset({
@@ -558,7 +560,7 @@ IDENTITY_REASONS = {'identity': frozenset({
     'identity:duplicate',         # the same record id appeared on an earlier row (first row wins, like the stamp)
     'identity:no_company',        # no Attio company has this record id
     'identity:stale',             # every correction asked for would overwrite a value changed in Attio after the finder read it
-    'identity:nothing_to_write',  # keep / none, or Attio already holds the value (unverified is binned)
+    'identity:nothing_to_write',  # keep / retry / none / an unclear verdict, or Attio already holds the value (unverified is binned)
     'identity:failed',            # the Attio read or the write raised
 })}
 IDENTITY_FLAGS = {'identity': frozenset({
@@ -568,6 +570,8 @@ IDENTITY_FLAGS = {'identity': frozenset({
     'identity:linkedin_stale',    # not written: Attio's LinkedIn changed after the finder read it
     'identity:binned',            # identity unverified: icp_status set to Unreachable, never picked again
     'identity:binned_stale',      # not binned: Attio's name changed after the finder read it
+    'identity:icp_set',           # the ICP pre-check's verdict written to a blank icp_status (In ICP / Out - ...)
+    'identity:icp_stale',         # not written: icp_status was set after the finder read it blank
 })}
 
 # ---------------------------------------------------------------- review (R7)

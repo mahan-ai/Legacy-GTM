@@ -1,0 +1,393 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-icp-dry",
+ "label": "icp-dry",
+ "started": "2026-10-08T14:51:37Z",
+ "ended": "2026-10-08T14:53:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:barkermgt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Barker Management, Inc."
+    },
+    {
+     "id": "acct:topangamanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Topanga Management Company"
+    },
+    {
+     "id": "acct:brooklinehousing.org",
+     "reason": "identity:name_fix",
+     "detail": "None -> Brookline Housing Authority"
+    },
+    {
+     "id": "acct:brookstonemanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Brookstone Management"
+    },
+    {
+     "id": "acct:beachsidevacations.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Beachside"
+    }
+   ],
+   "seconds": 12.133
+  },
+  {
+   "name": "icp",
+   "arrived": 30,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "acct:rosenproperties.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"acquisition, leasing and management of a diverse range of carefully-selected commercial properties.\""
+    },
+    {
+     "id": "acct:mintyliving.com",
+     "reason": "icp:out_str",
+     "detail": "\"1 of 6 global nominees for Best Urban Vacation Rental Management Co.\""
+    },
+    {
+     "id": "acct:trcretail.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"TRC is a privately held retail real estate operating company that owns, develops and operates shopping centers\""
+    },
+    {
+     "id": "acct:htgf.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"nationally recognized developer of high-quality affordable, workforce, and market-rate multifamily housing\""
+    },
+    {
+     "id": "acct:tccgjh.com",
+     "reason": "icp:out_str",
+     "detail": "\"vacation rental lodging accommodations\""
+    },
+    {
+     "id": "acct:dlcmgmt.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Experts in Shopping Center Real Estate\""
+    },
+    {
+     "id": "acct:brookstonemanagement.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"preserving and maintaining vacant, pre-foreclosure, and REO assets nationwide\""
+    },
+    {
+     "id": "acct:beachsidevacations.com",
+     "reason": "icp:out_str",
+     "detail": "\"offers the finest collection of vacation rental properties\""
+    },
+    {
+     "id": "acct:buildinggroup.com",
+     "reason": "icp:out_hoa",
+     "detail": "\"Community associations require reliable management, disciplined financial planning, consistent staffing, strong vendor oversight, and thoughtful long-term capital planning.\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:emoryhill.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:combinedproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in commercial and multi-family residential properties\""
+    },
+    {
+     "id": "acct:arkhomesforrent.com",
+     "reason": "icp:in_icp",
+     "detail": "\"dedicated to providing the best in single-family luxury homes for rent\""
+    },
+    {
+     "id": "acct:b2kdevelopment.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in Commercial and Residential Real Estate from construction to management\""
+    },
+    {
+     "id": "acct:cpmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"commercial, multifamily, and condominium property management\""
+    },
+    {
+     "id": "acct:barkerpacific.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of premier office and residential assets\""
+    },
+    {
+     "id": "acct:mcintirekingstone.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multi-family and residential portfolios\""
+    },
+    {
+     "id": "acct:simoncompanies.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:barkermgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Developing and managing affordable-housing communities present complex challenges.\""
+    },
+    {
+     "id": "acct:firstrealtymgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in residential, management\""
+    },
+    {
+     "id": "acct:topangamanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"developing and managing student housing communities\""
+    },
+    {
+     "id": "acct:schermerhorn-realestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Managing Multi-Family Rental Properties, Commercial Properties & Community Associations Since 1967\""
+    },
+    {
+     "id": "acct:3optionsrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Atlanta Property Management\""
+    },
+    {
+     "id": "acct:haleyres.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:sagedoor.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Sage Door Property Management\""
+    },
+    {
+     "id": "acct:pacificcontinentalrealty.com",
+     "reason": "icp:status_set",
+     "detail": "Out - Commercial"
+    },
+    {
+     "id": "acct:pacificcontinentalrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartment Property Management\""
+    },
+    {
+     "id": "acct:dlcmgmt.com",
+     "reason": "icp:status_set",
+     "detail": "Out - Commercial"
+    },
+    {
+     "id": "acct:brooklinehousing.org",
+     "reason": "icp:status_set",
+     "detail": "Out - Not PM"
+    },
+    {
+     "id": "acct:brooklinehousing.org",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:brookstonemanagement.com",
+     "reason": "icp:status_set",
+     "detail": "Out - Not PM"
+    },
+    {
+     "id": "acct:beachsidevacations.com",
+     "reason": "icp:status_set",
+     "detail": "Out - STR"
+    },
+    {
+     "id": "acct:buildinggroup.com",
+     "reason": "icp:status_set",
+     "detail": "Out - HOA"
+    },
+    {
+     "id": "acct:lbpm.com",
+     "reason": "icp:status_set",
+     "detail": "Borderline"
+    },
+    {
+     "id": "acct:lbpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"single family rental homes and condominiums\""
+    },
+    {
+     "id": "acct:porticopm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:porticopm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Portico maintains 40+ apartment communities across Texas, Arizona, and Tennessee.\""
+    },
+    {
+     "id": "acct:baymgmtgroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:baymgmtgroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in property management services for single and multi-family properties.\""
+    },
+    {
+     "id": "acct:renewinginc.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:renewinginc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Renewing Management owns and operates apartment communities throughout Indiana.\""
+    }
+   ],
+   "seconds": 73.577
+  }
+ ],
+ "cost": {
+  "total_usd": 0.005566,
+  "llm_usd": 0.005566,
+  "accounts": 30
+ },
+ "timings": {
+  "total_seconds": 85.71,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 12.133,
+   "icp": 73.577
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/Users/lukaeric/.superset/projects/gtm-hub/.claude/worktrees/agent-a687e28871b5d27fa/tools/finder/runs/2026-10-08-icp-dry-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 25,
+    "write": 5
+   },
+   "linkedin_actions": {
+    "keep": 30
+   },
+   "name_changes": [
+    {
+     "domain": "barkermgt.com",
+     "old": null,
+     "new": "Barker Management, Inc.",
+     "source": "title"
+    },
+    {
+     "domain": "topangamanagement.com",
+     "old": null,
+     "new": "Topanga Management Company",
+     "source": "json_ld"
+    },
+    {
+     "domain": "brooklinehousing.org",
+     "old": null,
+     "new": "Brookline Housing Authority",
+     "source": "title"
+    },
+    {
+     "domain": "brookstonemanagement.com",
+     "old": null,
+     "new": "Brookstone Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "beachsidevacations.com",
+     "old": null,
+     "new": "Beachside",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 2,
+    "attio_name": 22,
+    "site_name": 5,
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 28,
+   "verdicts": {
+    "in_icp": 19,
+    "out_commercial": 3,
+    "out_str": 3,
+    "out_not_pm": 2,
+    "out_hoa": 1
+   },
+   "not_asked": {
+    "no text": 2
+   },
+   "out": [
+    {
+     "domain": "rosenproperties.com",
+     "verdict": "out_commercial",
+     "evidence": "acquisition, leasing and management of a diverse range of carefully-selected commercial properties."
+    },
+    {
+     "domain": "mintyliving.com",
+     "verdict": "out_str",
+     "evidence": "1 of 6 global nominees for Best Urban Vacation Rental Management Co."
+    },
+    {
+     "domain": "trcretail.com",
+     "verdict": "out_commercial",
+     "evidence": "TRC is a privately held retail real estate operating company that owns, develops and operates shopping centers"
+    },
+    {
+     "domain": "htgf.com",
+     "verdict": "out_not_pm",
+     "evidence": "nationally recognized developer of high-quality affordable, workforce, and market-rate multifamily housing"
+    },
+    {
+     "domain": "tccgjh.com",
+     "verdict": "out_str",
+     "evidence": "vacation rental lodging accommodations"
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "verdict": "out_commercial",
+     "evidence": "Experts in Shopping Center Real Estate"
+    },
+    {
+     "domain": "brookstonemanagement.com",
+     "verdict": "out_not_pm",
+     "evidence": "preserving and maintaining vacant, pre-foreclosure, and REO assets nationwide"
+    },
+    {
+     "domain": "beachsidevacations.com",
+     "verdict": "out_str",
+     "evidence": "offers the finest collection of vacation rental properties"
+    },
+    {
+     "domain": "buildinggroup.com",
+     "verdict": "out_hoa",
+     "evidence": "Community associations require reliable management, disciplined financial planning, consistent staffing, strong vendor oversight, and thoughtful long-term capital planning."
+    }
+   ],
+   "usd": 0.005566,
+   "cap_usd": 0.2
+  }
+ }
+}

@@ -25,6 +25,10 @@ is the identity-only run that backfills them for accounts searched before
 the identity station existed, with no stamp. A correction is written only
 while Attio still holds what the finder read: a name or page someone
 changed after the file was made is never overwritten by a stale file.
+
+The identity-only run is also the apply path of the ICP pre-check
+(2026-10-08): the identity CSV's `icp_verdict` becomes `icp_status` on an
+account whose icp_status is blank, never over one already set.
 """
 from __future__ import annotations
 
@@ -41,7 +45,20 @@ ACCOUNTS_COLUMNS = ("record_id", "company_domain", "people_found")
 # three. All optional, so an accounts file from before it still reads and its
 # accounts are stamped exactly as before.
 IDENTITY_COLUMNS = ("attio_name", "site_name", "name_action",
-                    "attio_linkedin", "linkedin", "linkedin_action")
+                    "attio_linkedin", "linkedin", "linkedin_action",
+                    # The identity command's ICP pre-check (2026-10-08): Attio's
+                    # icp_status as the finder read it and the model's verdict.
+                    # Only the identity CSV carries them; optional everywhere.
+                    "attio_icp_status", "icp_verdict")
+# The ICP pre-check's verdicts (tools/finder/icp.py) as companies.icp_status
+# options. 'unclear' is not here: it writes nothing (fail closed).
+ICP_OPTIONS = {
+    "in_icp": "In ICP",
+    "out_commercial": "Out - Commercial",
+    "out_hoa": "Out - HOA",
+    "out_str": "Out - STR",
+    "out_not_pm": "Out - Not PM",
+}
 # What the identity-only run needs to decide a write. A file without them is
 # the wrong file (an old accounts.csv), not a file with nothing to write.
 IDENTITY_REQUIRED = ("record_id", "company_domain", "site_name", "name_action",
@@ -67,10 +84,12 @@ class AccountRow:
     # The identity corrections (C10); None on a file without the columns.
     attio_name: str | None = None
     site_name: str | None = None
-    name_action: str | None = None       # 'write' | 'keep' | 'unverified'
+    name_action: str | None = None       # 'write' | 'keep' | 'unverified' | 'retry'
     attio_linkedin: str | None = None
     linkedin: str | None = None
     linkedin_action: str | None = None   # 'write' | 'keep' | 'none'
+    attio_icp_status: str | None = None  # companies.icp_status as the finder read it
+    icp_verdict: str | None = None       # the ICP pre-check's verdict (ICP_OPTIONS, 'unclear')
 
     @property
     def ledger_id(self) -> str:
@@ -145,7 +164,10 @@ def _page(url: str | None) -> str | None:
 def identity_values(acct: AccountRow, record: dict) -> tuple[dict, dict, dict]:
     """The company corrections an accounts or identity row asks for (C10):
     `name = site_name` when name_action is 'write', `linkedin` when
-    linkedin_action is 'write'. Any other action writes nothing, and so does
+    linkedin_action is 'write', `icp_status = Unreachable` when it is
+    'unverified', and `icp_status` from the ICP pre-check's verdict on a
+    blank account (ICP_OPTIONS; 2026-10-08). Any other action ('keep',
+    'retry', 'none', an 'unclear' verdict) writes nothing, and so does
     a value Attio already holds (LinkedIn compared as a URL: case, scheme,
     www. and a trailing slash don't count). A correction is stale when Attio
     no longer holds what the finder read (the row's attio_name /
@@ -190,12 +212,30 @@ def identity_values(acct: AccountRow, record: dict) -> tuple[dict, dict, dict]:
             else:
                 stale["binned"] = (f"not binned: Attio now holds '{Attio.value(record, 'name') or ''}', "
                                    f"the file read '{acct.attio_name or ''}'")
+    # The ICP pre-check (2026-10-08): its verdict becomes icp_status only on
+    # an account whose icp_status is blank, never over a TAM or research
+    # verdict, and only for a confirmed account (keep / write; an
+    # unverified one is binned above). 'unclear' writes nothing. A status
+    # set after the finder read a blank one is someone else's verdict:
+    # held back, flagged stale.
+    option = ICP_OPTIONS.get((acct.icp_verdict or "").strip())
+    if option and acct.name_action in ("keep", "write"):
+        old = Attio.value(record, "icp_status")
+        if not old:
+            values["icp_status"] = option
+            fixed["icp"] = f"icp_status - -> {option} ({acct.icp_verdict})"
+        elif old != option and not acct.attio_icp_status:
+            stale["icp"] = (f"{option} not written: Attio now holds '{old}', "
+                            f"the file read it blank")
     return values, fixed, stale
 
 
 def _fixed_flag(field: str) -> str:
-    """`name_fixed` / `linkedin_fixed`; a binned account is just `binned`."""
-    return field if field == "binned" else f"{field}_fixed"
+    """`name_fixed` / `linkedin_fixed`; a binned account is just `binned`;
+    an ICP verdict written is `icp_set`."""
+    if field == "binned":
+        return field
+    return "icp_set" if field == "icp" else f"{field}_fixed"
 
 
 def _read_companies(attio, rows: list[AccountRow]) -> tuple[dict, str | None]:
@@ -224,7 +264,7 @@ def stamp_people_found(attio, accounts: list[AccountRow], ledger, *, today: str,
     stage.arrive(accounts)
     by_reason: dict[str, int] = {}
     passed = 0
-    fixed_count = {"name": 0, "linkedin": 0, "binned": 0}
+    fixed_count = {"name": 0, "linkedin": 0, "binned": 0, "icp": 0}
     stale_count = 0
 
     def stop(acct: AccountRow, code: str, detail: str) -> None:
@@ -275,6 +315,7 @@ def stamp_people_found(attio, accounts: list[AccountRow], ledger, *, today: str,
             "names_fixed": fixed_count["name"],
             "linkedins_fixed": fixed_count["linkedin"],
             "binned": fixed_count["binned"],
+            "icp_set": fixed_count["icp"],
             "stale": stale_count,
             "by_reason": by_reason}
 
@@ -295,7 +336,7 @@ def write_identity(attio, rows: list[AccountRow], ledger) -> dict:
     stage.arrive(rows)
     by_reason: dict[str, int] = {}
     passed = 0
-    fixed_count = {"name": 0, "linkedin": 0, "binned": 0}
+    fixed_count = {"name": 0, "linkedin": 0, "binned": 0, "icp": 0}
     stale_count = 0
 
     def stop(acct: AccountRow, code: str, detail: str) -> None:
@@ -348,5 +389,6 @@ def write_identity(attio, rows: list[AccountRow], ledger) -> dict:
             "names_fixed": fixed_count["name"],
             "linkedins_fixed": fixed_count["linkedin"],
             "binned": fixed_count["binned"],
+            "icp_set": fixed_count["icp"],
             "stale": stale_count,
             "by_reason": by_reason}

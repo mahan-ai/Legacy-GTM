@@ -74,6 +74,7 @@ DEFAULT: dict = {
         'exa_search': 0.01,
         'llm_extract': 0.003,
         'llm_persona': 0.00005,
+        'llm_icp': 0.0005,
     },
     'persona_pulls': {
         'actor': 'harvestapi~linkedin-company-employees',
@@ -114,6 +115,10 @@ DEFAULT: dict = {
         'exa_max_chars': 15000,
     },
     'persona_model': {'batch': 40},
+    # The identity command's ICP pre-check (2026-10-08): one cheap-model
+    # call an account, capped per run; `llm_icp` above is the gate's
+    # estimate, OpenRouter's usage.cost is what is charged.
+    'icp': {'cap_usd': 0.5, 'max_concurrent': 8, 'max_chars': 4000},
 }
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

@@ -9,7 +9,8 @@ secrets (the dry-batch tier of `context/process/e2e-tests.md`).
     pages.json     {url: {status, url, html}}  (url = final URL, so a redirect is one entry)
     exa.json       {domain: {status, body}}    keyed by includeDomains[0] (team-page search)
     exa_company.json {domain: {status, body}}  keyed by the query (the repair's company search)
-    model.json     {extract: {domain: [rows]}, labels: {title: label}, usd_per_call}
+    model.json     {extract: {domain: [rows]}, labels: {title: label},
+                    icp: {domain: {verdict, evidence} | raw reply}, usd_per_call}
 
 Anything missing answers the way the real service does when there is
 nothing there: an unknown pull succeeds with no items, an unknown page is a
@@ -138,5 +139,6 @@ def build_fixture_clients(fixtures_dir: str, config: dict) -> dict:
                                         _load(fixtures_dir, 'exa_company.json', {})),
         'exa_key': 'fixture',
         'model': FixtureModel(extract=model_spec.get('extract'), labels=model_spec.get('labels'),
+                              icp=model_spec.get('icp'),
                               usd_per_call=float(model_spec.get('usd_per_call', 0.0))),
     }

@@ -1253,7 +1253,8 @@ same PUT as `people_found_at` (`bank.identity_values`):
   the homepage found the right company page), written in the canonical
   `https://www.linkedin.com/company/<slug>` form the CRM already stores. Flag
   `stamp:linkedin_fixed`.
-- Any other action (`keep`, `unverified`, `none`, blank) writes nothing, and
+- Any other action (`keep`, `retry`, `none`, blank; `unverified` only bins)
+  writes nothing, and
   so does a value Attio already holds (LinkedIn compared case-insensitively,
   without scheme, `www.` or a trailing slash). Flags, never stops: the
   account is stamped either way, and a stopped account writes nothing at all.
@@ -1269,15 +1270,29 @@ same PUT as `people_found_at` (`bank.identity_values`):
   `{"linkedin": "<url>"}` on companies.
 
 The run report carries a `stamp` block (`accounts`, `stamped` or
-`would_stamp`, `date`, `names_fixed`, `linkedins_fixed`, `stale` (corrections
-held back), `by_reason`); it is
+`would_stamp`, `date`, `names_fixed`, `linkedins_fixed`, `binned`,
+`icp_set` (always 0 today: only the identity CSV carries an ICP verdict),
+`stale` (corrections held back), `by_reason`); it is
 `null` on a run without `--accounts-file`. In a dry run the two counts and
 the flags are what WOULD be written.
 
 **The identity-only run (C10).** Backfills the corrections for accounts
 searched before the identity station existed, from the finder's identity
 CSV (`python3 -m tools.finder identity`, columns
-`record_id,company_domain,attio_name,site_name,name_source,name_action,attio_linkedin,linkedin,linkedin_source,linkedin_action,detail`):
+`record_id,company_domain,attio_name,site_name,name_source,name_action,attio_linkedin,linkedin,linkedin_source,linkedin_action,detail`,
+plus `confirmed_by,attio_icp_status,icp_verdict,icp_evidence` since
+2026-10-08). It is also the apply path of the batch pre-check's ICP
+verdict (`tools/finder/CLAUDE.md`, "The pre-check before a batch picks"):
+`icp_verdict` becomes `icp_status` (`bank.ICP_OPTIONS`: in_icp -> In ICP,
+out_commercial -> Out - Commercial, out_hoa -> Out - HOA, out_str -> Out -
+STR, out_not_pm -> Out - Not PM; `unclear` writes nothing) only on a
+confirmed row (`keep` / `write`) whose company's icp_status is blank when
+the run reads it. A status already set is never overwritten; one set
+after the finder read it blank (`attio_icp_status` empty) is held back
+(the row stops `identity:stale` when that was its only write, else it is
+flagged `identity:icp_stale`). Written verdicts flag `identity:icp_set`
+(detail `<record id> icp_status - -> <option> (<verdict>)`), in the same
+PUT as a name fix:
 
 ```bash
 python3 -m tools.ingest.run identity IDENTITY.csv [--label L]           # dry run
@@ -1299,7 +1314,7 @@ first match wins:
 | `identity:duplicate` | the same record id appeared on an earlier row; first row wins, the stamp's rule, so one file writes the same name either way |
 | `identity:no_company` | the record id is not a company in Attio |
 | `identity:stale` | every correction the row asks for would overwrite a value changed in Attio after the finder read it |
-| `identity:nothing_to_write` | keep / unverified / none, or Attio already holds the value |
+| `identity:nothing_to_write` | keep / retry / none / an unclear verdict, or Attio already holds the value (an unverified row is binned, not stopped) |
 | `identity:failed` | the Attio read or the write raised |
 
 Flags `identity:name_fixed` / `identity:linkedin_fixed` (detail
@@ -1307,7 +1322,9 @@ Flags `identity:name_fixed` / `identity:linkedin_fixed` (detail
 `identity:linkedin_stale` on a written row whose other correction was held
 back. Report: `tools/ingest/runs/<date>-<label>.json` with an `identity`
 block (`accounts`, `written` or `would_write`, `names_fixed`,
-`linkedins_fixed`, `stale`, `by_reason`).
+`linkedins_fixed`, `binned`, `icp_set`, `stale`, `by_reason`). Test:
+`test_bank.test_identity_icp` (blank written, set never overwritten,
+raced held back, unclear / retry / unverified write no verdict).
 
 ### Contact step (C4, lives in `tools/finder/contact.py`)
 

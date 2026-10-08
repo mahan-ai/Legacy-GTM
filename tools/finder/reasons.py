@@ -258,7 +258,14 @@ FIND_REASONS: dict[str, frozenset[str]] = {
     # the homepage did not load). The account gets no pulls (no spend); it
     # stays in the accounts CSV and the ingest stamp marks it icp_status
     # Unreachable, which the planner never picks. detail says why.
-    'identity': frozenset({'identity:unverified'}),
+    #
+    # identity:homepage_unread (2026-10-08): the homepage could not be read
+    # (an error status, no answer, an empty body, a bot-check page) and
+    # neither the Attio name nor the company LinkedIn page confirms the
+    # account. An unread page is no evidence against a firm, so it is never
+    # binned: no pulls, no spend, left out of the accounts CSV (not marked
+    # searched), so the planner sends it to find again in a later batch.
+    'identity': frozenset({'identity:unverified', 'identity:homepage_unread'}),
     'linkedin': frozenset({
         # the Attio company has no LinkedIn page, so no pull can run.
         'linkedin:no_company_linkedin',
@@ -423,5 +430,52 @@ FIND_FLAGS: dict[str, frozenset[str]] = {
         # (label:unchecked / label:unclassified); the account is still
         # written to the accounts CSV, those rows are not banked.
         'result:labels_unanswered',
+    }),
+}
+
+# ------------------------------------------- the ICP pre-check (2026-10-08)
+#
+# `python3 -m tools.finder identity` runs a third stage after `account` and
+# `identity`: the ICP pre-check, one cheap-model call on the homepage text
+# the identity station already read, for an account whose Attio icp_status
+# is blank. Kept out of FIND_STAGES because `find` never runs it (the
+# identity command builds its ledger from FIND_* plus these). Ledger unit
+# `acct:<domain>`, the accounts that passed `identity`.
+#
+# An out verdict stops the account (detail = the page phrase the model
+# quoted): the batch never picks it, and `tools.ingest.run identity --apply`
+# writes the matching icp_status. Only a clear answer stops: anything unsure
+# is `unclear` and passes (fail closed, never out on a guess).
+ICP_STAGES = ('icp',)
+
+ICP_REASONS: dict[str, frozenset[str]] = {
+    'icp': frozenset({
+        # manages only commercial property (office, retail, industrial).
+        'icp:out_commercial',
+        # manages only homeowner / condo / community associations.
+        'icp:out_hoa',
+        # manages only vacation or short-term rentals.
+        'icp:out_str',
+        # does not manage rental property at all.
+        'icp:out_not_pm',
+    }),
+}
+
+ICP_FLAGS: dict[str, frozenset[str]] = {
+    'icp': frozenset({
+        # the model answered in_icp (long-term residential rentals); detail =
+        # the page phrase it quoted. Passes.
+        'icp:in_icp',
+        # the model could not decide, or its answer was not usable (a verdict
+        # outside the closed set, a quote not on the page). Passes.
+        'icp:unclear',
+        # Attio already holds an icp_status, so the model was not asked
+        # (unless --icp-recheck). Passes; detail = the status.
+        'icp:status_set',
+        # the homepage gave no text to read. Passes, verdict blank.
+        'icp:no_text',
+        # no model (no OPENROUTER_API_KEY), the call failed, or the budget
+        # gate refused it. Passes, verdict blank; detail says which.
+        'icp:not_checked',
     }),
 }
