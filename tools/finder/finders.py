@@ -183,6 +183,15 @@ class Finder:
                 continue
 
             kind, detail = classify(response)
+            if kind is not None and self._says_no_match(response):
+                # The vendor's documented "no match" answer, sent as an error
+                # status: a real miss, not a failure to answer.
+                consecutive_refusals = 0
+                for person in batch:
+                    results.append(Find(person_id=person.ledger_id, vendor=self.name,
+                                         verdict='not_found', http_status=response.status))
+                index += len(batch)
+                continue
             if kind == 'refused':
                 consecutive_refusals += 1
                 for person in batch:
@@ -213,6 +222,13 @@ class Finder:
                  status: int | None = None) -> Find:
         return Find(person_id=person.ledger_id, vendor=self.name,
                      verdict='refused', detail=detail, http_status=status)
+
+    # Error codes a vendor uses to say "no match" (an answer), not to fail.
+    miss_codes: frozenset[str] = frozenset()
+
+    def _says_no_match(self, response: Response) -> bool:
+        body = response.body if isinstance(response.body, dict) else {}
+        return str(body.get('error_code') or '').upper() in self.miss_codes
 
     def _send(self, batch: list[Person]) -> Response:
         raise NotImplementedError
@@ -256,6 +272,9 @@ class Prospeo(Finder):
     """
     name = 'prospeo'
     batch_size = 50
+    # Live 2026-10-08: a batch with no match comes back HTTP 400
+    # `{"error": true, "error_code": "NO_MATCH"}`.
+    miss_codes = frozenset({'NO_MATCH'})
 
     def _send(self, batch: list[Person]) -> Response:
         records = []

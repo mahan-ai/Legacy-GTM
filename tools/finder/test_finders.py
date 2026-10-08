@@ -446,6 +446,20 @@ def test_prospeo_error_covers_the_whole_batch() -> None:
     check('prospeo 400: detail', results[0].detail, 'http_400: INTERNAL_ERROR')
 
 
+def test_prospeo_no_match_400_is_a_miss() -> None:
+    """Live 2026-10-08: Prospeo answers a batch with no match as HTTP 400
+    `error_code: NO_MATCH`. That is its answer, so every person is a miss,
+    never an error (an error is retried forever)."""
+    def transport(url, headers, body):
+        return Response(status=400, body={'error': True, 'error_code': 'NO_MATCH'}, text='')
+
+    people = [make_person(f'u{i}') for i in range(1, 3)]
+    results = Prospeo('key', transport=transport).find(people, lambda f: None)
+    check('prospeo NO_MATCH: every person a miss', [r.verdict for r in results],
+          ['not_found'] * 2)
+    check('prospeo NO_MATCH: status kept', results[0].http_status, 400)
+
+
 def test_prospeo_invalid_datapoints_is_not_a_miss() -> None:
     """A record in `invalid_datapoints` was never tried: an error. A record
     in `not_matched` was tried and missed: not_found."""
@@ -859,6 +873,7 @@ def test_waterfall_no_config_order_falls_back_to_vendor_list() -> None:
 
 
 TESTS = [
+    test_prospeo_no_match_400_is_a_miss,
     test_credit_statuses,
     test_bare_403_is_an_error_not_a_credit_refusal,
     test_transport_default_headers_name_a_real_client,
