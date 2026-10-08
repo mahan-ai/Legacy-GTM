@@ -28,7 +28,7 @@ from .attio import Attio, AttioError
 from .bank import (AccountsFileError, read_accounts_file, read_identity_file,
                    stamp_people_found, write_identity)
 from .enrich import enrich_row
-from . import llm
+from . import llm, site_emails
 from .ledger import Ledger, LedgerError
 from .normalize import normalize
 from .pipeline import ledger_clean, ledger_resolved, ledger_row, new_ledger
@@ -212,6 +212,14 @@ def cmd_run(args) -> int:
     # -- Station 1 --------------------------------------------------------
     kept, dropped = normalize(rows, mapping)
     print(f"\n1 CLEAN    {len(rows)} rows -> {len(kept)} kept, {len(dropped)} dropped")
+    # A finder people CSV's team-page addresses ride beside it in an R1
+    # facts file (C1 has no email columns), exactly as pipeline.run_pipeline
+    # reads them; without this the batch CLI dropped them silently (2026-10-09).
+    site_report = None
+    if getattr(mapping, "name_identity", False):
+        site_report = site_emails.attach(kept, args.csv, date.today().isoformat())
+        print(f"           team-page emails: {site_report['matched']} matched of "
+              f"{site_report['facts']} facts ({site_report['file'] or 'no facts file'})")
     for reason, n in collections.Counter(d.reason for d in dropped).most_common(5):
         print(f"             {n:6}  {reason}")
 
@@ -384,6 +392,9 @@ def cmd_run(args) -> int:
         print("           blank fields that would be filled:")
         for slug, n in sorted(w.filled.items(), key=lambda kv: -kv[1])[:6]:
             print(f"             {n:6}  {slug}")
+    if site_report is not None:
+        print(f"           team-page emails banked Unknown: {w.site_emails_written}, "
+              f"skipped {dict(w.site_emails_skipped)}")
     for f in w.failures[:5]:
         print(f"           FAIL {f}")
 
@@ -436,7 +447,7 @@ def cmd_run(args) -> int:
             tool='ingest', label=args.label or os.path.basename(args.csv),
             ledger=led, started=started, ended=ended, applied=args.apply,
             cost={'model_rows_sent': tail_sent}, ledger_errors=ledger_errors,
-            extra={'stamp': stamp},
+            extra={'stamp': stamp, 'site_emails': (dict(site_report, written=w.site_emails_written, skipped=dict(w.site_emails_skipped)) if site_report is not None else None)},
         )
         print(f"\nrun report: {path}")
     else:
@@ -444,7 +455,7 @@ def cmd_run(args) -> int:
             tool='ingest', label=args.label or os.path.basename(args.csv),
             ledger=led, started=started, ended=ended, applied=args.apply,
             cost={'model_rows_sent': tail_sent}, ledger_errors=ledger_errors,
-            extra={'stamp': stamp},
+            extra={'stamp': stamp, 'site_emails': (dict(site_report, written=w.site_emails_written, skipped=dict(w.site_emails_skipped)) if site_report is not None else None)},
         )
 
     if not report_dict['balanced']:
