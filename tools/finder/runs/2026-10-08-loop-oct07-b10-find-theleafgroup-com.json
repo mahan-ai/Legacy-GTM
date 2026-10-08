@@ -1,0 +1,280 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b10-find-theleafgroup-com",
+ "label": "loop-oct07-b10-find-theleafgroup-com",
+ "started": "2026-10-08T09:56:58Z",
+ "ended": "2026-10-08T09:57:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:theleafgroup.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> The Leaf Group"
+    }
+   ],
+   "seconds": 1.678
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:theleafgroup.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:theleafgroup.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.535
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:theleafgroup.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 28.567
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:theleafgroup.com:ACwAABbjeGYBl4WY2rLTzX7tE4sbaz-DjN2ojG0",
+     "reason": "label:side_business",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:theleafgroup.com:ACwAAAllSc8BqNCfBVQC-gvcncTCJPiOnB01UHU",
+     "reason": "label:company_mismatch",
+     "detail": "The Leaf Group"
+    },
+    {
+     "id": "li:theleafgroup.com:ACwAAAllSc8BqNCfBVQC-gvcncTCJPiOnB01UHU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:theleafgroup.com:ACwAABbjeGYBl4WY2rLTzX7tE4sbaz-DjN2ojG0",
+     "reason": "label:company_mismatch",
+     "detail": "The Leaf Group"
+    },
+    {
+     "id": "li:theleafgroup.com:ACwAAB0q0KsBF84YeG6cUw11qL6Ko6mfy_I9mBU",
+     "reason": "label:company_mismatch",
+     "detail": "The Leaf Group"
+    },
+    {
+     "id": "li:theleafgroup.com:ACwAAB0q0KsBF84YeG6cUw11qL6Ko6mfy_I9mBU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:theleafgroup.com:ACwAAAqfqRgBpM8Ge5KKEEzU_ZokUX6qaa0m9dM",
+     "reason": "label:company_mismatch",
+     "detail": "The Leaf Group"
+    },
+    {
+     "id": "li:theleafgroup.com:ACwAAAqfqRgBpM8Ge5KKEEzU_ZokUX6qaa0m9dM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 8.785
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:theleafgroup.com:ACwAAAllSc8BqNCfBVQC-gvcncTCJPiOnB01UHU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAllSc8BqNCfBVQC-gvcncTCJPiOnB01UHU -> https://www.linkedin.com/in/louie-d-divino-95395a44"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:theleafgroup.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.036,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000245,
+  "total_usd": 0.0362,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0362,
+  "usd_per_person": 0.0121
+ },
+ "timings": {
+  "total_seconds": 50.566,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.678,
+   "linkedin": 11.535,
+   "website": 28.567,
+   "extract": 0.0,
+   "label": 8.785,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-theleafgroup-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-theleafgroup-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0362,
+   "by_kind": {
+    "persona_profile": 0.036,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000123,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "theleafgroup.com",
+    "record_id": "611d7788-b8d1-4c01-9ebd-8d94e93c9235",
+    "identity": {
+     "attio_name": null,
+     "site_name": "The Leaf Group",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/the-leaf-group",
+     "linkedin": "https://www.linkedin.com/company/the-leaf-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'theleafgroup'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "theleafgroup.com",
+     "old": null,
+     "new": "The Leaf Group",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "theleafgroup.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

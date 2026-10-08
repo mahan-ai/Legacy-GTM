@@ -1,0 +1,361 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b10-find-hifipm-com",
+ "label": "loop-oct07-b10-find-hifipm-com",
+ "started": "2026-10-08T09:55:18Z",
+ "ended": "2026-10-08T09:56:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.585
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:hifipm.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:hifipm.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.403
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:hifipm.com",
+     "reason": "website:redirected",
+     "detail": "highfidelityrealty.com"
+    }
+   ],
+   "seconds": 52.132
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "xr:hifipm.com:4",
+     "reason": "extract:duplicate",
+     "detail": "John McGeown / Owner"
+    },
+    {
+     "id": "xr:hifipm.com:5",
+     "reason": "extract:duplicate",
+     "detail": "Mark Perres / Managing Broker"
+    },
+    {
+     "id": "xr:hifipm.com:6",
+     "reason": "extract:duplicate",
+     "detail": "Kristal Snow / Controller"
+    },
+    {
+     "id": "xr:hifipm.com:7",
+     "reason": "extract:duplicate",
+     "detail": "Corinne McGee / Director of Operations"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:hifipm.com:kristal-snow",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:hifipm.com:brett-murphy",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales"
+    },
+    {
+     "id": "web:hifipm.com:fanny-mendoza",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:hifipm.com:mike-maluta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hifipm.com:kevin-bensley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hifipm.com:christine-sato",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hifipm.com:tracy-waters",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:hifipm.com:celeste-jones",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:hifipm.com:eva-mcbride",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:hifipm.com:ken-tabernero",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hifipm.com:ACwAAADfp1ABqbj1ALdPn_Oq5Av8FpJHJgRisNM",
+     "reason": "label:company_mismatch",
+     "detail": "High Fidelity Property Management"
+    },
+    {
+     "id": "li:hifipm.com:ACwAAADfp1ABqbj1ALdPn_Oq5Av8FpJHJgRisNM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hifipm.com:ACwAAACzhW4Bvh09mE8xM70E56Vq8ypb5G9GmL4",
+     "reason": "label:company_mismatch",
+     "detail": "High Fidelity Property Management"
+    },
+    {
+     "id": "li:hifipm.com:ACwAAACzhW4Bvh09mE8xM70E56Vq8ypb5G9GmL4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hifipm.com:ACwAABZBsD4ByH1WnK-yQsysYObi30u4P64a7SE",
+     "reason": "label:company_mismatch",
+     "detail": "High Fidelity Property Management"
+    },
+    {
+     "id": "li:hifipm.com:ACwAABZBsD4ByH1WnK-yQsysYObi30u4P64a7SE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hifipm.com:ACwAAANOFvUBIJ3gkmEe1ExNoYXIFGIftK3e_Uc",
+     "reason": "label:company_mismatch",
+     "detail": "High Fidelity Property Management"
+    },
+    {
+     "id": "li:hifipm.com:ACwAAANOFvUBIJ3gkmEe1ExNoYXIFGIftK3e_Uc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:hifipm.com:jessica-west",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:hifipm.com:editha-nepomuceno",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 29.519
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:hifipm.com:john-mcgeown",
+     "reason": "merge:duplicate",
+     "detail": "li:hifipm.com:ACwAAACzhW4Bvh09mE8xM70E56Vq8ypb5G9GmL4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hifipm.com:ACwAAACzhW4Bvh09mE8xM70E56Vq8ypb5G9GmL4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAACzhW4Bvh09mE8xM70E56Vq8ypb5G9GmL4 -> https://www.linkedin.com/in/john-mcgeown-612b343"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:hifipm.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.036,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001037,
+  "total_usd": 0.037,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.037,
+  "usd_per_person": 0.0041
+ },
+ "timings": {
+  "total_seconds": 93.644,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.585,
+   "linkedin": 11.403,
+   "website": 52.132,
+   "extract": 0.004,
+   "label": 29.519,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-hifipm-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-hifipm-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.037,
+   "by_kind": {
+    "persona_profile": 0.036,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000366,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hifipm.com",
+    "record_id": "c77b8208-2278-438b-bf70-3f205bc80841",
+    "identity": {
+     "attio_name": "High Fidelity Realty",
+     "site_name": "High Fidelity Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/high-fidelity-property-management",
+     "linkedin": "https://www.linkedin.com/company/high-fidelity-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'hifipm'; the site's og_site_name carries it"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://highfidelityrealty.com/",
+     "https://highfidelityrealty.com/team/"
+    ],
+    "people_found": 9,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 2,
+     "Head of operations": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 2,
+   "Head of operations": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 5,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "hifipm.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

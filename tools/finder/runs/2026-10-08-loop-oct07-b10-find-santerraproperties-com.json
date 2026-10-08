@@ -1,0 +1,328 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b10-find-santerraproperties-com",
+ "label": "loop-oct07-b10-find-santerraproperties-com",
+ "started": "2026-10-08T09:55:18Z",
+ "ended": "2026-10-08T09:56:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.341
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:santerraproperties.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:santerraproperties.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:santerraproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.506
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.314
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "xr:santerraproperties.com:19",
+     "reason": "extract:duplicate",
+     "detail": "MARISA MAYS / REALTOR\u00ae"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:santerraproperties.com:brenda-peraltakeliinoi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:santerraproperties.com:theo-klecan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:santerraproperties.com:angela-rivera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:santerraproperties.com:cathy-miliotis",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:santerraproperties.com:jill-marone",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:santerraproperties.com:jeremy-hughes",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:santerraproperties.com:marisa-mays",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:santerraproperties.com:kelly-douglas",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:santerraproperties.com:susan-scruggs",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:santerraproperties.com:jeanne-decurgez",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:santerraproperties.com:joanna-chiu",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:santerraproperties.com:susan-carter",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:santerraproperties.com:linda-pepin",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:santerraproperties.com:david-bryant",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:santerraproperties.com:deanne-bowman",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:santerraproperties.com:rich-chin",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:santerraproperties.com:kim-klecan",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:santerraproperties.com:stephanie-mccoy",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.647
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:santerraproperties.com:kim-klecan",
+     "reason": "merge:duplicate",
+     "detail": "li:santerraproperties.com:ACwAAAZaTg4BSYxrRmQPogDcAAm6R_uCPiqv2SU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:santerraproperties.com:ACwAAAZaTg4BSYxrRmQPogDcAAm6R_uCPiqv2SU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAZaTg4BSYxrRmQPogDcAAm6R_uCPiqv2SU -> https://www.linkedin.com/in/kim-klecan-15283b2b"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:santerraproperties.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.028,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000891,
+  "total_usd": 0.0289,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0289,
+  "usd_per_person": 0.0072
+ },
+ "timings": {
+  "total_seconds": 83.812,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.341,
+   "linkedin": 11.506,
+   "website": 41.314,
+   "extract": 0.004,
+   "label": 30.647,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-santerraproperties-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-santerraproperties-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0289,
+   "by_kind": {
+    "persona_profile": 0.028,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000378,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "santerraproperties.com",
+    "record_id": "9307b36f-2f33-4574-ae49-049a3a055cfa",
+    "identity": {
+     "attio_name": "San Terra Properties",
+     "site_name": "San Terra Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/san-terra-properties",
+     "linkedin": "https://www.linkedin.com/company/san-terra-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://santerraproperties.com/our-team/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "santerraproperties.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

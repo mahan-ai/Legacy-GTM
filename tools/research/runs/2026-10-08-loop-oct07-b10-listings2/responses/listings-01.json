@@ -1,0 +1,41 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "ed5efafb-1ff9-42d5-88b0-6ae34660c7d5",
+      "domain": "seedpropertygroup.com",
+      "name": "SEED Property Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "SEED Property Group is an Austin sales brokerage/team at Compass (seedpropertygroup.com, compass.com/agents/seed-property-group), not a property manager with its own rental feed. Their Zillow team profile (zillow.com/profile/SEED Property Group) lists only 2 'for rent' properties: 1231 Parkway #B, which multiple sources (rentberry.com) show already Rented as of mid-2026 and is listed by Urbanspace Realtors/Texas Ally, not SEED; and 13524 Oregon Flats Trl, whose Zillow _rb page returned a for-sale Zestimate with no rental listing data, and the nearby 13528 Oregon Flats Trl (different address) is managed by Bigham & Associates and was Pending as of Sep 2026.",
+      "unknowns": "No property-management/rentals page or third-party listing platform (AppFolio, Buildium, etc.) was found on seedpropertygroup.com; could not confirm whether SEED manages any rental inventory of its own beyond occasional brokerage rental listings."
+    },
+    {
+      "account_id": "0036a15b-0fc6-45cf-8caf-8acf1142f903",
+      "domain": "beresfordrealty.com",
+      "name": "Beresford Realty",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "beresfordrealty.com (Charleston, SC boutique brokerage) has a homepage text block stating 'We offer full service management for commercial & residential properties' but no linked property-management or rentals page was found in the site's nav/hrefs, and direct guesses at common paths (/property-management/, /rentals/, /available-rentals/, /for-rent/) all 404'd. Web search for Beresford Realty rental listings returned only results for the unrelated 'Beresford Commons'/'Beresford Hall' Charleston neighborhoods, with units managed by other firms (AgentOwned Realty Premiere Group, eXp Realty) -- a name collision, not SEED attribution.",
+      "unknowns": "Could not locate any live listings page, IDX rental search, or third-party PM platform feed for Beresford Realty itself within the call budget; it's unclear whether they currently have any units listed for rent."
+    },
+    {
+      "account_id": "0e7dd8a6-bad1-47ad-9643-bb6d79b582b8",
+      "domain": "edinhart.com",
+      "name": "Edinhart Realty And Property Management",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://app.tenantturner.com/listings/edinhartrealtydesigncorp",
+      "category": "none",
+      "listing": null,
+      "evidence": "Edinhart's own feed is a Tenant Turner widget (linked from edinhart.com/properties/homes-for-rent/, account id 128396) that is JS-rendered and could not be scraped directly. Web search surfaced two listings attributed to Edinhart Realty & Property Management on RentalSource: 5276 E Inyo St, Fresno CA 93727 (advertised by Edinhart on 2026-07-10, ~90 days before today 2026-10-08) and 21678 Eastmere Lane, Friant CA 93626 (advertised 2026-06-28, ~102 days before today). Both are over the 70-day cutoff and per the rules cannot be picked even by name.",
+      "unknowns": "Could not enumerate the full current Tenant Turner feed (JS-rendered, not fetchable via Exa or curl within budget), so there may be other live Edinhart listings newer than 70 days that were not found. Current still-live status of the two identified addresses was also not re-verified today."
+    }
+  ]
+}

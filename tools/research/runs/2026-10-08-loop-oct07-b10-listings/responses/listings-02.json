@@ -1,0 +1,110 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+      "domain": "centrerealtygroup.com",
+      "name": "Centre Realty Group",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://www.centrerealtygroup.com/featured-rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "1840 Commonwealth Ave #V",
+        "address_full": "1840 Commonwealth Ave #V, Boston, MA 02135",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.centrerealtygroup.com/listing/73567209-0/1840-commonwealth-ave-v-boston-ma-02135/",
+        "still_live_on_feed": true,
+        "attribution": "Hosted on Centre Realty Group's own MLS listing page under centrerealtygroup.com, with the firm's phone/email footer (555 Commonwealth Avenue, Newton, MA; 617-332-0077) and no competing broker name on the page."
+      },
+      "evidence": "Centre Realty Group's /featured-rentals/ page and site search surface several Active rental MLS listings. Two other candidates (374 Chestnut Hill Ave #51 and 5 Breamore Rd #R, both credited to Centre Realty agents on-site) did not match cleanly on Zillow: the Zillow page for 374 Chestnut Hill Ave resolved to unit #54 (different beds/sqft) with its latest 'Listed for rent' event on 7/17/2026 (83 days, over the 70-day cutoff even if it were the same unit), and 5 Braemore Rd resolved to a different unit (#T14) marked Off market. 1840 Commonwealth Ave #V carries no competing-broker courtesy line (unlike 223 Trenton St #1, which is credited to Perlera Real Estate and was excluded) and is confirmed Active/live, but no dated days-on-market signal was found for it.",
+      "unknowns": "Could not get a reliable Zillow/MLS-mirror days figure for any Centre Realty rental; the two oldest-looking candidates resolved to mismatched or off-market Zillow units. Did not check MLS mirrors (Coldwell Banker/Redfin/Realtor.com) for 1840 Commonwealth Ave within budget."
+    },
+    {
+      "account_id": "b2d51b03-269f-4067-ad90-8cef81485485",
+      "domain": "rpmtoday.com",
+      "name": "Real Property Management Today",
+      "listing_model": "per-address",
+      "live_listings": 30,
+      "feed_url": "https://rpmwa003.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "6302 81st St E",
+        "address_full": "6302 81st St E, Puyallup, WA 98371",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://rpmwa003.appfolio.com/listings/listings",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on rpmwa003.appfolio.com, the AppFolio feed for RPM's Puyallup/Tacoma WA franchise (same office address/phone as rpmtoday.com, which markets itself as serving Tacoma, Puyallup and the South Puget Sound)."
+      },
+      "evidence": "rpmwa003.appfolio.com/listings/listings shows 30 live 'listing-item' blocks (confirmed via curl + grep), all marked 'Available Now' or a future move-in date with no explicit days-on-market figure anywhere on the page. rpmtoday.com itself has no static listing grid (JS-rendered), but links through to this AppFolio feed.",
+      "unknowns": "No explicit days-on-market number is shown anywhere on the AppFolio feed for any unit; did not attempt Zillow per-address checks within budget since all units read 'Available Now'/future move-in with no price-drop or stale-listing signal to flag an oldest candidate."
+    },
+    {
+      "account_id": "c77b8208-2278-438b-bf70-3f205bc80841",
+      "domain": "hifipm.com",
+      "name": "High Fidelity Property Management",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://hifipm.managebuilding.com/Resident/Public/Rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "1343 North Leavitt Street - 1",
+        "address_full": "1343 North Leavitt Street, Unit 1, Chicago, IL 60622",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://hifipm.managebuilding.com/Resident/public/rentals/75246",
+        "still_live_on_feed": true,
+        "attribution": "The Buildium listing page lists contact HiFiPM@email.showmojo.com and links to https://hifipm.com/, matching High Fidelity Property Management; the same address/unit/rent also appears on hifipm.com's own /rent page."
+      },
+      "evidence": "hifipm.managebuilding.com (Buildium, linked from hifipm.com) lists live units with only 'Available Now' or a future move-in date (e.g. 1343 N Leavitt St #1: Available 9/1/2026). Checked Zillow for 3709 N Bosworth Ave (one of the Chicago addresses on the feed) but it resolved to a closed multi-family sale listing, not a datable rental, so no per-unit days signal could be sourced for any HiFi PM address.",
+      "unknowns": "No explicit days-on-market figure found for any HiFi PM unit; Zillow had no matching per-unit rental page for the address checked, and MLS mirrors/Zumper/HotPads were not checked within budget."
+    },
+    {
+      "account_id": "cf594967-281f-4a36-80b7-cb3a01df5037",
+      "domain": "apartmentresourcegroup.com",
+      "name": "Apartment Resource Group",
+      "listing_model": "mixed",
+      "live_listings": 15,
+      "feed_url": "https://apartmentresourcegroup.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Eagle Pointe Apartments",
+        "address_full": "2550 Voyageur Pkwy, Unit 303, Hastings, MN 55033",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://apartmentresourcegroup.appfolio.com/listings",
+        "still_live_on_feed": true,
+        "attribution": "Listed on apartmentresourcegroup.appfolio.com, the firm's own AppFolio feed (apartmentresourcegroup.com links to this domain's listings and shares its phone number 763-248-8732)."
+      },
+      "evidence": "apartmentresourcegroup.appfolio.com/listings shows ~15 live units, most inside named communities (Eagle Pointe Apartments in Hastings, Shore Drive Apartments in Winsted, Henley in Richfield, York Apartments in St Paul) alongside a few standalone addresses. Per the apartment-community rule, the most specific open thing at a community listing is the unit/floor plan, which carries no per-unit days figure, so this is a no_days case by definition.",
+      "unknowns": "Did not check Zillow/MLS mirrors for the firm's few standalone (non-community) addresses within budget, so could not rule out an explicit with_days candidate among those."
+    },
+    {
+      "account_id": "f1c0fc9a-d43b-44b8-ac88-f8ac50cd2835",
+      "domain": "bobschmitzproperties.com",
+      "name": "Bob Schmitz Properties",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://bobschmitz.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "906 W. Trinity Avenue, Apt. 7",
+        "address_full": "906 W Trinity Ave, Apt 7, Durham, NC 27701",
+        "days": 55,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/906-W-Trinity-Ave-7-Durham,-NC-27701_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address, unit, rent description, and amenities (central heat/air, refinished hardwood floors, security system, shared laundry, courtyard, off-street parking) match the firm's own listing at bobschmitz.appfolio.com/listings/listings exactly."
+      },
+      "evidence": "Zillow's price history for 906 W Trinity Ave Apt 7 shows the latest 'Listed for rent' event on 8/14/2026 at $1,175 (ZIP 27701 confirmed, city Durham matches). Today is 2026-10-08, so days = 55, inside the 30-69 with_days window and under the 70-day cutoff. A second candidate, 901 Sedgefield St Apt B, had a latest 'Listed for rent' of 6/23/2026 (107 days) and was excluded as over 70 days; a third, 2012 Jersey Ave Apt B, resolved to an Off-market Zillow page with no usable data.",
+      "unknowns": "Only 3 of the firm's ~8 live addresses were checked on Zillow within budget; an older-but-still-under-70-day listing may exist among the unchecked units, so 906 W Trinity Ave Apt 7 is the oldest confirmed, not necessarily the oldest overall."
+    }
+  ]
+}

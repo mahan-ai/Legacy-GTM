@@ -1,0 +1,101 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "69587b49-b449-4ef5-9401-1db474517a25",
+      "domain": "robertsflorida.com",
+      "name": "Roberts Real Estate, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://listings.robertsflorida.com/idx/featured?fullsite=",
+      "category": "no_days",
+      "listing": {
+        "name": "301 SE 17th Street",
+        "address_full": "301 SE 17th Street, Ocala, FL 34471",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.realestate.co.nz/international/us/301-se-17th-street-ocala-fl-110109031278/",
+        "still_live_on_feed": null,
+        "attribution": "Aggregator listing names Brokerage Office as 'Roberts Real Estate, Inc.' with phone (352) 351-0011, matching robertsflorida.com's main office number."
+      },
+      "evidence": "An office-space-for-lease aggregator page (realestate.co.nz, published 2026-06-26, last updated 2026-08-20) lists 301 SE 17th Street, Ocala as Active, brokered by 'Roberts Real Estate, Inc.' at (352) 351-0011, Roberts' own listed office phone. A second commercial lease at 2801 SW College Road #24 (MLS #OM694623, via London Foster mirror) is also attributed to 'ROBERTS REAL ESTATE INC' but its MLS data was last synced Feb 2, 2026, too stale to trust as still live.",
+      "unknowns": "No Zillow rental page, MLS 'List Date', Zumper, or HotPads page was found for either Roberts commercial listing, so no explicit days figure could be sourced (Zillow does not carry office/commercial space). Could not reconfirm today whether 301 SE 17th St is still listed; the aggregator sync is ~7 weeks old. Checked Roberts' own IDX feed (listings.robertsflorida.com/idx/featured) and property-management page directly; the IDX feed returns almost entirely for-sale residential listings from many agents sharing Roberts' broker portal (not Roberts' own property-management rentals), and the one Roberts-attributed residential rental found there (777 N Ashley Dr #1805, Tampa, listing TB8335466) is marked Closed/Leased (sold date 1/13/2025), so it was excluded. No other Roberts-attributed live residential rental was found despite searching Ocala MLS mirrors (Coldwell Banker, Compass) for current Roberts-brokered rentals; all live Ocala rental listings found there belonged to other brokerages (Watson Realty, Jason Mitchell, Legacy Realty, etc.)."
+    },
+    {
+      "account_id": "7a509a05-ca2d-4dbf-8fc5-84ccc9c4067a",
+      "domain": "millerprop.com",
+      "name": "Miller Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.millerprop.com/availability",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at 108 Place",
+        "address_full": "108 W 45th St #308, Austin, TX 78751",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.millerprop.com/listings/detail/df9873c6-13c0-4564-acf8-557935fea2be",
+        "still_live_on_feed": true,
+        "attribution": "Listing detail page is hosted directly on millerprop.com (Miller Properties' own domain), titled '108 Place - Studio', with Miller's leasing phone/email in the footer."
+      },
+      "evidence": "Fetched https://www.millerprop.com/listings/detail/df9873c6-13c0-4564-acf8-557935fea2be directly today: a live listing-detail page on Miller Properties' own site for a studio unit (108 W 45th St #308) at their '108 Place' community, with Miller's leasing contact info. Miller Properties manages 14 small Austin apartment communities (per millerprop.com homepage); third-party aggregators (Zumper, HotPads) also show open units at 108 Place and Pecan Square, but Pecan Square's HotPads page names a different manager ('G&B Property Management'), so that one was excluded for attribution risk.",
+      "unknowns": "No per-unit 'days on market' figure exists for apartment-community listings; Miller's own site and third-party aggregators show availability but not listing-start dates. Did not exhaustively check all 14 communities for additional open units within the per-firm Exa budget; other communities (e.g. Greenwood Square) showed zero availability on a (stale, March 2025) third-party check."
+    },
+    {
+      "account_id": "852e96dc-9261-4a52-be07-fa4de428317c",
+      "domain": "julianproperties.com",
+      "name": "Julian Properties, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Julian Properties is primarily a real-estate sales brokerage (Orlando/Central Florida) that occasionally markets individual condo/home rentals via its agents' LinkedIn/Facebook posts (Bo Julian, Lauren Foley), e.g. a Bermuda Dunes condo at 7220 Westpointe Blvd #1424 and a Bayview Reserve unit at 7550 Hinson St #15D. julianproperties.com itself has no dedicated 'available rentals' or property-management listings page (only a homepage and IDX-for-sale search).",
+      "unknowns": "Could not confirm any of the agent-posted rental condos are still live and vacant today: the Zillow building page for 7220 Westpointe Blvd shows a differently-worded listing with no Julian Properties attribution (generic 'contact us' copy, not matching Lauren Foley's post), and the Bayview Reserve/Hinson St post is from Feb 2026 (~8 months old, likely already leased). Given the ~25-call Exa budget for this firm, did not individually trace every Julian Facebook/LinkedIn rental post to a live third-party listing page; it is possible one of these units is still on the market under a different manager's syndication that was not matched back to Julian with confidence."
+    },
+    {
+      "account_id": "8d6cd2e4-0610-4e9f-a164-c2f721cedd74",
+      "domain": "suburbanrealty.com",
+      "name": "Suburban Realty, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://suburbanrealty.com/available-rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "4015 S Thompson Ave",
+        "address_full": "4015 S Thompson Ave, Tacoma, WA 98418",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/profile/SuburbanRealty1949",
+        "still_live_on_feed": true,
+        "attribution": "Address, price ($1,995/mo), and unit description (3bd/1ba, 750 sqft, new cabinets/flooring, Lincoln District) match exactly between suburbanrealty.com/available-rentals and Suburban Realty's own Zillow agent profile listing it as a 'For rent' listing."
+      },
+      "evidence": "suburbanrealty.com/available-rentals lists exactly 5 rentals today, matching the 5 'For rent' listings on Suburban Realty's Zillow agent profile (zillow.com/profile/SuburbanRealty1949), which shows relative post-ages of 8, 13, 16, 16, and 17 days. The oldest, 4015 S Thompson Ave at 17 days, is still under the 30-day with_days floor, so it is reported as no_days per the rules rather than invented as a with_days figure; this profile 'days ago' figure is Zillow's generic agent-profile post-age counter, not a verified Price-History 'Listed for rent' date, so no days value is recorded.",
+      "unknowns": "Did not pull individual Zillow rental-unit pages with full Price History for each of the 5 addresses (all were well under the 30-day with_days threshold on the agent-profile counter, so a with_days classification would not apply regardless); exact listed_date for 4015 S Thompson Ave was not independently confirmed via price history."
+    },
+    {
+      "account_id": "9307b36f-2f33-4574-ae49-049a3a055cfa",
+      "domain": "santerraproperties.com",
+      "name": "San Terra Properties",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://santerraproperties.com/available-rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "817 San Luis Rey Pl",
+        "address_full": "817 San Luis Rey Pl, San Diego, CA 92109",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://hotpads.com/817-san-luis-rey-pl-san-diego-ca-92109-u73y21/pad",
+        "still_live_on_feed": true,
+        "attribution": "HotPads listing names 'San Terra Properties' directly as the verified contact manager on the listing page."
+      },
+      "evidence": "santerraproperties.com/available-rentals is a JS-rendered page listing San Diego rentals but did not expose individual listings to Exa fetch. Three live, San Terra Properties-attributed rentals were found on aggregators instead: 7850 Via Belfiore #5 (Zumper), 2353 Edenbridge Ln (Zumper), and 817 San Luis Rey Pl (HotPads, verified San Terra Properties listing). 817 San Luis Rey Pl shows HotPads' relative tag 'Listed 1 month ago / Updated 24 days ago' rather than a dated 'Listed <date>' line, so per the no-speculation rule this was not converted into a sourced day count (it is close to, but not confirmed within, the 30-69 with_days window).",
+      "unknowns": "Two additional San Terra-attributed listings found (10860 Macouba Pl and 4297 Calle De Vida) carry stale 'Available July 2025' description text and were excluded as likely no-longer-live cached listings rather than confirmed current ones. Could not get HotPads' exact dated 'Listed <date>' field for 817 San Luis Rey Pl (it only exposed a relative '1 month ago' tag), so the true day count is unverified and may fall in or near the 30-69 range without a sourced figure to cite."
+    }
+  ]
+}

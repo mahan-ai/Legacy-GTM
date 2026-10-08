@@ -1,0 +1,354 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b10-find-raineypm-com",
+ "label": "loop-oct07-b10-find-raineypm-com",
+ "started": "2026-10-08T09:58:17Z",
+ "ended": "2026-10-08T09:59:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:raineypm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Rainey Property Management"
+    }
+   ],
+   "seconds": 2.117
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:raineypm.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:raineypm.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.441
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 49.856
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:raineypm.com:ACwAAEUuQyEBKhiDsWcu1xGLnHJ9-BIh99I7dvU",
+     "reason": "label:not_target",
+     "detail": "Leasing office administrator "
+    },
+    {
+     "id": "web:raineypm.com:breana-wentz",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "web:raineypm.com:john-sanner",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:raineypm.com:sue-philips",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:raineypm.com:janaina-deoliveirafreitas",
+     "reason": "label:not_target",
+     "detail": "Onboarding and Support Coordinator"
+    },
+    {
+     "id": "web:raineypm.com:brittany-ahn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:raineypm.com:ana-villareal",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:raineypm.com:ellen-waldrop",
+     "reason": "label:not_target",
+     "detail": "Regional Manager \u2013 Texas"
+    },
+    {
+     "id": "web:raineypm.com:samantha-castillo",
+     "reason": "label:not_target",
+     "detail": "Regional Manager \u2013 Texas"
+    },
+    {
+     "id": "web:raineypm.com:rosalien-melchor",
+     "reason": "label:not_target",
+     "detail": "Regional Manager \u2013 California"
+    },
+    {
+     "id": "web:raineypm.com:sheeba-ubadi",
+     "reason": "label:not_target",
+     "detail": "Regional Manager \u2013 California"
+    },
+    {
+     "id": "web:raineypm.com:luke-alexander",
+     "reason": "label:not_target",
+     "detail": "Regional Ops & Maintenance Manager \u2013 Florida"
+    },
+    {
+     "id": "web:raineypm.com:milton-galvez",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor \u2013 Texas"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:raineypm.com:ACwAACmPQ8sBWzOoHjYew5p0mzDWi99iDEJrdds",
+     "reason": "label:company_mismatch",
+     "detail": "Rainey Property Management"
+    },
+    {
+     "id": "li:raineypm.com:ACwAACmPQ8sBWzOoHjYew5p0mzDWi99iDEJrdds",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:raineypm.com:ACwAAGWRaJ4B9LsFu2JYOQTCZ6XbKgmPwFhClmo",
+     "reason": "label:company_mismatch",
+     "detail": "Rainey Property Management"
+    },
+    {
+     "id": "li:raineypm.com:ACwAAGWRaJ4B9LsFu2JYOQTCZ6XbKgmPwFhClmo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:raineypm.com:ACwAAFSVdW8BVWRCgnE53h_lp9qs6BETcBjgZ80",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:raineypm.com:ACwAADbQjzUB-0aMY846V_3YyaD-kdqx1mKzh5A",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:raineypm.com:jeremy-homol",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:raineypm.com:dameon-cutrer",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 20.253
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:raineypm.com:sheila-greene",
+     "reason": "merge:duplicate",
+     "detail": "li:raineypm.com:ACwAACmPQ8sBWzOoHjYew5p0mzDWi99iDEJrdds"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:raineypm.com:ACwAAFSVdW8BVWRCgnE53h_lp9qs6BETcBjgZ80",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAFSVdW8BVWRCgnE53h_lp9qs6BETcBjgZ80 -> https://www.linkedin.com/in/jenni-u-57b2b7337"
+    },
+    {
+     "id": "web:raineypm.com:christine-word",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/christine-word-21a906289"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:raineypm.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000762,
+  "total_usd": 0.0408,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0408,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 83.67,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.117,
+   "linkedin": 11.441,
+   "website": 49.856,
+   "extract": 0.002,
+   "label": 20.253,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-raineypm-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-raineypm-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0408,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000272,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "raineypm.com",
+    "record_id": "0057c748-e367-422e-b796-e3a55731d9fb",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Rainey Property Management",
+     "name_source": "json_ld",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/raineypm",
+     "linkedin": "https://www.linkedin.com/company/raineypm",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'raineypm'; the site's json_ld does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.raineypm.com/meet-our-team"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 3,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "raineypm.com",
+     "old": null,
+     "new": "Rainey Property Management",
+     "source": "json_ld"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 3,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 3,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "raineypm.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

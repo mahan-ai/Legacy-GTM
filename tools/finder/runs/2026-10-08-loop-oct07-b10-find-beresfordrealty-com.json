@@ -1,0 +1,322 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b10-find-beresfordrealty-com",
+ "label": "loop-oct07-b10-find-beresfordrealty-com",
+ "started": "2026-10-08T09:56:58Z",
+ "ended": "2026-10-08T09:58:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:beresfordrealty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Beresford Realty"
+    }
+   ],
+   "seconds": 1.092
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:beresfordrealty.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:beresfordrealty.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:beresfordrealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.775
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.642
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:beresfordrealty.com:margaux-kilgallen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beresfordrealty.com:david-bates",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:beresfordrealty.com:steve-demarco",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:beresfordrealty.com:alan-garner",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:beresfordrealty.com:bo-parker",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:beresfordrealty.com:brittany-dimeglio",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:beresfordrealty.com:jackie-orourke",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:beresfordrealty.com:jeff-jenkins",
+     "reason": "label:not_target",
+     "detail": "AGENT"
+    },
+    {
+     "id": "web:beresfordrealty.com:lori-bates",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:beresfordrealty.com:patrick-orourke",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:beresfordrealty.com:robin-spann",
+     "reason": "label:not_target",
+     "detail": "AGENT"
+    },
+    {
+     "id": "web:beresfordrealty.com:nancy-price",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:beresfordrealty.com:ingrid-fladgooding",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:beresfordrealty.com:ACwAAAGSa1kBD72-iNMor7fT-zxb4zI2xjVobNY",
+     "reason": "label:company_mismatch",
+     "detail": "Beresford Realty, LLC"
+    },
+    {
+     "id": "li:beresfordrealty.com:ACwAAAGSa1kBD72-iNMor7fT-zxb4zI2xjVobNY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beresfordrealty.com:ACwAACEMcwMBbMS-hV-7Iq4nojmyC6XWtt-XOhI",
+     "reason": "label:company_mismatch",
+     "detail": "Beresford Realty, LLC"
+    },
+    {
+     "id": "li:beresfordrealty.com:ACwAACEMcwMBbMS-hV-7Iq4nojmyC6XWtt-XOhI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.653
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:beresfordrealty.com:ACwAAAGSa1kBD72-iNMor7fT-zxb4zI2xjVobNY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAGSa1kBD72-iNMor7fT-zxb4zI2xjVobNY -> https://www.linkedin.com/in/david-bates-1619ba8"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:beresfordrealty.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000572,
+  "total_usd": 0.0306,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0306,
+  "usd_per_person": 0.0153
+ },
+ "timings": {
+  "total_seconds": 73.163,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.092,
+   "linkedin": 16.775,
+   "website": 43.642,
+   "extract": 0.001,
+   "label": 11.653,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-beresfordrealty-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-beresfordrealty-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0306,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000134,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "beresfordrealty.com",
+    "record_id": "0036a15b-0fc6-45cf-8caf-8acf1142f903",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Beresford Realty",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/beresford-realty-llc",
+     "linkedin": "https://www.linkedin.com/company/beresford-realty-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'beresfordrealty'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://beresfordrealty.com/our-staff/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "beresfordrealty.com",
+     "old": null,
+     "new": "Beresford Realty",
+     "source": "title"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "beresfordrealty.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

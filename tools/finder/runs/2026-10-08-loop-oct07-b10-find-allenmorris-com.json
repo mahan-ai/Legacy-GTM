@@ -1,0 +1,394 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b10-find-allenmorris-com",
+ "label": "loop-oct07-b10-find-allenmorris-com",
+ "started": "2026-10-08T09:58:17Z",
+ "ended": "2026-10-08T10:00:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:allenmorris.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Allen Morris, Commercial and Multi-Family Real Estate Leader"
+    }
+   ],
+   "seconds": 0.667
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:allenmorris.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:allenmorris.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.417
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 65.649
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:allenmorris.com:ACwAAAHj6HoBBUpTRraK3AHYi1IvHMTK2bP9GLA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAYlKGQB1zb-8sBALudrE3BINfuPH8kXFsk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAADzlUMB0OyBrhhUzfPCwox4tY47ytUyrmM",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to President"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAGXwFMBsyATII3fjrZsxS9XdsptEoPrKts",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAALO35sBouPSLTjhNvfsOEG872TvBBSjl6A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAKTNBMBnc7UNB6y8sJrDi70mByXjHHnq1c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAXCo9YBEhwsSl4e4HfMOqSHSTXluhXmrh8",
+     "reason": "label:not_target",
+     "detail": "Property Manager/ Leasing and Sales Agent"
+    },
+    {
+     "id": "web:allenmorris.com:carmine-berardi",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Capital Markets"
+    },
+    {
+     "id": "web:allenmorris.com:henry-pieiro",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Operations & Asset Management"
+    },
+    {
+     "id": "web:allenmorris.com:daniel-schwimmer",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "web:allenmorris.com:scott-flatley",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Construction"
+    },
+    {
+     "id": "web:allenmorris.com:nathan-hedges",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Acquisitions and Development, Southeast"
+    },
+    {
+     "id": "web:allenmorris.com:dennis-suarez",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Acquisitions and Development, Florida"
+    },
+    {
+     "id": "web:allenmorris.com:thad-adams",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Brokerage"
+    },
+    {
+     "id": "web:allenmorris.com:reve-attias",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:allenmorris.com:larry-cardinal",
+     "reason": "label:not_target",
+     "detail": "Director of Investments"
+    },
+    {
+     "id": "web:allenmorris.com:derek-cardenas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:allenmorris.com:bill-russell",
+     "reason": "label:not_target",
+     "detail": "Construction Manager, Southeast"
+    },
+    {
+     "id": "web:allenmorris.com:loaidyn-bolado",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:allenmorris.com:william-bell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:allenmorris.com:amanda-brown",
+     "reason": "label:not_target",
+     "detail": "Development Analyst"
+    },
+    {
+     "id": "web:allenmorris.com:luke-ellison",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:allenmorris.com:maricarmen-cabrera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:allenmorris.com:carlos-barrera",
+     "reason": "label:not_target",
+     "detail": "IT Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:allenmorris.com:ACwAAAN5Y1UBJFVk1M21ALr-9Fe5S_Cu6dfmEaQ",
+     "reason": "label:company_mismatch",
+     "detail": "Allen Morris Sales"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAN5Y1UBJFVk1M21ALr-9Fe5S_Cu6dfmEaQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAOrkcEBdFl0QKN-ZN_Nf4Feg7kugWREfMY",
+     "reason": "label:company_mismatch",
+     "detail": "The Allen Morris Company"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAOrkcEBdFl0QKN-ZN_Nf4Feg7kugWREfMY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAKTNBMBnc7UNB6y8sJrDi70mByXjHHnq1c",
+     "reason": "label:company_mismatch",
+     "detail": "The Allen Morris Company"
+    }
+   ],
+   "seconds": 36.61
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:allenmorris.com:ACwAAAOrkcEBdFl0QKN-ZN_Nf4Feg7kugWREfMY",
+     "reason": "merge:duplicate",
+     "detail": "li:allenmorris.com:ACwAAAN5Y1UBJFVk1M21ALr-9Fe5S_Cu6dfmEaQ"
+    },
+    {
+     "id": "web:allenmorris.com:allenmorris",
+     "reason": "merge:duplicate",
+     "detail": "li:allenmorris.com:ACwAAAN5Y1UBJFVk1M21ALr-9Fe5S_Cu6dfmEaQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:allenmorris.com:ACwAAAOrkcEBdFl0QKN-ZN_Nf4Feg7kugWREfMY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:allenmorris.com:ACwAAAN5Y1UBJFVk1M21ALr-9Fe5S_Cu6dfmEaQ"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAN5Y1UBJFVk1M21ALr-9Fe5S_Cu6dfmEaQ",
+     "reason": "merge:name_variant",
+     "detail": "W Allen Morris (web:allenmorris.com:allenmorris)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:allenmorris.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001107,
+  "total_usd": 0.0571,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0571,
+  "usd_per_person": 0.019
+ },
+ "timings": {
+  "total_seconds": 114.346,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.667,
+   "linkedin": 11.417,
+   "website": 65.649,
+   "extract": 0.002,
+   "label": 36.61,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-allenmorris-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b10-find-allenmorris-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0571,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000466,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "allenmorris.com",
+    "record_id": "e5616bfa-952a-4c28-b0f6-beab1642b929",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Allen Morris, Commercial and Multi-Family Real Estate Leader",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/the-allen-morris-company",
+     "linkedin": "https://www.linkedin.com/company/the-allen-morris-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'allenmorris'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://allenmorris.com/team/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "allenmorris.com",
+     "old": null,
+     "new": "Allen Morris, Commercial and Multi-Family Real Estate Leader",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "allenmorris.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

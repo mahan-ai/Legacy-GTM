@@ -1,0 +1,361 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b10-c3-contact",
+ "label": "loop-oct07-b10-c3-contact",
+ "started": "2026-10-08T10:27:56Z",
+ "ended": "2026-10-08T10:29:13Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "9b231605-3477-47df-baca-35df0d4d0c0b",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.307
+  },
+  {
+   "name": "convention",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "969f2f05-396c-4605-815d-2e566506bb32",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "bbe1f93c-221c-4db6-87dc-88bf02bb47cc",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "daeec04a-53b0-4c82-96e5-f097f085c3af",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "3f2e4371-364f-4648-95e8-f8835992be56",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "3f2e4371-364f-4648-95e8-f8835992be56",
+     "reason": "convention:pattern_learned",
+     "detail": "first"
+    }
+   ],
+   "seconds": 6.324
+  },
+  {
+   "name": "finders",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "969f2f05-396c-4605-815d-2e566506bb32",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "bbe1f93c-221c-4db6-87dc-88bf02bb47cc",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "daeec04a-53b0-4c82-96e5-f097f085c3af",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "3f2e4371-364f-4648-95e8-f8835992be56",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 51.708
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 5,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "3f2e4371-364f-4648-95e8-f8835992be56",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "969f2f05-396c-4605-815d-2e566506bb32",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "bbe1f93c-221c-4db6-87dc-88bf02bb47cc",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "daeec04a-53b0-4c82-96e5-f097f085c3af",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.048
+  },
+  {
+   "name": "write",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.843
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "9b231605-3477-47df-baca-35df0d4d0c0b",
+     "reason": "contact:already_queued",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 4.497
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0001,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 71.727,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 6.307,
+   "convention": 6.324,
+   "finders": 51.708,
+   "verify": 0.0,
+   "outcome": 1.048,
+   "write": 1.843,
+   "queue": 4.497
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct07-b10-c3-input.json",
+  "today": "2026-10-08",
+  "rows": [
+   {
+    "record_id": "3f2e4371-364f-4648-95e8-f8835992be56",
+    "account_id": "7a509a05-ca2d-4dbf-8fc5-84ccc9c4067a",
+    "domain": "millerprop.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "969f2f05-396c-4605-815d-2e566506bb32",
+    "account_id": "483bcb5a-7a13-4c61-a742-f5182f359271",
+    "domain": "uraustin.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "9b231605-3477-47df-baca-35df0d4d0c0b",
+    "account_id": "69587b49-b449-4ef5-9401-1db474517a25",
+    "domain": "robertsflorida.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "croberts@robertsflorida.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "bbe1f93c-221c-4db6-87dc-88bf02bb47cc",
+    "account_id": "8d6cd2e4-0610-4e9f-a164-c2f721cedd74",
+    "domain": "suburbanrealty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "daeec04a-53b0-4c82-96e5-f097f085c3af",
+    "account_id": "e5616bfa-952a-4c28-b0f6-beab1642b929",
+    "domain": "allenmorris.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 4,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "3f2e4371-364f-4648-95e8-f8835992be56",
+   "969f2f05-396c-4605-815d-2e566506bb32",
+   "bbe1f93c-221c-4db6-87dc-88bf02bb47cc",
+   "daeec04a-53b0-4c82-96e5-f097f085c3af"
+  ],
+  "rechecked": {
+   "picks": 1,
+   "still_sendable": 1,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.4,
+   "spent_usd": 0.0001,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "millerprop.com": "No",
+   "uraustin.com": "No",
+   "robertsflorida.com": "No",
+   "suburbanrealty.com": "No",
+   "allenmorris.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [
+   {
+    "domain": "robertsflorida.com",
+    "record_id": "69587b49-b449-4ef5-9401-1db474517a25",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "robertsflorida.com": "flast"
+  }
+ }
+}

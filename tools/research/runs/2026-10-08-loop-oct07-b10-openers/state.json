@@ -1,0 +1,661 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-08-loop-oct07-b10-openers",
+ "label": "loop-oct07-b10-openers",
+ "started": "2026-10-08T10:37:49Z",
+ "today": "2026-10-08",
+ "source": "tools/planner/runs/2026-10-06-loop-oct07-b10-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-08-loop-oct07-b10-listings-facts.json",
+  "tools/research/runs/2026-10-08-loop-oct07-b10-listings2-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "68629dde-4745-46c0-8ed1-540e16b187fe": {
+   "record_id": "68629dde-4745-46c0-8ed1-540e16b187fe",
+   "account_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+   "first_name": "Mindy",
+   "job_title": "Sales and Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "centrerealtygroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1840 Commonwealth Ave #V",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+     "domain": "centrerealtygroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Centre Realty Group's /featured-rentals/ page and site search surface several Active rental MLS listings. Two other candidates (374 Chestnut Hill Ave #51 and 5 Breamore Rd #R, both credited to Centre Realty agents on-site) did not match cleanly on Zillow: the Zillow page for 374 Chestnut Hill Ave resolved to unit #54 (different beds/sqft) with its latest 'Listed for rent' event on 7/17/2026 (83 days, over the 70-day cutoff even if it were the same unit), and 5 Braemore Rd resolved to a different unit (#T14) marked Off market. 1840 Commonwealth Ave #V carries no competing-broker courtesy line (unlike 223 Trenton St #1, which is credited to Perlera Real Estate and was excluded) and is confirmed Active/live, but no dated days-on-market signal was found for it."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+     "domain": "centrerealtygroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "1840 Commonwealth Ave #V",
+     "source_url": "https://www.centrerealtygroup.com/listing/73567209-0/1840-commonwealth-ave-v-boston-ma-02135/",
+     "evidence": "Hosted on Centre Realty Group's own MLS listing page under centrerealtygroup.com, with the firm's phone/email footer (555 Commonwealth Avenue, Newton, MA; 617-332-0077) and no competing broker name on the page. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "5",
+    "7",
+    "14",
+    "17",
+    "51",
+    "54",
+    "70",
+    "83",
+    "223",
+    "332",
+    "374",
+    "555",
+    "617",
+    "0077",
+    "1840",
+    "2026"
+   ],
+   "body": ""
+  },
+  "1758c01c-f2d4-4a14-b6ac-2fd50201a78e": {
+   "record_id": "1758c01c-f2d4-4a14-b6ac-2fd50201a78e",
+   "account_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+   "first_name": "Rob",
+   "job_title": "Sales And Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "centrerealtygroup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1840 Commonwealth Ave #V",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+     "domain": "centrerealtygroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Centre Realty Group's /featured-rentals/ page and site search surface several Active rental MLS listings. Two other candidates (374 Chestnut Hill Ave #51 and 5 Breamore Rd #R, both credited to Centre Realty agents on-site) did not match cleanly on Zillow: the Zillow page for 374 Chestnut Hill Ave resolved to unit #54 (different beds/sqft) with its latest 'Listed for rent' event on 7/17/2026 (83 days, over the 70-day cutoff even if it were the same unit), and 5 Braemore Rd resolved to a different unit (#T14) marked Off market. 1840 Commonwealth Ave #V carries no competing-broker courtesy line (unlike 223 Trenton St #1, which is credited to Perlera Real Estate and was excluded) and is confirmed Active/live, but no dated days-on-market signal was found for it."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+     "domain": "centrerealtygroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "1840 Commonwealth Ave #V",
+     "source_url": "https://www.centrerealtygroup.com/listing/73567209-0/1840-commonwealth-ave-v-boston-ma-02135/",
+     "evidence": "Hosted on Centre Realty Group's own MLS listing page under centrerealtygroup.com, with the firm's phone/email footer (555 Commonwealth Avenue, Newton, MA; 617-332-0077) and no competing broker name on the page. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "5",
+    "7",
+    "14",
+    "17",
+    "51",
+    "54",
+    "70",
+    "83",
+    "223",
+    "332",
+    "374",
+    "555",
+    "617",
+    "0077",
+    "1840",
+    "2026"
+   ],
+   "body": ""
+  },
+  "58e7af49-e2ff-47bd-ba51-86a1d4659a60": {
+   "record_id": "58e7af49-e2ff-47bd-ba51-86a1d4659a60",
+   "account_id": "b2d51b03-269f-4067-ad90-8cef81485485",
+   "first_name": "Lee",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rpmtoday.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "6302 81st St E",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b2d51b03-269f-4067-ad90-8cef81485485",
+     "domain": "rpmtoday.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; rpmwa003.appfolio.com/listings/listings shows 30 live 'listing-item' blocks (confirmed via curl + grep), all marked 'Available Now' or a future move-in date with no explicit days-on-market figure anywhere on the page. rpmtoday.com itself has no static listing grid (JS-rendered), but links through to this AppFolio feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b2d51b03-269f-4067-ad90-8cef81485485",
+     "domain": "rpmtoday.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "6302 81st St E",
+     "source_url": "https://rpmwa003.appfolio.com/listings/listings",
+     "evidence": "Listed directly on rpmwa003.appfolio.com, the AppFolio feed for RPM's Puyallup/Tacoma WA franchise (same office address/phone as rpmtoday.com, which markets itself as serving Tacoma, Puyallup and the South Puget Sound). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "30",
+    "81",
+    "003",
+    "6302"
+   ],
+   "body": ""
+  },
+  "8caf0e61-d6e3-441a-aa53-3b4eff47e1d3": {
+   "record_id": "8caf0e61-d6e3-441a-aa53-3b4eff47e1d3",
+   "account_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+   "first_name": "Jack",
+   "job_title": "President | Owner | Broker",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "centrerealtygroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1840 Commonwealth Ave #V",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+     "domain": "centrerealtygroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Centre Realty Group's /featured-rentals/ page and site search surface several Active rental MLS listings. Two other candidates (374 Chestnut Hill Ave #51 and 5 Breamore Rd #R, both credited to Centre Realty agents on-site) did not match cleanly on Zillow: the Zillow page for 374 Chestnut Hill Ave resolved to unit #54 (different beds/sqft) with its latest 'Listed for rent' event on 7/17/2026 (83 days, over the 70-day cutoff even if it were the same unit), and 5 Braemore Rd resolved to a different unit (#T14) marked Off market. 1840 Commonwealth Ave #V carries no competing-broker courtesy line (unlike 223 Trenton St #1, which is credited to Perlera Real Estate and was excluded) and is confirmed Active/live, but no dated days-on-market signal was found for it."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+     "domain": "centrerealtygroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "1840 Commonwealth Ave #V",
+     "source_url": "https://www.centrerealtygroup.com/listing/73567209-0/1840-commonwealth-ave-v-boston-ma-02135/",
+     "evidence": "Hosted on Centre Realty Group's own MLS listing page under centrerealtygroup.com, with the firm's phone/email footer (555 Commonwealth Avenue, Newton, MA; 617-332-0077) and no competing broker name on the page. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "5",
+    "7",
+    "14",
+    "17",
+    "51",
+    "54",
+    "70",
+    "83",
+    "223",
+    "332",
+    "374",
+    "555",
+    "617",
+    "0077",
+    "1840",
+    "2026"
+   ],
+   "body": ""
+  },
+  "ac3356a2-7f5e-4d18-bfb7-87d81c1b4ee1": {
+   "record_id": "ac3356a2-7f5e-4d18-bfb7-87d81c1b4ee1",
+   "account_id": "f1c0fc9a-d43b-44b8-ac88-f8ac50cd2835",
+   "first_name": "Bob",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "bobschmitzproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "906 W. Trinity Avenue, Apt. 7",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f1c0fc9a-d43b-44b8-ac88-f8ac50cd2835",
+     "domain": "bobschmitzproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 906 W Trinity Ave Apt 7 shows the latest 'Listed for rent' event on 8/14/2026 at $1,175 (ZIP 27701 confirmed, city Durham matches). Today is 2026-10-08, so days = 55, inside the 30-69 with_days window and under the 70-day cutoff. A second candidate, 901 Sedgefield St Apt B, had a latest 'Listed for rent' of 6/23/2026 (107 days) and was excluded as over 70 days; a third, 2012 Jersey Ave Apt B, resolved to an Off-market Zillow page with no usable data."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f1c0fc9a-d43b-44b8-ac88-f8ac50cd2835",
+     "domain": "bobschmitzproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "906 W. Trinity Avenue, Apt. 7",
+     "source_url": "https://www.zillow.com/homes/906-W-Trinity-Ave-7-Durham,-NC-27701_rb/",
+     "evidence": "Address, unit, rent description, and amenities (central heat/air, refinished hardwood floors, security system, shared laundry, courtyard, off-street parking) match the firm's own listing at bobschmitz.appfolio.com/listings/listings exactly. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "f1c0fc9a-d43b-44b8-ac88-f8ac50cd2835",
+     "domain": "bobschmitzproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "55",
+     "source_url": "https://www.zillow.com/homes/906-W-Trinity-Ave-7-Durham,-NC-27701_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "6",
+    "7",
+    "8",
+    "08",
+    "10",
+    "14",
+    "23",
+    "30",
+    "55",
+    "69",
+    "70",
+    "107",
+    "175",
+    "901",
+    "906",
+    "2012",
+    "2026",
+    "27701"
+   ],
+   "body": ""
+  },
+  "b96e5617-3d77-4a64-87f3-d28755363b82": {
+   "record_id": "b96e5617-3d77-4a64-87f3-d28755363b82",
+   "account_id": "c77b8208-2278-438b-bf70-3f205bc80841",
+   "first_name": "John",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "hifipm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1343 North Leavitt Street - 1",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c77b8208-2278-438b-bf70-3f205bc80841",
+     "domain": "hifipm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; hifipm.managebuilding.com (Buildium, linked from hifipm.com) lists live units with only 'Available Now' or a future move-in date (e.g. 1343 N Leavitt St #1: Available 9/1/2026). Checked Zillow for 3709 N Bosworth Ave (one of the Chicago addresses on the feed) but it resolved to a closed multi-family sale listing, not a datable rental, so no per-unit days signal could be sourced for any HiFi PM address."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c77b8208-2278-438b-bf70-3f205bc80841",
+     "domain": "hifipm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "1343 North Leavitt Street - 1",
+     "source_url": "https://hifipm.managebuilding.com/Resident/public/rentals/75246",
+     "evidence": "The Buildium listing page lists contact HiFiPM@email.showmojo.com and links to https://hifipm.com/, matching High Fidelity Property Management; the same address/unit/rent also appears on hifipm.com's own /rent page. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "9",
+    "1343",
+    "2026",
+    "3709"
+   ],
+   "body": ""
+  },
+  "1d616bd9-8c46-4538-bb88-4b96f554d363": {
+   "record_id": "1d616bd9-8c46-4538-bb88-4b96f554d363",
+   "account_id": "05f60c47-bd1c-4a6b-ae77-14174bdfa14b",
+   "first_name": "Dian",
+   "job_title": "Founder Maridian Properties / Hospitality Director",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "hobokenofficespace.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "113 14th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "05f60c47-bd1c-4a6b-ae77-14174bdfa14b",
+     "domain": "hobokenofficespace.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; hobokenofficespace.com is the commercial office/retail leasing site for Maridian Properties (not a residential rental operator); its own /retailandoffice page lists 6 currently available commercial spaces with no day-on-market figures, and these are not tracked by Zillow/Zumper/HotPads since they are office/retail, not residential rentals."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "05f60c47-bd1c-4a6b-ae77-14174bdfa14b",
+     "domain": "hobokenofficespace.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "113 14th St",
+     "source_url": "https://www.hobokenofficespace.com/retailandoffice",
+     "evidence": "Listed on Maridian Properties' own 'Explore Available Properties' retail/office page at hobokenofficespace.com/retailandoffice, alongside 133 Madison St, 16 Hudson Pl, 12 Hudson Pl, 36-42 Newark St and 104 Hudson St. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "6",
+    "12",
+    "14",
+    "16",
+    "36",
+    "42",
+    "104",
+    "113",
+    "133"
+   ],
+   "body": ""
+  },
+  "188b05ec-f713-4b9d-a96e-01e7b0a39d3d": {
+   "record_id": "188b05ec-f713-4b9d-a96e-01e7b0a39d3d",
+   "account_id": "c77b8208-2278-438b-bf70-3f205bc80841",
+   "first_name": "Jessica",
+   "job_title": "Leasing Coordinator",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "hifipm.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1343 North Leavitt Street - 1",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c77b8208-2278-438b-bf70-3f205bc80841",
+     "domain": "hifipm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; hifipm.managebuilding.com (Buildium, linked from hifipm.com) lists live units with only 'Available Now' or a future move-in date (e.g. 1343 N Leavitt St #1: Available 9/1/2026). Checked Zillow for 3709 N Bosworth Ave (one of the Chicago addresses on the feed) but it resolved to a closed multi-family sale listing, not a datable rental, so no per-unit days signal could be sourced for any HiFi PM address."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c77b8208-2278-438b-bf70-3f205bc80841",
+     "domain": "hifipm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "1343 North Leavitt Street - 1",
+     "source_url": "https://hifipm.managebuilding.com/Resident/public/rentals/75246",
+     "evidence": "The Buildium listing page lists contact HiFiPM@email.showmojo.com and links to https://hifipm.com/, matching High Fidelity Property Management; the same address/unit/rent also appears on hifipm.com's own /rent page. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "9",
+    "1343",
+    "2026",
+    "3709"
+   ],
+   "body": ""
+  },
+  "7250500c-849f-4450-9e7e-483a360ff09c": {
+   "record_id": "7250500c-849f-4450-9e7e-483a360ff09c",
+   "account_id": "266aa23e-5e37-40c8-b6cc-bb2d741e12f5",
+   "first_name": "Justin",
+   "job_title": "Sr. Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "redsidepartners.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Reed",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "266aa23e-5e37-40c8-b6cc-bb2d741e12f5",
+     "domain": "redsidepartners.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; redsidepartners.com/commercial-residential-listings/ (and its filtered views, e.g. ?price=under-899) show 17 live apartment communities with 'View Availability' links, including Reed at 4015 Stone Way N, Seattle, WA 98103. No per-unit days-on-market figures are shown anywhere on the firm's own site, consistent with the apartment-community model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "266aa23e-5e37-40c8-b6cc-bb2d741e12f5",
+     "domain": "redsidepartners.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Reed",
+     "source_url": "https://www.redsidepartners.com/?price=under-899",
+     "evidence": "Listed directly on Redside Partners' own residential listings page (redsidepartners.com) with full address, matching their managed-properties portfolio in the Fremont neighborhood. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "17",
+    "899",
+    "4015",
+    "98103"
+   ],
+   "body": ""
+  },
+  "12d90233-397c-4e52-9f4f-4735e927ebd4": {
+   "record_id": "12d90233-397c-4e52-9f4f-4735e927ebd4",
+   "account_id": "cf594967-281f-4a36-80b7-cb3a01df5037",
+   "first_name": "Chelsey",
+   "job_title": "Director, Leasing & Marketing Operations",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "apartmentresourcegroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Eagle Pointe Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cf594967-281f-4a36-80b7-cb3a01df5037",
+     "domain": "apartmentresourcegroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; apartmentresourcegroup.appfolio.com/listings shows ~15 live units, most inside named communities (Eagle Pointe Apartments in Hastings, Shore Drive Apartments in Winsted, Henley in Richfield, York Apartments in St Paul) alongside a few standalone addresses. Per the apartment-community rule, the most specific open thing at a community listing is the unit/floor plan, which carries no per-unit days figure, so this is a no_days case by definition."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cf594967-281f-4a36-80b7-cb3a01df5037",
+     "domain": "apartmentresourcegroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the 2-bed at Eagle Pointe Apartments",
+     "source_url": "https://apartmentresourcegroup.appfolio.com/listings",
+     "evidence": "Listed on apartmentresourcegroup.appfolio.com, the firm's own AppFolio feed (apartmentresourcegroup.com links to this domain's listings and shares its phone number 763-248-8732). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "15",
+    "248",
+    "763",
+    "8732"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "68629dde-4745-46c0-8ed1-540e16b187fe",
+    "1758c01c-f2d4-4a14-b6ac-2fd50201a78e",
+    "58e7af49-e2ff-47bd-ba51-86a1d4659a60",
+    "8caf0e61-d6e3-441a-aa53-3b4eff47e1d3",
+    "ac3356a2-7f5e-4d18-bfb7-87d81c1b4ee1",
+    "b96e5617-3d77-4a64-87f3-d28755363b82",
+    "1d616bd9-8c46-4538-bb88-4b96f554d363",
+    "188b05ec-f713-4b9d-a96e-01e7b0a39d3d",
+    "7250500c-849f-4450-9e7e-483a360ff09c",
+    "12d90233-397c-4e52-9f4f-4735e927ebd4"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "07f7cb60-9c62-46ea-a213-2cdd4edf890b",
+   "reason": "openers:no_listing",
+   "detail": "row 1 (beresfordrealty.com): listing_category none"
+  },
+  {
+   "id": "fdcb244d-b5d1-493e-8038-0923c73130e7",
+   "reason": "openers:not_sales",
+   "detail": "row 3 (redsidepartners.com): lane content"
+  },
+  {
+   "id": "2b00d99b-e4a2-4bef-9c5f-ddd42fb6c297",
+   "reason": "openers:held",
+   "detail": "row 5 (julianproperties.com): pick is held"
+  },
+  {
+   "id": "2c6c3f7c-d69f-4668-aca2-1ebebcf4502d",
+   "reason": "openers:held",
+   "detail": "row 6 (apartmentresourcegroup.com): pick is held"
+  },
+  {
+   "id": "3e9d633b-97d3-4091-a432-097d574b350b",
+   "reason": "openers:no_listing",
+   "detail": "row 7 (seedpropertygroup.com): listing_category none"
+  },
+  {
+   "id": "73987138-efa7-4bcc-93cc-dcce96fe98b2",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (millerprop.com): lane content"
+  },
+  {
+   "id": "93b8d672-7d33-47ec-bb67-0580c4e895c3",
+   "reason": "openers:held",
+   "detail": "row 11 (rpmpinnacle.com): pick is held"
+  },
+  {
+   "id": "9b231605-3477-47df-baca-35df0d4d0c0b",
+   "reason": "openers:held",
+   "detail": "row 12 (robertsflorida.com): pick is held"
+  },
+  {
+   "id": "c35ce741-39b2-4860-9f0f-4ae98b89692b",
+   "reason": "openers:held",
+   "detail": "row 15 (uraustin.com): pick is held"
+  },
+  {
+   "id": "fd6f033f-7ec8-4a9a-a3d0-98a1d05a4d9e",
+   "reason": "openers:held",
+   "detail": "row 16 (santerraproperties.com): pick is held"
+  },
+  {
+   "id": "01d3aee1-9462-4ae8-be7a-e83051ab490a",
+   "reason": "openers:no_listing",
+   "detail": "row 17 (edinhart.com): listing_category none"
+  },
+  {
+   "id": "073ad9d2-8366-4195-bbc6-a490f5587bb6",
+   "reason": "openers:not_sales",
+   "detail": "row 19 (theleafgroup.com): lane content"
+  },
+  {
+   "id": "f4ceec77-17ba-4c08-8c0d-e5211f8678f6",
+   "reason": "openers:not_sales",
+   "detail": "row 20 (raineypm.com): lane content"
+  },
+  {
+   "id": "051132de-fecf-4f01-ad1e-f7fbd3c98f94",
+   "reason": "openers:not_sales",
+   "detail": "row 21 (redsidepartners.com): lane content"
+  },
+  {
+   "id": "31a068bf-b451-44e6-b5b5-d5ff0ed194d2",
+   "reason": "openers:held",
+   "detail": "row 25 (allenmorris.com): pick is held"
+  }
+ ]
+}

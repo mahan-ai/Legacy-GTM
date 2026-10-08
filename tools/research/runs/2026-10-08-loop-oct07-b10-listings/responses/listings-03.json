@@ -1,0 +1,101 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "05f60c47-bd1c-4a6b-ae77-14174bdfa14b",
+      "domain": "hobokenofficespace.com",
+      "name": "Maridian Properties",
+      "listing_model": "per-address",
+      "live_listings": 6,
+      "feed_url": "https://www.hobokenofficespace.com/retailandoffice",
+      "category": "no_days",
+      "listing": {
+        "name": "113 14th St",
+        "address_full": "113 14th St, Hoboken, NJ 07030",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.hobokenofficespace.com/retailandoffice",
+        "still_live_on_feed": true,
+        "attribution": "Listed on Maridian Properties' own 'Explore Available Properties' retail/office page at hobokenofficespace.com/retailandoffice, alongside 133 Madison St, 16 Hudson Pl, 12 Hudson Pl, 36-42 Newark St and 104 Hudson St."
+      },
+      "evidence": "hobokenofficespace.com is the commercial office/retail leasing site for Maridian Properties (not a residential rental operator); its own /retailandoffice page lists 6 currently available commercial spaces with no day-on-market figures, and these are not tracked by Zillow/Zumper/HotPads since they are office/retail, not residential rentals.",
+      "unknowns": "No day-dated signal exists for this firm's listings anywhere (commercial space isn't covered by residential rental trackers). Zip code for 113 14th St specifically was not independently confirmed; used the firm's Hoboken, NJ 07030 area."
+    },
+    {
+      "account_id": "611d7788-b8d1-4c01-9ebd-8d94e93c9235",
+      "domain": "theleafgroup.com",
+      "name": "The Leaf Group",
+      "listing_model": "per-address",
+      "live_listings": 11,
+      "feed_url": "https://theleafgroup.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "3702 S 2nd St #114",
+        "address_full": "3702 S 2nd St, Austin, TX 78704",
+        "days": 48,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-21",
+        "source_url": "https://www.zillow.com/homes/3702-S-2nd-St-114-Austin,-TX-78704_rb/",
+        "still_live_on_feed": true,
+        "attribution": "The Zillow rental page names 'The Leaf Group' directly in its video-tour description, and the listing (studio, 500 sqft, close to downtown, Google Fiber, '2 WEEKS FREE' move-in special) is an exact match to the unit live on The Leaf Group's own AppFolio feed (theleafgroup.appfolio.com/listings/listings)."
+      },
+      "evidence": "theleafgroup.appfolio.com/listings/listings shows 11 live units including '*2 WEEKS FREE!!!! Convenient Downtown Austin Studio' at 3702 S 2nd ST. #114, Austin, TX 78704. Zillow's price history for that same unit shows the latest 'Listed for rent' row on 8/21/2026 (today 2026-10-08 minus 8/21/2026 = 48 days), which is inside the 30-69 day window and under 70 days.",
+      "unknowns": "Did not check every one of the 11 listed units' individual Zillow pages for an older still-under-70-days listing; 601 W. 11th St #227 (also flagged as a possible special) was found 'Off market' on Zillow, so it was excluded."
+    },
+    {
+      "account_id": "0057c748-e367-422e-b796-e3a55731d9fb",
+      "domain": "raineypm.com",
+      "name": "Rainey Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "raineypm.com's own navigation (Home, About Us, Team, Services, Careers, Social, Giving Back, Contact Us) and its /properties page contain no browsable list of specific communities or units — the site only says 'contact us to learn more about our current availability' with no public feed. A third-party listing (not on raineypm.com) names a 'Homestead Apartments' in Lubbock, TX tied to a raineypm.com email, but no live, dated, on-domain listing could be confirmed.",
+      "unknowns": "Could not verify any specific live unit or community page on raineypm.com itself within budget; the firm may run availability through a third-party portal not discovered, or availability may be request-only via contact form."
+    },
+    {
+      "account_id": "266aa23e-5e37-40c8-b6cc-bb2d741e12f5",
+      "domain": "redsidepartners.com",
+      "name": "Redside Partners",
+      "listing_model": "apartment-community",
+      "live_listings": 17,
+      "feed_url": "https://www.redsidepartners.com/commercial-residential-listings/",
+      "category": "no_days",
+      "listing": {
+        "name": "Reed",
+        "address_full": "4015 Stone Way N, Seattle, WA 98103",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.redsidepartners.com/?price=under-899",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Redside Partners' own residential listings page (redsidepartners.com) with full address, matching their managed-properties portfolio in the Fremont neighborhood."
+      },
+      "evidence": "redsidepartners.com/commercial-residential-listings/ (and its filtered views, e.g. ?price=under-899) show 17 live apartment communities with 'View Availability' links, including Reed at 4015 Stone Way N, Seattle, WA 98103. No per-unit days-on-market figures are shown anywhere on the firm's own site, consistent with the apartment-community model.",
+      "unknowns": "Exact per-unit vacancy/days data not available since Redside runs an apartment-community model (no per-address day tracking exists); did not check every one of the 17 communities' individual pages."
+    },
+    {
+      "account_id": "483bcb5a-7a13-4c61-a742-f5182f359271",
+      "domain": "uraustin.com",
+      "name": "Uptown Realty",
+      "listing_model": "mixed",
+      "live_listings": 10,
+      "feed_url": "https://uptownrealtyaustin.com/west-campus-2/",
+      "category": "no_days",
+      "listing": {
+        "name": "2204 Rio Grande",
+        "address_full": "2204 Rio Grande, Austin, TX 78705",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://uptownrealtyaustin.com/west-campus-2/",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Uptown Realty's own West Campus listings page (uptownrealtyaustin.com/west-campus-2/), which is the brand site for uraustin.com (Office Email: info@uraustin.com, broker Joseph Yager, Office Key 986851 per Realty Texas MLS office record)."
+      },
+      "evidence": "uraustin.com is Uptown Realty's office email domain (confirmed via Realty Texas MLS office listing: Office Email info@uraustin.com, Office Phone 512-651-0505). Their site, uptownrealtyaustin.com, runs both a per-address West Campus rentals page (10 individually priced addresses, each tagged 'New', no dates) and apartment-community pages (e.g. Treehouse, Uptown Apartments) with floor-plan pricing but no per-unit days. 2110 Rio Grande St APT 303 and 2008 San Antonio St (both West Campus addresses) were checked on Zillow but returned an MLS for-sale condo listing and an off-market page respectively, not a dated rental listing, so no explicit days figure could be sourced.",
+      "unknowns": "Named only 'Uptown Realty' as the visible brand name; could not independently confirm a formal legal entity name beyond that. No explicit days-on-market figure was found for any West Campus address within budget (checked 2 of 10); the 'New' tags suggest recency but give no number."
+    }
+  ]
+}
