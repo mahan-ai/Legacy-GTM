@@ -134,6 +134,11 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `cutover.py` | — | The WP15 go checklist as a real, read-only tool. Live-evaluated items, channel-tagged (`'email'`, `'linkedin'` or `'both'`): the ten original email/both items plus two LinkedIn items (planner LinkedIn block, LinkedIn go), no `--apply` anywhere. `--channel email\|linkedin\|all` (default `all`) filters which rows run; `report['go_by_channel']` reports `{'email': ..., 'linkedin': ...}` separately. The routing row's go condition is the Live email rows (`judge_routing`); zero Live rows blocks the email go on Luka. `--strict` (exit 1 while go is false), `--min-mailboxes`, `--webhook-id`, `--label`, `--selftest` |
 | `enrollment_repair.py` | — | Closes false `Active` state a failed push leaves behind. `--cohort PATH`, `--failed-run PATH`, `--since`, `--apply` (nothing in the codebase calls this for it; standing instruction is dry only), `--selftest` |
 | `events.py` | — | Webhook event ingress; Instantly and Smartlead POST here. LinkedIn activity reaches Attio through the engine's own mirror, never here. `--report`, `--replay FILE`, `--label`, `--selftest` |
+| `reply_agent.py` | — | Fast reply (2026-10-08): one Slack thread per lead + the OpenRouter reply agent + hybrid auto-send/draft through Smartlead `reply-email-thread`. Runs in its own Lambda (`deploy/reply_handler.py`). `--selftest` (fakes only). See "Fast reply (2026-10-08)" below |
+| `cal.py` | — | Fast reply's Cal.com side (2026-10-08): per-lane calendars from `assets.json` `calendars`, the code-written availability block (`format=range` slots merged per day, 3 days, nothing inside 20 h), and bookings (`POST /v2/bookings`, accepted only on `data.status == "accepted"`). Public API, no key. `--selftest` |
+| `referrals.py` | — | Referral follow-up (2026-10-08): who a "left the company / talk to X" reply points to, title -> level, the rewrite prompt, the referral campaigns (`dev-referral/Ln`, `referral/Leasing/Ln`). CLI `campaigns`, `falsify`, `backfill` (dry unless `--apply`). Runs only for `REFERRAL_LANES` (default `sales`). `--selftest` |
+| `dev_relay.py` | — | DEV TOOLING ONLY: polls the dev Smartlead campaigns' message history and POSTs each new REPLY to the dev ingress as an EMAIL_REPLY (Smartlead never delivers dev-campaign events to campaign-level webhooks). `--once`, `--lookback-minutes`, `--state`, `--selftest`. See "Fast reply" below |
+| `dev_fixtures.py` | — | `DEV_FIXTURES=1` only: people/company/enrollment from `fixtures/dev_reply_leads.json` (base-address match, `+tag` ignored), every Attio write recorded, never sent. No key, no network |
 | `jev.py` | — | Reply triage: `classify_reply(text)` asks Jev (TypeSafe AI, `POST https://api.typesafe.ai/v1/systemone`) one choice question, `reply_type`, over a reply's text. Returns `{type, confidence, probabilities, model}` or None on any failure, never raises, never logs the key or the text. Installed as `events.REPLY_CLASSIFIER` by the Lambda. `--selftest` (fake opener), `--classify TEXT` (one live call) |
 | `deliverability.py` | — | The weekly READ-ONLY deliverability collector: DNS + blocklists per domain, Smartlead warm-up + InboxKit bounces per mailbox, Smartlead campaign analytics + settings. Writes `runs/<date>-<label>.json` (ledger + `snapshot`) and a `.md` of data tables. See "The weekly deliverability collector" below |
 | `fleet.py` | — | Smartlead mailbox pool management. Subcommands `connect --csv PATH [--apply]`, `warm [--apply]`, `bcc [--apply]`, `limits [--apply]`, `report`, `oauth-status` (report/oauth-status always read-only) |
@@ -158,7 +163,8 @@ or the pytest-collectable ones with `pytest tools/ingest -q`):
 
 Plus the CLIs whose own fixture suites live behind `--selftest` rather than a
 sibling `test_*.py` file: `campaign_reconcile`, `instantly_setup`, `events`,
-`sweep_completed`, `enrollment_repair`, `cutover` and `jev`.
+`sweep_completed`, `enrollment_repair`, `cutover`, `jev`, `reply_agent`,
+`referrals`, `cal` and `dev_relay`.
 
 No counts here on purpose: a count written into this file goes stale the
 next time the suite changes, and stale counts in this file have misled
@@ -2610,6 +2616,453 @@ Not fixed here (fill.py is not in this work package's file list); flagged
 for whoever owns fill.py next. `screen.py`'s own enrollment index already
 excludes it correctly — it queries only `outcome in ("Active", "Paused")`,
 so a `Never sent` row is never fetched into that blocking index at all.
+
+## Fast reply (2026-10-08)
+
+Luka's ask: every lead conversation lives in one Slack thread, and a lead
+gets an answer within 5 minutes. Design: `context/flowcharts.html` tab 11;
+decision: `context/process/decisions.md` 2026-10-08. **Deployed to DEV
+only.** Prod is unchanged until `REPLY_AGENT_FUNCTION` is set on `gtm-ingest`.
+
+**Flow.** Webhook → `events.apply_event` → (Jev) → `events.REPLY_HANDOFF`
+(installed by `lambda_handler.py` when `REPLY_AGENT_FUNCTION` is set: an
+async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
+- Every `reply_received` from a resolved person is handed off, with ids,
+  Smartlead ids (`stats_id`, `reply_message.message_id`, `sl_email_lead_id`,
+  `app_url`), the reply, Jev's answer, `is_positive` (the SAME rule as
+  today's alert, `_is_engagement`), `is_auto_reply`, and `needs_reply` =
+  positive OR a Jev `question` (top answer `question`, or its probability
+  >= 0.5; never an auto-reply; Luka 2026-10-08). Questions change nothing
+  else in ingest (no Attio task, no DM, no company write). The result carries
+  `reply_handoff: true/false` (absent when the hook is not installed).
+- Hook installed: `_engage` posts no Slack DM for replies (the agent owns
+  Slack); the Attio task and the Engaged freeze still happen. A failed
+  hand-off (hook raised or answered False) falls back to the DM.
+- Agent: no thread + `needs_reply` → opens the thread (parent = today's
+  alert via `events.slack_alert_blocks`, header "Positive email reply" or
+  "Question from a lead", + a "Fast reply: <status>" footer it keeps
+  updated); no thread + neither → quiet; thread exists → posts
+  "*Name replied:*" + quote; auto-replies stop there. An empty reply (no
+  visible text, no attachment; Naresha Wallace, 2026-10-08) is an
+  auto-reply: ingest hands it off with `is_positive`/`needs_reply` false and
+  no Attio task (flag `events:empty_reply`; the old fail-open alert stays
+  only when the hook is not installed), and the agent posts nothing, calls
+  no model, writes no category, and logs one sheet row (Type "empty
+  reply", How "no reply needed"). Then one OpenRouter
+  call (structured output, `reasoning.effort high`, 150 s) with the static
+  pack `context/reply-agent/` (nairon, luka, strategy, voice, the lane's
+  playbook, assets) + the CRM record + the whole Smartlead thread (sorted
+  by time; queued SENT items have `time: null` and sort last).
+- Auto-send only when ALL hold: the reply that triggered this turn is
+  positive (a question, or any non-positive reply in a thread, is
+  draft-only: gate reason `question: needs your call`), intent
+  `yes`/`later`, model `auto_send_ok`,
+  the lane's next step is configured (its calendar link, or for a sales
+  lead who wants the video, `tour_video_url`), fewer
+  than `REPLY_MAX_AUTO_SENDS` auto-sends in the thread, `REPLY_AUTOSEND=on`,
+  and `text_guards` pass (no dash, no placeholder, no link that is not an
+  asset, the asset link present for `yes`, ≤1,600 chars), nothing of ours
+  still queued, and no reply of ours after theirs. Otherwise a draft with
+  Send (`fastreply_send`, value = draft id, confirm dialog) + Open in
+  Smartlead, headed "📝 Draft, needs your OK · <intent> · <the model's
+  reason>" (the gate list goes only to the sheet's Notes). Any failure
+  posts "Couldn't draft: reason" in the thread.
+- **One open draft per thread** (Luka 2026-10-08, after Sam's thread kept
+  a stale draft live next to a sent one). The thread state holds
+  `open_drafts` and `last_draft_at`. A new draft, an auto-send or a
+  Send-button send supersedes every older open draft: its Slack message
+  is deleted with `chat.delete` (Luka: "if there are two emails from the
+  lead (rare) then delete your draft above"; the bot's own message,
+  `chat:write` covers it), the record is kept with status `superseded`
+  and `deleted: true`, and its sheet row gets column J only ("replaced by
+  newer draft" / "replaced by newer reply"). If the delete is refused, the
+  message is greyed out instead: buttons gone, header "↓ Replaced by a
+  newer draft" (or "↓ Replaced: a newer reply was sent"), text kept. A
+  Send click on a superseded draft, on one not in `open_drafts`, or on one
+  created before the thread's last send or newest draft sends nothing and
+  posts nothing; a still-visible one is updated to "Already replaced — use
+  the newest draft" (no ephemeral messages: the bot has no scope for
+  them). The last check covers drafts made before this rule existed.
+- Calendar (Luka 2026-10-08, `cal.py`). Every lane's next step is a call
+  on its own Cal.com event (`context/reply-agent/assets.json` ->
+  `calendars`): sales = team `nairon-ai` / `nairon-demo-call`; podcast,
+  mentorship, content = Luka's own `luka-eric-vuqogn` / `podcast-guest-call`,
+  `mentor-call`, `content-advice-call`. **The model writes only 1-3
+  opening lines** (no sign-off, no times, no links except the sales tour
+  video) and sets `offer_times`; code then appends the availability block
+  and "Best,\nLuka":
+
+      Would any of these times work for you?
+      Fri Oct 9, 8:30-10am ET
+      Mon Oct 12, 8:30-10am or 11:30am-3pm ET
+
+      If not, grab any time here: <the lane's link>
+
+      Or if you'd rather send me your calendar link, I'm happy to book whenever works best for you.
+
+  Source: `GET https://api.cal.com/v2/slots?{teamSlug|username}&
+  eventTypeSlug&start&end&timeZone=America/New_York&format=range`, header
+  `cal-api-version: 2024-09-04`, no key. Ranges that touch are merged; next
+  10 days, nothing sooner than now + 20 h, up to 3 days, up to 2 ranges a
+  day. A failed or empty fetch logs `kind=calendar` and the block becomes
+  the link + the hospitable line; it never fails the reply. What we offered
+  is kept on the thread state (`offered`). Guards: a clock time in the
+  model's own lines drafts ("a time in the model's own lines").
+- Booking (`REPLY_AUTOBOOK`, dev `on`, prod default `off`). The model also
+  returns `booking.kind` for their latest reply. With autobook on and a
+  calendar for the lane:
+  - `offered_range_time` / `new_time_with_tz`: code re-checks the time is
+    free, then `POST https://api.cal.com/v2/bookings` (header
+    `cal-api-version: 2024-08-13`, no auth; `username` for Luka's events,
+    `teamSlug` for the team one; attendee in their zone). Success is a 2xx
+    AND `data.status == "accepted"`, then "📅 Booked …" in the thread, the
+    uid kept on the thread, and the confirmation ("Booked, the invite is on
+    its way for Mon Oct 12, 9am ET") auto-sends. Not free, or not accepted
+    (409, pending): fresh times, auto-sent ("That time just got taken").
+    A transport error: a draft and a warning, never a confirmation.
+  - `offered_day_no_time`: asks which time, with that day's ranges.
+  - `new_time_no_tz`: a draft with a **Book it** button (`fastreply_book`,
+    read as ET); the click books first and sends only when accepted.
+  - `their_calendar_link`, `cancel_or_reschedule`: a draft for Luka.
+  Autobook off: any named time drafts "booking a time needs Luka".
+  `/v2/slots` can show a just-booked slot for about a minute, so the
+  booking POST's own answer decides. `cal.Cal.cancel(uid)` exists for ops
+  and tests only.
+- The reply sheet (Luka 2026-10-08, "a simple google sheet with all the
+  replies and responses from us"): spreadsheet
+  `1lmqrTyC8lY5zuK_Le3rF7MsioZdEZ6jtYEtHe_fH8fU`, tab `REPLY_SHEET_TAB`
+  ("Replies" = prod, "Dev tests" = dev), columns A-O: Date (ET) · Lead ·
+  Company · Email · Campaign · Lane · Their reply (quotes cut, ≤600) · Type
+  (model intent, else Jev: out of office / left company / bounce / not
+  interested / referral / other) · Our response ("DRAFT: " prefix for a
+  draft) · How (auto (scheduled) / draft waiting / no reply needed / failed:
+  …) · Sent at (ET) · Minutes to reply · Slack thread
+  (`https://naironai.slack.com/archives/<channel>/p<ts without the dot>`) ·
+  Status · Notes (follow-up date, gate reasons). One row per reply the agent
+  receives, quiet and auto-replies included, never a duplicate:
+  `values.append` on `'<tab>'!A:O`, RAW, INSERT_ROWS, Status sent as null
+  (skipped). **Column N, Status, is Luka's dropdown: nothing here ever
+  writes it.** The row number (from `updates.updatedRange`) is stored on the
+  draft, and a Send-button send updates only `I<row>:L<row>` (sent text,
+  "sent by <user> via Slack", sent at, minutes). Auth: stdlib OAuth refresh
+  as crm@naironai.com (`grant_type=refresh_token` at
+  `https://oauth2.googleapis.com/token`), the access token cached per warm
+  Lambda until a minute before expiry. Off unless `REPLY_SHEET_ID`,
+  `REPLY_SHEET_TAB` and the three `GSHEETS_*` values are set. A failure
+  logs `kind=sheet_failed` (`invalid_grant` = Luka must re-consent the
+  crm@ token) and never blocks a reply.
+- Timing (Luka 2026-10-08, "we need to wait minimum 3 mins"): an auto-send
+  carries `scheduled_time = max(their reply + REPLY_SEND_DELAY_SECONDS
+  (180), now + 30 s)` and is posted as "Scheduled · goes out ~<time> (N min
+  after their reply)". Smartlead's queue adds ~0-90 s, so it lands 3-4.5
+  min after their reply. A second reply inside that window drafts, because
+  our first answer is still queued (SENT with `time: null`). The Send
+  button sends now (no `scheduled_time`).
+- Send: Slack → `tools/web-uploader/api/slack-action.ts` (signature checked
+  with `SLACK_SIGNING_SECRET`, 5-minute window) → async invoke
+  `{kind: "slack_action"}` → `handle_action`: draft `pending→sending→sent`
+  (a double tap is a no-op), send now, draft message updated to "Sent by
+  <user> at <time>", the sent text posted in the thread.
+
+**Smartlead lead categories (Luka 2026-10-08: an out-of-office is not a
+reply; he wants unique POSITIVE replies).** Smartlead's raw reply count
+cannot change, but its interested/positive filters read lead categories,
+which nobody set. With `SMARTLEAD_CATEGORY_WRITES=on` the agent sets one
+after every reply it receives (quiet ones included):
+- From the model's intent when it ran, else Jev (confidence >= 0.6):
+  yes/later → 1 Interested; a time they named that we did not book (draft,
+  Book it pending, slot taken) → 1; **2 Meeting Request only when Cal.com
+  accepted a booking** (the same moment Attio reads "Meeting booked"), and
+  a successful Book it click upgrades the lead to 2; question/objection → 5 Information Request (an objection Jev
+  reads as not interested → 3); Jev only: out of office → 6, left company /
+  wrong person / referral → 7, not interested / unsubscribe → 3, bounce → 9.
+  **4 (Do Not Contact) is never written by code** (`set_category` refuses it).
+- Read first (`GET /leads/?email=` → `lead_campaign_data[].lead_category_id`),
+  write only when it is empty or the one we wrote last
+  (`reply-categories/<email>.json` under the state prefix): a category a
+  human set stands. Ours never downgrades: a later auto-reply (6, 7, 9)
+  keeps a person's reading (1, 2, 3, 5), and a plain yes keeps Meeting
+  Request. Write: `POST /campaigns/{cid}/leads/{lead_id}/category`
+  `{"category_id": N, "pause_lead": false}` → `{"ok": true}` (falsified by
+  hand on dev lead lukaeric+t6, 2026-10-08: read back 7). A failure logs
+  `kind=category_failed` and never blocks the reply.
+- Smartlead echoes a category change as `LEAD_CATEGORY_UPDATED` (webhook
+  855794 subscribes it; none had arrived ~5 min after the hand-test).
+  While `REPLY_HANDOFF` is installed, `events.apply_event` records an
+  Interested / Meeting Request / Not Interested echo quietly: status values
+  written, no Attio task, no Slack alert, no company write, flag
+  `events:category_quiet`. Without the hook it behaves as before.
+- The first 8 prod replies (Replies tab, Oct 6-7): `python3 -m
+  tools.ingest.reply_agent backfill-categories` (dry: one GET each, prints
+  now → target) / `--apply` (one async invoke of `gtm-reply-agent` per lead,
+  kind `category`, same empty-or-ours rule). Greg, Clint → 1; Sharee,
+  Jonathan, April, Adriane → 7; Jody, Kathleen → 6. Dry run 2026-10-08: all
+  8 empty, all 8 would be written. NOT run.
+
+**Referral follow-up (Luka 2026-10-08).** A reply saying "X left, contact
+Y" or "talk to my colleague Y" (Jev left_company / out_of_office /
+referral, or another address at the lead's domain) gets one extraction
+call. Only when the original campaign's lane is in `REFERRAL_LANES`
+(default `sales`; Luka: podcast, mentorship and content are personal asks)
+does it go on: Exa for Y's title (dev: the fixture's title) → level
+(`enrich.target_level`), one rewrite of X's original email for Y, and a
+card in Slack with
+Approve & queue / Skip (or Queue as L1..L4 when no title was found).
+Approve adds Y to the level's referral campaign with `ref_subject`,
+`ref_body`, `ref_bump` (bump 4 days later), starts a DRAFTED campaign, and
+updates the reply's sheet Notes. The rewrite (Luka, 2026-10-08) opens
+"<Y first name>, <X first + last name> suggested I reach out to you" (plus
+"about <scope> at <company>" when the reply said), then the original's
+angle and ask. It never mentions an auto-reply, an out-of-office, a
+mailbox, or that X left / is "no longer with" the company. X's full name
+is the CRM name unless it is one word or ends in an initial, then
+Smartlead's first + last. Checked in code (`referrals.rewrite_text_problems`
+plus the reply guards: no dash, no time, only the original's links); a
+failing rewrite is retried once with the problems fed back, and if it still
+fails the card shows them and offers Skip only. Any other lane: the sheet row's Notes say
+"Referral not pursued (personal lane): Y <email>", with no Exa call, no
+rewrite and no card. Role mailboxes, a delegate while X is away, and Y
+already in Smartlead get no card. State: `referrals/<email>.json`; a
+second card for the same Y is never posted. `referrals backfill` now
+defaults to PMC (Sharee) only: TAM and Stellar came from podcast and
+content campaigns.
+
+**Slack Block Kit (prod PMC card, 2026-10-08).** The first prod referral
+card failed `invalid_blocks`: Exa found no title, so the card had four
+"Queue as Ln" buttons sharing one `action_id`, which Slack refuses. Level
+buttons are now `fastreply_ref_level_L1`..`_L4` (the Vercel route accepts
+them). Every post and update goes through `validate_blocks` (Block Kit
+limits, unique action_ids with a `__n` suffix, no empty text), and a post
+that still gets `invalid_blocks` falls back to one section with the same
+buttons, then to text only, so a card is never lost. A card that cannot be
+posted at all saves nothing, so the referral is not marked done.
+
+**Replay a past reply as a draft** (Luka, 2026-10-08, Greg Paielli):
+`python3 -m tools.ingest.reply_agent replay --lead EMAIL --campaign ID
+--draft-only [--apply]`. Dry prints the latest REPLY it found; `--apply`
+invokes `gtm-reply-agent` (kind `reply`) with the event rebuilt from
+Smartlead plus `force_draft` and `replay`: the thread opens in Slack with
+a draft headed by gate reason "replay: draft only", nothing auto-sends or
+auto-books, and no sheet row is added (the old reply already has one). The
+event has no Attio ids, so the agent works from the Smartlead thread alone.
+
+**Smartlead contract (verified live 2026-10-08 by the orchestrator).**
+`GET /campaigns/{cid}/leads/{lead_id}/message-history` → `history[]`, NOT
+chronological; REPLY items carry the SAME `stats_id` as the SENT they answer,
+`from` is the lead's base address (key on the webhook's lead email, never
+`from`). `POST /campaigns/{cid}/reply-email-thread` `{email_stats_id,
+email_body (html), reply_message_id, reply_email_time, reply_email_body,
+add_signature: false, scheduled_time?}` → 200 with a bare string body
+("Email added to the queue, will be sent at …"), not JSON. Delivered in the
+same Gmail thread with Smartlead appending the quote; queue lag ~0-90 s on
+top of `scheduled_time`. Google
+senders are detected in ~45 s; Microsoft senders poll every 30-60 min.
+
+**State (S3, `INGEST_BUCKET`, prefix `REPLY_STATE_PREFIX`).**
+`reply-threads/<quoted email>.json` (channel, thread_ts, auto/manual send
+counts, processed message ids, parent blocks), `reply-drafts/<id>.json`. A
+reply's message id is claimed before any work: a duplicate is a no-op. The
+role needs `s3:ListBucket` on the prefix so a missing key is 404, not 403
+(a 403 raises; it must never read as "no thread", which would reset the
+cap). The reply-agent Lambda runs with async retries 0 (at most once).
+
+**Env.** Reply agent: `INGEST_BUCKET`, `REPLY_STATE_PREFIX`,
+`SLACK_BOT_TOKEN`, `SLACK_ALERTS_CHANNEL`, `SMARTLEAD_API_KEY`,
+`OPENROUTER_API_KEY`, `REPLY_AGENT_MODEL` (default
+`anthropic/claude-opus-5.5`), `REPLY_AUTOSEND` (`on`/`off`, default off),
+`REPLY_SEND_DELAY_SECONDS` (180; 0 = no `scheduled_time`), `REPLY_MAX_AUTO_SENDS` (2),
+`REPLY_ASSETS_JSON` (overrides `context/reply-agent/assets.json`),
+`REPLY_CONTEXT_DIR` (optional), `DEV_FIXTURES`, `REPLY_SHEET_ID`,
+`REPLY_SHEET_TAB`, `GSHEETS_CLIENT_ID`, `GSHEETS_CLIENT_SECRET`,
+`GSHEETS_REFRESH_TOKEN` (deploy-dev.sh reads the last three from
+`~/.config/gsheets-oauth.json` and `~/.config/gcp/crm-bot-token.json`),
+`REPLY_AUTOBOOK` (`on`/`off`, default off), `SMARTLEAD_CATEGORY_WRITES`
+(`on`/`off`, default off), `REFERRAL_CAMPAIGNS_JSON` (`{"L1": id, ...}`;
+empty = referrals off), `REFERRAL_LANES` (default `sales`),
+`REFERRAL_FIELD_FORMAT` (`html`), `REFERRAL_ATTIO_WRITES` (default off),
+`EXA_API_KEY` (title lookup for a referred person). Ingest
+Lambda: `REPLY_AGENT_FUNCTION`, `WEBHOOK_SEEN_PREFIX` (default
+`webhook-seen/`), `DEV_FIXTURES`. Vercel: `REPLY_AGENT_FUNCTION`,
+`SLACK_SIGNING_SECRET`.
+
+**Dev vs prod.**
+
+| | Dev (deployed) | Prod (not deployed) |
+|---|---|---|
+| Lambdas | `gtm-ingest-dev`, `gtm-reply-agent-dev`, role `gtm-dev-role` | `gtm-ingest` + `gtm-reply-agent` (role `gtm-reply-agent-role`), prepared in `deploy.sh`, not deployed |
+| Ingress | `https://gtm-ingest-dev.vercel.app/api/webhook?source=smartlead&k=<WEBHOOK_SECRET_DEV>` | unchanged |
+| CRM | `DEV_FIXTURES=1`: `fixtures/dev_reply_leads.json`, no Attio key shipped | Attio, read-only in the agent |
+| Slack | the bot's DM with Luka `D0C49NXN9UL` (#test C09TG5V2GKV is archived) | `#alerts` (`SLACK_ALERTS_CHANNEL` from .env) |
+| Auto-send | `on`, 180 s delay, the real per-lane calendars, placeholder tour video | `on` (switch `REPLY_AUTOSEND`); the tour video needs a real value |
+| Booking | `REPLY_AUTOBOOK=on`: real bookings on Luka's Cal.com for test leads | `off` until Luka says |
+| Categories | `SMARTLEAD_CATEGORY_WRITES=on` (dev campaigns only) | `on` |
+| Referrals | `REFERRAL_LANES=sales`, dev-referral/L1..L4 (4103561/5/6/7) | `sales`; off until `REFERRAL_CAMPAIGNS_JSON` is in .env |
+| S3 | `dev/` prefix of the prod bucket | `prod/reply-threads/`, `prod/reply-drafts/`, `prod/referrals/`, `prod/reply-categories/` (webhook-seen stays at the root) |
+| Reply sheet | tab "Dev tests" | tab "Replies" (Luka backfilled Oct 6-7 there by hand) |
+
+`deploy/deploy-dev.sh` (idempotent; `--no-vercel`, `--no-smoke`,
+`--rotate-web-key`) builds one zip (ingest package without `runs/` and
+`fleet_credentials.csv`, both handlers, `reply_context/` from
+`context/reply-agent/`), creates/updates both Lambdas, the IAM user
+`gtm-web-dev` (invoke on the two dev functions only; the dev Vercel
+project's AWS identity), the dev Vercel env, deploys `tools/web-uploader`
+from a temp copy (the prod `.vercel/` link is never read), and runs one
+smoke: a synthetic EMAIL_REPLY for the fixture's "DEV SMOKE TEST" lead with
+fake Smartlead ids, which must open a labelled thread and post the
+Smartlead failure. Prod: see "Fast reply — prod rollout" below.
+
+**Dev replies come through a relay, not a webhook.** Smartlead delivers
+every campaign's events to the user-level prod webhook (855794) and never
+to a campaign-level one while a user-level one exists (verified with `GET
+/campaigns/{id}/webhooks/summary`, 2026-10-08; campaign-level dev webhooks
+901977/901978/901980 never fired). Prod stops the dev test leads as
+`events:unknown_person`, which is correct. So for dev, run:
+
+```bash
+set -a && . ./.env && set +a
+python3 -m tools.ingest.dev_relay                         # every 45 s until Ctrl-C
+python3 -m tools.ingest.dev_relay --once --lookback-minutes 20
+```
+
+It lists the leads of the dev campaigns (default 4102456 4102459 4102460),
+reads each lead's message history, and POSTs every REPLY newer than
+start - `--lookback-minutes` (default 30) to
+`https://gtm-ingest-dev.vercel.app/api/webhook` in Smartlead's EMAIL_REPLY
+shape (`to_email`/`sl_lead_email` = the lead's Smartlead address,
+`reply_message`, `sent_message` of the SENT it answers, `stats_id`,
+`sl_email_lead_id`, ...). `event_id` (also X-Request-Id) is a uuid5 of
+campaign:lead:message_id, so a re-relay is dropped by the ingest seen-store,
+and the agent skips any message id its thread state already processed.
+Relayed keys live in `./.dev_relay_state.json` (gitignored; `--state` to
+move it), marked only on a 2xx. It refuses any ingress that is not
+`gtm-ingest-dev`, and prints only lead id, campaign and HTTP status.
+It is gentle on Smartlead's rate limit (a 429 storm, 2026-10-08): campaign
+names cached 10 minutes, a quiet COMPLETED lead's history is not re-read,
+and a 429 ends the pass and waits (`Retry-After` when sent, else 30, 60,
+120 s).
+
+**Test.** `python3 -m tools.ingest.dev_relay --selftest` (fakes, plus the
+payload pushed through the real `events.handle` hand-off) and
+`python3 -m tools.ingest.reply_agent --selftest` (Slack, Smartlead,
+OpenRouter and S3 faked: thread open + auto-send, question → draft,
+follow-up in thread, auto-reply, quiet, duplicate, cap, kill switch,
+missing asset, guards, model failure, Send, double Send, a question opening
+a thread as a draft, a question in a thread, the 3-minute schedule, a
+second reply inside the window, the availability block and per-lane
+calendars, calendar down, a time in the model's lines, booking (accepted,
+not free, 409, pending, transport error, a day without a time, another
+zone, Book it and a refused Book it, their calendar link, reschedule),
+referrals (personal lanes noted only), Smartlead categories, the reply
+sheet: row shape, Status never
+written, Send updating only I-L, token caching, invalid_grant and a sheet
+outage never blocking a reply, one open draft per thread: delete on a new
+draft and on a send, the grey-out fallback, clicks on a stale draft
+sending nothing) and `python3 -m
+tools.ingest.events --selftest` ("fast reply hand-off" block, including a
+category echo recorded quietly), `python3 -m tools.ingest.cal --selftest`
+and `python3 -m tools.ingest.referrals --selftest`. Live: add a
+lead to a `dev-fastreply/<lane>/...` campaign with a `+tag` test address
+(the fixture matches the base address; each `+tag` gets its own thread).
+
+### Fast reply — prod rollout (prepared 2026-10-08, NOT run)
+
+Everything is in `deploy/deploy.sh`, one command, plus three inert steps
+that go first. `deploy.sh` is the switch: until it runs, prod behaves
+exactly as today. Verified by running `deploy.sh` against a stubbed `aws`
+CLI (no AWS call): it creates `gtm-reply-agent-role` and `gtm-reply-agent`
+BEFORE it points `gtm-ingest` at the agent, and the three variants below
+produce exactly the env described.
+
+**What `deploy.sh` does now** (switches read from the shell or `.env`):
+- `FAST_REPLY` (default `on`): creates/updates role `gtm-reply-agent-role`
+  (logs + S3 get/put on `prod/reply-threads/*`, `prod/reply-drafts/*`,
+  `prod/referrals/*` and `prod/reply-categories/*`, ListBucket on those
+  prefixes only, nothing else) and function
+  `gtm-reply-agent` (python3.12, `reply_handler.handler`, 300 s, 512 MB,
+  async retries 0, same zip + `reply_handler.py` + `reply_context/`). Its
+  env: `ATTIO_API_KEY`, `SMARTLEAD_API_KEY`, `OPENROUTER_API_KEY`,
+  `SLACK_BOT_TOKEN`, `SLACK_ALERTS_CHANNEL` (#alerts, from .env),
+  `INGEST_BUCKET`, `REPLY_STATE_PREFIX=prod/`, `REPLY_AUTOSEND` (default
+  on), `REPLY_SEND_DELAY_SECONDS=180`, `REPLY_MAX_AUTO_SENDS=2`,
+  `REPLY_AGENT_MODEL=anthropic/claude-opus-5.5`, `REPLY_SHEET_ID`,
+  `REPLY_SHEET_TAB=Replies`, `REPLY_AUTOBOOK` (default off),
+  `SMARTLEAD_CATEGORY_WRITES` (default on), `REFERRAL_LANES` (default
+  `sales`), `REFERRAL_CAMPAIGNS_JSON`, `REFERRAL_ATTIO_WRITES` (default
+  off), `EXA_API_KEY`, and the crm@ Google OAuth values read from
+  `~/.config/gsheets-oauth.json` + `~/.config/gcp/crm-bot-token.json`. No
+  `DEV_FIXTURES` (asserted). Then `gtm-ingest`'s env gains
+  `REPLY_AGENT_FUNCTION=gtm-reply-agent`, and `gtm-ingest-role` may invoke
+  `gtm-reply-agent` (that permission is added on every run; it does
+  nothing without the env var).
+- `REPLY_STATE_PREFIX` is `prod/`, not "": it mirrors dev's `dev/`, keeps
+  every fast-reply key under one prefix the agent's role is scoped to, and
+  gives a later lifecycle rule one target.
+- Why a switch and not a hand edit: `deploy.sh` replaces gtm-ingest's
+  whole environment on every run, so a hand-removed `REPLY_AGENT_FUNCTION`
+  would quietly come back on the next deploy.
+
+**Steps, in order** (Luka; nothing here has been run):
+
+1. `.env`: add `SLACK_SIGNING_SECRET` (api.slack.com/apps → the
+   nairon_ai_agent app → Basic Information → Signing Secret). Check the
+   two `~/.config` Google files exist. Run the dry checks:
+   `python3 -m tools.ingest.reply_agent --selftest` and
+   `python3 -m tools.ingest.events --selftest`.
+2. IAM, the prod Vercel user may invoke the agent (its existing
+   `invoke-ingest-only` policy is untouched):
+   ```bash
+   aws iam put-user-policy --user-name gtm-web --policy-name invoke-reply-agent-only \
+     --policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"lambda:InvokeFunction","Resource":"arn:aws:lambda:us-east-1:751127636682:function:gtm-reply-agent"}]}'
+   ```
+3. Vercel prod (project `gtm-ingest`, linked in `tools/web-uploader/.vercel`),
+   two env vars and a deploy that ships `api/slack-action.ts`:
+   ```bash
+   cd tools/web-uploader
+   printf '%s' gtm-reply-agent | vercel env add REPLY_AGENT_FUNCTION production --force --yes
+   (set -a && . ../../.env && set +a && printf '%s' "$SLACK_SIGNING_SECRET" \
+     | vercel env add SLACK_SIGNING_SECRET production --sensitive --force --yes)
+   vercel deploy --prod --yes
+   ```
+4. Slack app, by hand: Interactivity & Shortcuts → On → Request URL
+   `https://gtm-ingest.vercel.app/api/slack-action` → Save. One URL per
+   app: dev drafts' Send buttons then reach the prod route, where an
+   unknown (dev) draft id is a no-op.
+5. The switch: `./tools/ingest/deploy/deploy.sh`. From here, positive and
+   question replies open threads in #alerts, clear yeses auto-send 3 min
+   after the reply, every reply lands in the "Replies" tab.
+
+**Post-deploy check** (no synthetic reply in prod: there is no
+fixture-free fake lead, and a fake one would post to #alerts and write
+the Replies tab):
+```bash
+aws lambda get-function-configuration --function-name gtm-ingest \
+  --query 'Environment.Variables.REPLY_AGENT_FUNCTION'          # "gtm-reply-agent"
+aws lambda get-function-configuration --function-name gtm-reply-agent --query \
+  'Environment.Variables.{channel:SLACK_ALERTS_CHANNEL,prefix:REPLY_STATE_PREFIX,autosend:REPLY_AUTOSEND,delay:REPLY_SEND_DELAY_SECONDS,tab:REPLY_SHEET_TAB,fixtures:DEV_FIXTURES}'
+aws lambda get-function-event-invoke-config --function-name gtm-reply-agent   # MaximumRetryAttempts 0
+python3 -m tools.ingest.reply_agent --selftest
+aws logs tail /aws/lambda/gtm-reply-agent --follow --format short | grep fastreply
+```
+Then watch the first real reply: a `fastreply {"kind": "reply", ...}` log
+line, the thread in #alerts, the row in the Replies tab (Status blank).
+These queries print only non-secret values; never dump the whole env.
+
+**Rollback, one line:** `FAST_REPLY=off ./tools/ingest/deploy/deploy.sh`.
+gtm-ingest loses `REPLY_AGENT_FUNCTION`, so positive replies alert in
+#alerts exactly as before (the agent stays deployed, idle). Put
+`FAST_REPLY=off` in `.env` to keep it off across later deploys. Softer:
+`REPLY_AUTOSEND=off ./tools/ingest/deploy/deploy.sh` keeps the threads
+and drafts but sends nothing on its own.
+
+**Left for Luka:** the signing secret (step 1), the Slack URL (step 4),
+the go; the tour video URL in `context/reply-agent/assets.json` (empty, so
+a sales lead who asks for the video gets a draft until it is set); whether
+prod books on its own (`REPLY_AUTOBOOK=on` in .env; default off); after
+the go, the categories backfill for the first 8 replies (`python3 -m
+tools.ingest.reply_agent backfill-categories --apply`). Not changed by this rollout, but worth
+doing: the prod zip still ships `tools/ingest/runs/` and
+`fleet_credentials.csv` (mailbox passwords), which nothing at runtime
+reads; `deploy-dev.sh` already leaves both out.
 
 ## docs/
 

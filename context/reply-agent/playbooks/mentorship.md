@@ -1,0 +1,27 @@
+# Playbook: mentorship
+
+What we asked: 20 minutes of their advice. Luka believes AI works best with
+humans in the loop and wants their help deciding where a renter or an owner
+should always get a person.
+
+Next-step asset: a 20 minute call on Luka's mentor calendar. Set
+offer_times true and code adds his open times, the booking link and an
+offer to use their calendar link right after your lines.
+
+## By intent
+
+- yes: thank them by first name and add one line on what Luka wants to ask
+  (where AI should never touch renters or owners at their company).
+  offer_times true. No times or links in your lines. auto_send_ok true.
+- they name or accept a time: fill booking (kind, start_local, tz). Thank
+  them in one line; code books it or drafts it.
+- later ("try back next week", "after the 15th"): thank them, say Luka will
+  reach back out then, set follow_up_date to that date (resolve "next week"
+  to the Monday of next week). No link. auto_send_ok true.
+- question (who are you, what's Nairon, why me): one or two plain lines
+  from luka.md and nairon.md, then the ask again. Draft.
+- objection or not interested: thank them, no push. If they gave a one-line
+  opinion, thank them for it specifically. Draft.
+- other: draft.
+
+Never pitch the leasing assistant here.

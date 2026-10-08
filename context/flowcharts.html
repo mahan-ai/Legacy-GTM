@@ -324,6 +324,42 @@ const AI_DETAILS = {
       "<b>Deliberately not on the cheap tier.</b> Benchmarked against 8,386 already-classified companies: qwen3.7-flash 79%, qwen3-30b 64%, gemma-3-12b 33% — and all fail the <i>same</i> way, picking one value where two apply (<i>kw.com</i>: Franchise + Brokerage &rarr; Franchise). That's the multi-select capability silently reverting to single-select."
     ],
     cost: "<b>Measured, not estimated.</b> The one-time backfill of all 8,386 candidates cost <b>~$12</b> — 84 Sonnet 5 subagents, 20 minutes. Steady state is per <i>new company</i>, not per lead: 4 on the last 1,995-row file. Attio\u2019s own AI attributes would have burned 8,386 of your 10,000 monthly Pro credits for the same pass, with no evidence trail."
+  },
+
+  FR1: {
+    title: "Reply agent — Opus 5.5",
+    label: "ai opus 5 5 reply agent via openrouter api",
+    when: "Every human reply in a lead's thread, and every first positive reply. Never on auto-replies (out of office, left the company, bounce) — those are filtered one step earlier. <b>A separate process</b>: its own Lambda, called through the OpenRouter API — not Claude Code, no session, no human in the loop to start it.",
+    input: "<b>The context pack, all of it, every call.</b> Static and versioned in the repo: who Nairon is and the offer (only the Luka-confirmed promises) · who Luka is and how he writes · the GTM strategy and the four lanes · the playbook for this lane. Live, fetched per reply: the Attio person and company plus their research notes · <b>every email in the Smartlead thread so far</b>, ours and theirs.",
+    outLabel: "Output — intent (closed list) + the draft",
+    opts: ["yes","later","question","objection","other"],
+    rules: [
+      "<b>Model is a config value.</b> <code>anthropic/claude-opus-5.5</code> via OpenRouter, the same way <code>llm.py</code> already works — swapping models later is one env var, no code.",
+      "<b>Structured output:</b> one JSON object back — intent, can-auto-send, why, the reply text. Nothing free-form reaches Smartlead.",
+      "<b>Only yes and later can auto-send</b>, only when the reply was positive (a question-only reply always drafts), and only when that lane's next-step link is configured. Question, objection and other always become a draft with a Send button — Luka will retrain how to answer them once enough real replies exist.",
+      "<b>Playbooks:</b> podcast → booking link, 25 min zoom · mentorship → booking link, 20 min; <i>later</i> → \"talk then\" + an Attio task dated to their date · sales → the tour-booking video + offer to set up one listing · content → <b>open</b>, no fixed asset yet.",
+      "<b>Voice:</b> the human-copy rules — no em dashes, casual caps, 2–4 short lines, signed Luka. Promises nothing outside the confirmed offer list.",
+      "<b>Never invents</b> a time, a price or an integration. A reply that asks for one is a <i>question</i> → draft, not auto-send.",
+      "<b>The case it was built for:</b> Greg Paielli, podcast, \"Sure, sounds interesting.\" at 01:58 Dubai on 10-08. Under this flow he has the booking link by 02:03 and the whole exchange sits in one Slack thread."
+    ],
+    cost: "<b>Measured in dev, 10-08:</b> ~4.5k tokens in, 160–310 out, <b>$0.02 a reply</b>, 9–10 s. At 1–3 replies a day that is under $2 a month. Opus 5.5 at $4 in / $20 out per million tokens via OpenRouter; no prompt caching (calls are hours apart)."
+  },
+
+  RF1: {
+    title: "Referral rewrite — Opus 5.5",
+    label: "ai rewrite the email x got for y",
+    when: "Only when an auto-reply or a human reply names a replacement at the same company (\"for leasing items, please contact Alexandra Haughey\"). Out-of-office stand-ins and role inboxes (processing@, info@) are skipped before this runs.",
+    input: "The exact email(s) X received in that campaign · X's auto-reply · Y's name, title (one Exa lookup) and scope · the original campaign's lane and angle · the same context pack the reply agent uses (Nairon + offer, Luka's voice).",
+    outLabel: "Output — subject, body, bump",
+    opts: ["subject","body","bump (1–2 lines, ~4 days later)"],
+    rules: [
+      "<b>Same angle, same ask.</b> It rewrites what X got; it never invents a new pitch.",
+      "<b>Names X once, honestly.</b> An auto-reply pointing to Y is a pointer, not a personal recommendation, and the copy says so.",
+      "<b>Separate campaigns by level</b> (<code>referral/Leasing/L1…L4</code>, every lane together) so referral results never skew the original campaigns — Luka, 10-08.",
+      "<b>Nothing sends unapproved.</b> Luka taps Approve & queue on the Slack card.",
+      "Same text checks as fast reply: no dashes, no placeholders, only configured links."
+    ],
+    cost: "One extraction call + one rewrite call per qualifying referral — a few cents each. 4 of the first 8 real replies named a replacement."
   }
 };
 
@@ -380,13 +416,17 @@ id:"system", tab:"1 · Whole system",
   subgraph EXE["EXECUTION — built + live"]
     direction LR
     T10["<b>TAB 10</b><br/>event ingress<br/>Smartlead webhooks via the Vercel proxy ·<br/>LinkedIn via the engine's Attio mirror"]
+    T11["<b>TAB 11</b><br/>fast reply — one Slack thread per lead<br/>our answer in the thread within 5 min"]
+    T12["<b>TAB 12</b><br/>referrals — rewrite for the replacement,<br/>approve on a Slack card"]
     RC["Attio recomputes<br/>Last Touched -> Next Eligible +90d"]
   end
 
   SENDE --> T10
   SENDL --> T10
   T10 --> RC
-  RC --> SWEEP{{"<b>TAB 11</b><br/>sweep built (WP14) — daily-loop step 0"}}
+  T10 -->|"positive reply"| T11
+  T11 -->|"names a replacement"| T12
+  RC --> SWEEP{{"<b>TAB 13</b><br/>sweep built (WP14) — daily-loop step 0"}}
   SWEEP -->|"cooling off expired"| RETQ(["↺ re-enters the<br/>CAMPAIGN QUEUE"])
   HELD -.-> SWEEP
 
@@ -399,8 +439,10 @@ id:"system", tab:"1 · Whole system",
   click T6 call goTab(5) "open tab 6"
   click T7 call goTab(6) "open tab 7"
   click SEND call goTab(8) "open tab 9 — variables"
-  click T8 call goTab(9) "open tab 11"
-  click SWEEP call goTab(10) "open tab 11"
+  click T10 call goTab(9) "open tab 10"
+  click T11 call goTab(10) "open tab 11"
+  click T12 call goTab(11) "open tab 12"
+  click SWEEP call goTab(12) "open tab 13"
 
   style T2 fill:#8A919922,stroke:#8A9199,stroke-width:2px
   style T3 fill:#8A919922,stroke:#8A9199,stroke-width:2px
@@ -411,6 +453,8 @@ id:"system", tab:"1 · Whole system",
   style T8V fill:#8A919922,stroke:#8A9199,stroke-width:2px
   style T9V fill:#8A919922,stroke:#8A9199,stroke-width:2px
   style T10 fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style T11 fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style T12 fill:#8A919922,stroke:#8A9199,stroke-width:2px
   style SWEEP fill:#8A919922,stroke:#8A9199,stroke-width:2px
   style LANES fill:#B7791F22,stroke:#B7791F`
 },
@@ -616,7 +660,7 @@ id:"vip", tab:"8 · Dispatch · LinkedIn VIP nomination",
   M1 -.- NARROW["<b>why the mechanical step comes first</b><br/>the agent cannot read 27,000 people. Notion's campaign<br/>criteria cut that to a few hundred, and only then does<br/>judgement start. Set membership first, judgement second."]
 
   click SEGS call goTab(6) "open tab 7"
-  click EV call goTab(9) "open tab 11"
+  click EV call goTab(9) "open tab 10"
   style WHYROW fill:#B7791F22,stroke:#B7791F
   style WHYGATE fill:#B7791F22,stroke:#B7791F
   style NARROW fill:#B7791F22,stroke:#B7791F`
@@ -672,7 +716,7 @@ id:"events", tab:"10 · Event ingress",
   R --> E2["email_bounced<br/>-> email_verification = Invalid<br/><i>blocks email, not the person</i>"]
   R --> E3["reply_received<br/>-> last_replied + contact_status"]
   R --> E4["lead_interested<br/>-> create Deal + Attio task<br/><i>+ Slack DM when SLACK_WEBHOOK_URL is set</i>"]
-  R --> E5["campaign_completed<br/>-> derived by the daily sweep — tab 11<br/><i>Smartlead publishes no such event</i>"]
+  R --> E5["campaign_completed<br/>-> derived by the daily sweep — tab 13<br/><i>Smartlead publishes no such event</i>"]
   R --> E6["LinkedIn engine reply<br/>-> linkedin_activities row<br/><i>written by the engine's Attio mirror<br/>on Convex, not this proxy</i>"]
 
   E5 -.- FIX["Instantly-era gap: nothing was<br/>subscribed to this event, which is<br/>why 10,118 enrollments never closed.<br/>Smartlead has no equivalent event at all —<br/>closed by deriving it, not by subscribing."]
@@ -685,7 +729,66 @@ id:"events", tab:"10 · Event ingress",
   style FIX fill:#C0392B22,stroke:#C0392B`
 },
 {
-id:"sweep", tab:"11 · Queue refill",
+id:"fastreply", tab:"11 · Event ingress · fast reply",
+  ai:["FR1"],
+  src:`flowchart LR
+  IN(["a lead replies<br/>webhook → Vercel proxy → Lambda<br/><i>tab 10 · lands ~45 s after the reply</i>"]) --> JEV["Jev classifies the reply<br/><i>live since 10-07</i>"]
+  JEV --> TH{"does this lead already<br/>have a Slack thread?"}
+
+  TH -->|"no"| POS{"needs a reply?<br/>positive, or a question<br/>Jev ≥ 0.5"}
+  POS -->|"no — auto-reply,<br/>negative, other"| QUIET(["recorded in Attio<br/>no thread, no ping"])
+  POS -->|"yes"| OPEN["<b>open the thread</b><br/>parent message = the alert<br/>who · company · campaign ·<br/>our email · what they wrote"]
+  HAND["<b>hand off</b> — async Lambda<br/><b>gtm-reply-agent</b><br/><i>the webhook answers Smartlead in<br/>seconds; the agent runs on its own clock</i>"]
+
+  TH -->|"yes"| INTH["post their reply<br/>into that thread<br/><i>every reply, any class —<br/>the thread is the whole conversation</i>"]
+  INTH --> AR{"auto-reply?<br/>out of office · bounce"}
+  AR -->|"yes"| STOPA(["stays in the thread<br/>we don't answer it"])
+  AR -->|"no"| HAND
+  OPEN --> HAND
+  HAND --> FR1["AI · Opus 5.5 reply agent<br/>via OpenRouter API"]
+  CTX["<b>context pack</b> — every call<br/><i>static, versioned in the repo</i><br/>Nairon + the offer · Luka + his voice ·<br/>GTM strategy + lanes · this lane's playbook<br/><i>live, fetched per reply</i><br/>Attio person + company + research ·<br/>the whole Smartlead thread so far"] --> FR1
+
+  FR1 --> CLEAR{"<b>clear yes?</b><br/>intent yes or later ·<br/>reply was positive, not a question ·<br/>lane has its next-step link ·<br/>text passes the checks"}
+  CLEAR -->|"yes"| AUTO["<b>auto-send</b><br/>Smartlead reply-email-thread<br/>same mailbox · same email thread<br/>scheduled <b>their reply + 3 min</b><br/><i>lands 3–4.5 min after theirs</i>"]
+  CLEAR -->|"no — question, objection,<br/>pricing, off-script"| DRAFT["<b>draft</b> posted in the thread<br/>with a Send button"]
+  DRAFT --> TAP{"you tap<br/>Send"}
+  TAP --> SEND2["Slack → Vercel <code>/api/slack-action</code><br/>→ Lambda → Smartlead<br/>reply-email-thread"]
+
+  AUTO --> SENT(["<b>reply in the Slack thread</b><br/>'Scheduled · goes out ~02:03' + the full text"])
+  SEND2 --> SENT
+  SENT --> LOG(["Attio: logged on the person ·<br/>later → task dated to their date"])
+
+  OPEN -.- WHY1["<b>why the bot token, not the webhook URL</b><br/>an incoming webhook can't thread —<br/>it never returns the message id.<br/><code>chat.postMessage</code> does; that id is<br/>saved on the enrollment and every<br/>later message replies under it"]
+  CLEAR -.- GUARD["<b>guards</b><br/>max 2 auto-sends per thread, then drafts only<br/>a reply of ours still queued → draft<br/>text checks: no dash, no placeholder,<br/>no link that isn't a configured asset<br/>auto-replies are never answered<br/>kill switch: <code>REPLY_AUTOSEND=off</code><br/><i>questions + objections stay drafts until<br/>Luka retrains on real replies</i>"]
+
+  click IN call goTab(9) "open tab 10"
+  style WHY1 fill:#B7791F22,stroke:#B7791F
+  style GUARD fill:#B7791F22,stroke:#B7791F
+  style CTX fill:#8A919922,stroke:#8A9199`
+},
+{
+id:"referrals", tab:"12 · Event ingress · referrals",
+  ai:["RF1"],
+  src:`flowchart LR
+  IN(["an auto-reply or reply<br/>reaches the reply agent<br/><i>tab 11</i>"]) --> EX["extract who they point to<br/><i>name · email · scope · kind</i>"]
+  EX --> K{"a named person at<br/>the same company?"}
+  K -->|"no — out-of-office stand-in,<br/>role inbox, other domain"| SKIP(["logged in the sheet<br/>no card"])
+  K -->|"yes"| DUP{"already a lead<br/>or a card already sent?"}
+  DUP -->|"yes"| SKIP
+  DUP -->|"no"| LV["find Y's title<br/>one Exa lookup →<br/>title-to-level mapping"]
+  LV --> RF1["AI · rewrite the email X got for Y"]
+  RF1 --> CARD["<b>Slack card</b><br/>X left Company → Y (scope) · L2<br/>subject · email · bump<br/>[Approve & queue] [Skip]<br/><i>level buttons when the title is unknown</i>"]
+  CARD -->|"Approve"| Q["add Y to <b>referral/Leasing/L&lt;n&gt;</b><br/>custom fields carry subject, body, bump"]
+  CARD -->|"Skip"| SKIP2(["card marked skipped"])
+  Q --> SEQ(["Smartlead sends<br/>email now · bump ~4 days later<br/>replies come back through tab 11"])
+
+  Q -.- WHY["<b>why separate campaigns</b><br/>a referral opener inside the original campaigns<br/>would skew their numbers. 4 by level,<br/>every lane mixed, measured on their own."]
+
+  click IN call goTab(10) "open tab 11"
+  style WHY fill:#B7791F22,stroke:#B7791F`
+},
+{
+id:"sweep", tab:"13 · Queue refill",
   ai:[],
   src:`flowchart LR
   SWEEPC(["<b>step 0 — sweep_completed</b><br/>closes enrollments idle past<br/>first_sent + 8d + 7d reply window<br/>with no reply · starts the<br/><b>14-day cooldown</b>"]) --> CRON["<b>then — the daily loop</b><br/><code>workflows/daily-loop.js</code><br/>Claude Code swarm · batches of<br/>25 accounts · --max-push pilot cap"]
@@ -718,7 +821,7 @@ id:"sweep", tab:"11 · Queue refill",
   LANEL -.- NOQUOTA["<b>no quota maths here</b><br/>the engine's governor paces, like Smartlead does.<br/>Per-seat caps are the governor's to enforce<br/>(PRD §2.3), not dispatch's to model.<br/>Criteria this strict make supply and demand meet<br/>on their own; if a backlog ever builds inside<br/>the engine, pause a campaign in Notion."]
 
   click AGENT call goTab(6) "open tab 7"
-  click EV call goTab(9) "open tab 11"
+  click EV call goTab(9) "open tab 10"
   click LANEL call goTab(7) "open tab 8"
   style BOTH fill:#B7791F22,stroke:#B7791F
   style NOQUOTA fill:#B7791F22,stroke:#B7791F`

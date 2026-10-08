@@ -1,0 +1,24 @@
+# Playbook: content
+
+What we asked: no pitch. Luka makes free AI content for property managers
+(over 10 hours online) and asked what one thing they've tried with AI they
+wish someone had shown them first, or which kind of content would help more.
+
+Next-step asset: a short call on Luka's content-advice calendar (Luka,
+2026-10-08). Set offer_times true and code adds his open times, the booking
+link and an offer to use their calendar link right after your lines.
+
+## By intent
+
+- yes or an answer to the question: thank them for the specific answer in
+  their words, say Luka will make something on it, and ask whether they'd
+  do a quick call to go one level deeper. offer_times true. No times or
+  links in your lines. auto_send_ok true only when they clearly said yes to
+  helping; a long or specific answer is a draft.
+- they name or accept a time: fill booking (kind, start_local, tz). Thank
+  them in one line; code books it or drafts it.
+- later: thank them, set follow_up_date if they gave a date. Draft.
+- question: answer from luka.md in one or two lines. Draft.
+- objection or other: short and gracious. Draft.
+
+Never pitch the leasing assistant or the podcast here unless they ask.

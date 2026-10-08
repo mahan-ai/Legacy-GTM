@@ -66,6 +66,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import html as html_mod
 import json
 import os
 import re
@@ -871,7 +872,7 @@ def _campaign_completed(sink: EventSink, enrollment: dict | None, company_id: st
 
 def _engage(sink: EventSink, person: dict, company_id: str | None,
             enrollment: dict | None, event: str, payload: dict, *,
-            reply_class: dict | None = None) -> dict:
+            reply_class: dict | None = None, notify: bool = True) -> dict:
     """Shared by every branch, on either provider, where a human is now
     engaged: `lead_interested`, `lead_meeting_booked` and every
     `reply_received` that is not an auto-reply (Instantly's own events, and
@@ -895,6 +896,10 @@ def _engage(sink: EventSink, person: dict, company_id: str | None,
     `reply_class` is the reply's one Jev answer, already asked by
     `apply_event` (never asked again here); the task and the DM carry it as
     a label, e.g. `Jev: interested (0.87)`, so Luka sees why it pinged.
+
+    `notify=False` (fast reply, 2026-10-08): the reply agent owns Slack for
+    this reply, so no DM is posted here; `slack_sent` reads None (not
+    attempted) and the task and the company freeze still happen.
     """
     result: dict = {"company_id": company_id}
     already_blocked = company_id is not None and sink.company_sweep_state(company_id) == "Blocked"
@@ -915,6 +920,11 @@ def _engage(sink: EventSink, person: dict, company_id: str | None,
     task_id = sink.create_task(pid, content)
     result["task_id"] = task_id
     result["task_skipped_duplicate"] = task_id is None and sink.last_task_skip == "duplicate"
+
+    if not notify:
+        result["slack_sent"] = None
+        result["slack_skipped"] = "reply_handoff"
+        return result
 
     text = slack_dm_text(person, company_id, event, enrollment, reply_text, reply_class)
     blocks = slack_alert_blocks(person, sink.company_name(company_id), event, enrollment,
@@ -1039,6 +1049,27 @@ def _reply_text(payload: dict) -> str:
     return ""
 
 
+_INVISIBLE = re.compile(r"[\s\u200b\u200c\u200d\u2060\ufeff]+")
+
+
+def _empty_reply(payload: dict) -> bool:
+    """A reply with nothing to read (Naresha Wallace, 2026-10-08: 262 chars
+    of HTML, 7 s after our send, no text): no visible text in any reply
+    field once style/script, tags and entities are gone, and no
+    attachment."""
+    if _dig(payload, "reply_message.attachments") or _dig(payload, "attachments"):
+        return False
+    for path in ("reply_message.text", "reply_body", "reply_text", "preview_text",
+                 "reply_message.html", "email_body", "body", "text"):
+        value = _dig(payload, path)
+        if not isinstance(value, str) or not value.strip():
+            continue
+        body = re.sub(r"(?is)<(script|style|head)\b.*?</\1>|<!--.*?-->", " ", value)
+        if _INVISIBLE.sub("", html_mod.unescape(_TAGS.sub(" ", body))):
+            return False
+    return True
+
+
 def classify_reply(payload: dict) -> dict | None:
     """The reply's one Jev answer, or None: no classifier installed, no
     reply text, a classifier that raised, or an answer without a `type`.
@@ -1120,6 +1151,120 @@ def _is_engagement(event: str, payload: dict, interest: str | None = None,
             return not _is_auto_reply(payload, interest, None)
         return _jev_positive(reply_class)
     return False
+
+
+# ─────────────────────────────────────────────────── fast reply hand-off
+#
+# Fast reply (Luka, 2026-10-08; design: context/flowcharts.html tab 11,
+# decisions.md 2026-10-08). Every `reply_received` whose person resolved is
+# handed to the reply agent, a SEPARATE Lambda (`reply_agent.py`), which
+# owns the lead's Slack thread and the answer. Installed by the Lambda
+# exactly like `SLACK_NOTIFIER`: `(event: dict) -> bool`, True only when the
+# agent actually got the event (an async invoke accepted). `None` (the
+# default, and prod until REPLY_AGENT_FUNCTION is set) changes nothing.
+#
+# While the hook is installed, `_engage` posts no Slack DM for a reply (the
+# agent opens the thread instead); the Attio task and the company freeze
+# still happen. A hook that raises or answers False falls back to today's
+# DM, so a failed hand-off never loses the alert.
+REPLY_HANDOFF = None
+
+
+def _is_category_update(payload: dict) -> bool:
+    """A Smartlead LEAD_CATEGORY_UPDATED delivery (the raw name, not ours)."""
+    payload = payload or {}
+    name = payload.get("event_type") or payload.get("event") or payload.get("type")
+    return str(name or "").strip().upper() == "LEAD_CATEGORY_UPDATED"
+
+# The raw reply body rides along for the agent (line breaks kept, unlike
+# `_reply_text`), capped well under the async-invoke payload limit.
+REPLY_RAW_CHARS = 20_000
+
+
+def _reply_raw(payload: dict) -> str:
+    for path in ("reply_message.text", "reply_message.html", "reply_body", "reply_text",
+                 "preview_text", "email_body", "body", "text"):
+        value = _dig(payload, path)
+        if isinstance(value, str) and value.strip():
+            return value[:REPLY_RAW_CHARS]
+    return ""
+
+
+def _jev_question(reply_class: dict | None) -> bool:
+    """Luka, 2026-10-08: a buying question needs an answer too. Jev's top
+    answer is `question`, or at least half its probability is on it (the
+    same bar as `_jev_positive`)."""
+    if not reply_class:
+        return False
+    if reply_class.get("type") == "question":
+        return True
+    probabilities = reply_class.get("probabilities")
+    if isinstance(probabilities, dict):
+        return float(probabilities.get("question") or 0) >= POSITIVE_ALERT_PROBABILITY
+    return False
+
+
+def reply_handoff_event(sink: EventSink, payload: dict, *, person: dict,
+                        enrollment: dict | None, company_id: str | None,
+                        email: str | None, campaign_id: str | None,
+                        event_id: str | None, interest: str | None,
+                        reply_class: dict | None) -> dict:
+    """The JSON-serialisable event the reply agent receives: who replied,
+    where, what they wrote, the Smartlead ids it needs to fetch the thread
+    and answer in it, and the same positive/auto-reply verdicts that decide
+    today's alert (`_is_engagement`, `_is_auto_reply`), plus `needs_reply`
+    (positive, or a Jev `question`: Luka, 2026-10-08). Ids and verdicts
+    only, never a credential."""
+    empty = _empty_reply(payload)
+    # An empty reply is an auto-reply for the agent: no thread, no answer.
+    positive = not empty and _is_engagement("reply_received", payload, interest, reply_class)
+    auto = empty or _is_auto_reply(payload, interest, reply_class)
+    campaign_name = (_dig(payload, "campaign_name", "campaign.name")
+                     or (Attio.value(enrollment, "campaign_name") if enrollment else None))
+    lead_id = _dig(payload, "sl_email_lead_id", "lead_id", "lead.id")
+    return {
+        "lead_email": str(email or Attio.value(person, "email_addresses") or "").strip().lower(),
+        "lead_name": Attio.value(person, "name"),
+        "job_title": Attio.value(person, "job_title"),
+        "person_id": Attio.record_id(person),
+        "company_id": company_id,
+        "company_name": sink.company_name(company_id),
+        "enrollment_id": Attio.record_id(enrollment) if enrollment else None,
+        "campaign_id": str(campaign_id) if campaign_id is not None else None,
+        "campaign_name": campaign_name,
+        "reply_text": _reply_text(payload),
+        "reply_raw": _reply_raw(payload),
+        "reply_time": _dig(payload, "reply_message.time", "time_replied", "event_timestamp"),
+        "subject": _dig(payload, "subject"),
+        "provider_event_id": event_id,
+        "smartlead": {
+            "stats_id": _dig(payload, "stats_id", "reply_message.stats_id"),
+            "message_id": _dig(payload, "reply_message.message_id", "message_id"),
+            "lead_id": str(lead_id) if lead_id is not None else None,
+            "lead_map_id": _dig(payload, "sl_email_lead_map_id"),
+            "app_url": _dig(payload, "app_url"),
+            "inbox_link": _dig(payload, "ui_master_inbox_link"),
+            "sender_mailbox": _dig(payload, "sl_senders_mailbox", "from_email"),
+        },
+        "reply_class": reply_class,
+        "is_positive": positive,
+        "is_auto_reply": auto,
+        "empty_reply": empty,
+        # Opens a thread when none exists (Luka, 2026-10-08): positive, or a
+        # question. A question-only turn is draft-only on the agent side.
+        "needs_reply": positive or (not auto and _jev_question(reply_class)),
+    }
+
+
+def hand_off_reply(event: dict) -> bool:
+    """True only when an installed `REPLY_HANDOFF` took the event. Never
+    raises: a hook that raises or answers anything but True reads False."""
+    if REPLY_HANDOFF is None:
+        return False
+    try:
+        return REPLY_HANDOFF(event) is True
+    except Exception:
+        return False
 
 
 def apply_event(sink: EventSink, stage, rid: str, *, name: str,
@@ -1284,13 +1429,39 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
         if not closed["company_id"]:
             stage.flag(rid, "events:no_company", detail=f"{event}: no company reference")
 
-    if _is_engagement(event, payload, interest, reply_class):
+    # Fast reply (2026-10-08): every reply from a known person goes to the
+    # reply agent when its hook is installed; the agent owns Slack for it.
+    # Not installed (prod today): no key in the result, nothing changes.
+    handed_off = False
+    if event == "reply_received" and REPLY_HANDOFF is not None:
+        handed_off = hand_off_reply(reply_handoff_event(
+            sink, payload, person=person, enrollment=enrollment, company_id=company_id,
+            email=email, campaign_id=campaign_id, event_id=event_id, interest=interest,
+            reply_class=reply_class))
+        extra["reply_handoff"] = handed_off
+
+    # A category update while the agent owns replies (Luka, 2026-10-08):
+    # the agent writes Smartlead's category itself, and Smartlead echoes it
+    # back here. Record the status, never a second task or alert.
+    category_quiet = (REPLY_HANDOFF is not None and event in _INTEREST
+                      and _is_category_update(payload))
+    # An empty reply while the agent owns replies: no engagement (the old
+    # fail-open alert stays only when the agent is not installed).
+    empty_quiet = (event == "reply_received" and REPLY_HANDOFF is not None
+                   and _empty_reply(payload))
+    if category_quiet:
+        extra["category_quiet"] = True
+        stage.flag(rid, "events:category_quiet", detail=f"{event}: {interest or 'category'}")
+    elif empty_quiet:
+        extra["empty_reply"] = True
+        stage.flag(rid, "events:empty_reply", detail="no text in the reply")
+    elif _is_engagement(event, payload, interest, reply_class):
         engage = _engage(sink, person, company_id, enrollment, event, payload,
-                         reply_class=reply_class)
+                         reply_class=reply_class, notify=not handed_off)
         extra["engage"] = engage
         if engage.get("task_skipped_duplicate"):
             stage.flag(rid, "events:task_not_created", detail="duplicate open task")
-        if not engage.get("slack_sent"):
+        if engage.get("slack_sent") is False:
             stage.flag(rid, "events:slack_unreachable", detail="notify_slack unreachable or absent")
             extra["follow_up"] = engage.get("follow_up")
 
@@ -1885,7 +2056,7 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     `report=True`, persists the run's ledger to
     `tools/ingest/runs/<today>-<label>.json`.
     """
-    global SLACK_NOTIFIER, REPLY_CLASSIFIER
+    global SLACK_NOTIFIER, REPLY_CLASSIFIER, REPLY_HANDOFF
     failures: list[str] = []
 
     person_a = {"id": {"record_id": "person-a"}, "values": {
@@ -2585,6 +2756,210 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     _check("module globals restored after the reply-triage block",
            REPLY_CLASSIFIER is prior_classifier and SLACK_NOTIFIER is prior_notifier, failures)
     _check("the reply-triage ledger balances", jev_led.balanced(), failures)
+
+    # ---- fast reply hand-off (2026-10-08): REPLY_HANDOFF installed vs not ----
+    print("fast reply hand-off (REPLY_HANDOFF)")
+    person_h = {"id": {"record_id": "person-h"}, "values": {
+        "email_addresses": [{"email_address": "dana@x.com"}],
+        "name": [{"full_name": "Dana Hart"}],
+        "job_title": [{"value": "Owner"}],
+        "company": [{"target_record_id": "co-h"}],
+    }}
+    enr_h = {"id": {"record_id": "enr-h"}, "values": {
+        "outcome": [{"option": {"title": "Active"}}],
+        "company": [{"target_record_id": "co-h"}],
+        "campaign_name": [{"value": "podcast/Leasing/L4/C-suite/11-250/guest-invite"}],
+    }}
+    co_h = {"id": {"record_id": "co-h"}, "values": {"name": [{"value": "Hart Realty"}]}}
+    h_fake = _FakeEventsAttio(dry_run=False, people=[person_h],
+                              enrollments_by_person={"person-h": [enr_h]},
+                              companies={"co-h": co_h})
+    h_led = Ledger("ingest", vocabulary=EVENT_REASONS, flag_vocabulary=EVENT_FLAGS)
+    handed: list[dict] = []
+    h_dms: list[str] = []
+    h_answers: dict[str, object] = {}
+
+    def h_jev(text):
+        return h_answers.get(text)
+
+    def h_run(rid: str, text: str, answer, *, source: str = "smartlead", **fields) -> dict:
+        if text:
+            h_answers[text] = answer
+        before = (len(handed), len(h_dms),
+                  len([r for r in h_fake.requests if r[:2] == ("POST", "/tasks")]),
+                  len([m for m in h_fake.merged if m[0] == "companies"]))
+        payload = {"event_type": "EMAIL_REPLY" if source == "smartlead" else "reply_received",
+                   "to_email": "dana@x.com", "campaign_id": 4102456, **fields}
+        if source != "smartlead":
+            payload["lead_email"] = "dana@x.com"
+        if text:
+            payload["reply_message"] = {"html": f"<p>{text}</p>", "message_id": f"<{rid}@x.com>",
+                                        "time": "2026-10-08T06:58:00.000Z"}
+        r = handle(source, payload, h_fake, ledger=h_led, event_id=rid)
+        r["_handed"] = handed[before[0]:]
+        r["_dms"] = h_dms[before[1]:]
+        r["_tasks"] = len([x for x in h_fake.requests if x[:2] == ("POST", "/tasks")]) - before[2]
+        r["_company_merges"] = len([m for m in h_fake.merged if m[0] == "companies"]) - before[3]
+        return r
+
+    prior = (REPLY_CLASSIFIER, SLACK_NOTIFIER, REPLY_HANDOFF)
+    REPLY_CLASSIFIER = h_jev
+    SLACK_NOTIFIER = lambda text: h_dms.append(text) is None
+    try:
+        # Not installed (prod today): byte-identical, the DM still goes out.
+        REPLY_HANDOFF = None
+        r_off = h_run("h-off", "Sure, sounds interesting.", jev_answer("interested", 0.9))
+        _check("not installed: no reply_handoff key in the result",
+               "reply_handoff" not in r_off, failures)
+        _check("not installed: today's Slack DM still goes out",
+               len(r_off["_dms"]) == 1 and r_off["engage"].get("slack_sent") is True, failures)
+        r_cat_off = h_run("h-cat-off", "", None, event_type="LEAD_CATEGORY_UPDATED",
+                          lead_email="dana@x.com", lead_category="Interested")
+        r_empty_off = h_run("h-empty-off", "", None, reply_message={
+            "html": '<div dir="ltr"><br></div>', "message_id": "<h-empty-off@x.com>"})
+        _check("not installed: an empty reply keeps the old fail-open alert (one DM)",
+               len(r_empty_off["_dms"]) == 1 and "empty_reply" not in r_empty_off, failures)
+        _check("not installed: a category update engages exactly as before (one DM)",
+               "category_quiet" not in r_cat_off and len(r_cat_off["_dms"]) == 1, failures)
+
+        # Installed: every reply from a known person is handed off once.
+        REPLY_HANDOFF = lambda ev: handed.append(ev) is None
+        r_pos = h_run("h-pos", "Sure, sounds interesting.", jev_answer("interested", 0.9),
+                      stats_id="st-1", sl_email_lead_id=4713616226,
+                      app_url="https://app.smartlead.ai/x", time_replied="2026-10-08T06:58:01Z",
+                      campaign_name="dev-fastreply/podcast/guest-invite")
+        ev = (r_pos["_handed"] or [{}])[0]
+        _check("installed: a positive reply is handed off exactly once",
+               len(r_pos["_handed"]) == 1 and r_pos.get("reply_handoff") is True, failures)
+        _check("installed: the reply agent owns Slack, no DM from _engage",
+               r_pos["_dms"] == [] and r_pos["engage"].get("slack_sent") is None
+               and r_pos["engage"].get("slack_skipped") == "reply_handoff", failures)
+        _check("installed: the Attio task and the company freeze still happen",
+               r_pos["_tasks"] == 1 and r_pos["_company_merges"] == 1, failures)
+        _check("installed: no events:slack_unreachable flag for a handed-off reply",
+               not any(f["id"] == "h-pos" and f["reason"] == "events:slack_unreachable"
+                       for f in h_led.to_dict()[0]["flags"]), failures)
+        _check("the event is JSON-serialisable", bool(json.dumps(ev)), failures)
+        _check("the event names the lead, person, company and enrollment",
+               ev.get("lead_email") == "dana@x.com" and ev.get("lead_name") == "Dana Hart"
+               and ev.get("job_title") == "Owner" and ev.get("person_id") == "person-h"
+               and ev.get("company_id") == "co-h" and ev.get("company_name") == "Hart Realty"
+               and ev.get("enrollment_id") == "enr-h", failures)
+        _check("the event carries the campaign id + the payload's campaign name",
+               ev.get("campaign_id") == "4102456"
+               and ev.get("campaign_name") == "dev-fastreply/podcast/guest-invite", failures)
+        sl = ev.get("smartlead") or {}
+        _check("the event carries Smartlead's ids (stats, message, lead, app_url)",
+               sl.get("stats_id") == "st-1" and sl.get("message_id") == "<h-pos@x.com>"
+               and sl.get("lead_id") == "4713616226"
+               and sl.get("app_url") == "https://app.smartlead.ai/x", failures)
+        _check("the event carries the reply (plain + raw) and its time",
+               ev.get("reply_text") == "Sure, sounds interesting."
+               and "<p>" in (ev.get("reply_raw") or "")
+               and ev.get("reply_time") == "2026-10-08T06:58:00.000Z", failures)
+        _check("the event carries Jev's answer and the verdicts",
+               (ev.get("reply_class") or {}).get("type") == "interested"
+               and ev.get("is_positive") is True and ev.get("is_auto_reply") is False, failures)
+
+        r_ooo = h_run("h-ooo", "Out of office until Monday.", jev_answer("out_of_office", 0.95))
+        ev_ooo = (r_ooo["_handed"] or [{}])[0]
+        _check("installed: an auto-reply is handed off too, flagged auto, not positive",
+               len(r_ooo["_handed"]) == 1 and ev_ooo.get("is_auto_reply") is True
+               and ev_ooo.get("is_positive") is False and "engage" not in r_ooo, failures)
+        _check("a positive reply needs a reply", ev.get("needs_reply") is True, failures)
+        r_q = h_run("h-q", "What does it cost after the 30 days, and does it plug into AppFolio?",
+                    jev_answer("question", 0.9))
+        ev_q = (r_q["_handed"] or [{}])[0]
+        _check("a Jev question: handed off, not positive, needs_reply (Luka, 2026-10-08)",
+               ev_q.get("is_positive") is False and ev_q.get("needs_reply") is True, failures)
+        _check("a question changes nothing else in ingest: no task, no DM, no company write",
+               "engage" not in r_q and r_q["_tasks"] == 0 and r_q["_dms"] == []
+               and r_q["_company_merges"] == 0, failures)
+        r_q2 = h_run("h-q2", "How does the setup work exactly?",
+                     {"type": "other_human", "confidence": 0.4,
+                      "probabilities": {"question": 0.55, "other_human": 0.4}})
+        _check("question probability >= 0.5 needs a reply even when not the top answer",
+               (r_q2["_handed"] or [{}])[0].get("needs_reply") is True, failures)
+        r_neg = h_run("h-neg", "Not for us, thanks.", jev_answer("not_interested", 0.9))
+        _check("installed: a negative reply is handed off, not positive, no DM",
+               len(r_neg["_handed"]) == 1 and r_neg["_handed"][0].get("is_positive") is False
+               and r_neg["_dms"] == [], failures)
+        _check("a negative reply and an auto-reply never need a reply",
+               r_neg["_handed"][0].get("needs_reply") is False
+               and ev_ooo.get("needs_reply") is False, failures)
+        r_none = h_run("h-nojev", "Who is this?", None)
+        _check("installed: no Jev answer reads positive (same fail-open rule as the alert)",
+               r_none["_handed"] and r_none["_handed"][0].get("is_positive") is True, failures)
+
+        r_sent = h_run("h-sent", "", None, event_type="EMAIL_SENT")
+        _check("installed: a non-reply event is never handed off",
+               r_sent["_handed"] == [] and "reply_handoff" not in r_sent, failures)
+        r_unknown = handle("smartlead", {"event_type": "EMAIL_REPLY", "to_email": "nobody@x.com",
+                                         "reply_body": "hi"}, h_fake, ledger=h_led,
+                           event_id="h-unknown")
+        _check("installed: an unknown person is never handed off",
+               r_unknown.get("unknown_person") == "nobody@x.com"
+               and not any(e.get("lead_email") == "nobody@x.com" for e in handed), failures)
+
+        # An empty reply (Naresha Wallace, 2026-10-08): handed off as an
+        # auto-reply, not positive, no reply needed, no task/DM/company write.
+        empty_html = ('<div dir="ltr"><br></div><div><br><style>p{margin:0}</style>&nbsp;'
+                      '\u200b</div>')
+        r_empty = h_run("h-empty", "", None, reply_message={"html": empty_html,
+                                                            "message_id": "<h-empty@x.com>"})
+        ev_empty = (r_empty["_handed"] or [{}])[0]
+        _check("installed: an empty reply is handed off as an auto-reply (not positive, no reply needed)",
+               len(r_empty["_handed"]) == 1 and ev_empty.get("is_positive") is False
+               and ev_empty.get("needs_reply") is False and ev_empty.get("is_auto_reply") is True
+               and ev_empty.get("empty_reply") is True, failures)
+        _check("installed: an empty reply creates no task, no DM, no company write; flagged",
+               r_empty["_tasks"] == 0 and r_empty["_dms"] == [] and r_empty["_company_merges"] == 0
+               and "engage" not in r_empty and r_empty.get("empty_reply") is True
+               and any(f["id"] == "h-empty" and f["reason"] == "events:empty_reply"
+                       for f in h_led.to_dict()[0]["flags"]), failures)
+        _check("an attachment or real text is never 'empty'",
+               not _empty_reply({"reply_message": {"html": "<div><br></div>",
+                                                   "attachments": [{"name": "plan.pdf"}]}})
+               and not _empty_reply({"reply_message": {"html": "<p>Yes</p>"}}), failures)
+
+        # Our own category write echoes back as LEAD_CATEGORY_UPDATED: quiet.
+        cat_before = len(handed)
+        r_cat = h_run("h-cat", "", None, event_type="LEAD_CATEGORY_UPDATED",
+                      lead_email="dana@x.com", lead_category="Interested")
+        r_cat2 = h_run("h-cat2", "", None, event_type="LEAD_CATEGORY_UPDATED",
+                       lead_email="dana@x.com", lead_category="Meeting Request")
+        _check("installed: a category update (Interested / Meeting Request) is recorded quietly: "
+               "no DM, no task, no company write, no hand-off",
+               r_cat.get("event") == "lead_interested" and r_cat.get("category_quiet") is True
+               and r_cat2.get("event") == "lead_meeting_booked" and r_cat2.get("category_quiet")
+               and r_cat["_dms"] == r_cat2["_dms"] == [] and r_cat["_tasks"] == r_cat2["_tasks"] == 0
+               and r_cat["_company_merges"] == r_cat2["_company_merges"] == 0
+               and "engage" not in r_cat and len(handed) == cat_before, failures)
+        _check("...flagged events:category_quiet on the ledger",
+               any(f["id"] == "h-cat" and f["reason"] == "events:category_quiet"
+                   for f in h_led.to_dict()[0]["flags"]), failures)
+        _check("...the status is still written (person contact_status Meeting booked)",
+               any(m[0] == "people" and m[1] == "person-h"
+                   and (m[2] or {}).get("contact_status") == "Meeting booked"
+                   for m in h_fake.merged), failures)
+
+        # A failed hand-off falls back to today's DM, so the alert is never lost.
+        def raising_hook(ev):
+            raise RuntimeError("lambda invoke failed")
+        REPLY_HANDOFF = raising_hook
+        r_raise = h_run("h-raise", "Yes please, send it over.", jev_answer("interested", 0.9))
+        _check("a hook that raises: reply_handoff False, the DM goes out instead",
+               r_raise.get("ok") is True and r_raise.get("reply_handoff") is False
+               and len(r_raise["_dms"]) == 1, failures)
+        REPLY_HANDOFF = lambda ev: False
+        r_false = h_run("h-false", "Happy to chat.", jev_answer("interested", 0.9))
+        _check("a hook answering False: reply_handoff False, the DM goes out instead",
+               r_false.get("reply_handoff") is False and len(r_false["_dms"]) == 1, failures)
+    finally:
+        REPLY_CLASSIFIER, SLACK_NOTIFIER, REPLY_HANDOFF = prior
+    _check("module globals restored after the hand-off block",
+           (REPLY_CLASSIFIER, SLACK_NOTIFIER, REPLY_HANDOFF) == prior, failures)
+    _check("the hand-off ledger balances", h_led.balanced(), failures)
 
     # ---- a retired source at the Lambda's gate: /webhook/heyreach passes the
     # signature gate (not a verified source) and so answers 200 with

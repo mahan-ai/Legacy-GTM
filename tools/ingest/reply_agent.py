@@ -1,0 +1,4475 @@
+"""
+Fast reply (Luka, 2026-10-08): one Slack thread per lead, an answer within
+5 minutes. Design: `context/flowcharts.html` tab 11; decision log:
+`context/process/decisions.md` 2026-10-08.
+
+The ingest Lambda hands every reply from a known person to this module
+(`events.REPLY_HANDOFF` -> async invoke of the reply-agent Lambda,
+`deploy/reply_handler.py`). This module then owns Slack for that lead:
+
+1. **No thread yet.** A reply that `needs_reply` opens the thread: a
+   positive one (the same rule as today's alert) or a Jev `question` (Luka,
+   2026-10-08: "What does it cost after the 30 days?" is a buying question).
+   The parent message is the alert ("Positive email reply" or "Question
+   from a lead"). Anything else stays quiet, exactly as before.
+2. **Thread exists.** Every later reply, any class, is posted under the
+   parent. Auto-replies (out of office, left company, bounce) stop there and
+   are never answered.
+3. **The agent.** One OpenRouter call (`REPLY_AGENT_MODEL`, default
+   `anthropic/claude-opus-5.5`) with the context pack (`context/reply-agent/`)
+   plus live data (the CRM record and every email in the Smartlead thread).
+   It returns ONE JSON object through structured output: intent, whether it
+   is safe to auto-send, why, the reply text, a follow-up date. Nothing
+   free-form reaches Smartlead.
+4. **Hybrid sending.** A clear yes (the reply that triggered this turn is
+   positive, intent `yes`/`later`, the model says auto_send_ok, the lane's
+   fixed asset is configured, fewer than
+   `REPLY_MAX_AUTO_SENDS` auto-sends in the thread, `REPLY_AUTOSEND=on`, and
+   the text passes the guards in `text_guards`) is sent through Smartlead's
+   `reply-email-thread`, scheduled `REPLY_SEND_DELAY_SECONDS` (default 180;
+   Luka 2026-10-08: "we need to wait minimum 3 mins") after THEIR reply,
+   never sooner than 30 s from now, and posted as "Scheduled". Smartlead's
+   queue adds ~0-90 s, so it lands 3-4.5 min after their reply. At 0 there
+   is no `scheduled_time` and Smartlead sends on its next queue cycle. Everything else is posted as a draft with a
+   Send button; tapping it comes back as `handle_action`.
+
+**Calendar, booking, categories, referrals** (2026-10-08): the model writes
+only the opening lines; code appends the lane's availability block
+(`cal.py`) and the sign-off. With `REPLY_AUTOBOOK=on` a time the lead picks
+is booked on Luka's Cal.com. With `SMARTLEAD_CATEGORY_WRITES=on` every
+reply's Smartlead lead category is set (never Do Not Contact, never over a
+human's). A referral is followed up only for `REFERRAL_LANES` (sales).
+
+**State is S3 only**, under `REPLY_STATE_PREFIX`: `reply-threads/<email>.json`
+(channel, parent ts, auto-send count, processed message ids) and
+`reply-drafts/<id>.json`. The store is a seam (`get`/`put`); the S3 one
+lives in `deploy/reply_handler.py`, so this module stays stdlib-only.
+
+**The reply sheet** (Luka, 2026-10-08): one row per reply received, quiet
+and auto-replies included, appended to `REPLY_SHEET_ID` / `REPLY_SHEET_TAB`
+as crm@naironai.com (stdlib OAuth refresh); the Send button later fills only
+columns I-L of that row. Column N (Status) is Luka's and is never written.
+A sheet failure is logged (`sheet_failed`) and never blocks a reply.
+
+**One open draft per thread.** A new draft, an auto-send or a Send-button
+send supersedes every older open draft in the thread: its Slack message is
+deleted (Luka: "delete your draft above"; greyed out with no buttons if the
+delete fails), its record kept as `superseded`, its sheet row's column J
+updated. A click on a superseded draft, or on one older than the thread's
+last send, sends nothing.
+
+**At most once.** A reply's message id is claimed in the thread state
+before any work, so a duplicate delivery is a no-op; a draft is marked
+`sending` before the Smartlead call, so a double tap is a no-op too.
+
+**Nothing private in logs.** One JSON line per call with ids, intent,
+decision, tokens and cost. Never a key, never reply or email text.
+`opener(request, timeout) -> (status, body)` is the one network seam (Slack,
+Smartlead, OpenRouter), the same one `jev.py` uses.
+
+    python3 -m tools.ingest.reply_agent --selftest     # fakes only, no network
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html as html_mod
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+from dataclasses import dataclass, field
+from datetime import date, datetime, timedelta, timezone
+
+from . import dev_fixtures
+from . import events as events_mod
+from . import cal as cal_mod
+from . import referrals as referrals_mod
+
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+DEFAULT_MODEL = "anthropic/claude-opus-5.5"
+# OpenRouter list price for the default model, $ per million tokens
+# (2026-10-08). Used only when the response carries no `usage.cost`.
+PRICE_IN_PER_MTOK = 4.0
+PRICE_OUT_PER_MTOK = 20.0
+MODEL_TIMEOUT_S = 150
+MODEL_MAX_TOKENS = 16000
+SMARTLEAD_BASE = "https://server.smartlead.ai/api/v1"
+SLACK_API = "https://slack.com/api/"
+# The reply sheet (A-O). Column N, Status, belongs to Luka: never written.
+SHEETS_API = "https://sheets.googleapis.com/v4/spreadsheets/"
+GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
+SHEET_COLUMNS = ("Date (ET)", "Lead", "Company", "Email", "Campaign", "Lane", "Their reply",
+                 "Type", "Our response", "How", "Sent at (ET)", "Minutes to reply",
+                 "Slack thread", "Status", "Notes")
+STATUS_COLUMN = SHEET_COLUMNS.index("Status")
+SHEET_REPLY_CHARS = 600
+SLACK_WORKSPACE = "https://naironai.slack.com"
+JEV_TYPE_LABELS = {"out_of_office": "out of office", "left_company": "left company",
+                   "bounce_or_block": "bounce", "not_interested": "not interested",
+                   "unsubscribe": "not interested", "referral": "referral",
+                   "interested": "yes", "meeting_request": "yes", "question": "question",
+                   "other_human": "other"}
+EXA_URL = "https://api.exa.ai/search"
+REF_APPROVE_ACTION_ID = "fastreply_ref_approve"
+REF_SKIP_ACTION_ID = "fastreply_ref_skip"
+REF_LEVEL_ACTION_ID = "fastreply_ref_level"
+BOOK_ACTION_ID = "fastreply_book"
+# Booking kinds the model reads off their reply (REPLY_AUTOBOOK decides what
+# code does with them; off, any named time is a draft for Luka).
+BOOKING_KINDS = ("none", "offered_range_time", "offered_day_no_time", "new_time_with_tz",
+                 "new_time_no_tz", "their_calendar_link", "cancel_or_reschedule")
+SIGN_OFF = "Best,\nLuka"
+AUTOBOOK_KINDS = frozenset({"offered_range_time", "offered_day_no_time", "new_time_with_tz",
+                            "new_time_no_tz"})
+USER_AGENT = "gtm-hub-reply-agent/1.0"
+# `reply_agent replay --draft-only`: a past reply answered as a draft only.
+REPLAY_DRAFT_REASON = "replay: draft only"
+
+# Smartlead lead categories (Luka, 2026-10-08: unique POSITIVE replies, an
+# out-of-office is not a reply). Global ids, verified live with
+# GET /leads/fetch-categories. 4 (Do Not Contact) is never written by code.
+SMARTLEAD_CATEGORIES = {1: "Interested", 2: "Meeting Request", 3: "Not Interested",
+                        5: "Information Request", 6: "Out Of Office", 7: "Wrong Person",
+                        9: "Sender Originated Bounce"}
+INTENT_CATEGORY = {"yes": 1, "later": 1, "question": 5, "objection": 5}
+# A later auto-reply never downgrades what a person said, and a plain yes
+# never downgrades a meeting.
+AUTO_CATEGORIES = frozenset({6, 7, 9})
+HUMAN_CATEGORIES = frozenset({1, 2, 3, 5})
+JEV_CATEGORY = {"interested": 1, "meeting_request": 2, "question": 5, "out_of_office": 6,
+                "left_company": 7, "referral": 7, "bounce_or_block": 9,
+                "not_interested": 3, "unsubscribe": 3}
+
+LANES = ("sales", "podcast", "mentorship", "content")
+INTENTS = ("yes", "later", "question", "objection", "other")
+AUTO_INTENTS = frozenset({"yes", "later"})
+# Each lane's fixed next step: a call on its own Cal.com calendar
+# (`assets.json` -> `calendars`), and for sales also the tour video.
+SEND_ACTION_ID = "fastreply_send"
+OPEN_ACTION_ID = "fastreply_open"
+MAX_REPLY_CHARS = 1600   # the opening + the availability block + sign-off
+MAX_MESSAGE_CHARS = 4000
+MAX_THREAD_MESSAGES = 30
+PROCESSED_IDS_KEPT = 200
+# A scheduled send is never sooner than this from now (its moment may have
+# passed while the reply was detected and drafted).
+SCHEDULE_FLOOR_S = 30
+PACK_FILES = ("nairon.md", "luka.md", "strategy.md", "voice.md")
+
+OUTPUT_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "intent": {"type": "string", "enum": list(INTENTS)},
+        "auto_send_ok": {"type": "boolean"},
+        "reason": {"type": "string"},
+        "reply_text": {"type": "string"},
+        "follow_up_date": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+        "offer_times": {"type": "boolean"},
+        "booking": {
+            "type": "object", "additionalProperties": False,
+            "properties": {
+                "kind": {"type": "string", "enum": list(BOOKING_KINDS)},
+                "start_local": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+                "tz": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+                "day": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+            },
+            "required": ["kind", "start_local", "tz", "day"]},
+    },
+    "required": ["intent", "auto_send_ok", "reason", "reply_text", "follow_up_date",
+                 "offer_times", "booking"],
+}
+
+INSTRUCTIONS = """You answer replies to Luka's cold emails, as Luka. A lead replied in an email thread. You classify their reply and write the opening of the next email in that same thread.
+
+Rules
+- Write ONLY the opening: 1 to 3 short lines in Luka's voice (voice.md). Never an em dash. No sign-off: code adds "Best,\\nLuka".
+- Never write a clock time, a date range or a calendar link. When offer_times is true, code appends Luka's availability block right after your lines: the open times, the booking link and an offer to use their calendar link. It is shown in the user message as AVAILABILITY_BLOCK. Lead into it naturally and never repeat or summarize it.
+- The only link you may write is the sales tour video, and only when a sales lead asked for it (it is given in the user message).
+- Only promise what this context pack says. Never invent a time, date, price, number, integration, feature, result, person or link. If they ask for something the pack does not answer, say Luka will check and come back (or ask one short question), and set auto_send_ok to false.
+- Follow this lane's playbook. Read the whole thread. Answer what they actually wrote. Never repeat our earlier emails and never re-pitch.
+- Never mention AI drafting or that you are an assistant.
+
+intent, pick exactly one:
+- yes: they accept the lane's next step (the call, the recording, the video, the trial) with no open question.
+- later: positive, but not now ("try back next week", "after the holidays").
+- question: they ask something before deciding.
+- objection: they push back, decline, or raise a concern.
+- other: anything else (a referral, a removal request, unclear, off topic).
+
+auto_send_ok: true only when intent is yes or later, the playbook's fixed next step covers the reply completely, nothing in it is guessed, and Luka would send it without reading it. Otherwise false.
+reason: one short line on why this intent and this auto_send_ok.
+reply_text: your opening lines only, plain text, line breaks as newlines. No sign-off, no times, no placeholders.
+follow_up_date: for intent later, the date they named or implied as YYYY-MM-DD (resolve relative dates from today's date in the user message); otherwise null.
+offer_times: true when the next step is a call and the availability block should follow (a podcast, mentorship or content yes, a sales lead who wants to talk, or anyone who asks to find a time). False otherwise (a later, a question you are answering, a sales lead asking for the video).
+booking: what their latest reply says about a call time.
+- kind "offered_range_time": they pick a specific time inside one of the ranges we offered earlier in the thread.
+- "offered_day_no_time": they pick one of our offered days without a time.
+- "new_time_with_tz": they propose their own specific time and say (or clearly imply) the timezone.
+- "new_time_no_tz": they propose a specific time with no timezone.
+- "their_calendar_link": they send their own scheduling link.
+- "cancel_or_reschedule": they want to cancel or move a call already booked.
+- "none": no specific time (a vague "next week" is none).
+start_local: the time as YYYY-MM-DDTHH:MM in tz (resolve weekdays from today's date and the thread), else null. tz: an IANA zone (our offers are America/New_York; "Central" is America/Chicago), else null. day: YYYY-MM-DD for offered_day_no_time, else null.
+
+Return only the JSON object."""
+
+
+class ReplyAgentError(RuntimeError):
+    """A failure with a short, safe, human reason (no key, no reply text)."""
+
+
+def _default_opener(request: urllib.request.Request, timeout: float) -> tuple[int, bytes]:
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return response.getcode(), response.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read()
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+# ───────────────────────────────────────────────────────────────── config
+
+@dataclass
+class Config:
+    bucket: str = ""
+    prefix: str = ""
+    channel: str = ""
+    slack_token: str = ""
+    smartlead_key: str = ""
+    openrouter_key: str = ""
+    model: str = DEFAULT_MODEL
+    autosend: bool = False
+    send_delay_seconds: int = 180
+    max_auto_sends: int = 2
+    assets: dict = field(default_factory=dict)
+    dev_fixtures: bool = False
+    context_dir: str = ""
+    sheet_id: str = ""
+    sheet_tab: str = ""
+    gsheets_client_id: str = ""
+    gsheets_client_secret: str = ""
+    gsheets_refresh_token: str = ""
+    referral_campaigns: dict = field(default_factory=dict)
+    referral_env: str = "prod"
+    # The 2026-10-08 render test: both formats read right in Gmail; "html"
+    # (<p>/<br>, escaped) keeps the HTML part well-formed, raw text does not.
+    referral_field_format: str = "html"
+    referral_attio_writes: bool = False
+    exa_key: str = ""
+    autobook: bool = False
+    # Luka, 2026-10-08: podcast, mentorship and content are personal asks;
+    # a referral there is noted on the sheet, never followed up.
+    referral_lanes: tuple = ("sales",)
+    # Write Smartlead's lead category after each reply (SMARTLEAD_CATEGORY_WRITES).
+    category_writes: bool = False
+
+    @classmethod
+    def from_env(cls, env: dict | None = None) -> "Config":
+        env = os.environ if env is None else env
+
+        def as_int(name: str, default: int) -> int:
+            try:
+                return int(str(env.get(name, "")).strip() or default)
+            except ValueError:
+                return default
+
+        directory = context_dir(env.get("REPLY_CONTEXT_DIR") or None)
+        return cls(
+            bucket=env.get("INGEST_BUCKET", ""),
+            prefix=env.get("REPLY_STATE_PREFIX", ""),
+            channel=env.get("SLACK_ALERTS_CHANNEL", ""),
+            slack_token=env.get("SLACK_BOT_TOKEN", ""),
+            smartlead_key=env.get("SMARTLEAD_API_KEY", ""),
+            openrouter_key=env.get("OPENROUTER_API_KEY", ""),
+            model=env.get("REPLY_AGENT_MODEL") or DEFAULT_MODEL,
+            autosend=str(env.get("REPLY_AUTOSEND", "off")).strip().lower() == "on",
+            send_delay_seconds=as_int("REPLY_SEND_DELAY_SECONDS", 180),
+            max_auto_sends=as_int("REPLY_MAX_AUTO_SENDS", 2),
+            assets=load_assets(directory, env.get("REPLY_ASSETS_JSON", "")),
+            dev_fixtures=str(env.get("DEV_FIXTURES", "")).strip() == "1",
+            context_dir=directory,
+            sheet_id=env.get("REPLY_SHEET_ID", ""),
+            sheet_tab=env.get("REPLY_SHEET_TAB", ""),
+            gsheets_client_id=env.get("GSHEETS_CLIENT_ID", ""),
+            gsheets_client_secret=env.get("GSHEETS_CLIENT_SECRET", ""),
+            gsheets_refresh_token=env.get("GSHEETS_REFRESH_TOKEN", ""),
+            referral_campaigns=_json_dict(env.get("REFERRAL_CAMPAIGNS_JSON", "")),
+            referral_env="dev" if str(env.get("DEV_FIXTURES", "")).strip() == "1" else "prod",
+            referral_field_format=(env.get("REFERRAL_FIELD_FORMAT") or "html").strip().lower(),
+            referral_attio_writes=str(env.get("REFERRAL_ATTIO_WRITES", "off")).strip().lower() == "on",
+            exa_key=env.get("EXA_API_KEY", ""),
+            autobook=str(env.get("REPLY_AUTOBOOK", "off")).strip().lower() == "on",
+            referral_lanes=_lanes(env.get("REFERRAL_LANES", "sales")),
+            category_writes=str(env.get("SMARTLEAD_CATEGORY_WRITES", "off")).strip().lower() == "on",
+        )
+
+
+def _lanes(value: str | None) -> tuple:
+    """'sales, podcast' -> ('sales', 'podcast'); unknown names dropped."""
+    return tuple(t for t in (p.strip().lower() for p in str(value or "").split(",")) if t in LANES)
+
+
+def _json_dict(value: str) -> dict:
+    try:
+        parsed = json.loads(value) if value and value.strip() else {}
+    except ValueError:
+        return {}
+    return {str(k): str(v) for k, v in parsed.items()} if isinstance(parsed, dict) else {}
+
+
+# ──────────────────────────────────────────────────────────── context pack
+
+def context_dir(explicit: str | None = None) -> str:
+    """`REPLY_CONTEXT_DIR`, else `reply_context/` beside the `ingest`
+    package (the Lambda zip layout), else the repo's `context/reply-agent`."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    candidates = [explicit] if explicit else []
+    candidates += [os.path.join(os.path.dirname(here), "reply_context"),
+                   os.path.join(here, "..", "..", "context", "reply-agent")]
+    for path in candidates:
+        if path and os.path.isfile(os.path.join(path, "nairon.md")):
+            return os.path.normpath(path)
+    return os.path.normpath(candidates[-1])
+
+
+def load_assets(directory: str, override_json: str = "") -> dict:
+    """`assets.json`, then the `REPLY_ASSETS_JSON` override on top. Keys
+    starting with `_` are notes, never assets."""
+    assets: dict = {}
+    try:
+        with open(os.path.join(directory, "assets.json")) as f:
+            assets.update(json.load(f))
+    except (OSError, ValueError):
+        pass
+    if override_json and override_json.strip():
+        try:
+            override = json.loads(override_json)
+            if isinstance(override, dict):
+                assets.update(override)
+        except ValueError:
+            pass
+    return {k: v for k, v in assets.items() if not str(k).startswith("_")}
+
+
+def lane_asset(lane: str | None, assets: dict, *, offer_times: bool = True
+               ) -> tuple[str | None, str]:
+    """`(key, value)` of the lane's fixed next step: its call (the lane's
+    calendar link), or for a sales lead who wants the video, the tour video.
+    Value '' when not configured (that lane then never auto-sends)."""
+    if lane not in LANES:
+        return None, ""
+    if lane == "sales" and not offer_times:
+        return "tour_video_url", str(assets.get("tour_video_url") or "").strip()
+    return "calendar", cal_mod.lane_link(assets, lane)
+
+
+def strip_signoff(text: str) -> str:
+    """The model's lines without any sign-off it added anyway."""
+    return re.sub(r"(?is)\s*(best|thanks|cheers),?\s*\n*\s*luka\.?\s*$", "", str(text or "")).strip()
+
+
+def compose(opening: str, block: str = "") -> str:
+    """The email: the model's opening, the code-rendered block, the sign-off."""
+    parts = [p for p in (strip_signoff(opening), str(block or "").strip()) if p]
+    return "\n\n".join(parts + [SIGN_OFF])
+
+
+def load_pack(directory: str, lane: str | None) -> list[tuple[str, str]]:
+    """The static pack, in prompt order. A missing file is an error: the
+    agent never answers without its context."""
+    names = list(PACK_FILES) + ([f"playbooks/{lane}.md"] if lane else [])
+    pack = []
+    for name in names:
+        try:
+            with open(os.path.join(directory, name)) as f:
+                pack.append((name, f.read().strip()))
+        except OSError:
+            raise ReplyAgentError(f"context pack file missing: {name}") from None
+    return pack
+
+
+def lane_of(campaign_name: str | None) -> str | None:
+    """The first `/` segment of the campaign name that is a lane:
+    `podcast/Leasing/L4/...` and `dev-fastreply/podcast/guest-invite` are
+    both podcast."""
+    for part in str(campaign_name or "").split("/"):
+        token = part.strip().lower()
+        if token in LANES:
+            return token
+    return None
+
+
+# ───────────────────────────────────────────────────────────── text helpers
+
+_HTML_QUOTE_START = re.compile(
+    r'(?is)<div[^>]*class="[^"]*gmail_quote|<blockquote|<div[^>]*id="divRplyFwdMsg"'
+    r'|<div[^>]*id="appendonsend"|<hr[^>]*id="stopSpelling"')
+_TEXT_QUOTE_START = re.compile(
+    r"(?im)^[ \t]*(On\b[^\n]{0,300}(\n[^\n]{0,300})?wrote:[ \t]*$"
+    r"|-{2,}[ \t]*Original Message[ \t]*-{2,}|_{10,}[ \t]*$"
+    r"|From:[^\n]*\n(Sent|Date):)")
+_URL = re.compile(r"https?://[^\s<>\"')\]]+")
+_HTML_TAG = re.compile(r"(?i)<(p|div|br|html|body|span|blockquote|table|font|b|i|a)\b[^>]*>")
+_PLACEHOLDER = re.compile(r"\{\{|\}\}|\[[A-Za-z _/-]{2,40}\]|<[a-z_ ]{2,30}>")
+
+
+def html_to_text(value: str | None, *, cut_quotes: bool = True) -> str:
+    """Readable text from an email body: line breaks kept, tags and
+    entities gone, quoted history cut (Gmail/Outlook markers, `On ...
+    wrote:`, `>` lines). Falls back to the uncut text if cutting would
+    leave nothing."""
+    raw = str(value or "")
+    text = raw
+    if _HTML_TAG.search(raw):
+        body = raw
+        if cut_quotes:
+            match = _HTML_QUOTE_START.search(body)
+            if match and match.start() > 0:
+                body = body[:match.start()]
+        body = re.sub(r"(?is)<(script|style|head)\b.*?</\1>", " ", body)
+        body = re.sub(r"(?i)<br\s*/?>", "\n", body)
+        body = re.sub(r"(?i)</(p|div|li|tr|h[1-6]|blockquote)>", "\n", body)
+        body = re.sub(r"<[^>]+>", "", body)
+        text = html_mod.unescape(body)
+    text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\xa0", " ")
+    if cut_quotes:
+        match = _TEXT_QUOTE_START.search(text)
+        if match and text[:match.start()].strip():
+            text = text[:match.start()]
+        lines = text.split("\n")
+        for i, line in enumerate(lines):
+            if line.lstrip().startswith(">") and "\n".join(lines[:i]).strip():
+                text = "\n".join(lines[:i])
+                break
+    text = "\n".join(line.rstrip() for line in text.split("\n"))
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if not text and cut_quotes:
+        return html_to_text(value, cut_quotes=False)
+    return text
+
+
+def text_to_html(text: str) -> str:
+    """Plain text to plain-looking HTML: one `<p>` per paragraph, `<br>` for
+    a single line break. Escaped; no styling, no tracking."""
+    paragraphs = re.split(r"\n\s*\n", str(text or "").strip())
+    return "".join("<p>" + "<br>".join(html_mod.escape(line) for line in p.split("\n")) + "</p>"
+                   for p in paragraphs if p.strip())
+
+
+def _quote(text: str) -> str:
+    """Slack mrkdwn block quote, escaped (a reply can't ping @channel)."""
+    lines = events_mod._mrkdwn(str(text or "")).split("\n") or [""]
+    return "\n".join(">" + line if line.strip() else ">" for line in lines)[:2900]
+
+
+def _first_name(name: str | None) -> str:
+    return (str(name or "").strip().split() or ["them"])[0]
+
+
+def _parse_time(value) -> datetime | None:
+    if not value:
+        return None
+    try:
+        moment = datetime.fromisoformat(str(value).strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
+
+
+def _iso(moment: datetime) -> str:
+    return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.") + \
+        f"{moment.microsecond // 1000:03d}Z"
+
+
+def _et(moment: datetime) -> datetime:
+    """US Eastern. zoneinfo when the runtime has tzdata, else the US rule
+    (EDT from the second Sunday of March 07:00 UTC to the first Sunday of
+    November 06:00 UTC)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return moment.astimezone(ZoneInfo("America/New_York"))
+    except Exception:
+        return _et_rule(moment)
+
+
+def _et_rule(moment: datetime) -> datetime:
+    year = moment.year
+    march = datetime(year, 3, 8, 7, tzinfo=timezone.utc)
+    november = datetime(year, 11, 1, 6, tzinfo=timezone.utc)
+    start = march + timedelta(days=(6 - march.weekday()) % 7)
+    end = november + timedelta(days=(6 - november.weekday()) % 7)
+    dst = start <= moment.astimezone(timezone.utc) < end
+    zone = timezone(timedelta(hours=-4 if dst else -5), "EDT" if dst else "EST")
+    return moment.astimezone(zone)
+
+
+def _display_time(moment: datetime) -> str:
+    """'3:43 AM EDT', the zone today's alerts already use."""
+    return _et(moment).strftime("%-I:%M %p %Z")
+
+
+def _sheet_time(moment: datetime | None) -> str:
+    """'2026-10-08 03:39' in US Eastern, the sheet's Date / Sent at format."""
+    return _et(moment).strftime("%Y-%m-%d %H:%M") if moment else ""
+
+
+def slack_thread_link(channel: str | None, ts: str | None) -> str:
+    return f"{SLACK_WORKSPACE}/archives/{channel}/p{str(ts).replace('.', '')}" \
+        if channel and ts else ""
+
+
+def _norm_id(value) -> str:
+    return str(value or "").strip().strip("<>").strip().lower()
+
+
+def message_key(ev: dict) -> str:
+    """The reply's identity for de-duplication: Smartlead's message id, else
+    a hash of the address, the reply time and the text."""
+    mid = _norm_id((ev.get("smartlead") or {}).get("message_id"))
+    if mid:
+        return f"mid:{mid}"
+    basis = "|".join(str(ev.get(k) or "") for k in ("lead_email", "reply_time", "reply_raw"))
+    return "h:" + hashlib.sha256(basis.encode()).hexdigest()[:24]
+
+
+def text_guards(reply_text: str, *, intent: str, asset_value: str,
+                allowed_links: set[str]) -> list[str]:
+    """Deterministic checks on the model's text before anything auto-sends.
+    Any hit turns an auto-send into a draft; none ever edits the text."""
+    problems = []
+    if not reply_text.strip():
+        problems.append("empty reply text")
+    if len(reply_text) > MAX_REPLY_CHARS:
+        problems.append(f"reply longer than {MAX_REPLY_CHARS} characters")
+    if "—" in reply_text or "–" in reply_text:
+        problems.append("contains a dash Luka never uses")
+    if _PLACEHOLDER.search(reply_text):
+        problems.append("contains a placeholder")
+    links = {m.group(0).rstrip(".,;:!?") for m in _URL.finditer(reply_text)}
+    unknown = [link for link in links if link not in allowed_links]
+    if unknown:
+        problems.append("contains a link that is not a configured asset")
+    if intent == "yes" and asset_value and asset_value not in reply_text:
+        problems.append("the lane's next-step link is missing")
+    return problems
+
+
+# ───────────────────────────────────────────────────────────────── slack UI
+
+def _section(text: str) -> dict:
+    return {"type": "section", "text": {"type": "mrkdwn", "text": text[:2900] or " "}}
+
+
+def _context(text: str) -> dict:
+    return {"type": "context", "elements": [{"type": "mrkdwn", "text": text[:2900] or " "}]}
+
+
+def _attio_shaped(ev: dict, lead: dict | None) -> tuple[dict, dict]:
+    """Minimal Attio-shaped person + enrollment so `events.slack_alert_blocks`
+    renders the parent exactly like today's alert."""
+    name = ev.get("lead_name") or (lead or {}).get("name") or ev.get("lead_email")
+    title = ev.get("job_title") or (lead or {}).get("job_title")
+    person = {"values": {"name": [{"full_name": name}] if name else [],
+                         "job_title": [{"value": title}] if title else []}}
+    enrollment = {"values": {"campaign_name": [{"value": ev.get("campaign_name")}]
+                             if ev.get("campaign_name") else []}}
+    return person, enrollment
+
+
+QUESTION_TITLE = "Question from a lead"
+POSITIVE_TITLE = "Positive email reply"
+
+
+_INVISIBLE = re.compile(r"[\s\u200b\u200c\u200d\u2060\ufeff]+")
+
+
+def is_empty_reply(ev: dict) -> bool:
+    """No visible text and no attachment (ingest's `empty_reply`, or the
+    text itself)."""
+    if ev.get("attachments"):
+        return False
+    if ev.get("empty_reply"):
+        return True
+    return not _INVISIBLE.sub("", html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
+
+
+def needs_reply(ev: dict) -> bool:
+    """Opens a thread: `needs_reply` from the hand-off (positive, or a Jev
+    question), falling back to `is_positive` for an older hand-off."""
+    return bool(ev.get("needs_reply", ev.get("is_positive")))
+
+
+def parent_title(ev: dict) -> str:
+    return POSITIVE_TITLE if ev.get("is_positive") else QUESTION_TITLE
+
+
+def parent_blocks(ev: dict, lead: dict | None, reply_text: str) -> list:
+    """Today's alert (`events.slack_alert_blocks`) minus its footer; the
+    fast-reply status footer is appended by `_with_status`. A question-only
+    reply gets its own header."""
+    person, enrollment = _attio_shaped(ev, lead)
+    company = ev.get("company_name") or ((lead or {}).get("company") or {}).get("name")
+    blocks = events_mod.slack_alert_blocks(person, company, "reply_received", enrollment,
+                                           reply_text, ev.get("reply_class"),
+                                           when=ev.get("reply_time"))
+    if blocks and blocks[-1].get("type") == "context":
+        blocks = blocks[:-1]
+    if blocks and blocks[0].get("type") == "header":
+        blocks[0] = {**blocks[0], "text": {**blocks[0]["text"], "text": parent_title(ev)}}
+    return blocks
+
+
+def _with_status(blocks: list, status: str, campaign: str | None) -> list:
+    footer = f"Fast reply: {status}" + (f" · {events_mod._mrkdwn(campaign)}" if campaign else "")
+    return list(blocks) + [_context(footer)]
+
+
+def their_reply_blocks(name: str, text: str, reply_class: dict | None,
+                       auto: bool) -> tuple[str, list]:
+    head = f"*{events_mod._mrkdwn(name)} replied:*"
+    blocks = [_section(head + "\n" + _quote(text or "(no text)"))]
+    notes = [events_mod._reply_label(reply_class)] if reply_class else []
+    if auto:
+        notes.append("auto-reply, not answered")
+    if notes:
+        blocks.append(_context(" · ".join(n for n in notes if n)))
+    return f"{name} replied", blocks
+
+
+def sent_blocks(first: str, when: str, how: str, intent: str, text: str,
+                note: str = "") -> tuple[str, list]:
+    head = f"✅ Sent to {events_mod._mrkdwn(first)} at {when} — {how} · intent {intent}"
+    blocks = [_section(head), _section(_quote(text))]
+    if note:
+        blocks.append(_context(events_mod._mrkdwn(note)))
+    return f"Sent to {first} at {when}", blocks
+
+
+def scheduled_blocks(first: str, when: str, minutes_after: int | None, intent: str,
+                     text: str, note: str = "") -> tuple[str, list]:
+    after = f" ({minutes_after} min after their reply)" if minutes_after is not None else ""
+    head = (f"\u2705 Scheduled to {events_mod._mrkdwn(first)} · goes out ~{when}{after}"
+            f" \u2014 auto · intent {intent}")
+    blocks = [_section(head), _section(_quote(text))]
+    if note:
+        blocks.append(_context(events_mod._mrkdwn(note)))
+    return f"Scheduled to {first}, goes out ~{when}", blocks
+
+
+def draft_blocks(intent: str, reason: str, text: str, draft_id: str | None,
+                 app_url: str | None, first: str, book_label: str | None = None) -> tuple[str, list]:
+    """Header: intent + one short reason (the model's). The gate list goes
+    to the sheet's Notes, not here."""
+    short = reason if len(reason) <= 160 else reason[:157].rstrip() + "..."
+    head = (f"\U0001F4DD Draft, needs your OK · {intent}"
+            + (f" · {events_mod._mrkdwn(short)}" if short else ""))
+    blocks: list = [_section(head), _section(_quote(text))]
+    elements: list = []
+    if draft_id and book_label:
+        elements.append({
+            "type": "button", "action_id": BOOK_ACTION_ID, "value": draft_id, "style": "primary",
+            "text": {"type": "plain_text", "text": "Book it"},
+            "confirm": {"title": {"type": "plain_text", "text": "Book this time?"},
+                        "text": {"type": "mrkdwn",
+                                 "text": f"Books {events_mod._mrkdwn(book_label)} on Luka's calendar, "
+                                         f"then sends {events_mod._mrkdwn(first)} the confirmation."},
+                        "confirm": {"type": "plain_text", "text": "Book"},
+                        "deny": {"type": "plain_text", "text": "Cancel"}},
+        })
+    elif draft_id:
+        elements.append({
+            "type": "button", "action_id": SEND_ACTION_ID, "value": draft_id, "style": "primary",
+            "text": {"type": "plain_text", "text": "Send"},
+            "confirm": {"title": {"type": "plain_text", "text": "Send this reply?"},
+                        "text": {"type": "mrkdwn",
+                                 "text": f"It goes to {events_mod._mrkdwn(first)} from Smartlead, "
+                                         "in the same email thread."},
+                        "confirm": {"type": "plain_text", "text": "Send"},
+                        "deny": {"type": "plain_text", "text": "Cancel"}},
+        })
+    if app_url:
+        elements.append({"type": "button", "action_id": OPEN_ACTION_ID, "url": app_url,
+                         "text": {"type": "plain_text", "text": "Open in Smartlead"}})
+    if elements:
+        blocks.append({"type": "actions", "elements": elements})
+    return "Draft reply needs your OK", blocks
+
+
+REPLACED_BY_DRAFT = "\u2193 Replaced by a newer draft"
+REPLACED_BY_SEND = "\u2193 Replaced: a newer reply was sent"
+ALREADY_REPLACED = "Already replaced \u2014 use the newest draft"
+
+
+def replaced_blocks(header: str, text: str) -> tuple[str, list]:
+    """A superseded draft: no buttons, the header says so, the text stays
+    visible in grey."""
+    return header, [_section(f"*{header}*"), _context(_quote(text))]
+
+
+def failure_blocks(reason: str) -> tuple[str, list]:
+    text = f"⚠️ Couldn't draft: {events_mod._mrkdwn(reason)}. Reply in Smartlead."
+    return text, [_section(text)]
+
+
+def referral_card_blocks(rec: dict, *, status_line: str = "", with_actions: bool = True
+                         ) -> tuple[str, list]:
+    """The referral approval card: who left, who now, title, level and
+    campaign, the rewritten email and bump, and the buttons."""
+    m = events_mod._mrkdwn
+    x, y = rec.get("x_name") or rec.get("x_email"), rec.get("y_name") or rec.get("y_email")
+    who = f"{m(x)} left {m(rec.get('company') or 'the company')}" if rec.get("original_left") \
+        else f"{m(x)} at {m(rec.get('company') or 'the company')} pointed to"
+    scope = f" ({m(rec['scope'])})" if rec.get("scope") else ""
+    level = rec.get("level")
+    route = f"{level} \u2192 {m(rec.get('campaign_name') or '')}" if level else "level unknown, pick one"
+    head = (f"\U0001F501 *Referral* · {who} \u2192 *{m(y)}*{scope} · "
+            f"{m(rec.get('title') or 'title unknown')} · {route}")
+    blocks: list = [_section(head),
+                    _section(f"*Subject:* {m(rec.get('subject') or '')}\n" + _quote(rec.get("body") or "")),
+                    _section("*Bump, 4 days later if no reply:*\n" + _quote(rec.get("bump") or ""))]
+    if rec.get("reply_snippet"):
+        blocks.append(_context(f"{m(_first_name(x))}'s reply: \u201c{m(rec['reply_snippet'])}\u201d"))
+    if rec.get("problems"):
+        blocks.append(_context("\u26A0\uFE0F Not sendable as written: " + m("; ".join(rec["problems"]))))
+    if status_line:
+        blocks.append(_section(status_line))
+    elif with_actions:
+        y_email = rec.get("y_email")
+        skip = {"type": "button", "action_id": REF_SKIP_ACTION_ID, "value": y_email,
+                "text": {"type": "plain_text", "text": "Skip"}}
+        if rec.get("problems"):
+            elements = [skip]
+        elif level:
+            elements = [{"type": "button", "action_id": REF_APPROVE_ACTION_ID, "value": y_email,
+                         "style": "primary", "text": {"type": "plain_text", "text": "Approve & queue"},
+                         "confirm": {"title": {"type": "plain_text", "text": "Queue this referral?"},
+                                     "text": {"type": "mrkdwn", "text": f"{m(y)} gets this email from "
+                                              f"{m(rec.get('campaign_name') or '')}, then the bump."},
+                                     "confirm": {"type": "plain_text", "text": "Queue"},
+                                     "deny": {"type": "plain_text", "text": "Cancel"}}}, skip]
+        else:
+            # One action_id per button: Slack refuses duplicates in a message
+            # with invalid_blocks (the prod PMC card, 2026-10-08).
+            elements = [{"type": "button", "action_id": f"{REF_LEVEL_ACTION_ID}_{lvl}",
+                         "value": f"{y_email}|{lvl}", "text": {"type": "plain_text",
+                                                               "text": f"Queue as {lvl}"}}
+                        for lvl in referrals_mod.LEVELS] + [skip]
+        blocks.append({"type": "actions", "elements": elements})
+    return f"Referral: {x} \u2192 {y}", blocks
+
+
+def referral_candidate(ev: dict, email: str) -> bool:
+    """Worth an extraction call: Jev read it as left company / out of
+    office / referral, or the reply names another address at the lead's
+    company."""
+    if str((ev.get("reply_class") or {}).get("type")) in referrals_mod.REFERRAL_JEV_TYPES:
+        return True
+    text = str(ev.get("reply_raw") or ev.get("reply_text") or "")
+    return any(referrals_mod.same_company(found, email) and found.lower() != email.lower()
+               for found in re.findall(r"[\w.+'-]+@[\w-]+(?:\.[\w-]+)+", text))
+
+
+# ─────────────────────────────────────────────────────────────── clients
+
+# ──────────────────────────────────────────────────────────── Block Kit limits
+
+def _bk_text(obj, limit: int, *, plain: bool = False) -> dict:
+    o = dict(obj) if isinstance(obj, dict) else {"type": "mrkdwn", "text": str(obj or "")}
+    text = str(o.get("text") or "")
+    o["text"] = (text if text.strip() else "-")[:limit]
+    if plain or o.get("type") not in ("mrkdwn", "plain_text"):
+        o["type"] = "plain_text" if plain or o.get("type") != "mrkdwn" else "mrkdwn"
+    return o
+
+
+def validate_blocks(blocks: list) -> list:
+    """Every message's blocks inside Slack's Block Kit limits (50 blocks;
+    section 3000, field 2000, header 150, context 10 elements; actions 25
+    elements, button text 75, value 2000, url 3000, unique action_id;
+    confirm title 100, text 300, buttons 30; no empty text). Truncates and
+    dedupes; never raises."""
+    out, seen = [], set()
+    for block in (blocks or [])[:50]:
+        if not isinstance(block, dict):
+            continue
+        b, kind = dict(block), block.get("type")
+        if kind == "section":
+            if "text" in b:
+                b["text"] = _bk_text(b["text"], 3000)
+            if b.get("fields"):
+                b["fields"] = [_bk_text(f, 2000) for f in b["fields"][:10]]
+            if "text" not in b and not b.get("fields"):
+                continue
+        elif kind == "header":
+            b["text"] = _bk_text(b.get("text"), 150, plain=True)
+        elif kind == "context":
+            elements = [(_bk_text(e, 3000) if e.get("type") in ("mrkdwn", "plain_text") else e)
+                        for e in (b.get("elements") or [])[:10] if isinstance(e, dict)]
+            if not elements:
+                continue
+            b["elements"] = elements
+        elif kind == "actions":
+            elements = []
+            for element in (b.get("elements") or [])[:25]:
+                if not isinstance(element, dict):
+                    continue
+                e = dict(element)
+                if "text" in e:
+                    e["text"] = _bk_text(e["text"], 75, plain=True)
+                if "value" in e:
+                    e["value"] = str(e["value"])[:2000]
+                if "url" in e:
+                    e["url"] = str(e["url"])[:3000]
+                if e.get("action_id"):
+                    base = str(e["action_id"])[:240]
+                    action_id, n = base, 2
+                    while action_id in seen:
+                        action_id, n = f"{base}__{n}", n + 1
+                    seen.add(action_id)
+                    e["action_id"] = action_id
+                if isinstance(e.get("confirm"), dict):
+                    c = dict(e["confirm"])
+                    c["title"] = _bk_text(c.get("title"), 100, plain=True)
+                    c["text"] = _bk_text(c.get("text"), 300)
+                    c["confirm"] = _bk_text(c.get("confirm") or "OK", 30, plain=True)
+                    c["deny"] = _bk_text(c.get("deny") or "Cancel", 30, plain=True)
+                    e["confirm"] = c
+                elements.append(e)
+            if not elements:
+                continue
+            b["elements"] = elements
+        out.append(b)
+    return out
+
+
+def minimal_blocks(text: str, blocks: list) -> list:
+    """The fallback card when Slack still says invalid_blocks: every
+    visible text in one section, then the same buttons (no confirm)."""
+    parts = []
+    for b in blocks or []:
+        if b.get("type") in ("section", "header"):
+            parts.append(str((b.get("text") or {}).get("text") or ""))
+        elif b.get("type") == "context":
+            parts += [str(e.get("text") or "") for e in b.get("elements") or [] if isinstance(e, dict)]
+    body = "\n".join(p for p in parts if p.strip()) or text
+    out = [{"type": "section", "text": {"type": "mrkdwn", "text": body[:2900] or "-"}}]
+    for b in blocks or []:
+        if b.get("type") == "actions":
+            buttons = [{k: v for k, v in e.items() if k in ("type", "action_id", "value", "text", "url")}
+                       for e in b.get("elements") or [] if isinstance(e, dict)]
+            if buttons:
+                out.append({"type": "actions", "elements": buttons})
+    return validate_blocks(out)
+
+
+class Http:
+    """JSON over the one opener seam."""
+
+    def __init__(self, opener, sleep=time.sleep) -> None:
+        self.opener = opener
+        self.sleep = sleep
+
+    def call(self, method: str, url: str, *, body: dict | None = None,
+             headers: dict | None = None, timeout: float = 30) -> tuple[int, object]:
+        data = json.dumps(body).encode() if body is not None else None
+        hdrs = {"User-Agent": USER_AGENT, **(headers or {})}
+        if data is not None:
+            hdrs.setdefault("Content-Type", "application/json")
+        request = urllib.request.Request(url, data=data, headers=hdrs, method=method)
+        status, raw = self.opener(request, timeout)
+        try:
+            parsed = json.loads(raw) if raw else {}
+        except (TypeError, ValueError):
+            parsed = {"_unparsed": (raw or b"")[:300].decode("utf-8", "replace")
+                      if isinstance(raw, bytes) else str(raw)[:300]}
+        return status, parsed
+
+
+class Slack:
+    def __init__(self, http: Http, token: str, log=None) -> None:
+        self.http, self.token = http, token
+        self.log = log or (lambda **fields: None)
+
+    def _api(self, method: str, body: dict) -> dict:
+        try:
+            status, data = self.http.call(
+                "POST", SLACK_API + method, body=body, timeout=10,
+                headers={"Authorization": f"Bearer {self.token}",
+                         "Content-Type": "application/json; charset=utf-8"})
+        except Exception as e:
+            raise ReplyAgentError(f"Slack {method} unreachable ({type(e).__name__})") from None
+        if not isinstance(data, dict) or data.get("ok") is not True:
+            error = data.get("error") if isinstance(data, dict) else None
+            raise ReplyAgentError(f"Slack {method} failed ({error or f'http {status}'})")
+        return data
+
+    def post(self, channel: str, text: str, blocks: list, thread_ts: str | None = None) -> str:
+        """Blocks validated first; if Slack still says invalid_blocks, a
+        minimal card with the same buttons, then text only, so a message
+        (a referral card, a draft) is never lost to its formatting."""
+        blocks = validate_blocks(blocks)
+        body = {"channel": channel, "text": str(text or "-")[:3000],
+                "unfurl_links": False, "unfurl_media": False}
+        if thread_ts:
+            body["thread_ts"] = thread_ts
+        try:
+            return str(self._api("chat.postMessage", {**body, "blocks": blocks}).get("ts"))
+        except ReplyAgentError as e:
+            if "invalid_blocks" not in str(e):
+                raise
+        self.log(kind="slack_fallback", step="minimal_blocks")
+        minimal = minimal_blocks(text, blocks)
+        try:
+            return str(self._api("chat.postMessage", {**body, "blocks": minimal}).get("ts"))
+        except ReplyAgentError as e:
+            if "invalid_blocks" not in str(e):
+                raise
+        self.log(kind="slack_fallback", step="text_only")
+        summary = str(((minimal[0].get("text") or {}).get("text")) if minimal else text)
+        return str(self._api("chat.postMessage", {**body, "text": summary[:3000]}).get("ts"))
+
+    def update(self, channel: str, ts: str, text: str, blocks: list) -> None:
+        self._api("chat.update", {"channel": channel, "ts": ts, "text": str(text or "-")[:3000],
+                                  "blocks": validate_blocks(blocks)})
+
+    def delete(self, channel: str, ts: str) -> None:
+        """The bot's own message (chat:write covers it)."""
+        self._api("chat.delete", {"channel": channel, "ts": ts})
+
+
+class Smartlead:
+    """The four calls fast reply needs. The key rides in the query string
+    (Smartlead's only auth) and never appears in an error."""
+
+    def __init__(self, http: Http, api_key: str) -> None:
+        self.http, self.api_key = http, api_key
+
+    def _call(self, method: str, path: str, body: dict | None = None,
+              params: dict | None = None):
+        if not self.api_key:
+            raise ReplyAgentError("SMARTLEAD_API_KEY is not set")
+        query = urllib.parse.urlencode({**(params or {}), "api_key": self.api_key})
+        for attempt in range(3):
+            try:
+                status, data = self.http.call(method, f"{SMARTLEAD_BASE}{path}?{query}",
+                                              body=body, timeout=30)
+            except Exception as e:
+                raise ReplyAgentError(f"Smartlead {method} {path} unreachable "
+                                      f"({type(e).__name__})") from None
+            if status == 429 and attempt < 2:
+                self.http.sleep(2 * (attempt + 1))
+                continue
+            if not 200 <= status < 300:
+                detail = ""
+                if isinstance(data, dict):
+                    detail = str(data.get("message") or data.get("error")
+                                 or data.get("_unparsed") or "")[:160]
+                raise ReplyAgentError(f"Smartlead {method} {path} -> {status}"
+                                      + (f": {detail}" if detail else ""))
+            return data
+        raise ReplyAgentError(f"Smartlead {method} {path} -> 429")
+
+    def lead_id(self, email: str) -> str | None:
+        from .smartlead import _lead_id_from_response
+        return _lead_id_from_response(self._call("GET", "/leads/", params={"email": email}))
+
+    def lead_categories(self, email: str) -> tuple[str | None, dict[str, int | None]]:
+        """(lead id, {campaign id: lead_category_id}) from GET /leads/?email=
+        (`lead_campaign_data[].lead_category_id`, verified live 2026-10-08)."""
+        data = self._call("GET", "/leads/", params={"email": email})
+        if not isinstance(data, dict) or not data.get("id"):
+            return None, {}
+        current = {}
+        for row in data.get("lead_campaign_data") or []:
+            if isinstance(row, dict) and row.get("campaign_id") is not None:
+                value = row.get("lead_category_id")
+                current[str(row["campaign_id"])] = int(value) if value not in (None, "") else None
+        return str(data["id"]), current
+
+    def set_category(self, campaign_id: str, lead_id: str, category_id: int) -> bool:
+        """POST /campaigns/{cid}/leads/{lead_id}/category, never pausing the
+        lead; 200 {"ok": true} (verified live 2026-10-08)."""
+        if int(category_id) == 4:
+            raise ReplyAgentError("category 4 (Do Not Contact) is never written by code")
+        data = self._call("POST", f"/campaigns/{campaign_id}/leads/{lead_id}/category",
+                          body={"category_id": int(category_id), "pause_lead": False})
+        return bool(isinstance(data, dict) and data.get("ok"))
+
+    def history(self, campaign_id: str, lead_id: str) -> list[dict]:
+        data = self._call("GET", f"/campaigns/{campaign_id}/leads/{lead_id}/message-history")
+        rows = data.get("history") if isinstance(data, dict) else data
+        if isinstance(rows, dict):
+            rows = rows.get("history") or rows.get("data")
+        return [r for r in rows or [] if isinstance(r, dict)]
+
+    def campaign_name(self, campaign_id: str) -> str | None:
+        data = self._call("GET", f"/campaigns/{campaign_id}")
+        return data.get("name") if isinstance(data, dict) else None
+
+    def reply(self, campaign_id: str, body: dict):
+        return self._call("POST", f"/campaigns/{campaign_id}/reply-email-thread", body=body)
+
+    def add_lead(self, campaign_id: str, lead: dict) -> bool:
+        """One lead, the body `smartlead.lead_body` builds (custom fields,
+        duplicate refusal armed). True only when Smartlead says it landed."""
+        from .smartlead import _add_lead_ok, lead_body
+        return _add_lead_ok(self._call("POST", f"/campaigns/{campaign_id}/leads",
+                                       body=lead_body(lead)))
+
+    def ensure_active(self, campaign_id: str) -> str:
+        """START the campaign unless it is already ACTIVE; returns the
+        status seen first. (A referral campaign that ran out of leads
+        reads COMPLETED and would hold a new lead.)"""
+        data = self._call("GET", f"/campaigns/{campaign_id}")
+        status = str((data or {}).get("status") or "").upper() if isinstance(data, dict) else ""
+        if status != "ACTIVE":
+            self._call("POST", f"/campaigns/{campaign_id}/status", body={"status": "START"})
+        return status
+
+
+class OpenRouter:
+    def __init__(self, http: Http, api_key: str, model: str) -> None:
+        self.http, self.api_key, self.model = http, api_key, model
+
+    def request_body(self, messages: list[dict], schema: dict | None = None,
+                     name: str = "reply_decision") -> dict:
+        return {
+            "model": self.model,
+            "messages": messages,
+            "response_format": {"type": "json_schema", "json_schema": {
+                "name": name, "strict": True, "schema": schema or OUTPUT_SCHEMA}},
+            "reasoning": {"effort": "high"},
+            "max_tokens": MODEL_MAX_TOKENS,
+            "usage": {"include": True},
+        }
+
+    def complete(self, messages: list[dict]) -> tuple[dict, dict]:
+        content, usage = self._content(messages, OUTPUT_SCHEMA, "reply_decision")
+        return parse_output(content), usage
+
+    def complete_json(self, messages: list[dict], schema: dict, name: str) -> tuple[dict, dict]:
+        """Any structured-output call: the one JSON object, or an error."""
+        content, usage = self._content(messages, schema, name)
+        text = str(content).strip()
+        start, end = text.find("{"), text.rfind("}")
+        try:
+            obj = json.loads(text[start:end + 1]) if start >= 0 and end > start else None
+        except ValueError:
+            obj = None
+        if not isinstance(obj, dict):
+            raise ReplyAgentError(f"model output for {name} was not one JSON object")
+        return obj, usage
+
+    def _content(self, messages: list[dict], schema: dict, name: str) -> tuple[str, dict]:
+        if not self.api_key:
+            raise ReplyAgentError("OPENROUTER_API_KEY is not set")
+        try:
+            status, data = self.http.call(
+                "POST", OPENROUTER_URL, body=self.request_body(messages, schema, name),
+                timeout=MODEL_TIMEOUT_S,
+                headers={"Authorization": f"Bearer {self.api_key}", "X-Title": "gtm-hub fast reply"})
+        except Exception as e:
+            raise ReplyAgentError(f"model call failed ({type(e).__name__})") from None
+        if not 200 <= status < 300 or not isinstance(data, dict) or data.get("error"):
+            error = data.get("error") if isinstance(data, dict) else None
+            message = (error.get("message") if isinstance(error, dict) else error) or ""
+            raise ReplyAgentError(f"model call failed (http {status}"
+                                  + (f": {str(message)[:120]}" if message else "") + ")")
+        usage = usage_summary(data.get("usage") or {}, data.get("model") or self.model)
+        choice = (data.get("choices") or [{}])[0] or {}
+        content = (choice.get("message") or {}).get("content")
+        if isinstance(content, list):
+            content = "".join(p.get("text", "") for p in content if isinstance(p, dict))
+        if not content:
+            raise ReplyAgentError(f"model returned no answer "
+                                  f"(finish_reason {choice.get('finish_reason')})")
+        return content, usage
+
+
+_TOKEN_CACHE: dict[str, dict] = {}
+
+
+class SheetError(RuntimeError):
+    """A short, safe reason (`invalid_grant`, `http 403`): never a token."""
+
+
+class ReplySheet:
+    """The reply log: values.append one row per reply, values.update I-L
+    after a Send-button send. Off unless the sheet id, tab and all three
+    OAuth values are set. The access token is cached per client id until a
+    minute before it expires (a warm Lambda reuses it)."""
+
+    def __init__(self, http: Http, config: Config) -> None:
+        self.http, self.config = http, config
+
+    @property
+    def enabled(self) -> bool:
+        c = self.config
+        return bool(c.sheet_id and c.sheet_tab and c.gsheets_client_id
+                    and c.gsheets_client_secret and c.gsheets_refresh_token)
+
+    def _token(self) -> str:
+        c = self.config
+        cached = _TOKEN_CACHE.get(c.gsheets_client_id)
+        if cached and cached["expires"] > time.time() + 60:
+            return cached["token"]
+        form = urllib.parse.urlencode({
+            "grant_type": "refresh_token", "client_id": c.gsheets_client_id,
+            "client_secret": c.gsheets_client_secret,
+            "refresh_token": c.gsheets_refresh_token}).encode()
+        request = urllib.request.Request(
+            GOOGLE_TOKEN_URL, data=form, method="POST",
+            headers={"Content-Type": "application/x-www-form-urlencoded", "User-Agent": USER_AGENT})
+        try:
+            status, raw = self.http.opener(request, 20)
+            data = json.loads(raw or b"{}")
+        except Exception as e:
+            raise SheetError(f"token refresh unreachable ({type(e).__name__})") from None
+        if not 200 <= status < 300 or not data.get("access_token"):
+            raise SheetError(str(data.get("error") or f"token http {status}"))
+        _TOKEN_CACHE[c.gsheets_client_id] = {
+            "token": data["access_token"],
+            "expires": time.time() + float(data.get("expires_in") or 3000)}
+        return data["access_token"]
+
+    def _range(self, cells: str) -> str:
+        tab = self.config.sheet_tab.replace("'", "''")
+        return urllib.parse.quote(f"'{tab}'!{cells}", safe="")
+
+    def _call(self, method: str, url: str, body: dict) -> dict:
+        status, data = self.http.call(method, url, body=body, timeout=20,
+                                      headers={"Authorization": f"Bearer {self._token()}"})
+        if not 200 <= status < 300 or not isinstance(data, dict):
+            error = (data.get("error") or {}) if isinstance(data, dict) else {}
+            raise SheetError(f"sheets http {status}"
+                             + (f" {error.get('status')}" if isinstance(error, dict)
+                                and error.get("status") else ""))
+        return data
+
+    def append(self, row: list) -> int | None:
+        """Appends one A-O row (Status sent as null, which Sheets skips) and
+        returns its row number from `updates.updatedRange`."""
+        values = list(row)
+        values[STATUS_COLUMN] = None
+        url = (f"{SHEETS_API}{self.config.sheet_id}/values/{self._range('A:O')}:append"
+               "?valueInputOption=RAW&insertDataOption=INSERT_ROWS")
+        data = self._call("POST", url, {"values": [values]})
+        found = re.search(r"![A-Z]+(\d+)", str((data.get("updates") or {}).get("updatedRange") or ""))
+        return int(found.group(1)) if found else None
+
+    def update_how(self, row_number: int, how: str) -> None:
+        """Column J (How) of one row only."""
+        cells = f"J{int(row_number)}:J{int(row_number)}"
+        url = f"{SHEETS_API}{self.config.sheet_id}/values/{self._range(cells)}?valueInputOption=RAW"
+        self._call("PUT", url, {"range": f"'{self.config.sheet_tab}'!{cells}",
+                                "majorDimension": "ROWS", "values": [[how]]})
+
+    def update_notes(self, row_number: int, notes: str) -> None:
+        """Column O (Notes) of one row only."""
+        cells = f"O{int(row_number)}:O{int(row_number)}"
+        url = f"{SHEETS_API}{self.config.sheet_id}/values/{self._range(cells)}?valueInputOption=RAW"
+        self._call("PUT", url, {"range": f"'{self.config.sheet_tab}'!{cells}",
+                                "majorDimension": "ROWS", "values": [[notes]]})
+
+    def update_sent(self, row_number: int, values: list) -> None:
+        """Columns I-L of one row only: sent text, how, sent at, minutes."""
+        cells = f"I{int(row_number)}:L{int(row_number)}"
+        url = f"{SHEETS_API}{self.config.sheet_id}/values/{self._range(cells)}?valueInputOption=RAW"
+        self._call("PUT", url, {"range": f"'{self.config.sheet_tab}'!{cells}",
+                                "majorDimension": "ROWS", "values": [list(values)]})
+
+
+def usage_summary(usage: dict, model: str) -> dict:
+    prompt = int(usage.get("prompt_tokens") or 0)
+    completion = int(usage.get("completion_tokens") or 0)
+    details = usage.get("completion_tokens_details") or {}
+    cost = usage.get("cost")
+    if not isinstance(cost, (int, float)):
+        cost = (prompt * PRICE_IN_PER_MTOK + completion * PRICE_OUT_PER_MTOK) / 1_000_000
+    return {"model": model, "prompt_tokens": prompt, "completion_tokens": completion,
+            "reasoning_tokens": int(details.get("reasoning_tokens") or 0),
+            "cost_usd": round(float(cost), 5)}
+
+
+def parse_output(content: str) -> dict:
+    """The one JSON object, validated; anything else is a ReplyAgentError."""
+    text = str(content).strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", text)
+    start, end = text.find("{"), text.rfind("}")
+    try:
+        obj = json.loads(text[start:end + 1]) if start >= 0 and end > start else None
+    except ValueError:
+        obj = None
+    if not isinstance(obj, dict):
+        raise ReplyAgentError("model output was not one JSON object")
+    intent = obj.get("intent")
+    reply_text = obj.get("reply_text")
+    if intent not in INTENTS or not isinstance(obj.get("auto_send_ok"), bool) \
+            or not isinstance(reply_text, str) or not reply_text.strip():
+        raise ReplyAgentError("model output failed the contract")
+    follow = obj.get("follow_up_date")
+    follow = follow if isinstance(follow, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", follow) \
+        else None
+    return {"intent": intent, "auto_send_ok": obj["auto_send_ok"],
+            "reason": str(obj.get("reason") or "").strip()[:300],
+            "reply_text": reply_text.strip(), "follow_up_date": follow,
+            "offer_times": obj.get("offer_times") is True, "booking": _booking(obj.get("booking"))}
+
+
+def _booking(raw) -> dict:
+    raw = raw if isinstance(raw, dict) else {}
+    kind = raw.get("kind") if raw.get("kind") in BOOKING_KINDS else "none"
+    return {"kind": kind, **{k: (str(raw[k]).strip() if isinstance(raw.get(k), str) and raw[k].strip()
+                                 else None) for k in ("start_local", "tz", "day")}}
+
+
+# ─────────────────────────────────────────────────────────────── calendar
+
+_CLOCK = re.compile(r"(?i)\b(\d{1,2})(?::(\d{2}))?\s?(am|pm|a\.m\.|p\.m\.)(?![a-z])"
+                    r"|\b(\d{1,2}):(\d{2})\b|\b(noon)\b")
+_WEEKDAY_NUMBER = re.compile(
+    r"(?i)\b(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(day|sday|nesday|rsday|urday)?\b"
+    r"[^.\n?!]{0,20}?\b\d{1,2}\b|\b(tomorrow|today|tonight)\b[^.\n?!]{0,20}?\b\d{1,2}\b")
+
+
+def names_a_time(text: str) -> bool:
+    """Deterministic backstop for 'they proposed or accepted a time'."""
+    return bool(_CLOCK.search(text or "") or _WEEKDAY_NUMBER.search(text or ""))
+
+
+def category_for(intent: str | None, booking_kind: str | None, booked: bool,
+                 reply_class: dict | None) -> int | None:
+    """The Smartlead category for one reply (Luka, 2026-10-08): the model's
+    reading when it ran, else Jev's. Meeting Request only when Cal.com
+    accepted a booking (that is when Attio says "Meeting booked"); a time
+    they named that we did not book is Interested. An objection Jev reads
+    as not interested is Not Interested; never Do Not Contact."""
+    jev = reply_class or {}
+    jev_type = str(jev.get("type") or "")
+    try:
+        sure = float(jev.get("confidence") or 0) >= events_mod.JEV_MIN_CONFIDENCE
+    except (TypeError, ValueError):
+        sure = False
+    if booked:
+        return 2
+    if booking_kind and booking_kind != "none":
+        return 1
+    if intent == "objection" and jev_type in ("not_interested", "unsubscribe") and sure:
+        return 3
+    if intent in INTENT_CATEGORY:
+        return INTENT_CATEGORY[intent]
+    return JEV_CATEGORY.get(jev_type) if sure else None
+
+
+# ─────────────────────────────────────────────────────────────── prompt
+
+def build_messages(*, pack: list[tuple[str, str]], assets: dict, lane: str | None,
+                   asset: tuple[str | None, str], campaign_name: str | None, lead: dict,
+                   thread: list[dict], reply_text: str, reply_class: dict | None,
+                   now: datetime, availability: str = "", tour_video: str = "") -> list[dict]:
+    system = ["# Context pack"]
+    for name, text in pack:
+        system.append(f"## {name}\n\n{text}")
+    if not lane:
+        system.append("## playbook\n\nNo lane could be read from the campaign name. "
+                      "Every reply is a draft: set auto_send_ok false.")
+    system.append("## assets.json\n\n" + json.dumps(assets, indent=2, sort_keys=True))
+    system.append("# Instructions\n\n" + INSTRUCTIONS)
+
+    key, value = asset
+    lines = [
+        f"Today: {now.strftime('%A %Y-%m-%d %H:%M')} UTC ({_display_time(now)} US Eastern)",
+        f"Lane: {lane or 'unknown'}",
+        f"Campaign: {campaign_name or 'unknown'}",
+        f"Next-step asset: {key or 'none'} = {value or '(empty: write no link, auto_send_ok false)'}",
+        "AVAILABILITY_BLOCK (code appends this after your lines when offer_times is true; "
+        "never repeat it, never write times or the link yourself):",
+        availability or "(none: this lane has no calendar)",
+        f"Tour video (sales only, only when they asked for it): {tour_video or 'none'}",
+        "",
+        "## The lead (CRM record)",
+        "```json", json.dumps(lead or {}, indent=2, default=str)[:12000], "```",
+        "",
+        "## The email thread so far, oldest first",
+    ]
+    if not thread:
+        lines.append("(no earlier emails could be read)")
+    for i, msg in enumerate(thread, 1):
+        who = "Luka -> them" if msg["who"] == "us" else "them -> Luka"
+        subject = f' · subject "{msg["subject"]}"' if msg.get("subject") else ""
+        lines += [f"### {i} · {who} · {msg.get('time') or 'unknown time'}{subject}",
+                  msg.get("text") or "(empty)", ""]
+    lines += ["## The reply to answer now", reply_text or "(no text)"]
+    label = events_mod._reply_label(reply_class)
+    if label:
+        lines.append(f"(reply classifier {label})")
+    lines += ["", "Return the JSON object."]
+    return [{"role": "system", "content": "\n\n".join(system)},
+            {"role": "user", "content": "\n".join(lines)}]
+
+
+# ──────────────────────────────────────────────────────────────── CRM
+
+def _entry_value(entry: dict):
+    for key in ("value", "full_name", "domain", "email_address", "original_phone_number",
+                "target_record_id"):
+        if entry.get(key) not in (None, ""):
+            return entry[key]
+    option = entry.get("option") or entry.get("status") or {}
+    if isinstance(option, dict) and option.get("title"):
+        return option["title"]
+    location = [entry.get(k) for k in ("locality", "region", "country_code") if entry.get(k)]
+    return ", ".join(location) if location else None
+
+
+_CRM_SKIP = frozenset({"created_at", "created_by", "record_id", "strongest_connection_user",
+                       "strongest_connection_strength", "team", "logo_url", "avatar_url"})
+
+
+def flatten_record(record: dict | None) -> dict:
+    """Every attribute with a value, as `{slug: value}` (lists for multi
+    values), long strings capped. The model gets everything, research notes
+    included, without this module naming fields."""
+    out: dict = {}
+    for slug, entries in ((record or {}).get("values") or {}).items():
+        if slug in _CRM_SKIP or not entries:
+            continue
+        values = [v for v in (_entry_value(e) for e in entries if isinstance(e, dict))
+                  if v not in (None, "")]
+        values = [v[:1500] if isinstance(v, str) else v for v in values]
+        if values:
+            out[slug] = values[0] if len(values) == 1 else values
+    return out
+
+
+def attio_crm(ev: dict, attio=None) -> dict:
+    """Prod: read-only Attio reads by the ids the hand-off carries.
+    `Attio(dry_run=True)`, so even a mistake here cannot write. `attio` is
+    the test seam."""
+    if attio is None:
+        from .attio import Attio
+        attio = Attio(dry_run=True)
+    out: dict = {"source": "attio"}
+    for label, obj, rid in (("person", "people", ev.get("person_id")),
+                            ("company", "companies", ev.get("company_id")),
+                            ("enrollment", "campaign_enrollments", ev.get("enrollment_id"))):
+        if rid:
+            record = attio.by_ids(obj, [rid]).get(rid)
+            if record:
+                out[label] = flatten_record(record)
+    return out
+
+
+def fixture_crm(ev: dict) -> dict:
+    lead = dev_fixtures.lookup(ev.get("lead_email"))
+    return {"source": "dev_fixture", **lead} if lead else {"source": "dev_fixture", "missing": True}
+
+
+# ──────────────────────────────────────────────────────────────── stores
+
+class MemoryStore:
+    """In-memory `get`/`put`, for the selftest and local runs."""
+
+    def __init__(self) -> None:
+        self.data: dict[str, dict] = {}
+        self.fail_reads = False
+
+    def get(self, key: str) -> dict | None:
+        if self.fail_reads:
+            raise RuntimeError("store unreachable")
+        value = self.data.get(key)
+        return json.loads(json.dumps(value)) if value is not None else None
+
+    def put(self, key: str, value: dict) -> None:
+        self.data[key] = json.loads(json.dumps(value, default=str))
+
+
+# ──────────────────────────────────────────────────────────────── agent
+
+class Agent:
+    def __init__(self, config: Config, store, *, opener=None, crm=None, now=None,
+                 sleep=time.sleep, log=None) -> None:
+        self.config = config
+        self.store = store
+        http = Http(opener or _default_opener, sleep=sleep)
+        self.http = http
+        self.slack = Slack(http, config.slack_token, log=lambda **f: self.log(**f))
+        self.smartlead = Smartlead(http, config.smartlead_key)
+        self.model = OpenRouter(http, config.openrouter_key, config.model)
+        self.sheet = ReplySheet(http, config)
+        self._row: dict = {}
+        self.crm = crm or (fixture_crm if config.dev_fixtures else attio_crm)
+        self.now = now or _now
+        self._log = log or (lambda line: print(line, flush=True))
+
+    @classmethod
+    def from_env(cls, store, **kwargs) -> "Agent":
+        return cls(Config.from_env(), store, **kwargs)
+
+    # keys ---------------------------------------------------------------
+
+    def thread_key(self, email: str) -> str:
+        return f"{self.config.prefix}reply-threads/{urllib.parse.quote(email.lower(), safe='')}.json"
+
+    def draft_key(self, draft_id: str) -> str:
+        return f"{self.config.prefix}reply-drafts/{draft_id}.json"
+
+    def log(self, **fields) -> None:
+        self._log("fastreply " + json.dumps(fields, default=str, sort_keys=True))
+
+    # replies --------------------------------------------------------------
+
+    def handle_reply(self, ev: dict) -> dict:
+        started = time.monotonic()
+        email = str(ev.get("lead_email") or "").strip().lower()
+        self._row = {}
+        try:
+            result = self._handle_reply(ev, email)
+        except Exception as e:
+            result = {"ok": False, "action": "crashed", "error": type(e).__name__}
+            self._orphan_failure(ev, f"unexpected {type(e).__name__}")
+        if result.get("action") not in ("duplicate", "no_email", "state_unreadable", "empty_reply"):
+            notes = self._maybe_referral(ev, email)
+            if notes:
+                self._row["referral_notes"] = notes
+                result["referrals"] = list(self._row.get("referrals") or [])
+        if result.get("action") not in ("duplicate", "no_email", "state_unreadable", "empty_reply"):
+            category = self._maybe_category(ev, email, result)
+            if category:
+                result["category"] = category
+        if result.get("action") not in ("duplicate", "no_email") and not ev.get("replay"):
+            # A replay's reply already has its row (Luka filled Oct 6-7 by hand).
+            result["sheet_row"] = self._log_row(ev, email, result)
+            self._link_referral_rows(result.get("sheet_row"))
+        self.log(kind="reply", lead=email, person=ev.get("person_id"),
+                 campaign=ev.get("campaign_id"), positive=ev.get("is_positive"),
+                 auto_reply=ev.get("is_auto_reply"),
+                 seconds=round(time.monotonic() - started, 2), **result)
+        return result
+
+    def _handle_reply(self, ev: dict, email: str) -> dict:
+        if not email:
+            return {"ok": False, "action": "no_email"}
+        key = message_key(ev)
+        try:
+            state = self.store.get(self.thread_key(email))
+        except Exception as e:
+            reason = f"couldn't read the thread state ({type(e).__name__})"
+            self._orphan_failure(ev, reason)
+            return {"ok": False, "action": "state_unreadable"}
+        if state and key in (state.get("processed_message_ids") or []):
+            return {"ok": True, "action": "duplicate"}
+        if state:
+            self._row["thread"] = slack_thread_link(state.get("channel"), state.get("thread_ts"))
+
+        if is_empty_reply(ev):
+            # Nothing to read (Naresha Wallace, 2026-10-08): an auto-reply.
+            # No thread, no Slack, no model, no category; the sheet row only.
+            self._row.update(type="empty reply", how="no reply needed",
+                             name=ev.get("lead_name") or email, company=ev.get("company_name"))
+            if state:
+                state["processed_message_ids"] = ((state.get("processed_message_ids") or [])
+                                                  + [key])[-PROCESSED_IDS_KEPT:]
+                self.store.put(self.thread_key(email), state)
+            return {"ok": True, "action": "empty_reply"}
+        if state is None and not needs_reply(ev):
+            return {"ok": True, "action": "quiet"}
+        lead = self._safe_crm(ev)
+        name = ev.get("lead_name") or (lead or {}).get("name") or email
+        their_text = html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
+        self._row.update(name=name, company=ev.get("company_name")
+                         or ((lead or {}).get("company") or {}).get("name"))
+        if state is None:
+            blocks = parent_blocks(ev, lead, their_text)
+            title = f"{parent_title(ev)} from {name}"
+            try:
+                ts = self.slack.post(self.config.channel, title,
+                                     _with_status(blocks, "drafting…", ev.get("campaign_name")))
+            except ReplyAgentError as e:
+                return {"ok": False, "action": "slack_failed", "error": str(e)}
+            state = {"channel": self.config.channel, "thread_ts": ts,
+                     "campaign_id": ev.get("campaign_id"), "campaign_name": ev.get("campaign_name"),
+                     "lead_email": email, "lead_name": name, "title": title,
+                     "auto_sends": 0, "manual_sends": 0,
+                     "processed_message_ids": [key], "parent_blocks": blocks,
+                     "opened_at": _iso(self.now())}
+            self.store.put(self.thread_key(email), state)
+            self._row["thread"] = slack_thread_link(state["channel"], ts)
+            action = "thread_opened"
+        else:
+            state["processed_message_ids"] = ((state.get("processed_message_ids") or [])
+                                              + [key])[-PROCESSED_IDS_KEPT:]
+            self.store.put(self.thread_key(email), state)
+            fallback, blocks = their_reply_blocks(name, their_text, ev.get("reply_class"),
+                                                  bool(ev.get("is_auto_reply")))
+            try:
+                self.slack.post(state["channel"], fallback, blocks, thread_ts=state["thread_ts"])
+            except ReplyAgentError as e:
+                return {"ok": False, "action": "slack_failed", "error": str(e)}
+            if ev.get("is_auto_reply"):
+                return {"ok": True, "action": "posted_auto_reply"}
+            action = "posted_in_thread"
+            self._set_status(state, "drafting…")
+        return {"ok": True, "action": action, **self._answer(ev, state, lead, name)}
+
+    def _log_row(self, ev: dict, email: str, result: dict) -> int | None:
+        """Append this reply's row; store the row number on its draft. Never
+        raises and never blocks the reply."""
+        if not self.sheet.enabled:
+            return None
+        try:
+            row_number = self.sheet.append(self.sheet_row(ev, email, result))
+        except Exception as e:
+            self.log(kind="sheet_failed", lead=email,
+                     error=str(e) if isinstance(e, SheetError) else type(e).__name__)
+            return None
+        if row_number and result.get("draft_id"):
+            try:
+                draft = self.store.get(self.draft_key(result["draft_id"]))
+                if draft:
+                    draft["sheet_row"] = row_number
+                    self.store.put(self.draft_key(result["draft_id"]), draft)
+            except Exception as e:
+                self.log(kind="sheet_failed", lead=email, error=f"draft row link {type(e).__name__}")
+        return row_number
+
+    def sheet_row(self, ev: dict, email: str, result: dict) -> list:
+        """The A-O row for one reply (Status, N, is left to Luka)."""
+        r = self._row
+        moment = r.get("reply_moment") or _parse_time(ev.get("reply_time"))
+        their = r.get("reply_text") or html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
+        campaign = r.get("campaign") or ev.get("campaign_name") or ""
+        decision, action = result.get("decision"), result.get("action")
+        if decision == "failed" or not result.get("ok", True):
+            how = "failed: " + str(result.get("error") or action or "unknown")[:80]
+        elif r.get("how"):
+            how = r["how"]
+        else:
+            how = "no reply needed"
+        kind = r.get("type") or r.get("intent") or JEV_TYPE_LABELS.get(
+            str((ev.get("reply_class") or {}).get("type")), "other")
+        sent_at = r.get("sent_at")
+        minutes = round((sent_at - moment).total_seconds() / 60) if sent_at and moment else ""
+        notes = [n for n in (r.get("notes"), f"follow up {r['follow_up']}"
+                             if r.get("follow_up") else "") if n] + list(r.get("referral_notes") or [])
+        row = [_sheet_time(moment), r.get("name") or ev.get("lead_name") or "",
+               r.get("company") or ev.get("company_name") or "", email, campaign,
+               r.get("lane") or lane_of(campaign) or "", their[:SHEET_REPLY_CHARS], kind,
+               r.get("ours") or "", how, _sheet_time(sent_at), minutes, r.get("thread") or "",
+               None, " · ".join(notes)]
+        return row
+
+    # Smartlead categories (Luka, 2026-10-08) --------------------------------
+
+    def category_key(self, email: str) -> str:
+        return (f"{self.config.prefix}reply-categories/"
+                f"{urllib.parse.quote(str(email).strip().lower(), safe='')}.json")
+
+    def _maybe_category(self, ev: dict, email: str, result: dict) -> dict | None:
+        """Set the lead's Smartlead category from this turn's reading. Only
+        an empty category or one we wrote is changed (a human's choice
+        stands). Off unless SMARTLEAD_CATEGORY_WRITES=on; never raises."""
+        if not self.config.category_writes:
+            return None
+        wanted = category_for(self._row.get("intent"), result.get("booking_kind"),
+                              bool(result.get("booked")), ev.get("reply_class"))
+        cid = str(ev.get("campaign_id") or "").strip()
+        if not wanted or not cid:
+            return None
+        return self.apply_category(email, cid, wanted)
+
+    def apply_category(self, email: str, cid: str, wanted: int) -> dict:
+        """Set `wanted` on the lead in campaign `cid` unless the category
+        there was set by someone else (empty or ours only); remember ours."""
+        out = {"id": wanted, "name": SMARTLEAD_CATEGORIES.get(wanted), "written": False}
+        try:
+            lead_id, current = self.smartlead.lead_categories(email)
+            if not lead_id or cid not in current:
+                out["why"] = "not a lead of this campaign"
+                return out
+            ours = self.store.get(self.category_key(email)) or {}
+            mine = (ours.get(cid) or {}).get("id")
+            now_set = current.get(cid)
+            if now_set == wanted:
+                out["why"] = "already set"
+            elif now_set is not None and now_set != mine:
+                out.update(why="kept: set by someone else", current=now_set)
+            elif wanted in AUTO_CATEGORIES and now_set in HUMAN_CATEGORIES:
+                out.update(why="kept: a person's reply outranks an auto-reply", current=now_set)
+            elif wanted == 1 and now_set == 2:
+                out.update(why="kept: Meeting Request", current=now_set)
+            else:
+                out["written"] = self.smartlead.set_category(cid, lead_id, wanted)
+                if out["written"]:
+                    ours[cid] = {"id": wanted, "at": _iso(self.now())}
+                    self.store.put(self.category_key(email), ours)
+        except Exception as e:
+            out["why"] = "failed: " + (str(e)[:120] if isinstance(e, ReplyAgentError)
+                                       else type(e).__name__)
+            self.log(kind="category_failed", lead=email, error=out["why"])
+        return out
+
+    def handle_category(self, ev: dict) -> dict:
+        """The backfill entry point (`backfill-categories --apply`): one
+        lead, one campaign, one category, the same empty-or-ours rule."""
+        email = str(ev.get("lead_email") or "").strip().lower()
+        cid = str(ev.get("campaign_id") or "").strip()
+        try:
+            wanted = int(ev.get("category_id"))
+        except (TypeError, ValueError):
+            wanted = 0
+        if not (email and cid and wanted in SMARTLEAD_CATEGORIES):
+            result = {"ok": False, "action": "bad_category_event"}
+        elif not self.config.category_writes:
+            result = {"ok": False, "action": "category_writes_off"}
+        else:
+            result = {"ok": True, "action": "category_backfill",
+                      "category": self.apply_category(email, cid, wanted)}
+        self.log(kind="category_backfill", lead=email, campaign=cid, **result)
+        return result
+
+    # referrals (Luka, 2026-10-08) -------------------------------------------
+
+    def referral_key(self, email: str) -> str:
+        return (f"{self.config.prefix}referrals/"
+                f"{urllib.parse.quote(str(email).strip().lower(), safe='')}.json")
+
+    def _maybe_referral(self, ev: dict, email: str) -> list[str]:
+        """Sheet notes for the referral cards this reply produced. Off until
+        referral campaigns are configured; never raises, never blocks."""
+        if not self.config.referral_campaigns or not referral_candidate(ev, email):
+            return []
+        try:
+            return self._referrals(ev, email)
+        except Exception as e:
+            reason = str(e) if isinstance(e, ReplyAgentError) else type(e).__name__
+            self.log(kind="referral_failed", lead=email, error=reason)
+            return []
+
+    def handle_referral(self, ev: dict) -> dict:
+        """The backfill entry point: the referral flow alone for one past
+        reply (no thread, no sheet row)."""
+        email = str(ev.get("lead_email") or "").strip().lower()
+        self._row = {}
+        notes = self._maybe_referral(ev, email) if email else []
+        result = {"ok": True, "action": "referral_backfill", "notes": notes,
+                  "referrals": list(self._row.get("referrals") or [])}
+        self.log(kind="referral_backfill", lead=email, posted=len(result["referrals"]))
+        return result
+
+    def _full_name(self, ev: dict, email: str) -> str:
+        """X's first + last name (Luka: "Dana Podcast suggested..."): the CRM
+        name unless it is one word or ends in an initial, then Smartlead's
+        first_name + last_name."""
+        name = str(ev.get("lead_name") or "").strip()
+        parts = name.split()
+        if len(parts) >= 2 and len(parts[-1].rstrip(".")) > 1:
+            return name
+        try:
+            data = self.smartlead._call("GET", "/leads/", params={"email": email})
+        except ReplyAgentError:
+            data = None
+        if isinstance(data, dict):
+            full = " ".join(str(data.get(k) or "").strip() for k in ("first_name", "last_name")).strip()
+            if len(full.split()) >= 2:
+                return full
+        return name or email
+
+    def _referrals(self, ev: dict, email: str) -> list[str]:
+        text = html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
+        x_name = ev.get("lead_name") or email
+        company = ev.get("company_name") or ""
+        messages = [{"role": "system", "content": referrals_mod.EXTRACT_INSTRUCTIONS},
+                    {"role": "user", "content": f"Sender: {x_name} <{email}> at {company or 'unknown'}"
+                                                f"\n\nTheir reply:\n{text}"}]
+        out, usage = self.model.complete_json(messages, referrals_mod.EXTRACT_SCHEMA,
+                                              "referral_extract")
+        refs = [r for r in (out.get("referrals") or []) if isinstance(r, dict)][:3]
+        notes, posted, skipped = [], [], []
+        lane = self._original_lane(ev)
+        for ref in refs:
+            why = referrals_mod.qualify(ref, original_email=email)
+            y_email = str(ref.get("email") or "").strip()
+            if not why and lane not in self.config.referral_lanes:
+                # Personal lane (Luka, 2026-10-08): noted, never pursued. No
+                # Exa, no rewrite, no card.
+                y_name = str(ref.get("name") or "").strip()
+                who = f"{y_name} <{y_email}>" if y_name else y_email
+                notes.append(f"Referral not pursued ({'personal lane' if lane else 'no lane'}): {who}")
+                skipped.append({"email": y_email or None, "kind": ref.get("kind"),
+                                "why": f"lane {lane or 'unknown'} not in REFERRAL_LANES"})
+                continue
+            if not why and self.store.get(self.referral_key(y_email)):
+                why = "card already posted"
+            if not why and self._smartlead_has(y_email):
+                why = "already a Smartlead lead"
+            if why:
+                skipped.append({"email": y_email or None, "kind": ref.get("kind"), "why": why})
+                continue
+            rec = self._referral_card(ev, email, self._full_name(ev, email), company, out, ref, text)
+            notes.append(f"Referral \u2192 {rec['y_name'] or y_email} card posted")
+            posted.append(rec["y_email"])
+        self._row["referrals"] = posted
+        self.log(kind="referral", lead=email, found=len(refs), posted=len(posted),
+                 skipped=skipped, usage=usage)
+        return notes
+
+    def _original_lane(self, ev: dict) -> str | None:
+        """The lane of the campaign X was emailed from: this turn's lane when
+        the reply was answered, else the event's campaign name, else one
+        Smartlead read."""
+        lane = self._row.get("lane") or lane_of(ev.get("campaign_name"))
+        if lane:
+            return lane
+        cid = str(ev.get("campaign_id") or "").strip()
+        if not cid:
+            return None
+        try:
+            return lane_of(self.smartlead.campaign_name(cid))
+        except ReplyAgentError:
+            return None
+
+    def _smartlead_has(self, email: str) -> bool:
+        try:
+            return bool(self.smartlead.lead_id(email))
+        except ReplyAgentError as e:
+            if "-> 404" in str(e):
+                return False
+            raise
+
+    def _title_for(self, name: str, company: str, email: str) -> tuple[str, str]:
+        """(title, source). Dev: the fixture's job title for a test inbox.
+        Else one Exa search, '' when nothing names the person."""
+        if self.config.dev_fixtures:
+            lead = dev_fixtures.lookup(email)
+            if lead and lead.get("job_title"):
+                return str(lead["job_title"]), "dev_fixture"
+        if not (self.config.exa_key and name):
+            return "", "none"
+        try:
+            status, data = self.http.call(
+                "POST", EXA_URL, timeout=20, headers={"x-api-key": self.config.exa_key},
+                body={"query": f"{name} {company}".strip(), "numResults": 5,
+                      "contents": {"text": {"maxCharacters": 300}}})
+        except Exception as e:
+            self.log(kind="exa_failed", error=type(e).__name__)
+            return "", "exa_error"
+        if not 200 <= status < 300 or not isinstance(data, dict):
+            self.log(kind="exa_failed", error=f"http {status}")
+            return "", "exa_error"
+        title = referrals_mod.title_from_results(data.get("results") or [], name, company)
+        return title, "exa" if title else "exa_none"
+
+    def _originals(self, ev: dict, email: str) -> tuple[list[dict], str, list[str]]:
+        """The email(s) X received in this campaign, oldest first, the
+        campaign name, and every link they carried."""
+        cid = str(ev.get("campaign_id") or "")
+        sl = ev.get("smartlead") or {}
+        lead_id = sl.get("lead_id") or (self.smartlead.lead_id(email) if cid else None)
+        name = ev.get("campaign_name") or (self.smartlead.campaign_name(cid) if cid else "")
+        if not (cid and lead_id):
+            return [], name or "", []
+        history = self.smartlead.history(cid, str(lead_id))
+        sent = sorted((h for h in history if str(h.get("type") or "").upper() == "SENT"
+                       and h.get("time")), key=lambda h: str(h.get("time")))
+        originals = [{"subject": h.get("subject") or "", "time": h.get("time"),
+                      "text": html_to_text(h.get("email_body"))[:MAX_MESSAGE_CHARS]} for h in sent]
+        links = sorted({m.group(0).rstrip(".,;:!?") for o in originals
+                        for m in _URL.finditer(o["text"])})
+        return originals, name or "", links
+
+    def _rewrite(self, rec: dict, originals: list[dict], links: list[str], reply_text: str
+                 ) -> tuple[dict, list[str], dict]:
+        lane = rec.get("lane")
+        pack = load_pack(self.config.context_dir, lane if lane in LANES else None)
+        system = "\n\n".join(["# Context pack"] + [f"## {n}\n\n{t}" for n, t in pack]
+                               + ["# Instructions\n\n" + referrals_mod.REWRITE_INSTRUCTIONS])
+        opening = referrals_mod.opening_for(rec["y_name"], rec["x_name"])
+        lines = [f"Today: {self.now().strftime('%A %Y-%m-%d')}",
+                 f"X (the original lead): {rec['x_name']} <{rec['x_email']}> at {rec['company']}",
+                 f"X left the company: {'yes' if rec['original_left'] else 'no'}"
+                 f" · referral kind: {rec['kind']} (context only: never mention it)",
+                 f'Open the body with exactly: "{opening}"',
+                 f"X's reply, verbatim:\n{reply_text[:2000]}", "",
+                 f"Y (the new person): {rec['y_name'] or 'name unknown'} <{rec['y_email']}>"
+                 f" · title: {rec['title'] or 'unknown'} · level: {rec['level'] or 'unknown'}"
+                 f" · handles: {rec['scope'] or 'not stated'}",
+                 f"Original campaign: {rec['original_campaign'] or 'unknown'} (lane {lane or 'unknown'})",
+                 "Links you may use: " + (", ".join(links) if links else "none"), "",
+                 "## The email(s) X received, oldest first"]
+        if not originals:
+            lines.append("(the original email could not be read)")
+        for i, o in enumerate(originals, 1):
+            lines += [f"### {i} · subject \"{o['subject']}\"", o["text"], ""]
+        lines.append("Return the JSON object.")
+        messages = [{"role": "system", "content": system},
+                    {"role": "user", "content": "\n".join(lines)}]
+        allowed = set(links) | cal_mod.asset_links(self.config.assets)
+        usage: dict = {}
+        out: dict = {}
+        problems: list[str] = []
+        for attempt in range(2):
+            out, usage = self.model.complete_json(messages, referrals_mod.REWRITE_SCHEMA,
+                                                  "referral_rewrite")
+            problems = self._rewrite_problems(out, allowed, originals, opening=opening)
+            if not problems:
+                break
+            messages = messages + [{"role": "assistant", "content": json.dumps(out)},
+                                   {"role": "user", "content": "That failed these checks: "
+                                    + "; ".join(problems) + ". Fix them and return the JSON object."}]
+        return out, problems, usage
+
+    @staticmethod
+    def _rewrite_problems(out: dict, allowed: set, originals: list[dict], *, opening: str = ""
+                          ) -> list[str]:
+        problems = []
+        subject, body, bump = (str(out.get(k) or "").strip() for k in ("subject", "body", "bump"))
+        problems += referrals_mod.rewrite_text_problems(body, bump, opening=opening)
+        if not originals:
+            problems.append("the original email could not be read")
+        if not subject or len(subject) > 120 or subject.lower().startswith("re:"):
+            problems.append("subject missing, too long or starts with Re:")
+        for label, text in (("email", body), ("bump", bump)):
+            for p in text_guards(text, intent="other", asset_value="", allowed_links=allowed):
+                problems.append(f"{label}: {p}")
+            if _CLOCK.search(text):
+                problems.append(f"{label}: names a time (it would be stale when it sends)")
+        return problems
+
+    def _referral_card(self, ev: dict, email: str, x_name: str, company: str, out: dict,
+                       ref: dict, reply_text: str) -> dict:
+        y_email = str(ref.get("email")).strip()
+        y_name = str(ref.get("name") or "").strip() or referrals_mod.name_from_address(y_email)
+        parts = y_name.split()
+        title, title_source = self._title_for(y_name, company, y_email)
+        level = referrals_mod.level_for(title)
+        originals, original_campaign, links = self._originals(ev, email)
+        names = referrals_mod.campaign_names(self.config.referral_env)
+        rec = {"y_email": y_email, "y_name": y_name, "first_name": parts[0] if parts else "",
+               "last_name": " ".join(parts[1:]), "title": title, "title_source": title_source,
+               "level": level, "campaign_name": names.get(level or "", ""),
+               "scope": ref.get("scope"), "kind": ref.get("kind"),
+               "original_left": bool(out.get("original_left")), "return_date": out.get("return_date"),
+               "x_email": email, "x_name": x_name, "company": company,
+               "company_id": ev.get("company_id"), "person_id": ev.get("person_id"),
+               "original_campaign": original_campaign, "original_campaign_id": ev.get("campaign_id"),
+               "lane": lane_of(original_campaign), "reply_snippet": " ".join(reply_text.split())[:240],
+               "status": "pending", "created_at": _iso(self.now())}
+        rewrite, problems, usage = self._rewrite(rec, originals, links, reply_text)
+        rec.update(subject=str(rewrite.get("subject") or "").strip(),
+                   body=str(rewrite.get("body") or "").strip(),
+                   bump=str(rewrite.get("bump") or "").strip(),
+                   rewrite_reason=str(rewrite.get("reason") or "")[:300], problems=problems,
+                   rewrite_usage=usage)
+        fallback, blocks = referral_card_blocks(rec)
+        ts = self.slack.post(self.config.channel, fallback, blocks)
+        rec["card"] = {"channel": self.config.channel, "ts": ts}
+        self.store.put(self.referral_key(y_email), rec)
+        return rec
+
+    def _link_referral_rows(self, row_number: int | None) -> None:
+        """X's sheet row number and notes onto each referral it produced, so
+        Approve/Skip can update that row's Notes (column O) later."""
+        if not row_number:
+            return
+        notes = self.sheet_notes_text()
+        for y_email in self._row.get("referrals") or []:
+            try:
+                rec = self.store.get(self.referral_key(y_email))
+                if rec:
+                    rec.update(sheet_row=row_number, sheet_notes=notes)
+                    self.store.put(self.referral_key(y_email), rec)
+            except Exception as e:
+                self.log(kind="sheet_failed", lead=y_email, error=f"referral row link {type(e).__name__}")
+
+    def sheet_notes_text(self) -> str:
+        r = self._row
+        notes = [n for n in (r.get("notes"), f"follow up {r['follow_up']}"
+                             if r.get("follow_up") else "") if n] + list(r.get("referral_notes") or [])
+        return " · ".join(notes)
+
+    def _handle_referral_action(self, kind: str, value: str, user: str) -> dict:
+        y_email, _, picked_level = str(value or "").partition("|")
+        key = self.referral_key(y_email)
+        try:
+            rec = self.store.get(key)
+        except Exception as e:
+            return {"ok": False, "action": "state_unreadable", "error": type(e).__name__}
+        if not rec:
+            return {"ok": False, "action": "unknown_referral"}
+        if rec.get("status") in ("queued", "skipped", "queuing"):
+            return {"ok": True, "action": "noop", "status": rec.get("status")}
+        shown = _display_time(self.now())
+        if kind == "ref_skip":
+            rec.update(status="skipped", skipped_by=user, skipped_at=_iso(self.now()))
+            self.store.put(key, rec)
+            self._update_card(rec, f"Skipped by {events_mod._mrkdwn(user)} at {shown}")
+            self._referral_sheet_note(rec, f"skipped by {user}")
+            return {"ok": True, "action": "skipped"}
+        level = picked_level or rec.get("level")
+        names = referrals_mod.campaign_names(self.config.referral_env)
+        cid = self.config.referral_campaigns.get(level or "")
+        if not level or not cid:
+            return {"ok": False, "action": "no_campaign", "level": level}
+        if rec.get("problems"):
+            return {"ok": False, "action": "not_sendable"}
+        rec.update(status="queuing", level=level, campaign_name=names.get(level, ""))
+        self.store.put(key, rec)
+        fmt = self.config.referral_field_format
+        lead = {"email": rec["y_email"], "first_name": rec.get("first_name") or "",
+                "last_name": rec.get("last_name") or "", "company_name": rec.get("company") or "",
+                "custom_variables": {"ref_subject": rec.get("subject") or "",
+                                     "ref_body": referrals_mod.to_field(rec.get("body") or "", fmt),
+                                     "ref_bump": referrals_mod.to_field(rec.get("bump") or "", fmt)}}
+        try:
+            landed = self.smartlead.add_lead(cid, lead)
+        except ReplyAgentError as e:
+            landed, why = False, str(e)
+        else:
+            why = "Smartlead refused the lead (already in a campaign, or invalid)"
+        if not landed:
+            rec["status"] = "pending"
+            self.store.put(key, rec)
+            self._update_card(rec, f"\u26A0\uFE0F Couldn't queue: {events_mod._mrkdwn(why)}",
+                              keep_actions=True)
+            return {"ok": False, "action": "queue_failed", "error": why}
+        notes = []
+        try:
+            was = self.smartlead.ensure_active(cid)
+            if was != "ACTIVE":
+                notes.append(f"campaign was {was or 'unknown'}, started")
+        except ReplyAgentError as e:
+            notes.append(f"campaign not started: {e}")
+        if self.config.referral_attio_writes and not self.config.dev_fixtures:
+            try:
+                from .attio import Attio
+                rec["attio"] = referrals_mod.attio_writes(Attio(dry_run=False), rec,
+                                                          today=self.now().date().isoformat())
+            except Exception as e:
+                notes.append(f"Attio not updated ({type(e).__name__})")
+        rec.update(status="queued", queued_by=user, queued_at=_iso(self.now()), campaign_id=cid,
+                   queue_notes=notes)
+        self.store.put(key, rec)
+        line = (f"\u2705 Queued by {events_mod._mrkdwn(user)} · {events_mod._mrkdwn(rec['campaign_name'])}"
+                + (f" · {events_mod._mrkdwn('; '.join(notes))}" if notes else ""))
+        self._update_card(rec, line)
+        self._referral_sheet_note(rec, f"queued by {user} ({level})")
+        return {"ok": True, "action": "queued", "campaign_id": cid, "level": level}
+
+    def _update_card(self, rec: dict, line: str, keep_actions: bool = False) -> None:
+        card = rec.get("card") or {}
+        if not card.get("ts"):
+            return
+        if keep_actions:
+            text, blocks = referral_card_blocks(rec)
+            blocks.insert(-1, _context(line))
+        else:
+            text, blocks = referral_card_blocks(rec, status_line=line)
+        try:
+            self.slack.update(card["channel"], card["ts"], text, blocks)
+        except ReplyAgentError as e:
+            self.log(kind="slack_error", lead=rec.get("y_email"), error=str(e))
+
+    def _referral_sheet_note(self, rec: dict, outcome: str) -> None:
+        if not (self.sheet.enabled and rec.get("sheet_row")):
+            return
+        y = rec.get("y_name") or rec.get("y_email")
+        base = str(rec.get("sheet_notes") or "")
+        marker = f"Referral \u2192 {y} card posted"
+        notes = base.replace(marker, f"Referral \u2192 {y} {outcome}") if marker in base \
+            else " · ".join(p for p in (base, f"Referral \u2192 {y} {outcome}") if p)
+        try:
+            self.sheet.update_notes(rec["sheet_row"], notes)
+        except Exception as e:
+            self.log(kind="sheet_failed", lead=rec.get("y_email"),
+                     error=str(e) if isinstance(e, SheetError) else type(e).__name__)
+
+    def _safe_crm(self, ev: dict) -> dict | None:
+        try:
+            return self.crm(ev)
+        except Exception as e:
+            return {"source": "error", "error": type(e).__name__}
+
+    def _answer(self, ev: dict, state: dict, lead: dict | None, name: str) -> dict:
+        first = _first_name(name)
+        try:
+            ctx = self._gather(ev, state)
+            lane = ctx["lane"]
+            avail = self.availability(lane, state.get("lead_email"))
+            messages = build_messages(
+                pack=load_pack(self.config.context_dir, lane), assets=self.config.assets,
+                lane=lane, asset=lane_asset(lane, self.config.assets),
+                campaign_name=ctx["campaign_name"], lead=lead or {}, thread=ctx["thread"],
+                reply_text=ctx["reply_text"], reply_class=ev.get("reply_class"), now=self.now(),
+                availability=avail["block"],
+                tour_video=str(self.config.assets.get("tour_video_url") or "") if lane == "sales" else "")
+            out, usage = self.model.complete(messages)
+        except ReplyAgentError as e:
+            return self._fail(state, str(e))
+        except Exception as e:
+            return self._fail(state, f"unexpected {type(e).__name__}")
+
+        self._row.update(campaign=ctx["campaign_name"], lane=lane, intent=out["intent"],
+                         reply_text=ctx["reply_text"], reply_moment=ctx.get("reply_moment"),
+                         follow_up=out["follow_up_date"])
+        kind = out["booking"]["kind"]
+        base = {"intent": out["intent"], "model_auto_send_ok": out["auto_send_ok"],
+                "lane": lane, "usage": usage, "follow_up_date": out["follow_up_date"],
+                "offer_times": out["offer_times"], "days_offered": len(avail["days"]),
+                "booking_kind": kind}
+        if (self.config.autobook and avail["cal"] and kind in AUTOBOOK_KINDS
+                and not ev.get("force_draft")):
+            return self._booking_turn(ev, state, ctx, out, avail, base, first, name)
+
+        offer = out["offer_times"] and bool(avail["link"])
+        text = compose(out["reply_text"], avail["block"] if offer else "")
+        asset = lane_asset(lane, self.config.assets, offer_times=offer)
+        notes = list(ctx["guard_notes"])
+        if _CLOCK.search(strip_signoff(out["reply_text"])):
+            notes.append("a time in the model's own lines")
+        if kind == "their_calendar_link":
+            notes.append("they sent their calendar link: needs Luka")
+        elif kind == "cancel_or_reschedule":
+            notes.append("cancel or reschedule: needs Luka")
+        elif kind != "none" or names_a_time(ctx["reply_text"]):
+            notes.append("booking a time needs Luka")
+        if not ev.get("is_positive"):
+            # Luka, 2026-10-08: a question is answered, but only after his
+            # tap. Any turn not triggered by a positive reply is draft-only.
+            notes.insert(0, "question: needs your call" if needs_reply(ev)
+                         else "not a positive reply: needs your call")
+        reasons = self.gate(out, lane=lane, asset_value=asset[1], state=state,
+                            allowed_links=cal_mod.asset_links(self.config.assets), notes=notes,
+                            text=text)
+        return self._deliver(ev, state, ctx, text=text, intent=out["intent"], reason=out["reason"],
+                             reasons=reasons, base=base, first=first, name=name,
+                             follow_up=out["follow_up_date"],
+                             offered=avail["offered"] if offer else None)
+
+    # booking (REPLY_AUTOBOOK, 2026-10-08) ---------------------------------
+
+    def _booking_gate(self, state: dict, text: str) -> list[str]:
+        """A booking turn's own gate: the kill switch, the cap and the text
+        checks (no intent/model gate: the lead picked a time)."""
+        reasons = []
+        if not self.config.autosend:
+            reasons.append("auto-send is off")
+        if int(state.get("auto_sends") or 0) >= self.config.max_auto_sends:
+            reasons.append(f"auto-send cap ({self.config.max_auto_sends}) reached")
+        return reasons + text_guards(text, intent="later", asset_value="",
+                                     allowed_links=cal_mod.asset_links(self.config.assets))
+
+    def _booking_turn(self, ev: dict, state: dict, ctx: dict, out: dict, avail: dict, base: dict,
+                      first: str, name: str) -> dict:
+        b = out["booking"]
+        if b["kind"] == "offered_day_no_time":
+            return self._ask_time_turn(ev, state, ctx, out, avail, base, first, name)
+        tz = b.get("tz") or cal_mod.TZ
+        start = cal_mod.to_utc(b.get("start_local"), tz)
+        if start is None:
+            text = compose(out["reply_text"], avail["block"])
+            return self._deliver(ev, state, ctx, text=text, intent=out["intent"], reason=out["reason"],
+                                 reasons=["couldn't read the time they named: needs Luka"], base=base,
+                                 first=first, name=name, offered=avail["offered"])
+        label = cal_mod.when_label(start)
+        if tz != cal_mod.TZ and tz in cal_mod.ZONE_LABELS:
+            label += f" ({cal_mod.when_label(start, tz).split(', ', 1)[1]})"
+        confirmation = compose(f"Thanks {first}.\n\nBooked, the invite is on its way for {label}.")
+        if b["kind"] == "new_time_no_tz":
+            book = {"start": _iso(start), "tz": cal_mod.TZ, "label": label, "cal": avail["cal"]}
+            return self._deliver(ev, state, ctx, text=confirmation, intent=out["intent"],
+                                 reason=f"book {label}? no time zone given, read as ET",
+                                 reasons=[f"they named {label} without a time zone: tap Book it"],
+                                 base=base, first=first, name=name, book=book)
+        client = cal_mod.Cal(self.http)
+        try:
+            free = client.is_free(avail["cal"], start)
+        except Exception as e:
+            return self._booking_problem(ev, state, ctx, out, avail, base, first, name,
+                                         f"couldn't check the calendar for {label} ({e})")
+        if not free:
+            return self._taken_turn(ev, state, ctx, out, base, first, name, f"{label} was not free")
+        body = cal_mod.booking_body(avail["cal"], start, name=name, email=state["lead_email"], tz=tz,
+                                    metadata={"source": "fast-reply", "lead": state["lead_email"],
+                                              "campaign": ctx.get("campaign_name") or ""})
+        try:
+            accepted, data, status = client.book(body)
+        except Exception as e:
+            return self._booking_problem(ev, state, ctx, out, avail, base, first, name,
+                                         f"couldn't book {label} ({e})")
+        if not accepted:
+            note = (f"\u26A0\uFE0F Cal.com didn't accept {label} (http {status}, "
+                    f"{data.get('status') or 'no status'}): offering fresh times")
+            self._post_in_thread(state, note, [_section(note)])
+            return self._taken_turn(ev, state, ctx, out, base, first, name, f"{label} not accepted")
+        record = {"uid": data.get("uid"), "meeting_url": data.get("meetingUrl"), "start": _iso(start),
+                  "label": label, "at": _iso(self.now())}
+        state.setdefault("bookings", []).append(record)
+        self.store.put(self.thread_key(state["lead_email"]), state)
+        line = (f"\U0001F4C5 Booked {events_mod._mrkdwn(label)} · Cal.com invite sent to "
+                f"{events_mod._mrkdwn(state['lead_email'])}"
+                + (f" · {record['meeting_url']}" if record.get("meeting_url") else ""))
+        self._post_in_thread(state, line, [_section(line)])
+        return self._deliver(ev, state, ctx, text=confirmation, intent="yes",
+                             reason="booked on Luka's calendar",
+                             reasons=self._booking_gate(state, confirmation),
+                             base={**base, "booked": label, "booking_uid": record["uid"]},
+                             first=first, name=name, row_notes=f"Booked {label}")
+
+    def _booking_problem(self, ev, state, ctx, out, avail, base, first, name, why: str) -> dict:
+        """A transport failure: never a confirmation, a draft and a warning."""
+        note = f"\u26A0\uFE0F {events_mod._mrkdwn(why)}. Nothing booked."
+        self._post_in_thread(state, note, [_section(note)])
+        text = compose(out["reply_text"], avail["block"])
+        return self._deliver(ev, state, ctx, text=text, intent=out["intent"], reason=out["reason"],
+                             reasons=[why], base=base, first=first, name=name,
+                             offered=avail["offered"])
+
+    def _taken_turn(self, ev, state, ctx, out, base, first, name, why: str) -> dict:
+        """The time is gone: fresh availability, auto-sent like a yes."""
+        fresh = self.availability(ctx["lane"], state.get("lead_email"))
+        text = compose("That time just got taken, sorry about that.", fresh["block"])
+        return self._deliver(ev, state, ctx, text=text, intent=out["intent"],
+                             reason="that time was taken: fresh times",
+                             reasons=self._booking_gate(state, text), base={**base, "taken": why},
+                             first=first, name=name, offered=fresh["offered"], row_notes=why)
+
+    def _ask_time_turn(self, ev, state, ctx, out, avail, base, first, name) -> dict:
+        """They picked one of our days without a time: ask which time, with
+        that day's open ranges."""
+        try:
+            day = date.fromisoformat(str(out["booking"].get("day") or ""))
+            local = [(cal_mod.to_local(s_), cal_mod.to_local(e_)) for s_, e_ in
+                     cal_mod.Cal(self.http).ranges(avail["cal"], day, day + timedelta(days=1))]
+            spans = cal_mod.merge([(s_, e_) for s_, e_ in local
+                                   if s_.date() == day and s_ > self.now() + timedelta(hours=1)])
+        except Exception as e:
+            return self._booking_problem(ev, state, ctx, out, avail, base, first, name,
+                                         f"couldn't read that day's times ({e})")
+        if not spans:
+            return self._taken_turn(ev, state, ctx, out, base, first, name, f"{day} has no times left")
+        spans = spans[:cal_mod.MAX_RANGES_PER_DAY]
+        free = " or ".join(cal_mod.range_label(s_, e_) for s_, e_ in spans)
+        day_label = f"{spans[0][0].strftime('%a %b')} {spans[0][0].day}"
+        link = avail["link"]
+        text = compose(f"{day_label} works well. What time suits you? I'm free {free} "
+                       f"{cal_mod.TZ_LABEL} that day.",
+                       f"If it's easier, grab a time here: {link}" if link else "")
+        offered = cal_mod.offered_record([{"date": day.isoformat(), "ranges": spans}], avail["cal"], link,
+                                         lane=ctx["lane"], at=self.now())
+        return self._deliver(ev, state, ctx, text=text, intent=out["intent"],
+                             reason=f"asked which time on {day_label}",
+                             reasons=self._booking_gate(state, text), base=base, first=first,
+                             name=name, offered=offered)
+
+    def _deliver(self, ev: dict, state: dict, ctx: dict, *, text: str, intent: str, reason: str,
+                 reasons: list[str], base: dict, first: str, name: str,
+                 follow_up: str | None = None, offered: dict | None = None,
+                 book: dict | None = None, row_notes: str = "") -> dict:
+        """Auto-send `text` when `reasons` is empty (scheduled, posted as
+        "Scheduled"), else post it as a draft (Send, or Book it when `book`
+        is set). `offered` (the availability we put in front of them) goes
+        to the thread state once sent, for booking later. A replay with
+        `force_draft` is always a draft."""
+        if ev.get("force_draft") and REPLAY_DRAFT_REASON not in reasons:
+            reasons = list(reasons) + [REPLAY_DRAFT_REASON]
+        if not reasons:
+            try:
+                when, scheduled = self._send(ctx, text, schedule=True)
+            except ReplyAgentError as e:
+                reasons = [f"auto-send failed: {e}"]
+            else:
+                state["auto_sends"] = int(state.get("auto_sends") or 0) + 1
+                state["last_sent_at"] = _iso(self.now())
+                if offered and offered.get("days"):
+                    state["offered"] = offered
+                self._supersede_open(state, keep=None, header=REPLACED_BY_SEND)
+                self.store.put(self.thread_key(state["lead_email"]), state)
+                note = f"follow up {follow_up}" if follow_up else ""
+                shown = _display_time(when)
+                if scheduled:
+                    moment = ctx.get("reply_moment")
+                    after = round((when - moment).total_seconds() / 60) if moment else None
+                    fallback, blocks = scheduled_blocks(first, shown, after, intent, text, note)
+                    self._set_status(state, f"auto-reply scheduled ~{shown}")
+                else:
+                    fallback, blocks = sent_blocks(first, shown, "auto", intent, text, note)
+                    self._set_status(state, f"auto-sent {shown}")
+                self._post_in_thread(state, fallback, blocks)
+                self._row.update(ours=text, sent_at=when,
+                                 how="auto (scheduled)" if scheduled else "auto (sent)")
+                if row_notes:
+                    self._row["notes"] = row_notes
+                return {**base, "decision": "auto_sent", "send_at": _iso(when), "scheduled": scheduled}
+
+        draft_id = uuid.uuid4().hex[:16] if ctx["target"] else None
+        shown_reason = reason if ctx["target"] else \
+            "no Smartlead ids to answer with, use Open in Smartlead"
+        fallback, blocks = draft_blocks(intent, shown_reason, text, draft_id, ctx["app_url"], first,
+                                        book_label=(book or {}).get("label"))
+        if follow_up:
+            blocks.insert(2, _context(f"follow up {follow_up}"))
+        draft: dict = {}
+        if draft_id:
+            moment = ctx.get("reply_moment")
+            draft = {"id": draft_id, "status": "pending", "lead_email": state["lead_email"],
+                     "reply_time": _iso(moment) if moment else None,
+                     "lead_name": name, "campaign_id": ctx["campaign_id"],
+                     "channel": state["channel"], "thread_ts": state["thread_ts"],
+                     "reply_text": text, "intent": intent, "reason": shown_reason,
+                     "gate": reasons, "target": ctx["target"], "app_url": ctx["app_url"],
+                     "follow_up_date": follow_up, "offered": offered, "book": book,
+                     "created_at": _iso(self.now())}
+            self.store.put(self.draft_key(draft_id), draft)
+        ts = self._post_in_thread(state, fallback, blocks)
+        if draft_id and ts:
+            draft["message_ts"] = ts
+            self.store.put(self.draft_key(draft_id), draft)
+            # At most one open draft per thread: the newest one.
+            self._supersede_open(state, keep=draft_id, header=REPLACED_BY_DRAFT)
+            state["open_drafts"] = [draft_id]
+            state["last_draft_at"] = draft["created_at"]
+            self.store.put(self.thread_key(state["lead_email"]), state)
+        self._set_status(state, "draft waiting for Send")
+        self._row.update(ours=f"DRAFT: {text}", how="draft waiting",
+                         notes="; ".join(p for p in (row_notes, "; ".join(reasons)) if p)[:300])
+        return {**base, "decision": "draft", "draft_id": draft_id, "gate": reasons}
+
+    def gate(self, out: dict, *, lane: str | None, asset_value: str, state: dict,
+             allowed_links: set[str], notes: list[str], text: str | None = None) -> list[str]:
+        """Every reason this answer must not auto-send. Empty = send."""
+        reasons = []
+        if not self.config.autosend:
+            reasons.append("auto-send is off")
+        if out["intent"] not in AUTO_INTENTS:
+            reasons.append(f"intent {out['intent']}")
+        if not out["auto_send_ok"]:
+            reasons.append("agent asked for review")
+        if not lane:
+            reasons.append("no lane in the campaign name")
+        elif not asset_value:
+            reasons.append(f"no fixed next step configured for {lane}")
+        if int(state.get("auto_sends") or 0) >= self.config.max_auto_sends:
+            reasons.append(f"auto-send cap ({self.config.max_auto_sends}) reached")
+        reasons += text_guards(out["reply_text"] if text is None else text, intent=out["intent"],
+                               asset_value=asset_value, allowed_links=allowed_links)
+        reasons += notes
+        return reasons
+
+    def availability(self, lane: str | None, lead: str | None) -> dict:
+        """The lane's calendar, booking link, open days and the rendered
+        availability block (Luka, 2026-10-08). A failed or empty fetch keeps
+        the link-only block; it never fails the reply."""
+        cal = cal_mod.lane_calendar(self.config.assets, lane)
+        link = cal_mod.lane_link(self.config.assets, lane) if lane in LANES else ""
+        days: list[dict] = []
+        if cal:
+            try:
+                days = cal_mod.Cal(self.http).days(cal, self.now())
+            except Exception as e:
+                self.log(kind="calendar", lead=lead, ok=False, error=str(e)[:120])
+            else:
+                if not days:
+                    self.log(kind="calendar", lead=lead, ok=True, days=0)
+        block = cal_mod.block(days, link) if link else ""
+        offered = cal_mod.offered_record(days, cal, link, lane=lane, at=self.now()) if link else None
+        return {"cal": cal, "link": link, "days": days, "block": block, "offered": offered}
+
+    def _gather(self, ev: dict, state: dict) -> dict:
+        """Campaign, lane, the whole Smartlead thread, the reply to answer
+        and the ids to answer it with. Reading the thread must succeed: the
+        agent never drafts blind."""
+        sl = ev.get("smartlead") or {}
+        campaign_id = str(ev.get("campaign_id") or state.get("campaign_id") or "").strip()
+        if not campaign_id:
+            raise ReplyAgentError("the reply came with no campaign id")
+        campaign_name = ev.get("campaign_name") or state.get("campaign_name") \
+            or self.smartlead.campaign_name(campaign_id)
+        lead_id = sl.get("lead_id") or self.smartlead.lead_id(state["lead_email"])
+        if not lead_id:
+            raise ReplyAgentError("Smartlead has no lead for this address")
+        history = self.smartlead.history(campaign_id, str(lead_id))
+
+        # Smartlead's history is NOT chronological, and a reply we queued
+        # (scheduled, not yet sent) is a SENT item with `time: null` (both
+        # verified live 2026-10-08): sort by parsed time, queued last.
+        def order(item: dict):
+            moment = _parse_time(item.get("time"))
+            return (moment is None, moment or datetime.min.replace(tzinfo=timezone.utc))
+
+        thread = []
+        queued = False
+        for item in sorted(history, key=order):
+            kind = str(item.get("type") or "").upper()
+            pending = kind == "SENT" and not item.get("time")
+            queued = queued or pending
+            thread.append({"who": "us" if kind == "SENT" else "them",
+                           "time": "queued, not sent yet" if pending else item.get("time"),
+                           "subject": item.get("subject"),
+                           "text": html_to_text(item.get("email_body"))[:MAX_MESSAGE_CHARS],
+                           "_raw": item})
+        thread = thread[-MAX_THREAD_MESSAGES:]
+        replies = [m for m in thread if m["who"] == "them"]
+        wanted = _norm_id(sl.get("message_id"))
+        match = next((m for m in reversed(replies)
+                      if wanted and _norm_id(m["_raw"].get("message_id")) == wanted), None)
+        match = match or (replies[-1] if replies else None)
+
+        notes: list[str] = []
+        if queued:
+            notes.append("a reply of ours is still queued in Smartlead")
+        if match:
+            raw = match["_raw"]
+            target = {"stats_id": raw.get("stats_id"), "message_id": raw.get("message_id"),
+                      "time": raw.get("time"), "email_body": raw.get("email_body") or ""}
+            reply_text = match["text"]
+            reply_moment = _parse_time(raw.get("time"))
+        else:
+            target = {"stats_id": sl.get("stats_id"), "message_id": sl.get("message_id"),
+                      "time": ev.get("reply_time"), "email_body": ev.get("reply_raw") or ""}
+            reply_text = html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
+            reply_moment = _parse_time(ev.get("reply_time"))
+            notes.append("their reply is not in Smartlead's history yet")
+        if not (target["stats_id"] and target["message_id"]):
+            target = None
+        if reply_moment and any(m["who"] == "us" and (_parse_time(m["_raw"].get("time"))
+                                                      or reply_moment) > reply_moment
+                                for m in thread):
+            notes.append("already answered in Smartlead after this reply")
+        for m in thread:
+            m.pop("_raw", None)
+        return {"campaign_id": campaign_id, "campaign_name": campaign_name,
+                "lane": lane_of(campaign_name), "thread": thread, "reply_text": reply_text,
+                "reply_moment": reply_moment, "target": target, "guard_notes": notes,
+                "app_url": sl.get("app_url") or sl.get("inbox_link")}
+
+    def _send(self, ctx: dict, reply_text: str, *, schedule: bool) -> tuple[datetime, bool]:
+        """POST reply-email-thread. Returns `(when, scheduled)`. Scheduled
+        (auto-send with a delay > 0): `scheduled_time = max(their reply +
+        delay, now + 30 s)`. Otherwise (the Send button, or delay 0): no
+        `scheduled_time`, Smartlead's next queue cycle."""
+        target = ctx["target"]
+        if not target:
+            raise ReplyAgentError("no Smartlead ids to answer with")
+        now = self.now()
+        send_at = now
+        body = {"email_stats_id": target["stats_id"], "email_body": text_to_html(reply_text),
+                "reply_message_id": target["message_id"], "reply_email_time": target["time"],
+                "reply_email_body": target["email_body"], "add_signature": False}
+        scheduled = schedule and self.config.send_delay_seconds > 0
+        if scheduled:
+            base = ctx.get("reply_moment") or now
+            send_at = max(base + timedelta(seconds=self.config.send_delay_seconds),
+                          now + timedelta(seconds=SCHEDULE_FLOOR_S))
+            body["scheduled_time"] = _iso(send_at)
+        self.smartlead.reply(ctx["campaign_id"], body)
+        return send_at, scheduled
+
+    # slack helpers --------------------------------------------------------
+
+    def _supersede_open(self, state: dict, *, keep: str | None, header: str) -> None:
+        """Every open draft in the thread except `keep` is superseded; the
+        caller saves `state` afterwards."""
+        for draft_id in list(state.get("open_drafts") or []):
+            if draft_id != keep:
+                self._mark_superseded(draft_id, header)
+        state["open_drafts"] = [d for d in (state.get("open_drafts") or []) if d == keep]
+
+    def _mark_superseded(self, draft_id: str, header: str, draft: dict | None = None) -> None:
+        """Buttons off, header replaced, text kept (grey); status
+        `superseded`; the sheet row's J (How) only. Never raises."""
+        try:
+            draft = draft or self.store.get(self.draft_key(draft_id))
+        except Exception as e:
+            self.log(kind="supersede_failed", draft=draft_id, error=type(e).__name__)
+            return
+        if not draft or draft.get("status") not in ("pending", "superseded"):
+            return
+        first_time = draft.get("status") == "pending"
+        draft.update(status="superseded", superseded_at=draft.get("superseded_at") or _iso(self.now()))
+        self.store.put(self.draft_key(draft_id), draft)
+        if draft.get("message_ts") and not draft.get("deleted"):
+            deleted = False
+            if header != ALREADY_REPLACED:
+                # Luka, 2026-10-08: "if there are two emails from the lead
+                # (rare) then delete your draft above".
+                try:
+                    self.slack.delete(draft["channel"], draft["message_ts"])
+                    deleted = True
+                except ReplyAgentError as e:
+                    self.log(kind="slack_error", lead=draft.get("lead_email"), error=str(e))
+            if deleted:
+                draft["deleted"] = True
+                self.store.put(self.draft_key(draft_id), draft)
+            else:
+                text, blocks = replaced_blocks(header, draft.get("reply_text") or "")
+                try:
+                    self.slack.update(draft["channel"], draft["message_ts"], text, blocks)
+                except ReplyAgentError as e:
+                    self.log(kind="slack_error", lead=draft.get("lead_email"), error=str(e))
+        if first_time and self.sheet.enabled and draft.get("sheet_row"):
+            how = "replaced by newer draft" if header == REPLACED_BY_DRAFT else "replaced by newer reply"
+            try:
+                self.sheet.update_how(draft["sheet_row"], how)
+            except Exception as e:
+                self.log(kind="sheet_failed", lead=draft.get("lead_email"),
+                         error=str(e) if isinstance(e, SheetError) else type(e).__name__)
+
+    def _post_in_thread(self, state: dict, text: str, blocks: list) -> str | None:
+        try:
+            return self.slack.post(state["channel"], text, blocks, thread_ts=state["thread_ts"])
+        except ReplyAgentError as e:
+            self.log(kind="slack_error", lead=state.get("lead_email"), error=str(e))
+            return None
+
+    def _set_status(self, state: dict, status: str) -> None:
+        if not state.get("parent_blocks"):
+            return
+        try:
+            self.slack.update(state["channel"], state["thread_ts"],
+                              state.get("title")
+                              or f"{POSITIVE_TITLE} from {state.get('lead_name')}",
+                              _with_status(state["parent_blocks"], status,
+                                           state.get("campaign_name")))
+        except ReplyAgentError as e:
+            self.log(kind="slack_error", lead=state.get("lead_email"), error=str(e))
+
+    def _fail(self, state: dict, reason: str) -> dict:
+        fallback, blocks = failure_blocks(reason)
+        self._post_in_thread(state, fallback, blocks)
+        self._set_status(state, "couldn't draft, reply in Smartlead")
+        return {"decision": "failed", "error": reason}
+
+    def _orphan_failure(self, ev: dict, reason: str) -> None:
+        """No thread to post into: one top-level message so the reply is
+        never silent."""
+        who = ev.get("lead_name") or ev.get("lead_email") or "a lead"
+        text = (f"⚠️ Fast reply couldn't handle a reply from {events_mod._mrkdwn(who)}: "
+                f"{events_mod._mrkdwn(reason)}. Reply in Smartlead.")
+        try:
+            self.slack.post(self.config.channel, text, [_section(text)])
+        except ReplyAgentError as e:
+            self.log(kind="slack_error", lead=ev.get("lead_email"), error=str(e))
+
+    # the Send button -------------------------------------------------------
+
+    def handle_action(self, payload: dict) -> dict:
+        started = time.monotonic()
+        kind, value, user = parse_action(payload)
+        try:
+            if kind == "send":
+                result = self._handle_action(value, user)
+            elif kind in ("ref_approve", "ref_skip", "ref_level"):
+                result = self._handle_referral_action(kind, value, user)
+            else:
+                result = {"ok": True, "action": "ignored"}
+        except Exception as e:
+            result = {"ok": False, "action": "crashed", "error": type(e).__name__}
+        self.log(kind="action", action_kind=kind, target=value, user=user,
+                 seconds=round(time.monotonic() - started, 2), **result)
+        return result
+
+    def _book_from_draft(self, draft: dict, user: str) -> dict | None:
+        """Book the draft's time; the booking record, or None (a warning is
+        posted in the thread and nothing is sent)."""
+        book = draft["book"]
+        state = {"channel": draft["channel"], "thread_ts": draft["thread_ts"]}
+        try:
+            start = datetime.fromisoformat(str(book["start"]).replace("Z", "+00:00"))
+            body = cal_mod.booking_body(book["cal"], start, name=draft.get("lead_name") or "",
+                                        email=draft["lead_email"], tz=book.get("tz") or cal_mod.TZ,
+                                        metadata={"source": "fast-reply", "lead": draft["lead_email"],
+                                                  "booked_by": user})
+            accepted, data, status = cal_mod.Cal(self.http).book(body)
+        except Exception as e:
+            accepted, data, status = False, {}, f"error {type(e).__name__}"
+        if not accepted:
+            note = (f"\u26A0\uFE0F Couldn't book {events_mod._mrkdwn(book.get('label') or '')} "
+                    f"(Cal.com: {status}, {(data or {}).get('status') or 'no status'}). Nothing sent; "
+                    "reply in Smartlead.")
+            self._post_in_thread(state, note, [_section(note)])
+            return None
+        record = {"uid": data.get("uid"), "meeting_url": data.get("meetingUrl"), "start": book["start"],
+                  "label": book.get("label"), "at": _iso(self.now()), "by": user}
+        line = (f"\U0001F4C5 Booked {events_mod._mrkdwn(book.get('label') or '')} by "
+                f"{events_mod._mrkdwn(user)} · Cal.com invite sent"
+                + (f" · {record['meeting_url']}" if record.get("meeting_url") else ""))
+        self._post_in_thread(state, line, [_section(line)])
+        return record
+
+    def _handle_action(self, draft_id: str, user: str) -> dict:
+        try:
+            draft = self.store.get(self.draft_key(draft_id))
+        except Exception as e:
+            return {"ok": False, "action": "state_unreadable", "error": type(e).__name__}
+        if not draft:
+            return {"ok": False, "action": "unknown_draft"}
+        if draft.get("status") in ("sent", "sending"):
+            return {"ok": True, "action": "noop", "status": draft.get("status")}
+        try:
+            thread = self.store.get(self.thread_key(draft["lead_email"])) or {}
+        except Exception:
+            thread = {}
+        # Stale: already superseded, not the thread's open draft, or older
+        # than something already sent in the thread (covers drafts created
+        # before open_drafts existed). Nothing is sent and nothing posted.
+        created = str(draft.get("created_at") or "")
+        stale = (draft.get("status") == "superseded"
+                 or ("open_drafts" in thread and draft_id not in (thread.get("open_drafts") or []))
+                 or bool(thread.get("last_sent_at") and str(thread["last_sent_at"]) > created)
+                 or bool(thread.get("last_draft_at") and str(thread["last_draft_at"]) > created))
+        if stale:
+            self._mark_superseded(draft_id, ALREADY_REPLACED, draft=draft)
+            return {"ok": True, "action": "noop", "status": "superseded"}
+        draft["status"] = "sending"
+        self.store.put(self.draft_key(draft_id), draft)
+        state = {"channel": draft["channel"], "thread_ts": draft["thread_ts"],
+                 "lead_email": draft["lead_email"]}
+        booked = None
+        if draft.get("book"):
+            # The Book it button: book first; no confirmation without "accepted".
+            booked = self._book_from_draft(draft, user)
+            if booked is None:
+                draft["status"] = "pending"
+                self.store.put(self.draft_key(draft_id), draft)
+                return {"ok": False, "action": "book_failed"}
+        try:
+            when, _ = self._send({"target": draft.get("target"),
+                                  "campaign_id": draft["campaign_id"]},
+                                 draft["reply_text"], schedule=False)
+        except ReplyAgentError as e:
+            draft["status"] = "pending"
+            self.store.put(self.draft_key(draft_id), draft)
+            text = f"⚠️ Send failed: {events_mod._mrkdwn(str(e))}. Try again or reply in Smartlead."
+            self._post_in_thread(state, text, [_section(text)])
+            return {"ok": False, "action": "send_failed", "error": str(e)}
+
+        shown = _display_time(when)
+        draft.update(status="sent", sent_by=user, sent_at=_iso(when))
+        self.store.put(self.draft_key(draft_id), draft)
+        if draft.get("message_ts"):
+            line = (f"\U0001F4C5 Booked and sent by {events_mod._mrkdwn(user)} at {shown}" if booked else
+                    f"✅ Sent by {events_mod._mrkdwn(user)} at {shown} · intent {draft.get('intent')}")
+            try:
+                self.slack.update(draft["channel"], draft["message_ts"], line, [_section(line)])
+            except ReplyAgentError as e:
+                self.log(kind="slack_error", lead=draft.get("lead_email"), error=str(e))
+        fallback, blocks = sent_blocks(_first_name(draft.get("lead_name")), shown,
+                                       f"by {events_mod._mrkdwn(user)}",
+                                       str(draft.get("intent")), draft["reply_text"])
+        self._post_in_thread(state, fallback, blocks)
+        try:
+            thread = self.store.get(self.thread_key(draft["lead_email"])) or {}
+        except Exception:
+            thread = {}
+        if thread:
+            thread["manual_sends"] = int(thread.get("manual_sends") or 0) + 1
+            thread["last_sent_at"] = _iso(self.now())
+            if (draft.get("offered") or {}).get("days"):
+                thread["offered"] = draft["offered"]
+            if booked:
+                thread.setdefault("bookings", []).append(booked)
+            self._supersede_open(thread, keep=None, header=REPLACED_BY_SEND)
+            self.store.put(self.thread_key(draft["lead_email"]), thread)
+            self._set_status(thread, f"sent by {user} {shown}")
+        category = None
+        if booked and self.config.category_writes:
+            # Book it booked it: the lead is now a Meeting Request.
+            category = self.apply_category(draft["lead_email"], str(draft["campaign_id"]), 2)
+        sheet_updated = None
+        if self.sheet.enabled and draft.get("sheet_row"):
+            moment = _parse_time(draft.get("reply_time"))
+            minutes = round((when - moment).total_seconds() / 60) if moment else ""
+            try:
+                self.sheet.update_sent(draft["sheet_row"], [
+                    draft["reply_text"], f"sent by {user} via Slack", _sheet_time(when), minutes])
+                sheet_updated = True
+            except Exception as e:
+                sheet_updated = False
+                self.log(kind="sheet_failed", lead=draft.get("lead_email"),
+                         error=str(e) if isinstance(e, SheetError) else type(e).__name__)
+        result = {"ok": True, "action": "sent", "sheet_updated": sheet_updated}
+        if category:
+            result["category"] = category
+        return result
+
+
+ACTION_KINDS = {SEND_ACTION_ID: "send", BOOK_ACTION_ID: "send", REF_APPROVE_ACTION_ID: "ref_approve",
+                REF_SKIP_ACTION_ID: "ref_skip", REF_LEVEL_ACTION_ID: "ref_level"}
+
+
+def action_kind(action_id) -> str | None:
+    """Our kind for a button's action_id: exact, or with validate_blocks'
+    `__n` dedupe suffix, or a per-level `fastreply_ref_level_L3`."""
+    aid = re.sub(r"__\d+$", "", str(action_id or ""))
+    if aid in ACTION_KINDS:
+        return ACTION_KINDS[aid]
+    if re.fullmatch(re.escape(REF_LEVEL_ACTION_ID) + r"_L[1-4]", aid):
+        return "ref_level"
+    return None
+
+
+def parse_action(payload: dict) -> tuple[str | None, str | None, str]:
+    """`(kind, value, user)` from a Slack `block_actions` payload (signature
+    already checked by Vercel) or a minimal `{action: "send", draft_id}` /
+    `{action: "ref_approve"|"ref_skip"|"ref_level", referral, level?}` with
+    `user_name`. kind None for anything else, e.g. the Open link."""
+    payload = payload or {}
+    user_name = str(payload.get("user_name") or "someone")
+    if payload.get("action") == "send":
+        return "send", str(payload.get("draft_id") or "") or None, user_name
+    if payload.get("action") in ("ref_approve", "ref_skip", "ref_level"):
+        value = str(payload.get("referral") or "")
+        if payload.get("level"):
+            value = f"{value}|{payload['level']}"
+        return payload["action"], value or None, user_name
+    if payload.get("type") != "block_actions":
+        return None, None, ""
+    user = payload.get("user") or {}
+    name = str(user.get("name") or user.get("username") or user.get("id") or "someone")
+    for action in payload.get("actions") or []:
+        kind = action_kind(action.get("action_id"))
+        if kind and action.get("value"):
+            return kind, str(action["value"]), name
+    return None, None, name
+
+
+def handle_reply(ev: dict, agent: Agent) -> dict:
+    return agent.handle_reply(ev)
+
+
+def handle_action(payload: dict, agent: Agent) -> dict:
+    return agent.handle_action(payload)
+
+
+# ──────────────────────────────────────────────────────────────── selftest
+
+def _check(label: str, condition: bool, failures: list[str]) -> None:
+    print(f"  {'PASS' if condition else 'FAIL'}  {label}")
+    if not condition:
+        failures.append(label)
+
+
+class _Fakes:
+    """One opener that answers Slack, Smartlead and OpenRouter from canned
+    state, and records every call."""
+
+    def __init__(self) -> None:
+        self.calls: list[dict] = []
+        self.ts = 0
+        self.model_outputs: list[object] = []
+        self.history: list[dict] = []
+        self.history_status = 200
+        self.reply_status = 200
+        self.campaigns = {"4102456": "dev-fastreply/podcast/guest-invite",
+                          "4102459": "dev-fastreply/sales/slow-listing",
+                          "4102460": "dev-fastreply/mentorship/advice",
+                          "4102461": "dev-fastreply/content/advice"}
+        self.cal_status = 200
+        # now = 2026-10-08 07:40Z, so the 20 h cutoff is Oct 8 23:40 ET.
+        def rng(day, pairs):
+            return [{"start": f"{day}T{a}:00.000-04:00", "end": f"{day}T{b}:00.000-04:00"}
+                    for a, b in pairs]
+        self.cal_ranges = {
+            "2026-10-08": rng("2026-10-08", [("11:30", "12:00")]),                     # inside 20 h
+            "2026-10-09": rng("2026-10-09", [("08:30", "09:00"), ("09:00", "09:30"), ("09:30", "10:00")]),
+            "2026-10-12": rng("2026-10-12", [("08:30", "09:00"), ("09:00", "09:30"), ("09:30", "10:00"),
+                                             ("11:30", "12:00"), ("12:00", "12:30"), ("12:30", "13:00"),
+                                             ("13:00", "13:30"), ("13:30", "14:00"), ("14:00", "14:30"),
+                                             ("14:30", "15:00")]),
+            "2026-10-13": rng("2026-10-13", [("10:00", "10:30")]),
+        }
+        self.cal_queries: list[dict] = []
+        self.bookings: list[dict] = []
+        self.cancels: list[str] = []
+        self.book_response: object = (201, {"status": "success", "data": {
+            "id": 26590713, "uid": "uid-1", "status": "accepted",
+            "meetingUrl": "https://app.cal.com/video/uid-1"}})
+        self.token_error: str | None = None
+        self.slack_invalid = 0          # next N chat.postMessage with blocks -> invalid_blocks
+        self.slack_fail_hard = False    # ...text-only posts too
+        self.delete_fails = False
+        self.not_leads: set[str] = set()      # addresses Smartlead has no lead for
+        self.exa_results: dict[str, list] = {}
+        self.exa_queries: list[str] = []
+        self.lead_pushes: list[dict] = []
+        self.status_posts: list[str] = []
+        self.push_ok = True
+        # Smartlead lead categories per campaign (GET /leads/?email=) and
+        # every category POST.
+        self.lead_cats: dict[str, int | None] = {"4102456": None, "4102459": None,
+                                                 "4102460": None, "4102461": None}
+        self.category_posts: list[dict] = []
+        self.category_status = 200
+        self.lead_names: dict[str, tuple[str, str]] = {}   # email -> (first, last)
+        self.sheet_status = 200
+        self.sheet_rows = 1  # row 1 is the header
+
+    def opener(self, request: urllib.request.Request, timeout: float) -> tuple[int, bytes]:
+        url = request.full_url
+        try:
+            body = json.loads(request.data) if request.data else None
+        except ValueError:
+            body = {"_form": dict(urllib.parse.parse_qsl(request.data.decode()))}
+        parsed = urllib.parse.urlparse(url)
+        self.calls.append({"url": url, "path": parsed.path, "body": body,
+                           "headers": dict(request.header_items()), "timeout": timeout})
+        if url.startswith(SLACK_API):
+            if url.endswith("chat.postMessage") and self.slack_invalid and body and (
+                    body.get("blocks") is not None or self.slack_fail_hard):
+                self.slack_invalid -= 1
+                return 200, b'{"ok": false, "error": "invalid_blocks"}'
+            if url.endswith("chat.postMessage"):
+                self.ts += 1
+                return 200, json.dumps({"ok": True, "ts": f"1760000000.{self.ts:06d}"}).encode()
+            if url.endswith("chat.delete") and self.delete_fails:
+                return 200, b'{"ok": false, "error": "cant_delete_message"}'
+            return 200, b'{"ok": true}'
+        if url.startswith(GOOGLE_TOKEN_URL):
+            if self.token_error:
+                return 400, json.dumps({"error": self.token_error}).encode()
+            return 200, b'{"access_token": "ya29.selftest-ACCESS", "expires_in": 3599}'
+        if url.startswith(SHEETS_API):
+            if self.sheet_status != 200:
+                return self.sheet_status, b'{"error": {"status": "INTERNAL"}}'
+            if ":append" in url:
+                self.sheet_rows += 1
+                n = self.sheet_rows
+                return 200, json.dumps({"updates": {
+                    "updatedRange": f"'Dev tests'!A{n}:O{n}", "updatedRows": 1}}).encode()
+            return 200, b'{"updatedRange": "x", "updatedCells": 4}'
+        if url.startswith(EXA_URL):
+            self.exa_queries.append((body or {}).get("query"))
+            return 200, json.dumps({"results": self.exa_results.get((body or {}).get("query"), [])}
+                                   ).encode()
+        if url.startswith(cal_mod.CAL_API + "/slots"):
+            self.cal_queries.append({**dict(urllib.parse.parse_qsl(parsed.query)),
+                                     "_version": dict(request.header_items()).get("Cal-api-version")})
+            if self.cal_status != 200:
+                return self.cal_status, b'{"status": "error"}'
+            return 200, json.dumps({"status": "success", "data": self.cal_ranges}).encode()
+        if url.startswith(cal_mod.CAL_API + "/bookings"):
+            if url.endswith("/cancel"):
+                self.cancels.append(parsed.path.split("/")[-2])
+                return 200, b'{"status": "success", "data": {"status": "cancelled"}}'
+            self.bookings.append({**(body or {}),
+                                  "_version": dict(request.header_items()).get("Cal-api-version")})
+            if isinstance(self.book_response, Exception):
+                raise self.book_response
+            status, payload = self.book_response
+            return status, json.dumps(payload).encode()
+        if url.startswith(OPENROUTER_URL):
+            out = self.model_outputs.pop(0) if self.model_outputs else {"status": 500}
+            if isinstance(out, dict) and "status" in out:
+                return out["status"], json.dumps({"error": {"message": "upstream"}}).encode()
+            content = out if isinstance(out, str) else json.dumps(out)
+            return 200, json.dumps({"model": DEFAULT_MODEL, "choices": [
+                {"message": {"content": content}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 9000, "completion_tokens": 800,
+                          "cost": 0.052}}).encode()
+        path = parsed.path.replace("/api/v1", "")
+        method = request.get_method()
+        if path == "/leads/":
+            asked = dict(urllib.parse.parse_qsl(parsed.query)).get("email", "").lower()
+            if asked in self.not_leads:
+                return 200, b"{}"
+            first, last = self.lead_names.get(asked, ("", ""))
+            return 200, json.dumps({"id": 4713616226, "email": "x", "first_name": first,
+                                    "last_name": last, "lead_campaign_data": [
+                {"campaign_id": int(c), "lead_category_id": v} for c, v in self.lead_cats.items()]}
+            ).encode()
+        if path.endswith("/leads") and method == "POST":
+            self.lead_pushes.append({"campaign": path.split("/")[2], **(body or {})})
+            return 200, json.dumps({"upload_count": 1 if self.push_ok else 0,
+                                    "already_added_to_campaign": 0 if self.push_ok else 1}).encode()
+        if path.endswith("/category") and method == "POST":
+            self.category_posts.append({"campaign": path.split("/")[2], "lead": path.split("/")[4],
+                                        **(body or {})})
+            if self.category_status != 200:
+                return self.category_status, b'{"message": "boom"}'
+            self.lead_cats[path.split("/")[2]] = (body or {}).get("category_id")
+            return 200, b'{"ok": true}'
+        if path.endswith("/status") and method == "POST":
+            self.status_posts.append(path.split("/")[2])
+            return 200, b'{"ok": true}'
+        if path.endswith("/message-history"):
+            return self.history_status, json.dumps({"history": self.history}).encode()
+        if path.endswith("/reply-email-thread"):
+            # Smartlead's real 200 body is a bare string, not JSON (verified
+            # live 2026-10-08): "Email added to the queue, will be sent at ...".
+            if self.reply_status != 200:
+                return self.reply_status, b'{"message": "bad request"}'
+            when = (body or {}).get("scheduled_time") or "now"
+            return 200, f"Email added to the queue, will be sent at {when}".encode()
+        if path.startswith("/campaigns/"):
+            cid = path.split("/")[2]
+            return 200, json.dumps({"id": cid, "name": self.campaigns.get(cid),
+                                    "status": "DRAFTED"}).encode()
+        return 404, b"{}"
+
+    def slack(self, method: str) -> list[dict]:
+        return [c for c in self.calls if c["url"] == SLACK_API + method]
+
+    def sends(self) -> list[dict]:
+        return [c for c in self.calls if c["path"].endswith("/reply-email-thread")]
+
+    def model_calls(self) -> list[dict]:
+        return [c for c in self.calls if c["url"].startswith(OPENROUTER_URL)]
+
+    def sheet_calls(self, kind: str = "") -> list[dict]:
+        return [c for c in self.calls if c["url"].startswith(SHEETS_API) and kind in c["url"]]
+
+    def token_calls(self) -> list[dict]:
+        return [c for c in self.calls if c["url"].startswith(GOOGLE_TOKEN_URL)]
+
+
+def selftest() -> list[str]:
+    import contextlib
+    import io
+    import tempfile
+
+    failures: list[str] = []
+    key_slack, key_sl, key_or = "xoxb-selftest-SECRET", "sl-selftest-SECRET", "or-selftest-SECRET"
+    reply_words = "Sure, sounds interesting. Happy to do it."
+    now = datetime(2026, 10, 8, 7, 40, 0, tzinfo=timezone.utc)
+    reply_at = now - timedelta(seconds=40)
+    booking = "https://cal.com/nairon-dev-test/25min"
+    video = "https://nairon.ai/dev-test-video"
+
+    pack_dir = context_dir()
+    logs: list[str] = []
+
+    def make(**overrides) -> tuple[Agent, _Fakes, MemoryStore]:
+        cfg = Config(bucket="b", prefix="dev/", channel="C-TEST", slack_token=key_slack,
+                     smartlead_key=key_sl, openrouter_key=key_or, autosend=True,
+                     send_delay_seconds=180, max_auto_sends=2,
+                     assets={"tour_video_url": video, "calendars": {
+                         "sales": {"team": "nairon-ai", "event": "nairon-demo-call",
+                                   "link": "https://cal.com/team/nairon-ai/nairon-demo-call"},
+                         "podcast": {"user": "luka-eric-vuqogn", "event": "podcast-guest-call",
+                                     "link": booking},
+                         "mentorship": {"user": "luka-eric-vuqogn", "event": "mentor-call",
+                                        "link": "https://cal.com/luka-eric-vuqogn/mentor-call"},
+                         "content": {"user": "luka-eric-vuqogn", "event": "content-advice-call",
+                                     "link": "https://cal.com/luka-eric-vuqogn/content-advice-call"}}},
+                     dev_fixtures=True, context_dir=pack_dir)
+        for k, v in overrides.items():
+            setattr(cfg, k, v)
+        fakes, store = _Fakes(), MemoryStore()
+        agent = Agent(cfg, store, opener=fakes.opener, now=lambda: now, sleep=lambda s: None,
+                      log=logs.append)
+        return agent, fakes, store
+
+    def event(email="lukaeric@naironapp.com", mid="<r1@mail.com>", text=reply_words,
+              positive=True, auto=False, cid="4102456", needs=None, **extra) -> dict:
+        return {"lead_email": email, "lead_name": "Dana Podcast", "job_title": "Owner",
+                "person_id": "dev-person-0", "company_id": "dev-company-0",
+                "company_name": "Dev Test Realty", "enrollment_id": "dev-enrollment-0",
+                "campaign_id": cid, "campaign_name": extra.pop("campaign_name", None),
+                "reply_text": text, "reply_raw": f"<p>{text}</p>", "reply_time": _iso(reply_at),
+                "smartlead": {"stats_id": "st-1", "message_id": mid, "lead_id": "4713616226",
+                              "app_url": "https://app.smartlead.ai/app/master-inbox?x=1"},
+                "reply_class": {"type": "interested", "confidence": 0.9,
+                                "probabilities": {"interested": 0.9}},
+                "is_positive": positive, "is_auto_reply": auto,
+                "needs_reply": positive if needs is None else needs, **extra}
+
+    def history(mid="<r1@mail.com>", text=reply_words, extra_sent_after=False) -> list[dict]:
+        rows = [{"type": "SENT", "time": "2026-10-08T07:33:36.027Z", "stats_id": "st-1",
+                 "message_id": "<s1@naironscale.com>", "subject": "guest on my podcast?",
+                 "email_body": "<p>Hi Dana, it's a new show...</p><p>Best,<br>Luka</p>"},
+                {"type": "REPLY", "time": _iso(reply_at), "stats_id": "st-1",
+                 "message_id": mid, "subject": "Re: guest on my podcast?",
+                 "email_body": f"<div>{text}</div><div class=\"gmail_quote\">On Wed Luka wrote:"
+                               "<blockquote>Hi Dana, it's a new show</blockquote></div>"}]
+        if extra_sent_after:
+            rows.append({"type": "SENT", "time": _iso(now - timedelta(seconds=5)),
+                         "stats_id": "st-1", "message_id": "<s2@naironscale.com>",
+                         "email_body": "<p>Thanks!</p>"})
+        return rows
+
+    yes_out = {"intent": "yes", "auto_send_ok": True, "reason": "clear yes to the recording",
+               "reply_text": f"Amazing, thanks Dana.\n\nGrab any time here: {booking}\n\nBest,\nLuka",
+               "follow_up_date": None, "offer_times": False, "booking": {"kind": "none"}}
+    question_out = {"intent": "question", "auto_send_ok": False, "reason": "asks about format",
+                    "reply_text": "Good question, Luka will come back on that.\n\nBest,\nLuka",
+                    "follow_up_date": None, "offer_times": False, "booking": {"kind": "none"}}
+
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        # 1 · first positive reply: thread opened + auto-send
+        a1, f1, s1 = make()
+        f1.history = history()
+        f1.model_outputs = [yes_out]
+        r1 = a1.handle_reply(event())
+        st1 = s1.data.get("dev/reply-threads/lukaeric%40naironapp.com.json") or {}
+        posts1 = f1.slack("chat.postMessage")
+        send1 = (f1.sends() or [{}])[0].get("body") or {}
+        # 2 · question -> draft with a Send button
+        a2, f2, s2 = make()
+        f2.history = history()
+        f2.model_outputs = [question_out]
+        r2 = a2.handle_reply(event())
+        sends_after_r2 = len(f2.sends())
+        draft_posts = [p for p in f2.slack("chat.postMessage")
+                       if any(b.get("type") == "actions" for b in p["body"]["blocks"])]
+        drafts2 = {k: v for k, v in s2.data.items() if "/reply-drafts/" in k}
+        # 3 · follow-up reply, any class, in the existing thread
+        f1.history = history() + [{"type": "REPLY", "time": _iso(now), "stats_id": "st-1",
+                                   "message_id": "<r2@mail.com>",
+                                   "email_body": "<p>Actually what is the format?</p>"}]
+        f1.model_outputs = [question_out]
+        calls_before = len(f1.calls)
+        r3 = a1.handle_reply(event(mid="<r2@mail.com>", text="Actually what is the format?",
+                                   positive=False))
+        posts3 = [c for c in f1.calls[calls_before:] if c["url"].endswith("chat.postMessage")]
+        # 4 · auto-reply in the thread: posted, never answered
+        model_before = len(f1.model_calls())
+        calls_before = len(f1.calls)
+        r4 = a1.handle_reply(event(mid="<r3@mail.com>", text="I am out of office until Monday.",
+                                   positive=False, auto=True))
+        posts4 = [c for c in f1.calls[calls_before:] if c["url"].endswith("chat.postMessage")]
+        model_after4 = len(f1.model_calls())
+        # 5 · non-positive with no thread: nothing at all
+        a5, f5, s5 = make()
+        r5 = a5.handle_reply(event(email="luka.eric@naironapp.com", positive=False))
+        # 6 · duplicate delivery: no-op
+        calls_before = len(f1.calls)
+        r6 = a1.handle_reply(event())
+        calls6 = len(f1.calls) - calls_before
+        # 7 · auto-send cap reached -> draft
+        a7, f7, s7 = make()
+        s7.put(a7.thread_key("lukaeric@naironapp.com"),
+               {"channel": "C-TEST", "thread_ts": "1.1", "lead_email": "lukaeric@naironapp.com",
+                "auto_sends": 2, "processed_message_ids": []})
+        f7.history = history(mid="<r9@mail.com>")
+        f7.model_outputs = [yes_out]
+        r7 = a7.handle_reply(event(mid="<r9@mail.com>"))
+        # 8 · kill switch off -> draft
+        a8, f8, _ = make(autosend=False)
+        f8.history = history()
+        f8.model_outputs = [yes_out]
+        r8 = a8.handle_reply(event())
+        # 9 · missing asset -> draft (sales lane, no video configured)
+        a9, f9, _ = make(assets={"booking_link": booking})
+        f9.history = history()
+        f9.model_outputs = [dict(yes_out, reply_text="Thanks Sam, here it is.\n\nBest,\nLuka")]
+        r9 = a9.handle_reply(event(email="luka.eric@naironapp.com", cid="4102459"))
+        # 10 · model failure -> failure message in the thread
+        a10, f10, _ = make()
+        f10.history = history()
+        f10.model_outputs = [{"status": 500}]
+        r10 = a10.handle_reply(event())
+        a10b, f10b, _ = make()
+        f10b.history = history()
+        f10b.model_outputs = ["this is not json"]
+        r10b = a10b.handle_reply(event())
+        # 10c · Smartlead thread unreadable -> failure message, model never called
+        a10c, f10c, _ = make()
+        f10c.history_status = 404
+        r10c = a10c.handle_reply(event())
+        # 11 · Send action -> sent + update
+        draft_id = r2.get("draft_id")
+        sends_before = len(f2.sends())
+        r11 = a2.handle_action({"type": "block_actions", "user": {"id": "U1", "name": "luka"},
+                                "actions": [{"action_id": SEND_ACTION_ID, "value": draft_id}]})
+        send11 = f2.sends()[sends_before:]
+        updates11 = f2.slack("chat.update")
+        draft_after = s2.data.get(a2.draft_key(draft_id or "x")) or {}
+        # 12 · Send twice -> second is a no-op
+        sends_before = len(f2.sends())
+        r12 = a2.handle_action({"action": "send", "draft_id": draft_id, "user_name": "luka"})
+        sends12 = len(f2.sends()) - sends_before
+        # guards: already answered, em dash, unknown link, old reply sends now
+        a13, f13, _ = make()
+        f13.history = history(extra_sent_after=True)
+        f13.model_outputs = [yes_out]
+        r13 = a13.handle_reply(event())
+        a14, f14, _ = make()
+        f14.history = history()
+        f14.model_outputs = [dict(yes_out, reply_text=f"Amazing — here: {booking}\n\nBest,\nLuka")]
+        r14 = a14.handle_reply(event())
+        a15, f15, _ = make()
+        f15.history = history()
+        f15.model_outputs = [dict(yes_out, reply_text=f"Here: {booking} and https://evil.example/x"
+                                                      "\n\nBest,\nLuka")]
+        r15 = a15.handle_reply(event())
+        a16, f16, _ = make()
+        old = now - timedelta(minutes=30)
+        f16.history = [dict(h, time=_iso(old if h["type"] == "REPLY" else old - timedelta(hours=1)))
+                       for h in history()]
+        f16.model_outputs = [yes_out]
+        r16 = a16.handle_reply(event(reply_time=_iso(old)))
+        send16 = (f16.sends() or [{}])[0].get("body") or {}
+        # history out of order with one of our replies still queued (time null)
+        a20, f20, _ = make()
+        f20.history = [{"type": "SENT", "time": None, "stats_id": "st-1",
+                        "message_id": "<st-1-slt@getnairon.com>", "email_body": "<p>Queued</p>"}] \
+            + list(reversed(history()))
+        f20.model_outputs = [yes_out]
+        r20 = a20.handle_reply(event())
+        user20 = ((f20.model_calls() or [{}])[0].get("body") or {}).get("messages", [{}, {}])[1] \
+            .get("content", "")
+        # delay 0 (the default): no scheduled_time at all
+        a21, f21, _ = make(send_delay_seconds=0)
+        f21.history = history()
+        f21.model_outputs = [yes_out]
+        r21 = a21.handle_reply(event())
+        send21 = (f21.sends() or [{}])[0].get("body") or {}
+        # a question with no thread: opens one, drafts, never auto-sends,
+        # even when the model calls it a clear yes (Luka, 2026-10-08)
+        sam_q = "What does it cost after the 30 days, and does it plug into AppFolio?"
+        a22, f22, s22 = make()
+        f22.history = history(text=sam_q)
+        f22.model_outputs = [dict(yes_out, reply_text=f"Thanks Sam, video: {video}\n\nBest,\nLuka")]
+        r22 = a22.handle_reply(event(email="luka.eric@naironapp.com", cid="4102459", text=sam_q,
+                                     positive=False, needs=True,
+                                     reply_class={"type": "question", "confidence": 0.9,
+                                                  "probabilities": {"question": 0.9}}))
+        posts22 = f22.slack("chat.postMessage")
+        # a question inside an existing thread: posted + drafted
+        f1.history = history() + [{"type": "REPLY", "time": _iso(now), "stats_id": "st-1",
+                                   "message_id": "<r5@mail.com>", "email_body": f"<p>{sam_q}</p>"}]
+        f1.model_outputs = [dict(yes_out)]
+        sends_before23 = len(f1.sends())
+        calls_before = len(f1.calls)
+        r23 = a1.handle_reply(event(mid="<r5@mail.com>", text=sam_q, positive=False, needs=True))
+        posts23 = [c for c in f1.calls[calls_before:] if c["url"].endswith("chat.postMessage")]
+        # a second positive reply inside the 3-minute window: our first
+        # answer is still queued (SENT, time null), so this one drafts
+        a24, f24, _ = make()
+        f24.history = history()
+        f24.model_outputs = [yes_out, yes_out]
+        r24a = a24.handle_reply(event())
+        f24.history = history() + [
+            {"type": "SENT", "time": None, "stats_id": "st-1",
+             "message_id": "<st-1-slt@getnairon.com>", "email_body": "<p>Amazing</p>"},
+            {"type": "REPLY", "time": _iso(now), "stats_id": "st-1",
+             "message_id": "<r7@mail.com>", "email_body": "<p>Also happy to bring my COO.</p>"}]
+        r24b = a24.handle_reply(event(mid="<r7@mail.com>", text="Also happy to bring my COO."))
+        # ---- the availability block (code-rendered) and per-lane calendars
+        def yes(text, **extra):
+            return dict(yes_out, reply_text=text, **extra)
+
+        a25, f25, s25 = make()
+        f25.history = history()
+        f25.model_outputs = [yes("Amazing, thanks Dana. Would love to have you on.", offer_times=True)]
+        r25 = a25.handle_reply(event())
+        send25 = (f25.sends() or [{}])[0].get("body") or {}
+        user25 = ((f25.model_calls() or [{}])[0].get("body") or {}).get("messages", [{}, {}])[1] \
+            .get("content", "")
+        state25 = s25.data.get(a25.thread_key("lukaeric@naironapp.com")) or {}
+        a26, f26, _ = make()
+        f26.cal_status = 500
+        f26.history = history()
+        f26.model_outputs = [yes("Amazing, thanks Dana.", offer_times=True)]
+        r26 = a26.handle_reply(event())
+        send26 = (f26.sends() or [{}])[0].get("body") or {}
+        a27, f27, _ = make()
+        f27.history = history()
+        f27.model_outputs = [yes("Great. How about Wed at 4pm?", offer_times=True)]
+        r27 = a27.handle_reply(event())
+        a28, f28, _ = make()
+        f28.history = history(text="Tuesday 9 works for me.")
+        f28.model_outputs = [yes_out]
+        r28 = a28.handle_reply(event(text="Tuesday 9 works for me."))
+        a29, f29, _ = make()
+        f29.history = history(text="Sure, how about the afternoon of the 14th?")
+        f29.model_outputs = [dict(yes_out, booking={"kind": "new_time_no_tz", "start_local": None,
+                                                    "tz": None, "day": None})]
+        r29 = a29.handle_reply(event(text="Sure, how about the afternoon of the 14th?"))
+        lane_runs = {}
+        for lane, cid, mail in (("sales", "4102459", "luka.eric@naironapp.com"),
+                                ("mentorship", "4102460", "lukaeric@naironteam.com"),
+                                ("content", "4102461", "lukaeric+c@naironapp.com")):
+            a_, f_, _s = make()
+            f_.history = history()
+            f_.model_outputs = [yes("Thanks, happy to.", offer_times=True)]
+            r_ = a_.handle_reply(event(email=mail, cid=cid))
+            lane_runs[lane] = (r_, f_.cal_queries[:1], (f_.sends() or [{}])[0].get("body") or {})
+        a30v, f30v, _ = make()
+        f30v.history = history()
+        f30v.model_outputs = [yes(f"Here's the short video of it booking a tour: {video}")]
+        r30v = a30v.handle_reply(event(email="luka.eric@naironapp.com", cid="4102459"))
+
+        # ---- booking (REPLY_AUTOBOOK on; fakes only, the live contract is the orchestrator's)
+        def booking_out(kind, start=None, tz=None, day=None):
+            return dict(yes_out, reply_text="Perfect.", booking={"kind": kind, "start_local": start,
+                                                                  "tz": tz, "day": day})
+
+        def book_run(out, *, mail="lukaeric@naironapp.com", cid="4102456", response=None,
+                     text="Monday 9am works for me."):
+            a_, f_, s_ = make(autobook=True)
+            if response is not None:
+                f_.book_response = response
+            f_.history = history(text=text)
+            f_.model_outputs = [out]
+            r_ = a_.handle_reply(event(email=mail, cid=cid, text=text))
+            return a_, f_, s_, r_
+
+        aB1, fB1, sB1, rB1 = book_run(booking_out("offered_range_time", "2026-10-12T09:00",
+                                                  "America/New_York"))
+        bodyB1 = (fB1.bookings or [{}])[0]
+        sendB1 = (fB1.sends() or [{}])[0].get("body") or {}
+        stateB1 = sB1.data.get(aB1.thread_key("lukaeric@naironapp.com")) or {}
+        aB2, fB2, _, rB2 = book_run(booking_out("offered_range_time", "2026-10-12T16:00",
+                                                "America/New_York"))
+        sendB2 = (fB2.sends() or [{}])[0].get("body") or {}
+        aB3, fB3, _, rB3 = book_run(booking_out("offered_range_time", "2026-10-12T09:00",
+                                                "America/New_York"),
+                                    response=(409, {"status": "error", "error": {"message": "taken"}}))
+        aB4, fB4, _, rB4 = book_run(booking_out("offered_range_time", "2026-10-12T09:00",
+                                                "America/New_York"),
+                                    response=(201, {"status": "success", "data": {"status": "pending"}}))
+        aB5, fB5, _, rB5 = book_run(booking_out("offered_range_time", "2026-10-12T09:00",
+                                                "America/New_York"), response=TimeoutError("slow"))
+        aB6, fB6, _, rB6 = book_run(booking_out("offered_day_no_time", day="2026-10-12"),
+                                    text="Monday works.")
+        sendB6 = (fB6.sends() or [{}])[0].get("body") or {}
+        aB7, fB7, _, rB7 = book_run(booking_out("new_time_with_tz", "2026-10-12T08:30", "America/Chicago"),
+                                    text="Monday 8:30am Central works.")
+        aB8, fB8, sB8, rB8 = book_run(booking_out("new_time_no_tz", "2026-10-12T09:30"),
+                                      text="Monday 9:30 works.")
+        draftB8 = dict(sB8.data.get(aB8.draft_key(rB8.get("draft_id") or "x")) or {})
+        booked_before_B8 = len(fB8.bookings)
+        postB8 = next((p_ for p_ in fB8.slack("chat.postMessage")
+                       if any(b.get("type") == "actions" for b in p_["body"]["blocks"])), {"body": {"blocks": []}})
+        buttonsB8 = [e.get("action_id") for b in postB8["body"]["blocks"] if b.get("type") == "actions"
+                     for e in b["elements"]]
+        clickB8 = aB8.handle_action({"type": "block_actions", "user": {"name": "luka"},
+                                     "actions": [{"action_id": BOOK_ACTION_ID, "value": rB8.get("draft_id")}]})
+        sendB8 = (fB8.sends() or [{}])[0].get("body") or {}
+        aB9, fB9, sB9, rB9 = book_run(booking_out("new_time_no_tz", "2026-10-12T09:30"),
+                                      text="Monday 9:30 works.")
+        fB9.book_response = (409, {"status": "error"})
+        clickB9 = aB9.handle_action({"action": "send", "draft_id": rB9.get("draft_id"), "user_name": "luka"})
+        draftB9 = sB9.data.get(aB9.draft_key(rB9.get("draft_id") or "x")) or {}
+        aB10, fB10, _, rB10 = book_run(booking_out("their_calendar_link"),
+                                       text="Grab a time on mine: https://calendly.com/x")
+        aB11, fB11, _, rB11 = book_run(booking_out("cancel_or_reschedule"), text="Can we move Monday?")
+        aB12, fB12, _, rB12 = book_run(booking_out("offered_range_time", "2026-10-12T09:00",
+                                                   "America/New_York"),
+                                       mail="luka.eric@naironapp.com", cid="4102459")
+        fB13 = _Fakes()
+        cancelled = cal_mod.Cal(Http(fB13.opener)).cancel("uid-1", "selftest")
+        # the reply sheet: one row per reply, Status never written, Send fills I-L
+        sheet_cfg = dict(sheet_id="SHEET-1", sheet_tab="Dev tests", gsheets_client_id="cid-1",
+                         gsheets_client_secret="gs-SECRET-xyz", gsheets_refresh_token="rt-SECRET-abc")
+        _TOKEN_CACHE.clear()
+        a30, f30, s30 = make(**sheet_cfg)
+        f30.history = history()
+        f30.model_outputs = [yes_out]
+        r30 = a30.handle_reply(event())                                   # auto (scheduled)
+        q30 = a30.handle_reply(event(email="luka.eric@naironapp.com", positive=False,
+                                     reply_class={"type": "not_interested", "confidence": 0.9}))
+        f30.history = history() + [{"type": "REPLY", "time": _iso(now), "stats_id": "st-1",
+                                    "message_id": "<r8@mail.com>", "email_body": "<p>OOO</p>"}]
+        o30 = a30.handle_reply(event(mid="<r8@mail.com>", text="Out of office until Monday.",
+                                     positive=False, auto=True,
+                                     reply_class={"type": "out_of_office", "confidence": 0.95}))
+        f30.history = history() + [{"type": "REPLY", "time": _iso(now), "stats_id": "st-1",
+                                    "message_id": "<r9q@mail.com>",
+                                    "email_body": "<p>What's the format?</p>"}]
+        f30.model_outputs = [question_out]
+        d30 = a30.handle_reply(event(mid="<r9q@mail.com>", text="What's the format?",
+                                     positive=False, needs=True))
+        dup30 = a30.handle_reply(event(mid="<r9q@mail.com>", text="What's the format?",
+                                       positive=False, needs=True))
+        appends30 = f30.sheet_calls(":append")
+        rows30 = [c["body"]["values"][0] for c in appends30]
+        draft30 = s30.data.get(a30.draft_key(d30.get("draft_id") or "x")) or {}
+        sent30 = a30.handle_action({"action": "send", "draft_id": d30.get("draft_id"),
+                                    "user_name": "luka"})
+        updates30 = [c for c in f30.sheet_calls() if ":append" not in c["url"]]
+        # a broken token (invalid_grant) or a sheet outage never blocks a reply
+        _TOKEN_CACHE.clear()
+        a31, f31, _ = make(**sheet_cfg)
+        f31.token_error = "invalid_grant"
+        f31.history = history()
+        f31.model_outputs = [yes_out]
+        r31 = a31.handle_reply(event())
+        a32, f32, _ = make(**sheet_cfg)
+        f32.sheet_status = 500
+        f32.history = history()
+        f32.model_outputs = [yes_out]
+        r32 = a32.handle_reply(event())
+        a33, f33, _ = make()                                              # sheet not configured
+        f33.history = history()
+        f33.model_outputs = [yes_out]
+        r33 = a33.handle_reply(event())
+        # prod CRM path (no DEV_FIXTURES): Attio, read-only, for a known person
+        class _ReadOnlyAttio:
+            dry_run = True
+
+            def __init__(self):
+                self.reads, self.writes = [], []
+                self.records = {
+                    ("people", "p-1"): {"values": {
+                        "name": [{"full_name": "Pat Prod"}], "job_title": [{"value": "Owner"}],
+                        "email_addresses": [{"email_address": "pat@prodpm.com"}],
+                        "persona": [{"option": {"title": "C-suite"}}],
+                        "created_at": [{"value": "2026-01-01"}],
+                        "send_vars": [{"value": '{"listing_name": "Elm St 2BR"}'}]}},
+                    ("companies", "c-1"): {"values": {
+                        "name": [{"value": "Prod PM Co"}], "domains": [{"domain": "prodpm.com"}],
+                        "niche": [{"option": {"title": "Property Management"}},
+                                  {"option": {"title": "Real Estate Brokerage"}}]}},
+                    ("campaign_enrollments", "e-1"): {"values": {
+                        "campaign_name": [{"value": "podcast/Leasing/L4/C-suite/11-250/guest-invite"}],
+                        "outcome": [{"option": {"title": "Active"}}]}}}
+
+            def by_ids(self, obj, ids):
+                self.reads.append((obj, list(ids)))
+                return {i: self.records[(obj, i)] for i in ids if (obj, i) in self.records}
+
+            def merge(self, *a, **k):
+                self.writes.append(("merge", a))
+
+            def create(self, *a, **k):
+                self.writes.append(("create", a))
+
+            def append_multiselect(self, *a, **k):
+                self.writes.append(("append", a))
+
+            def _request(self, method, *a, **k):
+                self.writes.append((method, a))
+
+        ro = _ReadOnlyAttio()
+        prod_ev = event(email="pat@prodpm.com", person_id="p-1", company_id="c-1",
+                        enrollment_id="e-1", lead_name="Pat Prod", company_name="Prod PM Co",
+                        campaign_name="podcast/Leasing/L4/C-suite/11-250/guest-invite")
+        crm_out = attio_crm(prod_ev, attio=ro)
+        a34, f34, _ = make(dev_fixtures=False)
+        default_crm_is_attio = a34.crm is attio_crm
+        a34.crm = lambda ev: attio_crm(ev, attio=ro)
+        f34.history = history()
+        f34.model_outputs = [yes_out]
+        r34 = a34.handle_reply(prod_ev)
+        user34 = ((f34.model_calls() or [{}])[0].get("body") or {}).get("messages", [{}, {}])[1] \
+            .get("content", "")
+        # one open draft per thread (Luka, 2026-10-08: Sam's thread had two
+        # live drafts; clicking the old one would have sent a stale reply)
+        a35, f35, s35 = make(**sheet_cfg)
+        f35.history = history(text="How does the setup work?")
+        f35.model_outputs = [question_out, dict(question_out, reason="wants the video")]
+        rA = a35.handle_reply(event(mid="<qa@mail.com>", text="How does the setup work?",
+                                    positive=False, needs=True))
+        d1 = rA.get("draft_id")
+        d1_ts = (s35.data.get(a35.draft_key(d1 or "x")) or {}).get("message_ts")
+        draft_header = next((p["body"]["blocks"][0]["text"]["text"] for p in f35.slack("chat.postMessage")
+                             if any(b.get("type") == "actions" for b in p["body"]["blocks"])), "")
+        f35.history = history(text="How does the setup work?") + [
+            {"type": "REPLY", "time": _iso(now), "stats_id": "st-1", "message_id": "<qb@mail.com>",
+             "email_body": "<p>Also, send me the video?</p>"}]
+        calls_b = len(f35.calls)
+        rB = a35.handle_reply(event(mid="<qb@mail.com>", text="Also, send me the video?",
+                                    positive=False, needs=True))
+        d2 = rB.get("draft_id")
+        upd_b = [c for c in f35.calls[calls_b:] if c["url"].endswith("chat.update")
+                 and c["body"].get("ts") == d1_ts]
+        del_b = [c for c in f35.calls[calls_b:] if c["url"].endswith("chat.delete")
+                 and c["body"].get("ts") == d1_ts]
+        j_b = [c for c in f35.calls[calls_b:] if c["url"].startswith(SHEETS_API)
+               and ":append" not in c["url"]]
+        thread35 = s35.data.get(a35.thread_key("lukaeric@naironapp.com")) or {}
+        sends_b = len(f35.sends())
+        rS = a35.handle_action({"action": "send", "draft_id": d2, "user_name": "luka"})
+        thread35b = s35.data.get(a35.thread_key("lukaeric@naironapp.com")) or {}
+        sends_s = len(f35.sends())
+        calls_c = len(f35.calls)
+        rC = a35.handle_action({"type": "block_actions", "user": {"name": "luka"},
+                                "actions": [{"action_id": SEND_ACTION_ID, "value": d1}]})
+        click_calls = f35.calls[calls_c:]
+        # an auto-send supersedes an open draft too
+        a36, f36, s36 = make(**sheet_cfg)
+        f36.history = history(text="How does the setup work?")
+        f36.model_outputs = [question_out, yes_out]
+        rQ = a36.handle_reply(event(mid="<q1@mail.com>", text="How does the setup work?",
+                                    positive=False, needs=True))
+        f36.history = history(text="How does the setup work?") + [
+            {"type": "REPLY", "time": _iso(now), "stats_id": "st-1", "message_id": "<y1@mail.com>",
+             "email_body": "<p>Sounds good, let's do it.</p>"}]
+        rY = a36.handle_reply(event(mid="<y1@mail.com>", text="Sounds good, let's do it."))
+        dq = s36.data.get(a36.draft_key(rQ.get("draft_id") or "x")) or {}
+        j36 = [c["body"]["values"] for c in f36.sheet_calls() if ":append" not in c["url"]]
+        # chat.delete refused: the old draft is greyed out instead
+        a38, f38, s38 = make()
+        f38.delete_fails = True
+        f38.history = history(text="How does the setup work?")
+        f38.model_outputs = [question_out, question_out]
+        r38a = a38.handle_reply(event(mid="<d1@mail.com>", text="How does the setup work?",
+                                      positive=False, needs=True))
+        f38.history = history(text="How does the setup work?") + [
+            {"type": "REPLY", "time": _iso(now), "stats_id": "st-1", "message_id": "<d2@mail.com>",
+             "email_body": "<p>And the price?</p>"}]
+        r38b = a38.handle_reply(event(mid="<d2@mail.com>", text="And the price?",
+                                      positive=False, needs=True))
+        # a draft from before open_drafts existed, older than the last send
+        a37, f37, s37 = make()
+        s37.put(a37.thread_key("luka.eric@naironapp.com"),
+                {"channel": "C-TEST", "thread_ts": "1.1", "lead_email": "luka.eric@naironapp.com",
+                 "last_sent_at": _iso(now)})
+        s37.put(a37.draft_key("legacy1"),
+                {"id": "legacy1", "status": "pending", "lead_email": "luka.eric@naironapp.com",
+                 "channel": "C-TEST", "thread_ts": "1.1", "message_ts": "1.5", "campaign_id": "4102459",
+                 "reply_text": "stale answer", "intent": "question",
+                 "created_at": _iso(now - timedelta(minutes=50)),
+                 "target": {"stats_id": "st-1", "message_id": "<x>", "time": _iso(now), "email_body": ""}})
+        rL = a37.handle_action({"action": "send", "draft_id": "legacy1", "user_name": "luka"})
+        # ---- referrals (Luka, 2026-10-08): the real PMC / TAM / Burkely / Bay replies
+        ref_cfg = dict(referral_campaigns={"L1": "9001", "L2": "9002", "L3": "9003", "L4": "9004"},
+                       referral_env="dev", exa_key="exa-SECRET-key")
+        pmc_reply = ("Thank you for your message. As of August 12th 2026, I am no longer with PMC "
+                     "Property Group.\nFor assistance regarding leasing items, please contact "
+                     "Alexandra Haughey at AlexandraH@PMCPropertyGroup.com\nFor all other matters, "
+                     "please contact processing@PMCPropertyGroup.com")
+        original_sent = [{"type": "SENT", "time": "2026-10-06T21:30:00.000Z", "stats_id": "st-p",
+                          "message_id": "<p1@x>", "subject": "Elm St 2BR",
+                          "email_body": "<p>Hi Sharee,</p><p>Carroll, the Atlanta apartment operator, "
+                                        "booked 40% of its tours with an ai assistant.</p><p>Want me to "
+                                        "send a short video of it booking a tour?</p><p>Best,<br>Luka</p>"}]
+
+        def ref_event(email, text, mid, jev_type="left_company", **extra):
+            return event(email=email, text=text, positive=False, auto=True, needs=False, mid=mid,
+                         reply_class={"type": jev_type, "confidence": 0.97}, **extra)
+
+        pmc_ev = ref_event("shareec@pmcpropertygroup.com", pmc_reply, "<pmc@x>",
+                           lead_name="Sharee Covington", company_name="PMC Property Group",
+                           campaign_name="sales/Leasing/L1/Agent/11-250/intro")
+        pmc_extract = {"referrals": [
+            {"name": "Alexandra Haughey", "email": "AlexandraH@PMCPropertyGroup.com",
+             "scope": "leasing items", "kind": "replacement"},
+            {"name": None, "email": "processing@PMCPropertyGroup.com", "scope": "all other matters",
+             "kind": "generic_inbox"}], "original_left": True, "return_date": None}
+        def rewrite_for(y_first, x_full, about=""):
+            return {"subject": "your listings at pmc",
+                    "body": f"{y_first}, {x_full} suggested I reach out to you{about}.\n\nCarroll books "
+                            "40% of its tours with an ai assistant. Want me to send a short video of it "
+                            "booking a tour?\n\nBest,\nLuka",
+                    "bump": f"{y_first}, worth a look?\n\nBest,\nLuka",
+                    "reason": "same offer and ask, for the leasing lead"}
+
+        rewrite_ok = rewrite_for("Alexandra", "Sharee Covington", " about leasing at PMC")
+        a40, f40, s40 = make(**sheet_cfg, **ref_cfg)
+        f40.not_leads = {"alexandrah@pmcpropertygroup.com"}
+        f40.exa_results = {"Alexandra Haughey PMC Property Group": [
+            {"title": "Alexandra Haughey - Leasing Manager - PMC Property Group | LinkedIn"}]}
+        f40.history = original_sent
+        f40.model_outputs = [pmc_extract, rewrite_ok]
+        r40 = a40.handle_reply(pmc_ev)
+        card40 = next((c for c in f40.slack("chat.postMessage")
+                       if "Referral" in c["body"]["text"]), {"body": {"blocks": [], "text": ""}})
+        rec40 = s40.data.get(a40.referral_key("alexandrah@pmcpropertygroup.com")) or {}
+        row40 = (f40.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+        model40 = f40.model_calls()
+        rewrite_user = ((model40[1]["body"] or {}).get("messages") or [{}, {}])[1].get("content", "") \
+            if len(model40) > 1 else ""
+        # Approve -> queued into dev-referral/L2 with the custom fields
+        r41 = a40.handle_action({"type": "block_actions", "user": {"id": "U1", "name": "luka"},
+                                 "actions": [{"action_id": REF_APPROVE_ACTION_ID,
+                                              "value": "AlexandraH@PMCPropertyGroup.com"}]})
+        push41 = (f40.lead_pushes or [{}])[0]
+        lead41 = ((push41.get("lead_list") or [{}])[0])
+        notes41 = [c for c in f40.sheet_calls() if "%21O" in c["url"]]
+        rec41 = s40.data.get(a40.referral_key("alexandrah@pmcpropertygroup.com")) or {}
+        r41b = a40.handle_action({"action": "ref_approve", "referral": "AlexandraH@PMCPropertyGroup.com",
+                                  "user_name": "luka"})
+        # the same referral named again later: one card per referred email
+        f40.model_outputs = [pmc_extract]
+        cards_before = len([c for c in f40.slack("chat.postMessage") if "Referral" in c["body"]["text"]])
+        r40b = a40.handle_reply(dict(pmc_ev, smartlead=dict(pmc_ev["smartlead"], message_id="<pmc2@x>")))
+        cards_after = len([c for c in f40.slack("chat.postMessage") if "Referral" in c["body"]["text"]])
+        # TAM: name from the address, Exa finds no title -> level buttons
+        a42, f42, s42 = make(**ref_cfg)
+        f42.not_leads = {"dara.vaziri@tamresidential.com"}
+        f42.lead_names = {"jonathan.denton@tamresidential.com": ("Jonathan", "Denton")}
+        f42.history = original_sent
+        f42.model_outputs = [{"referrals": [{"name": None, "email": "dara.vaziri@tamresidential.com",
+                                             "scope": None, "kind": "replacement"}],
+                              "original_left": True, "return_date": None},
+                             dict(rewrite_ok, body="Dara, Jonathan Denton suggested I reach out to you."
+                                                   "\n\nBest,\nLuka")]
+        r42 = a42.handle_reply(ref_event("jonathan.denton@tamresidential.com",
+                                         "Please be advised that this individual is no longer employed "
+                                         "by TAM Residential. For assistance, kindly direct all future "
+                                         "inquiries to dara.vaziri@tamresidential.com.", "<tam@x>",
+                                         lead_name="Jonathan D", company_name="TAM Residential",
+                                         cid="4102459"))
+        card42 = next((c for c in f42.slack("chat.postMessage") if "Referral" in c["body"]["text"]),
+                      {"body": {"blocks": []}})
+        actions42 = [e.get("value") for b in card42["body"]["blocks"] if b.get("type") == "actions"
+                     for e in b["elements"]]
+        r43 = a42.handle_action({"type": "block_actions", "user": {"name": "luka"},
+                                 "actions": [{"action_id": REF_LEVEL_ACTION_ID,
+                                              "value": "dara.vaziri@tamresidential.com|L3"}]})
+        # Burkely (out-of-office stand-in) and Bay (role mailbox): no cards, no rewrite call
+        a44, f44, _ = make(**ref_cfg)
+        f44.model_outputs = [{"referrals": [
+            {"name": "Tim Litchfield", "email": "tim@burkelycommunities.com", "scope": "urgent matters",
+             "kind": "delegate"},
+            {"name": None, "email": "processing@burkelycommunities.com", "scope": None,
+             "kind": "replacement"}], "original_left": False, "return_date": "2026-10-12"}]
+        r44 = a44.handle_reply(ref_event("jlongwill@burkelycommunities.com",
+                                         "I will be on vacation until Monday October 12. If urgent, "
+                                         "contact Tim Litchfield at tim@burkelycommunities.com",
+                                         "<bk@x>", jev_type="out_of_office"))
+        # already a Smartlead lead -> no card
+        a45, f45, _ = make(**ref_cfg)
+        f45.model_outputs = [pmc_extract]
+        r45 = a45.handle_reply(pmc_ev)
+        # the rewrite keeps failing the guards -> card with Skip only, the checks fed back once
+        a46, f46, s46 = make(**ref_cfg)
+        f46.not_leads = {"alexandrah@pmcpropertygroup.com"}
+        f46.history = original_sent
+        bad = dict(rewrite_ok, body="Hi Alexandra \u2014 quick one.\n\nBest,\nLuka")
+        f46.model_outputs = [pmc_extract, bad, bad]
+        r46 = a46.handle_reply(pmc_ev)
+        card46 = next((c for c in f46.slack("chat.postMessage") if "Referral" in c["body"]["text"]),
+                      {"body": {"blocks": []}})
+        buttons46 = [e.get("action_id") for b in card46["body"]["blocks"] if b.get("type") == "actions"
+                     for e in b["elements"]]
+        retry46 = (f46.model_calls()[-1]["body"]["messages"][-1]["content"]
+                   if len(f46.model_calls()) == 3 else "")
+        # referrals off (no campaigns) and a plain yes: no extraction call
+        a47, f47, _ = make()
+        r47 = a47.handle_reply(pmc_ev)
+        a48, f48, _ = make(**ref_cfg)
+        f48.history = history()
+        f48.model_outputs = [yes_out]
+        r48 = a48.handle_reply(event())
+        # a human "talk to my colleague": found by the address, kind human_referral
+        a49, f49, s49 = make(**ref_cfg)
+        f49.not_leads = {"sam.reed@devco.com"}
+        f49.history = original_sent
+        f49.model_outputs = [{"referrals": [{"name": "Sam Reed", "email": "sam.reed@devco.com",
+                                             "scope": "leasing", "kind": "human_referral"}],
+                              "original_left": False, "return_date": None},
+                             rewrite_for("Sam", "Dana Podcast", " about leasing")]
+        r49 = a49.handle_reply(event(email="pat@devco.com", positive=False, needs=False, mid="<h@x>",
+                                     cid="4102459",
+                                     text="Not my area, talk to my colleague Sam Reed at "
+                                          "sam.reed@devco.com, she runs leasing.",
+                                     reply_class={"type": "other_human", "confidence": 0.6}))
+        card49 = next((c for c in f49.slack("chat.postMessage") if "Referral" in c["body"]["text"]),
+                      {"body": {"blocks": [{"text": {"text": ""}}]}})
+        # dev: a referred test inbox takes its title from the fixture, no Exa call
+        a50, f50, s50 = make(**ref_cfg)
+        f50.not_leads = {"lukaeric+ref9@naironapp.com"}
+        f50.history = original_sent
+        f50.model_outputs = [{"referrals": [{"name": "Dana Podcast", "email": "lukaeric+ref9@naironapp.com",
+                                             "scope": "leasing", "kind": "replacement"}],
+                              "original_left": True, "return_date": None},
+                             rewrite_for("Dana", "Dana Podcast")]
+        r50 = a50.handle_reply(ref_event("lukaeric+t9@naironapp.com",
+                                         "I've left. Contact Dana Podcast at lukaeric+ref9@naironapp.com",
+                                         "<d9@x>", cid="4102459"))
+        rec50 = s50.data.get(a50.referral_key("lukaeric+ref9@naironapp.com")) or {}
+        r51 = a50.handle_action({"action": "ref_skip", "referral": "lukaeric+ref9@naironapp.com",
+                                 "user_name": "luka"})
+        rec51 = s50.data.get(a50.referral_key("lukaeric+ref9@naironapp.com")) or {}
+        # personal lanes (Luka, 2026-10-08): extract, note, nothing else
+        lane_ref = {"referrals": [{"name": "Jordan Reyes", "email": "jordan@devco.com",
+                                   "scope": "leasing", "kind": "replacement"}],
+                    "original_left": True, "return_date": None}
+        personal = {}
+        for lane, cid in (("podcast", "4102456"), ("mentorship", "4102460"), ("content", "4102461")):
+            a_, f_, s_ = make(**sheet_cfg, **ref_cfg)
+            f_.not_leads = {"jordan@devco.com"}
+            f_.history = original_sent
+            f_.model_outputs = [lane_ref, rewrite_for("Jordan", "Dana Podcast")]
+            r_ = a_.handle_reply(ref_event("pat@devco.com", "I've left. Contact Jordan Reyes at "
+                                           "jordan@devco.com", f"<pl-{lane}@x>", cid=cid))
+            row_ = (f_.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+            personal[lane] = (r_, len(f_.model_calls()), list(f_.exa_queries),
+                              [c for c in f_.slack("chat.postMessage") if "Referral" in c["body"]["text"]],
+                              row_[14], s_.data.get(a_.referral_key("jordan@devco.com")))
+        a_cfg = Config.from_env({"REFERRAL_LANES": "sales, Podcast, bogus"})
+        lanes_env = (Config.from_env({}).referral_lanes, a_cfg.referral_lanes)
+        # widened by env: podcast pursued when REFERRAL_LANES lists it
+        a52, f52, s52 = make(**ref_cfg, referral_lanes=("sales", "podcast"))
+        f52.not_leads = {"jordan@devco.com"}
+        f52.history = original_sent
+        f52.model_outputs = [lane_ref, rewrite_for("Jordan", "Dana Podcast")]
+        a52.handle_reply(ref_event("pat@devco.com", "Contact Jordan Reyes at jordan@devco.com",
+                                   "<pl-w@x>", cid="4102456"))
+        rec52 = s52.data.get(a52.referral_key("jordan@devco.com")) or {}
+        logs_before52 = len(logs)
+        r52 = a52.handle_action({"action": "ref_level", "referral": "jordan@devco.com",
+                                 "level": "L3", "user_name": "luka"})
+        queued_lines52 = [line for line in logs[logs_before52:] if '"queued"' in line]
+        # invalid_blocks fallback on the referral card (prod PMC, 2026-10-08)
+        a70, f70, s70 = make(**ref_cfg)
+        f70.slack_invalid = 1
+        f70.not_leads = {"alexandrah@pmcpropertygroup.com"}
+        f70.history = original_sent
+        f70.model_outputs = [pmc_extract, rewrite_ok]
+        a70.handle_reply(pmc_ev)
+        fb_posts = [(c["body"].get("text"), c["body"].get("blocks"), c["body"].get("text", ""))
+                    for c in f70.slack("chat.postMessage")]
+        fb_ts = len(fb_posts) == 2
+        a73, f73, _ = make()
+        f73.slack_invalid = 2
+        a73.slack.post("C-TEST", "Referral: Sharee -> Alexandra",
+                       [{"type": "section", "text": {"type": "mrkdwn", "text": "Alexandra card"}},
+                        {"type": "actions", "elements": [{"type": "button", "action_id": "fastreply_ref_skip",
+                                                          "value": "a", "text": {"type": "plain_text",
+                                                                                 "text": "Skip"}}]}])
+        txt_posts = [(c["body"].get("text"), c["body"].get("blocks"), c["body"].get("text", ""))
+                     for c in f73.slack("chat.postMessage")]
+        a71, f71, s71 = make(**ref_cfg)
+        f71.slack_invalid = 99
+        f71.slack_fail_hard = True
+        f71.not_leads = {"alexandrah@pmcpropertygroup.com"}
+        f71.history = original_sent
+        f71.model_outputs = [pmc_extract, rewrite_ok]
+        a71.handle_reply(pmc_ev)
+        # replay --draft-only: rebuild the event from Smartlead, the agent drafts
+        f_r = _Fakes()
+        f_r.history = history()
+        rev = replay_event(Smartlead(Http(f_r.opener), "k"), "lukaeric@naironapp.com", "4102456")
+        a72, f72, s72 = make(**sheet_cfg)
+        f72.history = history()
+        f72.model_outputs = [yes_out]
+        r72 = a72.handle_reply(rev)
+        # an empty reply (Naresha Wallace, 2026-10-08): no thread, no Slack, no model
+        a68, f68, s68 = make(category_writes=True, **sheet_cfg)
+        r68 = a68.handle_reply(event(mid="<empty@x>", text="", reply_raw='<div dir="ltr"><br></div>'
+                                     '<div><br></div>', positive=True, needs=True))
+        row68 = (f68.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+        a69, f69, s69 = make(**sheet_cfg)
+        f69.history = history()
+        f69.model_outputs = [yes_out]
+        a69.handle_reply(event())
+        posts69 = len(f69.slack("chat.postMessage"))
+        r69 = a69.handle_reply(event(mid="<empty2@x>", text="", reply_raw="<p>&nbsp;</p>"))
+        # Smartlead categories (Luka, 2026-10-08)
+        a60, f60, s60 = make(category_writes=True)
+        f60.history = history()
+        f60.model_outputs = [yes_out]
+        r60 = a60.handle_reply(event())
+        ours60 = s60.data.get(a60.category_key("lukaeric@naironapp.com")) or {}
+        a61, f61, _ = make(category_writes=True)
+        r61 = a61.handle_reply(event(mid="<ooo@x>", text="Out of office until Monday.", positive=False,
+                                     auto=True, needs=False,
+                                     reply_class={"type": "out_of_office", "confidence": 0.95}))
+        a62, f62, _ = make(category_writes=True)
+        f62.lead_cats["4102456"] = 3          # Luka set Not Interested by hand
+        f62.history = history()
+        f62.model_outputs = [yes_out]
+        r62 = a62.handle_reply(event())
+        a63, f63, s63 = make(category_writes=True, autobook=True)
+        f63.history = history()
+        f63.model_outputs = [yes_out]
+        r63a = a63.handle_reply(event())       # ours: Interested
+        f63.history = history(mid="<r2b@mail.com>", text="Monday 9am works for me.")
+        f63.model_outputs = [dict(yes_out, reply_text="Perfect.", booking={
+            "kind": "offered_range_time", "start_local": "2026-10-12T09:00", "tz": "America/New_York",
+            "day": None})]
+        r63b = a63.handle_reply(event(mid="<r2b@mail.com>", text="Monday 9am works for me."))
+        f63.history = history(mid="<r2c@mail.com>", text="Out of office until Monday.")
+        r63c = a63.handle_reply(event(mid="<r2c@mail.com>", text="Out of office until Monday.",
+                                      positive=False, auto=True, needs=False,
+                                      reply_class={"type": "out_of_office", "confidence": 0.95}))
+        f63.history = history(mid="<r2d@mail.com>", text="Great, thanks!")
+        f63.model_outputs = [yes_out]
+        r63d = a63.handle_reply(event(mid="<r2d@mail.com>", text="Great, thanks!"))
+        # a named time we did not book stays Interested; Book it upgrades it
+        a66, f66, s66 = make(category_writes=True, autobook=True)
+        f66.history = history(text="Monday 9:30 works.")
+        f66.model_outputs = [dict(yes_out, reply_text="Perfect.", booking={
+            "kind": "new_time_no_tz", "start_local": "2026-10-12T09:30", "tz": None, "day": None})]
+        r66 = a66.handle_reply(event(text="Monday 9:30 works."))
+        cats66_before = [p_["category_id"] for p_ in f66.category_posts]
+        click66 = a66.handle_action({"action": "send", "draft_id": r66.get("draft_id"), "user_name": "luka"})
+        a67, f67, _ = make(category_writes=True, autobook=True)
+        f67.history = history(text="Monday 4pm works.")
+        f67.model_outputs = [dict(yes_out, reply_text="Perfect.", booking={
+            "kind": "offered_range_time", "start_local": "2026-10-12T16:00", "tz": "America/New_York",
+            "day": None})]
+        r67 = a67.handle_reply(event(text="Monday 4pm works."))
+        a64, f64, _ = make(category_writes=True)
+        f64.category_status = 500
+        f64.history = history()
+        f64.model_outputs = [yes_out]
+        r64 = a64.handle_reply(event())
+        # store unreadable -> one top-level failure message
+        a17, f17, s17 = make()
+        s17.fail_reads = True
+        r17 = a17.handle_reply(event())
+        # the Open link alone is ignored
+        r18 = a2.handle_action({"type": "block_actions", "user": {"name": "luka"},
+                                "actions": [{"action_id": OPEN_ACTION_ID}]})
+        # send failure keeps the draft retryable
+        a19, f19, s19 = make()
+        f19.history = history()
+        f19.model_outputs = [question_out]
+        r19 = a19.handle_reply(event())
+        f19.reply_status = 400
+        r19b = a19.handle_action({"action": "send", "draft_id": r19.get("draft_id"),
+                                  "user_name": "luka"})
+        draft19 = s19.data.get(a19.draft_key(r19.get("draft_id") or "x")) or {}
+
+    print("first positive reply: thread opened + auto-send")
+    _check("thread opened (top-level parent, no thread_ts)",
+           r1.get("action") == "thread_opened" and posts1
+           and "thread_ts" not in posts1[0]["body"], failures)
+    _check("parent is today's alert with a fast-reply footer",
+           posts1 and posts1[0]["body"]["blocks"][0].get("type") == "header"
+           and "Fast reply: drafting" in json.dumps(posts1[0]["body"]["blocks"][-1]), failures)
+    _check("auto-sent via reply-email-thread", r1.get("decision") == "auto_sent"
+           and len(f1.sends()) >= 1, failures)
+    _check("send body: stats id, reply message id, reply time + body, no signature",
+           send1.get("email_stats_id") == "st-1" and send1.get("reply_message_id") == "<r1@mail.com>"
+           and send1.get("reply_email_time") == _iso(reply_at)
+           and "gmail_quote" in send1.get("reply_email_body", "")
+           and send1.get("add_signature") is False, failures)
+    _check("scheduled 180 s after their reply",
+           send1.get("scheduled_time") == _iso(reply_at + timedelta(seconds=180)), failures)
+    _check("email body is plain-looking HTML with the booking link",
+           send1.get("email_body", "").startswith("<p>Amazing, thanks Dana.</p>")
+           and booking in send1.get("email_body", ""), failures)
+    _check("'Scheduled · goes out ~time (3 min after their reply)' + the full text in the thread",
+           len(posts1) == 2 and posts1[1]["body"].get("thread_ts") == st1.get("thread_ts")
+           and "Scheduled to Dana" in posts1[1]["body"]["text"]
+           and "(3 min after their reply)" in json.dumps(posts1[1]["body"]["blocks"])
+           and booking in json.dumps(posts1[1]["body"]["blocks"]), failures)
+    _check("thread state saved: channel, ts, auto_sends 1, message id claimed",
+           st1.get("channel") == "C-TEST" and st1.get("auto_sends") == 1
+           and "mid:r1@mail.com" in st1.get("processed_message_ids", []), failures)
+    _check("parent footer updated to 'auto-reply scheduled'",
+           any("auto-reply scheduled" in json.dumps(u["body"]) for u in f1.slack("chat.update")),
+           failures)
+
+    print("question -> draft")
+    _check("decision draft, stored, button carries only the draft id",
+           r2.get("decision") == "draft" and len(drafts2) == 1 and draft_posts
+           and draft_posts[0]["body"]["blocks"][-1]["elements"][0]["value"] == r2.get("draft_id"),
+           failures)
+    _check("buttons: Send (fastreply_send) + Open in Smartlead (url)",
+           draft_posts and [e.get("action_id") for e in draft_posts[0]["body"]["blocks"][-1]["elements"]]
+           == [SEND_ACTION_ID, OPEN_ACTION_ID]
+           and draft_posts[0]["body"]["blocks"][-1]["elements"][1].get("url"), failures)
+    _check("nothing sent to Smartlead for a question", sends_after_r2 == 0, failures)
+
+    print("follow-up reply in an existing thread")
+    _check("posted in the thread as 'Dana Podcast replied', then answered",
+           r3.get("action") == "posted_in_thread" and posts3
+           and posts3[0]["body"].get("thread_ts") == st1.get("thread_ts")
+           and "replied" in posts3[0]["body"]["text"] and r3.get("decision") == "draft", failures)
+    print("auto-reply in the thread")
+    _check("posted, not answered (no model call)",
+           r4.get("action") == "posted_auto_reply" and len(posts4) == 1
+           and model_after4 == model_before
+           and "auto-reply, not answered" in json.dumps(posts4[0]["body"]["blocks"]), failures)
+    print("non-positive with no thread")
+    _check("quiet: no Slack, no model, no state",
+           r5.get("action") == "quiet" and f5.calls == [] and s5.data == {}, failures)
+    print("duplicate delivery")
+    _check("no-op: zero calls", r6.get("action") == "duplicate" and calls6 == 0, failures)
+    print("guards")
+    _check("auto-send cap reached -> draft",
+           r7.get("decision") == "draft" and any("cap" in g for g in r7.get("gate", []))
+           and f7.sends() == [], failures)
+    _check("kill switch off -> draft",
+           r8.get("decision") == "draft" and "auto-send is off" in r8.get("gate", [])
+           and f8.sends() == [], failures)
+    _check("missing asset (sales, no video) -> draft",
+           r9.get("decision") == "draft" and r9.get("lane") == "sales"
+           and any("no fixed next step" in g for g in r9.get("gate", [])), failures)
+    _check("already answered in Smartlead -> draft",
+           r13.get("decision") == "draft"
+           and any("already answered" in g for g in r13.get("gate", [])), failures)
+    _check("an em dash -> draft", r14.get("decision") == "draft", failures)
+    _check("a link that is not an asset -> draft",
+           r15.get("decision") == "draft"
+           and any("not a configured asset" in g for g in r15.get("gate", [])), failures)
+    _check("history out of order: sorted by time, our queued reply last",
+           user20.find("Hi Dana, it's a new show") < user20.find(reply_words.split(".")[0])
+           < user20.find("queued, not sent yet"), failures)
+    _check("one of our replies still queued -> draft, never a stacked auto-send",
+           r20.get("decision") == "draft"
+           and any("still queued" in g for g in r20.get("gate", [])) and f20.sends() == [], failures)
+    _check("delay 0 -> auto-sent with no scheduled_time (Smartlead's next queue cycle)",
+           r21.get("decision") == "auto_sent" and send21 and "scheduled_time" not in send21,
+           failures)
+    _check("reply older than the delay -> scheduled now + 30 s (the floor), never in the past",
+           r16.get("decision") == "auto_sent"
+           and send16.get("scheduled_time") == _iso(now + timedelta(seconds=30)), failures)
+    print("questions (Luka, 2026-10-08)")
+    _check("a question with no thread opens one titled 'Question from a lead'",
+           r22.get("action") == "thread_opened" and posts22
+           and posts22[0]["body"]["blocks"][0]["text"]["text"] == "Question from a lead"
+           and posts22[0]["body"]["text"].startswith("Question from a lead"), failures)
+    _check("...and gets a draft with a Send button, never an auto-send (model said yes)",
+           r22.get("decision") == "draft" and "question: needs your call" in r22.get("gate", [])
+           and f22.sends() == [] and any(b.get("type") == "actions"
+                                         for p in posts22 for b in p["body"]["blocks"]), failures)
+    _check("a question in an existing thread: posted, then drafted, never sent",
+           r23.get("action") == "posted_in_thread" and r23.get("decision") == "draft"
+           and "question: needs your call" in r23.get("gate", [])
+           and len(f1.sends()) == sends_before23 and len(posts23) == 2
+           and "replied" in posts23[0]["body"]["text"], failures)
+    _check("a second reply inside the 3-min window (ours still queued) drafts, never a 2nd send",
+           r24a.get("decision") == "auto_sent" and r24b.get("decision") == "draft"
+           and any("still queued" in g for g in r24b.get("gate", [])) and len(f24.sends()) == 1,
+           failures)
+    _check("a positive reply still auto-sends (the first case above)",
+           r1.get("decision") == "auto_sent" and "gate" not in r1, failures)
+    print("the availability block (Luka, 2026-10-08): code writes it, per-lane calendars")
+    block_lines = ("Would any of these times work for you?\nFri Oct 9, 8:30-10am ET\n"
+                   "Mon Oct 12, 8:30-10am or 11:30am-3pm ET\nTue Oct 13, 10-10:30am ET")
+    text25 = html_to_text(send25.get("email_body", ""), cut_quotes=False)
+    _check("offer_times: the block follows the model's lines, then the link, the hospitable line, "
+           "the sign-off", r25.get("decision") == "auto_sent"
+           and text25.startswith("Amazing, thanks Dana. Would love to have you on.")
+           and block_lines in text25 and f"If not, grab any time here: {booking}" in text25
+           and cal_mod.HOSPITABLE_LINE in text25 and text25.rstrip().endswith("Best,\nLuka"),
+           failures)
+    _check("the block is in the prompt (AVAILABILITY_BLOCK), the model never writes times",
+           "AVAILABILITY_BLOCK" in user25 and "Fri Oct 9, 8:30-10am ET" in user25, failures)
+    _check("what we offered is kept on the thread for booking",
+           [d["label"] for d in (state25.get("offered") or {}).get("days", [])]
+           == ["Fri Oct 9, 8:30-10am ET", "Mon Oct 12, 8:30-10am or 11:30am-3pm ET",
+               "Tue Oct 13, 10-10:30am ET"], failures)
+    podcast_q = (f25.cal_queries or [{}])[0]
+    _check("podcast reads Luka's own event: username + podcast-guest-call, format=range, 10 days, ET",
+           podcast_q.get("username") == "luka-eric-vuqogn"
+           and podcast_q.get("eventTypeSlug") == "podcast-guest-call"
+           and podcast_q.get("format") == "range" and podcast_q.get("start") == "2026-10-08"
+           and podcast_q.get("end") == "2026-10-18" and podcast_q.get("timeZone") == "America/New_York"
+           and podcast_q.get("_version") == cal_mod.SLOTS_VERSION, failures)
+    sales_q = (lane_runs["sales"][1] or [{}])[0]
+    mentor_q = (lane_runs["mentorship"][1] or [{}])[0]
+    content_q = (lane_runs["content"][1] or [{}])[0]
+    _check("sales reads the team event (teamSlug nairon-ai / nairon-demo-call)",
+           sales_q.get("teamSlug") == "nairon-ai" and sales_q.get("eventTypeSlug") == "nairon-demo-call"
+           and "username" not in sales_q, failures)
+    _check("mentorship and content read their own events",
+           mentor_q.get("eventTypeSlug") == "mentor-call" and mentor_q.get("username") == "luka-eric-vuqogn"
+           and content_q.get("eventTypeSlug") == "content-advice-call", failures)
+    _check("every lane auto-sends a clear yes with its own link (content has a call now)",
+           all(run[0].get("decision") == "auto_sent" for run in lane_runs.values())
+           and "https://cal.com/luka-eric-vuqogn/content-advice-call"
+           in lane_runs["content"][2].get("email_body", "")
+           and "https://cal.com/team/nairon-ai/nairon-demo-call"
+           in lane_runs["sales"][2].get("email_body", ""), failures)
+    _check("calendar down: link + hospitable line only, the reply still goes out",
+           r26.get("decision") == "auto_sent" and r26.get("days_offered") == 0
+           and f"Grab any time that works here: {booking}" in send26.get("email_body", "")
+           and "Would any of these times" not in send26.get("email_body", ""), failures)
+    _check("a clock time in the model's own lines drafts",
+           r27.get("decision") == "draft" and "a time in the model's own lines" in r27.get("gate", []),
+           failures)
+    _check("a sales lead who wants the video: the video link, no block, auto-sent",
+           r30v.get("decision") == "auto_sent" and r30v.get("days_offered", 0) >= 0
+           and video in ((f30v.sends() or [{}])[0].get("body") or {}).get("email_body", "")
+           and "Would any of these" not in ((f30v.sends() or [{}])[0].get("body") or {})
+           .get("email_body", ""), failures)
+    _check("lane_asset: the lane's calendar link; sales without a call is the video; none for no lane",
+           lane_asset("podcast", a25.config.assets) == ("calendar", booking)
+           and lane_asset("sales", a25.config.assets, offer_times=False) == ("tour_video_url", video)
+           and lane_asset(None, a25.config.assets) == (None, ""), failures)
+    print("booking (REPLY_AUTOBOOK off: Luka books)")
+    _check("they accept a time ('Tuesday 9 works') -> draft 'booking a time needs Luka'",
+           r28.get("decision") == "draft" and "booking a time needs Luka" in r28.get("gate", []),
+           failures)
+    _check("the model reads a booking (no digits to catch) -> draft too",
+           r29.get("decision") == "draft" and "booking a time needs Luka" in r29.get("gate", []),
+           failures)
+    print("booking (REPLY_AUTOBOOK on, fakes)")
+    _check("offered time: checked free, booked (2024-08-13, username, UTC start, attendee)",
+           rB1.get("decision") == "auto_sent" and rB1.get("booked") == "Mon Oct 12, 9am ET"
+           and bodyB1.get("start") == "2026-10-12T13:00:00Z"
+           and bodyB1.get("username") == "luka-eric-vuqogn"
+           and bodyB1.get("eventTypeSlug") == "podcast-guest-call"
+           and (bodyB1.get("attendee") or {}).get("email") == "lukaeric@naironapp.com"
+           and bodyB1.get("_version") == cal_mod.BOOKINGS_VERSION, failures)
+    _check("...the confirmation auto-sends, the booking is kept and posted",
+           "Booked, the invite is on its way for Mon Oct 12, 9am ET." in sendB1.get("email_body", "")
+           and [b.get("uid") for b in stateB1.get("bookings", [])] == ["uid-1"]
+           and any("Booked Mon Oct 12, 9am ET" in c["body"]["text"] for c in fB1.slack("chat.postMessage")),
+           failures)
+    _check("a time that is not free: nothing booked, fresh times auto-sent",
+           rB2.get("decision") == "auto_sent" and fB2.bookings == [] and "taken" in rB2
+           and "That time just got taken" in sendB2.get("email_body", "")
+           and "Fri Oct 9, 8:30-10am ET" in sendB2.get("email_body", ""), failures)
+    _check("Cal.com answers 409: a warning in the thread, fresh times, never a confirmation",
+           len(fB3.bookings) == 1 and "taken" in rB3 and "booked" not in rB3
+           and any("didn't accept" in c["body"]["text"] for c in fB3.slack("chat.postMessage"))
+           and "Booked" not in ((fB3.sends() or [{}])[0].get("body") or {}).get("email_body", ""),
+           failures)
+    _check("201 but status not 'accepted' reads as taken", "taken" in rB4 and "booked" not in rB4,
+           failures)
+    _check("transport error: a draft and a warning, nothing booked or sent",
+           rB5.get("decision") == "draft" and fB5.sends() == []
+           and any("couldn't book" in g for g in rB5.get("gate", []))
+           and any("Nothing booked" in c["body"]["text"] for c in fB5.slack("chat.postMessage")),
+           failures)
+    _check("one of our days, no time: ask which time with that day's ranges",
+           rB6.get("decision") == "auto_sent" and fB6.bookings == []
+           and "Mon Oct 12 works well. What time suits you? I'm free 8:30-10am or 11:30am-3pm ET "
+               "that day." in html_to_text(sendB6.get("email_body", ""), cut_quotes=False), failures)
+    _check("a new time with a zone (8:30am CT): booked in their zone, label shows both",
+           rB7.get("booked") == "Mon Oct 12, 9:30am ET (8:30am CT)"
+           and (fB7.bookings or [{}])[0].get("start") == "2026-10-12T13:30:00Z"
+           and ((fB7.bookings or [{}])[0].get("attendee") or {}).get("timeZone") == "America/Chicago",
+           failures)
+    _check("a new time, no zone: a draft with Book it (read as ET), nothing booked yet",
+           rB8.get("decision") == "draft" and booked_before_B8 == 0 and BOOK_ACTION_ID in buttonsB8
+           and (draftB8.get("book") or {}).get("start") == "2026-10-12T13:30:00.000Z", failures)
+    _check("Book it: booked, then the confirmation sent",
+           clickB8.get("action") == "sent" and len(fB8.bookings) == 1
+           and "Booked, the invite is on its way" in sendB8.get("email_body", ""), failures)
+    _check("Book it refused by Cal.com: nothing sent, the draft stays pending",
+           clickB9.get("action") == "book_failed" and fB9.sends() == []
+           and draftB9.get("status") == "pending", failures)
+    _check("their calendar link: a draft for Luka, nothing booked",
+           rB10.get("decision") == "draft" and fB10.bookings == []
+           and "they sent their calendar link: needs Luka" in rB10.get("gate", []), failures)
+    _check("cancel or reschedule: a draft for Luka",
+           rB11.get("decision") == "draft" and "cancel or reschedule: needs Luka" in rB11.get("gate", []),
+           failures)
+    _check("sales books the team event (teamSlug)",
+           (fB12.bookings or [{}])[0].get("teamSlug") == "nairon-ai"
+           and "username" not in (fB12.bookings or [{}])[0]
+           and (fB12.bookings or [{}])[0].get("eventTypeSlug") == "nairon-demo-call", failures)
+    _check("cancel helper: POST /bookings/{uid}/cancel", cancelled and fB13.cancels == ["uid-1"],
+           failures)
+    print("the reply sheet (Luka, 2026-10-08)")
+    first = rows30[0] if rows30 else [None] * 15
+    _check("one row per reply (auto, quiet, auto-reply, draft), none for a duplicate",
+           len(rows30) == 4 and dup30.get("action") == "duplicate", failures)
+    _check("append: 'Dev tests'!A:O, valueInputOption RAW, insertDataOption INSERT_ROWS, Bearer",
+           appends30 and "%27Dev%20tests%27%21A%3AO:append" in appends30[0]["url"]
+           and "valueInputOption=RAW" in appends30[0]["url"]
+           and "insertDataOption=INSERT_ROWS" in appends30[0]["url"]
+           and appends30[0]["headers"].get("Authorization") == "Bearer ya29.selftest-ACCESS",
+           failures)
+    _check("every row is 15 columns and Status (N) is null, never written",
+           all(len(r) == 15 and r[STATUS_COLUMN] is None for r in rows30), failures)
+    _check("auto row: ET date, lead, company, email, campaign, lane, reply, intent",
+           first[:8] == ["2026-10-08 03:39", "Dana Podcast", "Dev Test Realty",
+                         "lukaeric@naironapp.com", "dev-fastreply/podcast/guest-invite", "podcast",
+                         reply_words, "yes"], failures)
+    _check("auto row: our text, 'auto (scheduled)', sent at ET, 3 minutes, Slack thread link",
+           first[8] == yes_out["reply_text"] and first[9] == "auto (scheduled)"
+           and first[10] == "2026-10-08 03:42" and first[11] == 3
+           and first[12] == "https://naironai.slack.com/archives/C-TEST/p1760000000000001", failures)
+    _check("quiet reply: 'no reply needed', type from Jev, no response, no thread",
+           len(rows30) > 1 and rows30[1][7] == "not interested" and rows30[1][9] == "no reply needed"
+           and rows30[1][8] == "" and rows30[1][12] == "" and q30.get("action") == "quiet", failures)
+    _check("auto-reply in the thread: 'no reply needed', type 'out of office', thread linked",
+           len(rows30) > 2 and rows30[2][7] == "out of office" and rows30[2][9] == "no reply needed"
+           and rows30[2][12].startswith("https://naironai.slack.com/archives/C-TEST/p"), failures)
+    _check("draft row: 'DRAFT: ' text, 'draft waiting', gate reasons in Notes, row on the draft",
+           len(rows30) > 3 and rows30[3][8].startswith("DRAFT: Good question")
+           and rows30[3][9] == "draft waiting" and "question: needs your call" in rows30[3][14]
+           and draft30.get("sheet_row") == 5 and d30.get("sheet_row") == 5, failures)
+    _check("Send button: one update of I5:L5 only, text / sent by luka via Slack / ET / minutes",
+           sent30.get("action") == "sent" and sent30.get("sheet_updated") is True
+           and len(updates30) == 1 and "%27Dev%20tests%27%21I5%3AL5" in updates30[0]["url"]
+           and updates30[0]["body"]["values"][0][:2]
+           == [question_out["reply_text"], "sent by luka via Slack"]
+           and len(updates30[0]["body"]["values"][0]) == 4, failures)
+    _check("one token refresh for the whole run (cached)", len(f30.token_calls()) == 1
+           and f30.token_calls()[0]["body"]["_form"].get("grant_type") == "refresh_token", failures)
+    _check("invalid_grant: logged sheet_failed, the reply still auto-sent",
+           r31.get("decision") == "auto_sent" and r31.get("sheet_row") is None
+           and any('"kind": "sheet_failed"' in l and "invalid_grant" in l for l in logs), failures)
+    _check("sheet outage (500): the reply still auto-sent", r32.get("decision") == "auto_sent"
+           and r32.get("sheet_row") is None, failures)
+    _check("sheet not configured: no Google call at all",
+           r33.get("decision") == "auto_sent" and f33.token_calls() == [] and f33.sheet_calls() == [],
+           failures)
+    from zoneinfo import ZoneInfo
+    probes = [datetime(2026, m, d, h, tzinfo=timezone.utc)
+              for m, d, h in ((1, 15, 12), (3, 8, 6), (3, 8, 7), (7, 4, 3), (10, 8, 7),
+                              (11, 1, 5), (11, 1, 6), (12, 31, 23))]
+    _check("ET fallback rule (no tzdata) matches zoneinfo, DST edges included",
+           all(_et_rule(p).strftime("%Y-%m-%d %H:%M %Z")
+               == p.astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M %Z")
+               for p in probes), failures)
+    print("prod CRM path (Attio, no DEV_FIXTURES)")
+    _check("without DEV_FIXTURES the agent's CRM is attio_crm, never the fixture",
+           default_crm_is_attio, failures)
+    _check("reads person, company and enrollment by the hand-off's ids, never writes",
+           ("people", ["p-1"]) in ro.reads and ("companies", ["c-1"]) in ro.reads
+           and ("campaign_enrollments", ["e-1"]) in ro.reads and ro.writes == [], failures)
+    _check("flattened record: values, multi-select lists, research (send_vars), no system fields",
+           crm_out.get("source") == "attio" and crm_out["person"].get("name") == "Pat Prod"
+           and crm_out["person"].get("persona") == "C-suite"
+           and "listing_name" in crm_out["person"].get("send_vars", "")
+           and "created_at" not in crm_out["person"]
+           and crm_out["company"].get("niche") == ["Property Management", "Real Estate Brokerage"]
+           and crm_out["enrollment"].get("outcome") == "Active", failures)
+    _check("the prod CRM record reaches the prompt and the reply goes out",
+           r34.get("decision") == "auto_sent" and "Prod PM Co" in user34 and "Elm St 2BR" in user34
+           and "dev_fixture" not in user34, failures)
+    print("one open draft per thread (2026-10-08)")
+    _check("draft header: '📝 Draft, needs your OK · <intent> · <model reason>', no gate list",
+           draft_header == "\U0001F4DD Draft, needs your OK · question · asks about format", failures)
+    _check("a second draft deletes the first draft's Slack message (Luka: 'delete your draft above')",
+           rB.get("decision") == "draft" and d2 and d1 != d2 and len(del_b) == 1
+           and del_b[0]["body"].get("channel") == "C-TEST" and upd_b == [], failures)
+    _check("...draft 1's record kept (superseded, deleted), thread holds only draft 2 open",
+           (s35.data.get(a35.draft_key(d1)) or {}).get("status") == "superseded"
+           and (s35.data.get(a35.draft_key(d1)) or {}).get("deleted") is True
+           and thread35.get("open_drafts") == [d2], failures)
+    _check("...its sheet row gets J only: 'replaced by newer draft'",
+           len(j_b) == 1 and "%27Dev%20tests%27%21J2%3AJ2" in j_b[0]["url"]
+           and j_b[0]["body"]["values"] == [["replaced by newer draft"]], failures)
+    _check("sending the newest draft: one send, no open drafts left, draft 1 still superseded",
+           rS.get("action") == "sent" and sends_s == sends_b + 1
+           and thread35b.get("open_drafts") == []
+           and (s35.data.get(a35.draft_key(d1)) or {}).get("status") == "superseded", failures)
+    _check("a click on a superseded draft (guard kept): nothing sent, nothing posted or updated",
+           rC.get("action") == "noop" and rC.get("status") == "superseded"
+           and len(f35.sends()) == sends_s
+           and not any(c["url"].startswith(SLACK_API) for c in click_calls), failures)
+    _check("an auto-send deletes the open draft's message, J 'replaced by newer reply'",
+           rY.get("decision") == "auto_sent" and dq.get("status") == "superseded"
+           and dq.get("deleted") is True and len(f36.slack("chat.delete")) == 1
+           and [["replaced by newer reply"]] in j36, failures)
+    _check("chat.delete fails: falls back to grey-out, no buttons, 'Replaced by a newer draft'",
+           r38b.get("decision") == "draft" and len(f38.slack("chat.delete")) == 1
+           and any(REPLACED_BY_DRAFT in c["body"]["text"]
+                   and not any(b.get("type") == "actions" for b in c["body"]["blocks"])
+                   for c in f38.slack("chat.update"))
+           and (s38.data.get(a38.draft_key(r38a.get("draft_id") or "x")) or {}).get("deleted")
+           is None, failures)
+    _check("a pre-fix draft older than the thread's last send: click sends nothing",
+           rL.get("action") == "noop" and f37.sends() == []
+           and (s37.data.get(a37.draft_key("legacy1")) or {}).get("status") == "superseded",
+           failures)
+    print("referral follow-up (2026-10-08)")
+    _check("PMC: one extraction call, then one rewrite call, both structured output",
+           len(model40) == 2
+           and model40[0]["body"]["response_format"]["json_schema"]["name"] == "referral_extract"
+           and model40[1]["body"]["response_format"]["json_schema"]["name"] == "referral_rewrite",
+           failures)
+    _check("PMC: Alexandra acted on, processing@ (role mailbox) skipped, one card",
+           r40.get("referrals") == ["AlexandraH@PMCPropertyGroup.com"]
+           and len([c for c in f40.slack("chat.postMessage") if "Referral" in c["body"]["text"]]) == 1,
+           failures)
+    _check("PMC: Exa '<name> <company>' -> Leasing Manager -> L2 (enrich.target_level)",
+           f40.exa_queries == ["Alexandra Haughey PMC Property Group"]
+           and rec40.get("title") == "Leasing Manager" and rec40.get("level") == "L2", failures)
+    head40 = json.dumps(card40["body"]["blocks"])
+    _check("card: 'Sharee left PMC -> Alexandra (leasing items) · Leasing Manager · L2 -> dev-referral/L2'",
+           "Sharee Covington left PMC Property Group" in head40 and "Alexandra Haughey" in head40
+           and "(leasing items)" in head40 and "Leasing Manager" in head40
+           and "L2 \\u2192 dev-referral/L2" in head40 and "your listings at pmc" in head40
+           and "thread_ts" not in card40["body"], failures)
+    _check("card buttons: Approve & queue + Skip, value = the referred email",
+           [(e.get("action_id"), e.get("value")) for b in card40["body"]["blocks"]
+            if b.get("type") == "actions" for e in b["elements"]]
+           == [(REF_APPROVE_ACTION_ID, "AlexandraH@PMCPropertyGroup.com"),
+               (REF_SKIP_ACTION_ID, "AlexandraH@PMCPropertyGroup.com")], failures)
+    _check("rewrite input: X's original email, X's reply, Y's name/title/level/scope",
+           "Carroll, the Atlanta apartment operator" in rewrite_user and "AlexandraH@PMC" in rewrite_user
+           and "title: Leasing Manager" in rewrite_user and "handles: leasing items" in rewrite_user
+           and "no longer with PMC" in rewrite_user, failures)
+    _check("the reply's sheet row (quiet, no thread) notes 'Referral -> Alexandra Haughey card posted'",
+           r40.get("action") == "quiet" and "Referral \u2192 Alexandra Haughey card posted" in (row40[14] or "")
+           and rec40.get("sheet_row") == 2, failures)
+    _check("Approve: lead pushed to dev-referral/L2 (9002) with ref_subject/ref_body/ref_bump",
+           r41.get("action") == "queued" and push41.get("campaign") == "9002"
+           and lead41.get("email") == "AlexandraH@PMCPropertyGroup.com"
+           and lead41.get("first_name") == "Alexandra" and lead41.get("company_name") == "PMC Property Group"
+           and lead41.get("custom_fields", {}).get("ref_subject") == "your listings at pmc"
+           and lead41.get("custom_fields", {}).get("ref_body", "").startswith(
+               "<p>Alexandra, Sharee Covington suggested I reach out to you about leasing at PMC.</p>")
+           and lead41.get("custom_fields", {}).get("ref_bump", "").startswith("<p>Alexandra, worth"),
+           failures)
+    _check("Approve: a DRAFTED campaign is started; the card says 'Queued by luka · dev-referral/L2'",
+           f40.status_posts == ["9002"]
+           and any("Queued by luka" in json.dumps(c["body"]) and "dev-referral/L2" in json.dumps(c["body"])
+                   and not any(b.get("type") == "actions" for b in c["body"]["blocks"])
+                   for c in f40.slack("chat.update")), failures)
+    _check("Approve: the reply's sheet row gets Notes (O) only: '... queued by luka (L2)'",
+           len(notes41) == 1 and "%27Dev%20tests%27%21O2%3AO2" in notes41[0]["url"]
+           and "Referral \u2192 Alexandra Haughey queued by luka (L2)" in notes41[0]["body"]["values"][0][0],
+           failures)
+    _check("Approve twice -> no-op, one push", rec41.get("status") == "queued"
+           and r41b.get("action") == "noop" and len(f40.lead_pushes) == 1, failures)
+    _check("the same person named again later: no second card", cards_after == cards_before == 1,
+           failures)
+    _check("TAM: name from the address, no title found -> buttons Queue as L1..L4 + Skip",
+           r42.get("referrals") == ["dara.vaziri@tamresidential.com"]
+           and f42.exa_queries == ["Dara Vaziri TAM Residential"]
+           and actions42 == [f"dara.vaziri@tamresidential.com|L{i}" for i in range(1, 5)]
+           + ["dara.vaziri@tamresidential.com"]
+           and "level unknown" in json.dumps(card42["body"]["blocks"]), failures)
+    _check("TAM: the L3 button queues into dev-referral/L3 (9003)",
+           r43.get("action") == "queued" and r43.get("level") == "L3"
+           and (f42.lead_pushes or [{}])[0].get("campaign") == "9003", failures)
+    _check("Burkely stand-in (delegate) and a role mailbox: no card, no rewrite call",
+           r44.get("referrals") is None and len(f44.model_calls()) == 1
+           and not any("Referral" in c["body"]["text"] for c in f44.slack("chat.postMessage")), failures)
+    _check("already a Smartlead lead: no card", not any("Referral" in c["body"]["text"]
+                                                        for c in f45.slack("chat.postMessage")), failures)
+    _check("rewrite failing the guards twice: card with Skip only, checks fed back once",
+           buttons46 == [REF_SKIP_ACTION_ID] and "failed these checks" in retry46
+           and "Not sendable as written" in json.dumps(card46["body"]["blocks"])
+           and (s46.data.get(a46.referral_key("alexandrah@pmcpropertygroup.com")) or {}).get("problems"),
+           failures)
+    _check("referrals off (no campaigns configured): no extraction call", f47.model_calls() == [],
+           failures)
+    _check("a plain yes (no referral sign): no extraction call",
+           len(f48.model_calls()) == 1 and r48.get("decision") == "auto_sent", failures)
+    _check("a human 'talk to my colleague <address>': card 'pointed to Sam Reed'",
+           r49.get("referrals") == ["sam.reed@devco.com"]
+           and "pointed to" in json.dumps(card49["body"]["blocks"]), failures)
+    _check("dev: a referred test inbox takes the fixture's title (Owner -> L4), no Exa call",
+           rec50.get("title") == "Owner" and rec50.get("level") == "L4"
+           and rec50.get("title_source") == "dev_fixture" and f50.exa_queries == [], failures)
+    _check("Skip: 'Skipped by luka', status skipped, nothing pushed",
+           r51.get("action") == "skipped" and rec51.get("status") == "skipped" and f50.lead_pushes == []
+           and any("Skipped by luka" in json.dumps(c["body"]) for c in f50.slack("chat.update")), failures)
+    print("referral copy (Luka, 2026-10-08): '<Y>, <X full name> suggested I reach out to you'")
+    _check("the rewrite prompt asks for the exact opening and forbids the auto-reply",
+           'Open the body with exactly: "Alexandra, Sharee Covington suggested I reach out to you"'
+           in rewrite_user and "never mention it" in rewrite_user
+           and "Never mention an auto-reply" in referrals_mod.REWRITE_INSTRUCTIONS, failures)
+    _check("X's full name comes from Smartlead when the CRM has only an initial ('Jonathan D')",
+           (s42.data.get(a42.referral_key("dara.vaziri@tamresidential.com")) or {}).get("x_name")
+           == "Jonathan Denton", failures)
+    guard_ = Agent._rewrite_problems
+    ok_out = rewrite_for("Alexandra", "Sharee Covington", " about leasing at PMC")
+    _check("guards: the right opening passes; an auto-reply / 'no longer with' / wrong opening fails",
+           guard_(ok_out, set(), [{"text": "x"}],
+                  opening="Alexandra, Sharee Covington suggested I reach out to you") == []
+           and any("mentions the auto-reply" in p_ for p_ in guard_(
+               dict(ok_out, body="Alexandra, Sharee Covington suggested I reach out to you. Her "
+                                 "auto-reply named you.\n\nBest,\nLuka"), set(), [{"text": "x"}],
+               opening="Alexandra, Sharee Covington suggested I reach out to you"))
+           and any("mentions the auto-reply" in p_ for p_ in guard_(
+               dict(ok_out, bump="Sharee is no longer with PMC, so worth a look?\n\nBest,\nLuka"),
+               set(), [{"text": "x"}], opening="Alexandra, Sharee Covington suggested I reach out to you"))
+           and any("must open with" in p_ for p_ in guard_(
+               dict(ok_out, body="Hi Alexandra,\n\nquick one.\n\nBest,\nLuka"), set(), [{"text": "x"}],
+               opening="Alexandra, Sharee Covington suggested I reach out to you")), failures)
+
+    print("referrals only for REFERRAL_LANES (Luka, 2026-10-08: personal lanes excluded)")
+    _check("REFERRAL_LANES defaults to sales; the env list is read, unknown names dropped",
+           lanes_env == (("sales",), ("sales", "podcast")), failures)
+    for lane, (r_, model_n, exa_q, cards_, notes_, rec_) in personal.items():
+        _check(f"{lane}: extraction only (1 model call), no Exa, no rewrite, no card, nothing stored",
+               model_n == 1 and exa_q == [] and cards_ == [] and rec_ is None, failures)
+        _check(f"{lane}: the sheet row says 'Referral not pursued (personal lane): Jordan Reyes "
+               "<jordan@devco.com>'",
+               "Referral not pursued (personal lane): Jordan Reyes <jordan@devco.com>" in str(notes_),
+               failures)
+    _check("REFERRAL_LANES=sales,podcast: a podcast referral gets its card",
+           rec52.get("y_email") == "jordan@devco.com" and rec52.get("status") == "pending", failures)
+    _check("Approve logs exactly one 'queued' line (one Smartlead add)",
+           r52.get("action") == "queued" and len(queued_lines52) == 1
+           and len(f52.lead_pushes) == 1, failures)
+
+    print("empty replies (Naresha Wallace, 2026-10-08)")
+    _check("an empty reply: no thread, no Slack, no model call, no category, no referral",
+           r68.get("action") == "empty_reply" and f68.slack("chat.postMessage") == []
+           and f68.model_calls() == [] and f68.category_posts == [] and s68.data == {}, failures)
+    _check("...one sheet row: Type 'empty reply', How 'no reply needed'",
+           len(f68.sheet_calls(":append")) == 1 and row68[7] == "empty reply"
+           and row68[9] == "no reply needed", failures)
+    _check("an empty reply in an existing thread posts nothing and is claimed",
+           r69.get("action") == "empty_reply" and len(f69.slack("chat.postMessage")) == posts69
+           and "mid:empty2@x" in (s69.data.get(a69.thread_key("lukaeric@naironapp.com")) or {})
+           .get("processed_message_ids", []), failures)
+    _check("is_empty_reply: ingest's flag, invisible characters; an attachment is not empty",
+           is_empty_reply({"empty_reply": True, "reply_text": "x"})
+           and is_empty_reply({"reply_raw": "<div>\u200b&nbsp;</div>"})
+           and not is_empty_reply({"reply_raw": "<div></div>", "attachments": [{"name": "a.pdf"}]})
+           and not is_empty_reply({"reply_text": "Yes"}), failures)
+
+    print("Block Kit limits + invalid_blocks fallback (prod PMC card, 2026-10-08)")
+    pmc_rec = {"x_name": "Sharee Covington", "company": "PMC Property Group Apartments",
+               "original_left": True, "y_name": "Alexandra Haughey",
+               "y_email": "AlexandraH@PMCPropertyGroup.com", "scope": "leasing items", "title": "",
+               "level": None, "campaign_name": "", "subject": "the 1-bed at 1420 Chestnut",
+               "body": "x" * 5000, "bump": "y", "reply_snippet": "z" * 400}
+    _, lvl_blocks = referral_card_blocks(pmc_rec)
+    lvl_ids = [e["action_id"] for b in validate_blocks(lvl_blocks) if b["type"] == "actions"
+               for e in b["elements"]]
+    _check("level buttons (no title found): one action_id per button (the prod invalid_blocks)",
+           lvl_ids == [f"{REF_LEVEL_ACTION_ID}_{lvl}" for lvl in referrals_mod.LEVELS]
+           + [REF_SKIP_ACTION_ID], failures)
+    _, known_blocks = referral_card_blocks(dict(pmc_rec, level="L2", title="Leasing Manager",
+                                                campaign_name="referral/Leasing/L2"))
+    known = validate_blocks(known_blocks)
+    _check("title known: Approve & queue + Skip, confirm dialog inside its limits",
+           [e["action_id"] for b in known if b["type"] == "actions" for e in b["elements"]]
+           == [REF_APPROVE_ACTION_ID, REF_SKIP_ACTION_ID]
+           and all(len(json.dumps(b)) < 4000 for b in known), failures)
+    long_ = validate_blocks([
+        {"type": "header", "text": {"type": "plain_text", "text": "h" * 300}},
+        {"type": "section", "text": {"type": "mrkdwn", "text": ""}},
+        {"type": "context", "elements": [{"type": "mrkdwn", "text": "c" * 4000}] * 12},
+        {"type": "actions", "elements": [{"type": "button", "action_id": "a", "value": "v" * 3000,
+                                          "text": {"type": "plain_text", "text": "t" * 100},
+                                          "confirm": {"title": {"type": "plain_text", "text": "q" * 200},
+                                                      "text": {"type": "mrkdwn", "text": "w" * 500},
+                                                      "confirm": {"type": "plain_text", "text": "c" * 50},
+                                                      "deny": {"type": "plain_text", "text": "d" * 50}}}] * 30}])
+    acts = long_[3]["elements"]
+    _check("validate_blocks: header 150, empty text filled, context 10 x 3000, 25 buttons, "
+           "text 75, value 2000, confirm 100/300/30, duplicate action_ids deduped",
+           len(long_[0]["text"]["text"]) == 150 and long_[1]["text"]["text"] == "-"
+           and len(long_[2]["elements"]) == 10 and len(long_[2]["elements"][0]["text"]) == 3000
+           and len(acts) == 25 and len(acts[0]["text"]["text"]) == 75 and len(acts[0]["value"]) == 2000
+           and len(acts[0]["confirm"]["title"]["text"]) == 100
+           and len(acts[0]["confirm"]["text"]["text"]) == 300
+           and len(acts[0]["confirm"]["confirm"]["text"]) == 30
+           and len({e["action_id"] for e in acts}) == 25 and acts[1]["action_id"] == "a__2", failures)
+    _check("parse_action reads per-level and deduped action_ids",
+           parse_action({"type": "block_actions", "user": {"name": "luka"}, "actions": [
+               {"action_id": f"{REF_LEVEL_ACTION_ID}_L3", "value": "y@x.com|L3"}]})
+           == ("ref_level", "y@x.com|L3", "luka")
+           and action_kind(f"{SEND_ACTION_ID}__2") == "send" and action_kind("other") is None,
+           failures)
+    _check("invalid_blocks -> a minimal card with the same buttons; again -> text only; "
+           "the referral is saved either way",
+           fb_ts and fb_posts[0][1] is not None and fb_posts[1][1] is not None
+           and [e.get("action_id") for b in fb_posts[1][1] if b.get("type") == "actions"
+                for e in b["elements"]][-1] == REF_SKIP_ACTION_ID
+           and txt_posts and txt_posts[-1][1] is None and "Alexandra" in txt_posts[-1][2]
+           and (s70.data.get(a70.referral_key("alexandrah@pmcpropertygroup.com")) or {}).get("card"),
+           failures)
+    _check("a card that cannot be posted at all saves nothing (the referral is not done)",
+           s71.data.get(a71.referral_key("alexandrah@pmcpropertygroup.com")) is None, failures)
+    print("replay --draft-only (Greg Paielli, 2026-10-08)")
+    _check("replay event: the latest REPLY, Smartlead ids, positive, force_draft + replay",
+           rev.get("smartlead", {}).get("message_id") == "<r1@mail.com>" and rev.get("force_draft")
+           and rev.get("replay") and rev.get("is_positive") and rev.get("needs_reply")
+           and rev.get("campaign_name") == "dev-fastreply/podcast/guest-invite", failures)
+    _check("replayed clear yes: a draft with 'replay: draft only', never sent, no sheet row",
+           r72.get("decision") == "draft" and REPLAY_DRAFT_REASON in r72.get("gate", [])
+           and f72.sends() == [] and f72.sheet_calls(":append") == [], failures)
+    _check("replay CLI refuses without --draft-only", main(["replay", "--lead", "x@y.com",
+                                                           "--campaign", "1"]) == 2, failures)
+
+    print("Smartlead categories (Luka, 2026-10-08)")
+    jev_ = lambda t, c=0.9: {"type": t, "confidence": c}
+    _check("mapping: yes/later 1, a time we did not book 1, an accepted booking 2, question/objection 5, "
+           "objection Jev "
+           "not-interested 3; Jev only: OOO 6, left/referral 7, bounce 9, unsubscribe 3",
+           [category_for("yes", "none", False, None), category_for("later", "none", False, None),
+            category_for("yes", "new_time_no_tz", False, None), category_for("yes", "none", True, None),
+            category_for("question", "none", False, None), category_for("objection", "none", False, None),
+            category_for("objection", "none", False, jev_("not_interested")),
+            category_for(None, None, False, jev_("out_of_office")),
+            category_for(None, None, False, jev_("left_company")),
+            category_for("other", "none", False, jev_("referral")),
+            category_for(None, None, False, jev_("bounce_or_block")),
+            category_for(None, None, False, jev_("unsubscribe"))]
+           == [1, 1, 1, 2, 5, 5, 3, 6, 7, 7, 9, 3], failures)
+    _check("no category for an unsure or 'other' Jev reading; never 4 (code refuses it)",
+           category_for(None, None, False, jev_("out_of_office", 0.4)) is None
+           and category_for(None, None, False, jev_("other_human")) is None
+           and 4 not in INTENT_CATEGORY.values() and 4 not in JEV_CATEGORY.values(), failures)
+    try:
+        Smartlead(Http(_Fakes().opener), "k").set_category("1", "2", 4)
+        refused4 = False
+    except ReplyAgentError:
+        refused4 = True
+    _check("set_category(…, 4) raises before any call", refused4, failures)
+    _check("off by default: no category read or write",
+           f1.category_posts == [] and "category" not in r1, failures)
+    _check("a clear yes: POST /campaigns/4102456/leads/4713616226/category {1, pause_lead false}",
+           f60.category_posts == [{"campaign": "4102456", "lead": "4713616226", "category_id": 1,
+                                   "pause_lead": False}]
+           and (r60.get("category") or {}).get("written") is True
+           and (ours60.get("4102456") or {}).get("id") == 1, failures)
+    _check("a quiet out-of-office (no thread): Jev -> Out Of Office (6)",
+           r61.get("action") == "quiet" and [p_["category_id"] for p_ in f61.category_posts] == [6],
+           failures)
+    _check("a category someone else set stands: no POST, 'kept'",
+           f62.category_posts == [] and (r62.get("category") or {}).get("why")
+           == "kept: set by someone else", failures)
+    _check("ours can move on: Interested, then a booking -> Meeting Request",
+           [p_["category_id"] for p_ in f63.category_posts] == [1, 2]
+           and r63b.get("booked") and (r63b.get("category") or {}).get("written") is True, failures)
+    _check("a time named but not booked (Book it pending) is Interested (1); Book it upgrades to 2",
+           cats66_before == [1] and click66.get("action") == "sent"
+           and [p_["category_id"] for p_ in f66.category_posts] == [1, 2]
+           and (click66.get("category") or {}).get("id") == 2, failures)
+    _check("the slot was taken (nothing booked): Interested (1), never Meeting Request",
+           "taken" in r67 and [p_["category_id"] for p_ in f67.category_posts] == [1], failures)
+    _check("a later out-of-office never downgrades Meeting Request; a yes never downgrades it either",
+           [p_["category_id"] for p_ in f63.category_posts] == [1, 2]
+           and (r63c.get("category") or {}).get("why") == "kept: a person's reply outranks an auto-reply"
+           and (r63d.get("category") or {}).get("why") == "kept: Meeting Request", failures)
+    _check("a Smartlead failure never blocks the reply",
+           r64.get("decision") == "auto_sent" and (r64.get("category") or {}).get("written") is False
+           and "failed" in (r64.get("category") or {}).get("why", ""), failures)
+
+    a65, f65, s65 = make(category_writes=True)
+    r65 = a65.handle_category({"lead_email": "LukaEric@naironapp.com", "campaign_id": "4102456",
+                               "category_id": 6})
+    r65b = a65.handle_category({"lead_email": "lukaeric@naironapp.com", "campaign_id": "4102456",
+                                "category_id": 4})
+    r65c = make()[0].handle_category({"lead_email": "x@y.com", "campaign_id": "1", "category_id": 1})
+    _check("backfill entry: writes the given category with the same rule; 4 and writes-off refused",
+           (r65.get("category") or {}).get("written") is True
+           and [p_["category_id"] for p_ in f65.category_posts] == [6]
+           and r65b.get("action") == "bad_category_event"
+           and r65c.get("action") == "category_writes_off", failures)
+    _check("backfill rows: the 8 Oct 6-7 replies, never category 4",
+           len(CATEGORY_BACKFILL) == 8 and all(c in (1, 6, 7) for _, _, c in CATEGORY_BACKFILL),
+           failures)
+
+    print("failures are never silent")
+    fail_posts = [p for p in f10.slack("chat.postMessage") if "Couldn't draft" in p["body"]["text"]]
+    _check("model HTTP 500 -> 'Couldn't draft' in the thread",
+           r10.get("decision") == "failed" and len(fail_posts) == 1
+           and fail_posts[0]["body"].get("thread_ts"), failures)
+    _check("model output not JSON -> failure message",
+           r10b.get("decision") == "failed" and "JSON" in r10b.get("error", ""), failures)
+    _check("Smartlead thread unreadable -> failure message, model never called",
+           r10c.get("decision") == "failed" and f10c.model_calls() == []
+           and any("Couldn't draft" in p["body"]["text"] for p in f10c.slack("chat.postMessage")),
+           failures)
+    _check("state store unreadable -> one top-level failure message",
+           r17.get("action") == "state_unreadable"
+           and len(f17.slack("chat.postMessage")) == 1
+           and "thread_ts" not in f17.slack("chat.postMessage")[0]["body"], failures)
+
+    print("the Send button")
+    _check("Send -> sent now (no scheduled_time) with the draft's text",
+           r11.get("action") == "sent" and len(send11) == 1
+           and "scheduled_time" not in send11[0]["body"]
+           and "Luka will come back" in send11[0]["body"]["email_body"], failures)
+    _check("draft message updated to 'Sent by luka'",
+           any("Sent by luka" in u["body"]["text"] for u in updates11), failures)
+    _check("draft stored as sent by luka", draft_after.get("status") == "sent"
+           and draft_after.get("sent_by") == "luka", failures)
+    _check("Send twice -> second is a no-op",
+           r12.get("action") == "noop" and sends12 == 0, failures)
+    _check("the Open in Smartlead link is ignored", r18.get("action") == "ignored", failures)
+    _check("a failed send leaves the draft pending (retryable) and says so",
+           r19b.get("action") == "send_failed" and draft19.get("status") == "pending"
+           and any("Send failed" in p["body"]["text"] for p in f19.slack("chat.postMessage")),
+           failures)
+
+    print("the model call")
+    req = f1.model_calls()[0] if f1.model_calls() else {"body": {}, "headers": {}}
+    body = req["body"] or {}
+    _check("POST to OpenRouter, Bearer key, default model",
+           req.get("url") == OPENROUTER_URL and body.get("model") == DEFAULT_MODEL
+           and req["headers"].get("Authorization") == f"Bearer {key_or}", failures)
+    _check("strict json_schema + reasoning effort high + 150 s timeout",
+           body.get("response_format", {}).get("json_schema", {}).get("strict") is True
+           and body.get("reasoning") == {"effort": "high"} and req.get("timeout") == MODEL_TIMEOUT_S,
+           failures)
+    system = (body.get("messages") or [{}])[0].get("content", "")
+    user = (body.get("messages") or [{}, {}])[1].get("content", "")
+    _check("system = every pack file + this lane's playbook only + assets + instructions",
+           all(f"## {n}" in system for n in PACK_FILES) and "## playbooks/podcast.md" in system
+           and "playbooks/sales.md" not in system and booking in system
+           and "# Instructions" in system, failures)
+    _check("user = date, lane, asset, CRM record, whole thread (quotes cut), the new reply",
+           "Lane: podcast" in user and f"calendar = {booking}" in user
+           and "Dev Test Realty" in user and "Luka -> them" in user and "them -> Luka" in user
+           and "On Wed Luka wrote" not in user and reply_words in user, failures)
+
+    print("helpers")
+    _check("lane_of reads prod and dev campaign names",
+           lane_of("podcast/Leasing/L4/C-suite/11-250/guest-invite") == "podcast"
+           and lane_of("dev-fastreply/mentorship/advice") == "mentorship"
+           and lane_of("foo/bar") is None and lane_of(None) is None, failures)
+    _check("plus-addressed test lead resolves to the base persona",
+           (dev_fixtures.lookup("LukaEric+t2@NaironApp.com") or {}).get("name") == "Dana Podcast"
+           and dev_fixtures.lookup("stranger@naironapp.com") is None, failures)
+    _check("thread keys stay per exact address",
+           a1.thread_key("lukaeric+t2@naironapp.com") != a1.thread_key("lukaeric@naironapp.com"),
+           failures)
+    _check("html_to_text keeps lines, cuts Outlook/Gmail history",
+           html_to_text("<p>Yes please<br>Thursday works</p><div id=\"divRplyFwdMsg\">From: x</div>")
+           == "Yes please\nThursday works"
+           and html_to_text("Sure.\n\nOn Wed, Oct 8, 2026 at 3:33 AM Luka <l@x.com> wrote:\n> hi")
+           == "Sure.", failures)
+    _check("text_to_html escapes and paragraphs",
+           text_to_html("a < b\nc\n\nBest,\nLuka") == "<p>a &lt; b<br>c</p><p>Best,<br>Luka</p>",
+           failures)
+    with tempfile.TemporaryDirectory() as tmp:
+        with open(os.path.join(tmp, "assets.json"), "w") as f:
+            json.dump({"_doc": "x", "booking_link": "", "tour_video_url": ""}, f)
+        merged = load_assets(tmp, json.dumps({"booking_link": booking}))
+    _check("assets.json + REPLY_ASSETS_JSON override, notes dropped",
+           merged == {"booking_link": booking, "tour_video_url": ""}, failures)
+    repo_assets = load_assets(pack_dir)
+    repo_cals = repo_assets.get("calendars") or {}
+    _check("repo assets.json: one Cal.com event per lane (team for sales), video empty",
+           set(repo_cals) == set(LANES)
+           and repo_cals["sales"].get("team") == "nairon-ai"
+           and repo_cals["sales"].get("link") == "https://cal.com/team/nairon-ai/nairon-demo-call"
+           and repo_cals["podcast"].get("event") == "podcast-guest-call"
+           and repo_cals["mentorship"].get("event") == "mentor-call"
+           and repo_cals["content"].get("event") == "content-advice-call"
+           and all(c.get("user") == "luka-eric-vuqogn" for k, c in repo_cals.items() if k != "sales")
+           and repo_assets.get("tour_video_url") == "", failures)
+    _check("lane assets: the old booking_link keys still work as a fallback",
+           lane_asset("podcast", {"booking_link": booking}) == ("calendar", booking)
+           and lane_asset("content", {}) == ("calendar", "")
+           and lane_asset("x", {"booking_link": booking}) == (None, ""), failures)
+    _check("Config.from_env: kill switch defaults off, delay 180, cap 2",
+           (lambda c: (c.autosend, c.send_delay_seconds, c.max_auto_sends, c.model))(
+               Config.from_env({})) == (False, 180, 2, DEFAULT_MODEL), failures)
+
+    print("nothing private in logs or output")
+    printed = out.getvalue() + "\n".join(logs)
+    _check("no key in any log line (Slack, Smartlead, OpenRouter, Google, Exa)",
+           not any(k in printed for k in (key_slack, key_sl, key_or, "gs-SECRET-xyz",
+                                         "rt-SECRET-abc", "ya29.selftest-ACCESS", "exa-SECRET-key")),
+           failures)
+    _check("no reply text in any log line",
+           reply_words not in printed and "Luka will come back" not in printed, failures)
+    _check("one JSON log line per call", all(line.startswith("fastreply {") for line in logs),
+           failures)
+
+    print(f"\n{len(failures)} failing check(s)" if failures else "\nall reply_agent checks passed")
+    return failures
+
+
+# The first 8 prod replies (the "Replies" tab, Oct 6-7) and the category
+# Luka gave each (2026-10-08): (email, the campaign on the tab, category id).
+CATEGORY_BACKFILL = (
+    ("gpaielli@paiellirealty.com", "podcast/Leasing/L4/C-suite/11-250/guest-invite", 1),
+    ("cthomas@porticopm.com", "mentorship/Leasing/L4/C-suite/11-250/advice", 1),
+    ("shareec@pmcpropertygroup.com", "sales/Leasing/L1/Agent/11-250/intro", 7),
+    ("jonathan.denton@tamresidential.com", "podcast/Leasing/L4/C-suite/11-250/guest-invite", 7),
+    ("awilson@stellarmanagement.com", "content/Leasing/L2/Manager/11-250/advice", 7),
+    ("adicamillo@baymgmtgroup.com", "sales/Leasing/L2/Manager/11-250/slow-listing", 7),
+    ("jlongwill@burkelycommunities.com", "sales/Leasing/L3/Head/11-250/slow-listing", 6),
+    ("kathleentandy@associated-management.com", "content/Leasing/L4/C-suite/11-250/advice", 6),
+)
+
+
+def cmd_backfill_categories(args) -> int:
+    """Prepared, NOT run (Luka's final push). Dry: one GET per lead, prints
+    the campaign, the category there now and what would happen. --apply:
+    one async invoke of the reply-agent Lambda per lead (kind "category"),
+    so the write and the "ours" record live with the agent's own state."""
+    import subprocess
+    import tempfile
+    sl = Smartlead(Http(_default_opener), os.environ.get("SMARTLEAD_API_KEY", ""))
+    events = []
+    for email, campaign, wanted in CATEGORY_BACKFILL:
+        data = sl._call("GET", "/leads/", params={"email": email})
+        rows = [r for r in (data.get("lead_campaign_data") or [] if isinstance(data, dict) else [])
+                if isinstance(r, dict)]
+        row = next((r for r in rows if str(r.get("campaign_name") or "").strip() == campaign), None)
+        if not row:
+            print(f"{email}: not in {campaign}, skipped")
+            continue
+        now_set = row.get("lead_category_id")
+        plan = ("already set" if now_set == wanted else "write" if now_set is None
+                else f"kept ({SMARTLEAD_CATEGORIES.get(now_set, now_set)} set by someone else)")
+        print(f"{email}: campaign {row['campaign_id']} · now {SMARTLEAD_CATEGORIES.get(now_set, now_set)}"
+              f" -> {SMARTLEAD_CATEGORIES[wanted]} · {plan}")
+        if plan == "write":
+            events.append({"lead_email": email, "campaign_id": str(row["campaign_id"]),
+                           "category_id": wanted})
+    print(f"{len(events)} to write" + ("" if args.apply else " (dry run: nothing invoked)"))
+    if not args.apply:
+        return 0
+    for ev in events:
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"kind": "category", "event": ev}, f)
+        subprocess.run(["aws", "lambda", "invoke", "--function-name", args.function,
+                        "--invocation-type", "Event", "--cli-binary-format", "raw-in-base64-out",
+                        "--payload", f"file://{f.name}", os.devnull], check=True)
+        os.unlink(f.name)
+    return 0
+
+
+def replay_event(sl: "Smartlead", lead: str, campaign_id: str) -> dict:
+    """The hand-off event for a lead's latest REPLY in a campaign, rebuilt
+    from Smartlead (the shape `events.reply_handoff_event` sends), marked
+    `replay` + `force_draft`: the agent drafts it, never sends it."""
+    data = sl._call("GET", "/leads/", params={"email": lead})
+    if not isinstance(data, dict) or not data.get("id"):
+        raise ReplyAgentError(f"{lead} is not a Smartlead lead")
+    lead_id = str(data["id"])
+    history = sl.history(campaign_id, lead_id)
+    replies = [h for h in history if str(h.get("type") or "").upper() == "REPLY"]
+    if not replies:
+        raise ReplyAgentError(f"no REPLY from {lead} in campaign {campaign_id}")
+    reply = max(replies, key=lambda h: str(h.get("time") or ""))
+    name = " ".join(str(data.get(k) or "").strip() for k in ("first_name", "last_name")).strip()
+    raw = str(reply.get("email_body") or "")
+    return {"lead_email": lead.strip().lower(), "lead_name": name or lead,
+            "company_name": data.get("company_name"), "campaign_id": str(campaign_id),
+            "campaign_name": sl.campaign_name(campaign_id), "reply_raw": raw[:20000],
+            "reply_text": html_to_text(raw), "reply_time": reply.get("time"),
+            "smartlead": {"lead_id": lead_id, "message_id": reply.get("message_id"),
+                          "stats_id": reply.get("stats_id")},
+            "reply_class": None, "is_positive": True, "is_auto_reply": False, "needs_reply": True,
+            "replay": True, "force_draft": True}
+
+
+def cmd_replay(args) -> int:
+    """Dry: prints what the agent would get (ids, campaign, reply time).
+    --apply: one async invoke of the agent Lambda (kind "reply")."""
+    import subprocess
+    import tempfile
+    if not args.draft_only:
+        print("refused: replay is draft-only, pass --draft-only")
+        return 2
+    sl = Smartlead(Http(_default_opener), os.environ.get("SMARTLEAD_API_KEY", ""))
+    ev = replay_event(sl, args.lead, args.campaign)
+    print(f"{ev['lead_email']}: campaign {ev['campaign_id']} ({ev['campaign_name']}), reply "
+          f"{ev['reply_time']}, message {ev['smartlead']['message_id']} -> "
+          + (f"invoke {args.function} (draft only)" if args.apply else
+             f"would invoke {args.function} (draft only; dry run)"))
+    if not args.apply:
+        return 0
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({"kind": "reply", "event": ev}, f)
+    subprocess.run(["aws", "lambda", "invoke", "--function-name", args.function,
+                    "--invocation-type", "Event", "--cli-binary-format", "raw-in-base64-out",
+                    "--payload", f"file://{f.name}", os.devnull], check=True)
+    os.unlink(f.name)
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--selftest", action="store_true", help="fakes only, no network")
+    sub = parser.add_subparsers(dest="cmd")
+    b = sub.add_parser("backfill-categories",
+                       help="the 8 Oct 6-7 prod replies' Smartlead categories (dry unless --apply)")
+    b.add_argument("--function", default="gtm-reply-agent")
+    b.add_argument("--apply", action="store_true")
+    r = sub.add_parser("replay", help="answer a past reply as a DRAFT in Slack (dry unless --apply)")
+    r.add_argument("--lead", required=True)
+    r.add_argument("--campaign", required=True)
+    r.add_argument("--draft-only", action="store_true")
+    r.add_argument("--function", default="gtm-reply-agent")
+    r.add_argument("--apply", action="store_true")
+    args = parser.parse_args(argv)
+    if args.selftest:
+        return 0 if not selftest() else 1
+    if args.cmd == "backfill-categories":
+        return cmd_backfill_categories(args)
+    if args.cmd == "replay":
+        return cmd_replay(args)
+    parser.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

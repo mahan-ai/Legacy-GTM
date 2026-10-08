@@ -528,6 +528,14 @@ EVENT_FLAGS = {'events': frozenset({
                                     # (this is how we'll learn Smartlead
                                     # signs) — accepted on the URL token,
                                     # the signature itself is never checked.
+    # Fast reply (2026-10-08): a Smartlead LEAD_CATEGORY_UPDATED while the
+    # reply agent's hook is installed. The agent set (or owns) that reply's
+    # category, so the status values are written and nothing else: no Attio
+    # task, no Slack alert, no second engagement.
+    'events:category_quiet',
+    # Fast reply (2026-10-08): a reply with no text and no attachment while
+    # the agent is installed. Handed off as an auto-reply; no engagement.
+    'events:empty_reply',
     })}
 
 # ---------------------------------------------------------------- identity (C10)

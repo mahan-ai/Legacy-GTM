@@ -1,0 +1,26 @@
+{
+  "_doc": "Fixed next-step assets the reply agent may link to (Luka, 2026-10-08). Every lane's next step is a call on its own Cal.com event: `calendars.<lane>` names the owner (`team` for the team event, `user` for Luka's own), the event slug and the public booking link. Code reads each calendar's open ranges (public slots API, no key) and appends the availability block; the model never writes times or links. tour_video_url is the sales lane's other next step (empty = a sales lead who wants the video gets a draft). The dev Lambda overrides tour_video_url with a placeholder through REPLY_ASSETS_JSON.",
+  "tour_video_url": "",
+  "calendars": {
+    "sales": {
+      "team": "nairon-ai",
+      "event": "nairon-demo-call",
+      "link": "https://cal.com/team/nairon-ai/nairon-demo-call"
+    },
+    "podcast": {
+      "user": "luka-eric-vuqogn",
+      "event": "podcast-guest-call",
+      "link": "https://cal.com/luka-eric-vuqogn/podcast-guest-call"
+    },
+    "mentorship": {
+      "user": "luka-eric-vuqogn",
+      "event": "mentor-call",
+      "link": "https://cal.com/luka-eric-vuqogn/mentor-call"
+    },
+    "content": {
+      "user": "luka-eric-vuqogn",
+      "event": "content-advice-call",
+      "link": "https://cal.com/luka-eric-vuqogn/content-advice-call"
+    }
+  }
+}

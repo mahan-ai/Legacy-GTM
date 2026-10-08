@@ -1,0 +1,618 @@
+"""
+Referral follow-up (Luka, 2026-10-08; decisions.md "Referral follow-up").
+
+4 of the first 8 real replies were auto-replies naming who replaced the
+contact, and nobody followed them up. This module is the pure half of the
+answer, plus the operator CLI; the live flow (extract, level, rewrite, the
+Slack card, Approve) runs inside the reply agent (`reply_agent.Agent`).
+
+- **Who qualifies.** A referral is acted on only when it is a `replacement`
+  or a `human_referral`, has an email at the original lead's company
+  domain, is not a role mailbox (`ROLE_MAILBOXES`), is not already a
+  Smartlead lead, and has not had a card before (one card per referred
+  email). A `delegate` (an out-of-office stand-in whose person is coming
+  back) and a `generic_inbox` are skipped.
+- **Level.** One Exa search ("<name> <company>") gives a title; the title
+  maps to L1-L4 through `enrich.target_level`, the same lookup every
+  campaign level uses. No title, or none that maps: the card asks Luka for
+  the level.
+- **Campaigns.** 4 referral campaigns, one per level, every lane mixed
+  (Luka: "i dont want refarral openner to skew the numbers for
+  campaigns"). Step 1 is `{{ref_subject}}` / `{{ref_body}}`, step 2 four
+  days later is a threaded reply `{{ref_bump}}`; the text is per-lead
+  custom fields, written by the rewrite and approved on the card.
+
+    python3 -m tools.ingest.referrals campaigns --env dev            # dry: what would be created
+    python3 -m tools.ingest.referrals campaigns --env dev --apply    # creates dev-referral/L1..L4
+    python3 -m tools.ingest.referrals campaigns --env prod           # prod: dry only from a session
+    python3 -m tools.ingest.referrals falsify --campaign-id ID --apply   # the render test
+    python3 -m tools.ingest.referrals backfill --lead EMAIL --campaign-id ID   # dry; --apply posts a card
+    python3 -m tools.ingest.referrals --selftest
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+
+from .enrich import target_level
+from .provider import Step, Variant
+
+LEVELS = ("L1", "L2", "L3", "L4")
+ACT_KINDS = frozenset({"replacement", "human_referral"})
+KINDS = ("replacement", "delegate", "generic_inbox", "human_referral")
+# Jev answers that make a reply worth reading for a referral.
+REFERRAL_JEV_TYPES = frozenset({"left_company", "out_of_office", "referral"})
+
+# Role and shared mailboxes are never a person to follow up.
+ROLE_MAILBOXES = frozenset({
+    "info", "office", "admin", "support", "help", "hello", "contact", "contactus",
+    "processing", "leasing", "lease", "leases", "rentals", "rent", "sales", "team",
+    "service", "services", "customerservice", "customercare", "care", "accounts",
+    "accounting", "billing", "ap", "ar", "payables", "receivables", "hr", "jobs",
+    "careers", "recruiting", "marketing", "media", "press", "noreply", "no-reply",
+    "donotreply", "postmaster", "mailer-daemon", "webmaster", "reception", "front",
+    "frontdesk", "maintenance", "workorders", "repairs", "management", "manager",
+    "properties", "property", "pm", "residents", "resident", "tenants", "applications",
+    "apply", "inquiries", "inquiry", "enquiries", "general", "mail", "email", "it",
+    "legal", "compliance", "operations", "ops", "owners", "ownerrelations",
+})
+
+DEV_SENDER = "luka.e@getnairon.com"
+CUSTOM_FIELDS = ("ref_subject", "ref_body", "ref_bump")
+
+
+# ──────────────────────────────────────────────────────────────── who qualifies
+
+def _domain(email: str | None) -> str:
+    return str(email or "").strip().lower().rpartition("@")[2]
+
+
+def same_company(email: str | None, original_email: str | None) -> bool:
+    """Same domain, or one a subdomain of the other (case-insensitive)."""
+    a, b = _domain(email), _domain(original_email)
+    return bool(a and b) and (a == b or a.endswith("." + b) or b.endswith("." + a))
+
+
+def is_role_mailbox(email: str | None) -> bool:
+    local = str(email or "").strip().lower().partition("@")[0].split("+", 1)[0]
+    return local.replace(".", "").replace("_", "") in ROLE_MAILBOXES or local in ROLE_MAILBOXES
+
+
+def name_from_address(email: str | None) -> str:
+    """'dara.vaziri@x' -> 'Dara Vaziri'; one-token locals ('alexandrah')
+    give '' (a guess would put a wrong name in an email)."""
+    local = str(email or "").partition("@")[0].split("+", 1)[0]
+    parts = [p for p in re.split(r"[._-]+", local) if p.isalpha() and len(p) > 1]
+    return " ".join(p.capitalize() for p in parts) if len(parts) >= 2 else ""
+
+
+def qualify(ref: dict, *, original_email: str) -> str | None:
+    """None when this referral is acted on, else the reason it is skipped.
+    (Smartlead membership and the one-card dedupe need network/state and
+    are checked by the agent after this.)"""
+    email = str(ref.get("email") or "").strip().lower()
+    if ref.get("kind") not in ACT_KINDS:
+        return f"kind {ref.get('kind')}"
+    if not email or "@" not in email:
+        return "no email"
+    if email == str(original_email or "").strip().lower():
+        return "the original lead"
+    if not same_company(email, original_email):
+        return "different company domain"
+    if is_role_mailbox(email):
+        return "role mailbox"
+    return None
+
+
+# ──────────────────────────────────────────────────────────────── level
+
+_TITLE_SPLIT = re.compile(r"\s+[-–—|·•]\s+|\s*\|\s*")
+
+
+def title_from_results(results: list[dict], name: str, company: str) -> str:
+    """The best job title for `name` out of Exa results: a LinkedIn-style
+    result title 'Name - Title - Company | LinkedIn' that names the person,
+    first segment that maps to a level wins. '' when none."""
+    first = (name or "").split()[0].lower() if name else ""
+    last = (name or "").split()[-1].lower() if name else ""
+    company_l = (company or "").lower()
+    for result in results or []:
+        title = str(result.get("title") or "")
+        haystack = (title + " " + str(result.get("text") or "")[:400]).lower()
+        if first and (first not in haystack or (last and last not in haystack)):
+            continue
+        for segment in _TITLE_SPLIT.split(title):
+            seg = segment.strip()
+            low = seg.lower()
+            if not seg or low in ("linkedin",) or (first and first in low and last in low) \
+                    or (company_l and low == company_l):
+                continue
+            seg = re.sub(r"\s+at\s+.*$", "", seg, flags=re.I).strip()
+            if target_level(seg):
+                return seg
+    return ""
+
+
+def level_for(title: str) -> str | None:
+    return target_level(title) if title else None
+
+
+# ──────────────────────────────────────────────────────────────── model contracts
+
+EXTRACT_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "properties": {
+        "referrals": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False,
+            "properties": {
+                "name": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+                "email": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+                "scope": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+                "kind": {"type": "string", "enum": list(KINDS)},
+            },
+            "required": ["name", "email", "scope", "kind"]}},
+        "original_left": {"type": "boolean"},
+        "return_date": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+    },
+    "required": ["referrals", "original_left", "return_date"],
+}
+
+EXTRACT_INSTRUCTIONS = """Read one email reply to a cold email and list every person or mailbox it points us to instead of the sender.
+
+kind, exactly one per entry:
+- replacement: the sender left or no longer handles this, and this named person now does (e.g. "no longer with PMC... for leasing items contact Alexandra Haughey", "direct all future inquiries to dara.vaziri@...").
+- delegate: an out-of-office stand-in while the sender is away and coming back (e.g. "I'm out until the 14th, for urgent matters contact Tim").
+- generic_inbox: a shared or role mailbox, not a person (info@, processing@, office@, leasing@).
+- human_referral: the sender (a person, not an auto-reply) points us to a colleague ("talk to my colleague Sam, she runs leasing").
+
+For each: name (as written, else null), email (exactly as written, else null), scope (what they handle, e.g. "leasing items", else null). original_left: true when the reply says the sender left the company or the mailbox is no longer monitored. return_date: YYYY-MM-DD when an out-of-office names one, else null. Never invent a name or an address. Return only the JSON object."""
+
+REWRITE_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "properties": {"subject": {"type": "string"}, "body": {"type": "string"},
+                   "bump": {"type": "string"}, "reason": {"type": "string"}},
+    "required": ["subject", "body", "bump", "reason"],
+}
+
+REWRITE_INSTRUCTIONS = """You rewrite one cold email Luka sent to X so it now goes to Y, the person X's reply pointed us to. Write as Luka, following voice.md exactly (no em dashes, short lines, "Best,\\nLuka").
+
+Rules
+- Keep the original email's angle, offer and ask (its call to action and any link it used). Change only what has to change for Y and their role.
+- Open the body with exactly "<Y first name>, <X full name> suggested I reach out to you" (both names are given in the user message), then, when X's reply says what Y handles, "about <that> at <company>". Good: "Alexandra, Sharee Covington suggested I reach out to you about leasing at PMC." (Luka, 2026-10-08.)
+- Never mention an auto-reply, an out-of-office, a mailbox, that X left or is "no longer with" the company, or how we found Y. Just the suggestion, then the email.
+- Fit Y's role and level. Never explain their business to them.
+- subject: short, lowercase-friendly, like the original's subject; never "Re:".
+- body: the full first email, plain text, line breaks as newlines, ending with "Best,\\nLuka".
+- bump: 1 or 2 short lines sent 4 days later in the same thread if Y doesn't reply, ending with "Best,\\nLuka". No "just checking in", no "bumping this".
+- Never write a time, a price, a number or a link that is not in the original email or the context pack. No placeholders.
+- reason: one short line on what you changed and why.
+Return only the JSON object."""
+
+
+# Luka, 2026-10-08: the referral email never says how we got to Y.
+REWRITE_FORBIDDEN = re.compile(
+    r"(?i)auto[- ]?(matic )?repl|out[- ]of[- ]office|\booo\b|no longer (with|at|employed|works?)"
+    r"|(has|have|had) left\b|\bleft (the company|the firm|the team)|\bmailbox|"
+    r"moved on from|away from (the|my|their) office|on (vacation|leave)\b")
+
+
+def opening_for(y_name: str, x_name: str) -> str:
+    """'Alexandra, Sharee Covington suggested I reach out to you'."""
+    y_first = (str(y_name or "").split() or [""])[0]
+    return f"{y_first}, {str(x_name or '').strip()} suggested I reach out to you".strip(", ")
+
+
+def rewrite_text_problems(body: str, bump: str, *, opening: str) -> list[str]:
+    """The referral-only checks: the opening Luka asked for, and no word of
+    the auto-reply (reply_agent adds the general text guards)."""
+    problems = []
+    if opening and not str(body or "").strip().lower().startswith(opening.lower()):
+        problems.append(f'email: must open with "{opening}"')
+    for label, text in (("email", body), ("bump", bump)):
+        if REWRITE_FORBIDDEN.search(str(text or "")):
+            problems.append(f"{label}: mentions the auto-reply or that X left; regenerate")
+    return problems
+
+
+# ──────────────────────────────────────────────────────────────── campaigns
+
+def campaign_names(env: str) -> dict[str, str]:
+    prefix = "dev-referral/" if env == "dev" else "referral/Leasing/"
+    return {lvl: f"{prefix}{lvl}" for lvl in LEVELS}
+
+
+def sequence() -> list[Step]:
+    """Step 1: the rewrite. Step 2, four days later, a threaded reply (empty
+    subject) with the bump. Our after-semantics: [4, 0]; Smartlead's
+    before-delays become [0, 4] inside `SmartleadProvider`."""
+    return [Step(delay_after_days=4, variants=(Variant("{{ref_subject}}", "{{ref_body}}"),)),
+            Step(delay_after_days=0, variants=(Variant("", "{{ref_bump}}"),))]
+
+
+def campaign_config(env: str, *, senders: list[str]) -> dict:
+    settings = {"send_as_plain_text": True,
+                "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"],
+                "stop_lead_settings": "REPLY_TO_AN_EMAIL",
+                "follow_up_percentage": 100}
+    if env == "dev":
+        schedule = {"timezone": "Etc/GMT", "days_of_the_week": [0, 1, 2, 3, 4, 5, 6],
+                    "start_hour": "00:00", "end_hour": "23:59",
+                    "min_time_btw_emails": 3, "max_new_leads_per_day": 50}
+    else:
+        # Like the live campaigns (campaign_reconcile.build_smartlead_config):
+        # Mon-Fri 09:00-18:00 America/Detroit, 12 min gap, ESP matching on.
+        from .smartlead import SMARTLEAD_WEEKDAYS_MON_FRI
+        settings["enable_ai_esp_matching"] = True
+        schedule = {"timezone": "America/Detroit",
+                    "days_of_the_week": list(SMARTLEAD_WEEKDAYS_MON_FRI),
+                    "start_hour": "09:00", "end_hour": "18:00",
+                    "min_time_btw_emails": 12, "max_new_leads_per_day": 10000}
+    return {"steps": sequence(), "settings": settings, "schedule": schedule,
+            "senders": list(senders)}
+
+
+def prod_senders(provider) -> list[str]:
+    """The live sending pool, by the one rule every campaign uses
+    (`instantly_setup.active_pool` -> `fleet.smartlead_pool`)."""
+    from .fleet import load_config
+    from .instantly_setup import active_pool
+    accounts = provider.accounts(warmup_stats=True)
+    warmup = {email: (getattr(acct, "raw", None) or {}).get("warmup_stats") or {}
+              for email, acct in accounts.items()}
+    emails, _exclusions = active_pool(accounts, provider_name="smartlead", warmup=warmup,
+                                      config=load_config(), require_signature=False)
+    return emails
+
+
+def to_field(text: str, fmt: str) -> str:
+    """A custom-field value. Render test 2026-10-08 (dev-referral/L2, read in
+    Gmail via InboxKit): both formats arrive with the same, correct
+    text/plain part (paragraphs and line breaks kept, nothing escaped).
+    `html` (the default): <p> per paragraph, <br> per line, & and < escaped;
+    Smartlead pastes the value into the HTML part as-is, so it stays
+    well-formed. `text`: raw newlines, which Smartlead turns into <br> but
+    leaves & and < raw in the HTML part (a "<b" in the text would open a
+    tag)."""
+    if fmt == "text":
+        return str(text or "")
+    import html as html_mod
+    paragraphs = re.split(r"\n\s*\n", str(text or "").strip())
+    return "".join("<p>" + "<br>".join(html_mod.escape(line, quote=False)
+                                       for line in p.split("\n")) + "</p>"
+                   for p in paragraphs if p.strip())
+
+
+# ──────────────────────────────────────────────────────────────── Attio (prod)
+
+def attio_writes(attio, rec: dict, *, today: str) -> dict:
+    """Prod only, on Approve, behind REFERRAL_ATTIO_WRITES=on. Attio selects
+    are create-only (tools/ingest/CLAUDE.md), and there is no "left the
+    company" option on people (`contact_status` has none), so this mints
+    nothing: Y is created with existing attributes only (name components,
+    email, job_title, company reference, target_level L1-L4) unless an Attio
+    person already holds the address, and the story goes into two notes, one
+    on Y and one on X. Returns what it did."""
+    done: dict = {"y_person": None, "y_created": False, "notes": []}
+    y_email = str(rec.get("y_email") or "").strip().lower()
+    existing = attio.resolve_by("people", "email_addresses", y_email)
+    if existing:
+        done["y_person"] = existing["id"]["record_id"]
+    else:
+        values: dict = {"email_addresses": [y_email]}
+        first, last = rec.get("first_name") or "", rec.get("last_name") or ""
+        if first:
+            values["name"] = [{"first_name": first, "last_name": last,
+                               "full_name": " ".join(p for p in (first, last) if p)}]
+        if rec.get("title"):
+            values["job_title"] = rec["title"]
+        if rec.get("level") in LEVELS:
+            values["target_level"] = rec["level"]
+        if rec.get("company_id"):
+            values["company"] = [{"target_object": "companies",
+                                  "target_record_id": rec["company_id"]}]
+        created = attio.create("people", values)
+        done["y_person"] = ((created or {}).get("data") or {}).get("id", {}).get("record_id")
+        done["y_created"] = True
+    x = rec.get("x_name") or rec.get("x_email")
+    y = rec.get("y_name") or rec.get("y_email")
+    notes = []
+    if done["y_person"]:
+        notes.append((done["y_person"], f"Referral from {x}",
+                      f"{today}: {x} ({rec.get('x_email')}) "
+                      f"{'left ' + str(rec.get('company')) if rec.get('original_left') else 'pointed us to ' + str(y)}"
+                      f"; their reply named {y}"
+                      f"{' for ' + str(rec['scope']) if rec.get('scope') else ''}. Queued in "
+                      f"{rec.get('campaign_name')} (rewrite of {rec.get('original_campaign')})."))
+    if rec.get("person_id"):
+        notes.append((rec["person_id"], "Left the company" if rec.get("original_left") else "Referred us",
+                      f"{today}: {'auto-reply says ' + str(x) + ' left ' + str(rec.get('company')) if rec.get('original_left') else str(x) + ' referred us'}"
+                      f"; replacement contact {y} ({rec.get('y_email')}) queued in "
+                      f"{rec.get('campaign_name')}."))
+    for parent, title, content in notes:
+        if attio.dry_run:
+            attio.writes_skipped += 1
+            continue
+        attio._request("POST", "/notes", {"data": {
+            "parent_object": "people", "parent_record_id": parent, "title": title,
+            "format": "plaintext", "content": content}})
+        done["notes"].append(parent)
+    return done
+
+
+# ──────────────────────────────────────────────────────────────── CLI
+
+def _provider(dry_run: bool):
+    from .smartlead import SmartleadProvider
+    return SmartleadProvider(dry_run=dry_run)
+
+
+def cmd_campaigns(args) -> int:
+    if args.env == "prod" and args.apply and not os.environ.get("REFERRAL_PROD_GO"):
+        print("refusing: prod referral campaigns are created only with REFERRAL_PROD_GO=1 "
+              "(Luka's go, runbook step)", file=sys.stderr)
+        return 1
+    provider = _provider(dry_run=not args.apply)
+    existing = {c.name: c.id for c in provider.campaigns()}
+    senders = [DEV_SENDER] if args.env == "dev" else prod_senders(provider)
+    config = campaign_config(args.env, senders=senders)
+    out = {}
+    for level, name in campaign_names(args.env).items():
+        if name in existing:
+            print(f"{name}: exists ({existing[name]}), left as is")
+            out[level] = existing[name]
+            continue
+        if not args.apply:
+            print(f"{name}: would create · {len(senders)} sender(s) · schedule "
+                  f"{config['schedule']['timezone']} {config['schedule']['start_hour']}-"
+                  f"{config['schedule']['end_hour']} days {config['schedule']['days_of_the_week']}")
+            continue
+        campaign = provider.create_campaign(name, config)
+        print(f"{name}: created {campaign.id}")
+        out[level] = campaign.id
+    if out:
+        print("REFERRAL_CAMPAIGNS_JSON=" + json.dumps(out, sort_keys=True))
+    return 0
+
+
+def cmd_falsify(args) -> int:
+    """The hand render test: two leads into one referral campaign, the same
+    multi-line text as raw newlines (`+refN`) and as <p>/<br> HTML
+    (`+refN+1`), then start the campaign. Read both in the inbox."""
+    base = args.to.partition("@")
+    body = ("Hi there,\n\nLine one of paragraph one.\nLine two, same paragraph & a < sign.\n\n"
+            "Paragraph two, it's got an apostrophe and a link: https://cal.com/team/nairon-ai/"
+            "nairon-demo-call\n\nBest,\nLuka")
+    bump = "Short bump line one.\nLine two.\n\nBest,\nLuka"
+    provider = _provider(dry_run=not args.apply)
+    results = []
+    for n, fmt in ((args.n, "text"), (args.n + 1, "html")):
+        email = f"{base[0]}+ref{n}@{base[2]}"
+        lead = {"email": email, "first_name": "Render", "last_name": f"Test{n}",
+                "company_name": "Dev Test Realty",
+                "custom_variables": {"ref_subject": f"render test {n} ({fmt})",
+                                     "ref_body": to_field(body, fmt),
+                                     "ref_bump": to_field(bump, fmt)}}
+        ok = provider.add_lead(args.campaign_id, lead)
+        results.append((email, fmt, ok))
+        print(f"{email}: {fmt} format, add_lead {'ok' if ok else 'REFUSED'}")
+    if args.apply:
+        provider.activate(args.campaign_id)
+        print(f"campaign {args.campaign_id} started")
+    return 0 if all(ok for *_, ok in results) else 1
+
+
+def cmd_backfill(args) -> int:
+    """Prepared, NOT run (Luka: no action on existing leads until he says).
+    For each past reply: read X's latest REPLY from Smartlead, build the
+    hand-off event the reply agent would have got, and (with --apply)
+    invoke the reply-agent Lambda with kind "referral" so the card, the
+    dedupe and the later Approve all live in the Lambda's own S3 state.
+    Dry: prints what it would hand over (ids and the reply, no keys)."""
+    import subprocess
+    import tempfile
+    from .smartlead import SmartleadProvider, _lead_row_from_response
+    provider = SmartleadProvider(dry_run=True)
+    events = []
+    for lead_email in args.lead:
+        row = _lead_row_from_response(provider._request("GET", "/leads/", params={"email": lead_email}))
+        if not row:
+            print(f"{lead_email}: not a Smartlead lead, skipped")
+            continue
+        found = None
+        for cid in sorted(provider.campaigns_holding([lead_email]).get(lead_email.lower(), set())):
+            hist = provider._request("GET", f"/campaigns/{cid}/leads/{row['id']}/message-history")
+            items = hist.get("history") if isinstance(hist, dict) else hist
+            replies = [h for h in items or [] if str(h.get("type")).upper() == "REPLY"]
+            if replies:
+                found = (cid, max(replies, key=lambda h: str(h.get("time"))))
+                break
+        if not found:
+            print(f"{lead_email}: no REPLY in any of its campaigns, skipped")
+            continue
+        cid, reply = found
+        name = " ".join(p for p in (row.get("first_name"), row.get("last_name")) if p)
+        events.append({"lead_email": lead_email.lower(), "lead_name": name,
+                       "company_name": row.get("company_name"), "campaign_id": str(cid),
+                       "reply_raw": reply.get("email_body"), "reply_time": reply.get("time"),
+                       "reply_class": {"type": "left_company", "confidence": 1.0},
+                       "smartlead": {"lead_id": str(row["id"]), "message_id": reply.get("message_id"),
+                                     "stats_id": reply.get("stats_id")}})
+        print(f"{lead_email}: campaign {cid}, reply {reply.get('time')} -> "
+              f"{'invoke ' + args.function if args.apply else 'would invoke ' + args.function}")
+    if not args.apply:
+        return 0
+    for ev in events:
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"kind": "referral", "event": ev}, f)
+        subprocess.run(["aws", "lambda", "invoke", "--function-name", args.function,
+                        "--invocation-type", "Event", "--cli-binary-format", "raw-in-base64-out",
+                        "--payload", f"file://{f.name}", os.devnull], check=True)
+        os.unlink(f.name)
+    return 0
+
+
+# The real referrals in the first 8 prod replies ("Replies" tab). Only PMC
+# came from a sales campaign; TAM (podcast) and Stellar (content) are
+# personal lanes, which REFERRAL_LANES (default "sales", Luka 2026-10-08)
+# never follows up, so they are left out.
+BACKFILL_LEADS = ("shareec@pmcpropertygroup.com",)
+
+
+def selftest() -> list[str]:
+    failures: list[str] = []
+
+    def check(label: str, cond: bool) -> None:
+        print(f"  {'PASS' if cond else 'FAIL'}  {label}")
+        if not cond:
+            failures.append(label)
+
+    pmc = "Sharee.Smith@PMCPropertyGroup.com"
+    check("PMC replacement at the same domain (case-insensitive) is acted on",
+          qualify({"kind": "replacement", "email": "AlexandraH@PMCPropertyGroup.com"},
+                  original_email=pmc) is None)
+    check("TAM 'direct all future inquiries to dara.vaziri@' is acted on, name from address",
+          qualify({"kind": "replacement", "email": "dara.vaziri@tamresidential.com"},
+                  original_email="ann@tamresidential.com") is None
+          and name_from_address("dara.vaziri@tamresidential.com") == "Dara Vaziri")
+    check("Burkely OOO stand-in (delegate) is skipped",
+          qualify({"kind": "delegate", "email": "tim@burkely.com"},
+                  original_email="x@burkely.com") == "kind delegate")
+    check("Bay processing@ is a role mailbox, skipped",
+          qualify({"kind": "replacement", "email": "processing@baymgmtgroup.com"},
+                  original_email="x@baymgmtgroup.com") == "role mailbox"
+          and is_role_mailbox("Leasing@x.com") and is_role_mailbox("front.desk@x.com")
+          and not is_role_mailbox("alexandrah@x.com"))
+    check("another company's domain is skipped",
+          qualify({"kind": "replacement", "email": "a@other.com"}, original_email=pmc)
+          == "different company domain")
+    check("a one-token local part gives no guessed name", name_from_address("alexandrah@x.com") == "")
+    check("plus-address test inboxes share the base domain",
+          qualify({"kind": "replacement", "email": "lukaeric+ref9@naironapp.com"},
+                  original_email="lukaeric+t5@naironapp.com") is None)
+    results = [{"title": "Alexandra Haughey - Leasing Manager - PMC Property Group | LinkedIn"},
+               {"title": "PMC Property Group | Apartments"}]
+    title = title_from_results(results, "Alexandra Haughey", "PMC Property Group")
+    check("title from a LinkedIn-style Exa result, mapped with enrich.target_level",
+          title == "Leasing Manager" and level_for(title) == "L2")
+    check("a result about someone else gives no title",
+          title_from_results([{"title": "John Doe - CEO - PMC | LinkedIn"}],
+                             "Alexandra Haughey", "PMC") == "")
+    check("Regional Vice President at X -> L3",
+          level_for(title_from_results([{"title": "Dara Vaziri - Regional Vice President at TAM "
+                                                  "Residential | LinkedIn"}],
+                                       "Dara Vaziri", "TAM Residential")) == "L3")
+    names = campaign_names("dev")
+    check("4 campaigns per env", list(names.values()) == [f"dev-referral/L{i}" for i in range(1, 5)]
+          and campaign_names("prod")["L2"] == "referral/Leasing/L2")
+    from .smartlead import to_smartlead_delays
+    check("sequence: rewrite, then a threaded bump 4 days later (Smartlead before-delays [0, 4])",
+          to_smartlead_delays([s.delay_after_days for s in sequence()]) == [0, 4]
+          and sequence()[1].variants[0].subject == ""
+          and sequence()[0].variants[0].body == "{{ref_body}}")
+    dev_cfg = campaign_config("dev", senders=[DEV_SENDER])
+    prod_cfg = campaign_config("prod", senders=["a@x.com"])
+    check("dev: 24/7 GMT, plain text, no tracking, stop on reply, one sender",
+          dev_cfg["schedule"]["days_of_the_week"] == list(range(7))
+          and dev_cfg["settings"]["send_as_plain_text"] is True
+          and dev_cfg["settings"]["stop_lead_settings"] == "REPLY_TO_AN_EMAIL"
+          and dev_cfg["senders"] == [DEV_SENDER])
+    check("prod: Mon-Fri 09:00-18:00 America/Detroit like the live campaigns",
+          prod_cfg["schedule"]["timezone"] == "America/Detroit"
+          and prod_cfg["schedule"]["days_of_the_week"] == [1, 2, 3, 4, 5]
+          and prod_cfg["schedule"]["start_hour"] == "09:00")
+    check("html field format: <p> per paragraph, <br> per line, escaped",
+          to_field("a & b\nc\n\nBest,\nLuka", "html") == "<p>a &amp; b<br>c</p><p>Best,<br>Luka</p>")
+    check("text field format: newlines kept as-is",
+          to_field("a & b\nc\n\nBest,\nLuka", "text") == "a & b\nc\n\nBest,\nLuka")
+
+    class FakeAttio:
+        dry_run = False
+
+        def __init__(self, existing=None):
+            self.existing, self.created, self.requests, self.merged = existing, [], [], []
+            self.writes_skipped = 0
+
+        def resolve_by(self, obj, attribute, value):
+            return self.existing
+
+        def create(self, obj, values):
+            self.created.append((obj, values))
+            return {"data": {"id": {"record_id": "y-new"}}}
+
+        def merge(self, *a, **k):
+            self.merged.append(a)
+
+        def _request(self, method, path, body=None):
+            self.requests.append((method, path, body))
+            return {}
+
+    rec = {"y_email": "AlexandraH@PMCPropertyGroup.com", "y_name": "Alexandra Haughey",
+           "first_name": "Alexandra", "last_name": "Haughey", "title": "Leasing Manager",
+           "level": "L2", "company_id": "co-pmc", "person_id": "p-sharee",
+           "x_name": "Sharee Covington", "x_email": "shareec@pmcpropertygroup.com",
+           "company": "PMC Property Group", "original_left": True, "scope": "leasing items",
+           "campaign_name": "referral/Leasing/L2",
+           "original_campaign": "sales/Leasing/L1/Agent/11-250/intro"}
+    fake = FakeAttio()
+    done = attio_writes(fake, rec, today="2026-10-08")
+    created = fake.created[0][1] if fake.created else {}
+    check("Attio: Y created with existing attributes only (name parts, email, title, company, L2)",
+          done["y_created"] and set(created) == {"email_addresses", "name", "job_title",
+                                                  "target_level", "company"}
+          and created["email_addresses"] == ["alexandrah@pmcpropertygroup.com"]
+          and created["target_level"] == "L2")
+    check("Attio: two notes (on Y and on X), no merges, so no select is ever written",
+          [r[1] for r in fake.requests] == ["/notes", "/notes"] and fake.merged == []
+          and fake.requests[1][2]["data"]["parent_record_id"] == "p-sharee"
+          and "left PMC Property Group" in fake.requests[1][2]["data"]["content"])
+    known = FakeAttio(existing={"id": {"record_id": "y-old"}})
+    done2 = attio_writes(known, rec, today="2026-10-08")
+    check("Attio: an existing person is never re-created, still gets the note",
+          known.created == [] and done2["y_person"] == "y-old" and len(known.requests) == 2)
+    dry = FakeAttio()
+    dry.dry_run = True
+    attio_writes(dry, rec, today="2026-10-08")
+    check("Attio: dry run posts no notes", dry.requests == [] and dry.writes_skipped == 2)
+    print(f"\n{len(failures)} failing check(s)" if failures else "\nall referrals checks passed")
+    return failures
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--selftest", action="store_true")
+    sub = parser.add_subparsers(dest="cmd")
+    c = sub.add_parser("campaigns")
+    c.add_argument("--env", choices=("dev", "prod"), required=True)
+    c.add_argument("--apply", action="store_true")
+    f = sub.add_parser("falsify")
+    f.add_argument("--campaign-id", required=True)
+    f.add_argument("--to", default="lukaeric@naironapp.com")
+    f.add_argument("--n", type=int, default=1)
+    f.add_argument("--apply", action="store_true")
+    b = sub.add_parser("backfill")
+    b.add_argument("--lead", action="append", default=None,
+                   help="a past lead whose reply named a replacement (repeatable); "
+                        "default: the sales-lane one in BACKFILL_LEADS")
+    b.add_argument("--function", default="gtm-reply-agent")
+    b.add_argument("--apply", action="store_true")
+    args = parser.parse_args(argv)
+    if getattr(args, "cmd", None) == "backfill" and not args.lead:
+        args.lead = list(BACKFILL_LEADS)
+    if args.selftest:
+        return 0 if not selftest() else 1
+    if args.cmd == "campaigns":
+        return cmd_campaigns(args)
+    if args.cmd == "falsify":
+        return cmd_falsify(args)
+    if args.cmd == "backfill":
+        return cmd_backfill(args)
+    parser.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

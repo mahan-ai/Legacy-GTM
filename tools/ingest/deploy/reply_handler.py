@@ -1,0 +1,75 @@
+"""
+The reply-agent Lambda (fast reply, 2026-10-08). A thin shim: S3 state and
+the env-built `reply_agent.Agent`, nothing else.
+
+    {"kind": "reply", "event": {...}}          from the ingest Lambda's
+                                                `events.REPLY_HANDOFF`
+    {"kind": "slack_action", "payload": {...}} from Vercel /api/slack-action
+                                                after the Slack signature check
+    {"kind": "referral", "event": {...}}       from `referrals backfill --apply`
+    {"kind": "category", "event": {...}}       from `reply_agent backfill-categories --apply`
+
+Both arrive as async invokes. Deploy it with retries off (deploy-dev.sh sets
+MaximumRetryAttempts 0): a reply that sends email is handled at most once,
+and the agent posts its own failures into Slack instead of retrying.
+
+Ships in the same zip as `lambda_handler.py`, with `reply_context/` (copied
+from `context/reply-agent/`) beside the `ingest` package.
+"""
+from __future__ import annotations
+
+import json
+import os
+
+import boto3
+from botocore.exceptions import ClientError
+
+from ingest import reply_agent
+
+BUCKET = os.environ.get("INGEST_BUCKET", "")
+s3 = boto3.client("s3")
+
+
+class S3Store:
+    """`get`/`put` of small JSON documents. A missing key is None; any other
+    error raises, so the agent never mistakes an outage for "no thread yet"
+    (which would reopen threads and reset the auto-send cap). The role
+    needs `s3:ListBucket` on its prefix for S3 to answer a missing key with
+    404 rather than 403."""
+
+    def __init__(self, bucket: str, client=None) -> None:
+        self.bucket = bucket
+        self.client = client or s3
+
+    def get(self, key: str) -> dict | None:
+        try:
+            obj = self.client.get_object(Bucket=self.bucket, Key=key)
+        except ClientError as e:
+            code = e.response.get("Error", {}).get("Code")
+            status = e.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+            if code in ("NoSuchKey", "404") or status == 404:
+                return None
+            raise
+        return json.loads(obj["Body"].read() or b"null")
+
+    def put(self, key: str, value: dict) -> None:
+        self.client.put_object(Bucket=self.bucket, Key=key,
+                               Body=json.dumps(value, default=str).encode(),
+                               ContentType="application/json")
+
+
+def handler(event: dict, context) -> dict:
+    agent = reply_agent.Agent.from_env(S3Store(BUCKET))
+    kind = (event or {}).get("kind")
+    if kind == "reply":
+        return reply_agent.handle_reply(event.get("event") or {}, agent)
+    if kind == "slack_action":
+        return reply_agent.handle_action(event.get("payload") or {}, agent)
+    if kind == "referral":
+        # `referrals backfill --apply`: the referral flow alone for a past reply.
+        return agent.handle_referral(event.get("event") or {})
+    if kind == "category":
+        # `reply_agent backfill-categories --apply`: one lead's Smartlead category.
+        return agent.handle_category(event.get("event") or {})
+    print(f"reply agent: unknown kind {kind!r}")
+    return {"ok": False, "error": f"unknown kind {kind!r}"}

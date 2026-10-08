@@ -1,0 +1,99 @@
+{
+  "_doc": "Dev-only CRM stand-in for fast reply (DEV_FIXTURES=1). The test leads are our own InboxKit mailboxes, never in Attio. Matching is on the base address: case-insensitive, a Gmail-style +tag is ignored, so lukaeric+t2@naironapp.com is Dana. The lane always comes from the Smartlead campaign name, never from here. To add a lead: copy one entry, change the email and the persona. Every value here is fake.",
+  "leads": [
+    {
+      "email": "lukaeric@naironapp.com",
+      "name": "Dana Podcast",
+      "first_name": "Dana",
+      "job_title": "Owner",
+      "seniority": "Owner",
+      "linkedin": "",
+      "company": {
+        "name": "Dev Test Realty",
+        "domain": "devtestrealty.example",
+        "location": "Columbus, OH",
+        "niche": "Property Management",
+        "sub_niche": "Residential third-party",
+        "units": "about 900 units",
+        "description": "Family-run residential property manager, mostly single family and small multifamily for local owners."
+      },
+      "enrollment": {
+        "campaign_name": "dev-fastreply/podcast/guest-invite",
+        "lane": "podcast",
+        "outcome": "Active"
+      },
+      "research": {
+        "outreach_hook": "That flat fee switch you wrote about, and what it saved one of your owners.",
+        "notes": "Posts on LinkedIn about running a family PM business. Talks about keeping owner calls human."
+      }
+    },
+    {
+      "email": "luka.eric@naironapp.com",
+      "name": "Sam Sales",
+      "first_name": "Sam",
+      "job_title": "VP Operations",
+      "seniority": "VP/Director",
+      "linkedin": "",
+      "company": {
+        "name": "Dev Test Residential",
+        "domain": "devtestresidential.example",
+        "location": "Atlanta, GA",
+        "niche": "Property Management",
+        "sub_niche": "Multifamily third-party",
+        "units": "about 2,400 units",
+        "description": "Third-party apartment manager with 14 communities around Atlanta."
+      },
+      "enrollment": {
+        "campaign_name": "dev-fastreply/sales/slow-listing",
+        "lane": "sales",
+        "outcome": "Active"
+      },
+      "research": {
+        "outreach_hook": "The 2 bed at Peachtree Commons has been listed for 31 days.",
+        "listing_name": "Peachtree Commons 2BR",
+        "listing_days": "31"
+      }
+    },
+    {
+      "email": "lukaeric@naironteam.com",
+      "name": "Morgan Mentor",
+      "first_name": "Morgan",
+      "job_title": "COO",
+      "seniority": "C-suite",
+      "linkedin": "",
+      "company": {
+        "name": "Dev Test Communities",
+        "domain": "devtestcommunities.example",
+        "location": "Phoenix, AZ",
+        "niche": "Property Management",
+        "sub_niche": "Owner-operator",
+        "units": "about 1,600 units",
+        "description": "Owner-operator of garden-style apartment communities in the Phoenix metro."
+      },
+      "enrollment": {
+        "campaign_name": "dev-fastreply/mentorship/advice",
+        "lane": "mentorship",
+        "outcome": "Active"
+      },
+      "research": {
+        "outreach_hook": "Twenty years running communities in Phoenix, through two downturns."
+      }
+    },
+    {
+      "email": "dev-smoke-test@naironapp.com",
+      "name": "DEV SMOKE TEST (ignore)",
+      "first_name": "Smoke",
+      "job_title": "not a real lead",
+      "company": {
+        "name": "deploy-dev.sh smoke test, ignore",
+        "description": "Synthetic lead used only by deploy-dev.sh's smoke test. Its Smartlead ids are fake, so the agent always stops at Smartlead and says so in the thread."
+      },
+      "enrollment": {
+        "campaign_name": "dev-fastreply/podcast/SMOKE-TEST",
+        "lane": "podcast",
+        "outcome": "Active"
+      },
+      "research": {}
+    }
+  ]
+}

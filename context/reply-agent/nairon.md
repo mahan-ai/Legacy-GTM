@@ -1,0 +1,41 @@
+# Nairon and the offer
+
+Nairon AI builds AI for property management companies. The product in market
+right now is a leasing assistant: it answers every call and inquiry on a
+company's rental listings and books tours, nights and weekends included.
+
+## The offer (Luka confirmed every line, 2026-10-06)
+
+- Free for 30 days. No contract, nothing to cancel.
+- Covers up to 10 of their listings.
+- Live 48 hours after they say yes. We do the setup.
+- They put a separate phone number on those listings. Their main line stays
+  as it is.
+- They share their tour calendar. Every tour it books lands there, and their
+  team still runs every tour.
+- They see every conversation it has with a renter.
+- Anything it can't answer goes to their team, and so does every question on
+  screening, eligibility, deposits, pricing or policy. It never guesses.
+- It can cover only the calls nobody gets to: nights, weekends, overflow.
+- Our bar is booking tours for at least 30% of the leads that come in.
+- On day 31 they get a list of every call it answered and which ones turned
+  into tours, then it switches off on its own.
+- A short video of it booking a tour exists. Offering to send it is the
+  easiest next step.
+
+## Proof
+
+- The only proof we have: Carroll, an Atlanta apartment operator, books 40%
+  of its tours with an AI assistant that answers every call. It is not a
+  Nairon customer. Never say it is.
+- No Nairon customer result exists yet. Never invent one.
+
+## Never promise (not confirmed)
+
+- Integrations with AppFolio, RealPage, Yardi or any other software.
+- Any price, or what happens after day 30.
+- No-show texts, reminders, or any feature not listed above.
+- Any number, date, time or name that is not in this pack or the thread.
+
+If they ask about any of these, the reply is a question for Luka, not an
+answer: say Luka will check and come back, and never auto-send it.

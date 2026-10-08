@@ -37,6 +37,7 @@ from ingest import provider as sending_provider
 from ingest.events import handle as handle_event
 from ingest import events as events_mod
 from ingest import jev
+from ingest import dev_fixtures
 from ingest.pipeline import run_pipeline
 
 BUCKET = os.environ["INGEST_BUCKET"]
@@ -144,6 +145,34 @@ def _jev_classify(text: str) -> dict | None:
 if TYPESAFE_API_KEY:
     events_mod.REPLY_CLASSIFIER = _jev_classify
 
+# Fast reply (2026-10-08): with REPLY_AGENT_FUNCTION set, every reply from a
+# known person is handed to the reply-agent Lambda (`deploy/reply_handler.py`)
+# as an async invoke, and that agent owns the lead's Slack thread. Unset
+# (prod today) leaves `events.REPLY_HANDOFF` at None and nothing changes.
+# The payload is ids, verdicts and the reply itself; never logged here.
+REPLY_AGENT_FUNCTION = os.environ.get("REPLY_AGENT_FUNCTION", "")
+
+
+def _reply_handoff(event: dict) -> bool:
+    try:
+        resp = lam.invoke(FunctionName=REPLY_AGENT_FUNCTION, InvocationType="Event",
+                          Payload=json.dumps({"kind": "reply", "event": event},
+                                             default=str).encode())
+        return resp.get("StatusCode") == 202
+    except Exception as e:
+        print(f"reply handoff to {REPLY_AGENT_FUNCTION} failed: {type(e).__name__}")
+        return False
+
+
+if REPLY_AGENT_FUNCTION:
+    events_mod.REPLY_HANDOFF = _reply_handoff
+
+# Dev fixture overlay (2026-10-08): DEV_FIXTURES=1 is set only on the -dev
+# Lambdas (deploy/deploy-dev.sh). The webhook route then resolves people
+# from fixtures/dev_reply_leads.json and records every Attio write instead
+# of making it; no Attio client is ever built on that path.
+DEV_FIXTURES = dev_fixtures.enabled()
+
 
 class S3SeenStore:
     """Review fix (2026-09-15, high): the durable, cross-invocation half of
@@ -206,12 +235,13 @@ class S3SeenStore:
     so this does not grow forever.
     """
 
-    def __init__(self, bucket: str, client=None) -> None:
+    def __init__(self, bucket: str, client=None, prefix: str = "webhook-seen/") -> None:
         self.bucket = bucket
         self.client = client or s3
+        self.prefix = prefix
 
     def _key(self, key: str) -> str:
-        return f"webhook-seen/{urllib.parse.quote(key, safe='')}"
+        return f"{self.prefix}{urllib.parse.quote(key, safe='')}"
 
     def seen(self, key: str) -> bool:
         try:
@@ -239,7 +269,10 @@ class S3SeenStore:
 # One instance, reused across invocations that share a warm Lambda
 # execution environment — cheap either way (just a bucket name + the
 # already-constructed `s3` client), but no reason to rebuild it per request.
-WEBHOOK_SEEN_STORE = S3SeenStore(BUCKET)
+# WEBHOOK_SEEN_PREFIX (2026-10-08): the dev Lambda's role can only touch
+# `dev/*`, so dev sets `dev/webhook-seen/`. Unset keeps prod's key names.
+WEBHOOK_SEEN_STORE = S3SeenStore(BUCKET, prefix=os.environ.get("WEBHOOK_SEEN_PREFIX")
+                                 or "webhook-seen/")
 
 CORS = {
     "Access-Control-Allow-Origin": os.environ.get("ALLOWED_ORIGIN", "*"),
@@ -447,7 +480,8 @@ def http(event: dict) -> dict:
         except ValueError:
             return reply(400, {"error": "body must be JSON"})
         try:
-            result = handle_event(source, payload, Attio(dry_run=False),
+            crm = dev_fixtures.DevFixtureAttio() if DEV_FIXTURES else Attio(dry_run=False)
+            result = handle_event(source, payload, crm,
                                   event_id=headers.get("x-request-id"), headers=headers,
                                   seen_store=WEBHOOK_SEEN_STORE, auth_flag=auth_flag)
         except Exception as e:
@@ -456,6 +490,19 @@ def http(event: dict) -> dict:
             # retry storm.
             print(f"webhook {source} failed: {e}\n{traceback.format_exc()[-1500:]}")
             return reply(200, {"ok": False, "error": str(e)[:300]})
+        if DEV_FIXTURES:
+            result["dev_fixture_writes"] = crm.writes
+        if DEV_FIXTURES or "reply_handoff" in result:
+            # Ids and verdicts only, never the reply text.
+            print("webhook result " + json.dumps({
+                "source": source, "id": result.get("id"), "event": result.get("event"),
+                "person": result.get("person"), "enrollment": result.get("enrollment"),
+                "unknown_person": bool(result.get("unknown_person")),
+                "duplicate": bool(result.get("duplicate")),
+                "reply_handoff": result.get("reply_handoff"),
+                "dev_fixtures": DEV_FIXTURES,
+                "dev_fixture_writes": len(result.get("dev_fixture_writes") or []),
+            }, default=str))
         return reply(200, result)
 
     headers = {k.lower(): v for k, v in (event.get("headers") or {}).items()}
