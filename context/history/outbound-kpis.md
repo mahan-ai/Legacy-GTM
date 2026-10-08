@@ -45,7 +45,7 @@ b8–b10 are planned but not dispatched (63 people await Luka's approval).
 | Rates and cost | Value |
 |---|---|
 | Email find rate, pre-fix | 40% of lookups; 51% of lookups that ran (73 stopped by budget) |
-| Email find rate, post-fix | ~60% estimated (b10: 18 of 30); Prospeo + Anymailfinder recover ~19% of Findymail's misses |
+| Email find rate, post-fix | ~60% estimated (b10: 18 of 30); Prospeo + Anymailfinder recovered 45 of 287 (15.7%) of Findymail's misses |
 | Variable cost per sequenced lead | $0.07 capped search · $0.13 full depth |
 | Recovered by the 10-08 waterfall re-run | 45 emails from 287 failed lookups, $1.23 |
 
