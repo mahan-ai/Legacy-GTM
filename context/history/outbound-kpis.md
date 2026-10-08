@@ -1,0 +1,57 @@
+# Outbound KPIs
+
+The numbers the daily batch review tracks, one dated block per review, newest
+first. North star: **100 conversations by end of 2026** (a conversation = an
+in-ICP person replying with interest, any campaign; Luka, 2026-10-07).
+Costs are variable vendor cost only: no Claude tokens, no fixed stack
+(Luka, 2026-10-08). Target roles are leasing-related only: C-suite (L4),
+head of leasing or operations (L3), leasing manager (L2), leasing agent (L1).
+
+Definitions:
+
+- **Selected**: accounts a batch picked (25 per batch).
+- **Bad**: `icp_status` Out, Unreachable or Borderline at review time.
+- **Empty**: eligible, but no target-role person banked.
+- **Good**: selected minus bad minus empty.
+- **Found**: target-role people banked at the account.
+- **Email-contactable**: sequenced + verified email on the bench + expected
+  from not-yet-looked-up people at the measured find rate.
+- **Sequenced**: pushed to Smartlead (in sequence, replied or recently contacted).
+
+## 2026-10-08 baseline (10 dispatched batches: T1–T3 of 10-06, loop-oct07-b1..b7)
+
+Source: Attio read-only through the planner's own screening
+(`fill.screen_person`), the run files under `tools/*/runs/`, and Smartlead.
+b8–b10 are planned but not dispatched (63 people await Luka's approval).
+
+| Accounts | Count | Share |
+|---|---|---|
+| Selected | 249 | 100% |
+| Bad | 36 | 14% |
+| Empty | 29 | 12% |
+| Good | 184 (182 unique) | 74% |
+
+| Per good account | Value | Detail |
+|---|---|---|
+| Found (target roles) | **5.6** | L4 2.24 · L3 0.53 · L2 0.30 · L1 2.54 |
+| · capped search (b1–b7, $0.10/account) | 3.5 | two of four LinkedIn pulls skipped |
+| · full-depth search (T1–T3) | 11.4 | L4 3.1 · L3 0.94 · L2 0.65 · L1 6.7 |
+| · 11–50 employees | 3.3 | |
+| · 51–250 employees | 14.1 | |
+| Email-contactable | **~2.5** | 1.04 sequenced + 0.42 ready + ~1.10 expected |
+| Sequenced | **1.04** | 0.76 per selected account; 18.9 per 25-account batch (range 12–27) |
+| No email, on LinkedIn | 0.93 | LinkedIn-channel candidates, before the 500+/active bar |
+
+| Rates and cost | Value |
+|---|---|
+| Email find rate, pre-fix | 40% of lookups; 51% of lookups that ran (73 stopped by budget) |
+| Email find rate, post-fix | ~60% estimated (b10: 18 of 30); Prospeo + Anymailfinder recover ~19% of Findymail's misses |
+| Variable cost per sequenced lead | $0.07 capped search · $0.13 full depth |
+| Recovered by the 10-08 waterfall re-run | 45 emails from 287 failed lookups, $1.23 |
+
+**Original plan, for comparison.** ~29 targetable people per account
+(`context/strategy/account-gap-strategy.md`, August: every office role, every
+size); ~30-person LinkedIn rosters and 8.4 emailable per account on the 09-15
+cohort (`tools/finder/CLAUDE.md`, the broader role set). The gap to 5.6 is
+the leasing-only role set, the $0.10 search cap, the 11–50 account mix, and
+leasing agents' thin LinkedIn presence.
