@@ -249,12 +249,16 @@ def _gate(company: dict, view, rows) -> tuple[str | None, str]:
     # mobile-home and HOA firms in a batch).
     if icp.startswith('Out'):
         return 'accounts:out_of_icp', f'icp_status {icp}'
-    # Luka, 2026-10-06: "when doing the batches it must be in-icp only. so the
-    # premise should start with 25 qualified accounts per batch." Blank,
-    # Unclassified and Borderline are never selected; this stop comes before
-    # the ranking, so the batch fills with 25 In ICP accounts.
-    if icp != 'In ICP':
-        return 'accounts:not_in_icp', f"icp_status {icp or 'blank'}"
+    # In-ICP is Luka's Attio view "In-ICP Property Management Companies":
+    # niche Property Management and an employee range of 11-50 or 51-250,
+    # which is exactly the universe `load_universe` reads (Luka, 2026-10-08:
+    # "that should be the field looked at ... forget about icp status").
+    # icp_status only EXCLUDES: Out - ... and Unreachable above, and
+    # Borderline (research found the firm only partly fits). Blank and
+    # Unclassified are eligible: 1,666 of the 1,934 were never classified,
+    # and requiring "In ICP" (2026-10-06) starved the batches.
+    if icp == 'Borderline':
+        return 'accounts:not_in_icp', 'icp_status Borderline'
     if _people_found(company) == 0:
         return 'accounts:nobody_found', f"people_found_at {Attio.value(company, 'people_found_at')}"
     if view.state != 'Available':

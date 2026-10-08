@@ -533,7 +533,8 @@ def test_pick_accounts_nobody_found_is_skipped() -> None:
     stage = _ledger('t').stage('accounts')
     picked, _ = pick_accounts(None, 25, today=TODAY, stage=stage,
                               universe=_grouped(companies, [], []), rows=live_rows())
-    # Only "In ICP" is ever selected: blank, Unclassified, Borderline stop.
+    # The pool is niche + size (Luka, 2026-10-08): blank and Unclassified
+    # icp_status are eligible; only Borderline (and Out/Unreachable) stop.
     companies = [_company('acct-blank', 'blank.example.com', found_at=None, icp_status=None),
                  _company('acct-uncl', 'uncl.example.com', found_at=None, icp_status='Unclassified'),
                  _company('acct-border', 'border.example.com', found_at=None, icp_status='Borderline'),
@@ -541,11 +542,10 @@ def test_pick_accounts_nobody_found_is_skipped() -> None:
     stage2 = _ledger('t').stage('accounts')
     picked2, _ = pick_accounts(None, 25, today=TODAY, stage=stage2,
                                universe=_grouped(companies, [], []), rows=live_rows())
-    check('only In ICP is selected; everything else stops accounts:not_in_icp',
-          (sorted((s.id, s.reason, s.detail) for s in stage2._stopped), [p.record_id for p in picked2]),
-          ([('acct-blank', 'accounts:not_in_icp', 'icp_status blank'),
-            ('acct-border', 'accounts:not_in_icp', 'icp_status Borderline'),
-            ('acct-uncl', 'accounts:not_in_icp', 'icp_status Unclassified')], ['acct-ok']))
+    check('blank and Unclassified are picked; only Borderline stops accounts:not_in_icp',
+          (sorted((s.id, s.reason, s.detail) for s in stage2._stopped), sorted(p.record_id for p in picked2)),
+          ([('acct-border', 'accounts:not_in_icp', 'icp_status Borderline')],
+           ['acct-blank', 'acct-ok', 'acct-uncl']))
     check('icp_status Out - ... stops accounts:out_of_icp; In ICP is picked',
           ([(s.id, s.reason) for s in stage._stopped], [p.record_id for p in picked]),
           ([('acct-out', 'accounts:out_of_icp')], ['acct-in']))
