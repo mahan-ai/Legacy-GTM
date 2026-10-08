@@ -215,6 +215,14 @@ def cmd_plan(args) -> int:
     for key in ('plan', 'routing', 'research', 'refill', 'contact'):
         print(f"{key}: {artifacts.get(key)}")
     print(f"facts-needed: {artifacts.get('facts_needed')}")
+    split = (report.get('report') or {}).get('size_split')
+    if split:
+        targets, got = split.get('targets') or {}, split.get('picked') or {}
+        bands = list(targets) + sorted(b for b in got if b not in targets)
+        print('accounts by size: ' + ', '.join(
+            f"{b} {got.get(b, 0)}" + (f" of {targets[b]}" if b in targets else '') for b in bands)
+            + (f"; SHORT: {', '.join(split['short'])} had too few eligible accounts"
+               if split.get('short') else ''))
 
     _print_summary(attio, args.apply)
     return 0

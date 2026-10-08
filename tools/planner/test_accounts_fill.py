@@ -26,7 +26,10 @@ from tools.ingest.attio import Attio
 from tools.ingest.ledger import Ledger, LedgerError
 
 from . import fill as fill_mod
-from .accounts import benched_emailable, flag_unqueued, pick_accounts, pick_cohort, read_cohort
+from .accounts import (
+    benched_emailable, flag_unqueued, pick_accounts, pick_cohort, read_cohort, size_split,
+    size_targets,
+)
 from .fill import (
     FillResult, bank_candidates, fill, has_replied, last_contacted, load_persona_fn,
     UNRANKED, load_rank_fn, needs_contact, resolve_persona, screen_person, title_rank,
@@ -562,6 +565,99 @@ def test_pick_accounts_over_batch() -> None:
     check('the rest stop over_batch',
           sorted(s.id for s in stage._stopped if s.reason == 'accounts:over_batch'),
           ['acct-never', 'acct-second'])
+
+
+# ------------------------------------------------- size split (2026-10-08)
+
+
+def _sized(prefix: str, size: str, k: int) -> list[dict]:
+    """`k` never-searched accounts of one size; they rank by record id."""
+    return [_company(f'{prefix}-{i:02d}', f'{prefix}-{i:02d}.example.com', found_at=None,
+                     size=size) for i in range(k)]
+
+
+def _size_flags(stage) -> dict[str, str]:
+    return {f.id: f.detail for f in stage._flags if f.reason == 'accounts:size_band_short'}
+
+
+def test_pick_accounts_size_split_12_13() -> None:
+    """Luka, 2026-10-08: half 51-250, half 11-50; 25 is 12 + 13 (the odd one
+    always to 11-50). The 51-250 accounts outrank most 11-50 ones here, so a
+    size-first order would take far more of them."""
+    companies, people, enrollments = universe()          # 11-50, three with a bank
+    companies = companies + _sized('a-big', '51-250', 20) + _sized('b-small', '11-50', 20)
+    stage = _ledger('t').stage('accounts')
+    picked, _ = pick_accounts(None, 25, today=TODAY, stage=stage,
+                              universe=_grouped(companies, people, enrollments),
+                              rows=live_rows(), persona_fn=fake_persona_fn)
+    stage.balance()
+    sizes = [p.employee_range for p in picked]
+    check('25 = 12 x 51-250 + 13 x 11-50', (sizes.count('51-250'), sizes.count('11-50')), (12, 13))
+    check('each band its best-ranked (bank first), the batch in rank order',
+          [p.record_id for p in picked],
+          ['acct-third', 'acct-rich', 'acct-second'] + [f'a-big-{i:02d}' for i in range(12)]
+          + ['acct-never'] + [f'b-small-{i:02d}' for i in range(9)])
+    check('no band short: nobody flagged size_band_short', _size_flags(stage), {})
+    over = {s.id: s.detail for s in stage._stopped if s.reason == 'accounts:over_batch'}
+    check('over_batch: 8 + 11, detail the size',
+          (len(over), over['a-big-12'], over['b-small-09']),
+          (19, 'employee_range 51-250', 'employee_range 11-50'))
+    check('size_split report', size_split(picked, size_targets(25)),
+          {'targets': {'51-250': 12, '11-50': 13}, 'picked': {'11-50': 13, '51-250': 12},
+           'short': []})
+    check('size_targets: even, all 51-250, all 11-50',
+          (size_targets(24), size_targets(25, 100), size_targets(25, 0)),
+          ({'51-250': 12, '11-50': 12}, {'51-250': 25, '11-50': 0}, {'51-250': 0, '11-50': 25}))
+
+
+def test_pick_accounts_short_band_fills_from_other() -> None:
+    """A band with too few eligible accounts: the other band fills its
+    slots, best-ranked first, and every fill-in is flagged."""
+    stage = _ledger('t').stage('accounts')
+    picked, _ = pick_accounts(None, 25, today=TODAY, stage=stage, rows=live_rows(),
+                              universe=_grouped(_sized('a-big', '51-250', 5)
+                                                + _sized('b-small', '11-50', 30), [], []))
+    stage.balance()
+    check('51-250 short: 5 + 20', [p.record_id for p in picked],
+          [f'a-big-{i:02d}' for i in range(5)] + [f'b-small-{i:02d}' for i in range(20)])
+    check('the 7 fill-ins are flagged, naming the short band', _size_flags(stage),
+          {f'b-small-{i:02d}': '51-250 short (5 of 12); filled from 11-50' for i in range(13, 20)})
+    check('size_split says 51-250 is short', size_split(picked, size_targets(25)),
+          {'targets': {'51-250': 12, '11-50': 13}, 'picked': {'51-250': 5, '11-50': 20},
+           'short': ['51-250']})
+
+    stage = _ledger('t').stage('accounts')
+    picked, _ = pick_accounts(None, 25, today=TODAY, stage=stage, rows=live_rows(),
+                              universe=_grouped(_sized('a-big', '51-250', 30)
+                                                + _sized('b-small', '11-50', 3), [], []))
+    stage.balance()
+    check('11-50 short: 22 + 3', [p.employee_range for p in picked].count('51-250'), 22)
+    check('... 10 fill-ins flagged', _size_flags(stage),
+          {f'a-big-{i:02d}': '11-50 short (3 of 13); filled from 51-250' for i in range(12, 22)})
+
+    stage = _ledger('t').stage('accounts')
+    picked, _ = pick_accounts(None, 25, today=TODAY, stage=stage, rows=live_rows(),
+                              universe=_grouped(_sized('a-big', '51-250', 2)
+                                                + _sized('b-small', '11-50', 4), [], []))
+    stage.balance()
+    check('both short: everything picked, nobody to fill from',
+          (len(picked), _size_flags(stage),
+           size_split(picked, size_targets(25))['short']), (6, {}, ['51-250', '11-50']))
+
+
+def test_pick_cohort_has_no_size_split() -> None:
+    """`--cohort` keeps its exact list: a cohort of 20 51-250 accounts is
+    picked whole, in file order, with no size flag."""
+    companies = _sized('a-big', '51-250', 20)
+    cohort_ids = [Attio.record_id(c) for c in reversed(companies)]
+    stage = _ledger('t').stage('accounts')
+    picked, _ = pick_cohort(None, cohort_ids, today=TODAY, stage=stage,
+                            universe=_grouped(companies, [], []), rows=live_rows())
+    stage.balance()
+    check('every cohort account, in file order', [p.record_id for p in picked], cohort_ids)
+    check('no size flag on a cohort', _size_flags(stage), {})
+    check('size_split with no targets is never short', size_split(picked, None),
+          {'targets': None, 'picked': {'51-250': 20}, 'short': []})
 
 
 # ------------------------------------------------------------------ cohort
@@ -1363,6 +1459,9 @@ TESTS = [
     test_refill_lists_only_never_searched,
     test_pick_accounts_routable_row_counts_planning_not_archived,
     test_pick_accounts_over_batch,
+    test_pick_accounts_size_split_12_13,
+    test_pick_accounts_short_band_fills_from_other,
+    test_pick_cohort_has_no_size_split,
     test_read_cohort_parses_first_column_in_file_order,
     test_pick_cohort_arrives_only_the_cohort_ids,
     test_pick_cohort_never_reorders,

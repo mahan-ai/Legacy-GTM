@@ -136,6 +136,10 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     for proofs; it is dry-run only and raises before any read when combined
     with `apply`.
 
+    Node 2 splits the batch by size (Luka, 2026-10-08): the Rules tab's
+    `51-250 share of each batch` (default 50%) from 51-250, the rest from
+    11-50; the plan doc and report carry `size_split`.
+
     `cohort_path` (Luka, 2026-09-15): node 2 takes exactly the cohort
     file's company record ids, in file order (`accounts_mod.pick_cohort`),
     and `accounts_requested` becomes the cohort's own size; `cohort_path`
@@ -191,6 +195,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     # named in the report.
     rules, rules_note = sheet_mod.read_rules(sheet)
     max_per_level, mpl_source = sheet_mod.max_per_level(rules)
+    share_51_250, share_source = sheet_mod.share_51_250(rules)
 
     # Read once, up front, regardless of demand — the cohort's own ids are
     # part of this run's evidence even on a short-circuit.
@@ -202,6 +207,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     what_if_rows: list[dict] = []
     picked: list[models.AccountPick] = []
     refill_candidates: list[dict] = []
+    size_split = None   # accounts picked per size band; None when node 2 never ran
     picks: list[models.PersonPick] = []
     result = None
     persona_module = ''
@@ -241,11 +247,18 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
             picked, refill_candidates = accounts_mod.pick_cohort(
                 attio, cohort_ids, today=today, stage=accounts_stage, rows=rows,
                 persona_fn=persona_fn)
+            size_split = accounts_mod.size_split(picked, None)
         else:
-            say(f'node 2/3: picking up to {accounts} accounts')
+            say(f'node 2/3: picking up to {accounts} accounts, {share_51_250}% 51-250 '
+                f'({share_source})')
             picked, refill_candidates = accounts_mod.pick_accounts(
                 attio, accounts, today=today, stage=accounts_stage, rows=rows,
-                persona_fn=persona_fn)
+                persona_fn=persona_fn, share_51_250=share_51_250)
+            size_split = accounts_mod.size_split(
+                picked, accounts_mod.size_targets(accounts, share_51_250))
+            size_split.update(share_51_250=share_51_250, share_source=share_source)
+        say(f"node 2/3: picked by size {size_split['picked']}, targets "
+            f"{size_split['targets']}, short {size_split['short']}")
 
         # ------------------------------------------------------------ node 4
         say(f'node 4: fill + allocate over {len(picked)} account(s)')
@@ -359,6 +372,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'what_if_rows': what_if_rows,
         'max_per_level': max_per_level,
         'max_per_level_source': mpl_source,
+        'size_split': size_split,
         'daily_totals': daily_totals,
         'allocation': allocation,
         'demand': demand_entries,
@@ -400,6 +414,9 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'cohort_path': cohort_path,
         'cohort_ids': list(cohort_ids) if cohort_ids is not None else [],
         'accounts_picked': len(picked),
+        # Luka, 2026-10-08: half 51-250, half 11-50. `short` names a band
+        # with too few eligible accounts (the other band's spares filled in).
+        'size_split': size_split,
         'refill_candidates': len(refill_candidates),
         'find_accounts': len(refill_candidates),
         'reverify_candidates': len(reverify),

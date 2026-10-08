@@ -122,6 +122,15 @@ LOOKUP_RETRY_DAYS = 30     # 15-process-upgrade-build.md C6: a failed lookup ins
 DEFAULT_MAX_PER_LEVEL = 1  # 15-process-upgrade-build.md rules: the Rules tab default
 RULE_MAX_PER_LEVEL = 'Max people per level per account'  # 15-process-upgrade-build.md C5: the Rules tab key
 
+# The batch pool's two size bands (`accounts.load_universe`). Luka,
+# 2026-10-08: every batch is an equal split, "i cant burn through 51-250 in
+# the next few weeks only. need the 11-50 to test copy on". The Rules tab
+# key holds the 51-250 percent; 11-50 gets the rest (`accounts.size_targets`).
+BAND_51_250 = '51-250'
+BAND_11_50 = '11-50'
+DEFAULT_SHARE_51_250 = 50
+RULE_SHARE_51_250 = '51-250 share of each batch'
+
 # (level, role_type) -> persona, the fallback when `tools.finder.persona`
 # cannot label a title (15-process-upgrade-build.md C6). L4 is any role.
 _LEVEL_ROLE_PERSONA = {

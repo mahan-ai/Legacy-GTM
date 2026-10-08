@@ -6,7 +6,8 @@ Node 2 turns "today's demand" into a concrete list of accounts to work: only
 **Available** accounts (`tools/ingest/account_state.py` is the state
 machine, shared with `screen.py` — see that module's docstring for why
 recency, never `outcome`, decides "in sequence"), accounts with banked,
-not-yet-contacted target people first, capped at the batch size. Banked
+not-yet-contacted target people first, capped at the batch size and split
+half 51-250, half 11-50 (Luka, 2026-10-08; `size_targets`). Banked
 people carry no email by design, so the bank counts as incoming emailable
 when the state is read (`_assess`). Node 3 rides along: a picked account
 nobody has searched yet (`companies.people_found_at` empty) is listed for
@@ -317,8 +318,59 @@ def _refill(pick: AccountPick, slices: list[str], stage, refill: list[dict]) -> 
     })
 
 
+def size_targets(n: int, share_51_250: int = models.DEFAULT_SHARE_51_250) -> dict[str, int]:
+    """`{band: target}` for an `n`-account batch (Luka, 2026-10-08: half
+    51-250, half 11-50). 51-250 gets `floor(n * share / 100)`, 11-50 the
+    rest, so the odd account of an odd batch always goes to 11-50: 25 is 12
+    + 13. One fixed rule, no state carried between batches; 11-50 takes it
+    because it is the band Luka is spending to test copy, 51-250 the one he
+    is conserving."""
+    big = n * share_51_250 // 100
+    return {models.BAND_51_250: big, models.BAND_11_50: n - big}
+
+
+def _split_by_size(survivors: list[tuple], n: int, share_51_250: int) -> dict[str, str]:
+    """`{record_id: flag detail}` of the accounts the batch takes. Survivors
+    come in rank order; each band takes its best-ranked accounts up to its
+    target, so size never outranks the bank (never size-first). A band
+    short of eligible accounts leaves slots, which go to the best-ranked
+    accounts left over, whatever their size; those carry a detail naming the
+    short band, the rest `''`."""
+    targets = size_targets(n, share_51_250)
+    taken = dict.fromkeys(targets, 0)
+    chosen: dict[str, str] = {}
+    left: list[tuple[str, str]] = []
+    for s in survivors:
+        rid, band = Attio.record_id(s[1]), Attio.value(s[1], 'employee_range') or ''
+        if band in targets and taken[band] < targets[band]:
+            taken[band] += 1
+            chosen[rid] = ''
+        else:
+            left.append((rid, band))
+    short = '; '.join(f'{b} short ({taken[b]} of {t})' for b, t in targets.items()
+                      if taken[b] < t)
+    for rid, band in left[:n - len(chosen)]:
+        chosen[rid] = f"{short}; filled from {band or 'blank employee_range'}"
+    return chosen
+
+
+def size_split(picked: list[AccountPick], targets: dict[str, int] | None) -> dict:
+    """The report's `size_split`: accounts picked per `employee_range`, each
+    band's target (`None` for a `--cohort` run, which keeps its own list),
+    and the bands that came up short. A band only picks fewer than its
+    target when it had fewer eligible accounts; the other band's spare
+    accounts took its slots (`accounts:size_band_short` on each)."""
+    counts: dict[str, int] = {}
+    for p in picked:
+        band = p.employee_range or 'blank'
+        counts[band] = counts.get(band, 0) + 1
+    short = [b for b, t in (targets or {}).items() if counts.get(b, 0) < t]
+    return {'targets': targets, 'picked': counts, 'short': short}
+
+
 def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
-                  rows: list[models.CampaignRow] | None = None, persona_fn=None
+                  rows: list[models.CampaignRow] | None = None, persona_fn=None,
+                  share_51_250: int = models.DEFAULT_SHARE_51_250
                   ) -> tuple[list[AccountPick], list[dict]]:
     """(picked, refill_candidates). Node 2 + node 3.
 
@@ -341,8 +393,15 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
     An account with banked people comes first, the more levels it can fill
     the better (one person per level per account is the unit); then accounts
     never searched, which the finder fills this cycle; then anything else.
-    Oldest last-touch only breaks ties. The first `n` pass; the rest stop
-    `accounts:over_batch`. Picked accounts never searched flag
+    Oldest last-touch only breaks ties.
+
+    The batch is split by size (Luka, 2026-10-08): `share_51_250` percent
+    of `n` from 51-250, the rest from 11-50 (`size_targets`: 25 = 12 + 13),
+    each band its best-ranked accounts. A band with too few eligible
+    accounts is filled from the other and those accounts flag
+    `accounts:size_band_short` (`_split_by_size`). The rest stop
+    `accounts:over_batch` (detail: the account's size), and the picked keep
+    rank order. Picked accounts never searched flag
     `accounts:refill_needed` and are listed in `refill_candidates`.
     """
     if universe is None:
@@ -367,15 +426,19 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
         survivors.append((key, company, people, enrollments, view, cands, never_searched))
 
     survivors.sort(key=lambda s: s[0])
+    chosen = _split_by_size(survivors, n, share_51_250)
 
     picked: list[AccountPick] = []
     refill_candidates: list[dict] = []
-    for index, (_key, company, people, enrollments, view, cands, never_searched) in enumerate(survivors):
+    for _key, company, people, enrollments, view, cands, never_searched in survivors:
         rid = Attio.record_id(company)
-        if index >= n:
-            stage.stop(rid, 'accounts:over_batch')
+        if rid not in chosen:
+            stage.stop(rid, 'accounts:over_batch',
+                       f"employee_range {Attio.value(company, 'employee_range') or 'blank'}")
             continue
         stage.pass_on(rid)
+        if chosen[rid]:
+            stage.flag(rid, 'accounts:size_band_short', chosen[rid])
         pick, slices = _account_pick(company, people, enrollments, view, cands)
         picked.append(pick)
         if never_searched:
@@ -393,7 +456,9 @@ def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=No
 
     An id with no company record stops `accounts:cohort_unavailable`; every
     other id goes through the same `_assess` + `_gate` as `pick_accounts`.
-    Survivors keep cohort file order, never re-ranked, and there is no
+    Survivors keep cohort file order, never re-ranked, never split by size
+    (the cohort is the exact list; the daily loop's cohort is p1's split
+    `pick_accounts` output), and there is no
     `accounts:over_batch` (the CLI refuses a cohort over `BATCH_CAP`). Node 3
     is the same: a picked account never searched is flagged and listed.
     """

@@ -180,7 +180,10 @@ REASONS = {
 FLAGS = {
     'demand': frozenset({'demand:capped_by_supply'}),
     # The picked account was never searched (`people_found_at` empty, C3).
-    'accounts': frozenset({'accounts:refill_needed'}),
+    # `accounts:size_band_short` (Luka, 2026-10-08: each batch is half
+    # 51-250, half 11-50): a band had fewer eligible accounts than its
+    # target, so this account took one of its slots; detail names the band.
+    'accounts': frozenset({'accounts:refill_needed', 'accounts:size_band_short'}),
     # `fill:not_in_queue` lives here, not under `accounts`, because
     # `accounts.flag_unqueued` is called with the person PICKS `fill.fill`
     # already arrived and passed (`run.py`'s `picks`, node 4's output) — the

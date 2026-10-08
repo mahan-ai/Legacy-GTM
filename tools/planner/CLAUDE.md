@@ -11,6 +11,25 @@ selects the id column by provider), just not in this sentence. Designed in
 (both written for Instantly and not yet updated for Smartlead); decisions in
 `context/process/decisions.md`.
 
+**2026-10-08, every batch is half 51-250, half 11-50** (Luka: "i cant burn
+through 51-250 in the next few weeks only. need the 11-50 to test copy
+on"). `pick_accounts` ranks exactly as before, then each size band takes
+its best-ranked accounts up to its target (`accounts.size_targets`): 51-250
+gets floor(n x share / 100), 11-50 the rest, so 25 = 12 + 13 (the odd one
+always to 11-50, the band being spent; no state carried between batches).
+The share is the Rules tab's `51-250 share of each batch` (0-100, `%`
+optional; default 50 while the row is missing, as it is today). A band
+with too few eligible accounts is filled from the other, best-ranked
+first, and each fill-in flags `accounts:size_band_short` (detail `51-250
+short (5 of 12); filled from 11-50`). The picked keep rank order, never
+size-first; `accounts:over_batch`'s detail is the account's size. The plan
+doc and run report carry `size_split` (`targets`, `picked` per size,
+`short`, `share_51_250`, `share_source`) and the CLI prints `accounts by
+size: ...`. `--cohort` keeps its exact list (`targets: null`), so in the
+daily loop the split happens at p1 (`--accounts 25`) and every
+cohort-pinned step after it inherits it; `batch_index`'s `account_sizes`
+already shows the split.
+
 **2026-10-05, research-driven allocation** (R2-R4 in
 `context/process/16-research-driven-allocation.md`, with the refinements
 both sessions agreed; decisions.md 2026-10-05 "Three listing categories" and
@@ -404,9 +423,10 @@ python3 -m tools.planner.batch_index --selftest               # fixtures only, n
 
 **Test modules** (all green as of 2026-10-05 after the WP-C fixes, run
 via `python3 -m tools.planner.test_planner`, no network):
-`test_sheet_writeback.py` 54, `test_allocate.py` 18, `test_chain.py` 21
+`test_sheet_writeback.py` 55, `test_allocate.py` 18, `test_chain.py` 21
 (the Fallback chain walk, facts reader, facts-needed, `person_vars`; added
-2026-10-05), `test_accounts_fill.py` 44, `test_route_run.py` 46,
+2026-10-05), `test_accounts_fill.py` 47, `test_route_run.py` 47 (counts as of
+2026-10-08, the size split),
 `test_loop.py` 20,
 plus 1 canonical-fixture check in `test_planner.py` itself (the umbrella
 runner, not a separate suite). 189 test functions total. `fixtures/allocation_oct_2026/` is the allocation fixture (the live
@@ -584,6 +604,7 @@ Gotchas that are not obvious:
 
 Flags (never affect `balance()`): `demand:capped_by_supply` (a lane's
 picks below its P) · `accounts:refill_needed` (picked, never searched) ·
+`accounts:size_band_short` (picked into a short size band's slot) ·
 `fill:catch_all_used` · `fill:not_in_queue` · `fill:slice_derived` ·
 `fill:persona_from_title` · `fill:persona_from_level` · `fill:needs_contact` ·
 `fill:fell_back` (the walk landed past the chain head; detail `head -> row`) ·

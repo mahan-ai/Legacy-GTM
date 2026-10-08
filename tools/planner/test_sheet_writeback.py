@@ -27,7 +27,7 @@ from .reasons import FILL_PRECEDENCE, FLAGS, PLANNER_STAGES, REASONS, ROUTE_PREC
 from .sheet import (
     CAMPAIGNS_RANGE, DEMAND_RANGE_FMT, RULES_RANGE, GsheetsCLI, FixtureSheet, SheetError,
     _parse_share, col_letter, day_columns, max_per_level, month_tab, read_campaigns,
-    read_daily_totals, read_demand, read_rules, write_executed,
+    read_daily_totals, read_demand, read_rules, share_51_250, write_executed,
 )
 from .writeback import apply_sweep_state, executed_by_lane, sweep_updates, went_ids
 
@@ -1468,6 +1468,19 @@ def test_read_rules_and_max_per_level() -> None:
     check("no row -> default", max_per_level(rules), (1, 'default: row missing'))
 
 
+def test_share_51_250() -> None:
+    """The Rules tab's `51-250 share of each batch` (Luka, 2026-10-08):
+    a whole percent 0-100, `%` optional, default 50."""
+    check("no row -> 50", share_51_250({}), (50, 'default: row missing'))
+    check("'60%' -> 60", share_51_250({'51-250 share of each batch': '60%'}), (60, 'rules_tab'))
+    check("'0' -> 0 (all 11-50)", share_51_250({' 51-250 Share of each batch ': ' 0 '}),
+          (0, 'rules_tab'))
+    for raw in ('', '101', 'half', '50.5'):
+        check(f"{raw!r} -> default 50 with its note",
+              share_51_250({'51-250 share of each batch': raw}),
+              (50, f'default: not a whole percent 0-100 ({raw!r})'))
+
+
 _OCT5 = date(2026, 10, 5)
 _OCT_RANGE = DEMAND_RANGE_FMT.format(tab='Oct 2026')
 
@@ -1576,7 +1589,7 @@ TESTS = (
     test_planner_package_exposes_writeback, test_planner_writeback_adapter_calls_nothing_live,
     test_writeback_sorted_mid_run_balances,
     test_parse_share, test_read_campaigns_share_column, test_read_campaigns_departments,
-    test_read_rules_and_max_per_level, test_read_daily_totals_live_oct_layout,
+    test_read_rules_and_max_per_level, test_share_51_250, test_read_daily_totals_live_oct_layout,
     test_read_daily_totals_fallbacks,
 )
 

@@ -1202,6 +1202,37 @@ def test_plan_rules_tab_missing_defaults():
     check('no Rules tab: plan doc agrees', plan_doc['max_per_level_source'], 'default: row missing')
 
 
+def test_plan_size_split_in_report():
+    """Luka, 2026-10-08: the plan doc and the run report carry `size_split`
+    (picked per size, each band's target, the short bands). The fixture's
+    three pickable accounts are all 11-50, so both bands are short; the
+    Rules tab's `51-250 share of each batch` moves the targets; a cohort run
+    has no targets and is never short."""
+    report, plan_doc, _contact, _refill = _run_alloc()
+    want = {'targets': {'51-250': 12, '11-50': 13}, 'picked': {'11-50': 3},
+            'short': ['51-250', '11-50'], 'share_51_250': 50,
+            'share_source': 'default: row missing'}
+    check('size_split: plan doc, default 50%', plan_doc['size_split'], want)
+    check('size_split: run report agrees', report['report']['size_split'], want)
+
+    ranges = _alloc_ranges()
+    ranges[sheet.RULES_RANGE].append(['51-250 share of each batch', '0%'])
+    report, plan_doc, _contact, _refill = _run_alloc(ranges=ranges)
+    _check_ledger_law(report, 'share-0')
+    check('size_split: Rules tab 0% -> all 11-50',
+          {k: plan_doc['size_split'][k] for k in ('targets', 'short', 'share_source')},
+          {'targets': {'51-250': 0, '11-50': 25}, 'short': ['11-50'], 'share_source': 'rules_tab'})
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, 'cohort.txt')
+        with open(path, 'w') as f:
+            f.write('acct-a1\ta1.example.com\tA1\nacct-a2\ta2.example.com\tA2\n')
+        report, plan_doc, _contact, _refill = _run_alloc(cohort_path=path)
+    _check_ledger_law(report, 'cohort-size')
+    check('size_split: a cohort keeps its list, no targets',
+          plan_doc['size_split'], {'targets': None, 'picked': {'11-50': 2}, 'short': []})
+
+
 def test_plan_total_row_blank_uses_lane_sum():
     """(g) The Total row's P blank: the Email total falls back to the lane
     rows (60 + 380), source 'lane_sum', named in the report."""

@@ -21,8 +21,9 @@ from datetime import date
 
 from . import models
 from .models import (
-    CampaignRow, DAILY_TOTAL_ROWS, DEFAULT_MAX_PER_LEVEL, DailyTotal, Demand,
-    IGNORED_SHEET_ROWS, RULE_MAX_PER_LEVEL, SHEET_CHANNEL_ROWS, SHEET_LANE_ROWS,
+    CampaignRow, DAILY_TOTAL_ROWS, DEFAULT_MAX_PER_LEVEL, DEFAULT_SHARE_51_250, DailyTotal,
+    Demand, IGNORED_SHEET_ROWS, RULE_MAX_PER_LEVEL, RULE_SHARE_51_250, SHEET_CHANNEL_ROWS,
+    SHEET_LANE_ROWS,
 )
 
 DEFAULT_SHEET_ID = '1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90'
@@ -364,6 +365,20 @@ def max_per_level(rules: dict[str, str]) -> tuple[int, str]:
     n = _parse_int(raw)
     if n is None or n <= 0:
         return DEFAULT_MAX_PER_LEVEL, f'default: not a positive integer ({raw!r})'
+    return n, 'rules_tab'
+
+
+def share_51_250(rules: dict[str, str]) -> tuple[int, str]:
+    """`(percent, source)` for `51-250 share of each batch`: the Rules tab's
+    whole number 0-100 (`50` or `50%`), else `DEFAULT_SHARE_51_250` with the
+    reason in `source`, matched like `max_per_level`."""
+    want = _norm_header(RULE_SHARE_51_250)
+    raw = next((v for k, v in rules.items() if _norm_header(k) == want), None)
+    if raw is None:
+        return DEFAULT_SHARE_51_250, 'default: row missing'
+    n = _parse_int(raw.strip().rstrip('%'))
+    if n is None or not 0 <= n <= 100:
+        return DEFAULT_SHARE_51_250, f'default: not a whole percent 0-100 ({raw!r})'
     return n, 'rules_tab'
 
 
