@@ -207,14 +207,16 @@ class FixtureApify:
 
 
 def _fixture_vendor_transport(url: str, headers: dict, body: dict) -> Response:
-    """Every finder rung misses, for free — `{}` parses as "no email" to all
-    three adapters (`Findymail._parse` reads `body.get('contact')`,
-    `Anymailfinder._parse` reads `body.get('email')`, and `Prospeo._parse`'s
-    empty `matched`/`not_matched` falls through to its own "nobody named,
-    still give every row a verdict" loop) and is never mistaken for a
-    refusal (`_is_refusal` needs a 4xx status or a credit/quota word, and an
-    empty dict has neither).
+    """Every finder rung misses, for free, the way each vendor says it:
+    Prospeo names every record in `not_matched` (a record it leaves out is
+    an error, never a miss), and `{}` reads as "no email" to Findymail
+    (`body.get('contact')`) and Anymailfinder (`body.get('email')`). A 200
+    with no error in it is never a refusal or an error (`finders.classify`).
     """
+    if 'prospeo.io' in url:
+        body = {'error': False, 'matched': [],
+                'not_matched': [r.get('identifier') for r in body.get('data') or []]}
+        return Response(status=200, body=body, text='')
     return Response(status=200, body={}, text='{}')
 
 

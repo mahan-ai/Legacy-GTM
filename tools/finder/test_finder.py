@@ -255,7 +255,7 @@ def test_findsink_roundtrip() -> None:
         path = os.path.join(d, 'finds.jsonl')
         sink = FindSink(path)
         f1 = Find(person_id='person:acme.com:u1', vendor='findymail', verdict='found',
-                  email='jane@acme.com', credits=1)
+                  email='jane@acme.com', credits=1, http_status=200)
         f2 = Find(person_id='person:acme.com:u2', vendor='prospeo', verdict='not_found')
         sink.append(f1)
         sink.append(f2)
@@ -266,10 +266,12 @@ def test_findsink_roundtrip() -> None:
         check("two lines written", len(lines), 2)
         check("first find round-trips", lines[0],
               {'person_id': 'person:acme.com:u1', 'vendor': 'findymail', 'verdict': 'found',
-               'email': 'jane@acme.com', 'detail': '', 'credits': 1, 'off_domain': False})
+               'email': 'jane@acme.com', 'detail': '', 'credits': 1, 'off_domain': False,
+               'http_status': 200})
         check("second find round-trips", lines[1],
               {'person_id': 'person:acme.com:u2', 'vendor': 'prospeo', 'verdict': 'not_found',
-               'email': None, 'detail': '', 'credits': 0, 'off_domain': False})
+               'email': None, 'detail': '', 'credits': 0, 'off_domain': False,
+               'http_status': None})
 
 
 # --------------------------------------------------------------- vocabulary shape

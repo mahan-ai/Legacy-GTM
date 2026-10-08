@@ -302,7 +302,9 @@ EXPECTED_STOPS = {
               'li:alpha-pm.com:ACwAAFX0041': 'label:no_name'},
     'merge': {'web:alpha-pm.com:ann-able': 'merge:duplicate',
               'web:alpha-pm.com:thomas-team': 'merge:duplicate'},     # = Tom Team
-    'result': {},   # gamma's L pull failed, its other sources answered: kept (I6)
+    # gamma's L pull failed: its other sources' people are kept, but a source
+    # that could not run means the account is not marked searched (2026-10-08)
+    'result': {'acct:gamma-rentals.com': 'result:source_failed'},
 }
 
 EXPECTED_FLAGS = {
@@ -319,7 +321,6 @@ EXPECTED_FLAGS = {
     ('label', 'li:alpha-pm.com:ACwAAFX0040', 'label:company_mismatch'),
     ('merge', 'li:alpha-pm.com:ACwAAFX0012', 'merge:name_variant'),     # Thomas / Tom Team
     ('merge', 'li:alpha-pm.com:ACwAAFX0002', 'merge:linkedin_from_bank'),  # Carl Cash
-    ('result', 'acct:gamma-rentals.com', 'result:some_sources_failed'),   # L pull failed
 }
 
 # (full_name, company_domain) -> (persona, target_level, role_type, found_via, job_title)
@@ -373,9 +374,11 @@ def test_fixture_batch() -> None:
         acct = _stage(report, 'account')
         check('accounts file: 6 distinct lines arrive, the repeated alpha once',
               (acct['arrived'], acct['passed']), (6, 4))
-        check('passes: account 4, label 20, merge 18, result 4',
+        check('passes: account 4, label 20, merge 18, result 3',
               [_stage(report, n)['passed'] for n in ('account', 'label', 'merge', 'result')],
-              [4, 20, 18, 4])
+              [4, 20, 18, 3])
+        check('no account carries the retired some_sources_failed flag',
+              _stage(report, 'result')['flags'], [])
 
         extra = report['report']
         header, rows = _rows(extra['people_csv'])
@@ -422,18 +425,21 @@ def test_fixture_batch() -> None:
               [('Alpha Property Management', 'keep', 'https://www.linkedin.com/company/alpha-pm',
                 'keep'),
                ('Beta Homes', 'keep', '', 'none'),
-               ('Gamma Rentals', 'keep', 'https://www.linkedin.com/company/gamma-rentals', 'keep'),
                ('Delta Realty', 'keep', 'https://www.linkedin.com/company/delta-realty', 'keep')])
-        check('accounts CSV: searched accounts, zero included, gamma kept despite its failed pull',
+        check('accounts CSV: searched accounts, zero included, gamma left out (its L pull failed)',
               [(r['company_domain'], r['people_found']) for r in accts],
-              [('alpha-pm.com', '15'), ('beta-homes.com', '1'), ('gamma-rentals.com', '2'),
-               ('delta-realty.com', '0')])
-        check("record id is Attio's on a mismatch", accts[3]['record_id'], DELTA_ID)
-        check('no account left unsearched', extra['incomplete_accounts'], [])
-        check('partial accounts named with the failed source', extra['partial_accounts'],
-              [{'domain': 'gamma-rentals.com', 'detail': 'linkedin:L actor_failed'}])
-        check('result flag detail names the failed source',
-              [f['detail'] for f in _stage(report, 'result')['flags']], ['linkedin:L actor_failed'])
+              [('alpha-pm.com', '15'), ('beta-homes.com', '1'), ('delta-realty.com', '0')])
+        check("record id is Attio's on a mismatch", accts[2]['record_id'], DELTA_ID)
+        check('gamma is not marked searched: named with the failed source and its banked people',
+              extra['incomplete_accounts'],
+              [{'domain': 'gamma-rentals.com', 'detail': 'linkedin:L actor_failed',
+                'people_found': 2}])
+        check('no complete account has unanswered label rows', extra['partial_accounts'], [])
+        check('result stop detail names the failed source',
+              [s['detail'] for s in _stage(report, 'result')['stopped']], ['linkedin:L actor_failed'])
+        check('no budget skip in the fixture batch', extra['budget_skipped'],
+              {'cap_usd': load_config()['usd_per_run'], 'pulls': 0, 'by_pull': {}, 'website': 0,
+               'label_rows': 0, 'accounts': []})
 
         calls = clients['apify'].calls
         check('only the persona actor is called', {a for a, _ in calls}, {_ACTOR})
@@ -549,17 +555,16 @@ def test_no_model_path() -> None:
               label_stops.get('li:alpha-pm.com:ACwAAFX0036'), 'label:unchecked')
         check('no website people', report['report']['found_via_counts'].get('website'), None)
         _, accts = _rows(report['report']['accounts_csv'])
-        check('the website step failing keeps every account whose pulls answered',
-              [r['company_domain'] for r in accts],
-              ['alpha-pm.com', 'gamma-rentals.com', 'delta-realty.com'])
-        check('beta (no LinkedIn page, website unreadable) is the only unsearched account',
-              report['report']['incomplete_accounts'],
-              [{'domain': 'beta-homes.com', 'detail': 'website:model_unavailable'}])
-        check('every kept account is flagged with the unreadable website',
-              sorted(f['id'] for f in _stage(report, 'result')['flags']
-                     if f['reason'] == 'result:some_sources_failed'
-                     and 'website:model_unavailable' in f['detail']),
-              ['acct:alpha-pm.com', 'acct:delta-realty.com', 'acct:gamma-rentals.com'])
+        check('--no-model: team pages unread, so no account is marked searched', accts, [])
+        _, people = _rows(report['report']['people_csv'])
+        check('--no-model: the LinkedIn people are still in the people CSV',
+              {r['company_domain'] for r in people}, {'alpha-pm.com'})
+        check('--no-model: every account stops source_failed naming the unread website',
+              {s['id']: ('website:model_unavailable' in s['detail'], s['reason'])
+               for s in _stage(report, 'result')['stopped']},
+              {f'acct:{d}': (True, 'result:source_failed')
+               for d in ('alpha-pm.com', 'beta-homes.com', 'gamma-rentals.com',
+                         'delta-realty.com')})
 
 
 def test_source_failures() -> None:
@@ -571,27 +576,26 @@ def test_source_failures() -> None:
         check('tiny cap refuses later pulls', bool(refused), True)
         _, accts = _rows(report['report']['accounts_csv'])
         marked = {r['company_domain'] for r in accts}
-        nothing_answered = {a['domain'] for a in report['report']['incomplete_accounts']}
-        check('an account where nothing answered is never marked searched',
-              nothing_answered & marked, set())
-        flagged = {f['id'].split(':', 1)[1] for f in _stage(report, 'result')['flags']
-                   if f['reason'] == 'result:some_sources_failed'
-                   and 'budget_exceeded' in f['detail']}
-        check('a budget-refused account is either flagged and kept, or left unsearched',
-              refused - flagged - nothing_answered, set())
-        check('a flagged account is marked searched', flagged - marked, set())
+        unsearched = {a['domain'] for a in report['report']['incomplete_accounts']}
+        check('a budget-refused account is never marked searched', refused & marked, set())
+        check('every budget-refused account is listed unsearched', refused - unsearched, set())
+        check('the report names them under budget_skipped',
+              set(report['report']['budget_skipped']['accounts']), refused)
 
         clients = _fixture_clients(model=FixtureModel(fail=True))
         code, report, _ = _batch(tmp, label='fail', clients=clients)
         check('failing model: website model_error',
               _stops(report, 'website').get('site:alpha-pm.com'), 'website:model_error')
-        check('failing model: alpha kept, flagged with the website failure',
-              [f['detail'] for f in _stage(report, 'result')['flags']
-               if f['id'] == 'acct:alpha-pm.com' and f['reason'] == 'result:some_sources_failed'],
-              ['website:model_error'])
-        check('failing model: alpha still marked searched',
+        check('failing model: alpha stops source_failed naming the website failure',
+              [(s['reason'], s['detail']) for s in _stage(report, 'result')['stopped']
+               if s['id'] == 'acct:alpha-pm.com'],
+              [('result:source_failed', 'website:model_error')])
+        check('failing model: alpha is not marked searched',
               'alpha-pm.com' in {r['company_domain']
-                                 for r in _rows(report['report']['accounts_csv'])[1]}, True)
+                                 for r in _rows(report['report']['accounts_csv'])[1]}, False)
+        check('failing model: the people its pulls found are still in the people CSV',
+              'alpha-pm.com' in {r['company_domain']
+                                 for r in _rows(report['report']['people_csv'])[1]}, True)
 
         clients = _fixture_clients(exa_key=None)
         code, report, _ = _batch(tmp, label='noexa', clients=clients)
@@ -600,12 +604,12 @@ def test_source_failures() -> None:
               (site.get('site:gamma-rentals.com'), site.get('site:delta-realty.com')),
               ('website:exa_failed', 'website:exa_failed'))
         _, accts = _rows(report['report']['accounts_csv'])
-        check('exa_failed alone keeps an account whose pulls answered',
-              [r['company_domain'] for r in accts],
-              ['alpha-pm.com', 'beta-homes.com', 'gamma-rentals.com', 'delta-realty.com'])
-        check('exa_failed is flagged on delta',
-              ('acct:delta-realty.com', 'result:some_sources_failed') in _flags(report, 'result'),
-              True)
+        check('exa_failed: the accounts whose site search could not run are not marked searched',
+              [r['company_domain'] for r in accts], ['alpha-pm.com', 'beta-homes.com'])
+        check('exa_failed: delta stops source_failed naming it',
+              _stops(report, 'result').get('acct:delta-realty.com'), 'result:source_failed')
+        check('exa_failed: not a budget skip, so no budget warning data',
+              report['report']['budget_skipped']['accounts'], [])
 
         clients = _fixture_clients(model=FixtureModel(available=False))
         fetched: list[str] = []
@@ -921,11 +925,12 @@ def _model_spec() -> dict:
     return find_fixtures._load(_FIX, 'model.json', {})
 
 
-def test_one_source_failing_keeps_the_account() -> None:
-    """I6 regression: alpha's team-page model errors and its L pull raises.
-    Alpha keeps every person its E/O/X pulls found, stays in the accounts CSV
-    (so people_found_at is stamped) and the result flag names both failed
-    sources. Before the fix the whole account was dropped from the CSV."""
+def test_one_source_failing_keeps_the_people() -> None:
+    """Alpha's team-page model errors and its L pull raises. Alpha keeps
+    every person its E/O/X pulls found (the people CSV, so they are banked),
+    but it is NOT marked searched: it stops result:source_failed naming both
+    failed sources and stays out of the accounts CSV, so the planner sends
+    it back to find (2026-10-08; I6 had stamped it searched for good)."""
     spec = _model_spec()
     clients = _fixture_clients(model=_ExtractFailsFor({'alpha-pm.com'}, extract=spec['extract'],
                                                       labels=spec['labels']))
@@ -940,35 +945,35 @@ def test_one_source_failing_keeps_the_account() -> None:
         check('alpha website stops model_error',
               _stops(report, 'website').get('site:alpha-pm.com'), 'website:model_error')
         _, accts = _rows(report['report']['accounts_csv'])
-        check('alpha stays in the accounts CSV', [r['company_domain'] for r in accts],
-              ['alpha-pm.com', 'beta-homes.com', 'gamma-rentals.com', 'delta-realty.com'])
+        check('alpha (and gamma, its L pull failed) out of the accounts CSV',
+              [r['company_domain'] for r in accts], ['beta-homes.com', 'delta-realty.com'])
         _, people = _rows(report['report']['people_csv'])
         alpha = {r['full_name'] for r in people if r['company_domain'] == 'alpha-pm.com'}
         check("alpha keeps its E/O/X people (Ann Able, Carl Cash, Val Ops, Olive Own)",
               {'Ann Able', 'Carl Cash', 'Val Ops', 'Olive Own'} - alpha, set())
         check("the failed L pull's people are absent (Cora Consult, Lee Lead)",
               {'Cora Consult', 'Lee Lead'} & alpha, set())
-        check('alpha people_found counts them',
-              next(r['people_found'] for r in accts if r['company_domain'] == 'alpha-pm.com'),
-              str(len(alpha)))
+        check('the unsearched entry counts the people alpha still banks',
+              next(a['people_found'] for a in report['report']['incomplete_accounts']
+                   if a['domain'] == 'alpha-pm.com'), len(alpha))
         check('alpha has no website people', any(r['company_domain'] == 'alpha-pm.com'
                                                  and r['found_via'] == 'website' for r in people),
               False)
-        check('the failed sources are flagged on alpha',
-              [f['detail'] for f in _stage(report, 'result')['flags']
-               if f['id'] == 'acct:alpha-pm.com' and f['reason'] == 'result:some_sources_failed'],
+        check('alpha stops naming both failed sources',
+              [s['detail'] for s in _stage(report, 'result')['stopped']
+               if s['id'] == 'acct:alpha-pm.com'],
               ['linkedin:L actor_failed; website:model_error'])
-        check('partial accounts list alpha and gamma',
-              [a['domain'] for a in report['report']['partial_accounts']],
-              ['alpha-pm.com', 'gamma-rentals.com'])
-        check('nothing stops at result', _stops(report, 'result'), {})
+        check('alpha and gamma stop at result, the rest pass', _stops(report, 'result'),
+              {'acct:alpha-pm.com': 'result:source_failed',
+               'acct:gamma-rentals.com': 'result:source_failed'})
 
 
 def test_every_source_failing_drops_the_account() -> None:
-    """I6: delta's four pulls raise and its website has no usual page and no
-    Exa key, so no source answered: delta alone stops result:source_failed
-    and stays out of the accounts CSV (searched again later). Gamma (L pull
-    failed, website exa_failed, E/O/X answered empty) is kept."""
+    """Delta's four pulls raise and its website has no usual page and no Exa
+    key, so no source answered: delta stops result:source_failed and stays
+    out of the accounts CSV (searched again later). So does gamma (L pull
+    failed, website exa_failed, E/O/X answered empty): one source that could
+    not run is enough."""
     clients = _fixture_clients(exa_key=None)
     delta = 'https://www.linkedin.com/company/delta-realty'
     clients['apify'] = _RaisingApify(clients['apify'], {(delta, k) for k in PULL_KEYS})
@@ -976,16 +981,19 @@ def test_every_source_failing_drops_the_account() -> None:
         code, report, _ = _batch(tmp, label='allfail', clients=clients)
         check('every source failing: exit 0', code, 0)
         check('every source failing: balanced', report.get('balanced'), True)
-        check('only delta stops at result', _stops(report, 'result'),
-              {'acct:delta-realty.com': 'result:source_failed'})
+        check('gamma and delta stop at result', _stops(report, 'result'),
+              {'acct:gamma-rentals.com': 'result:source_failed',
+               'acct:delta-realty.com': 'result:source_failed'})
         check('delta detail names every failed source',
-              report['report']['incomplete_accounts'],
+              [a for a in report['report']['incomplete_accounts']
+               if a['domain'] == 'delta-realty.com'],
               [{'domain': 'delta-realty.com',
                 'detail': '; '.join([f'linkedin:{k} actor_failed' for k in PULL_KEYS]
-                                    + ['website:exa_failed'])}])
+                                    + ['website:exa_failed']),
+                'people_found': 0}])
         _, accts = _rows(report['report']['accounts_csv'])
-        check('delta out of the accounts CSV, the rest in', [r['company_domain'] for r in accts],
-              ['alpha-pm.com', 'beta-homes.com', 'gamma-rentals.com'])
+        check('gamma and delta out of the accounts CSV, the rest in',
+              [r['company_domain'] for r in accts], ['alpha-pm.com', 'beta-homes.com'])
 
     clients = _fixture_clients(apify=None, model=FixtureModel(available=False))
     with tempfile.TemporaryDirectory() as tmp:
@@ -999,13 +1007,92 @@ def test_every_source_failing_drops_the_account() -> None:
               len(report['report']['incomplete_accounts']), 4)
 
 
+def test_budget_stop_is_not_searched() -> None:
+    """The 2026-10-07/08 loop batches: `--cap-usd 0.10` per account affords
+    the E and L pulls ($0.088 priced) but not O or X. The people E, L and
+    the team page found are kept (people CSV, banked), the account is NOT
+    marked searched (out of the accounts CSV, so the ingest stamp never
+    writes people_found_at and the planner sends it back to find), and find
+    prints one loud WARNING naming the skipped pulls."""
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report, err = _batch(tmp, label='cap10', accounts_file=None,
+                                   account_domain='alpha-pm.com', cap_usd=0.10,
+                                   clients=_fixture_clients())
+        check('cap 0.10: exit 0', code, 0)
+        check('cap 0.10: balanced', report.get('balanced'), True)
+        li = _stops(report, 'linkedin')
+        check('cap 0.10: E and L run, O and X refused by the budget',
+              {k: li.get(f'pull:alpha-pm.com:{k}') for k in PULL_KEYS},
+              {'E': None, 'L': None, 'O': 'linkedin:budget_exceeded',
+               'X': 'linkedin:budget_exceeded'})
+        check('cap 0.10: alpha stops result:source_failed naming both pulls',
+              [(s['id'], s['reason'], s['detail']) for s in _stage(report, 'result')['stopped']],
+              [('acct:alpha-pm.com', 'result:source_failed',
+                'linkedin:O budget_exceeded; linkedin:X budget_exceeded')])
+        header, accts = _rows(report['report']['accounts_csv'])
+        check('cap 0.10: the accounts CSV is written, header only (nothing to stamp)',
+              (tuple(header), accts), (find_mod.ACCOUNTS_CSV_COLUMNS, []))
+        _, people = _rows(report['report']['people_csv'])
+        names = {r['full_name'] for r in people}
+        check('cap 0.10: E, L and team-page people still in the people CSV (banked)',
+              {'Ann Able', 'Lee Lead', 'Wendy Web'} - names, set())
+        check('cap 0.10: the unsearched entry counts them',
+              report['report']['incomplete_accounts'],
+              [{'domain': 'alpha-pm.com',
+                'detail': 'linkedin:O budget_exceeded; linkedin:X budget_exceeded',
+                'people_found': len(people)}])
+        check('cap 0.10: budget_skipped in the report', report['report']['budget_skipped'],
+              {'cap_usd': 0.1, 'pulls': 2, 'by_pull': {'O': 1, 'X': 1}, 'website': 0,
+               'label_rows': 0, 'accounts': ['alpha-pm.com']})
+        warnings = [line for line in err.splitlines() if line.startswith('[find] WARNING')]
+        check('cap 0.10: one WARNING line', len(warnings), 1)
+        line = warnings[0] if warnings else ''
+        check('cap 0.10: the warning names the cap, the pulls and the account count',
+              ('$0.10 budget cap' in line, '2 LinkedIn pull(s) (O 1, X 1)' in line,
+               '1 account(s) are NOT marked searched' in line, '$0.144 an account' in line),
+              (True, True, True, True))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _code, _report, err = _batch(tmp, label='nocap', accounts_file=None,
+                                     account_domain='alpha-pm.com', clients=_fixture_clients())
+        check('no budget stop: no WARNING line', '[find] WARNING' in err, False)
+
+
+def test_answers_of_nobody_still_count_as_searched() -> None:
+    """`linkedin:empty` and `website:no_people` are answers: the source ran
+    and the firm has nobody there. Beta (no company LinkedIn page; the
+    model reads its team page and names nobody) and delta (four empty
+    pulls, no team page) are marked searched with 0 people."""
+    spec = _model_spec()
+    extract = {d: rows for d, rows in spec['extract'].items() if d != 'beta-homes.com'}
+    clients = _fixture_clients(model=FixtureModel(extract=extract, labels=spec['labels']))
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report, _ = _batch(tmp, label='nobody', clients=clients)
+        check('nobody: exit 0', code, 0)
+        site = _stops(report, 'website')
+        check('beta website: no_people; delta: no_team_page',
+              (site.get('site:beta-homes.com'), site.get('site:delta-realty.com')),
+              ('website:no_people', 'website:no_team_page'))
+        check('delta pulls: all four empty',
+              {_stops(report, 'linkedin').get(f'pull:delta-realty.com:{k}') for k in PULL_KEYS},
+              {'linkedin:empty'})
+        _, accts = _rows(report['report']['accounts_csv'])
+        found = {r['company_domain']: r['people_found'] for r in accts}
+        check('beta and delta marked searched with 0 people',
+              (found.get('beta-homes.com'), found.get('delta-realty.com')), ('0', '0'))
+        check('neither stops at result',
+              {'acct:beta-homes.com', 'acct:delta-realty.com'} & set(_stops(report, 'result')),
+              set())
+
+
 TESTS = (
     test_read_accounts_file, test_load_for_find, test_merge_people, test_fixture_batch,
     test_cli_and_guards, test_no_model_path, test_source_failures, test_no_email_modules,
     test_main_dispatch, test_duplicate_profile_is_one_record, test_merge_name_variants,
     test_merge_bank_links, test_bank_read_failure_stops_before_spend,
-    test_unanswered_label_flags_account, test_one_source_failing_keeps_the_account,
-    test_every_source_failing_drops_the_account,
+    test_unanswered_label_flags_account, test_one_source_failing_keeps_the_people,
+    test_every_source_failing_drops_the_account, test_budget_stop_is_not_searched,
+    test_answers_of_nobody_still_count_as_searched,
 )
 
 

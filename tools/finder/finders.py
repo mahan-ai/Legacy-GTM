@@ -18,13 +18,24 @@ Wire contracts and the common rules are the WP3 scope and
    "we tried and missed"), and only lands as a terminal
    `finder:credits_exhausted` if no vendor in `finder_order` ever actually
    tries the row.
-3. A transport failure or an unparseable body -> `Find(verdict='error')` ->
-   `finder:vendor_error`, terminal for that row. A missing API key means
-   the vendor is simply absent from `build_vendors`; `run_waterfall` skips
-   that one rung (flags `finder:vendor_error` / `no_api_key`, keeps going)
-   rather than aborting the whole waterfall — a row only stops
-   `finder:vendor_error` / `no_api_key` if EVERY rung it reached was
-   missing its key.
+3. Only a vendor's ANSWER can be a miss. `classify` reads every response
+   before an adapter parses it: a 2xx JSON object with no error in it is an
+   answer (`_parse` decides found or not_found); anything else is a
+   refusal (`refused`: a credit, quota or plan error) or an error
+   (`error`: a transport failure, an unparseable body, any other non-2xx,
+   or a 2xx body that says error), never `not_found` (2026-10-08: Prospeo
+   documents INSUFFICIENT_CREDITS and INTERNAL_ERROR as HTTP 400 with
+   `error: true`, and that body used to reach `_parse` and read as a miss
+   for every person in the batch, which stamps `contact_checked_at` and
+   locks them out of lookups for 30 days). An error falls through to the
+   next rung exactly like a refusal (flag `finder:vendor_error`, detail the
+   vendor and its answer); it stops the row only when no vendor ever
+   answered it. A missing API key means the vendor is simply absent from
+   `build_vendors`; `run_waterfall` skips that one rung (flags
+   `finder:vendor_error` / `no_api_key`, keeps going) rather than aborting
+   the whole waterfall. Every `Find` carries the HTTP status of the call
+   that gave it (`http_status`), so the finds log and the contact report
+   show what each vendor actually answered.
 4. `off_domain` (email host != account domain) is kept, just flagged —
    68 of Prospeo's 179 finds in the bake-off were on an alternate corporate
    domain.
@@ -39,20 +50,28 @@ design: this station only ever sees a `Person` and returns `Find`s.
 """
 from __future__ import annotations
 
+import re
 from typing import Callable, Mapping
 
 from .http import Response, Transport, urllib_transport
 from .models import Find, Person, bare_domain, split_name
 
-# A refusal is any of these statuses, or a body/text whose message names
-# credits, quota or a limit (some vendors 200 a refusal with a message
-# instead of using a 4xx status).
+# A refusal is any of these statuses, or an error whose text names credits,
+# a quota, a limit or the plan (some vendors 200 a refusal with a message
+# instead of using a 4xx status; Prospeo answers 400 with
+# `error_code: INSUFFICIENT_CREDITS`).
 CREDIT_STATUSES = (402, 423, 429)
 # 403 is ambiguous: Findymail's Cloudflare edge 403s a client it dislikes
 # ("error code: 1010", 2026-09-15) and that is a transport problem, not an
 # empty balance. A 403 counts as a refusal only when its body says so.
 _MESSAGE_CHECKED_STATUSES = (403,)
-_CREDIT_WORDS = ('credit', 'quota', 'limit')
+# Whole words of an error's text, split on anything not a letter, so
+# INSUFFICIENT_CREDITS, RATE_LIMITED and upgrade_needed all read.
+_CREDIT_WORDS = frozenset({'credit', 'credits', 'quota', 'quotas', 'limit', 'limits', 'limited',
+                           'plan', 'upgrade', 'subscription', 'payment'})
+# Where a vendor's error body names its error: Prospeo `error_code`,
+# Findymail `error` or `message`, Anymailfinder `error` and `message`.
+_ERROR_FIELDS = ('error_code', 'error', 'message', 'reason', 'detail')
 _CONSECUTIVE_REFUSAL_LIMIT = 3
 
 
@@ -67,33 +86,64 @@ def _email_domain(email: str) -> str | None:
     return bare_domain(email.rsplit('@', 1)[1])
 
 
-def _is_refusal(response: Response) -> bool:
-    if response.status == 0:
-        return False  # a transport failure, handled separately as an error
-    if response.status in CREDIT_STATUSES:
-        return True
-    if response.status in _MESSAGE_CHECKED_STATUSES and not isinstance(response.body, dict):
-        return False  # a bare 403 (HTML, Cloudflare) is an error, never a refusal
-    if isinstance(response.body, dict):
-        # A parsed JSON object means we know its shape — read the credit
-        # words only from the fields a refusal actually uses. NEVER fall
-        # back to the raw `response.text` here: a success body's own data
-        # (Findymail echoes `contact.domain`) can legitimately contain
-        # 'limit' (Limitless Property Management, Unlimited Realty, ...)
-        # and scanning the whole serialized body misreads that paid find
-        # as a credit refusal — verified on `{'contact': {'domain':
-        # 'limitlesspm.com', ...}}`.
-        message = ''
-        for key in ('message', 'error', 'reason', 'detail'):
-            value = response.body.get(key)
-            if isinstance(value, str):
-                message += ' ' + value.lower()
-        return any(word in message for word in _CREDIT_WORDS)
-    # No parsed body to read a message field from (plain text, or
-    # unparseable JSON) — the raw text is the only signal available, and
-    # there's no echoed success payload it could be confused with.
-    text = (response.text or '').lower()
-    return any(word in text for word in _CREDIT_WORDS)
+def _says_error(body: dict) -> bool:
+    """A 2xx body that is an error anyway: Prospeo's `error: true` (with an
+    `error_code`), or an `error` string (Findymail documents a 200
+    `{"error": "Not enough credits"}`). Prospeo's success carries
+    `error: false`, which is not one."""
+    error = body.get('error')
+    return (error is True or (isinstance(error, str) and bool(error.strip()))
+            or bool(body.get('error_code')))
+
+
+def _error_text(body: dict) -> str:
+    """What an error body says, read only from the fields a vendor names its
+    error in. Never the whole serialized body: a success body's own data
+    can contain 'limit' (Findymail echoes `contact.domain`: Limitless
+    Property Management, Unlimited Realty, ...)."""
+    parts = []
+    for key in _ERROR_FIELDS:
+        value = body.get(key)
+        if isinstance(value, str) and value.strip():
+            parts.append(value.strip())
+    return ' '.join(parts)
+
+
+def _names_credits(text: str) -> bool:
+    return any(word in _CREDIT_WORDS for word in re.findall(r'[a-z]+', text.lower()))
+
+
+def classify(response: Response) -> tuple[str | None, str]:
+    """How a vendor response reads, before any adapter parses it.
+
+    `(None, '')`: the vendor answered (a 2xx JSON object with no error in
+    it), and the adapter's `_parse` decides found or not_found. Otherwise
+    `('refused', detail)` for a credit, quota or plan refusal
+    (`CREDIT_STATUSES`, or an error whose text names one) and
+    `('error', detail)` for everything else: a transport failure (status
+    0), an unparseable body, any other non-2xx, a 2xx body that says error.
+    A refusal or an error is never a `not_found`. `detail` is
+    `http_<status>: <what the vendor said>`."""
+    status = response.status
+    if status == 0:
+        return 'error', (response.text or 'transport_failure')[:200]
+    body = response.body if isinstance(response.body, dict) else None
+    if 200 <= status < 300 and body is not None and not _says_error(body):
+        return None, ''
+    raw = (response.text or '').strip()
+    if body is not None:
+        scanned = _error_text(body)
+        said = scanned or raw
+    else:
+        # No parsed body (plain text, HTML, unparseable JSON): the raw text
+        # is the only signal, except on a bare 403, which is Cloudflare's
+        # page and is never read for credit words.
+        scanned = '' if status in _MESSAGE_CHECKED_STATUSES else raw
+        said = raw or 'unparseable body'
+    detail = f'http_{status}: {said}'[:200]
+    if status in CREDIT_STATUSES or _names_credits(scanned):
+        return 'refused', detail
+    return 'error', detail
 
 
 class Finder:
@@ -132,44 +182,37 @@ class Finder:
                 index += len(batch)
                 continue
 
-            if response.status == 0:
-                for person in batch:
-                    results.append(Find(
-                        person_id=person.ledger_id, vendor=self.name, verdict='error',
-                        detail=(response.text or 'transport_failure')[:200]))
-                consecutive_refusals = 0
-                index += len(batch)
-                continue
-
-            if _is_refusal(response):
+            kind, detail = classify(response)
+            if kind == 'refused':
                 consecutive_refusals += 1
                 for person in batch:
-                    results.append(self._refused(person))
-                index += len(batch)
-                continue
-
-            if response.body is None:
-                for person in batch:
-                    results.append(Find(person_id=person.ledger_id, vendor=self.name,
-                                         verdict='error',
-                                         detail=f'http_{response.status}: '
-                                                f'{(response.text or "unparseable_body")[:80]}'))
-                consecutive_refusals = 0
+                    results.append(self._refused(person, detail, response.status))
                 index += len(batch)
                 continue
 
             consecutive_refusals = 0
+            if kind == 'error':
+                for person in batch:
+                    results.append(Find(person_id=person.ledger_id, vendor=self.name,
+                                         verdict='error', detail=detail,
+                                         http_status=response.status))
+                index += len(batch)
+                continue
+
             finds = self._parse(batch, response)
             for find in finds:
+                find.http_status = response.status
                 if find.verdict == 'found':
                     on_found(find)  # BEFORE the loop reaches the next request
                 results.append(find)
             index += len(batch)
         return results
 
-    def _refused(self, person: Person) -> Find:
+    def _refused(self, person: Person,
+                 detail: str = 'not sent: the vendor refused 3 calls in a row',
+                 status: int | None = None) -> Find:
         return Find(person_id=person.ledger_id, vendor=self.name,
-                     verdict='refused', detail='credits_exhausted')
+                     verdict='refused', detail=detail, http_status=status)
 
     def _send(self, batch: list[Person]) -> Response:
         raise NotImplementedError
@@ -266,11 +309,17 @@ class Prospeo(Finder):
                 finds.append(Find(person_id=identifier, vendor=self.name, verdict='not_found'))
             seen.add(identifier)
 
-        # a row neither matched nor not_matched (a malformed response) still
-        # gets a verdict — never silently drop it
+        # A row neither matched nor not_matched still gets a verdict (never
+        # silently dropped), but it is an error, not a miss: Prospeo did not
+        # try a record in `invalid_datapoints`, and a record missing from
+        # the response was never answered at all.
+        invalid = set(body.get('invalid_datapoints') or [])
         for person in batch:
             if person.ledger_id not in seen:
-                finds.append(Find(person_id=person.ledger_id, vendor=self.name, verdict='not_found'))
+                why = ('invalid_datapoints: Prospeo did not try the record'
+                       if person.ledger_id in invalid else 'missing from the response')
+                finds.append(Find(person_id=person.ledger_id, vendor=self.name, verdict='error',
+                                  detail=f'http_{response.status}: {why}'))
         return finds
 
 
@@ -335,7 +384,7 @@ def build_vendors(config: dict, env: Mapping[str, str], *,
 
 def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
                    on_found: Callable[[Find], None], budget,
-                   config: dict) -> tuple[list[Person], list[Person]]:
+                   config: dict, calls: list | None = None) -> tuple[list[Person], list[Person]]:
     """`stage.arrive(people)` once, then walks `config['finder_order']` in
     order, passing only the still-unfound people to each next vendor.
 
@@ -362,21 +411,32 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
     row must get its chance at Prospeo/Anymailfinder rather than being
     terminated at rung 1 the moment Findymail's monthly credits run out.
     The refusal is recorded as a `finder:credits_exhausted` flag (never a
-    stop) at the rung that refused, so it isn't lost.
+    stop) at the rung that refused, so it isn't lost. An `error` verdict
+    (the vendor never answered for the row: a transport failure, a non-2xx,
+    an error body) falls through the same way, flagged `finder:vendor_error`
+    with the vendor and its answer (2026-10-08; it used to stop the row at
+    that rung). A transport failure after a vendor already charged for a
+    find can mean a second vendor is paid for the same person; that is the
+    price of not losing the row.
 
     Per person, once every configured rung has been walked (or skipped) and
     nobody found them: a person who got at least one genuine `not_found`
     from an available vendor stops `finder:not_found`; one who was only
     ever refused (no vendor ever actually said "no") stops
-    `finder:credits_exhausted`; one who never reached an available vendor
-    at all (every rung it hit was missing its key) stops
-    `finder:vendor_error` / `no_api_key`. Only the first of these three
-    lands in the returned `not_found` list — the other two already have a
-    definitive reason of their own, same as `error`/`budget_exceeded`.
+    `finder:credits_exhausted`; one who only ever got errors stops
+    `finder:vendor_error` with the last one; one who never reached an
+    available vendor at all (every rung it hit was missing its key) stops
+    `finder:vendor_error` / `no_api_key`. Only the first of these lands in
+    the returned `not_found` list, and only it means "looked up and
+    missed" (the contact step stamps `contact_checked_at` on it alone).
     Everyone found carries `email`, `email_source`, a `finder:off_domain`
     flag when off-domain, then `pass_on` — a not-found person still reaches
     the hand-off CSV with a blank email (process rule 4: everyone found is
     written to Attio, with or without an email).
+
+    `calls`, when given, gets one entry per vendor answer per person:
+    `{person_id, vendor, http_status, verdict, detail}`, so a report can
+    show what every vendor actually answered.
     """
     stage.arrive(people)
 
@@ -384,6 +444,7 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
     pending: list[Person] = list(people)
     attempted_ids: set[str] = set()  # got a genuine not_found from an available vendor
     refused_ids: set[str] = set()    # got a genuine refusal from an available vendor
+    errored: dict[str, str] = {}     # person id -> the last vendor error it got
 
     vendors_by_name = {vendor.name: vendor for vendor in vendors}
     order = config.get('finder_order') or [vendor.name for vendor in vendors]
@@ -422,8 +483,14 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
         for person in pending:
             find = finds_by_person_id.get(person.ledger_id)
             if find is None:
-                still_pending.append(person)  # vendor said nothing about this row: a miss, not a crash
-                continue
+                # the adapter gave no verdict for this row: it was never
+                # answered, so it is an error, never a miss
+                find = Find(person_id=person.ledger_id, vendor=vendor.name, verdict='error',
+                            detail='no verdict from the adapter')
+            if calls is not None:
+                calls.append({'person_id': person.ledger_id, 'vendor': vendor.name,
+                              'http_status': find.http_status, 'verdict': find.verdict,
+                              'detail': find.detail})
             if find.verdict == 'found':
                 person.email = find.email
                 person.email_source = vendor.name
@@ -434,11 +501,17 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
             elif find.verdict == 'refused':
                 # NOT a stop: this rung is out of credits for this row, but
                 # the next configured vendor hasn't been asked yet.
-                stage.flag(person, 'finder:credits_exhausted', detail=vendor.name)
+                stage.flag(person, 'finder:credits_exhausted',
+                           detail=f'{vendor.name} {find.detail}'[:200])
                 refused_ids.add(person.ledger_id)
                 still_pending.append(person)
             elif find.verdict == 'error':
-                stage.stop(person, 'finder:vendor_error', detail=find.detail)
+                # NOT a stop either: this vendor never answered for the row,
+                # so the next configured vendor still gets its chance.
+                detail = f'{vendor.name} {find.detail}'[:200]
+                stage.flag(person, 'finder:vendor_error', detail=detail)
+                errored[person.ledger_id] = detail
+                still_pending.append(person)
             else:  # not_found
                 attempted_ids.add(person.ledger_id)
                 still_pending.append(person)
@@ -452,6 +525,8 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
             not_found.append(person)
         elif person.ledger_id in refused_ids:
             stage.stop(person, 'finder:credits_exhausted')
+        elif person.ledger_id in errored:
+            stage.stop(person, 'finder:vendor_error', detail=errored[person.ledger_id])
         else:
             # every rung this row ever reached was missing its key —
             # never actually tried by a single vendor.

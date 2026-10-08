@@ -121,12 +121,14 @@ REASONS: dict[str, frozenset[str]] = {
         # keeps going; never counted as `finder:not_found`, because a
         # refusal means "we didn't get to try", not "we tried and missed".
         'finder:credits_exhausted',
-        # TERMINAL only: a vendor call errored (network, 5xx, malformed
-        # response) — always terminal, unlike a missing key (below).
-        # Also used, terminally, when EVERY rung this row reached had no
-        # vendor built for it (`detail='no_api_key'`); a row that reaches
-        # only SOME missing rungs but gets a real try elsewhere never stops
-        # this way — see the matching FLAG for the skip itself.
+        # TERMINAL only: no vendor ever answered this row. Every call it
+        # got errored (a transport failure, a non-2xx such as Prospeo's 400
+        # INTERNAL_ERROR, an error body, a malformed response; detail = the
+        # last one, `<vendor> http_<status>: ...`), or every rung it reached
+        # had no vendor built for it (`detail='no_api_key'`). Since
+        # 2026-10-08 an error falls through to the next rung like a
+        # refusal, so a row that gets a real answer elsewhere never stops
+        # this way; see the matching FLAG for each errored or skipped rung.
         'finder:vendor_error',
         'finder:budget_exceeded',
     }),
@@ -198,15 +200,17 @@ FLAGS: dict[str, frozenset[str]] = {
     # regardless — this flag is reporting only.
     'finders': frozenset({
         'finder:off_domain',
-        # this vendor refused the row (credits/quota) but the row is
+        # this vendor refused the row (credits/quota/plan) but the row is
         # continuing to the next configured rung, not terminated — see
         # `finder:credits_exhausted` in REASONS for the terminal case
         # (never reached by ANY available vendor with a real answer).
+        # detail = `<vendor> http_<status>: <what it said>`.
         'finder:credits_exhausted',
-        # this rung was skipped because no vendor was built for it
-        # (missing API key), but the row is continuing to the next
-        # configured rung — see `finder:vendor_error` in REASONS for the
-        # terminal case (every rung the row reached was missing its key).
+        # this rung did not answer the row: the vendor's call errored
+        # (detail `<vendor> http_<status>: ...`) or no vendor was built for
+        # it (missing API key, detail `no_api_key`). The row is continuing
+        # to the next configured rung — see `finder:vendor_error` in
+        # REASONS for the terminal case (no rung ever answered it).
         'finder:vendor_error',
     }),
     'verify': frozenset({
@@ -329,11 +333,14 @@ FIND_REASONS: dict[str, frozenset[str]] = {
         'merge:duplicate',
     }),
     'result': frozenset({
-        # every source that applies to the account failed (each pull failed or
-        # was refused by the budget, and the website step hit budget/model/Exa
-        # failure): nothing answered, so the account stays out of the accounts
-        # CSV, people_found_at is not stamped and it is searched again. An
-        # account where at least one source answered passes (flagged below).
+        # a source that applies to the account could not run (a pull failed
+        # or was refused by the budget; the website step hit a budget, model
+        # or Exa failure); detail names each one. The account stays out of
+        # the accounts CSV, so people_found_at is not stamped and it is
+        # searched again. The people the other sources found are still in
+        # the people CSV and get banked (2026-10-08; until then an account
+        # where one source answered was marked searched, flagged
+        # result:some_sources_failed, and never searched again).
         'result:source_failed',
     }),
 }
@@ -406,10 +413,11 @@ FIND_FLAGS: dict[str, frozenset[str]] = {
         'merge:linkedin_from_bank',
     }),
     'result': frozenset({
-        # at least one source answered but another failed (detail names it,
-        # e.g. `linkedin:L actor_failed; website:model_error`): the account
-        # keeps the answering sources' people and is written to the accounts
-        # CSV, so people_found_at is stamped; re-run that source by hand.
+        # RETIRED 2026-10-08, emitted by nothing: an account where one source
+        # answered and another failed used to pass flagged with this and be
+        # stamped searched for good. It now stops result:source_failed and is
+        # searched again. Kept only so the run reports that carry it (the
+        # 2026-10-07/08 loop batches) still read against this vocabulary.
         'result:some_sources_failed',
         # rows the persona model had to read but did not answer
         # (label:unchecked / label:unclassified); the account is still

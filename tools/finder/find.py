@@ -20,7 +20,7 @@ Eight ledger stations, one report:
     extract   xr:<domain>:<i>        each name the model read is literally on the page
     label     SourceRecord.ledger_id persona from the title (rules, model tail)
     merge     SourceRecord.ledger_id one person per group of source records
-    result    acct:<domain>          one source answered -> the account is marked searched
+    result    acct:<domain>          every source that applies ran -> the account is marked searched
 
 `find_batch(...)` takes every outside effect as an argument (or builds it
 from `--fixtures`), so tests run the whole thing offline.
@@ -68,12 +68,16 @@ IDENTITY_CSV_COLUMNS = ('record_id', 'company_domain', 'attio_name', 'site_name'
                         'linkedin_action', 'detail')
 BATCH_CAP = 25  # accounts per batch, the hard rule of 2026-09-15 (decisions.md)
 
-# A source that could not run (I6, 2026-10-05): the account keeps every
-# other source's people and stays in the accounts CSV (so people_found_at is
-# stamped and the daily loop does not pay for all its pulls again), flagged
-# `result:some_sources_failed` with the failed source named. Only an account
-# where no source answered (every source that applies failed) stays out of
-# the accounts CSV and comes back in a later find. A pull that cannot apply
+# A source that could not run (a budget stop, a failed actor, no model, a
+# model or Exa error) is not an answer. The account keeps the people every
+# other source found (they are in the people CSV and get banked), but it
+# stops `result:source_failed` and stays out of the accounts CSV, so
+# people_found_at is not stamped and the planner sends it back to find
+# (2026-10-08). Until then (I6, 2026-10-05) such an account was stamped
+# searched to save its pulls, and a $0.10 cap that skipped the O and X pulls
+# on 181 accounts (2026-10-07/08) marked every one of them searched for
+# good. A `linkedin:empty` or `website:no_people` is an answer: the source
+# ran and found nobody. A pull that cannot apply
 # (`linkedin:no_company_linkedin`) is neither an answer nor a failure.
 _FAILED_PULL = ('linkedin:actor_failed', 'linkedin:budget_exceeded')
 _FAILED_SITE = ('website:budget_exceeded', 'website:model_unavailable',
@@ -258,13 +262,16 @@ def _sources(account: Account, pull_status: dict,
 
 
 def _result_station(stage, searched: list[Account], pull_status: dict, site_status: dict,
-                    unanswered: dict[str, int]) -> tuple[list[Account], list[dict], list[dict]]:
+                    unanswered: dict[str, int], counts: dict[str, int]
+                    ) -> tuple[list[Account], list[dict], list[dict]]:
     """Returns (complete, incomplete, partial). `complete` goes to the
-    accounts CSV: every account where at least one source answered, partial
-    ones included. `incomplete` lists the accounts where every source that
-    applies failed (stopped `result:source_failed`, searched again later);
-    `partial` the kept accounts with a failed source or rows the persona
-    model did not answer, each flagged with what to re-run."""
+    accounts CSV: the accounts where every source that applies answered.
+    `incomplete` lists the accounts where a source could not run, stopped
+    `result:source_failed` with the failed sources in the detail: they stay
+    out of the accounts CSV, so they are searched again; `people_found` is
+    how many people the sources that did answer found (still in the people
+    CSV, still banked). `partial` the complete accounts with rows the
+    persona model did not answer."""
     complete: list[Account] = []
     incomplete: list[dict] = []
     partial: list[dict] = []
@@ -272,25 +279,64 @@ def _result_station(stage, searched: list[Account], pull_status: dict, site_stat
         row = f'acct:{account.domain}'
         stage.arrive(row)
         answered, failed = _sources(account, pull_status, site_status)
-        if not answered:
+        if failed or not answered:
             detail = '; '.join(failed) or 'no source answered'
             stage.stop(row, 'result:source_failed', detail=detail)
-            incomplete.append({'domain': account.domain, 'detail': detail})
+            incomplete.append({'domain': account.domain, 'detail': detail,
+                               'people_found': counts.get(account.domain, 0)})
             continue
-        notes = []
-        if failed:
-            detail = '; '.join(failed)
-            stage.flag(row, 'result:some_sources_failed', detail=detail)
-            notes.append(detail)
         if unanswered.get(account.domain):
             detail = f'label: {unanswered[account.domain]} row(s) the model did not answer'
             stage.flag(row, 'result:labels_unanswered', detail=detail)
-            notes.append(detail)
-        if notes:
-            partial.append({'domain': account.domain, 'detail': '; '.join(notes)})
+            partial.append({'domain': account.domain, 'detail': detail})
         stage.pass_on(row)
         complete.append(account)
     return complete, incomplete, partial
+
+
+def _pulls_usd(config: dict) -> float:
+    """What the budget gate prices the four pulls of one account at."""
+    pulls, unit = config['persona_pulls'], config['unit_cost_usd']
+    return sum(pulls['expected_profiles'][key] * unit['persona_profile'] + unit['persona_pull_run']
+               for key in pulls_mod.PULL_KEYS)
+
+
+def _budget_skips(ledger, model_stats: dict, incomplete: list[dict], cap_usd: float) -> dict:
+    """What the budget cap skipped: LinkedIn pulls (repair pulls included),
+    website reads and persona-model rows, plus the accounts left unsearched
+    because of it. The report's `budget_skipped`, and the warning line."""
+    pulls = [s['id'] for s in ledger.stage('linkedin').to_dict()['stopped']
+             if s['reason'] == 'linkedin:budget_exceeded']
+    by_pull = _count(rid.split(':')[2] for rid in pulls)
+    website = sum(1 for s in ledger.stage('website').to_dict()['stopped']
+                  if s['reason'] == 'website:budget_exceeded')
+    return {
+        'cap_usd': cap_usd,
+        'pulls': len(pulls),
+        'by_pull': dict(sorted(by_pull.items())),
+        'website': website,
+        'label_rows': (model_stats.get('skipped') or {}).get('budget', 0),
+        'accounts': [a['domain'] for a in incomplete if 'budget_exceeded' in a['detail']],
+    }
+
+
+def _budget_warning(skips: dict, config: dict) -> str | None:
+    """One loud line when the cap stopped a source, or None."""
+    if not (skips['pulls'] or skips['website'] or skips['label_rows']):
+        return None
+    parts = []
+    if skips['pulls']:
+        keys = ', '.join(f'{k} {n}' for k, n in skips['by_pull'].items())
+        parts.append(f"{skips['pulls']} LinkedIn pull(s) ({keys})")
+    if skips['website']:
+        parts.append(f"{skips['website']} website read(s)")
+    if skips['label_rows']:
+        parts.append(f"{skips['label_rows']} persona-model row(s)")
+    n = len(skips['accounts'])
+    return (f"[find] WARNING: the ${skips['cap_usd']:.2f} budget cap skipped {', '.join(parts)}; "
+            f"{n} account(s) are NOT marked searched and come back in a later find. "
+            f"The four pulls alone are priced at ${_pulls_usd(config):.3f} an account: "
+            f"raise --cap-usd")
 
 
 # ------------------------------------------------------------------ outputs
@@ -499,8 +545,9 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
                            for a in searched})
         people = merge_mod.merge_people(labelled, ledger.stage('merge'),
                                         account_order=[a.domain for a in searched], bank=bank)
-        complete, incomplete, partial = _result_station(ledger.stage('result'), searched, pull_status,
-                                               site_status, model_stats.get('unanswered', {}))
+        complete, incomplete, partial = _result_station(
+            ledger.stage('result'), searched, pull_status, site_status,
+            model_stats.get('unanswered', {}), _count(p.account.domain for p in people))
     except LedgerError as error:
         # A broken invariant is a bug; the report still persists so the
         # spend and the evidence survive it, and no CSV is written.
@@ -508,6 +555,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
 
     source_list = f'finder-persona-{date}'
     counts = _count(p.account.domain for p in people)
+    skips = _budget_skips(ledger, model_stats, incomplete, cfg['usd_per_run'])
     if not ledger_errors:
         os.makedirs(directory, exist_ok=True)
         _write_people_csv(people_path, people, source_list)
@@ -529,6 +577,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         'found_via_counts': _count(p.found_via for p in people),
         'incomplete_accounts': incomplete,
         'partial_accounts': partial,
+        'budget_skipped': skips,
     }
     report_path, report = report_mod.write_report(
         tool='finder', label=label, ledger=ledger, started=started, ended=_now_iso(),
@@ -536,10 +585,15 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         directory=directory, ledger_errors=ledger_errors or None)
 
     print(ledger.render())
+    warning = _budget_warning(skips, cfg)
+    if warning:
+        print(warning, file=sys.stderr)
     if not ledger_errors:
-        print(f'[find] {len(people)} people at {len(complete)} searched accounts '
-              f'({len(partial)} with a failed source, {len(incomplete)} not searched): '
-              f'{people_path}', file=sys.stderr)
+        print(f'[find] {len(people)} people; {len(complete)} account(s) marked searched, '
+              f'{len(incomplete)} not (a source could not run: their people are in the '
+              f'people CSV and still get banked, the account comes back in a later find); '
+              f'{len(partial)} with persona-model rows unanswered: {people_path}',
+              file=sys.stderr)
     balanced = ledger.balanced() and not ledger_errors
     return (0 if balanced and report_path is not None else 1), report
 

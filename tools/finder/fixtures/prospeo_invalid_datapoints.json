@@ -1,0 +1,11 @@
+{
+  "source": "https://prospeo.io/api-docs/bulk-enrich-person (Response: invalid_datapoints lists the records Prospeo did not try)",
+  "status": 200,
+  "body": {
+    "error": false,
+    "total_cost": 0,
+    "not_matched": ["person:example.com:u2"],
+    "invalid_datapoints": ["person:example.com:u1"],
+    "matched": []
+  }
+}

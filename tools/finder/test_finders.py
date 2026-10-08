@@ -18,7 +18,7 @@ import sys
 
 from .budget import Budget
 from .finders import (
-    CREDIT_STATUSES, Anymailfinder, Findymail, Prospeo, build_vendors, run_waterfall,
+    CREDIT_STATUSES, Anymailfinder, Findymail, Prospeo, build_vendors, classify, run_waterfall,
 )
 from .http import Response
 from .models import Account, Person
@@ -212,8 +212,10 @@ def test_prospeo_batch_split_and_identifier_roundtrip() -> None:
           (by_id[u2].verdict, by_id[u2].off_domain), ('found', True))
     check('prospeo: in not_matched -> not_found', by_id[u3].verdict, 'not_found')
     check('prospeo: matched but not VERIFIED+revealed -> not_found', by_id[u4].verdict, 'not_found')
-    check('prospeo: a filler identifier absent from the response body still gets a verdict',
-          by_id['person:example.com:u25'].verdict, 'not_found')
+    check('prospeo: a filler identifier absent from the response body still gets a verdict, '
+          'an error (never answered), not a miss',
+          (by_id['person:example.com:u25'].verdict, by_id['person:example.com:u25'].detail),
+          ('error', 'http_200: missing from the response'))
     check('prospeo: on_found fired only for the two real finds', len(on_found_calls), 2)
 
     u1_person = next(p for p in people if p.ledger_id == u1)
@@ -386,6 +388,104 @@ def test_refusal_reset_counter_does_not_persist_across_error() -> None:
     check('reset across error: all 4 people contacted, never stopped early', len(transport.calls), 4)
     check('reset across error: verdicts', [r.verdict for r in results],
           ['refused', 'error', 'refused', 'found'])
+
+
+# ------------------------------------------- vendor error shapes (2026-10-08)
+
+FM_URL = 'https://app.findymail.com/api/search/name'
+PR_URL = 'https://api.prospeo.io/bulk-enrich-person'
+AM_URL = 'https://api.anymailfinder.com/v5.1/find-email/person'
+_ADAPTERS = {'findymail': (Findymail, FM_URL), 'prospeo': (Prospeo, PR_URL),
+             'anymailfinder': (Anymailfinder, AM_URL)}
+
+# fixture -> the verdict every person in the call must get. Each fixture is
+# a vendor's documented error shape (its `source` says where from). None of
+# them may ever read as not_found: that stamps contact_checked_at and locks
+# the person out of lookups for 30 days.
+ERROR_SHAPES = {
+    'prospeo_insufficient_credits': 'refused',   # 400 error_code INSUFFICIENT_CREDITS
+    'prospeo_internal_error': 'error',           # 400 error_code INTERNAL_ERROR
+    'prospeo_invalid_api_key': 'error',          # 400 error_code INVALID_API_KEY (seen live)
+    'prospeo_quota': 'refused',                  # 402 + a credits message
+    'findymail_credits': 'refused',              # 402
+    'findymail_paused': 'refused',               # 423 Subscription is paused
+    'findymail_credits_200': 'refused',          # 200 {"error": "Not enough credits"}
+    'findymail_unauthenticated': 'error',        # 401
+    'findymail_server_error': 'error',           # 500
+    'anymailfinder_credits': 'refused',          # 402
+    'anymailfinder_upgrade_needed': 'refused',   # 402 upgrade_needed
+    'anymailfinder_bad_request': 'error',        # 400 bad_request
+    'anymailfinder_unauthorized': 'error',       # 401 unauthorized
+}
+
+
+def test_vendor_error_shapes_are_never_not_found() -> None:
+    for name, want in ERROR_SHAPES.items():
+        cls, url = _ADAPTERS[name.split('_', 1)[0]]
+        status = load_fixture(name).status
+        found_calls: list = []
+        people = [make_person('u1'), make_person('u2')]
+        vendor = cls('key', transport=FixtureTransport({url: [name]}))
+        results = vendor.find(people[:cls.batch_size], found_calls.append)
+        check(f'{name}: verdict', {r.verdict for r in results}, {want})
+        check(f'{name}: the HTTP status is kept', {r.http_status for r in results}, {status})
+        check(f'{name}: detail names the status',
+              all(r.detail.startswith(f'http_{status}: ') for r in results), True)
+        check(f'{name}: nobody paid for', found_calls, [])
+
+
+def test_prospeo_error_covers_the_whole_batch() -> None:
+    """One 400 INTERNAL_ERROR answers a batch of up to 50: every person in it
+    is an error, none a miss (this body used to reach `_parse`, find no
+    matched/not_matched list and read as not_found for all 50)."""
+    people = [make_person(f'u{i}') for i in range(1, 4)]
+    results = Prospeo('key', transport=FixtureTransport({PR_URL: ['prospeo_internal_error']})
+                      ).find(people, lambda f: None)
+    check('prospeo 400: one verdict per person', len(results), 3)
+    check('prospeo 400: all errors', [r.verdict for r in results], ['error'] * 3)
+    check('prospeo 400: detail', results[0].detail, 'http_400: INTERNAL_ERROR')
+
+
+def test_prospeo_invalid_datapoints_is_not_a_miss() -> None:
+    """A record in `invalid_datapoints` was never tried: an error. A record
+    in `not_matched` was tried and missed: not_found."""
+    people = [make_person('u1'), make_person('u2')]
+    results = Prospeo('key', transport=FixtureTransport({PR_URL: ['prospeo_invalid_datapoints']})
+                      ).find(people, lambda f: None)
+    by_id = {r.person_id: r for r in results}
+    check('invalid_datapoints: u1 error', (by_id['person:example.com:u1'].verdict,
+                                           by_id['person:example.com:u1'].detail),
+          ('error', 'http_200: invalid_datapoints: Prospeo did not try the record'))
+    check('not_matched: u2 not_found', by_id['person:example.com:u2'].verdict, 'not_found')
+    check('an answer carries its status too', by_id['person:example.com:u2'].http_status, 200)
+
+
+def test_classify() -> None:
+    def resp(status, body, text=''):
+        return Response(status=status, body=body, text=text)
+    check('2xx answer', classify(resp(200, {'contact': None})), (None, ''))
+    check("Prospeo success (error: false) is an answer",
+          classify(resp(200, {'error': False, 'matched': [], 'not_matched': ['x']})), (None, ''))
+    check('success data naming a limit is an answer',
+          classify(resp(200, {'contact': {'domain': 'limitlesspm.com',
+                                          'email': 'a@limitlesspm.com'}}))[0], None)
+    check('403 with a credits message is a refusal',
+          classify(resp(403, {'message': 'Your plan has no API credits left'}))[0], 'refused')
+    check('403 with any other message is an error',
+          classify(resp(403, {'message': 'Forbidden'})), ('error', 'http_403: Forbidden'))
+    check('bare 403 page naming a limit is still an error, never a refusal',
+          classify(resp(403, None, 'rate limit page'))[0], 'error')
+    check('plain-text 500 is an error', classify(resp(500, None, 'Bad Gateway')),
+          ('error', 'http_500: Bad Gateway'))
+    check('a 404 with a JSON body is an error, never a miss',
+          classify(resp(404, {'error': 'not_found', 'message': 'The requested resource could not '
+                                                              'be found.'}))[0], 'error')
+    check('429 is a refusal', classify(resp(429, {'message': 'Too Many Attempts.'}))[0], 'refused')
+    check('no answer at all', classify(resp(0, None, 'connection reset')),
+          ('error', 'connection reset'))
+    check('RATE_LIMITED reads as a limit', classify(resp(400, {'error': True,
+                                                             'error_code': 'RATE_LIMITED'}))[0],
+          'refused')
 
 
 # --------------------------------------------------------------- build_vendors
@@ -608,6 +708,82 @@ def test_waterfall_not_found_after_exhausting_every_rung() -> None:
     check('not_found balances', balanced(stage), True)
 
 
+def test_waterfall_vendor_error_falls_through() -> None:
+    """Prospeo answers 400 INTERNAL_ERROR; Anymailfinder is asked next and
+    finds the person. The error is a flag naming the vendor and its answer,
+    never a stop (it used to end the row at that rung)."""
+    prospeo = Prospeo('key', transport=FixtureTransport({PR_URL: ['prospeo_internal_error']}))
+    am_transport = FixtureTransport({AM_URL: ['anymailfinder_found']})
+    anymailfinder = Anymailfinder('key', transport=am_transport)
+    p = make_person('u1')
+    stage = new_stage()
+    calls: list[dict] = []
+    found, not_found = run_waterfall(
+        [p], stage, vendors=[prospeo, anymailfinder], on_found=lambda f: None,
+        budget=no_cap_budget(), config={'finder_order': ['prospeo', 'anymailfinder']},
+        calls=calls)
+    check('error fall-through: anymailfinder was asked', len(am_transport.calls), 1)
+    check('error fall-through: found there', (found, p.email_source), ([p], 'anymailfinder'))
+    check('error fall-through: no stop', stage.to_dict()['stopped'], [])
+    check('error fall-through: the error is flagged with vendor and answer',
+          [(f['reason'], f['detail']) for f in stage.to_dict()['flags']],
+          [('finder:vendor_error', 'prospeo http_400: INTERNAL_ERROR')])
+    check('error fall-through: every answer logged with its HTTP status',
+          [(c['vendor'], c['http_status'], c['verdict']) for c in calls],
+          [('prospeo', 400, 'error'), ('anymailfinder', 200, 'found')])
+    check('error fall-through balances', balanced(stage), True)
+
+
+def test_waterfall_only_errors_and_refusals_is_never_not_found() -> None:
+    """The 30-day lockout follows `finder:not_found` alone, so a person no
+    vendor ever answered must never stop with it: refused somewhere ->
+    `finder:credits_exhausted`; only errors -> `finder:vendor_error` with
+    the last one. A genuine miss anywhere still makes it not_found."""
+    order = {'finder_order': ['findymail', 'prospeo', 'anymailfinder']}
+
+    def vendors(fm: str, pr: str, am: str) -> list:
+        return [Findymail('key', transport=FixtureTransport({FM_URL: [fm]})),
+                Prospeo('key', transport=FixtureTransport({PR_URL: [pr]})),
+                Anymailfinder('key', transport=FixtureTransport({AM_URL: [am]}))]
+
+    stage = new_stage()
+    found, not_found = run_waterfall(
+        [make_person('u1')], stage,
+        vendors=vendors('findymail_server_error', 'prospeo_insufficient_credits',
+                        'anymailfinder_unauthorized'),
+        on_found=lambda f: None, budget=no_cap_budget(), config=order)
+    check('errors + a refusal: stops credits_exhausted, never not_found',
+          ([s['reason'] for s in stage.to_dict()['stopped']], found, not_found),
+          (['finder:credits_exhausted'], [], []))
+    check('errors + a refusal: each rung flagged',
+          [(f['reason'], f['detail'].split(':')[0]) for f in stage.to_dict()['flags']],
+          [('finder:vendor_error', 'findymail http_500'),
+           ('finder:credits_exhausted', 'prospeo http_400'),
+           ('finder:vendor_error', 'anymailfinder http_401')])
+
+    stage = new_stage()
+    found, not_found = run_waterfall(
+        [make_person('u1')], stage,
+        vendors=vendors('findymail_unauthenticated', 'prospeo_internal_error',
+                        'anymailfinder_bad_request'),
+        on_found=lambda f: None, budget=no_cap_budget(), config=order)
+    check('only errors: stops vendor_error with the last one',
+          [(s['reason'], s['detail']) for s in stage.to_dict()['stopped']],
+          [('finder:vendor_error', 'anymailfinder http_400: bad_request The request is missing '
+                                   'required data or is improperly formatted.')])
+    check('only errors: not in the not_found list', not_found, [])
+    check('only errors balances', balanced(stage), True)
+
+    stage = new_stage()
+    found, not_found = run_waterfall(
+        [make_person('u1')], stage,
+        vendors=vendors('findymail_not_found', 'prospeo_insufficient_credits',
+                        'anymailfinder_bad_request'),
+        on_found=lambda f: None, budget=no_cap_budget(), config=order)
+    check('one genuine miss among errors: not_found (a vendor did look)',
+          [s['reason'] for s in stage.to_dict()['stopped']], ['finder:not_found'])
+
+
 def test_waterfall_budget_exceeded_stops_the_remainder() -> None:
     """The cap affords 2 of 3 lookups at prospeo: those 2 are tried and the
     third stops finder:budget_exceeded. It used to refuse all three (the
@@ -703,6 +879,10 @@ TESTS = [
     test_vendor_error_transport_failure,
     test_unparseable_body_is_a_vendor_error,
     test_refusal_reset_counter_does_not_persist_across_error,
+    test_vendor_error_shapes_are_never_not_found,
+    test_prospeo_error_covers_the_whole_batch,
+    test_prospeo_invalid_datapoints_is_not_a_miss,
+    test_classify,
     test_build_vendors_skips_missing_keys,
     test_build_vendors_no_keys_at_all,
     test_waterfall_ordering_found_never_reaches_the_next_vendor,
@@ -714,6 +894,8 @@ TESTS = [
     test_waterfall_missing_vendor_rung_is_skipped_not_fatal,
     test_waterfall_every_rung_missing_stops_vendor_error,
     test_waterfall_not_found_after_exhausting_every_rung,
+    test_waterfall_vendor_error_falls_through,
+    test_waterfall_only_errors_and_refusals_is_never_not_found,
     test_waterfall_budget_exceeded_stops_the_remainder,
     test_waterfall_budget_affords_nobody_stops_everyone,
     test_waterfall_charges_only_paid_finds,

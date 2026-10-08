@@ -608,6 +608,9 @@ def _new_row(pick: Pick) -> dict:
         'detail': '', 'email': None, 'email_source': None, 'email_verification': None,
         'cost_usd_est': 0.0, 'writes': None, 'written': False, 'queue': None,
         'recheck_invalid': None,  # a stale on-file address vulnv rejected (it fell through)
+        # every finder vendor's answer for this pick, in waterfall order:
+        # {vendor, http_status, verdict, detail}
+        'vendor_calls': [],
     }
 
 
@@ -1019,6 +1022,7 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
     found_by_finders: list = []
     verified: list = []
     station_error = None
+    vendor_calls: list[dict] = []
 
     # ---- 4. the reused stations, in run.py's order
     sink = _LazySink(os.path.join(directory, f'{started[:10]}-{_slug(label)}-contact-finds.jsonl'))
@@ -1053,7 +1057,7 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         vendors = finders.build_vendors(cfg, vendor_env or {}, transport=transport or urllib_transport)
         found_by_finders, _ = finders.run_waterfall(
             no_email, ledger.stage('finders'), vendors=vendors, on_found=sink.append,
-            budget=budget, config=cfg)
+            budget=budget, config=cfg, calls=vendor_calls)
         verified = verify_mod.verify(with_email + found_by_finders,
                                      ledger.stage('verify'),
                                      apify=apify, config=cfg, budget=budget,
@@ -1083,6 +1087,10 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
     # ---- 9. report
     _attribute_costs(passed, ledger=ledger, with_email=with_email, found=found_by_finders,
                      rechecks=rechecks, probed=probed, unit=budget.unit_cost, rows=rows)
+    for call in vendor_calls:
+        if call['person_id'] in rows:
+            rows[call['person_id']]['vendor_calls'].append(
+                {k: call[k] for k in ('vendor', 'http_status', 'verdict', 'detail')})
     report_rows = []
     for p in pick_list:
         row = rows[p.record_id]
@@ -1118,12 +1126,45 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         'catch_all_control': control,
         'attio_writes': attio_writes,
         'conventions': conventions,
+        'vendor_http_status': vendor_http_status(vendor_calls),
     }
     if setup_error:
         extra['setup_error'] = setup_error
     if station_error:
         extra['station_error'] = station_error
+    for line in _vendor_warnings(vendor_calls):
+        print(line, file=sys.stderr)
     return finish(extra, cost, error=bool(setup_error))
+
+
+def vendor_http_status(calls: list[dict]) -> dict[str, dict[str, int]]:
+    """{vendor: {'<http status> <verdict>': picks}}: what every finder
+    vendor answered this run, counted per pick (Prospeo answers up to 50
+    picks in one call; 'not_sent' is a pick an adapter skipped after three
+    refusals in a row). A refusal or an error shows here with its status,
+    so a vendor that stopped answering is visible in the report."""
+    out: dict[str, dict[str, int]] = {}
+    for call in calls:
+        status = 'not_sent' if call['http_status'] is None else call['http_status']
+        bucket = out.setdefault(call['vendor'], {})
+        key = f"{status} {call['verdict']}"
+        bucket[key] = bucket.get(key, 0) + 1
+    return {vendor: dict(sorted(bucket.items())) for vendor, bucket in out.items()}
+
+
+def _vendor_warnings(calls: list[dict]) -> list[str]:
+    """One stderr line per vendor that refused or errored on any pick."""
+    lines = []
+    for vendor in dict.fromkeys(c['vendor'] for c in calls):
+        bad = [c for c in calls if c['vendor'] == vendor and c['verdict'] in ('refused', 'error')]
+        if not bad:
+            continue
+        refused = sum(1 for c in bad if c['verdict'] == 'refused')
+        lines.append(f"[contact] WARNING: {vendor} did not answer {len(bad)} lookup(s) "
+                     f"({refused} refused, {len(bad) - refused} error), first: "
+                     f"{bad[0]['detail'][:120]}. Never read as a miss: those picks went on "
+                     f"to the next vendor")
+    return lines
 
 
 def _slug(label: str) -> str:

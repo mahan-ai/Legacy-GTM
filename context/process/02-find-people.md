@@ -34,7 +34,7 @@ ranks best-first inside a persona through `title_priority` (C6).
 | In | Out |
 |---|---|
 | accounts: a file of domains or Attio record ids, or one `--account DOMAIN`; each needs its Attio company with a LinkedIn page and a website | `tools/finder/runs/<date>-<label>-people.csv`: one row per person, columns `first_name, last_name, full_name, job_title, linkedin, company_domain, company_name, persona, target_level, role_type, found_via, source_list`; no email columns |
-| | `tools/finder/runs/<date>-<label>-accounts.csv`: `record_id, company_domain, people_found, attio_name, site_name, name_action, attio_linkedin, linkedin, linkedin_action` for every account searched, zero included; an account whose source failed is left out so it is searched again. The last six columns are the identity corrections ingest writes (C10) |
+| | `tools/finder/runs/<date>-<label>-accounts.csv`: `record_id, company_domain, people_found, attio_name, site_name, name_action, attio_linkedin, linkedin, linkedin_action` for every account searched, zero included; an account where any source could not run (a budget stop, a failed pull, no model, an Exa or model error) is left out so it is searched again, while the people its other sources found are still banked (2026-10-08). The last six columns are the identity corrections ingest writes (C10) |
 | | the ledgered run report `tools/finder/runs/<date>-<label>.json` |
 | `python3 -m tools.finder identity --accounts-file PATH --label L` (free: homepages only) | `tools/finder/runs/<date>-<label>-identity.csv`: `record_id, company_domain, attio_name, site_name, name_source, name_action, attio_linkedin, linkedin, linkedin_source, linkedin_action, detail`, plus its ledgered report; prints the name changes it proposes |
 

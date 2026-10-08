@@ -538,6 +538,63 @@ def test_probe_ok_run():
               companies.get('c-probe', {}).get('catch_all'), 'No')
 
 
+def test_vendor_errors_never_lock_a_pick_out():
+    """2026-10-08: a vendor's error answer (Prospeo's documented 400
+    INSUFFICIENT_CREDITS, a 500, a 401) is a refusal or an error, never a
+    miss, so a pick that no vendor ever answered ends api_error and writes
+    no contact_checked_at (the 30-day lockout). One genuine miss among the
+    errors still ends not_found and is stamped, as before. Every vendor
+    answer is in the row and counted by status in the report."""
+    domain = 'errs.example.com'
+    attio = {'companies': [_company('c-errs', domain, catch_all='No')],
+             'people': [_person('p-errors', 'Eve', 'Err', 'c-errs'),
+                        _person('p-miss', 'Max', 'Miss', 'c-errs')], 'queue': []}
+    vendors = {'verify': {}, 'garbage': {}, 'finds': {}, 'vendor_errors': []}
+    picks = [{'record_id': rid, 'account_id': 'c-errs', 'campaign_ids': ['1'],
+              'needs_contact': True} for rid in ('p-errors', 'p-miss')]
+    from .http import Response
+
+    def transport(url, headers, body):
+        if 'prospeo.io' in url:   # one call answers both picks
+            return Response(status=400, body={'error': True, 'error_code': 'INSUFFICIENT_CREDITS'},
+                            text='{"error": true, "error_code": "INSUFFICIENT_CREDITS"}')
+        miss = 'Max' in json.dumps(body)
+        if 'findymail' in url:
+            return (Response(status=200, body={'contact': None}, text='') if miss else
+                    Response(status=500, body={'message': 'Server Error'}, text=''))
+        return (Response(status=200, body={'email': None, 'email_status': 'not_found'}, text='')
+                if miss else Response(status=401, body={'error': 'unauthorized',
+                                                        'message': 'Missing or invalid API key.'},
+                                      text=''))
+
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(attio, vendors, dry_run=True)
+        fakes['transport'] = transport
+        code, report = run_contact(picks=picks, apply=False, label='t', today=TODAY,
+                                   runs_directory=d, **fakes)
+        _balanced('vendor errors', report)
+        check('vendor errors: exit 0', code, 0)
+        rows = _rows(report)
+        check('no vendor answered: api_error, never not_found',
+              (rows['p-errors']['outcome'], rows['p-errors']['reason']),
+              ('api_error', 'contact:api_error'))
+        check('no vendor answered: the finder stop names the refusal',
+              rows['p-errors']['detail'], 'finder:credits_exhausted')
+        check('no vendor answered: no contact_checked_at (no 30-day lockout)',
+              rows['p-errors']['writes'], None)
+        check('a genuine miss among errors: not_found, stamped checked',
+              (rows['p-miss']['outcome'], rows['p-miss']['writes']), ('not_found', CHECKED))
+        check('every vendor answer is on the row, with its status',
+              [(c['vendor'], c['http_status'], c['verdict']) for c in rows['p-errors']['vendor_calls']],
+              [('findymail', 500, 'error'), ('prospeo', 400, 'refused'),
+               ('anymailfinder', 401, 'error')])
+        check('the report counts answers by vendor and status',
+              report['report']['vendor_http_status'],
+              {'findymail': {'200 not_found': 1, '500 error': 1},
+               'prospeo': {'400 refused': 2},
+               'anymailfinder': {'200 not_found': 1, '401 error': 1}})
+
+
 def test_budget_cap_zero():
     with runs_redirect() as d:
         code = main(['--fixtures', FIXTURE_DIR, '--picks', os.path.join(FIXTURE_DIR, 'picks.json'),
@@ -886,6 +943,7 @@ TESTS = [
     test_queue_failure,
     test_probe_failed_run,
     test_probe_ok_run,
+    test_vendor_errors_never_lock_a_pick_out,
     test_budget_cap_zero,
     test_edge_world,
     test_known_catch_all_one_lookup,

@@ -82,7 +82,7 @@ python3 -m tools.finder.test_identity                                       # C8
 | 5 | `extract` | `teampage.py` | `xr:<domain>:<i>`, one per extracted row | keep a row only when its name and title are written verbatim in the page text, and the title sits within 150 characters of the name with no other extracted name in between (a grid shifted by one is stopped `extract:title_not_near_name`) |
 | 6 | `label` | `persona.py` | `SourceRecord.ledger_id` | `personas.json` rules decide persona or exclusion (the model reads the account as `identity.label_account_text`: the Attio name, plus "which calls itself <site name> on its website" unless the name is kept); three kinds of row go to the cheap model: titles no rule reads, C-suite titles that need a company check (a bare "partner", "business owner", "operating / regional partner", extra words beyond the C-suite vocabulary), and LinkedIn rows whose current position is at another company. Rows the model leaves unanswered are asked once more; still unanswered, a check row stops `label:unchecked` and an unknown row `label:unclassified` (fail closed) |
 | 7 | `merge` | `merge.py` | `SourceRecord.ledger_id` | one person per LinkedIn profile; a team-page record joins the profile with the same `models.name_key`, else the one open profile `models.match_name_key` finds under another spelling (no-space key, or same last name + first initial and the same persona), flagged `merge:name_variant`; records without a profile group by name key. The identity record (the LinkedIn one when there is one) passes, the rest stop `merge:duplicate`. Two profiles with one name at one account are one person with a duplicate profile: the best-ranked profile is the identity, the other stops `merge:duplicate`, flagged `merge:same_name_two_profiles` (2026-10-05 proof run: 5 of 253). Last, a URN (or blank) LinkedIn URL is swapped for the public slug URL Attio already holds for that person (exact or no-space name, one banked and one found person only), flagged `merge:linkedin_from_bank` |
-| 8 | `result` | `find.py` | `acct:<domain>` | an account where at least one source answered passes and is written to the accounts CSV, flagged `result:some_sources_failed` / `result:labels_unanswered` when another source failed or the persona model left rows unanswered; only an account where every source that applies failed stops `result:source_failed` |
+| 8 | `result` | `find.py` | `acct:<domain>` | an account where every source that applies answered passes and is written to the accounts CSV (flagged `result:labels_unanswered` when the persona model left rows unanswered); an account where any source could not run stops `result:source_failed` (detail names each one): its people stay in the people CSV and get banked, but it is not marked searched (2026-10-08) |
 
 `models.py` (`SourceRecord`, `FoundPerson`, `name_key`,
 `split_full_name`, `linkedin_profile_url`), `model.py` (the cheap-model
@@ -101,24 +101,46 @@ spine of this path.
 | `extract` | `extract:no_title` · `extract:name_not_on_page` · `extract:title_not_on_page` · `extract:title_not_near_name` · `extract:incomplete_name` · `extract:duplicate` | |
 | `label` | `label:no_name` · `label:no_title` · `label:not_current` · `label:title_noise` · `label:franchise_owner` · `label:board_or_advisor` · `label:different_company` · `label:side_business` · `label:not_target` · `label:unclassified` · `label:unchecked` | `label:model` · `label:model_disagreed` · `label:company_mismatch` |
 | `merge` | `merge:duplicate` | `merge:persona_conflict` · `merge:same_name_two_profiles` · `merge:name_variant` · `merge:linkedin_from_bank` |
-| `result` | `result:source_failed` | `result:some_sources_failed` · `result:labels_unanswered` |
+| `result` | `result:source_failed` | `result:labels_unanswered` · `result:some_sources_failed` (retired 2026-10-08, kept so old reports read) |
 
 A `linkedin:empty`, `website:no_team_page` or `website:no_people` is an
-answer, not a failure: the source looked and the firm has nobody there.
+answer, not a failure: the source looked and the firm has nobody there, and
+the account is marked searched (zero people included).
 `linkedin:no_company_linkedin` is neither (the pull cannot apply). A source
 that could not run (`linkedin:actor_failed`, `linkedin:budget_exceeded`,
 `website:model_unavailable`, `website:model_error`, `website:exa_failed`,
-`website:budget_exceeded`; `find._FAILED_PULL`, `find._FAILED_SITE`) costs
-the account only that source's people (I6, 2026-10-05): the account keeps
-every other source's people, is written to the accounts CSV (so ingest
-stamps `people_found_at` and the daily loop does not pay for its pulls
-again) and is flagged `result:some_sources_failed` with the failed sources
-in the detail and in the report's `partial_accounts`. Rows the persona model
-had to read but did not answer still stop `label:unchecked` /
-`label:unclassified` (never banked on the rule's guess); the account is
-flagged `result:labels_unanswered`. Only an account where no source answered
-stops `result:source_failed`, stays out of the accounts CSV and is searched
-again. To recover a flagged source, re-run `find --account <domain>` by hand.
+`website:budget_exceeded`; `find._FAILED_PULL`, `find._FAILED_SITE`) means
+the account was NOT searched (2026-10-08): it stops `result:source_failed`
+with every failed source in the detail, stays out of the accounts CSV, so
+ingest never stamps `people_found_at`, and the planner lists it for find
+again (`accounts:refill_needed`, people_found_at empty). The people the
+other sources found are still in the people CSV and get banked (the
+report's `incomplete_accounts` counts them in `people_found`), so the
+planner can pick them while the account waits for its re-search. The
+re-search runs all four pulls and the website again (about $0.14, the
+answered pulls included); ingest dedupes the people it finds twice.
+
+Why (silent-failure audit, 2026-10-08): until then (I6, 2026-10-05) an
+account where one source answered was written to the accounts CSV, flagged
+`result:some_sources_failed` and stamped searched for good, to save its
+pulls. The 2026-10-07/08 loop batches ran `find --cap-usd 0.10` per
+account: E and L ($0.088 priced) fit, O and X never did, and 181 accounts
+were stamped searched without their heads of operations or owner-title
+pulls (20 of them with nobody found at all). Re-running by hand was the
+documented recovery; nobody did. A budget stop now also prints one line,
+`[find] WARNING: the $0.10 budget cap skipped N LinkedIn pull(s) (O n, X n)
+...; N account(s) are NOT marked searched ...`, and the report carries
+`budget_skipped` (`cap_usd`, `pulls`, `by_pull`, `website`, `label_rows`,
+`accounts`). The gate prices the four pulls at $0.144 an account, so a
+per-account cap under $0.144 never runs X and can never mark an account
+with a LinkedIn page searched: every run of it comes back (and pays E and
+L again). Use the loop's default (`FIND_CAP`, $2) or at least $0.20 with
+room for the team-page call and the persona model. Rows the persona model had to read but did not answer still
+stop `label:unchecked` / `label:unclassified` (never banked on the rule's
+guess); a complete account with such rows is flagged
+`result:labels_unanswered` and stays marked searched (open: a label row
+skipped for budget alone is lost the same way; it only happens when the
+cap is hit after every source ran).
 
 ### Outputs (contract C1, exactly)
 
@@ -138,8 +160,8 @@ again. To recover a flagged source, re-run `find --account <domain>` by hand.
 - `tools/finder/runs/<date>-<label>-accounts.csv`, columns
   `record_id,company_domain,people_found,attio_name,site_name,name_action,attio_linkedin,linkedin,linkedin_action`
   (C9; the first three unchanged and first): every account searched,
-  including accounts with zero people and accounts where one source failed.
-  Only an account where every source failed is left out, so
+  including accounts with zero people. An account where any source could
+  not run is left out (its people are still in the people CSV), so
   `people_found_at` is not stamped and it is searched again. The ingest
   stamp writes `name = site_name` when `name_action` is `write` and
   `linkedin` when `linkedin_action` is `write` (C10); the finder never
@@ -153,9 +175,10 @@ again. To recover a flagged source, re-run `find --account <domain>` by hand.
 - `tools/finder/runs/<date>-<label>.json`: the ledgered run report, written
   even when a stage does not balance (the CLI then exits 1). Beyond the
   ledger it carries spend by vendor and per account, persona and
-  `found_via` counts, model use, `partial_accounts` (kept, with the failed source) and
-  `incomplete_accounts` (the accounts
-  left out of the accounts CSV, with the failed source).
+  `found_via` counts, model use, `partial_accounts` (marked searched, with
+  persona-model rows unanswered), `incomplete_accounts` (the accounts left
+  out of the accounts CSV: the failed sources and the `people_found` still
+  banked) and `budget_skipped` (what the cap stopped).
 - People are ordered by account (input order), then persona table order,
   then the persona's title priority, so the CSV reads best-first.
 
@@ -330,13 +353,13 @@ larger). A pull that returns more people than expected still completes, so
   Broker/Owner and Designated Broker used to be dropped by the old
   function map in `rank.py`; in `find`, any C-suite title is C-suite, and
   the department only sets `role_type`.
-- **`--no-model` skips team pages but still marks accounts searched.**
-  The website stage stops `website:model_unavailable` for every account;
-  an account whose LinkedIn pulls answered is written to the accounts CSV
-  flagged `result:some_sources_failed`, so banking it stamps
-  `people_found_at` without its team page ever being read. An account with
-  no LinkedIn page has nothing that answered and is left out. Use it to
-  look, not to bank.
+- **`--no-model` never marks an account searched.** The website stage
+  stops `website:model_unavailable` for every account, a source that could
+  not run, so every account stops `result:source_failed` and the accounts
+  CSV is empty; the LinkedIn people are still in the people CSV. Use it to
+  look. (Until 2026-10-08 it stamped every account whose pulls answered,
+  team page never read.) The same holds when OpenRouter runs dry
+  (`website:model_error`): the accounts come back, they are not lost.
 - **The model seam is `model.py`, not `llm.classify_titles`.** The finder
   needs a plain `chat(system, user)` that reports OpenRouter's
   `usage.cost`; `model.py` reuses `tools/ingest/llm.py`'s endpoint,
@@ -463,7 +486,8 @@ Flags (never affect `balance()`): `roster:duplicate_profile`, `roster:capped`,
 `rank:resolve_failed`, `rank:slug_unresolved`, `convention:pattern_learned`,
 `convention:catch_all_domain`, `finder:off_domain`, `finder:credits_exhausted`
 (a refusal that's still falling through the waterfall, not terminal),
-`finder:vendor_error` (a skipped rung, not terminal — see the gotcha below),
+`finder:vendor_error` (a rung that errored or was skipped, not terminal —
+see the gotchas below),
 `verify:catch_all_unknown` (the domain's control was inconclusive; the
 person keeps vulnv's own verdict — a note, never a downgrade).
 
@@ -623,8 +647,43 @@ behaviour exactly.
   from `finders.build_vendors` entirely, and `run_waterfall` SKIPS that one
   rung (flags it, keeps the row pending) rather than aborting the whole
   waterfall. A row only stops terminally — `finder:credits_exhausted` or
-  `finder:vendor_error` / `no_api_key` — once every configured rung has
-  been walked or skipped and no vendor ever gave it a real try.
+  `finder:vendor_error` — once every configured rung has been walked or
+  skipped and no vendor ever gave it a real try.
+- **Only a vendor's answer can be a miss (2026-10-08).** `finders.classify`
+  reads every response before an adapter parses it: a 2xx JSON object with
+  no error in it is an answer; a non-2xx, a 2xx body carrying `error: true`,
+  an `error` string or an `error_code`, a transport failure or an
+  unparseable body is a refusal (credit, quota, limit, plan, subscription
+  words, or 402/423/429) or an error, never `not_found`. Prospeo documents
+  its errors as HTTP 400 `{"error": true, "error_code": ...}`
+  (INSUFFICIENT_CREDITS, INVALID_API_KEY, INVALID_REQUEST, INTERNAL_ERROR;
+  429 for its rate limit; prospeo.io/api-docs/bulk-enrich-person, read
+  2026-10-08). Until this fix that 400 body reached `Prospeo._parse`, which
+  found no `matched`/`not_matched` list and recorded every person in the
+  batch `not_found`: the contact step then stamped `contact_checked_at` and
+  locked them out for 30 days. Anymailfinder errors are
+  `{"error": "bad_request" | "unauthorized" | "upgrade_needed", "message"}`
+  at 400/401/402; Findymail's are `{"error": ...}` at 402/423 and Laravel's
+  `{"message": ...}` at 401/422/500. A Prospeo record in
+  `invalid_datapoints` (not tried) or missing from the response is an
+  error too. An error now falls through to the next rung like a refusal
+  (flag `finder:vendor_error`, detail `<vendor> http_<status>: <what it
+  said>`); a row no vendor ever answered stops `finder:credits_exhausted`
+  (refused somewhere) or `finder:vendor_error` (only errors), both
+  `contact:api_error`, so no `contact_checked_at` is written and the next
+  run retries it. One genuine miss anywhere still makes it `not_found`.
+  Fixtures: `fixtures/prospeo_*.json`, `findymail_*.json`,
+  `anymailfinder_*.json`, each with its `source`.
+- **Every vendor answer carries its HTTP status.** `Find.http_status` is in
+  each line of the `-contact-finds.jsonl` log; the contact report has
+  `vendor_calls` on every row (`vendor`, `http_status`, `verdict`, `detail`,
+  in waterfall order) and `vendor_http_status` for the run
+  (`{vendor: {'<status> <verdict>': picks}}`, counted per pick: Prospeo
+  answers up to 50 picks in one call). A vendor that refused or errored
+  also prints one `[contact] WARNING` line. Open: Findymail does not
+  document its miss shape; the adapter reads a 2xx without a contact as a
+  miss. If a live report ever shows `findymail 404 error` on misses, its
+  misses are 404s and need mapping to `not_found`.
 - **Anymailfinder v5.1 answers `email_status`, not `validation`**
   (2026-10-08). The adapter read only v5.0's `validation`, so every v5.1
   find was recorded `not_found`: 4 finds in three weeks with 9,976 credits

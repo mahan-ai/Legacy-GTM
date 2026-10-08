@@ -148,6 +148,10 @@ class Find:
     detail: str = ''
     credits: int = 0
     off_domain: bool = False   # email host != account.domain
+    # The vendor's HTTP status for the call that gave this verdict (0 = no
+    # answer at all); None when no call was made (an adapter stopped after
+    # three refusals). Logged so a refusal or an error is never invisible.
+    http_status: int | None = None
 
 
 # ------------------------------------------------- the find path (WP-A, 2026-10-05)
