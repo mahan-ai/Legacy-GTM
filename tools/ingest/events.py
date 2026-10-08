@@ -436,7 +436,7 @@ def _mrkdwn(value: str) -> str:
     return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-_ALERT_TITLES = {"reply_received": "Positive email reply",
+_ALERT_TITLES = {"reply_received": "🚨 Positive email reply",  # siren: Luka 2026-10-08
                  "lead_interested": "Lead marked interested",
                  "lead_meeting_booked": "Meeting booked"}
 
@@ -2544,7 +2544,7 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
            [b["type"] for b in alert] == ["header", "section", "divider", "section", "context"],
            failures)
     _check("Block Kit: header says 'Positive email reply'",
-           alert[0]["text"]["text"] == "Positive email reply", failures)
+           alert[0]["text"]["text"] == "🚨 Positive email reply", failures)
     _check("Block Kit: fields carry Person, Company (by name), Campaign, Received, Jev",
            all(k in alert_json for k in ("*Person*", "*Company*\\nPortico", "*Campaign*",
                                          "*Received (US Eastern)*", "*Jev*\\ninterested (0.90)")),

@@ -593,7 +593,7 @@ def _attio_shaped(ev: dict, lead: dict | None) -> tuple[dict, dict]:
 
 
 QUESTION_TITLE = "Question from a lead"
-POSITIVE_TITLE = "Positive email reply"
+POSITIVE_TITLE = "🚨 Positive email reply"  # siren: Luka 2026-10-08
 
 
 _INVISIBLE = re.compile(r"[\s\u200b\u200c\u200d\u2060\ufeff]+")
