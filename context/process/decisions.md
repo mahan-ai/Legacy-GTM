@@ -600,3 +600,9 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
   - **Safety net:** a reply in a referral campaign from an unknown person still goes to the reply agent.
   - **Hold:** Luka holds Approve on Alexandra Haughey until this ships.
 - **Podcast: intro call first, never "no prep" (Luka, 2026-10-08):** "we dont want to schedule the podcast booking straight we want to scheudle a call to get to know each other and if it clicks then we schedule a podcast call seperately. can also be a quick phone call if they prefer ... i dont want to say no prep. we do want to prep ... give them an off ramp ... needs to be a mutual fit." The reply-agent playbook, Luka's bio, the voice example and the strategy table were updated, and `text_guards` blocks "no prep". Greg Paielli's draft was regenerated under the new rule; the old draft was deleted. Open: the live podcast campaign copy itself still says "25 minutes on zoom, no prep" (copy session's file).
+- **Objection handling, follow-up dates, Microsoft reply check (Luka, 2026-10-08):** Luka: "where are we with neutral/light objections/not interested handling? i think we can turn those into conversations. at least 25% of the time?" Chosen builds:
+  - **Objections:** a hard no (remove me, stop, hostile) stays quiet. A soft no or an objection with a reason gets one curious, off-ramped reply, drafted only, in a compact 🟡 thread. The sheet tracks the re-engagement rate toward the 25% goal.
+  - **Follow-up dates:** a promised "I'll reach back out on <date>" gets a drafted follow-up in the lead's thread on that date.
+  - **Microsoft reply check:** our own 2-minute check on the Microsoft sender inboxes, because Smartlead polls them only every 30–60 min. Research first.
+  - **Not chosen this round:** the landing-page facts update and the crash alarm.
+  - **Also:** the agent stops writing the Smartlead Out Of Office category so it can't clash with the auto-reactivation turned on in 60d6cf9.
