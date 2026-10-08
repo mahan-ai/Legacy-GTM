@@ -454,6 +454,33 @@ def cmd_backfill(args) -> int:
     return 0
 
 
+def cmd_rebuild_cards(args) -> int:
+    """Old single-message PENDING referral cards -> the compact layout, in
+    place (a 2-line parent + the email card in its thread). Runs inside the
+    reply-agent Lambda (its S3 state and Slack token): one synchronous
+    invoke, kind "rebuild_cards". Dry unless --apply; idempotent."""
+    import subprocess
+    import tempfile
+    function = "gtm-reply-agent" if args.env == "prod" else "gtm-reply-agent-dev"
+    with tempfile.TemporaryDirectory() as tmp:
+        payload, out = os.path.join(tmp, "in.json"), os.path.join(tmp, "out.json")
+        with open(payload, "w") as f:
+            json.dump({"kind": "rebuild_cards", "apply": bool(args.apply)}, f)
+        subprocess.run(["aws", "lambda", "invoke", "--function-name", function,
+                        "--cli-binary-format", "raw-in-base64-out", "--payload", f"file://{payload}",
+                        out], check=True, stdout=subprocess.DEVNULL)
+        result = json.load(open(out))
+    for card in (result or {}).get("cards") or []:
+        print(f"{card.get('y_email')}: {card.get('action')} (status {card.get('status')}, "
+              f"ts {card.get('ts')}" + (f", thread card {card['detail_ts']}" if card.get("detail_ts") else "")
+              + ")")
+    if not (result or {}).get("ok"):
+        print(f"failed: {result}")
+        return 1
+    print(f"{function}: " + ("applied" if args.apply else "dry run, nothing changed"))
+    return 0
+
+
 # The real referrals in the first 8 prod replies ("Replies" tab). Only PMC
 # came from a sales campaign; TAM (podcast) and Stellar (content) are
 # personal lanes, which REFERRAL_LANES (default "sales", Luka 2026-10-08)
@@ -593,6 +620,9 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--to", default="lukaeric@naironapp.com")
     f.add_argument("--n", type=int, default=1)
     f.add_argument("--apply", action="store_true")
+    rc = sub.add_parser("rebuild-cards", help="old pending referral cards -> the compact layout")
+    rc.add_argument("--env", choices=("dev", "prod"), required=True)
+    rc.add_argument("--apply", action="store_true")
     b = sub.add_parser("backfill")
     b.add_argument("--lead", action="append", default=None,
                    help="a past lead whose reply named a replacement (repeatable); "
@@ -610,6 +640,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_falsify(args)
     if args.cmd == "backfill":
         return cmd_backfill(args)
+    if args.cmd == "rebuild-cards":
+        return cmd_rebuild_cards(args)
     parser.print_help()
     return 1
 

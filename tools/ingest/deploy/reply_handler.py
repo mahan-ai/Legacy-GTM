@@ -8,6 +8,7 @@ the env-built `reply_agent.Agent`, nothing else.
                                                 after the Slack signature check
     {"kind": "referral", "event": {...}}       from `referrals backfill --apply`
     {"kind": "category", "event": {...}}       from `reply_agent backfill-categories --apply`
+    {"kind": "rebuild_cards", "apply": bool}   from `referrals rebuild-cards`
 
 Both arrive as async invokes. Deploy it with retries off (deploy-dev.sh sets
 MaximumRetryAttempts 0): a reply that sends email is handled at most once,
@@ -57,6 +58,18 @@ class S3Store:
                                Body=json.dumps(value, default=str).encode(),
                                ContentType="application/json")
 
+    def list(self, prefix: str) -> list[str]:
+        keys, token = [], None
+        while True:
+            kwargs = {"Bucket": self.bucket, "Prefix": prefix}
+            if token:
+                kwargs["ContinuationToken"] = token
+            page = self.client.list_objects_v2(**kwargs)
+            keys += [o["Key"] for o in page.get("Contents") or []]
+            if not page.get("IsTruncated"):
+                return sorted(keys)
+            token = page.get("NextContinuationToken")
+
 
 def handler(event: dict, context) -> dict:
     agent = reply_agent.Agent.from_env(S3Store(BUCKET))
@@ -68,6 +81,9 @@ def handler(event: dict, context) -> dict:
     if kind == "referral":
         # `referrals backfill --apply`: the referral flow alone for a past reply.
         return agent.handle_referral(event.get("event") or {})
+    if kind == "rebuild_cards":
+        # `referrals rebuild-cards [--apply]`: old pending referral cards -> compact.
+        return agent.rebuild_cards(apply=bool(event.get("apply")))
     if kind == "category":
         # `reply_agent backfill-categories --apply`: one lead's Smartlead category.
         return agent.handle_category(event.get("event") or {})

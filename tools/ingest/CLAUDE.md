@@ -2806,7 +2806,18 @@ call. Only when the original campaign's lane is in `REFERRAL_LANES`
 (default `sales`; Luka: podcast, mentorship and content are personal asks)
 does it go on: Exa for Y's title (dev: the fixture's title) → level
 (`enrich.target_level`), one rewrite of X's original email for Y, and a
-card in Slack with
+card in Slack. The card is two messages (Luka, 2026-10-08: "much smaller"):
+a top-level line ("🔁 Referral · X left Company → Y (scope) · title ·
+L2 → referral/Leasing/L2" + "Email + approve in thread ↓") and, in its
+thread, the subject, the email, the labelled bump and the buttons. A click
+updates both (the record keeps `card.ts` = the thread message and
+`card.parent_ts`); a card from before this change (no `parent_ts`) is
+updated in place as before. `python3 -m tools.ingest.referrals
+rebuild-cards --env prod|dev [--apply]` (dry by default, idempotent) turns
+every PENDING old card into the compact layout in place: the email card is
+posted in the old message's thread (`detail_ts`), then the old message is
+updated to the 2-line parent. Never deleted, so replies in its thread stay. If the thread message cannot be posted, the
+parent is deleted and nothing is saved. The buttons are
 Approve & queue / Skip (or Queue as L1..L4 when no title was found).
 Approve adds Y to the level's referral campaign with `ref_subject`,
 `ref_body`, `ref_bump` (bump 4 days later), starts a DRAFTED campaign, and

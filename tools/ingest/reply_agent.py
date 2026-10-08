@@ -721,10 +721,8 @@ def failure_blocks(reason: str) -> tuple[str, list]:
     return text, [_section(text)]
 
 
-def referral_card_blocks(rec: dict, *, status_line: str = "", with_actions: bool = True
-                         ) -> tuple[str, list]:
-    """The referral approval card: who left, who now, title, level and
-    campaign, the rewritten email and bump, and the buttons."""
+def referral_head(rec: dict) -> str:
+    """One line: who left, who now, title, level -> campaign."""
     m = events_mod._mrkdwn
     x, y = rec.get("x_name") or rec.get("x_email"), rec.get("y_name") or rec.get("y_email")
     who = f"{m(x)} left {m(rec.get('company') or 'the company')}" if rec.get("original_left") \
@@ -732,11 +730,33 @@ def referral_card_blocks(rec: dict, *, status_line: str = "", with_actions: bool
     scope = f" ({m(rec['scope'])})" if rec.get("scope") else ""
     level = rec.get("level")
     route = f"{level} \u2192 {m(rec.get('campaign_name') or '')}" if level else "level unknown, pick one"
-    head = (f"\U0001F501 *Referral* · {who} \u2192 *{m(y)}*{scope} · "
+    return (f"\U0001F501 *Referral* · {who} \u2192 *{m(y)}*{scope} · "
             f"{m(rec.get('title') or 'title unknown')} · {route}")
-    blocks: list = [_section(head),
-                    _section(f"*Subject:* {m(rec.get('subject') or '')}\n" + _quote(rec.get("body") or "")),
-                    _section("*Bump, 4 days later if no reply:*\n" + _quote(rec.get("bump") or ""))]
+
+
+REFERRAL_THREAD_HINT = "Email + approve in thread \u2193"
+
+
+def referral_parent_blocks(rec: dict, *, status_line: str = "") -> tuple[str, list]:
+    """The small top-level message (Luka, 2026-10-08: "just a few lines,
+    then a replied-to thread with the email and bump with actions")."""
+    x, y = rec.get("x_name") or rec.get("x_email"), rec.get("y_name") or rec.get("y_email")
+    return (f"Referral: {x} \u2192 {y}",
+            [_section(referral_head(rec)), _context(status_line or REFERRAL_THREAD_HINT)])
+
+
+def referral_card_blocks(rec: dict, *, status_line: str = "", with_actions: bool = True,
+                         head: bool = True) -> tuple[str, list]:
+    """The referral email card: the rewritten email and bump, X's reply,
+    and the buttons. `head=False` is the thread reply under
+    `referral_parent_blocks`; `head=True` is the old single-message card
+    (records from before 2026-10-08 14:30 have no `parent_ts`)."""
+    m = events_mod._mrkdwn
+    x, y = rec.get("x_name") or rec.get("x_email"), rec.get("y_name") or rec.get("y_email")
+    level = rec.get("level")
+    blocks: list = ([_section(referral_head(rec))] if head else []) + [
+        _section(f"*Subject:* {m(rec.get('subject') or '')}\n" + _quote(rec.get("body") or "")),
+        _section("*Bump, 4 days later if no reply:*\n" + _quote(rec.get("bump") or ""))]
     if rec.get("reply_snippet"):
         blocks.append(_context(f"{m(_first_name(x))}'s reply: \u201c{m(rec['reply_snippet'])}\u201d"))
     if rec.get("problems"):
@@ -765,7 +785,8 @@ def referral_card_blocks(rec: dict, *, status_line: str = "", with_actions: bool
                                                                "text": f"Queue as {lvl}"}}
                         for lvl in referrals_mod.LEVELS] + [skip]
         blocks.append({"type": "actions", "elements": elements})
-    return f"Referral: {x} \u2192 {y}", blocks
+    return (f"Referral: {x} \u2192 {y}" if head else f"Referral email for {y}: {rec.get('subject') or ''}",
+            blocks)
 
 
 def referral_candidate(ev: dict, email: str) -> bool:
@@ -1394,6 +1415,9 @@ class MemoryStore:
     def put(self, key: str, value: dict) -> None:
         self.data[key] = json.loads(json.dumps(value, default=str))
 
+    def list(self, prefix: str) -> list[str]:
+        return sorted(k for k in self.data if k.startswith(prefix))
+
 
 # ──────────────────────────────────────────────────────────────── agent
 
@@ -1872,9 +1896,20 @@ class Agent:
                    bump=str(rewrite.get("bump") or "").strip(),
                    rewrite_reason=str(rewrite.get("reason") or "")[:300], problems=problems,
                    rewrite_usage=usage)
-        fallback, blocks = referral_card_blocks(rec)
-        ts = self.slack.post(self.config.channel, fallback, blocks)
-        rec["card"] = {"channel": self.config.channel, "ts": ts}
+        channel = self.config.channel
+        ptext, pblocks = referral_parent_blocks(rec)
+        parent_ts = self.slack.post(channel, ptext, pblocks)
+        fallback, blocks = referral_card_blocks(rec, head=False)
+        try:
+            ts = self.slack.post(channel, fallback, blocks, thread_ts=parent_ts)
+        except Exception:
+            # No card without its buttons: take the parent back, save nothing.
+            try:
+                self.slack.delete(channel, parent_ts)
+            except ReplyAgentError:
+                pass
+            raise
+        rec["card"] = {"channel": channel, "ts": ts, "parent_ts": parent_ts}
         self.store.put(self.referral_key(y_email), rec)
         return rec
 
@@ -1967,19 +2002,70 @@ class Agent:
         self._referral_sheet_note(rec, f"queued by {user} ({level})")
         return {"ok": True, "action": "queued", "campaign_id": cid, "level": level}
 
+    def rebuild_cards(self, apply: bool = False) -> dict:
+        """Old single-message PENDING referral cards -> the compact layout,
+        in place (Luka, 2026-10-08: "so big and numbing our alerts
+        channel"): the email card is posted as a reply in the old message's
+        thread (its ts kept as `detail_ts`), then the old message is
+        updated to the 2-line parent (its buttons gone). Same record, same
+        ids. Idempotent: a step already done is never repeated. Dry unless
+        `apply`."""
+        cards = []
+        for key in self.store.list(f"{self.config.prefix}referrals/"):
+            rec = self.store.get(key) or {}
+            card = rec.get("card") or {}
+            item = {"y_email": rec.get("y_email"), "status": rec.get("status"), "ts": card.get("ts")}
+            if rec.get("status") != "pending":
+                item["action"] = "skip: not pending"
+            elif not (card.get("channel") and card.get("ts")):
+                item["action"] = "skip: no card"
+            elif card.get("parent_ts") and rec.get("parent_compact", True):
+                item["action"] = "skip: already compact"
+            elif not apply:
+                item["action"] = "would rebuild"
+            else:
+                if not rec.get("detail_ts"):
+                    old_ts = card["ts"]
+                    text, blocks = referral_card_blocks(rec, head=False)
+                    detail = self.slack.post(card["channel"], text, blocks, thread_ts=old_ts)
+                    rec.update(detail_ts=detail, parent_compact=False,
+                               card={"channel": card["channel"], "ts": detail, "parent_ts": old_ts})
+                    self.store.put(key, rec)
+                ptext, pblocks = referral_parent_blocks(rec)
+                self.slack.update(rec["card"]["channel"], rec["card"]["parent_ts"], ptext, pblocks)
+                rec.update(parent_compact=True, rebuilt_at=_iso(self.now()))
+                self.store.put(key, rec)
+                item.update(action="rebuilt", detail_ts=rec["detail_ts"], parent_ts=rec["card"]["parent_ts"])
+            cards.append(item)
+        result = {"ok": True, "action": "rebuild_cards", "apply": apply, "cards": cards}
+        self.log(kind="rebuild_cards", apply=apply,
+                 rebuilt=sum(1 for c in cards if c.get("action") == "rebuilt"),
+                 pending=sum(1 for c in cards if c.get("action") in ("would rebuild", "rebuilt")))
+        return result
+
     def _update_card(self, rec: dict, line: str, keep_actions: bool = False) -> None:
+        """The card's thread message (buttons gone, the outcome line) and,
+        for a two-message card, the parent's status line. An old
+        single-message card (no `parent_ts`) keeps its head."""
         card = rec.get("card") or {}
         if not card.get("ts"):
             return
+        parent = card.get("parent_ts")
         if keep_actions:
-            text, blocks = referral_card_blocks(rec)
+            text, blocks = referral_card_blocks(rec, head=not parent)
             blocks.insert(-1, _context(line))
         else:
-            text, blocks = referral_card_blocks(rec, status_line=line)
+            text, blocks = referral_card_blocks(rec, status_line=line, head=not parent)
         try:
             self.slack.update(card["channel"], card["ts"], text, blocks)
         except ReplyAgentError as e:
             self.log(kind="slack_error", lead=rec.get("y_email"), error=str(e))
+        if parent and not keep_actions:
+            ptext, pblocks = referral_parent_blocks(rec, status_line=line)
+            try:
+                self.slack.update(card["channel"], parent, ptext, pblocks)
+            except ReplyAgentError as e:
+                self.log(kind="slack_error", lead=rec.get("y_email"), error=str(e))
 
     def _referral_sheet_note(self, rec: dict, outcome: str) -> None:
         if not (self.sheet.enabled and rec.get("sheet_row")):
@@ -2699,6 +2785,7 @@ class _Fakes:
         self.token_error: str | None = None
         self.slack_invalid = 0          # next N chat.postMessage with blocks -> invalid_blocks
         self.slack_fail_hard = False    # ...text-only posts too
+        self.slack_invalid_thread = False  # ...thread replies only
         self.delete_fails = False
         self.not_leads: set[str] = set()      # addresses Smartlead has no lead for
         self.exa_results: dict[str, list] = {}
@@ -2727,7 +2814,8 @@ class _Fakes:
                            "headers": dict(request.header_items()), "timeout": timeout})
         if url.startswith(SLACK_API):
             if url.endswith("chat.postMessage") and self.slack_invalid and body and (
-                    body.get("blocks") is not None or self.slack_fail_hard):
+                    body.get("blocks") is not None or self.slack_fail_hard) and (
+                    not self.slack_invalid_thread or body.get("thread_ts")):
                 self.slack_invalid -= 1
                 return 200, b'{"ok": false, "error": "invalid_blocks"}'
             if url.endswith("chat.postMessage"):
@@ -3328,6 +3416,12 @@ def selftest() -> list[str]:
                  "target": {"stats_id": "st-1", "message_id": "<x>", "time": _iso(now), "email_body": ""}})
         rL = a37.handle_action({"action": "send", "draft_id": "legacy1", "user_name": "luka"})
         # ---- referrals (Luka, 2026-10-08): the real PMC / TAM / Burkely / Bay replies
+        def is_card(c):      # the thread reply with the email and the buttons
+            return "Referral" in c["body"]["text"] and bool(c["body"].get("thread_ts"))
+
+        def is_parent(c):    # the small top-level message
+            return "Referral" in c["body"]["text"] and not c["body"].get("thread_ts")
+
         ref_cfg = dict(referral_campaigns={"L1": "9001", "L2": "9002", "L3": "9003", "L4": "9004"},
                        referral_env="dev", exa_key="exa-SECRET-key")
         pmc_reply = ("Thank you for your message. As of August 12th 2026, I am no longer with PMC "
@@ -3369,7 +3463,11 @@ def selftest() -> list[str]:
         f40.model_outputs = [pmc_extract, rewrite_ok]
         r40 = a40.handle_reply(pmc_ev)
         card40 = next((c for c in f40.slack("chat.postMessage")
-                       if "Referral" in c["body"]["text"]), {"body": {"blocks": [], "text": ""}})
+                       if is_card(c)), {"body": {"blocks": [], "text": ""}})
+        parent40 = next((c for c in f40.slack("chat.postMessage")
+                         if is_parent(c)), {"body": {"blocks": [], "text": "", "ts": None}})
+        parent40_ts = (s40.data.get(a40.referral_key("alexandrah@pmcpropertygroup.com")) or {}) \
+            .get("card", {}).get("parent_ts")
         rec40 = s40.data.get(a40.referral_key("alexandrah@pmcpropertygroup.com")) or {}
         row40 = (f40.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
         model40 = f40.model_calls()
@@ -3387,9 +3485,9 @@ def selftest() -> list[str]:
                                   "user_name": "luka"})
         # the same referral named again later: one card per referred email
         f40.model_outputs = [pmc_extract]
-        cards_before = len([c for c in f40.slack("chat.postMessage") if "Referral" in c["body"]["text"]])
+        cards_before = len([c for c in f40.slack("chat.postMessage") if is_card(c)])
         r40b = a40.handle_reply(dict(pmc_ev, smartlead=dict(pmc_ev["smartlead"], message_id="<pmc2@x>")))
-        cards_after = len([c for c in f40.slack("chat.postMessage") if "Referral" in c["body"]["text"]])
+        cards_after = len([c for c in f40.slack("chat.postMessage") if is_card(c)])
         # TAM: name from the address, Exa finds no title -> level buttons
         a42, f42, s42 = make(**ref_cfg)
         f42.not_leads = {"dara.vaziri@tamresidential.com"}
@@ -3406,7 +3504,7 @@ def selftest() -> list[str]:
                                          "inquiries to dara.vaziri@tamresidential.com.", "<tam@x>",
                                          lead_name="Jonathan D", company_name="TAM Residential",
                                          cid="4102459"))
-        card42 = next((c for c in f42.slack("chat.postMessage") if "Referral" in c["body"]["text"]),
+        card42 = next((c for c in f42.slack("chat.postMessage") if is_card(c)),
                       {"body": {"blocks": []}})
         actions42 = [e.get("value") for b in card42["body"]["blocks"] if b.get("type") == "actions"
                      for e in b["elements"]]
@@ -3435,7 +3533,7 @@ def selftest() -> list[str]:
         bad = dict(rewrite_ok, body="Hi Alexandra \u2014 quick one.\n\nBest,\nLuka")
         f46.model_outputs = [pmc_extract, bad, bad]
         r46 = a46.handle_reply(pmc_ev)
-        card46 = next((c for c in f46.slack("chat.postMessage") if "Referral" in c["body"]["text"]),
+        card46 = next((c for c in f46.slack("chat.postMessage") if is_card(c)),
                       {"body": {"blocks": []}})
         buttons46 = [e.get("action_id") for b in card46["body"]["blocks"] if b.get("type") == "actions"
                      for e in b["elements"]]
@@ -3461,7 +3559,7 @@ def selftest() -> list[str]:
                                      text="Not my area, talk to my colleague Sam Reed at "
                                           "sam.reed@devco.com, she runs leasing.",
                                      reply_class={"type": "other_human", "confidence": 0.6}))
-        card49 = next((c for c in f49.slack("chat.postMessage") if "Referral" in c["body"]["text"]),
+        card49 = next((c for c in f49.slack("chat.postMessage") if is_card(c)),
                       {"body": {"blocks": [{"text": {"text": ""}}]}})
         # dev: a referred test inbox takes its title from the fixture, no Exa call
         a50, f50, s50 = make(**ref_cfg)
@@ -3492,7 +3590,7 @@ def selftest() -> list[str]:
                                            "jordan@devco.com", f"<pl-{lane}@x>", cid=cid))
             row_ = (f_.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
             personal[lane] = (r_, len(f_.model_calls()), list(f_.exa_queries),
-                              [c for c in f_.slack("chat.postMessage") if "Referral" in c["body"]["text"]],
+                              [c for c in f_.slack("chat.postMessage") if is_card(c)],
                               row_[14], s_.data.get(a_.referral_key("jordan@devco.com")))
         a_cfg = Config.from_env({"REFERRAL_LANES": "sales, Podcast, bogus"})
         lanes_env = (Config.from_env({}).referral_lanes, a_cfg.referral_lanes)
@@ -3511,13 +3609,15 @@ def selftest() -> list[str]:
         # invalid_blocks fallback on the referral card (prod PMC, 2026-10-08)
         a70, f70, s70 = make(**ref_cfg)
         f70.slack_invalid = 1
+        f70.slack_invalid_thread = True     # the email card (thread reply) fails once
         f70.not_leads = {"alexandrah@pmcpropertygroup.com"}
         f70.history = original_sent
         f70.model_outputs = [pmc_extract, rewrite_ok]
         a70.handle_reply(pmc_ev)
         fb_posts = [(c["body"].get("text"), c["body"].get("blocks"), c["body"].get("text", ""))
                     for c in f70.slack("chat.postMessage")]
-        fb_ts = len(fb_posts) == 2
+        fb_ts = len(fb_posts) == 3 and fb_posts[0][2].startswith("Referral:")
+        fb_posts = fb_posts[1:]          # [the refused card, its minimal fallback]
         a73, f73, _ = make()
         f73.slack_invalid = 2
         a73.slack.post("C-TEST", "Referral: Sharee -> Alexandra",
@@ -3534,6 +3634,53 @@ def selftest() -> list[str]:
         f71.history = original_sent
         f71.model_outputs = [pmc_extract, rewrite_ok]
         a71.handle_reply(pmc_ev)
+        # an old single-message card (no parent_ts) still works when clicked
+        a75, f75, s75 = make(**ref_cfg)
+        old_rec = {"y_email": "kim@oldco.com", "y_name": "Kim Old", "first_name": "Kim", "last_name": "Old",
+                   "title": "Leasing Manager", "level": "L2", "campaign_name": "dev-referral/L2",
+                   "x_email": "x@oldco.com", "x_name": "Xavier Old", "company": "Old Co",
+                   "original_left": True, "subject": "s", "body": "b", "bump": "u", "problems": [],
+                   "status": "pending", "card": {"channel": "C-TEST", "ts": "1700000000.000001"}}
+        s75.put(a75.referral_key("kim@oldco.com"), old_rec)
+        r75 = a75.handle_action({"type": "block_actions", "user": {"name": "luka"},
+                                 "actions": [{"action_id": REF_APPROVE_ACTION_ID, "value": "kim@oldco.com"}]})
+        # rebuild-cards: an old pending card (level unknown) -> compact, in place
+        a76, f76, s76 = make(**ref_cfg)
+        old_pending = {"y_email": "AlexandraH@PMCPropertyGroup.com", "y_name": "Alexandra Haughey",
+                       "first_name": "Alexandra", "last_name": "Haughey", "title": "", "level": None,
+                       "campaign_name": "", "x_email": "shareec@pmcpropertygroup.com",
+                       "x_name": "Sharee Covington", "company": "PMC Property Group Apartments",
+                       "original_left": True, "scope": "leasing items", "subject": "the 1-bed",
+                       "body": "Alexandra, Sharee Covington suggested I reach out to you.\n\nBest,\nLuka",
+                       "bump": "Alexandra, worth a look?\n\nBest,\nLuka", "problems": [],
+                       "status": "pending", "card": {"channel": "C-TEST", "ts": "1700000000.000009"}}
+        s76.put(a76.referral_key("AlexandraH@PMCPropertyGroup.com"), old_pending)
+        s76.put(a76.referral_key("kim@oldco.com"), dict(old_rec, status="queued"))
+        dry76 = a76.rebuild_cards(apply=False)
+        calls_after_dry76 = len(f76.calls)
+        app76 = a76.rebuild_cards(apply=True)
+        rec76 = s76.data.get(a76.referral_key("AlexandraH@PMCPropertyGroup.com")) or {}
+        posts76 = f76.slack("chat.postMessage")
+        upds76 = f76.slack("chat.update")
+        again76 = a76.rebuild_cards(apply=True)
+        posts76b, upds76b = len(f76.slack("chat.postMessage")), len(f76.slack("chat.update"))
+        click76 = a76.handle_action({"type": "block_actions", "user": {"name": "luka"}, "actions": [
+            {"action_id": f"{REF_LEVEL_ACTION_ID}_L2", "value": "AlexandraH@PMCPropertyGroup.com|L2"}]})
+        upd76_click = {c["body"]["ts"] for c in f76.slack("chat.update")[upds76b:]}
+        # a half-done rebuild (thread posted, parent not yet compact): only the update runs
+        a77, f77, s77 = make(**ref_cfg)
+        s77.put(a77.referral_key("AlexandraH@PMCPropertyGroup.com"),
+                dict(old_pending, detail_ts="1700000000.000010", parent_compact=False,
+                     card={"channel": "C-TEST", "ts": "1700000000.000010",
+                           "parent_ts": "1700000000.000009"}))
+        app77 = a77.rebuild_cards(apply=True)
+        # the parent posts, the thread card cannot: the parent is taken back
+        a74, f74, s74 = make(**ref_cfg)
+        f74.slack_invalid, f74.slack_fail_hard, f74.slack_invalid_thread = 99, True, True
+        f74.not_leads = {"alexandrah@pmcpropertygroup.com"}
+        f74.history = original_sent
+        f74.model_outputs = [pmc_extract, rewrite_ok]
+        a74.handle_reply(pmc_ev)
         # replay --draft-only: rebuild the event from Smartlead, the agent drafts
         f_r = _Fakes()
         f_r.history = history()
@@ -3960,17 +4107,25 @@ def selftest() -> list[str]:
            failures)
     _check("PMC: Alexandra acted on, processing@ (role mailbox) skipped, one card",
            r40.get("referrals") == ["AlexandraH@PMCPropertyGroup.com"]
-           and len([c for c in f40.slack("chat.postMessage") if "Referral" in c["body"]["text"]]) == 1,
+           and len([c for c in f40.slack("chat.postMessage") if is_card(c)]) == 1
+           and len([c for c in f40.slack("chat.postMessage") if is_parent(c)]) == 1,
            failures)
     _check("PMC: Exa '<name> <company>' -> Leasing Manager -> L2 (enrich.target_level)",
            f40.exa_queries == ["Alexandra Haughey PMC Property Group"]
            and rec40.get("title") == "Leasing Manager" and rec40.get("level") == "L2", failures)
-    head40 = json.dumps(card40["body"]["blocks"])
-    _check("card: 'Sharee left PMC -> Alexandra (leasing items) · Leasing Manager · L2 -> dev-referral/L2'",
+    head40 = json.dumps(parent40["body"]["blocks"])
+    email40 = json.dumps(card40["body"]["blocks"])
+    _check("parent (top-level, 2 short lines): 'Sharee left PMC -> Alexandra (leasing items) · "
+           "Leasing Manager · L2 -> dev-referral/L2' + 'Email + approve in thread', no email text",
            "Sharee Covington left PMC Property Group" in head40 and "Alexandra Haughey" in head40
            and "(leasing items)" in head40 and "Leasing Manager" in head40
-           and "L2 \\u2192 dev-referral/L2" in head40 and "your listings at pmc" in head40
-           and "thread_ts" not in card40["body"], failures)
+           and "L2 \\u2192 dev-referral/L2" in head40 and "Email + approve in thread" in head40
+           and "your listings at pmc" not in head40 and len(parent40["body"]["blocks"]) == 2
+           and not any(b.get("type") == "actions" for b in parent40["body"]["blocks"]), failures)
+    _check("thread reply under the parent: Subject, the email, the labelled bump, the buttons",
+           card40["body"].get("thread_ts") == parent40_ts and parent40_ts
+           and "*Subject:* your listings at pmc" in email40 and "Bump, 4 days later" in email40
+           and "Sharee Covington left" not in email40, failures)
     _check("card buttons: Approve & queue + Skip, value = the referred email",
            [(e.get("action_id"), e.get("value")) for b in card40["body"]["blocks"]
             if b.get("type") == "actions" for e in b["elements"]]
@@ -4010,7 +4165,8 @@ def selftest() -> list[str]:
            and f42.exa_queries == ["Dara Vaziri TAM Residential"]
            and actions42 == [f"dara.vaziri@tamresidential.com|L{i}" for i in range(1, 5)]
            + ["dara.vaziri@tamresidential.com"]
-           and "level unknown" in json.dumps(card42["body"]["blocks"]), failures)
+           and "level unknown" in json.dumps([c["body"]["blocks"] for c in f42.slack("chat.postMessage")
+                                              if is_parent(c)]), failures)
     _check("TAM: the L3 button queues into dev-referral/L3 (9003)",
            r43.get("action") == "queued" and r43.get("level") == "L3"
            and (f42.lead_pushes or [{}])[0].get("campaign") == "9003", failures)
@@ -4030,13 +4186,62 @@ def selftest() -> list[str]:
            len(f48.model_calls()) == 1 and r48.get("decision") == "auto_sent", failures)
     _check("a human 'talk to my colleague <address>': card 'pointed to Sam Reed'",
            r49.get("referrals") == ["sam.reed@devco.com"]
-           and "pointed to" in json.dumps(card49["body"]["blocks"]), failures)
+           and "pointed to" in json.dumps([c["body"]["blocks"] for c in f49.slack("chat.postMessage")
+                                           if is_parent(c)]), failures)
     _check("dev: a referred test inbox takes the fixture's title (Owner -> L4), no Exa call",
            rec50.get("title") == "Owner" and rec50.get("level") == "L4"
            and rec50.get("title_source") == "dev_fixture" and f50.exa_queries == [], failures)
     _check("Skip: 'Skipped by luka', status skipped, nothing pushed",
            r51.get("action") == "skipped" and rec51.get("status") == "skipped" and f50.lead_pushes == []
            and any("Skipped by luka" in json.dumps(c["body"]) for c in f50.slack("chat.update")), failures)
+    print("referral card: a small parent + the email in its thread (Luka, 2026-10-08)")
+    card40_ts = (rec41.get("card") or {}).get("ts")
+    upd41 = {c["body"]["ts"]: c["body"] for c in f40.slack("chat.update")
+             if "Queued by luka" in json.dumps(c["body"])}
+    _check("Approve updates the thread card (buttons gone) AND the parent's status line",
+           set(upd41) == {card40_ts, parent40_ts}
+           and not any(b.get("type") == "actions" for u in upd41.values() for b in u["blocks"])
+           and "dev-referral/L2" in json.dumps(upd41.get(parent40_ts, {}))
+           and len(upd41.get(parent40_ts, {}).get("blocks", [])) == 2, failures)
+    card50 = rec51.get("card") or {}
+    upd51 = {c["body"]["ts"] for c in f50.slack("chat.update") if "Skipped by luka" in json.dumps(c["body"])}
+    _check("Skip updates both messages: 'Skipped by luka'",
+           upd51 == {card50.get("ts"), card50.get("parent_ts")} and card50.get("parent_ts"), failures)
+    upd75 = f75.slack("chat.update")
+    _check("an old single-message card (no parent_ts) still queues and is updated in place, head kept",
+           r75.get("action") == "queued" and len(upd75) == 1
+           and upd75[0]["body"]["ts"] == "1700000000.000001"
+           and "Xavier Old left Old Co" in json.dumps(upd75[0]["body"]["blocks"])
+           and "Queued by luka" in json.dumps(upd75[0]["body"]["blocks"]), failures)
+
+    print("rebuild-cards: old pending cards -> compact, in place")
+    _check("dry: lists the pending old card, skips a queued one, touches nothing",
+           [c["action"] for c in dry76["cards"]] == ["would rebuild", "skip: not pending"]
+           and calls_after_dry76 == 0, failures)
+    _check("apply: the email card is posted IN the old message's thread with the level buttons",
+           len(posts76) == 1 and posts76[0]["body"].get("thread_ts") == "1700000000.000009"
+           and [e.get("action_id") for b in posts76[0]["body"]["blocks"] if b.get("type") == "actions"
+                for e in b["elements"]][-1] == REF_SKIP_ACTION_ID
+           and f"{REF_LEVEL_ACTION_ID}_L1" in json.dumps(posts76[0]["body"]["blocks"]), failures)
+    _check("apply: the old message is updated in place to the 2-line parent (no buttons, not deleted)",
+           len(upds76) == 1 and upds76[0]["body"]["ts"] == "1700000000.000009"
+           and len(upds76[0]["body"]["blocks"]) == 2 and f76.slack("chat.delete") == []
+           and "Email + approve in thread" in json.dumps(upds76[0]["body"]["blocks"])
+           and not any(b.get("type") == "actions" for b in upds76[0]["body"]["blocks"]), failures)
+    _check("the record keeps its ids: card.ts = the new thread card, parent_ts = the old ts, detail_ts",
+           rec76.get("card") == {"channel": "C-TEST", "ts": rec76.get("detail_ts"),
+                                 "parent_ts": "1700000000.000009"}
+           and rec76.get("detail_ts") and rec76.get("parent_compact") is True, failures)
+    _check("idempotent: a second run posts and updates nothing",
+           [c["action"] for c in again76["cards"]][0] == "skip: already compact"
+           and posts76b == 1 and upds76b == 1, failures)
+    _check("a click on the new thread buttons works and updates both messages",
+           click76.get("action") == "queued"
+           and upd76_click == {rec76.get("detail_ts"), "1700000000.000009"}, failures)
+    _check("a half-done rebuild finishes with the update only (no second thread reply)",
+           f77.slack("chat.postMessage") == [] and len(f77.slack("chat.update")) == 1
+           and [c["action"] for c in app77["cards"]] == ["rebuilt"], failures)
+
     print("referral copy (Luka, 2026-10-08): '<Y>, <X full name> suggested I reach out to you'")
     _check("the rewrite prompt asks for the exact opening and forbids the auto-reply",
            'Open the body with exactly: "Alexandra, Sharee Covington suggested I reach out to you"'
@@ -4149,6 +4354,9 @@ def selftest() -> list[str]:
            failures)
     _check("a card that cannot be posted at all saves nothing (the referral is not done)",
            s71.data.get(a71.referral_key("alexandrah@pmcpropertygroup.com")) is None, failures)
+    _check("parent posted but the thread card can't be: the parent is deleted, nothing saved",
+           s74.data.get(a74.referral_key("alexandrah@pmcpropertygroup.com")) is None
+           and len(f74.slack("chat.delete")) == 1, failures)
     print("replay --draft-only (Greg Paielli, 2026-10-08)")
     _check("replay event: the latest REPLY, Smartlead ids, positive, force_draft + replay",
            rev.get("smartlead", {}).get("message_id") == "<r1@mail.com>" and rev.get("force_draft")
