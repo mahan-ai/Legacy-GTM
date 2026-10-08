@@ -555,6 +555,10 @@ def text_guards(reply_text: str, *, intent: str, asset_value: str,
         problems.append(f"reply longer than {MAX_REPLY_CHARS} characters")
     if "—" in reply_text or "–" in reply_text:
         problems.append("contains a dash Luka never uses")
+    # Luka, 2026-10-08: podcast guests get a get-to-know-each-other call
+    # first and we DO prep, so "no prep" must never go out on its own.
+    if re.search(r"\bno[\s-]+prep", reply_text, re.IGNORECASE):
+        problems.append('says "no prep"')
     if _PLACEHOLDER.search(reply_text):
         problems.append("contains a placeholder")
     links = {m.group(0).rstrip(".,;:!?") for m in _URL.finditer(reply_text)}

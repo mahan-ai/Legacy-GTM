@@ -38,7 +38,9 @@ Your lines only (code adds the times, the link and "Best, Luka").
 
 Yes to the podcast:
 
-    Amazing, thanks Pat. No prep needed, we just talk for 25 minutes.
+    Amazing, thanks Pat. First step is a quick call to get to know each other,
+    on zoom or a phone call if that's easier. If it's a fit for both of us,
+    we'll set up the recording after, and if not, no worries at all.
 
 Not now:
 
