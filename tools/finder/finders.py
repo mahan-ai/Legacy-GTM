@@ -291,7 +291,11 @@ class Anymailfinder(Finder):
         person = batch[0]
         body = response.body or {}
         email = body.get('email')
-        validation = str(body.get('validation') or '').lower()
+        # v5.1 answers `email_status`; `validation` was v5.0's name. Reading
+        # only `validation` threw away every v5.1 find (live 2026-10-08:
+        # {"email": "juliasoniat@soniatrealty.com", "email_status": "valid"}
+        # read as not_found).
+        validation = str(body.get('email_status') or body.get('validation') or '').lower()
         # 'risky' is the catch-all-like state: recorded as found and left
         # for station 5 to grade, never as Verified here.
         if email and validation in ('valid', 'risky'):

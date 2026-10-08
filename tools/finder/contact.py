@@ -535,7 +535,7 @@ def fixture_transport(vendors: dict):
                 return failed()
             key = f"{body.get('first_name', '')} {body.get('last_name', '')}@{domain}".lower()
             email = finds.get('anymailfinder', {}).get(key)
-            return ok({'email': email, 'validation': 'valid'} if email else {})
+            return ok({'email': email, 'email_status': 'valid'} if email else {})
         return Response(status=404, body=None, text=f'fixture: unknown host {host}')
 
     return transport

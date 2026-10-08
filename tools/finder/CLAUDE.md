@@ -624,6 +624,11 @@ behaviour exactly.
   waterfall. A row only stops terminally — `finder:credits_exhausted` or
   `finder:vendor_error` / `no_api_key` — once every configured rung has
   been walked or skipped and no vendor ever gave it a real try.
+- **Anymailfinder v5.1 answers `email_status`, not `validation`**
+  (2026-10-08). The adapter read only v5.0's `validation`, so every v5.1
+  find was recorded `not_found`: 4 finds in three weeks with 9,976 credits
+  untouched. It now reads `email_status` first; a hand test on 3 Findymail
+  misses found 1 valid address.
 - **`'Error'` and `'Unknown'` are different failures and grade
   differently.** `probe_catch_all` returns `'Error'` for every domain in a
   control run that failed outright (FAILED/TIMED-OUT/ABORTED/ERROR) —

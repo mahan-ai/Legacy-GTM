@@ -277,6 +277,20 @@ def test_anymailfinder_not_found() -> None:
     check('anymailfinder not_found: verdict', results[0].verdict, 'not_found')
 
 
+def test_anymailfinder_v51_email_status_is_read() -> None:
+    # The live v5.1 body (2026-10-08): `email_status`, not v5.0's `validation`.
+    def transport(url, headers, body):
+        return Response(status=200, body={
+            'credits_charged': 0, 'email': 'juliasoniat@soniatrealty.com',
+            'email_status': 'valid', 'valid_email': 'juliasoniat@soniatrealty.com'}, text='')
+
+    vendor = Anymailfinder('key', transport=transport)
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('anymailfinder v5.1 valid: found', results[0].verdict, 'found')
+    check('anymailfinder v5.1 valid: email carried through', results[0].email,
+          'juliasoniat@soniatrealty.com')
+
+
 def test_anymailfinder_risky_counts_as_found_not_verified() -> None:
     def transport(url, headers, body):
         return Response(status=200, body={'email': 'risky@example.com', 'validation': 'risky'},
