@@ -246,10 +246,10 @@ kind:
 reason: for an objection, the reason in 2 to 6 plain words ("already have an answering service"); "" otherwise.
 timing: true when the no is about timing ("not right now", "busy season", "maybe next quarter").
 reply_text: for soft_no and objection only ("" for hard_no and other). 2 to 4 short lines in Luka's voice (voice.md). No sign-off: code adds "Best,\nLuka".
-- Curious, not a pitch. Answer their specific reason only with what this pack says (the lane playbook's Objections section). Never argue.
-- Sales: the only thing you may offer is the short tour video (its link is in the user message). Other lanes: no link and no ask beyond one curious question.
-- A timing no: ask when would be a better time.
-- Always end with an off-ramp, e.g. "Either way, I won't keep emailing."
+- Follow the lane playbook's Objections section exactly: line one accepts the no with thanks, then ONE small ask from its list, then an easy out. At most 60 words. Never argue.
+- Never a meeting ask, a calendar link or a time. Never repeat our first email's hook (their listing) or proof. No link; offering to send the video is an ask, not a link.
+- Other lanes: no ask beyond one curious question.
+- Always end with an easy out, e.g. "Either way, I'll leave it here." or "No worries if not."
 - Never an em dash, never a clock time, never a number or fact the pack does not give.
 why: one short line on the kind you picked.
 
@@ -260,7 +260,8 @@ FOLLOWUP_INSTRUCTIONS_EXTRA = (
     "(\"you said to try back this week\"), short and warm, intent later or yes, follow_up_date null. "
     "Set offer_times true when the next step is a call.")
 _OFF_RAMP = re.compile(r"(?i)won.?t (keep )?(email|bother|follow|reach)|no more emails|last (email|note)"
-                       r"|leave (you|it) (be|there)|not (going to|gonna) keep")
+                       r"|leave (you|it) (be|there|here|alone)|no worries if not|not (going to|gonna) keep"
+                       r"|close (this|it) out")
 
 
 class ReplyAgentError(RuntimeError):
@@ -1525,6 +1526,9 @@ class Agent:
     # replies --------------------------------------------------------------
 
     def handle_reply(self, ev: dict) -> dict:
+        if ev.get("redraft"):
+            # `replay --objection --redraft`: its own path (no row, no category).
+            return self.handle_redraft(ev)
         started = time.monotonic()
         email = str(ev.get("lead_email") or "").strip().lower()
         self._row = {}
@@ -1724,20 +1728,12 @@ class Agent:
         stub = {"lead_email": email, "campaign_id": ev.get("campaign_id"),
                 "campaign_name": ev.get("campaign_name")}
         try:
-            ctx = self._gather(ev, stub)
-            lane = ctx["lane"]
-            video = str(self.config.assets.get("tour_video_url") or "") if lane == "sales" else ""
-            messages = build_messages(
-                pack=load_pack(self.config.context_dir, lane), assets=self.config.assets, lane=lane,
-                asset=lane_asset(lane, self.config.assets, offer_times=False),
-                campaign_name=ctx["campaign_name"], lead={}, thread=ctx["thread"],
-                reply_text=ctx["reply_text"], reply_class=ev.get("reply_class"), now=self.now(),
-                tour_video=video, instructions=OBJECTION_INSTRUCTIONS)
-            out, usage = self.model.complete_json(messages, OBJECTION_SCHEMA, "objection")
+            ctx, out, usage = self._objection_model(ev, stub)
         except Exception as e:
             reason = str(e)[:120] if isinstance(e, ReplyAgentError) else type(e).__name__
             self.log(kind="objection_failed", lead=email, error=reason)
             return {"ok": True, "action": "quiet", "objection_error": reason}
+        lane = ctx["lane"]
         kind = out.get("kind") if out.get("kind") in OBJECTION_KINDS else "other"
         reason_text = " ".join(str(out.get("reason") or "").split())[:80]
         self._row.update(campaign=ctx["campaign_name"], lane=lane, reply_text=ctx["reply_text"],
@@ -1749,14 +1745,9 @@ class Agent:
         if kind == "hard_no":
             self._row.update(type="hard no", how="no reply needed", notes="consider DNC")
             return {"ok": True, "action": "hard_no", **base}
-        label = "Soft no" if kind == "soft_no" else f"Objection: {reason_text or 'a reason'}"
         self._row["type"] = "soft no" if kind == "soft_no" else f"objection: {reason_text}"
-        m = events_mod._mrkdwn
         campaign = ctx["campaign_name"] or ev.get("campaign_name") or ""
-        head = (f"\U0001F7E1 *{m(label)}* · {m(name)}" + (f" ({m(company)})" if company else "")
-                + (f" · {m(campaign)}" if campaign else ""))
-        pblocks = [_section(head)]
-        title = f"{label} from {name}"
+        title, pblocks = self._objection_parent(kind, reason_text, name, company, campaign)
         try:
             ts = self.slack.post(self.config.channel, title, pblocks + [_context(OBJECTION_HINT)])
         except ReplyAgentError as e:
@@ -1775,16 +1766,173 @@ class Agent:
         fallback, blocks = their_reply_blocks(name, their, ev.get("reply_class"), False)
         self._post_in_thread(state, fallback, blocks)
         text = compose(out.get("reply_text") or "")
+        result = self._deliver(ev, state, ctx, text=text, intent=kind, reason=str(out.get("why") or "")[:200],
+                               reasons=self._objection_gate(text), base=base, first=_first_name(name),
+                               name=name)
+        state["objection"]["draft_id"] = result.get("draft_id")
+        self.store.put(self.thread_key(email), state)
+        return {"ok": True, "action": "objection_opened", **result}
+
+    def _objection_model(self, ev: dict, state: dict) -> tuple[dict, dict, dict]:
+        """The one objection call (`OBJECTION_INSTRUCTIONS`) with the current
+        pack and the whole Smartlead thread: `(ctx, out, usage)`. Raises."""
+        ctx = self._gather(ev, state)
+        lane = ctx["lane"]
+        video = str(self.config.assets.get("tour_video_url") or "") if lane == "sales" else ""
+        messages = build_messages(
+            pack=load_pack(self.config.context_dir, lane), assets=self.config.assets, lane=lane,
+            asset=lane_asset(lane, self.config.assets, offer_times=False),
+            campaign_name=ctx["campaign_name"], lead={}, thread=ctx["thread"],
+            reply_text=ctx["reply_text"], reply_class=ev.get("reply_class"), now=self.now(),
+            tour_video=video, instructions=OBJECTION_INSTRUCTIONS)
+        out, usage = self.model.complete_json(messages, OBJECTION_SCHEMA, "objection")
+        return ctx, out, usage
+
+    @staticmethod
+    def _objection_parent(kind: str, reason_text: str, name: str, company: str,
+                          campaign: str) -> tuple[str, list]:
+        """The compact parent's title and first line ("🟡 Soft no · …")."""
+        label = "Soft no" if kind == "soft_no" else f"Objection: {reason_text or 'a reason'}"
+        m = events_mod._mrkdwn
+        head = (f"\U0001F7E1 *{m(label)}* · {m(name)}" + (f" ({m(company)})" if company else "")
+                + (f" · {m(campaign)}" if campaign else ""))
+        return f"{label} from {name}", [_section(head)]
+
+    def _objection_gate(self, text: str) -> list[str]:
+        """An objection reply is always a draft; the guards ride along."""
         reasons = [OBJECTION_DRAFT_REASON] + text_guards(
             text, intent="objection", asset_value="",
             allowed_links=cal_mod.asset_links(self.config.assets))
         if not _OFF_RAMP.search(text):
             reasons.append("no off-ramp line")
-        result = self._deliver(ev, state, ctx, text=text, intent=kind, reason=str(out.get("why") or "")[:200],
-                               reasons=reasons, base=base, first=_first_name(name), name=name)
-        state["objection"]["draft_id"] = result.get("draft_id")
+        return reasons
+
+    # redraft an unsent objection draft (2026-10-08: the soft-no rules changed)
+
+    def handle_redraft(self, ev: dict) -> dict:
+        """`replay --objection --redraft`: the event carries `redraft` (and
+        `redraft_apply` for a real run). Never sends; no sheet row, no
+        category, no referral."""
+        started = time.monotonic()
+        email = str(ev.get("lead_email") or "").strip().lower()
+        self._row = {}
+        try:
+            result = self.redraft_objection(ev, apply=bool(ev.get("redraft_apply")))
+        except Exception as e:
+            result = {"ok": False, "action": "crashed", "error": type(e).__name__}
+        self.log(**{"kind": "redraft", "lead": email, "campaign": ev.get("campaign_id"),
+                    "seconds": round(time.monotonic() - started, 2),
+                    **{k: v for k, v in result.items() if k != "text"}})
+        return result
+
+    def _redraft_refusal(self, state: dict | None) -> str:
+        """Why this thread's objection draft must not be redrafted ("" = go)."""
+        if not state:
+            return "no thread for this lead yet: use plain replay --objection (without --redraft)"
+        obj = state.get("objection")
+        if state.get("kind") != "objection" or not isinstance(obj, dict):
+            return "not an objection thread: --redraft only replaces an objection draft"
+        if obj.get("sent_at") or int(state.get("manual_sends") or 0) or int(state.get("auto_sends") or 0):
+            return "the objection reply was already sent: a sent reply is never redrafted"
+        if obj.get("closed_at"):
+            return "they said no again and the thread is closed: nothing to redraft"
+        open_drafts = state.get("open_drafts")
+        if open_drafts and obj.get("draft_id") not in open_drafts:
+            return "a newer draft (not the objection draft) is open in this thread"
+        if obj.get("draft_id"):
+            try:
+                draft = self.store.get(self.draft_key(obj["draft_id"])) or {}
+            except Exception as e:
+                return f"couldn't read the objection draft ({type(e).__name__})"
+            if draft.get("status") in ("sent", "sending"):
+                return f"the objection draft is {draft['status']}: a sent reply is never redrafted"
+        return ""
+
+    def redraft_objection(self, ev: dict, apply: bool = False) -> dict:
+        """A NEW objection draft for a thread whose objection reply was never
+        sent, from the current pack and rules. Posted in the same Slack
+        thread through `_deliver`, so the one-open-draft rule deletes the old
+        draft (its record kept, superseded). No new sheet row: the
+        objection's row shows the new draft and "redrafted <date>" in Notes.
+        Dry unless `apply` (no model call). A hard_no / other from the model
+        posts nothing and changes nothing. Deduped per minute only: a redraft
+        is a deliberate operator action."""
+        email = str(ev.get("lead_email") or "").strip().lower()
+        try:
+            state = self.store.get(self.thread_key(email)) if email else None
+        except Exception as e:
+            return {"ok": False, "action": "state_unreadable", "lead": email,
+                    "error": f"couldn't read the thread state ({type(e).__name__})"}
+        refused = self._redraft_refusal(state)
+        if refused:
+            return {"ok": False, "action": "redraft_refused", "lead": email, "error": refused}
+        obj = state["objection"]
+        old_id = obj.get("draft_id")
+        plan = {"lead": email, "thread": slack_thread_link(state.get("channel"), state.get("thread_ts")),
+                "old_draft": old_id, "old_type": obj.get("type"), "old_reason": obj.get("reason")}
+        if not apply:
+            return {"ok": True, "action": "redraft_dry", **plan}
+        mid = _norm_id((ev.get("smartlead") or {}).get("message_id")) or message_key(ev)
+        key = f"redraft:{mid}:{self.now().strftime('%Y-%m-%dT%H:%M')}"
+        if key in (state.get("processed_message_ids") or []):
+            return {"ok": True, "action": "duplicate", **plan}
+        try:
+            ctx, out, usage = self._objection_model(ev, state)
+        except Exception as e:
+            reason = str(e)[:120] if isinstance(e, ReplyAgentError) else type(e).__name__
+            self.log(kind="objection_failed", lead=email, error=reason)
+            return {"ok": False, "action": "redraft_failed", "error": reason, **plan}
+        kind = out.get("kind") if out.get("kind") in OBJECTION_KINDS else "other"
+        reason_text = " ".join(str(out.get("reason") or "").split())[:80]
+        base = {"objection": kind, "objection_reason": reason_text, "lane": ctx["lane"], "usage": usage}
+        if kind not in ("soft_no", "objection"):
+            # The model now reads it as a hard no or not a no: leave it all be.
+            return {"ok": True, "action": "redraft_skipped", **plan, **base}
+        name = state.get("lead_name") or ev.get("lead_name") or email
+        if (kind, reason_text) != (obj.get("type"), obj.get("reason")) or not state.get("parent_blocks"):
+            # A new reading ("Soft no" -> "Objection: timing"): _deliver's status update redraws it.
+            title, pblocks = self._objection_parent(
+                kind, reason_text, name, ev.get("company_name") or "",
+                state.get("campaign_name") or ctx["campaign_name"] or "")
+            state.update(title=title, parent_blocks=pblocks)
+        if old_id and not state.get("open_drafts"):
+            # A thread from before open_drafts: the old draft is still the open one.
+            state["open_drafts"] = [old_id]
+        state["processed_message_ids"] = ((state.get("processed_message_ids") or [])
+                                          + [key])[-PROCESSED_IDS_KEPT:]
         self.store.put(self.thread_key(email), state)
-        return {"ok": True, "action": "objection_opened", **result}
+        text = compose(out.get("reply_text") or "")
+        result = self._deliver(ev, state, ctx, text=text, intent=kind, reason=str(out.get("why") or "")[:200],
+                               reasons=self._objection_gate(text), base=base, first=_first_name(name),
+                               name=name)
+        new_id = result.get("draft_id")
+        if new_id:
+            obj.update(type=kind, reason=reason_text, timing=bool(out.get("timing")), draft_id=new_id,
+                       redrafted_at=_iso(self.now()))
+            self.store.put(self.thread_key(email), state)
+            self._redraft_row(email, obj, new_id, text)
+            self.store.put(self.thread_key(email), state)
+        return {"ok": True, "action": "redrafted", **plan, **result, "text": text}
+
+    def _redraft_row(self, email: str, obj: dict, new_id: str, text: str) -> None:
+        """The objection's sheet row (when it has one) now stands for the new
+        draft: I-L show it (a Send updates them again) and Notes get
+        "redrafted <date>". Never raises."""
+        row = obj.get("sheet_row")
+        if not (self.sheet.enabled and row):
+            return
+        try:
+            draft = self.store.get(self.draft_key(new_id))
+            if draft:
+                draft["sheet_row"] = row
+                self.store.put(self.draft_key(new_id), draft)
+            self.sheet.update_sent(row, [f"DRAFT: {text}", "draft waiting", "", ""])
+        except Exception as e:
+            self.log(kind="sheet_failed", lead=email,
+                     error=str(e) if isinstance(e, SheetError) else type(e).__name__)
+        note = f"redrafted {_et(self.now()).date().isoformat()}"
+        self._note_row(row, obj.get("sheet_notes"), note)
+        obj["sheet_notes"] = " · ".join(p for p in (obj.get("sheet_notes"), note) if p)
 
     def objection_stats(self) -> dict:
         """Objection threads: drafted, sent, re-engaged, closed, the rate."""
@@ -2923,13 +3071,23 @@ class Agent:
                       "time": raw.get("time"), "email_body": raw.get("email_body") or ""}
             reply_text = match["text"]
             reply_moment = _parse_time(raw.get("time"))
+        elif ev.get("reply_source") == "inbox_check":
+            # Found by our 2-minute check before Smartlead saw it: answer on
+            # our SENT's stats_id alone (verified live 2026-10-08: same
+            # thread, no reply_message_id needed).
+            target = {"stats_id": sl.get("stats_id"), "message_id": None, "time": None,
+                      "email_body": ""}
+            reply_text = html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
+            reply_moment = _parse_time(ev.get("reply_time"))
+            thread.append({"who": "them", "time": ev.get("reply_time"), "subject": None,
+                           "text": reply_text[:MAX_MESSAGE_CHARS], "_raw": {}})
         else:
             target = {"stats_id": sl.get("stats_id"), "message_id": sl.get("message_id"),
                       "time": ev.get("reply_time"), "email_body": ev.get("reply_raw") or ""}
             reply_text = html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
             reply_moment = _parse_time(ev.get("reply_time"))
             notes.append("their reply is not in Smartlead's history yet")
-        if not (target["stats_id"] and target["message_id"]):
+        if not (target["stats_id"] and (target["message_id"] or ev.get("reply_source") == "inbox_check")):
             target = None
         if reply_moment and any(m["who"] == "us" and (_parse_time(m["_raw"].get("time"))
                                                       or reply_moment) > reply_moment
@@ -2953,8 +3111,10 @@ class Agent:
         now = self.now()
         send_at = now
         body = {"email_stats_id": target["stats_id"], "email_body": text_to_html(reply_text),
-                "reply_message_id": target["message_id"], "reply_email_time": target["time"],
-                "reply_email_body": target["email_body"], "add_signature": False}
+                "add_signature": False}
+        if target.get("message_id"):
+            body.update(reply_message_id=target["message_id"], reply_email_time=target["time"],
+                        reply_email_body=target["email_body"])
         if self.config.reply_cc:
             # The one place a reply is sent: every path (auto, Send, Book it,
             # objection, follow-up, replay) carries the cc.
@@ -4464,6 +4624,62 @@ def selftest() -> list[str]:
         f98p.history = history()
         f98p.model_outputs = [yes_out]
         r98p = a98p.handle_reply(rev)
+        # replay --objection --redraft (John, 2026-10-08: the soft-no rules changed)
+        new_rules_out = {"kind": "objection", "reason": "timing", "timing": True,
+                         "reply_text": "Thanks for letting me know, John. Mind if I ask how you handle "
+                                       "after-hours calls today?\n\nNo worries if not.", "why": "timing"}
+        a88, f88, s88 = make(**sheet_cfg)
+        f88.history = history(mid="<john1@x>", text=john_text)
+        f88.model_outputs = [soft_out, new_rules_out, new_rules_out]
+        r88_open = a88.handle_reply(obj_event(john_text, "<john1@x>"))
+        state88_0 = json.loads(json.dumps(s88.data.get(a88.thread_key("john@hifipm.com")) or {}))
+        old88 = s88.data.get(a88.draft_key(r88_open.get("draft_id") or "")) or {}
+        old88_ts = old88.get("message_ts")
+        rev88 = replay_event(Smartlead(Http(f88.opener), "k"), "john@hifipm.com", "4102459", objection=True)
+        calls88 = len(f88.calls)
+        r88_dry = a88.handle_reply({**rev88, "redraft": True})
+        dry88_calls = f88.calls[calls88:]
+        state88_dry = s88.data.get(a88.thread_key("john@hifipm.com")) or {}
+        appends88, posts88 = len(f88.sheet_calls(":append")), len(f88.slack("chat.postMessage"))
+        r88 = a88.handle_reply({**rev88, "redraft": True, "redraft_apply": True})
+        posts88_new = f88.slack("chat.postMessage")[posts88:]
+        state88 = s88.data.get(a88.thread_key("john@hifipm.com")) or {}
+        old88_after = s88.data.get(a88.draft_key(r88_open.get("draft_id") or "")) or {}
+        new88 = s88.data.get(a88.draft_key(r88.get("draft_id") or "")) or {}
+        notes88 = [c for c in f88.sheet_calls() if "%21O" in c["url"]]
+        sent88 = [c for c in f88.sheet_calls() if "%21I" in c["url"]]
+        parent88 = [c for c in f88.slack("chat.update") if c["body"].get("ts") == state88.get("thread_ts")]
+        r88_again = a88.handle_reply({**rev88, "redraft": True, "redraft_apply": True})
+        # ...refused on a sent objection, with no thread, on a plain reply thread
+        a87, f87, s87 = make()
+        f87.history = history(mid="<john1@x>", text=john_text)
+        f87.model_outputs = [soft_out, new_rules_out]
+        r87_open = a87.handle_reply(obj_event(john_text, "<john1@x>"))
+        a87.handle_action({"action": "send", "draft_id": r87_open.get("draft_id"), "user_name": "luka"})
+        rev87 = replay_event(Smartlead(Http(f87.opener), "k"), "john@hifipm.com", "4102459", objection=True)
+        model87, posts87 = len(f87.model_calls()), len(f87.slack("chat.postMessage"))
+        r87 = a87.handle_reply({**rev87, "redraft": True, "redraft_apply": True})
+        a86, f86, s86 = make()
+        f86.history = history(mid="<john1@x>", text=john_text)
+        f86.model_outputs = [new_rules_out]
+        rev86 = replay_event(Smartlead(Http(f86.opener), "k"), "john@hifipm.com", "4102459", objection=True)
+        r86 = a86.handle_reply({**rev86, "redraft": True, "redraft_apply": True})
+        a85, f85, s85 = make()
+        s85.put(a85.thread_key("lukaeric@naironapp.com"), {
+            "channel": "C-TEST", "thread_ts": "1700000000.000050", "lead_email": "lukaeric@naironapp.com",
+            "campaign_id": "4102456", "processed_message_ids": [], "auto_sends": 0})
+        f85.history = history()
+        r85 = a85.handle_reply({**rev, "redraft": True, "redraft_apply": True})
+        # ...the model now reads it as a hard no: nothing posted, nothing changed
+        a84, f84, s84 = make()
+        f84.history = history(mid="<john1@x>", text=john_text)
+        f84.model_outputs = [soft_out, {"kind": "hard_no", "reason": "", "timing": False,
+                                        "reply_text": "", "why": "x"}]
+        r84_open = a84.handle_reply(obj_event(john_text, "<john1@x>"))
+        state84_0 = json.dumps(s84.data.get(a84.thread_key("john@hifipm.com")), sort_keys=True)
+        rev84 = replay_event(Smartlead(Http(f84.opener), "k"), "john@hifipm.com", "4102459", objection=True)
+        posts84 = len(f84.slack("chat.postMessage"))
+        r84 = a84.handle_reply({**rev84, "redraft": True, "redraft_apply": True})
         # add-followup (Clint): a minimal state, a compact parent when it is due
         a99, f99, s99 = make(**sheet_cfg)
         f99.lead_names = {"cthomas@porticopm.com": ("Clint", "Thomas")}
@@ -4482,6 +4698,15 @@ def selftest() -> list[str]:
         fu99 = a99.followups(apply=True)
         posts99 = f99.slack("chat.postMessage")
         state99b = s99.data.get(a99.thread_key("cthomas@porticopm.com")) or {}
+
+        # a reply our 2-minute inbox check found before Smartlead did
+        a100, f100, s100 = make()
+        f100.history = [history()[0]]            # Smartlead: only our SENT so far
+        f100.model_outputs = [yes_out]
+        r100 = a100.handle_reply(event(mid="<CAF1@mail.gmail.com>", reply_source="inbox_check"))
+        send100 = (f100.sends() or [{}])[0].get("body") or {}
+        user100 = ((f100.model_calls() or [{}])[0].get("body") or {}).get("messages", [{}, {}])[1] \
+            .get("content", "")
 
         # Smartlead categories (Luka, 2026-10-08)
         a60, f60, s60 = make(category_writes=True)
@@ -5273,6 +5498,55 @@ def selftest() -> list[str]:
     _check("a live reply already processed does not block its replay (replay key)",
            r98p.get("action") == "posted_in_thread" and r98p.get("decision") == "draft"
            and REPLAY_DRAFT_REASON in r98p.get("gate", []), failures)
+    print("replay --objection --redraft (John, 2026-10-08: new soft-no rules)")
+    _check("redraft dry: what it would do, no model call, nothing posted or saved",
+           r88_open.get("action") == "objection_opened" and r88_dry.get("action") == "redraft_dry"
+           and r88_dry.get("old_draft") == r88_open.get("draft_id")
+           and not any(c["url"].startswith(OPENROUTER_URL) or c["url"].startswith(SLACK_API)
+                       for c in dry88_calls)
+           and state88_dry == state88_0, failures)
+    _check("redraft: a new draft in the SAME thread, the old one deleted (record kept, superseded)",
+           r88.get("action") == "redrafted" and r88.get("decision") == "draft"
+           and r88.get("draft_id") and r88.get("draft_id") != r88_open.get("draft_id")
+           and len(posts88_new) == 1 and posts88_new[0]["body"].get("thread_ts") == state88_0.get("thread_ts")
+           and "after-hours calls" in json.dumps(posts88_new[0]["body"])
+           and any(c["body"].get("ts") == old88_ts for c in f88.slack("chat.delete"))
+           and old88_after.get("status") == "superseded" and old88_after.get("deleted")
+           and state88.get("open_drafts") == [r88.get("draft_id")], failures)
+    _check("...objection draft_id/type/reason updated, parent redrawn 'Objection: timing', never sent",
+           (state88.get("objection") or {}).get("draft_id") == r88.get("draft_id")
+           and (state88.get("objection") or {}).get("type") == "objection"
+           and (state88.get("objection") or {}).get("reason") == "timing"
+           and any("Objection: timing" in json.dumps(c["body"]) for c in parent88)
+           and OBJECTION_DRAFT_REASON in r88.get("gate", []) and REPLAY_DRAFT_REASON in r88.get("gate", [])
+           and f88.sends() == [], failures)
+    _check("...no new sheet row; the objection row shows the new draft, Notes 'redrafted 2026-10-08'",
+           len(f88.sheet_calls(":append")) == appends88 and new88.get("sheet_row") == old88.get("sheet_row")
+           and any("DRAFT: Thanks for letting me know" in json.dumps(c["body"]) for c in sent88)
+           and any("redrafted 2026-10-08" in json.dumps(c["body"]) for c in notes88), failures)
+    _check("...a second redraft in the same minute is a duplicate (key redraft:<mid>:<minute>)",
+           r88_again.get("action") == "duplicate"
+           and f"redraft:john1@x:{now.strftime('%Y-%m-%dT%H:%M')}" in state88.get("processed_message_ids", []),
+           failures)
+    _check("redraft refused on a sent objection: no model call, nothing posted",
+           r87.get("ok") is False and r87.get("action") == "redraft_refused"
+           and "already sent" in str(r87.get("error"))
+           and len(f87.model_calls()) == model87 and len(f87.slack("chat.postMessage")) == posts87, failures)
+    _check("redraft refused with no thread (use plain --objection), and on a plain reply thread",
+           r86.get("action") == "redraft_refused" and "plain replay --objection" in str(r86.get("error"))
+           and f86.model_calls() == [] and f86.slack("chat.postMessage") == []
+           and s86.data.get(a86.thread_key("john@hifipm.com")) is None
+           and r85.get("action") == "redraft_refused" and "not an objection thread" in str(r85.get("error"))
+           and f85.model_calls() == [], failures)
+    _check("redraft: the model now reads a hard no -> nothing posted, nothing changed",
+           r84_open.get("action") == "objection_opened" and r84.get("action") == "redraft_skipped"
+           and r84.get("objection") == "hard_no" and len(f84.slack("chat.postMessage")) == posts84
+           and f84.slack("chat.delete") == []
+           and json.dumps(s84.data.get(a84.thread_key("john@hifipm.com")), sort_keys=True) == state84_0,
+           failures)
+    _check("replay CLI refuses --redraft without --objection",
+           main(["replay", "--lead", "x@y.com", "--campaign", "1", "--draft-only", "--redraft"]) == 2,
+           failures)
     _check("add-followup dry: a new thread planned, nothing saved; a bad date is refused",
            add_dry.get("thread") == "new (opened when due)" and stored_after_dry is None
            and add_bad.get("ok") is False, failures)
@@ -5313,6 +5587,14 @@ def selftest() -> list[str]:
            == ["skip: already drafted"], failures)
     _check("they wrote after the promise: skipped", [t["action"] for t in fu97["threads"]]
            == ["skip: they wrote since"], failures)
+
+    print("a reply found by the 2-minute inbox check (Microsoft senders, 2026-10-08)")
+    _check("auto-sent on our SENT's stats_id alone: no reply_message_id / time / body, cc kept",
+           r100.get("decision") == "auto_sent" and send100.get("email_stats_id") == "st-1"
+           and "reply_message_id" not in send100 and "reply_email_time" not in send100
+           and send100.get("cc") == "luka-cc@naironai.com"
+           and not any("not in Smartlead" in g for g in r100.get("gate", [])), failures)
+    _check("...and the model still sees their reply in the thread", reply_words in user100, failures)
 
     print("Smartlead categories (Luka, 2026-10-08)")
     jev_ = lambda t, c=0.9: {"type": t, "confidence": c}
@@ -5598,8 +5880,13 @@ def cmd_replay(args) -> int:
     if not args.draft_only:
         print("refused: replay is draft-only, pass --draft-only")
         return 2
+    if args.redraft and not args.objection:
+        print("refused: --redraft replaces an objection draft, pass --objection too")
+        return 2
     sl = Smartlead(Http(_default_opener), os.environ.get("SMARTLEAD_API_KEY", ""))
     ev = replay_event(sl, args.lead, args.campaign, objection=args.objection)
+    if args.redraft:
+        return _cmd_redraft(args, ev)
     print(f"{ev['lead_email']}: campaign {ev['campaign_id']} ({ev['campaign_name']}), reply "
           f"{ev['reply_time']}, message {ev['smartlead']['message_id']}"
           + (" [objection path]" if args.objection else "") + " -> "
@@ -5616,17 +5903,61 @@ def cmd_replay(args) -> int:
     return 0
 
 
-def _invoke(function: str, payload: dict) -> dict:
-    """One synchronous invoke of the agent Lambda (ops CLIs only)."""
+def _cmd_redraft(args, ev: dict) -> int:
+    """`replay --objection --redraft`: one synchronous invoke of the agent
+    Lambda (kind "redraft", the event flagged `redraft`). Dry: the agent reads
+    the thread and says what it would do, no model call. --apply: the
+    objection call again and a new DRAFT in the same thread (the old one is
+    deleted by the one-open-draft rule). Never sends."""
+    print(f"{ev['lead_email']}: campaign {ev['campaign_id']} ({ev['campaign_name']}), reply "
+          f"{ev['reply_time']}, message {ev['smartlead']['message_id']} [objection redraft] -> "
+          + (f"invoke {args.function}" if args.apply else f"invoke {args.function} read-only (dry run)"))
+    # The model call takes up to 150 s; one attempt only (no CLI retry = no second redraft).
+    # Kind "redraft", not "reply": a Lambda without this code answers "unknown
+    # kind" instead of reading the event as a second no (which closes the thread).
+    r = _invoke(args.function, {"kind": "redraft", "event": {**ev, "redraft": True,
+                                                            "redraft_apply": bool(args.apply)}},
+                read_timeout=330)
+    action = r.get("action")
+    if not r.get("ok"):
+        print(f"refused: {r.get('error') or action or r}")
+        return 1
+    old = f"old draft {r.get('old_draft')} ({r.get('old_type')}" + (
+        f": {r['old_reason']})" if r.get("old_reason") else ")")
+    if action == "redraft_dry":
+        print(f"would redraft: {old} in {r.get('thread')} -> one objection model call, a new DRAFT in "
+              "the same thread, the old draft deleted; no sheet row (Notes: redrafted). Dry run: "
+              "nothing changed")
+    elif action == "redrafted":
+        print(f"redrafted: new draft {r.get('draft_id')} ({r.get('objection')}"
+              + (f": {r['objection_reason']}" if r.get("objection_reason") else "")
+              + f") in {r.get('thread')}, {old} superseded\ngate: {'; '.join(r.get('gate') or [])}\n"
+              f"---\n{r.get('text')}\n---")
+    elif action == "redraft_skipped":
+        print(f"the model now reads it as {r.get('objection')}: nothing posted, nothing changed ({old} kept)")
+    elif action == "duplicate":
+        print("already redrafted this minute: nothing done")
+    else:
+        print(f"{action}: {r}")
+    return 0
+
+
+def _invoke(function: str, payload: dict, read_timeout: int | None = None) -> dict:
+    """One synchronous invoke of the agent Lambda (ops CLIs only).
+    `read_timeout`: for a call that waits on the model (one attempt, no retry)."""
     import subprocess
     import tempfile
+    extra, env = [], None
+    if read_timeout:
+        extra = ["--cli-read-timeout", str(read_timeout)]
+        env = {**os.environ, "AWS_MAX_ATTEMPTS": "1", "AWS_RETRY_MODE": "standard"}
     with tempfile.TemporaryDirectory() as tmp:
         src, out = os.path.join(tmp, "in.json"), os.path.join(tmp, "out.json")
         with open(src, "w") as f:
             json.dump(payload, f)
         subprocess.run(["aws", "lambda", "invoke", "--function-name", function,
-                        "--cli-binary-format", "raw-in-base64-out", "--payload", f"file://{src}", out],
-                       check=True, stdout=subprocess.DEVNULL)
+                        "--cli-binary-format", "raw-in-base64-out", "--payload", f"file://{src}", out]
+                       + extra, check=True, stdout=subprocess.DEVNULL, env=env)
         with open(out) as f:
             return json.load(f)
 
@@ -5681,6 +6012,9 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--objection", action="store_true",
                    help="a no: route it through the objection path (soft no / objection -> "
                         "compact thread + draft; hard no -> nothing)")
+    r.add_argument("--redraft", action="store_true",
+                   help="with --objection: a NEW draft for an objection thread whose reply was never "
+                        "sent, under the current rules (same Slack thread, old draft deleted)")
     r.add_argument("--function", default="gtm-reply-agent")
     r.add_argument("--apply", action="store_true")
     o = sub.add_parser("objection-stats", help="objection replies: drafted / sent / re-engaged / rate")

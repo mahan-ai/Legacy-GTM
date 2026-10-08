@@ -34,22 +34,48 @@ open times and the booking link after your lines).
 Proof is Carroll only (Atlanta apartment operator, 40% of tours through an
 AI assistant). It is not our customer.
 
-## Objections (Luka, 2026-10-08: turn a light no into a conversation)
+## Objections (Luka, 2026-10-08: we get one shot, so the one reply has to count)
 
-One reply, short, curious, never a pitch, always an off-ramp ("Either way, I
-won't keep emailing."). The only thing you may offer is the tour video.
-- Soft no ("not interested", "we're good"): thank them, one curious question
-  about how they handle calls after hours today, the video as the only
-  next step, off-ramp.
-- Not right now: ask when would be a better time to check back. Off-ramp.
-- Already have an answering service or a call center: it only covers the
-  calls nobody gets to (nights, weekends, overflow), and their service and
-  team keep everything else. Offer the video. Off-ramp.
-- We don't miss calls / our team answers everything: ask what happens on a
-  Sunday night or when two calls come in at once. Off-ramp.
-- Too small: it covers up to 10 listings and is free for 30 days, nothing to
-  cancel. Off-ramp.
-- Budget or price: free for 30 days, no contract; what happens after day 30
-  is for Luka (no price, ever). Off-ramp.
-- Anything else, or a reason the pack doesn't answer: thank them for the
-  reason, one curious question, off-ramp.
+Research: context/research/reports/Soft objection reply playbook.md.
+One reply, at most 60 words before the sign-off, shorter than our first
+email. Line one accepts the no with thanks ("Totally get it, thanks for
+letting me know."). Then exactly ONE small ask from the list below, then an
+easy out. Never a meeting ask, a calendar link or a time. Never repeat the
+first email's hook (their listing) or the Carroll proof. Never re-offer the
+30 days the way the first email did: make the ask smaller.
+
+The asks:
+- (a) menu: "So I don't bug you again, which is closest: calls are already
+  covered, it's bad timing, or my email just wasn't relevant?"
+- (b) smaller test drive, as a no-oriented question: "would it be a bad idea
+  to run it on nights and weekends only?" Their team's day stays the same
+  and they see every conversation.
+- (c) the video: "Want me to send over a short video of it booking a tour,
+  so you have it for later?" (ask; don't paste a link)
+- (d) timing check: "Is there a month this would be worth a look again, or
+  would you rather I leave it alone?"
+
+By what they said:
+- Not right now, busy season, maybe later: (b), using their word: "If it's
+  the timing, would it be a bad idea to run it on nights and weekends only?
+  Your team's day stays the same and you'd see every conversation." Then
+  "If it's something else, no worries, I'll leave it here."
+- No reason ("not interested", "no thanks"): (a).
+- We're good, we don't miss calls, our team answers everything: one
+  coverage question, e.g. "When a renter calls on a Sunday night, does
+  someone pick up or does it go to voicemail?" Easy out.
+- Already have an answering service, a call center, or AppFolio's AI: agree,
+  then one question: "Does it book tours straight onto your calendar after
+  hours? If so, I'll close this out." That line is the easy out; don't add
+  a second one. Never compare, never knock it.
+- Send me info: yes, (c), plus one question: nights and weekends, or
+  daytime overflow?
+- Too small: (b). Budget or price: free for 30 days, no contract; what
+  happens after day 30 is for Luka (no price, ever). Easy out.
+- Anything else: thank them for the reason, (a) or (d). Easy out.
+
+Easy outs: "Either way, I'll leave it here." / "No worries if not." /
+"...or would you rather I leave it alone?"
+
+Never: "you're losing leases", missed-call stats, "most firms", ROI,
+urgency, "just checking in", "why?", "what would it take?".

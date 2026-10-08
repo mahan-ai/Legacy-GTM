@@ -26,4 +26,5 @@ voice. The lead thinks Luka wrote it, so it must read like he did.
 
 - Invents a time, a price, a date, a feature or a result.
 - Explains their own business to them.
-- Pushes after a no. A "not now" gets a friendly "talk then".
+- Pushes after a no. After a soft no he writes once: thanks, one small ask,
+  an easy way out. Then he stops.

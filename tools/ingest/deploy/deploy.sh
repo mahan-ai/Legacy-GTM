@@ -117,6 +117,8 @@ aws iam put-role-policy --role-name "$ROLE" --policy-name gtm-ingest-inline \
   --policy-document "{\"Version\":\"2012-10-17\",\"Statement\":[
     {\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\"],
      \"Resource\":\"arn:aws:s3:::$BUCKET/*\"},
+    {\"Effect\":\"Allow\",\"Action\":\"s3:ListBucket\",\"Resource\":\"arn:aws:s3:::$BUCKET\",
+     \"Condition\":{\"StringLike\":{\"s3:prefix\":[\"inbox-check/*\"]}}},
     {\"Effect\":\"Allow\",\"Action\":\"lambda:InvokeFunction\",
      \"Resource\":[\"arn:aws:lambda:$REGION:$ACCOUNT:function:$FUNCTION\",
                    \"arn:aws:lambda:$REGION:$ACCOUNT:function:$REPLY_FUNCTION\"]}]}" >/dev/null
@@ -175,13 +177,16 @@ TYPESAFE_API_KEY="${TYPESAFE_API_KEY:-}" \
 SENDING_PROVIDER="${SENDING_PROVIDER:-instantly}" \
 REPLY_AGENT_FUNCTION="$([ "$FAST_REPLY" = on ] && echo "$REPLY_FUNCTION" || true)" \
 REFERRAL_CAMPAIGNS_JSON="${REFERRAL_CAMPAIGNS_JSON:-}" \
+INBOXKIT_API_KEY="${INBOXKIT_API_KEY:-}" \
+INBOX_CHECK_PREFIX="inbox-check/" \
 python3 -c '
 import json, os, sys
 keys = ["INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", "OPENROUTER_API_KEY",
         "OPENROUTER_MODEL", "INSTANTLY_API_KEY", "WEBHOOK_SECRET",
         "SMARTLEAD_API_KEY", "SMARTLEAD_WEBHOOK_SECRET", "SLACK_WEBHOOK_URL",
         "SLACK_BOT_TOKEN", "SLACK_ALERTS_CHANNEL", "TYPESAFE_API_KEY", "SENDING_PROVIDER",
-        "REPLY_AGENT_FUNCTION", "REFERRAL_CAMPAIGNS_JSON"]
+        "REPLY_AGENT_FUNCTION", "REFERRAL_CAMPAIGNS_JSON", "INBOXKIT_API_KEY",
+        "INBOX_CHECK_PREFIX"]
 out = {k: os.environ.get(k, "") for k in keys}
 json.dump({"Variables": out}, sys.stdout)
 ' > "$ENVFILE"
@@ -348,6 +353,32 @@ fi
 
 URL=$(aws lambda get-function-url-config --function-name "$FUNCTION" --region "$REGION" \
       --query FunctionUrl --output text)
+# Our 2-minute reply check for Microsoft senders (inbox_check.py, Luka
+# 2026-10-08, option (b)): EventBridge every 2 minutes invokes gtm-ingest
+# {"kind": "inbox_check", "apply": true}. INBOX_CHECK=off disables the rule
+# (it stays, idle). Idempotent: put-rule / put-targets replace, permission once.
+INBOX_CHECK="${INBOX_CHECK:-on}"
+INBOX_RULE="gtm-ingest-inbox-check"
+aws events put-rule --name "$INBOX_RULE" --region "$REGION" \
+  --state "$([ "$INBOX_CHECK" = on ] && echo ENABLED || echo DISABLED)" \
+  --schedule-expression "rate(2 minutes)" >/dev/null
+INBOX_RULE_ARN=$(aws events describe-rule --name "$INBOX_RULE" --region "$REGION" --query Arn --output text)
+INGEST_ARN=$(aws lambda get-function --function-name "$FUNCTION" --region "$REGION" \
+  --query Configuration.FunctionArn --output text)
+aws lambda add-permission --function-name "$FUNCTION" --region "$REGION" \
+  --statement-id inbox-check-schedule --action lambda:InvokeFunction \
+  --principal events.amazonaws.com --source-arn "$INBOX_RULE_ARN" >/dev/null 2>&1 || true
+INBOX_TARGETS=$(mktemp -t gtm-inbox-targets)
+INGEST_ARN="$INGEST_ARN" python3 -c '
+import json, os, sys
+json.dump([{"Id": "gtm-ingest", "Arn": os.environ["INGEST_ARN"],
+            "Input": json.dumps({"kind": "inbox_check", "apply": True})}], sys.stdout)
+' > "$INBOX_TARGETS"
+aws events put-targets --rule "$INBOX_RULE" --region "$REGION" \
+  --targets "file://$INBOX_TARGETS" >/dev/null
+rm -f "$INBOX_TARGETS"
+echo "inbox check: $INBOX_RULE every 2 minutes ($INBOX_CHECK)"
+
 rm -rf "$BUILD" /tmp/gtm-ingest.zip
 echo
 echo "deployed: $URL"

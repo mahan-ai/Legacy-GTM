@@ -137,6 +137,7 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `reply_agent.py` | — | Fast reply (2026-10-08): one Slack thread per lead + the OpenRouter reply agent + hybrid auto-send/draft through Smartlead `reply-email-thread`. Runs in its own Lambda (`deploy/reply_handler.py`). `--selftest` (fakes only). See "Fast reply (2026-10-08)" below |
 | `cal.py` | — | Fast reply's Cal.com side (2026-10-08): per-lane calendars from `assets.json` `calendars`, the code-written availability block (`format=range` slots merged per day, 3 days, nothing inside 20 h), and bookings (`POST /v2/bookings`, accepted only on `data.status == "accepted"`). Public API, no key. `--selftest` |
 | `referrals.py` | — | Referral follow-up (2026-10-08): who a "left the company / talk to X" reply points to, title -> level, the rewrite prompt, the referral campaigns (`dev-referral/Ln`, `referral/Leasing/Ln`). CLI `campaigns`, `falsify`, `backfill` (dry unless `--apply`). Runs only for `REFERRAL_LANES` (default `sales`). `--selftest` |
+| `inbox_check.py` | — | Our 2-minute reply check for Microsoft senders (2026-10-08): reads the Outlook sender mailboxes of live campaigns through InboxKit (`list_email_threads`, read only), hands each lead reply Smartlead has not seen yet to `events.handle` as an EMAIL_REPLY (`fast_reply_source: inbox_check`). Runs in the ingest Lambda (kind `inbox_check`). `--env dev\|prod [--apply]`, `--selftest`. See "Microsoft senders: the 2-minute inbox check" below |
 | `dev_relay.py` | — | DEV TOOLING ONLY: polls the dev Smartlead campaigns' message history and POSTs each new REPLY to the dev ingress as an EMAIL_REPLY (Smartlead never delivers dev-campaign events to campaign-level webhooks). `--once`, `--lookback-minutes`, `--state`, `--selftest`. See "Fast reply" below |
 | `dev_fixtures.py` | — | `DEV_FIXTURES=1` only: people/company/enrollment from `fixtures/dev_reply_leads.json` (base-address match, `+tag` ignored), every Attio write recorded, never sent. No key, no network |
 | `jev.py` | — | Reply triage: `classify_reply(text)` asks Jev (TypeSafe AI, `POST https://api.typesafe.ai/v1/systemone`) one choice question, `reply_type`, over a reply's text. Returns `{type, confidence, probabilities, model}` or None on any failure, never raises, never logs the key or the text. Installed as `events.REPLY_CLASSIFIER` by the Lambda. `--selftest` (fake opener), `--classify TEXT` (one live call) |
@@ -2949,6 +2950,16 @@ reply through the objection path (soft no / objection → compact thread +
 draft; hard no → nothing). A replay is deduped on its own key
 (`replay:<message id>`), so a live reply already processed never blocks it
 and a second replay of the same message is a no-op.
+- **Redraft** (2026-10-08, new soft-no rules): add `--redraft` to replace an
+  UNSENT objection draft under the current pack. One sync invoke (Lambda kind
+  `redraft`, so an older Lambda refuses it; dry = read-only, no model call); `--apply` re-runs the objection
+  call and posts the new draft in the SAME thread via `_deliver`, so the
+  one-open-draft rule deletes the old one; `objection.draft_id/type/reason`
+  updated, no new sheet row (the objection row shows the new draft, Notes
+  "redrafted <date>"). Refused with no thread, on a non-objection thread, or
+  once the objection reply was sent. hard_no / other now: nothing changes.
+  Deduped per minute only (`redraft:<mid>:<minute>`). Dev: `--function
+  gtm-reply-agent-dev`.
 
 **Referral follow-up (Luka 2026-10-08).** A reply saying "X left, contact
 Y" or "talk to my colleague Y" (Jev left_company / out_of_office /
@@ -3067,6 +3078,42 @@ for every path: auto-send, Send, Book it, booking confirmations, objection
 and follow-up drafts, replays. Prod `REPLY_CC` defaults to
 luka@naironai.com in `deploy.sh`; dev uses lukaeric@naironteam.com (a test
 inbox). Referral campaign emails are campaign sends, never cc'd.
+
+**Microsoft senders: the 2-minute inbox check** (Luka chose option (b),
+2026-10-08). Smartlead looks for replies on Outlook mailboxes only every
+30-60 min; the promise is 5. `inbox_check.py`, in the ingest Lambda:
+- EventBridge `gtm-ingest-inbox-check`, `rate(2 minutes)` → gtm-ingest
+  `{"kind": "inbox_check", "apply": true}` (`deploy.sh`, switch
+  `INBOX_CHECK=off` disables the rule; the ingest role may list
+  `inbox-check/*`). Dev: no rule, `python3 -m tools.ingest.inbox_check --env
+  dev [--apply]`, pinned to luka.e@naironscale.com / campaign 4105368.
+- Mailboxes: Smartlead OUTLOOK accounts that send for an ACTIVE campaign
+  (cached 30 min), mapped to InboxKit uids by address (6 h); read 4 at a
+  time with InboxKit MCP `list_email_threads` (gives Graph messages with
+  `internetMessageId`, body, from, received time). Cursor per mailbox in
+  `inbox-check/state.json` (dev `dev/inbox-check/`); first run looks back
+  15 min. A message counts when its sender is a lead of a campaign that
+  mailbox sends for; warmup mail never matches.
+- Matching (fixed 2026-10-08: a stale lead cache handed ms2's reply as
+  ms1): exact address → no hit, re-read the campaigns' lead lists past the
+  cache (once a run each) and try exact again → only then the base address
+  without its +tag, several of those told apart by our SENT subject. Then
+  the subject check: a reply whose subject (Re:/Fwd:/[EXTERNAL] stripped,
+  case and spacing ignored) is none of that lead's SENT subjects is skipped.
+- Skipped when Smartlead already has the reply (a REPLY within 3 min, or the
+  same Message-ID) or there is no SENT to answer. Otherwise the EMAIL_REPLY
+  shape `dev_relay.build_payload` builds (stats_id = the lead's latest
+  SENT, message id = `internetMessageId`) goes through `events.handle`:
+  Jev, Attio, the hand-off, exactly like a webhook.
+- The agent answers on our SENT's stats_id only (no `reply_message_id`, time
+  or body: verified live 2026-10-08, lands in the lead's same thread) and
+  does not add the "not in Smartlead's history yet" note, so a clear yes
+  auto-sends as usual.
+- Never twice: `events.handle` marks `reply-mid:<Message-ID>` and the
+  source's minute (`reply-t:<inbox|webhook>:<lead>:<campaign>:<minute>`);
+  Smartlead's later webhook for the same reply is a duplicate on the same
+  Message-ID, or on the same lead + campaign within 3 minutes from the
+  other source. Two webhooks never collide on time alone.
 
 **Smartlead contract (verified live 2026-10-08 by the orchestrator).**
 `GET /campaigns/{cid}/leads/{lead_id}/message-history` → `history[]`, NOT

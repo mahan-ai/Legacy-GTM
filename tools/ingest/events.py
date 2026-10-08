@@ -1296,10 +1296,55 @@ def reply_handoff_event(sink: EventSink, payload: dict, *, person: dict,
         "is_positive": positive,
         "is_auto_reply": auto,
         "empty_reply": empty,
+        # "inbox_check": found by our 2-minute check before Smartlead saw it;
+        # the agent answers with our SENT's stats_id only.
+        "reply_source": payload.get("fast_reply_source") or "smartlead",
         # Opens a thread when none exists (Luka, 2026-10-08): positive, or a
         # question. A question-only turn is draft-only on the agent side.
         "needs_reply": positive or (not auto and _jev_question(reply_class)),
     }
+
+
+def _norm_mid(value) -> str:
+    return str(value or "").strip().strip("<>").strip().lower()
+
+
+def reply_dedupe_keys(source: str, payload: dict) -> dict | None:
+    """Keys that identify one Smartlead EMAIL_REPLY across our two sources
+    (the inbox check's synthetic delivery, `fast_reply_source:
+    inbox_check`, and Smartlead's own webhook). `check`: the Message-ID,
+    and the lead + campaign within 3 minutes as the OTHER source marked it;
+    `mark`: the Message-ID and this source's minute. Two real replies
+    through the same source never collide on time."""
+    if source != "smartlead" or not isinstance(payload, dict):
+        return None
+    name = str(payload.get("event_type") or payload.get("event") or "").upper()
+    if name != "EMAIL_REPLY":
+        return None
+    mid = _norm_mid(_dig(payload, "reply_message.message_id", "message_id"))
+    lead = str(payload.get("sl_lead_email") or payload.get("lead_email") or payload.get("to_email")
+               or "").strip().lower()
+    cid = str(payload.get("campaign_id") or "")
+    origin = "inbox" if payload.get("fast_reply_source") == "inbox_check" else "webhook"
+    other = "webhook" if origin == "inbox" else "inbox"
+    moment = _parse_ts(_dig(payload, "reply_message.time", "time_replied", "event_timestamp"))
+    check, mark = [], []
+    if mid:
+        check.append(f"reply-mid:{mid}")
+        mark.append(f"reply-mid:{mid}")
+    if moment and lead and cid:
+        minute = int(moment.timestamp() // 60)
+        check += [f"reply-t:{other}:{lead}:{cid}:{m}" for m in range(minute - 3, minute + 4)]
+        mark.append(f"reply-t:{origin}:{lead}:{cid}:{minute}")
+    return {"check": check, "mark": mark} if check or mark else None
+
+
+def _parse_ts(value):
+    try:
+        moment = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
 
 
 def hand_off_reply(event: dict) -> bool:
@@ -1846,6 +1891,17 @@ def handle(source: str, payload: dict, attio: Attio, *, ledger: Ledger | None = 
         except Exception:
             already_seen = False
             store_unreachable = True
+    # The same reply from both our 2-minute inbox check and Smartlead's own
+    # (late) webhook: same Message-ID, or the same lead + campaign within 3
+    # minutes from the other source (2026-10-08). Never answered twice.
+    reply_keys = reply_dedupe_keys(source, payload) if seen_store is not None else None
+    same_reply = False
+    if reply_keys and not already_seen:
+        try:
+            same_reply = any(seen_store.seen(k) for k in reply_keys["check"])
+        except Exception:
+            store_unreachable = True
+        already_seen = same_reply
 
     started = report_mod.now_iso()
     if already_seen:
@@ -1876,7 +1932,9 @@ def handle(source: str, payload: dict, attio: Attio, *, ledger: Ledger | None = 
             duplicate = True
 
     if duplicate:
-        note = (f"event id {rid!r} already delivered before this invocation; not reprocessed"
+        note = ("this reply was already handled (inbox check / Smartlead webhook); not reprocessed"
+                if same_reply else
+                f"event id {rid!r} already delivered before this invocation; not reprocessed"
                 if already_seen else
                 f"event id {rid!r} already arrived on this ledger; not reprocessed")
         result = {"ok": True, "duplicate": True, "note": note}
@@ -1909,6 +1967,8 @@ def handle(source: str, payload: dict, attio: Attio, *, ledger: Ledger | None = 
         if seen_store is not None:
             try:
                 seen_store.mark(seen_key)
+                for key in (reply_keys or {}).get("mark") or []:
+                    seen_store.mark(key)
             except Exception:
                 mark_failed = True
         if store_unreachable and mark_failed:
@@ -3651,6 +3711,47 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
 
         def mark(self, key: str) -> None:
             raise RuntimeError("seen_store unreachable (fixture)")
+
+    # ---- the same reply from our 2-minute inbox check and Smartlead's own
+    # webhook (2026-10-08): handled once, never answered twice
+    print("one reply, two sources (inbox check + Smartlead webhook)")
+    dup_store = _FakeSeenStore()
+    dup_attio = _FakeEventsAttio(dry_run=False, people=[dana],
+                                 enrollments_by_person={"person-dana": [enr_dana]})
+    base_reply = {"event_type": "EMAIL_REPLY", "sl_lead_email": "dana@x.com", "to_email": "dana@x.com",
+                  "campaign_id": 4105368, "stats_id": "st-ms",
+                  "reply_message": {"message_id": "<CAF1@mail.gmail.com>", "html": "<p>Sure</p>",
+                                    "time": "2026-10-08T15:48:13.000Z"},
+                  "time_replied": "2026-10-08T15:48:13.000Z"}
+    inbox_first = handle("smartlead", dict(base_reply, fast_reply_source="inbox_check"), dup_attio,
+                         event_id="inbox_check:caf1@mail.gmail.com", seen_store=dup_store)
+    hook_same_id = handle("smartlead", base_reply, dup_attio, event_id="sl-req-1", seen_store=dup_store)
+    hook_time = handle("smartlead", dict(base_reply, reply_message=dict(base_reply["reply_message"],
+                                                                         message_id="<other@x>",
+                                                                         time="2026-10-08T15:50:40.000Z")),
+                       dup_attio, event_id="sl-req-2", seen_store=dup_store)
+    hook_far = handle("smartlead", dict(base_reply, reply_message=dict(base_reply["reply_message"],
+                                                                        message_id="<later@x>",
+                                                                        time="2026-10-08T16:30:00.000Z")),
+                      dup_attio, event_id="sl-req-3", seen_store=dup_store)
+    two_webhooks = [handle("smartlead", dict(base_reply, sl_lead_email="e@x.com", to_email="e@x.com",
+                                             reply_message=dict(base_reply["reply_message"],
+                                                                message_id=f"<w{i}@x>")),
+                           dup_attio, event_id=f"sl-req-w{i}", seen_store=_FakeSeenStore()
+                           if i == 0 else dup_store) for i in range(2)]
+    _check("the inbox check's delivery is processed; Smartlead's webhook for the same Message-ID "
+           "is a duplicate",
+           not inbox_first.get("duplicate") and hook_same_id.get("duplicate") is True
+           and "already handled" in hook_same_id.get("note", ""), failures)
+    _check("a webhook with a different Message-ID but the same lead + campaign within 3 min: duplicate",
+           hook_time.get("duplicate") is True, failures)
+    _check("the same lead 40 min later: a new reply, processed",
+           not hook_far.get("duplicate"), failures)
+    _check("two Smartlead webhooks (same source) never collide on time alone",
+           not any(r.get("duplicate") for r in two_webhooks), failures)
+    _check("reply_dedupe_keys: only Smartlead EMAIL_REPLY",
+           reply_dedupe_keys("smartlead", {"event_type": "EMAIL_SENT"}) is None
+           and reply_dedupe_keys("instantly", base_reply) is None, failures)
 
     seen_email_sent = load_fixture("event_email_sent.json")
     seen_fake_attio = _FakeEventsAttio(dry_run=False, people=[dana],

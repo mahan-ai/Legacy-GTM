@@ -4,6 +4,9 @@ the env-built `reply_agent.Agent`, nothing else.
 
     {"kind": "reply", "event": {...}}          from the ingest Lambda's
                                                 `events.REPLY_HANDOFF`
+    {"kind": "redraft", "event": {...}}        from `reply_agent replay --objection --redraft`
+                                                (sync; its own kind so an older Lambda refuses it
+                                                instead of reading it as a second no)
     {"kind": "slack_action", "payload": {...}} from Vercel /api/slack-action
                                                 after the Slack signature check
     {"kind": "referral", "event": {...}}       from `referrals backfill --apply`
@@ -80,6 +83,9 @@ def handler(event: dict, context) -> dict:
     kind = (event or {}).get("kind")
     if kind == "reply":
         return reply_agent.handle_reply(event.get("event") or {}, agent)
+    if kind == "redraft":
+        # `replay --objection --redraft [--apply]`: a new draft for an unsent objection.
+        return agent.handle_redraft({**(event.get("event") or {}), "redraft": True})
     if kind == "slack_action":
         return reply_agent.handle_action(event.get("payload") or {}, agent)
     if kind == "referral":

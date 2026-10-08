@@ -634,3 +634,8 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
   - `mahan-main` took over the `mahan-throwaway` record in place (one seat record per Unipile account).
   - A `note` campaign's order on a seat without Premium is refused `sequence:note_needs_premium`.
   - Both seats registered with 0 invites a day; the planner's `LinkedIn total` stays 0 until Luka sets it. The 12 engine campaigns exist as drafts; every tab row stays Planning. dryRun stays on.
+## 2026-10-08 — Soft no replies: one small ask, not "talk then" (Luka: "this is too passive. we only get one shot")
+- Research: `context/research/reports/Soft objection reply playbook.md` (Exa; Braun, 30MPC, Bay, Allred, Berman, Voss, Gong).
+- Sales objection drafts now: thanks, ONE small ask (menu question / nights-and-weekends-only test drive / offer the video / timing check), an easy out, at most 60 words. Never a meeting ask, never the first email's hook or proof again.
+- `context/reply-agent/playbooks/sales.md` Objections section rewritten; `luka.md` "a not now gets talk then" replaced; `OBJECTION_INSTRUCTIONS` and the off-ramp guard updated.
+- Still draft-only (Luka sends). Not built, his call: 2-4 h hold on soft-no replies, firm-wide removal across lanes on a hard no, rotating replies to measure which books.

@@ -585,7 +585,45 @@ def http(event: dict) -> dict:
     return reply(404, {"error": f"no route for {method} {path}"})
 
 
+class _S3Doc:
+    """One small JSON document in the bucket (the inbox check's state)."""
+
+    def __init__(self, key: str) -> None:
+        self.key = key
+
+    def get(self) -> dict | None:
+        try:
+            obj = s3.get_object(Bucket=BUCKET, Key=self.key)
+        except ClientError as e:
+            if e.response.get("Error", {}).get("Code") in ("NoSuchKey", "404"):
+                return None
+            raise
+        return json.loads(obj["Body"].read() or b"null")
+
+    def put(self, doc: dict) -> None:
+        s3.put_object(Bucket=BUCKET, Key=self.key, Body=json.dumps(doc, default=str).encode(),
+                      ContentType="application/json")
+
+
+def run_inbox_check(apply: bool) -> dict:
+    """Our 2-minute reply check for Microsoft senders (inbox_check.py):
+    EventBridge every 2 minutes in prod, `inbox_check --env dev` by hand.
+    Each reply it finds goes through the same `handle_event` path a
+    Smartlead webhook takes (same seen store: never twice)."""
+    from ingest import inbox_check
+    crm = dev_fixtures.DevFixtureAttio() if DEV_FIXTURES else Attio(dry_run=False)
+    prefix = os.environ.get("INBOX_CHECK_PREFIX") or "inbox-check/"
+
+    def handle(payload: dict, event_id: str) -> dict:
+        return handle_event("smartlead", payload, crm, event_id=event_id,
+                            seen_store=WEBHOOK_SEEN_STORE)
+
+    return inbox_check.run_from_env(apply=apply, store=_S3Doc(f"{prefix}state.json"), handle=handle)
+
+
 def handler(event: dict, context) -> dict | None:
+    if event.get("kind") == "inbox_check" and "requestContext" not in event:
+        return run_inbox_check(bool(event.get("apply", True)))
     # Async self-invocation carries a bare {"job": ...}; the Function URL always
     # carries requestContext. That's the discriminator.
     if "job" in event and "requestContext" not in event:
