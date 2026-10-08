@@ -1,0 +1,240 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b8-find-fitzgeraldgroup-com",
+ "label": "loop-oct07-b8-find-fitzgeraldgroup-com",
+ "started": "2026-10-08T09:01:59Z",
+ "ended": "2026-10-08T09:02:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.089
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:fitzgeraldgroup.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:fitzgeraldgroup.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:fitzgeraldgroup.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.468
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 22.889
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:fitzgeraldgroup.com:ACwAAACJhQAB0OUrrB61puGQu7KVm-KrOna9zoY",
+     "reason": "label:company_mismatch",
+     "detail": "The Fitzgerald Corporation"
+    },
+    {
+     "id": "li:fitzgeraldgroup.com:ACwAAACJhQAB0OUrrB61puGQu7KVm-KrOna9zoY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.368
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:fitzgeraldgroup.com:bradford-fitzgerald",
+     "reason": "merge:duplicate",
+     "detail": "li:fitzgeraldgroup.com:ACwAAAFTXp4BT-TnL8h7JKlXLfZY4apZaBdNkKU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fitzgeraldgroup.com:ACwAAAFTXp4BT-TnL8h7JKlXLfZY4apZaBdNkKU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAFTXp4BT-TnL8h7JKlXLfZY4apZaBdNkKU -> https://www.linkedin.com/in/bradford-fitzgerald-aa65467"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:fitzgeraldgroup.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.028,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000318,
+  "total_usd": 0.0283,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0283,
+  "usd_per_person": 0.0141
+ },
+ "timings": {
+  "total_seconds": 42.816,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.089,
+   "linkedin": 11.468,
+   "website": 22.889,
+   "extract": 0.002,
+   "label": 7.368,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-fitzgeraldgroup-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-fitzgeraldgroup-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0283,
+   "by_kind": {
+    "persona_profile": 0.028,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 8.6e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fitzgeraldgroup.com",
+    "record_id": "53214e93-704c-46a8-af2f-12b5689d9dc0",
+    "identity": {
+     "attio_name": "The Fitzgerald Group",
+     "site_name": "The Fitzgerald Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-fitzgerald-group",
+     "linkedin": "https://www.linkedin.com/company/the-fitzgerald-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/122663"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://fitzgeraldgroup.com/about-us/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "fitzgeraldgroup.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

@@ -1,0 +1,816 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b8-c1-contact",
+ "label": "loop-oct07-b8-c1-contact",
+ "started": "2026-10-08T09:19:38Z",
+ "ended": "2026-10-08T09:22:32Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "81bb6c41-b956-4513-b1d7-8defbdf77dea",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    },
+    {
+     "id": "fb30002a-423c-4108-9308-97d93c4c1b4e",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.526
+  },
+  {
+   "name": "convention",
+   "arrived": 10,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "2ba296e7-fa62-495f-bc17-a94b77d350e8",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "e9b8f413-9b02-49dc-863a-336a72c2d5ca",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "5d3bdae7-e901-4e43-9cb3-5e1278956341",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "0f0c196c-b03d-4f52-afef-1f5c89b1b2ce",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "0dd587fb-00a3-4867-9a1d-9fcf762cc9da",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "9240ce5d-21e6-4f29-b935-0a779855f26f",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "04d1e5ca-f227-4eb4-93b7-402b959e7991",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "0dd587fb-00a3-4867-9a1d-9fcf762cc9da",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    },
+    {
+     "id": "4919bdcf-09d6-4235-a74c-3d587de8f66e",
+     "reason": "convention:pattern_learned",
+     "detail": "first"
+    },
+    {
+     "id": "9240ce5d-21e6-4f29-b935-0a779855f26f",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    }
+   ],
+   "seconds": 22.105
+  },
+  {
+   "name": "finders",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "2ba296e7-fa62-495f-bc17-a94b77d350e8",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "0dd587fb-00a3-4867-9a1d-9fcf762cc9da",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "9240ce5d-21e6-4f29-b935-0a779855f26f",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "04d1e5ca-f227-4eb4-93b7-402b959e7991",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "2ba296e7-fa62-495f-bc17-a94b77d350e8",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "0dd587fb-00a3-4867-9a1d-9fcf762cc9da",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "9240ce5d-21e6-4f29-b935-0a779855f26f",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "04d1e5ca-f227-4eb4-93b7-402b959e7991",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 70.489
+  },
+  {
+   "name": "verify",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.291
+  },
+  {
+   "name": "outcome",
+   "arrived": 12,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "0dd587fb-00a3-4867-9a1d-9fcf762cc9da",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "2ba296e7-fa62-495f-bc17-a94b77d350e8",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "9240ce5d-21e6-4f29-b935-0a779855f26f",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "04d1e5ca-f227-4eb4-93b7-402b959e7991",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 4.265
+  },
+  {
+   "name": "write",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.484
+  },
+  {
+   "name": "queue",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "81bb6c41-b956-4513-b1d7-8defbdf77dea",
+     "reason": "contact:already_queued",
+     "detail": ""
+    },
+    {
+     "id": "fb30002a-423c-4108-9308-97d93c4c1b4e",
+     "reason": "contact:already_queued",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.337
+  }
+ ],
+ "cost": {
+  "total_usd": 0.088,
+  "by_kind": {
+   "catch_all_probe": 0.0301,
+   "verify": 0.0081,
+   "findymail_find": 0.0498,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 6,
+  "usd_per_found": 0.0147
+ },
+ "timings": {
+  "total_seconds": 132.497,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 11.526,
+   "convention": 22.105,
+   "finders": 70.489,
+   "verify": 6.291,
+   "outcome": 4.265,
+   "write": 7.484,
+   "queue": 10.337
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct07-b8-f1-contact.json",
+  "today": "2026-10-08",
+  "rows": [
+   {
+    "record_id": "0dd587fb-00a3-4867-9a1d-9fcf762cc9da",
+    "account_id": "593c2a32-6686-434a-bfd5-b45865f4edf6",
+    "domain": "homealliancerealty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "2ba296e7-fa62-495f-bc17-a94b77d350e8",
+    "account_id": "db3a3c1f-b63b-44a9-93b3-41cff748c6ef",
+    "domain": "joindaisy.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "4919bdcf-09d6-4235-a74c-3d587de8f66e",
+    "account_id": "e47f25e8-cf45-49ab-bee7-d8a5ca5d1205",
+    "domain": "westendmgt.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "seth@westendmgt.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "seth@westendmgt.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "81bb6c41-b956-4513-b1d7-8defbdf77dea",
+    "account_id": "49e2c701-5672-45f3-a497-452f4c59e5a5",
+    "domain": "century21elite.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "patty@century21elite.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "e9b8f413-9b02-49dc-863a-336a72c2d5ca",
+    "account_id": "2fcc256a-65dd-4932-80d6-3b1fd1b820be",
+    "domain": "kencoapartments.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "clayton@kencoapartments.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "clayton@kencoapartments.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "fb30002a-423c-4108-9308-97d93c4c1b4e",
+    "account_id": "1f8b195c-1931-4b42-b335-76fd1ef17971",
+    "domain": "northbaycos.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "daniel@northbaycos.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "9240ce5d-21e6-4f29-b935-0a779855f26f",
+    "account_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+    "domain": "blockmultifamily.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "04d1e5ca-f227-4eb4-93b7-402b959e7991",
+    "account_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+    "domain": "blockmultifamily.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "5d3bdae7-e901-4e43-9cb3-5e1278956341",
+    "account_id": "bc875e07-6a6b-4029-8448-915a0087c5dc",
+    "domain": "sitarcompany.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "wsitar@sitarcompany.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "wsitar@sitarcompany.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "0c3f327f-a425-4b6a-b853-a023a23bd74a",
+    "account_id": "e47f25e8-cf45-49ab-bee7-d8a5ca5d1205",
+    "domain": "westendmgt.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "dan@westendmgt.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "dan@westendmgt.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "0f0c196c-b03d-4f52-afef-1f5c89b1b2ce",
+    "account_id": "6dabbd95-fd64-4d68-ab7a-160c46ba64cc",
+    "domain": "idsrealestate.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "mmsiam@idsrealestate.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "mmsiam@idsrealestate.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "d955a11f-d250-4ca0-990b-bfca53fdcc46",
+    "account_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+    "domain": "blockmultifamily.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jcharcut@blockmultifamily.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "jcharcut@blockmultifamily.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 8,
+   "found_catch_all": 0,
+   "not_found": 4,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "0dd587fb-00a3-4867-9a1d-9fcf762cc9da",
+   "2ba296e7-fa62-495f-bc17-a94b77d350e8",
+   "9240ce5d-21e6-4f29-b935-0a779855f26f",
+   "04d1e5ca-f227-4eb4-93b7-402b959e7991"
+  ],
+  "rechecked": {
+   "picks": 2,
+   "still_sendable": 2,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.96,
+   "spent_usd": 0.088,
+   "by_kind": {
+    "catch_all_probe": 0.0301,
+    "verify": 0.0081,
+    "findymail_find": 0.0498,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "homealliancerealty.com": "No",
+   "joindaisy.com": "No",
+   "westendmgt.com": "No",
+   "century21elite.com": "No",
+   "kencoapartments.com": "No",
+   "northbaycos.com": "No",
+   "blockmultifamily.com": "No",
+   "sitarcompany.com": "No",
+   "idsrealestate.com": "No"
+  },
+  "catch_all_control": {
+   "homealliancerealty.com": {
+    "addresses": [
+     "phgqhvhcxmsa@homealliancerealty.com",
+     "lemswqevreiq@homealliancerealty.com",
+     "tvxrtqmebtjh@homealliancerealty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "joindaisy.com": {
+    "addresses": [
+     "atvelfzzjtxe@joindaisy.com",
+     "siecyurhgkoi@joindaisy.com",
+     "cfevakwvjhjn@joindaisy.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "westendmgt.com": {
+    "addresses": [
+     "zshjpflosugq@westendmgt.com",
+     "jjlchittrebt@westendmgt.com",
+     "whcemqqlydyu@westendmgt.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "century21elite.com": {
+    "addresses": [
+     "hcgvwhgtwrwa@century21elite.com",
+     "motvyxewylwm@century21elite.com",
+     "mbwbckbajznt@century21elite.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "kencoapartments.com": {
+    "addresses": [
+     "vuptnakpyiln@kencoapartments.com",
+     "hkqjwqnnzghi@kencoapartments.com",
+     "youkjvdvecvi@kencoapartments.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "northbaycos.com": {
+    "addresses": [
+     "zdjjxgebqget@northbaycos.com",
+     "daolnqlxqdlz@northbaycos.com",
+     "bfzpdpakxhrr@northbaycos.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "blockmultifamily.com": {
+    "addresses": [
+     "swkoinajslux@blockmultifamily.com",
+     "uyxryncidvij@blockmultifamily.com",
+     "rhsbhheyeyrb@blockmultifamily.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "sitarcompany.com": {
+    "addresses": [
+     "zvmkauvgjbrl@sitarcompany.com",
+     "kgsrjhwwgwuw@sitarcompany.com",
+     "hcnxakwogiws@sitarcompany.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "idsrealestate.com": {
+    "addresses": [
+     "oofgfryflcxs@idsrealestate.com",
+     "oehouqialmpq@idsrealestate.com",
+     "fzvvbkcmhjbs@idsrealestate.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "homealliancerealty.com",
+    "record_id": "593c2a32-6686-434a-bfd5-b45865f4edf6",
+    "email_convention": null,
+    "catch_all": "No",
+    "written": [
+     "catch_all"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "joindaisy.com",
+    "record_id": "db3a3c1f-b63b-44a9-93b3-41cff748c6ef",
+    "email_convention": null,
+    "catch_all": "No",
+    "written": [
+     "catch_all"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "westendmgt.com",
+    "record_id": "e47f25e8-cf45-49ab-bee7-d8a5ca5d1205",
+    "email_convention": "first",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "century21elite.com",
+    "record_id": "49e2c701-5672-45f3-a497-452f4c59e5a5",
+    "email_convention": "first",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "kencoapartments.com",
+    "record_id": "2fcc256a-65dd-4932-80d6-3b1fd1b820be",
+    "email_convention": "first",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "northbaycos.com",
+    "record_id": "1f8b195c-1931-4b42-b335-76fd1ef17971",
+    "email_convention": "first",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "blockmultifamily.com",
+    "record_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+    "email_convention": "flast",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "sitarcompany.com",
+    "record_id": "bc875e07-6a6b-4029-8448-915a0087c5dc",
+    "email_convention": "flast",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "idsrealestate.com",
+    "record_id": "6dabbd95-fd64-4d68-ab7a-160c46ba64cc",
+    "email_convention": null,
+    "catch_all": "No",
+    "written": [
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "westendmgt.com": "first",
+   "century21elite.com": "first",
+   "kencoapartments.com": "first",
+   "northbaycos.com": "first",
+   "blockmultifamily.com": "flast",
+   "sitarcompany.com": "flast"
+  }
+ }
+}

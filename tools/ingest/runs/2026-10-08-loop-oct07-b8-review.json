@@ -1,0 +1,183 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-08-loop-oct07-b8-review",
+ "label": "loop-oct07-b8-review",
+ "started": "2026-10-08T09:43:34Z",
+ "ended": "2026-10-08T09:43:49Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 14,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "58586e20-5822-4556-9792-6f6e3b0df757",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "5d3bdae7-e901-4e43-9cb3-5e1278956341",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "0c3f327f-a425-4b6a-b853-a023a23bd74a",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "0f0c196c-b03d-4f52-afef-1f5c89b1b2ce",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    }
+   ],
+   "flags": [],
+   "seconds": 14.971
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 14.971,
+  "by_stage": {
+   "review": 14.971
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 14,
+   "rendered": 10,
+   "written": 10,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_personalized": 4
+   },
+   "renders": [
+    {
+     "record_id": "1e18b64c-2877-4d96-b36e-650db19b3cfa",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "2909 St Johns Ave A14",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 2909 St Johns Ave A14\n\nHi Sally,\n\n2909 St Johns Ave A14 went on the market in mid September, over in The Avenues.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 2909 St Johns Ave A14\n\nHi Sally,\n\n2909 St Johns Ave A14 went on the market in mid September, over in The Avenues.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "4919bdcf-09d6-4235-a74c-3d587de8f66e",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Seth, i was looking for property management owners around st louis and found you on linkedin. Would love to get your take on all the AI stuff showing up in the industry, maybe even on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Seth, i was looking for property management owners around st louis and found you on linkedin. Would love to get your take on all the AI stuff showing up in the industry, maybe even on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "cae26ed8-6b14-491d-837c-db0d17801452",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi David, was listening to your founders journey episode, the part about a paper route at nine and your dad buying rentals on the side. Turning that early grind into forty years of owning real estate is the kind of path i'd love to learn from.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi David, was listening to your founders journey episode, the part about a paper route at nine and your dad buying rentals on the side. Turning that early grind into forty years of owning real estate is the kind of path i'd love to learn from.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "e3e25795-8988-46bf-8123-18e9969cefa5",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "171 Village Blvd",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 171 Village Blvd\n\nHi Lawrence,\n\nSince late August, 171 Village Blvd has been up for rent in Incline Village.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 171 Village Blvd\n\nHi Lawrence,\n\nSince late August, 171 Village Blvd has been up for rent in Incline Village.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "e9b8f413-9b02-49dc-863a-336a72c2d5ca",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at Kenco Briarcliff",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: the 1-bed at Kenco Briarcliff\n\nHi Clayton,\n\nYou've got the 1-bed at Kenco Briarcliff ready for move in now, up by Emory.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the 1-bed at Kenco Briarcliff\n\nHi Clayton,\n\nYou've got the 1-bed at Kenco Briarcliff ready for move in now, up by Emory.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "5b8ba852-5b2e-4509-8a89-bc093032afe0",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "Penthouse A at The Villas at 44 Washington",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: Penthouse A at The Villas at 44 Washington\n\nHi Annalise,\n\nPenthouse A at The Villas at 44 Washington is up for rent over in Kansas City.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: Penthouse A at The Villas at 44 Washington\n\nHi Annalise,\n\nPenthouse A at The Villas at 44 Washington is up for rent over in Kansas City.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "81bb6c41-b956-4513-b1d7-8defbdf77dea",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "111 S Newport Ave Unit 6",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 111 S Newport Ave Unit 6\n\nHi Patty,\n\n111 S Newport Ave Unit 6, in the Spanish Revival complex near the University of Tampa, has water and trash included in the rent.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 111 S Newport Ave Unit 6\n\nHi Patty,\n\n111 S Newport Ave Unit 6, in the Spanish Revival complex near the University of Tampa, has water and trash included in the rent.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "fb30002a-423c-4108-9308-97d93c4c1b4e",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Daniel, found an old twin cities business piece while reading up on minneapolis apartment developers, you and nick going separate ways after 12 years. Would love to have you on my podcast to talk about leaving a long partnership to build your own thing.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Daniel, found an old twin cities business piece while reading up on minneapolis apartment developers, you and nick going separate ways after 12 years. Would love to have you on my podcast to talk about leaving a long partnership to build your own thing.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "5c442f7a-4b63-4858-8183-08773f1a489a",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Nir, your almost human episode came up while i was digging into who's actually putting AI agents to work in PM. An agent named steven running onboarding is wild. Treating agents like real teammates is the kind of thinking i want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Nir, your almost human episode came up while i was digging into who's actually putting AI agents to work in PM. An agent named steven running onboarding is wild. Treating agents like real teammates is the kind of thinking i want in my corner.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "d955a11f-d250-4ca0-990b-bfca53fdcc46",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Jason, a google search for apartment operators in kansas city pulled up your linkedin. I'd love to hear where you think AI actually fits in running apartments, and maybe get into it with you on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Jason, a google search for apartment operators in kansas city pulled up your linkedin. I'd love to hear where you think AI actually fits in running apartments, and maybe get into it with you on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "run_id": "2026-10-08-loop-oct07-b8-listings",
+ "generated_at": "2026-10-08T09:19:03Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "e47f25e8-cf45-49ab-bee7-d8a5ca5d1205",
+   "domain": "westendmgt.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Fetched westendmgt.com/ and westendmgt.com/st-louis-homes-for-rent (2026-10-08): both are marketing copy only, with no listings data rendered in the fetched HTML/markdown. Searched for an AppFolio/Buildium feed and for any specific address attributed to West End Management; the only AppFolio portal found (selectleasingstl.appfolio.com) belongs to a different company (Select Leasing STL), and no rental address tied to West End Management turned up."
+  },
+  {
+   "scope": "account",
+   "account_id": "db3a3c1f-b63b-44a9-93b3-41cff748c6ef",
+   "domain": "joindaisy.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Daisy manages condos, co-ops, and HOAs (joindaisy.com, /faq, /about-us), not individual rental units. Its own HOA page states directly: \"We're currently managing condos and co-ops. Follow us on social to learn when we expand to rentals.\" (https://www.joindaisy.com/modern-property-management-for-hoas). This confirms Daisy has no live rental listings of its own."
+  },
+  {
+   "scope": "account",
+   "account_id": "18fb07d9-fd0d-4d68-8ac7-5f4c2ae3e017",
+   "domain": "traditionsjax.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Fetched traditionsjax.com/search-rentals/ on 2026-10-08: ~20 active rental listings, all attributed to Traditions Realty LLC agents. The oldest on-site tag among them is \"New Listing - 3 weeks on site\" (this unit and 3469 Lone Tree Ln), i.e. under 30 days, so no listing qualifies for with_days. Checked Zillow for this address (https://www.zillow.com/homes/2909-St-Johns-Ave-A14-Jacksonville,-FL-32205_rb/) but it returned a for-sale/Zestimate page, not a for-rent price history. Two REMAX mirror pages found for other Traditions listings (2745 Downing St #A, 2842 Sydney St #4) showed stale cached \"days on website\" counters from pages last updated April and June 2026, not usable for today's date."
+  },
+  {
+   "scope": "account",
+   "account_id": "18fb07d9-fd0d-4d68-8ac7-5f4c2ae3e017",
+   "domain": "traditionsjax.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_name",
+   "value": "2909 St Johns Ave A14",
+   "source_url": "https://traditionsjax.com/search-rentals/",
+   "evidence": "Shown live on Traditions Realty's own search-rentals page as \"Listing courtesy of Sacha Higham of TRADITIONS REALTY LLC\" Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "bc875e07-6a6b-4029-8448-915a0087c5dc",
+   "domain": "sitarcompany.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; sitarcompany.com/listings/ and its quarterly market-watch PDFs (Q2 2024, Q3 2025) show only commercial industrial/retail/office space for sale or lease (e.g. Franklin Township industrial, Wall retail, Pennsauken former bank). Sitar is a commercial real estate brokerage, not a residential per-unit rental property manager; no residential rental listings were found."
+  },
+  {
+   "scope": "account",
+   "account_id": "6dabbd95-fd64-4d68-ab7a-160c46ba64cc",
+   "domain": "idsrealestate.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; idsrealestate.com/services, /services/landlord-services, and /projects describe a commercial portfolio (24-35 million sq ft of industrial, office, and retail, 1,000+ tenants). LinkedIn posts (2025-11 through 2026-09) advertise commercial space availability (Azusa industrial park, Pasadena office). IDS is a commercial landlord/property manager, not a residential per-unit rental operator; no residential rental listings were found."
+  },
+  {
+   "scope": "account",
+   "account_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+   "domain": "blockmultifamily.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; blockmultifamily.com/searchlisting (RentCafe) lists ~20 apartment communities Block Multifamily Group manages across KS/MO/AR/TX; the firm is an apartment-community operator, so no per-unit days-on-market exist, and blockmultifamily.com/the-villas-at-44-washington/default shows 'Villas -Penthouse A' as the specific open unit/floor plan."
+  },
+  {
+   "scope": "account",
+   "account_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+   "domain": "blockmultifamily.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_name",
+   "value": "Penthouse A at The Villas at 44 Washington",
+   "source_url": "https://www.blockmultifamily.com/the-villas-at-44-washington/default",
+   "evidence": "Floor plan 'Villas -Penthouse A' listed as available on blockmultifamily.com's own RentCafe-powered page for The Villas at 44 Washington, a community in Block Multifamily Group's portfolio (listed on blockmultifamily.com/searchlisting and /ourcommunities). Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "49e2c701-5672-45f3-a497-452f4c59e5a5",
+   "domain": "century21elite.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; c21eliterental.com/listings/detail/4d4d4212-eec6-4642-b515-32613bc7edf7 shows this unit live on the firm's own feed today; Trulia's building page for 111 S Newport Ave lists Unit 6 as 'Listed 12 days ago' (checked 2026-10-08), which is under the 30-day with_days threshold, so it falls in no_days. A second unit at this address (#15) was found via MFRMLS mirror (Compass) at 344 days on market and was excluded for being 70+ days; a third (#11) is attributed to the firm on third-party aggregators (homes.com, apartments.com) but no dated source or presence on the firm's own feed was found."
+  },
+  {
+   "scope": "account",
+   "account_id": "49e2c701-5672-45f3-a497-452f4c59e5a5",
+   "domain": "century21elite.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_name",
+   "value": "111 S Newport Ave Unit 6",
+   "source_url": "https://www.trulia.com/building/111-s-newport-ave-111-s-newport-ave-tampa-fl-33606-1001827033",
+   "evidence": "Listed directly on the firm's own rental feed at c21eliterental.com/listings/detail/4d4d4212-eec6-4642-b515-32613bc7edf7 under the address 111 S Newport Ave, 6, Tampa, FL 33606, with the firm's own phone number (813) 960-0999. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "593c2a32-6686-434a-bfd5-b45865f4edf6",
+   "domain": "homealliancerealty.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; homealliancerealty.com redirects to the Lisa G Lopez Team site (eXp Realty, LLC), which is a residential sales brokerage in Manahawkin, NJ with a 'LISTINGS' nav for home sales search, not a rental feed. Third-party sources (Zillow agent profile, Movoto, Keller Williams) show Home Alliance Realty / Lisa G Lopez as listing agent on sold/sale transactions, and one review on an Exa-sourced business listing mentions a rental Lisa's team was showing, but no live rental listings page or feed of their own was found anywhere."
+  }
+ ]
+}

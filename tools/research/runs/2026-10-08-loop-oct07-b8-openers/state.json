@@ -1,0 +1,362 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-08-loop-oct07-b8-openers",
+ "label": "loop-oct07-b8-openers",
+ "started": "2026-10-08T09:31:55Z",
+ "today": "2026-10-08",
+ "source": "tools/planner/runs/2026-10-06-loop-oct07-b8-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-08-loop-oct07-b8-listings-facts.json",
+  "tools/research/runs/2026-10-08-loop-oct07-b8-listings2-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "1e18b64c-2877-4d96-b36e-650db19b3cfa": {
+   "record_id": "1e18b64c-2877-4d96-b36e-650db19b3cfa",
+   "account_id": "18fb07d9-fd0d-4d68-8ac7-5f4c2ae3e017",
+   "first_name": "Sally",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "traditionsjax.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "2909 St Johns Ave A14",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "18fb07d9-fd0d-4d68-8ac7-5f4c2ae3e017",
+     "domain": "traditionsjax.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Fetched traditionsjax.com/search-rentals/ on 2026-10-08: ~20 active rental listings, all attributed to Traditions Realty LLC agents. The oldest on-site tag among them is \"New Listing - 3 weeks on site\" (this unit and 3469 Lone Tree Ln), i.e. under 30 days, so no listing qualifies for with_days. Checked Zillow for this address (https://www.zillow.com/homes/2909-St-Johns-Ave-A14-Jacksonville,-FL-32205_rb/) but it returned a for-sale/Zestimate page, not a for-rent price history. Two REMAX mirror pages found for other Traditions listings (2745 Downing St #A, 2842 Sydney St #4) showed stale cached \"days on website\" counters from pages last updated April and June 2026, not usable for today's date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "18fb07d9-fd0d-4d68-8ac7-5f4c2ae3e017",
+     "domain": "traditionsjax.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "2909 St Johns Ave A14",
+     "source_url": "https://traditionsjax.com/search-rentals/",
+     "evidence": "Shown live on Traditions Realty's own search-rentals page as \"Listing courtesy of Sacha Higham of TRADITIONS REALTY LLC\" Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "4",
+    "08",
+    "10",
+    "14",
+    "20",
+    "30",
+    "2026",
+    "2745",
+    "2842",
+    "2909",
+    "3469"
+   ],
+   "body": ""
+  },
+  "e3e25795-8988-46bf-8123-18e9969cefa5": {
+   "record_id": "e3e25795-8988-46bf-8123-18e9969cefa5",
+   "account_id": "1ac21d9b-3cca-4799-a6f7-6ff134126297",
+   "first_name": "Lawrence",
+   "job_title": "President and Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "ipm-tahoe.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "171 Village Blvd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1ac21d9b-3cca-4799-a6f7-6ff134126297",
+     "domain": "ipm-tahoe.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; incline.appfolio.com/listings (IPM's own feed) shows exactly 2 live listings: 171 Village Blvd #10 ($4,999, 3bd/3ba) and 949 Harold Dr #23 ($3,500, 3bd/2ba). Zillow's price history for 171 Village Blvd #10 shows 'Listed for rent' on 8/21/2026 (today 2026-10-08 minus 8/21/2026 = 48 days), within the 30-69 day with_days range; Zillow for 949 Harold Dr #23 shows 'Listed for rent' on 10/1/2026 (7 days), too recent to qualify, so 171 Village Blvd is the oldest qualifying listing."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1ac21d9b-3cca-4799-a6f7-6ff134126297",
+     "domain": "ipm-tahoe.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "171 Village Blvd",
+     "source_url": "https://www.zillow.com/homes/171-Village-Blvd-Incline-Village,-NV-89451_rb/",
+     "evidence": "Zillow listing text ('Welcome to 171 Village Blvd, Unit 10 a spacious 3-bedroom, 3-bathroom residence in the desirable Skylake Association...') matches IPM's own AppFolio feed listing for the same address, bed/bath count, square footage (2,118 sqft) and rent ($4,999) verbatim. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1ac21d9b-3cca-4799-a6f7-6ff134126297",
+     "domain": "ipm-tahoe.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "48",
+     "source_url": "https://www.zillow.com/homes/171-Village-Blvd-Incline-Village,-NV-89451_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-21"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "7",
+    "8",
+    "08",
+    "10",
+    "21",
+    "23",
+    "30",
+    "48",
+    "69",
+    "118",
+    "171",
+    "500",
+    "949",
+    "999",
+    "2026"
+   ],
+   "body": ""
+  },
+  "e9b8f413-9b02-49dc-863a-336a72c2d5ca": {
+   "record_id": "e9b8f413-9b02-49dc-863a-336a72c2d5ca",
+   "account_id": "2fcc256a-65dd-4932-80d6-3b1fd1b820be",
+   "first_name": "Clayton",
+   "job_title": "Owner, CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "kencoapartments.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Kenco Briarcliff",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2fcc256a-65dd-4932-80d6-3b1fd1b820be",
+     "domain": "kencoapartments.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Kenco Residential (kencoapartments.com) is an Atlanta apartment-community operator; its AppFolio feed at kencoapartments.appfolio.com/listings shows units across named communities (Spoke at Peachtree Corners, Manchester Ridge, Kenco Briarcliff) with no per-unit days-on-market figures given, consistent with apartment-community listings."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2fcc256a-65dd-4932-80d6-3b1fd1b820be",
+     "domain": "kencoapartments.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the 1-bed at Kenco Briarcliff",
+     "source_url": "https://kencoapartments.appfolio.com/listings",
+     "evidence": "Listed on Kenco Residential's own AppFolio feed (kencoapartments.appfolio.com/listings) with the 'Kenco Briarcliff' community name and matching address at 2194 Briarcliff Road, which is also Kenco's own community page (kencoapartments.com/kenco-briarcliff). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2194"
+   ],
+   "body": ""
+  },
+  "5b8ba852-5b2e-4509-8a89-bc093032afe0": {
+   "record_id": "5b8ba852-5b2e-4509-8a89-bc093032afe0",
+   "account_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+   "first_name": "Annalise",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "blockmultifamily.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Penthouse A at The Villas at 44 Washington",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+     "domain": "blockmultifamily.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; blockmultifamily.com/searchlisting (RentCafe) lists ~20 apartment communities Block Multifamily Group manages across KS/MO/AR/TX; the firm is an apartment-community operator, so no per-unit days-on-market exist, and blockmultifamily.com/the-villas-at-44-washington/default shows 'Villas -Penthouse A' as the specific open unit/floor plan."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+     "domain": "blockmultifamily.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Penthouse A at The Villas at 44 Washington",
+     "source_url": "https://www.blockmultifamily.com/the-villas-at-44-washington/default",
+     "evidence": "Floor plan 'Villas -Penthouse A' listed as available on blockmultifamily.com's own RentCafe-powered page for The Villas at 44 Washington, a community in Block Multifamily Group's portfolio (listed on blockmultifamily.com/searchlisting and /ourcommunities). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "20",
+    "44"
+   ],
+   "body": ""
+  },
+  "81bb6c41-b956-4513-b1d7-8defbdf77dea": {
+   "record_id": "81bb6c41-b956-4513-b1d7-8defbdf77dea",
+   "account_id": "49e2c701-5672-45f3-a497-452f4c59e5a5",
+   "first_name": "Patty",
+   "job_title": "Broker / Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "century21elite.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "111 S Newport Ave Unit 6",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "49e2c701-5672-45f3-a497-452f4c59e5a5",
+     "domain": "century21elite.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; c21eliterental.com/listings/detail/4d4d4212-eec6-4642-b515-32613bc7edf7 shows this unit live on the firm's own feed today; Trulia's building page for 111 S Newport Ave lists Unit 6 as 'Listed 12 days ago' (checked 2026-10-08), which is under the 30-day with_days threshold, so it falls in no_days. A second unit at this address (#15) was found via MFRMLS mirror (Compass) at 344 days on market and was excluded for being 70+ days; a third (#11) is attributed to the firm on third-party aggregators (homes.com, apartments.com) but no dated source or presence on the firm's own feed was found."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "49e2c701-5672-45f3-a497-452f4c59e5a5",
+     "domain": "century21elite.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "111 S Newport Ave Unit 6",
+     "source_url": "https://www.trulia.com/building/111-s-newport-ave-111-s-newport-ave-tampa-fl-33606-1001827033",
+     "evidence": "Listed directly on the firm's own rental feed at c21eliterental.com/listings/detail/4d4d4212-eec6-4642-b515-32613bc7edf7 under the address 111 S Newport Ave, 6, Tampa, FL 33606, with the firm's own phone number (813) 960-0999. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "6",
+    "7",
+    "08",
+    "10",
+    "11",
+    "12",
+    "15",
+    "21",
+    "30",
+    "70",
+    "111",
+    "344",
+    "515",
+    "813",
+    "960",
+    "0999",
+    "2026",
+    "4212",
+    "4642",
+    "32613",
+    "33606"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "1e18b64c-2877-4d96-b36e-650db19b3cfa",
+    "e3e25795-8988-46bf-8123-18e9969cefa5",
+    "e9b8f413-9b02-49dc-863a-336a72c2d5ca",
+    "5b8ba852-5b2e-4509-8a89-bc093032afe0",
+    "81bb6c41-b956-4513-b1d7-8defbdf77dea"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "4919bdcf-09d6-4235-a74c-3d587de8f66e",
+   "reason": "openers:held",
+   "detail": "row 2 (westendmgt.com): pick is held"
+  },
+  {
+   "id": "cae26ed8-6b14-491d-837c-db0d17801452",
+   "reason": "openers:held",
+   "detail": "row 3 (davidjdecker.com): pick is held"
+  },
+  {
+   "id": "58586e20-5822-4556-9792-6f6e3b0df757",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (homealliancerealty.com): lane content"
+  },
+  {
+   "id": "fb30002a-423c-4108-9308-97d93c4c1b4e",
+   "reason": "openers:held",
+   "detail": "row 9 (northbaycos.com): pick is held"
+  },
+  {
+   "id": "5c442f7a-4b63-4858-8183-08773f1a489a",
+   "reason": "openers:held",
+   "detail": "row 10 (joindaisy.com): pick is held"
+  },
+  {
+   "id": "5d3bdae7-e901-4e43-9cb3-5e1278956341",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (sitarcompany.com): lane content"
+  },
+  {
+   "id": "0c3f327f-a425-4b6a-b853-a023a23bd74a",
+   "reason": "openers:not_sales",
+   "detail": "row 12 (westendmgt.com): lane content"
+  },
+  {
+   "id": "0f0c196c-b03d-4f52-afef-1f5c89b1b2ce",
+   "reason": "openers:not_sales",
+   "detail": "row 13 (idsrealestate.com): lane content"
+  },
+  {
+   "id": "d955a11f-d250-4ca0-990b-bfca53fdcc46",
+   "reason": "openers:held",
+   "detail": "row 14 (blockmultifamily.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-08T09:43:16Z"
+}

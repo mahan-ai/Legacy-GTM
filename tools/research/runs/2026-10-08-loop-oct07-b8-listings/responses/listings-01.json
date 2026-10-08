@@ -1,0 +1,74 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "e47f25e8-cf45-49ab-bee7-d8a5ca5d1205",
+      "domain": "westendmgt.com",
+      "name": "West End Management And Leasing",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Fetched westendmgt.com/ and westendmgt.com/st-louis-homes-for-rent (2026-10-08): both are marketing copy only, with no listings data rendered in the fetched HTML/markdown. Searched for an AppFolio/Buildium feed and for any specific address attributed to West End Management; the only AppFolio portal found (selectleasingstl.appfolio.com) belongs to a different company (Select Leasing STL), and no rental address tied to West End Management turned up.",
+      "unknowns": "Could not rule out that the rentals page uses a JS-rendered widget/iframe that Exa's fetch could not read; did not locate West End's actual listing portal (if one exists) within the 6-call budget."
+    },
+    {
+      "account_id": "db3a3c1f-b63b-44a9-93b3-41cff748c6ef",
+      "domain": "joindaisy.com",
+      "name": "Daisy",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Daisy manages condos, co-ops, and HOAs (joindaisy.com, /faq, /about-us), not individual rental units. Its own HOA page states directly: \"We're currently managing condos and co-ops. Follow us on social to learn when we expand to rentals.\" (https://www.joindaisy.com/modern-property-management-for-hoas). This confirms Daisy has no live rental listings of its own.",
+      "unknowns": "None material; Daisy's own site statement is explicit about not having rentals yet."
+    },
+    {
+      "account_id": "18fb07d9-fd0d-4d68-8ac7-5f4c2ae3e017",
+      "domain": "traditionsjax.com",
+      "name": "Traditions Realty",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://traditionsjax.com/search-rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "2909 St Johns Ave A14",
+        "address_full": "2909 St Johns Ave A14, Jacksonville, FL 32205",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://traditionsjax.com/search-rentals/",
+        "still_live_on_feed": true,
+        "attribution": "Shown live on Traditions Realty's own search-rentals page as \"Listing courtesy of Sacha Higham of TRADITIONS REALTY LLC\""
+      },
+      "evidence": "Fetched traditionsjax.com/search-rentals/ on 2026-10-08: ~20 active rental listings, all attributed to Traditions Realty LLC agents. The oldest on-site tag among them is \"New Listing - 3 weeks on site\" (this unit and 3469 Lone Tree Ln), i.e. under 30 days, so no listing qualifies for with_days. Checked Zillow for this address (https://www.zillow.com/homes/2909-St-Johns-Ave-A14-Jacksonville,-FL-32205_rb/) but it returned a for-sale/Zestimate page, not a for-rent price history. Two REMAX mirror pages found for other Traditions listings (2745 Downing St #A, 2842 Sydney St #4) showed stale cached \"days on website\" counters from pages last updated April and June 2026, not usable for today's date.",
+      "unknowns": "Could not obtain a 30-69 day sourced figure via Zillow/MLS/Zumper/HotPads within budget; it is possible an older Traditions listing exists that would qualify but was not surfaced by the site's own newest-first listing order within the call budget."
+    },
+    {
+      "account_id": "bc875e07-6a6b-4029-8448-915a0087c5dc",
+      "domain": "sitarcompany.com",
+      "name": "Sitar Realty Company",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "sitarcompany.com/listings/ and its quarterly market-watch PDFs (Q2 2024, Q3 2025) show only commercial industrial/retail/office space for sale or lease (e.g. Franklin Township industrial, Wall retail, Pennsauken former bank). Sitar is a commercial real estate brokerage, not a residential per-unit rental property manager; no residential rental listings were found.",
+      "unknowns": "Did not exhaustively check whether Sitar has a separate residential management division beyond the commercial listings page."
+    },
+    {
+      "account_id": "6dabbd95-fd64-4d68-ab7a-160c46ba64cc",
+      "domain": "idsrealestate.com",
+      "name": "IDS Real Estate Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "idsrealestate.com/services, /services/landlord-services, and /projects describe a commercial portfolio (24-35 million sq ft of industrial, office, and retail, 1,000+ tenants). LinkedIn posts (2025-11 through 2026-09) advertise commercial space availability (Azusa industrial park, Pasadena office). IDS is a commercial landlord/property manager, not a residential per-unit rental operator; no residential rental listings were found.",
+      "unknowns": "Did not check every regional office site separately; residential component, if any, was not found in the time budgeted."
+    }
+  ]
+}

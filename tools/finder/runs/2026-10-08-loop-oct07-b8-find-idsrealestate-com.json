@@ -1,0 +1,508 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b8-find-idsrealestate-com",
+ "label": "loop-oct07-b8-find-idsrealestate-com",
+ "started": "2026-10-08T08:59:55Z",
+ "ended": "2026-10-08T09:01:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:idsrealestate.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> IDS Real Estate Group"
+    }
+   ],
+   "seconds": 0.275
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:idsrealestate.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:idsrealestate.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.246
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:idsrealestate.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    },
+    {
+     "id": "site:idsrealestate.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 82.372
+  },
+  {
+   "name": "extract",
+   "arrived": 31,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "xr:idsrealestate.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Mr. Siam / Chief Executive Officer"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 41,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:idsrealestate.com:ACwAABYwI54Bjbv44mwUEVihaRlVGDjMgYoW5_Q",
+     "reason": "label:franchise_owner",
+     "detail": "Franchise Owner"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAAPefK4Bo-PtDcr0CtI8QOKVJBBAmlMmNU0",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAADTQwicBy-XshG6jklb_ULEbfz8rqDfgftU",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "web:idsrealestate.com:brett-dallas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:robert-fuelling",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President Marketing"
+    },
+    {
+     "id": "web:idsrealestate.com:geoff-garland",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President Acquisitions and Development"
+    },
+    {
+     "id": "web:idsrealestate.com:mike-hughes",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President Construction"
+    },
+    {
+     "id": "web:idsrealestate.com:levon-paronyan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:david-saeta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:daniel-sibson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:matt-traino",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:steve-aldapa",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Construction"
+    },
+    {
+     "id": "web:idsrealestate.com:sarah-cha",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:nicholas-gentili",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:matt-katz",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Construction Department Head"
+    },
+    {
+     "id": "web:idsrealestate.com:steve-methot",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Construction"
+    },
+    {
+     "id": "web:idsrealestate.com:eric-mitchell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:suleman-mohammed",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:shane-isdaner",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:evan-lloyd",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:rudy-mendoza",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:darrin-nickerson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:paul-ohlmann",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:fay-ryan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:alex-burton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:ameline-chua",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:victor-egu",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:jeremiah-harrington",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:idsrealestate.com:matthew-lesko",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:idsrealestate.com:ACwAAAF4bREBatYjAWLqNpLvj6gnT8BZMt60jXc",
+     "reason": "label:company_mismatch",
+     "detail": "IDS REAL ESTATE GROUP"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAAF4bREBatYjAWLqNpLvj6gnT8BZMt60jXc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAAAxon0BlUDhItco85sDinQNaGEMNYdwKa0",
+     "reason": "label:company_mismatch",
+     "detail": "IDS Real Estate Group"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAAAxon0BlUDhItco85sDinQNaGEMNYdwKa0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAA5CsR0BsK_tmRpdEBhbCk9g9roFS-gRypI",
+     "reason": "label:company_mismatch",
+     "detail": "IDS Real Estate Group"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAA5CsR0BsK_tmRpdEBhbCk9g9roFS-gRypI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAACCcqXMB4v_jyXF7xm87vcbVa6YkChkwns4",
+     "reason": "label:company_mismatch",
+     "detail": "IDS Real Estate Group"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAACCcqXMB4v_jyXF7xm87vcbVa6YkChkwns4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAADb0qkB8mbxWILhx6sFMvtVbFoggF0c86M",
+     "reason": "label:company_mismatch",
+     "detail": "IDS Real Estate Group"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAADb0qkB8mbxWILhx6sFMvtVbFoggF0c86M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAAMamRIBcTaOXv_Twz7KRkUc8ccZbUzfeD4",
+     "reason": "label:company_mismatch",
+     "detail": "IDS Real Estate Group"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAAMamRIBcTaOXv_Twz7KRkUc8ccZbUzfeD4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAABmT_-4Blp5xZPFCYnJXeJbOj1dxIKKMstA",
+     "reason": "label:company_mismatch",
+     "detail": "IDS Real Estate Group"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAABmT_-4Blp5xZPFCYnJXeJbOj1dxIKKMstA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAAE-bBEBFwuCYB0eo6_-YisAavE2VhP_PYk",
+     "reason": "label:company_mismatch",
+     "detail": "IDS Real Estate Group"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAAE-bBEBFwuCYB0eo6_-YisAavE2VhP_PYk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:idsrealestate.com:lauren-cain",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.46
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:idsrealestate.com:zeina-daoud",
+     "reason": "merge:duplicate",
+     "detail": "li:idsrealestate.com:ACwAAADb0qkB8mbxWILhx6sFMvtVbFoggF0c86M"
+    },
+    {
+     "id": "web:idsrealestate.com:matthew-aminoff",
+     "reason": "merge:duplicate",
+     "detail": "li:idsrealestate.com:ACwAABmT_-4Blp5xZPFCYnJXeJbOj1dxIKKMstA"
+    },
+    {
+     "id": "web:idsrealestate.com:lauren-cain",
+     "reason": "merge:duplicate",
+     "detail": "li:idsrealestate.com:ACwAAAE-bBEBFwuCYB0eo6_-YisAavE2VhP_PYk"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:idsrealestate.com:ACwAABmT_-4Blp5xZPFCYnJXeJbOj1dxIKKMstA",
+     "reason": "merge:name_variant",
+     "detail": "Matthew Aminoff (web:idsrealestate.com:matthew-aminoff)"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAAF4bREBatYjAWLqNpLvj6gnT8BZMt60jXc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAF4bREBatYjAWLqNpLvj6gnT8BZMt60jXc -> https://www.linkedin.com/in/murad-siam-3813188"
+    },
+    {
+     "id": "li:idsrealestate.com:ACwAAADb0qkB8mbxWILhx6sFMvtVbFoggF0c86M",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADb0qkB8mbxWILhx6sFMvtVbFoggF0c86M -> https://www.linkedin.com/in/zeina-daoud-ba19a84"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:idsrealestate.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001402,
+  "total_usd": 0.0724,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0724,
+  "usd_per_person": 0.008
+ },
+ "timings": {
+  "total_seconds": 119.362,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.275,
+   "linkedin": 6.246,
+   "website": 82.372,
+   "extract": 0.009,
+   "label": 30.46,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-idsrealestate-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-idsrealestate-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0724,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "exa_search": 0.007,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000408,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "idsrealestate.com",
+    "record_id": "6dabbd95-fd64-4d68-ab7a-160c46ba64cc",
+    "identity": {
+     "attio_name": null,
+     "site_name": "IDS Real Estate Group",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/ids-real-estate-group",
+     "linkedin": "https://www.linkedin.com/company/ids-real-estate-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'idsrealestate'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 9
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.idsrealestate.com/about/people/"
+    ],
+    "people_found": 9,
+    "by_persona": {
+     "C-suite": 9
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "idsrealestate.com",
+     "old": null,
+     "new": "IDS Real Estate Group",
+     "source": "title"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "website": 1,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "idsrealestate.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

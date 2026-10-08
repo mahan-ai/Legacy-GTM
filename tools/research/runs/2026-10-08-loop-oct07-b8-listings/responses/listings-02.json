@@ -1,0 +1,59 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+      "domain": "blockmultifamily.com",
+      "name": "Block Multifamily Group",
+      "listing_model": "apartment-community",
+      "live_listings": 20,
+      "feed_url": "https://www.blockmultifamily.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "Penthouse A at The Villas at 44 Washington",
+        "address_full": "4434 Washington Street, Kansas City, MO 64111",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.blockmultifamily.com/the-villas-at-44-washington/default",
+        "still_live_on_feed": true,
+        "attribution": "Floor plan 'Villas -Penthouse A' listed as available on blockmultifamily.com's own RentCafe-powered page for The Villas at 44 Washington, a community in Block Multifamily Group's portfolio (listed on blockmultifamily.com/searchlisting and /ourcommunities)."
+      },
+      "evidence": "blockmultifamily.com/searchlisting (RentCafe) lists ~20 apartment communities Block Multifamily Group manages across KS/MO/AR/TX; the firm is an apartment-community operator, so no per-unit days-on-market exist, and blockmultifamily.com/the-villas-at-44-washington/default shows 'Villas -Penthouse A' as the specific open unit/floor plan.",
+      "unknowns": "No per-unit listing dates exist for apartment-community operators; could not verify how long this specific floor plan has been open."
+    },
+    {
+      "account_id": "49e2c701-5672-45f3-a497-452f4c59e5a5",
+      "domain": "century21elite.com",
+      "name": "Century 21 Elite Locations, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://www.c21eliterental.com/vacancies",
+      "category": "no_days",
+      "listing": {
+        "name": "111 S Newport Ave Unit 6",
+        "address_full": "111 S Newport Ave Unit 6, Tampa, FL 33606",
+        "days": 12,
+        "days_signal": "other",
+        "listed_date": "2026-09-26",
+        "source_url": "https://www.trulia.com/building/111-s-newport-ave-111-s-newport-ave-tampa-fl-33606-1001827033",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on the firm's own rental feed at c21eliterental.com/listings/detail/4d4d4212-eec6-4642-b515-32613bc7edf7 under the address 111 S Newport Ave, 6, Tampa, FL 33606, with the firm's own phone number (813) 960-0999."
+      },
+      "evidence": "c21eliterental.com/listings/detail/4d4d4212-eec6-4642-b515-32613bc7edf7 shows this unit live on the firm's own feed today; Trulia's building page for 111 S Newport Ave lists Unit 6 as 'Listed 12 days ago' (checked 2026-10-08), which is under the 30-day with_days threshold, so it falls in no_days. A second unit at this address (#15) was found via MFRMLS mirror (Compass) at 344 days on market and was excluded for being 70+ days; a third (#11) is attributed to the firm on third-party aggregators (homes.com, apartments.com) but no dated source or presence on the firm's own feed was found.",
+      "unknowns": "Could not find other distinct addresses on c21eliterental.com's own feed (the vacancies/sitemap pages render listings via JavaScript that Exa's fetch did not expose); could not date Unit 11 or confirm it is still on the firm's own feed."
+    },
+    {
+      "account_id": "593c2a32-6686-434a-bfd5-b45865f4edf6",
+      "domain": "homealliancerealty.com",
+      "name": "Home Alliance Realty, LLC",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "homealliancerealty.com redirects to the Lisa G Lopez Team site (eXp Realty, LLC), which is a residential sales brokerage in Manahawkin, NJ with a 'LISTINGS' nav for home sales search, not a rental feed. Third-party sources (Zillow agent profile, Movoto, Keller Williams) show Home Alliance Realty / Lisa G Lopez as listing agent on sold/sale transactions, and one review on an Exa-sourced business listing mentions a rental Lisa's team was showing, but no live rental listings page or feed of their own was found anywhere.",
+      "unknowns": "Could not confirm whether Home Alliance Realty manages any rental units at all today; no own-site or third-party live rental listing attributable to them was located."
+    }
+  ]
+}

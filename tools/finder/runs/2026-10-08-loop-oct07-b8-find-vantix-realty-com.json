@@ -1,0 +1,239 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b8-find-vantix-realty-com",
+ "label": "loop-oct07-b8-find-vantix-realty-com",
+ "started": "2026-10-08T08:59:55Z",
+ "ended": "2026-10-08T09:01:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.751
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:vantix-realty.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:vantix-realty.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:vantix-realty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.658
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 49.534
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:vantix-realty.com:jennifer-sparks",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vantix-realty.com:kevin-mineer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vantix-realty.com:jenan-elcheikhali",
+     "reason": "label:not_target",
+     "detail": "Commercial Sales Associate"
+    }
+   ],
+   "flags": [],
+   "seconds": 5.813
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:vantix-realty.com:ACwAAAEseMABYYJVJs1h9Qg8H3audF_icMvID_I",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAEseMABYYJVJs1h9Qg8H3audF_icMvID_I -> https://www.linkedin.com/in/ron-sparks-8007176"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:vantix-realty.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.038,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000498,
+  "total_usd": 0.0385,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0385,
+  "usd_per_person": 0.0077
+ },
+ "timings": {
+  "total_seconds": 69.759,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.751,
+   "linkedin": 11.658,
+   "website": 49.534,
+   "extract": 0.003,
+   "label": 5.813,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-vantix-realty-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-vantix-realty-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0385,
+   "by_kind": {
+    "persona_profile": 0.038,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 7.2e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "vantix-realty.com",
+    "record_id": "1dbdb770-2d6c-491f-9a62-cbf6710763ca",
+    "identity": {
+     "attio_name": "Vantix",
+     "site_name": "Vantix Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/vantix",
+     "linkedin": "https://www.linkedin.com/company/vantix",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.vantix-realty.com/about-us/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "vantix-realty.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

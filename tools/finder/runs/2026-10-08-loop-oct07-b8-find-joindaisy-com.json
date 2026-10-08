@@ -1,0 +1,291 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b8-find-joindaisy-com",
+ "label": "loop-oct07-b8-find-joindaisy-com",
+ "started": "2026-10-08T08:58:45Z",
+ "ended": "2026-10-08T08:59:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:joindaisy.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Daisy"
+    }
+   ],
+   "seconds": 0.562
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:joindaisy.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:joindaisy.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:joindaisy.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.254
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:joindaisy.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 27.14
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:joindaisy.com:ACwAAEFqIL4BhD6riNxUY2Tm2qPVWn4cV0MZOtk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:joindaisy.com:ACwAAGqTaPMB2usakFVKHNqmgj3CNcOELirCrGI",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:joindaisy.com:ACwAAEkNdrsBJ9L6JvpyqPNBeL4yhBQhrFWuaoI",
+     "reason": "label:company_mismatch",
+     "detail": "Daisy "
+    },
+    {
+     "id": "li:joindaisy.com:ACwAAEkNdrsBJ9L6JvpyqPNBeL4yhBQhrFWuaoI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:joindaisy.com:ACwAAAjWtjUBoUhHYqbtHC7ytkOmgwmSa3LJrrg",
+     "reason": "label:company_mismatch",
+     "detail": "Daisy"
+    },
+    {
+     "id": "li:joindaisy.com:ACwAAAjWtjUBoUhHYqbtHC7ytkOmgwmSa3LJrrg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:joindaisy.com:ACwAAAeMElEBKLoixztfXf7kfqeQKpwqYQG60R8",
+     "reason": "label:company_mismatch",
+     "detail": "Daisy "
+    },
+    {
+     "id": "li:joindaisy.com:ACwAAAeMElEBKLoixztfXf7kfqeQKpwqYQG60R8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:joindaisy.com:ACwAAAPdiOoBvDfWwjeoxjOCxDLBV0QWquJ_wA8",
+     "reason": "label:company_mismatch",
+     "detail": "Daisy "
+    },
+    {
+     "id": "li:joindaisy.com:ACwAAAPdiOoBvDfWwjeoxjOCxDLBV0QWquJ_wA8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.924
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:joindaisy.com:ACwAAAeMElEBKLoixztfXf7kfqeQKpwqYQG60R8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAeMElEBKLoixztfXf7kfqeQKpwqYQG60R8 -> https://www.linkedin.com/in/nir-hemed"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:joindaisy.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.044,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000513,
+  "total_usd": 0.0445,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0445,
+  "usd_per_person": 0.0111
+ },
+ "timings": {
+  "total_seconds": 49.88,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.562,
+   "linkedin": 6.254,
+   "website": 27.14,
+   "extract": 0.0,
+   "label": 15.924,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-joindaisy-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-joindaisy-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0445,
+   "by_kind": {
+    "persona_profile": 0.044,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000203,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "joindaisy.com",
+    "record_id": "db3a3c1f-b63b-44a9-93b3-41cff748c6ef",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Daisy",
+     "name_source": "json_ld",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/joindaisy",
+     "linkedin": "https://www.linkedin.com/company/joindaisy",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'joindaisy'; the site's json_ld does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "joindaisy.com",
+     "old": null,
+     "new": "Daisy",
+     "source": "json_ld"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "joindaisy.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

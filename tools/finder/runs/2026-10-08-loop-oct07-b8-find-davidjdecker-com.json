@@ -1,0 +1,263 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b8-find-davidjdecker-com",
+ "label": "loop-oct07-b8-find-davidjdecker-com",
+ "started": "2026-10-08T08:56:57Z",
+ "ended": "2026-10-08T08:57:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:davidjdecker.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Decker Properties"
+    }
+   ],
+   "seconds": 0.12
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:davidjdecker.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:davidjdecker.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:davidjdecker.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.695
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.633
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:davidjdecker.com:ACwAAE6tl94BXe7tmkb9fM9YR5HCoNeiQMW0lCU",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:davidjdecker.com:ACwAAAHGumUBnmpzwRkmm9Wy9oCn5r8CwNx0CZE",
+     "reason": "label:company_mismatch",
+     "detail": "Decker Properties, Inc."
+    },
+    {
+     "id": "li:davidjdecker.com:ACwAAAHGumUBnmpzwRkmm9Wy9oCn5r8CwNx0CZE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davidjdecker.com:ACwAAE6tl94BXe7tmkb9fM9YR5HCoNeiQMW0lCU",
+     "reason": "label:company_mismatch",
+     "detail": "Eau Claire Laser and Fabrication"
+    }
+   ],
+   "seconds": 9.12
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:davidjdecker.com:david-decker",
+     "reason": "merge:duplicate",
+     "detail": "li:davidjdecker.com:ACwAAAHGumUBnmpzwRkmm9Wy9oCn5r8CwNx0CZE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:davidjdecker.com:ACwAAAHGumUBnmpzwRkmm9Wy9oCn5r8CwNx0CZE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHGumUBnmpzwRkmm9Wy9oCn5r8CwNx0CZE -> https://www.linkedin.com/in/david-decker-b99b919"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:davidjdecker.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.028,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000283,
+  "total_usd": 0.0283,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0283,
+  "usd_per_person": 0.0283
+ },
+ "timings": {
+  "total_seconds": 56.568,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.12,
+   "linkedin": 11.695,
+   "website": 35.633,
+   "extract": 0.0,
+   "label": 9.12,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-davidjdecker-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-davidjdecker-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0283,
+   "by_kind": {
+    "persona_profile": 0.028,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000114,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "davidjdecker.com",
+    "record_id": "126a8350-738d-4aad-8bab-46e4ab9203ab",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Decker Properties",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/decker-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/decker-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'davidjdecker'; the site's og_site_name does; homepage links https://www.linkedin.com/company/decker-properties-inc"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://davidjdecker.com/about-us/"
+    ],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "davidjdecker.com",
+     "old": null,
+     "new": "Decker Properties",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "davidjdecker.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

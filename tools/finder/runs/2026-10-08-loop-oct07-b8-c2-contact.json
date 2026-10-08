@@ -1,0 +1,279 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b8-c2-contact",
+ "label": "loop-oct07-b8-c2-contact",
+ "started": "2026-10-08T09:23:35Z",
+ "ended": "2026-10-08T09:24:57Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "58586e20-5822-4556-9792-6f6e3b0df757",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 66 days ago"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.264
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "9e41f4b1-bdbe-478b-92b9-f079812c5d52",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "12978e3e-db8c-4954-bebc-07792789e2e8",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.159
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "9e41f4b1-bdbe-478b-92b9-f079812c5d52",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "12978e3e-db8c-4954-bebc-07792789e2e8",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "9e41f4b1-bdbe-478b-92b9-f079812c5d52",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "12978e3e-db8c-4954-bebc-07792789e2e8",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 41.352
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "9e41f4b1-bdbe-478b-92b9-f079812c5d52",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "12978e3e-db8c-4954-bebc-07792789e2e8",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.263
+  },
+  {
+   "name": "write",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.383
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.04
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0001,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 78.461,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 6.264,
+   "convention": 22.159,
+   "finders": 41.352,
+   "verify": 0.0,
+   "outcome": 0.263,
+   "write": 1.383,
+   "queue": 7.04
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct07-b8-c2-input.json",
+  "today": "2026-10-08",
+  "rows": [
+   {
+    "record_id": "58586e20-5822-4556-9792-6f6e3b0df757",
+    "account_id": "593c2a32-6686-434a-bfd5-b45865f4edf6",
+    "domain": "homealliancerealty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "llopez@homealliancerealty.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "9e41f4b1-bdbe-478b-92b9-f079812c5d52",
+    "account_id": "db3a3c1f-b63b-44a9-93b3-41cff748c6ef",
+    "domain": "joindaisy.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "12978e3e-db8c-4954-bebc-07792789e2e8",
+    "account_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+    "domain": "blockmultifamily.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "9e41f4b1-bdbe-478b-92b9-f079812c5d52",
+   "12978e3e-db8c-4954-bebc-07792789e2e8"
+  ],
+  "rechecked": {
+   "picks": 1,
+   "still_sendable": 1,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.24,
+   "spent_usd": 0.0001,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "homealliancerealty.com": "No",
+   "joindaisy.com": "No",
+   "blockmultifamily.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [
+   {
+    "domain": "homealliancerealty.com",
+    "record_id": "593c2a32-6686-434a-bfd5-b45865f4edf6",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "blockmultifamily.com": "flast",
+   "homealliancerealty.com": "flast"
+  }
+ }
+}

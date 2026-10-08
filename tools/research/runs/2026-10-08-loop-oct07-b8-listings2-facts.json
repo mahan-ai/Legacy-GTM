@@ -1,0 +1,61 @@
+{
+ "run_id": "2026-10-08-loop-oct07-b8-listings2",
+ "generated_at": "2026-10-08T09:30:17Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "2fcc256a-65dd-4932-80d6-3b1fd1b820be",
+   "domain": "kencoapartments.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Kenco Residential (kencoapartments.com) is an Atlanta apartment-community operator; its AppFolio feed at kencoapartments.appfolio.com/listings shows units across named communities (Spoke at Peachtree Corners, Manchester Ridge, Kenco Briarcliff) with no per-unit days-on-market figures given, consistent with apartment-community listings."
+  },
+  {
+   "scope": "account",
+   "account_id": "2fcc256a-65dd-4932-80d6-3b1fd1b820be",
+   "domain": "kencoapartments.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_name",
+   "value": "the 1-bed at Kenco Briarcliff",
+   "source_url": "https://kencoapartments.appfolio.com/listings",
+   "evidence": "Listed on Kenco Residential's own AppFolio feed (kencoapartments.appfolio.com/listings) with the 'Kenco Briarcliff' community name and matching address at 2194 Briarcliff Road, which is also Kenco's own community page (kencoapartments.com/kenco-briarcliff). Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "1ac21d9b-3cca-4799-a6f7-6ff134126297",
+   "domain": "ipm-tahoe.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; incline.appfolio.com/listings (IPM's own feed) shows exactly 2 live listings: 171 Village Blvd #10 ($4,999, 3bd/3ba) and 949 Harold Dr #23 ($3,500, 3bd/2ba). Zillow's price history for 171 Village Blvd #10 shows 'Listed for rent' on 8/21/2026 (today 2026-10-08 minus 8/21/2026 = 48 days), within the 30-69 day with_days range; Zillow for 949 Harold Dr #23 shows 'Listed for rent' on 10/1/2026 (7 days), too recent to qualify, so 171 Village Blvd is the oldest qualifying listing."
+  },
+  {
+   "scope": "account",
+   "account_id": "1ac21d9b-3cca-4799-a6f7-6ff134126297",
+   "domain": "ipm-tahoe.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_name",
+   "value": "171 Village Blvd",
+   "source_url": "https://www.zillow.com/homes/171-Village-Blvd-Incline-Village,-NV-89451_rb/",
+   "evidence": "Zillow listing text ('Welcome to 171 Village Blvd, Unit 10 a spacious 3-bedroom, 3-bathroom residence in the desirable Skylake Association...') matches IPM's own AppFolio feed listing for the same address, bed/bath count, square footage (2,118 sqft) and rent ($4,999) verbatim. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "1ac21d9b-3cca-4799-a6f7-6ff134126297",
+   "domain": "ipm-tahoe.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_days",
+   "value": "48",
+   "source_url": "https://www.zillow.com/homes/171-Village-Blvd-Incline-Village,-NV-89451_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-21"
+  }
+ ]
+}

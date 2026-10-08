@@ -1,0 +1,215 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b8-c3-contact",
+ "label": "loop-oct07-b8-c3-contact",
+ "started": "2026-10-08T09:25:39Z",
+ "ended": "2026-10-08T09:26:24Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "5c442f7a-4b63-4858-8183-08773f1a489a",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "5b8ba852-5b2e-4509-8a89-bc093032afe0",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.206
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.771
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.182
+  },
+  {
+   "name": "outcome",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.339
+  },
+  {
+   "name": "write",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.865
+  },
+  {
+   "name": "queue",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.345
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0333,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.0332
+  },
+  "found": 2,
+  "usd_per_found": 0.0167
+ },
+ "timings": {
+  "total_seconds": 41.708,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 22.206,
+   "finders": 4.771,
+   "verify": 6.182,
+   "outcome": 2.339,
+   "write": 0.865,
+   "queue": 5.345
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct07-b8-c3-input.json",
+  "today": "2026-10-08",
+  "rows": [
+   {
+    "record_id": "5b8ba852-5b2e-4509-8a89-bc093032afe0",
+    "account_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+    "domain": "blockmultifamily.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ap@blockmultifamily.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0206,
+    "writes": {
+     "email_addresses": [
+      "ap@blockmultifamily.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "5c442f7a-4b63-4858-8183-08773f1a489a",
+    "account_id": "db3a3c1f-b63b-44a9-93b3-41cff748c6ef",
+    "domain": "joindaisy.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "nir@joindaisy.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "nir@joindaisy.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 2,
+   "found_catch_all": 0,
+   "not_found": 0,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.16,
+   "spent_usd": 0.0333,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.0332
+   }
+  },
+  "catch_all": {
+   "blockmultifamily.com": "No",
+   "joindaisy.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [
+   {
+    "domain": "joindaisy.com",
+    "record_id": "db3a3c1f-b63b-44a9-93b3-41cff748c6ef",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "blockmultifamily.com": "flast",
+   "joindaisy.com": "first"
+  }
+ }
+}

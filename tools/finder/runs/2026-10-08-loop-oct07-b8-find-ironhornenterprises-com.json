@@ -1,0 +1,265 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b8-find-ironhornenterprises-com",
+ "label": "loop-oct07-b8-find-ironhornenterprises-com",
+ "started": "2026-10-08T09:03:31Z",
+ "ended": "2026-10-08T09:04:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.191
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:ironhornenterprises.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:ironhornenterprises.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.528
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.265
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "xr:ironhornenterprises.com:0",
+     "reason": "extract:name_not_on_page",
+     "detail": "Greg Cleghorn / co-owners"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:ironhornenterprises.com:ACwAABSJHRgBKgB_apQQFEJoCrq1SoNfPMGiKuk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ironhornenterprises.com:ACwAAB73cQMBN1LCITDD8X8vGLiGyQZgYHLCDTc",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:ironhornenterprises.com:ACwAACkj9EwB68OL_WDB7f51jwX6AgmwLMzyBPY",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:ironhornenterprises.com:ACwAACTC47IBHPzfwTXWvE9-6dl8NDEm3Y1DiyE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:ironhornenterprises.com:ACwAAEA_l38BbsAyXOCpRBMbD1Q2lpxmscPgsB8",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:ironhornenterprises.com:colin-cleghorn",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 22.32
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:ironhornenterprises.com:colin-cleghorn",
+     "reason": "merge:duplicate",
+     "detail": "li:ironhornenterprises.com:ACwAAC82Tq4B-WNrlYWqhJTs-CtfgMLm4nPOUvU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ironhornenterprises.com:ACwAABYirL4BwT-mSqh7hBnVTz667U-vhM6nfAg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABYirL4BwT-mSqh7hBnVTz667U-vhM6nfAg -> https://www.linkedin.com/in/g-cleghorn"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:ironhornenterprises.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000568,
+  "total_usd": 0.0606,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0606,
+  "usd_per_person": 0.0061
+ },
+ "timings": {
+  "total_seconds": 82.306,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 7.191,
+   "linkedin": 11.528,
+   "website": 41.265,
+   "extract": 0.001,
+   "label": 22.32,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-ironhornenterprises-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-ironhornenterprises-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0606,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000256,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ironhornenterprises.com",
+    "record_id": "5c74e674-47d5-41b6-9d28-ae4bb7b31450",
+    "identity": {
+     "attio_name": "Ironhorn Enterprises",
+     "site_name": "IronHorn Enterprises",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ironhorn-enterprises",
+     "linkedin": "https://www.linkedin.com/company/ironhorn-enterprises",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ironhornenterprises.com/aboutironhorn/"
+    ],
+    "people_found": 10,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "ironhornenterprises.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

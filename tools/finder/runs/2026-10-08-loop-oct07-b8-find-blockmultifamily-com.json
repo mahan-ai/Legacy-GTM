@@ -1,0 +1,299 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b8-find-blockmultifamily-com",
+ "label": "loop-oct07-b8-find-blockmultifamily-com",
+ "started": "2026-10-08T09:01:59Z",
+ "ended": "2026-10-08T09:02:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.396
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:blockmultifamily.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:blockmultifamily.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.871
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:blockmultifamily.com",
+     "reason": "website:budget_exceeded",
+     "detail": "exa_search"
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:blockmultifamily.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    }
+   ],
+   "seconds": 4.196
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:blockmultifamily.com:ACwAAANgYjQBix42aGS0MvqedP67XIddXeCKiBc",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAABA3uBcBHHXGU-Y9ni_UuSsSSiLPUtc7Yx8",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAAA51yFUBBOtftZARATCTBZoVtgpysFcnDSI",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAABKHHO4Bs4hVeufrnfL1x_Ylm8PYZdMjzdw",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAACRknHwB6Bzguys6NGqOOqOHubb3XG0lt4E",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAADtHecgBP2iDQbhyw9DajBb-wVCFv_hncgU",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAADcTyn4B8wSTak8ky04iOQgm8QGDPEhPk8E",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAAEY_Dm8BuIvB0MbMGJtlZ41FgdItoRrz5ec",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAADJtv2kBnQ6s707tDGvT2OrB4g48nJb0CDU",
+     "reason": "label:title_noise",
+     "detail": "Marketing Administrative Assistant"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAAEmCxL4B4YhXoT1-6DU7bZZB4FgjsAAgACA",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:blockmultifamily.com:ACwAAANgYjQBix42aGS0MvqedP67XIddXeCKiBc",
+     "reason": "label:company_mismatch",
+     "detail": "Canyon Run Properties, Inc."
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAAA51yFUBBOtftZARATCTBZoVtgpysFcnDSI",
+     "reason": "label:company_mismatch",
+     "detail": "Block Multifamily Communities"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAACRknHwB6Bzguys6NGqOOqOHubb3XG0lt4E",
+     "reason": "label:company_mismatch",
+     "detail": "Block Multifamily Group \u2013 The View on Vivion"
+    }
+   ],
+   "seconds": 0.006
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:blockmultifamily.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded; website:budget_exceeded"
+    },
+    {
+     "id": "acct:blockmultifamily.com",
+     "reason": "result:labels_unanswered",
+     "detail": "label: 8 row(s) the model did not answer"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.112,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0,
+  "total_usd": 0.112,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.112,
+  "usd_per_person": 0.0086
+ },
+ "timings": {
+  "total_seconds": 16.469,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.396,
+   "linkedin": 11.871,
+   "website": 4.196,
+   "extract": 0.0,
+   "label": 0.006,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-blockmultifamily-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-08-loop-oct07-b8-find-blockmultifamily-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.112,
+   "by_kind": {
+    "persona_profile": 0.112
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 8,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {
+     "budget": 8
+    },
+    "unanswered": {
+     "blockmultifamily.com": 8
+    }
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "blockmultifamily.com",
+    "record_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+    "identity": {
+     "attio_name": "Block Multifamily Group",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/blockmultifamilygroup",
+     "linkedin": "https://www.linkedin.com/company/blockmultifamilygroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 20
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:budget_exceeded",
+    "pages": [],
+    "people_found": 13,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 11
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 11
+  },
+  "found_via_counts": {
+   "linkedin": 13
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "blockmultifamily.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded; website:budget_exceeded; label: 8 row(s) the model did not answer"
+   }
+  ]
+ }
+}
