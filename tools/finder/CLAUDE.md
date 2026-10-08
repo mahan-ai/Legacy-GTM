@@ -690,8 +690,8 @@ vendors called 4-5 valid (vulnv is conservative). The fix:
 (`mxprobe.probe`) about the SAME three garbage addresses; all three
 accepted is `'Yes'` whatever vulnv says, so verify grades a valid address
 there `Catch-all` (sendable, one per account per cycle, the 2026-09-14
-rule). `contact` passes it on a real run only (`catch_all_mx_probe`,
-config, default on; never with fixtures or an injected verifier). Port 25
+rule). `contact` passes it on a real run only when `catch_all_mx_probe`
+is true in config (**default off, pending Luka**: on, it caps ~22% of new domains at one send per cycle, and it probes prospects' MX from our IP; never with fixtures or an injected verifier). Port 25
 closed (AWS Lambda, many networks), no MX, greylisting or a policy block:
 every answer `unknown` and vulnv alone decides, as before. **Not
 backfilled:** the 157 domains Attio already holds as `catch_all = No` are

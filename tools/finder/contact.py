@@ -1041,9 +1041,9 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
                 for given, made in zip((attio, apify, vendor_env, transport, queue), built))
         # The catch-all control's second opinion, the domain's own MX
         # (free; `mxprobe.py`): only on a real run, never with fixtures or
-        # an injected verifier, and off with `catch_all_mx_probe: false`.
+        # an injected verifier, and only when `catch_all_mx_probe` is true (off pending Luka).
         if mx_probe is None and not fixtures_dir and isinstance(apify, ApifyClient) \
-                and cfg.get('catch_all_mx_probe', True):
+                and cfg.get('catch_all_mx_probe', False):
             mx_probe = mxprobe_mod.probe
         people = attio.by_ids(PEOPLE, [p.record_id for p in pick_list])
         account_ids = list(dict.fromkeys(
