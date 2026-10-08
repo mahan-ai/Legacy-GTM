@@ -1,0 +1,16 @@
+{
+  "source": "https://api-doc.icypeas.com/how-works/validation-errors (a bad request answers HTTP 200, read 2026-10-08)",
+  "status": 200,
+  "body": {
+    "success": false,
+    "validationErrors": [
+      {
+        "expected": "string",
+        "actual": null,
+        "type": "required",
+        "field": "domainOrCompany",
+        "message": "validation_required"
+      }
+    ]
+  }
+}

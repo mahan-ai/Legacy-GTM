@@ -639,7 +639,7 @@ verifier are reused by `contact` (C4).
 | 1 | Roster | `roster.py` | account | one Apify `harvestapi~linkedin-company-employees` run (Short mode) per company LinkedIn URL, cap 50 profiles |
 | 2 | Rank | `rank.py` | person | classify via `tools/ingest/enrich.py`, then the same model tail `tools/ingest/llm.py` gives ingest for the titles the tables couldn't answer; build the slice (`function/level[/approach]`), keep a BENCH per account — up to `per_slice_candidates` (3) per function x level and `candidates_per_account` (12) overall, L4 first and regex-classified ahead of model-classified — resolve those picks' URNs to public slugs (`harvestapi~linkedin-profile-scraper`), drop leavers |
 | 3 | Convention | `convention.py` | person | learn the domain's email pattern from Attio's existing verified people or this run's own finds, build a candidate for every ranked name, batch-verify (skipped on a known catch-all domain) |
-| 4 | Finders | `finders.py` | person | pay-on-found waterfall — Findymail, then Prospeo, then Anymailfinder — on whoever convention didn't resolve |
+| 4 | Finders | `finders.py` | person | pay-on-found waterfall — Findymail, Prospeo, Anymailfinder, Icypeas, Enrow (`finder_order`) — on whoever convention didn't resolve |
 | 5 | Verify | `verify.py` | person | one true verify pass on every address (`vulnv~email-validator`, $0.002), graded against the domain's catch-all state |
 
 The catch-all state itself is decided in `convention.probe_catch_all`, by
@@ -656,7 +656,7 @@ Spine (this unit, U1) that every station above imports and none redefines:
 | `budget.py` | `Budget` — pure spend tracker, gates every paid call before it fires |
 | `accounts.py` | the only module that touches Attio: `pick`, `one`, `load_known_emails`, `write_company_facts` |
 | `handoff.py` | `write_csv` (the hand-off to `tools/ingest`) and `FindSink` (save-as-you-go for paid finds) |
-| `apify.py` / `http.py` | the injectable network seams — async run→poll→dataset for Apify, a `Transport` callable for the three HTTP finder vendors — so every station and every test can swap in a fake |
+| `apify.py` / `http.py` | the injectable network seams — async run→poll→dataset for Apify, a `Transport` callable for the HTTP finder vendors — so every station and every test can swap in a fake |
 | `run.py` / `__main__.py` | orchestration: wires the five stations to one `Ledger`, writes the CSV and the run report |
 
 ### Commands
@@ -895,7 +895,8 @@ behaviour exactly.
   `contact:api_error`, so no `contact_checked_at` is written and the next
   run retries it. One genuine miss anywhere still makes it `not_found`.
   Fixtures: `fixtures/prospeo_*.json`, `findymail_*.json`,
-  `anymailfinder_*.json`, each with its `source`.
+  `anymailfinder_*.json`, `icypeas_*.json`, `enrow_*.json`, each with its
+  `source`.
 - **Every vendor answer carries its HTTP status.** `Find.http_status` is in
   each line of the `-contact-finds.jsonl` log; the contact report has
   `vendor_calls` on every row (`vendor`, `http_status`, `verdict`, `detail`,
@@ -911,6 +912,36 @@ behaviour exactly.
   find was recorded `not_found`: 4 finds in three weeks with 9,976 credits
   untouched. It now reads `email_status` first; a hand test on 3 Findymail
   misses found 1 valid address.
+- **Rungs 4 and 5, Icypeas then Enrow, start a search and poll it**
+  (2026-10-08, `PollingFinder`). Icypeas: `POST /email-search`, then
+  `POST /bulk-single-searchs/read`, key bare in `Authorization`. Enrow:
+  `POST /email/find/single`, then `GET ...?id=`, key in `x-api-key` (a
+  `None` body to the transport is a GET). Each waits `poll_interval_s`,
+  reads, and repeats until done or `poll_timeout_s` (config `icypeas` /
+  `enrow` blocks, 3s / 60s). Still pending at the timeout is `error`,
+  never `not_found`; the search id is in the detail, because a late
+  finish may still debit and the retry pays again. Icypeas' read route
+  allows 30 calls a minute: keep its interval at 2s or more.
+  - Icypeas: FOUND (live) or DEBITED (docs) is a find, NOT_FOUND /
+    DEBITED_NOT_FOUND a miss, INSUFFICIENT_FUNDS a refusal, BAD_INPUT /
+    ABORTED an error. A bad request is HTTP 200 `{"success": false,
+    "validationErrors"}`, so `classify` now reads `success: false` as an
+    error for every vendor. Every certainty, `probable` included, is a find
+    graded by vulnv; the certainty is in the detail because whether a
+    probable find is charged is not documented. Live (Julia Soniat,
+    soniatrealty.com): FOUND, `probable`, MX ppe-hosted.com (Proofpoint);
+    Anymailfinder and Enrow both call the same address valid.
+  - Enrow: `qualification` `valid` is a find, `invalid` a miss, `ongoing`
+    (HTTP 202) pending. The docs call it binary; a `risky` or `catch_all`
+    answer would still be a find for vulnv to grade. 402 `{"reason":
+    "Insufficient credits", "success": false}` is a refusal; an unknown
+    search id is a 500 (error). Live: `valid`, balance 1,000 -> 999 (`GET
+    /account/info` is free). The start answer already says
+    `credits_used: 1`, so a refunded miss is the docs' word, not measured.
+  - `run --fixtures` and `contact --fixtures` carry no Icypeas or Enrow
+    key, so those two rungs are skipped there (`finder:vendor_error` /
+    `no_api_key`). Records: `runs/2026-10-08-icypeas-live-probe.json`,
+    `runs/2026-10-08-enrow-live-probe.json`.
 - **Writing a select the option it already holds does not re-date it**
   (probed live 2026-10-08). Pre-flight, the planner and `contact` age a
   grade by its value entry's `active_from`; a PUT or PATCH of the same

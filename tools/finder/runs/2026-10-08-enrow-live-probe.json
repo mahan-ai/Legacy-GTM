@@ -1,0 +1,68 @@
+{
+  "when": "2026-10-08",
+  "why": "one live call to prove the Enrow rung end to end",
+  "input": {
+    "fullname": "Julia Soniat",
+    "company_domain": "soniatrealty.com"
+  },
+  "settings": {
+    "poll_interval_s": 3,
+    "poll_timeout_s": 60
+  },
+  "elapsed_s": 3.27,
+  "balance_before": {
+    "http_status": 200,
+    "credits": 1000,
+    "text_if_unparsed": null
+  },
+  "balance_after": {
+    "http_status": 200,
+    "credits": 999,
+    "text_if_unparsed": null
+  },
+  "find": {
+    "verdict": "found",
+    "email": "juliasoniat@soniatrealty.com",
+    "detail": "qualification=valid start_credits_used=1 search=00b5d70c-c4fe-454f-bfbb-130a1674b351",
+    "http_status": 200,
+    "credits": 1,
+    "off_domain": false
+  },
+  "answers": [
+    {
+      "url": "https://api.enrow.io/email/find/single",
+      "method": "POST",
+      "request": {
+        "fullname": "Julia Soniat",
+        "company_domain": "soniatrealty.com"
+      },
+      "http_status": 200,
+      "seconds": 0.1,
+      "body": {
+        "credits_used": 1,
+        "id": "00b5d70c-c4fe-454f-bfbb-130a1674b351",
+        "message": "Single search operating"
+      },
+      "text_if_unparsed": null
+    },
+    {
+      "url": "https://api.enrow.io/email/find/single?id=00b5d70c-c4fe-454f-bfbb-130a1674b351",
+      "method": "GET",
+      "request": null,
+      "http_status": 200,
+      "seconds": 0.16,
+      "body": {
+        "email": "juliasoniat@soniatrealty.com",
+        "info": {
+          "company_domain": "soniatrealty.com",
+          "firstname": "julia",
+          "fullname": "Julia Soniat",
+          "lastname": "soniat"
+        },
+        "qualification": "valid",
+        "credits_used": 1
+      },
+      "text_if_unparsed": null
+    }
+  ]
+}

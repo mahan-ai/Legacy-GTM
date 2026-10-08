@@ -40,7 +40,8 @@ class Response:
     text: str
 
 
-Transport = Callable[[str, dict, dict], 'Response']
+# (url, headers, json_body) -> Response; a None body is a GET.
+Transport = Callable[[str, dict, 'dict | None'], 'Response']
 
 
 def _parse_body(raw: str) -> dict | None:
@@ -69,8 +70,10 @@ def default_headers(headers: dict) -> dict:
             'User-Agent': USER_AGENT, **headers}
 
 
-def urllib_transport(url: str, headers: dict, body: dict, *, timeout: int = 60) -> Response:
-    """POSTs JSON via `urllib.request`.
+def urllib_transport(url: str, headers: dict, body: dict | None, *,
+                     timeout: int = 60) -> Response:
+    """POSTs JSON via `urllib.request`; a `None` body sends a GET instead
+    (Enrow reads a search result with `GET ...?id=`, 2026-10-08).
 
     Returns the parsed body on 2xx AND on 4xx (a 402/423 body carries the
     refusal message the caller needs). Retries 429 and 5xx with capped
@@ -79,13 +82,16 @@ def urllib_transport(url: str, headers: dict, body: dict, *, timeout: int = 60) 
     so a killed network call reads the same shape as any other stop to the
     adapter above it.
     """
-    payload = _json.dumps(body).encode('utf-8')
+    payload = None if body is None else _json.dumps(body).encode('utf-8')
     request_headers = default_headers(headers)
+    if body is None:
+        request_headers.pop('Content-Type', None)
     attempt = 0
     while True:
         try:
             request = urllib.request.Request(
-                url, data=payload, headers=request_headers, method='POST')
+                url, data=payload, headers=request_headers,
+                method='GET' if body is None else 'POST')
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 raw = response.read().decode('utf-8', errors='replace')
                 return Response(status=response.status, body=_parse_body(raw), text=raw)

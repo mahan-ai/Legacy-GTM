@@ -1,6 +1,8 @@
 """
-tools/finder/finders.py — station 4: the three pay-on-found finder adapters
-and the waterfall that walks them in price order.
+tools/finder/finders.py — station 4: the five pay-on-found finder adapters
+(Findymail, Prospeo, Anymailfinder, then Icypeas and Enrow, which start a
+search and poll it: `PollingFinder`) and the waterfall that walks them in
+`finder_order`.
 
 Wire contracts and the common rules are the WP3 scope and
 `context/research/contact-finder-input-compatibility-2026-09-11.md`, exactly:
@@ -51,7 +53,9 @@ design: this station only ever sees a `Person` and returns `Find`s.
 from __future__ import annotations
 
 import re
+import time
 from typing import Callable, Mapping
+from urllib.parse import quote
 
 from .http import Response, Transport, urllib_transport
 from .models import Find, Person, bare_domain, split_name
@@ -88,12 +92,14 @@ def _email_domain(email: str) -> str | None:
 
 def _says_error(body: dict) -> bool:
     """A 2xx body that is an error anyway: Prospeo's `error: true` (with an
-    `error_code`), or an `error` string (Findymail documents a 200
-    `{"error": "Not enough credits"}`). Prospeo's success carries
-    `error: false`, which is not one."""
+    `error_code`), an `error` string (Findymail documents a 200
+    `{"error": "Not enough credits"}`), or `success: false` (Icypeas answers
+    a bad request HTTP 200 `{"success": false, "validationErrors": [...]}`,
+    api-doc.icypeas.com/how-works/validation-errors, read 2026-10-08).
+    Prospeo's success carries `error: false`, which is not one."""
     error = body.get('error')
     return (error is True or (isinstance(error, str) and bool(error.strip()))
-            or bool(body.get('error_code')))
+            or bool(body.get('error_code')) or body.get('success') is False)
 
 
 def _error_text(body: dict) -> str:
@@ -147,19 +153,25 @@ def classify(response: Response) -> tuple[str | None, str]:
 
 
 class Finder:
-    """The interface all three adapters implement.
+    """The interface every adapter implements.
 
     The refusal-counting, save-as-you-go and error handling in `find()` is
     identical across vendors, so it lives here once; each adapter supplies
     only `_send` (build the request, one person or a batch) and `_parse`
     (the vendor's response shape -> a `Find` per person in that batch).
+    An adapter whose vendor puts a refusal or a failure INSIDE a 2xx answer
+    (Icypeas: a search status) overrides `_classify` to read it after the
+    shared `classify`. `settings` is the vendor's own block in config.json
+    (`config['icypeas']`), empty for a vendor that has none.
     """
     name: str = ''
     batch_size: int = 1
 
-    def __init__(self, api_key: str, *, transport: Transport = urllib_transport):
+    def __init__(self, api_key: str, *, transport: Transport = urllib_transport,
+                 settings: Mapping | None = None):
         self.api_key = api_key
         self.transport = transport
+        self.settings = dict(settings or {})
 
     def find(self, people: list[Person], on_found: Callable[[Find], None]) -> list[Find]:
         results: list[Find] = []
@@ -182,7 +194,7 @@ class Finder:
                 index += len(batch)
                 continue
 
-            kind, detail = classify(response)
+            kind, detail = self._classify(response)
             if kind is not None and self._says_no_match(response):
                 # The vendor's documented "no match" answer, sent as an error
                 # status: a real miss, not a failure to answer.
@@ -229,6 +241,9 @@ class Finder:
     def _says_no_match(self, response: Response) -> bool:
         body = response.body if isinstance(response.body, dict) else {}
         return str(body.get('error_code') or '').upper() in self.miss_codes
+
+    def _classify(self, response: Response) -> tuple[str | None, str]:
+        return classify(response)
 
     def _send(self, batch: list[Person]) -> Response:
         raise NotImplementedError
@@ -373,10 +388,234 @@ class Anymailfinder(Finder):
         return [Find(person_id=person.ledger_id, vendor=self.name, verdict='not_found')]
 
 
+class PollingFinder(Finder):
+    """A vendor that answers a search later (Icypeas, Enrow): `_start` sends
+    the search, then `_read` asks for it every `poll_interval_s` until its
+    `_state` leaves `PENDING` or `poll_timeout_s` has passed. One person per
+    call. Polling inside the run, never a webhook: it needs no public
+    endpoint (Luka, 2026-10-08).
+
+    The shared `classify` reads every answer first (a non-2xx or an error
+    body). `_classify` then reads what the vendor put inside a 2xx: a start
+    with no search id is an error; a search still pending at the timeout is
+    an error, never a miss (the vendor has not answered yet); a state in
+    `REFUSED` is a refusal; a state in `DONE` goes to `_parse`; any other
+    state is an error.
+    """
+    batch_size = 1
+    PENDING: frozenset[str] = frozenset()
+    DONE: frozenset[str] = frozenset()
+    REFUSED: frozenset[str] = frozenset()
+
+    def __init__(self, api_key: str, *, transport: Transport = urllib_transport,
+                 settings: Mapping | None = None):
+        super().__init__(api_key, transport=transport, settings=settings)
+        self.poll_interval_s = float(self.settings.get('poll_interval_s', 3))
+        self.poll_timeout_s = float(self.settings.get('poll_timeout_s', 60))
+        self.sleep = time.sleep      # injectable: tests never wait on a real clock
+        self.clock = time.monotonic
+        self._search_id = ''         # the search in flight (one at a time)
+        self._started: Response | None = None
+
+    def _start(self, person: Person) -> Response:
+        raise NotImplementedError
+
+    def _id_of(self, started: Response) -> str:
+        raise NotImplementedError
+
+    def _read(self, search_id: str) -> Response:
+        raise NotImplementedError
+
+    def _state(self, response: Response) -> str:
+        raise NotImplementedError
+
+    def _send(self, batch: list[Person]) -> Response:
+        started = self._start(batch[0])
+        self._started = started
+        self._search_id = self._id_of(started) if classify(started)[0] is None else ''
+        if not self._search_id:
+            return started  # a refusal, an error or a start with no id: _classify reads it
+        deadline = self.clock() + self.poll_timeout_s
+        while True:
+            self.sleep(self.poll_interval_s)
+            response = self._read(self._search_id)
+            if self._state(response) not in self.PENDING or self.clock() >= deadline:
+                return response
+
+    def _classify(self, response: Response) -> tuple[str | None, str]:
+        kind, detail = classify(response)
+        if kind is not None:
+            return kind, detail
+        head = f'http_{response.status}: '
+        state = self._state(response)
+        if not self._search_id:
+            return 'error', f'{head}no search id in the start answer'
+        if state in self.DONE:
+            return None, ''
+        if state in self.REFUSED:
+            return 'refused', f'{head}{state}'
+        if state in self.PENDING:
+            return 'error', (f'{head}still {state} after {self.poll_timeout_s:g}s of polling, '
+                             f'search {self._search_id}')
+        return 'error', f'{head}search {state or "missing from the answer"}'
+
+
+def _body(response: Response | None) -> dict:
+    return response.body if response is not None and isinstance(response.body, dict) else {}
+
+
+def _icypeas_item(response: Response) -> dict:
+    """The one search item in an Icypeas answer: `item` in the start
+    answer, `items[0]` in a read answer; `{}` when there is none."""
+    body = _body(response)
+    items = body.get('items')
+    if isinstance(items, list):
+        return items[0] if items and isinstance(items[0], dict) else {}
+    item = body.get('item')
+    return item if isinstance(item, dict) else {}
+
+
+class Icypeas(PollingFinder):
+    """`POST /email-search` starts one search; `POST /bulk-single-searchs/read`
+    polls it. The key rides bare in `Authorization` (no `Bearer`), like
+    Anymailfinder.
+
+    Statuses (api-doc.icypeas.com/how-works/search_statuses, read
+    2026-10-08): NONE / SCHEDULED / IN_PROGRESS are pending; FOUND / DEBITED
+    a find (live 2026-10-08 answered FOUND, the getting-started example says
+    DEBITED); NOT_FOUND / DEBITED_NOT_FOUND a miss; INSUFFICIENT_FUNDS a
+    refusal; BAD_INPUT, ABORTED and anything unknown an error. A bad request
+    is HTTP 200 `{"success": false, "validationErrors": [...]}`, which the
+    shared `classify` reads as an error. The read route allows 30 calls a
+    minute, so `poll_interval_s` stays at 2s or more.
+
+    Billing is 1 credit per found email; misses are free. Every certainty
+    (ultra_sure / very_sure / sure / probable) is recorded as found, like
+    Anymailfinder's 'risky': station 5 grades the address, and a probable
+    find is never Verified by itself. The certainty, the status and the
+    search id go in `Find.detail`, because whether a probable find is
+    charged is not documented.
+    """
+    name = 'icypeas'
+    SEARCH_URL = 'https://app.icypeas.com/api/email-search'
+    READ_URL = 'https://app.icypeas.com/api/bulk-single-searchs/read'
+    PENDING = frozenset({'NONE', 'SCHEDULED', 'IN_PROGRESS'})
+    FOUND = frozenset({'FOUND', 'DEBITED'})
+    NOT_FOUND = frozenset({'NOT_FOUND', 'DEBITED_NOT_FOUND'})
+    DONE = FOUND | NOT_FOUND
+    REFUSED = frozenset({'INSUFFICIENT_FUNDS'})
+    # best first; very_sure is the docs' other name for the 99% band
+    CERTAINTIES = ('ultra_sure', 'very_sure', 'sure', 'probable')
+
+    def _start(self, person: Person) -> Response:
+        first, last = split_name(person.first_name, person.last_name)
+        return self.transport(self.SEARCH_URL, {'Authorization': self.api_key}, {
+            'firstname': first, 'lastname': last, 'domainOrCompany': person.account.domain})
+
+    def _id_of(self, started: Response) -> str:
+        return str(_icypeas_item(started).get('_id') or '')
+
+    def _read(self, search_id: str) -> Response:
+        return self.transport(self.READ_URL, {'Authorization': self.api_key}, {'id': search_id})
+
+    def _state(self, response: Response) -> str:
+        return str(_icypeas_item(response).get('status') or '').upper()
+
+    def _parse(self, batch: list[Person], response: Response) -> list[Find]:
+        person = batch[0]
+        item = _icypeas_item(response)
+        status = self._state(response)
+        if status in self.NOT_FOUND:
+            return [Find(person_id=person.ledger_id, vendor=self.name, verdict='not_found',
+                          detail=status)]
+        results = item.get('results') if isinstance(item.get('results'), dict) else {}
+        emails = [e for e in results.get('emails') or [] if isinstance(e, dict) and e.get('email')]
+        usable = [e for e in emails
+                  if str(e.get('certainty') or '').lower() in self.CERTAINTIES]
+        if not usable:
+            given = ','.join(str(e.get('certainty')) for e in emails) or 'no email'
+            return [Find(person_id=person.ledger_id, vendor=self.name, verdict='error',
+                          detail=f'http_{response.status}: {status} without a usable email '
+                                 f'({given}), search {self._search_id}'[:200])]
+        best = min(usable, key=lambda e: self.CERTAINTIES.index(str(e['certainty']).lower()))
+        email = best['email']
+        certainty = str(best['certainty']).lower()
+        off_domain = _email_domain(email) != person.account.domain
+        return [Find(person_id=person.ledger_id, vendor=self.name, verdict='found',
+                      email=email, off_domain=off_domain, credits=1,
+                      detail=(f'{status} certainty={certainty} '
+                              f'mx={best.get("mxProvider") or ""} search={self._search_id}'))]
+
+
+class Enrow(PollingFinder):
+    """`POST /email/find/single` starts one search (`{fullname,
+    company_domain}`, answered `{"message", "id", "credits_used"}`);
+    `GET /email/find/single?id=` reads it. The key rides in `x-api-key`.
+
+    The answer is `qualification` (docs.enrow.io/status-codes, read
+    2026-10-08): `valid` a find, `invalid` a miss, `ongoing` (HTTP 202)
+    pending. The docs call it binary and say catch-all addresses are
+    verified deterministically, so there is no risky band; a `risky` or
+    `catch_all` answer, should one ever come, is recorded as found like
+    Icypeas' probable, and station 5 grades it either way. Errors are
+    `{"message"}` (400, 401, 429, 500; an unknown search id is a 500), and
+    an empty balance on a single endpoint is 402 `{"reason": "Insufficient
+    credits", "success": false}`: the shared `classify` reads all of them.
+
+    Billing is 1 credit per found email; misses are free
+    (docs.enrow.io/credits-billing). POSTs allow 10 a second; GETs are not
+    rate limited. `GET /account/info` is a free balance read.
+    """
+    name = 'enrow'
+    SEARCH_URL = 'https://api.enrow.io/email/find/single'
+    PENDING = frozenset({'ongoing'})
+    FOUND = frozenset({'valid', 'risky', 'catch_all'})
+    NOT_FOUND = frozenset({'invalid'})
+    DONE = FOUND | NOT_FOUND
+
+    def _start(self, person: Person) -> Response:
+        first, last = split_name(person.first_name, person.last_name)
+        return self.transport(self.SEARCH_URL, {'x-api-key': self.api_key}, {
+            'fullname': f'{first} {last}'.strip(), 'company_domain': person.account.domain})
+
+    def _id_of(self, started: Response) -> str:
+        return str(_body(started).get('id') or '')
+
+    def _read(self, search_id: str) -> Response:
+        return self.transport(f'{self.SEARCH_URL}?id={quote(search_id)}',
+                              {'x-api-key': self.api_key}, None)
+
+    def _state(self, response: Response) -> str:
+        qualification = str(_body(response).get('qualification') or '').lower()
+        return qualification or ('ongoing' if response.status == 202 else '')
+
+    def _parse(self, batch: list[Person], response: Response) -> list[Find]:
+        person = batch[0]
+        qualification = self._state(response)
+        email = _body(response).get('email')
+        # live 2026-10-08: both the start and the read answer carry it
+        credits_used = _body(response).get('credits_used',
+                                           _body(self._started).get('credits_used'))
+        if qualification in self.NOT_FOUND:
+            return [Find(person_id=person.ledger_id, vendor=self.name, verdict='not_found',
+                          detail=qualification)]
+        if not email:
+            return [Find(person_id=person.ledger_id, vendor=self.name, verdict='error',
+                          detail=f'http_{response.status}: {qualification} without an email, '
+                                 f'search {self._search_id}')]
+        off_domain = _email_domain(email) != person.account.domain
+        return [Find(person_id=person.ledger_id, vendor=self.name, verdict='found',
+                      email=email, off_domain=off_domain, credits=1,
+                      detail=(f'qualification={qualification} credits_used={credits_used} '
+                              f'search={self._search_id}'))]
+
+
 _VENDOR_REGISTRY: dict[str, tuple[type[Finder], str]] = {
     'findymail': (Findymail, 'FINDYMAIL_API_KEY'),
     'prospeo': (Prospeo, 'PROSPEO_API_KEY'),
     'anymailfinder': (Anymailfinder, 'ANYMAILFINDER_API_KEY'),
+    'icypeas': (Icypeas, 'ICYPEAS_API_KEY'),
+    'enrow': (Enrow, 'ENROW_API_KEY'),
 }
 
 
@@ -384,8 +623,10 @@ def build_vendors(config: dict, env: Mapping[str, str], *,
                    transport: Transport = urllib_transport) -> list[Finder]:
     """Builds only the vendors whose key is present in `env`, in
     `config['finder_order']`. A missing key means the vendor is simply
-    absent from the returned list — never a crash; `run_waterfall` is what
-    stops anyone who reaches a missing rung with `finder:vendor_error`.
+    absent from the returned list — never a crash; `run_waterfall` skips
+    that rung (flag `finder:vendor_error` / `no_api_key`). A vendor's own
+    config block (`config['icypeas']`: poll interval and timeout) is handed
+    to it as `settings` (Icypeas and Enrow each have one).
     """
     order = config.get('finder_order') or list(_VENDOR_REGISTRY.keys())
     vendors: list[Finder] = []
@@ -397,7 +638,9 @@ def build_vendors(config: dict, env: Mapping[str, str], *,
         api_key = env.get(env_key)
         if not api_key:
             continue
-        vendors.append(cls(api_key, transport=transport))
+        settings = config.get(vendor_name)
+        vendors.append(cls(api_key, transport=transport,
+                           settings=settings if isinstance(settings, dict) else None))
     return vendors
 
 
@@ -422,7 +665,7 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
     loop breaks — unlike a missing vendor, an exhausted budget is a real
     reason to give up on every remaining rung, not just this one).
     After each batch: `budget.charge(f'{vendor.name}_find', n=<paid finds>)`
-    — misses are free on all three, so only found rows are charged.
+    — misses are free on all five, so only found rows are charged.
 
     A `refused` verdict (credit/quota exhausted at THIS vendor) falls
     through to the next configured rung exactly like a miss — reasons.py's

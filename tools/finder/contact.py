@@ -27,7 +27,8 @@ known catch-all account never pays for a lookup.
 
 **Dry by default, and dry is not free.** Dry means no Attio writes and no
 Campaign queue POSTs. The vendor lookups (vulnv, Findymail, Prospeo,
-Anymailfinder) still run in a real-mode dry run and still cost money; use
+Anymailfinder, Icypeas, Enrow) still run in a real-mode dry run and still
+cost money; use
 `--fixtures DIR` for a zero-network run, or `--cap-usd 0` to stop every
 paid call at the budget gate.
 

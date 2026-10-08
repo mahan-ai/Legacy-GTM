@@ -7,8 +7,9 @@ bake-off already settled.
 Unit costs are grounded, not guessed: the Apify figures are measured in
 `context/research/people-finder-bakeoff-2026-09-10.md`; Findymail Business
 $249/15,000 and Prospeo Pro $249/15,000 = $0.0166 each; Anymailfinder
-$29/400 = $0.0725 — all from `context/process/decisions.md`. `llm_classify`
-is the model tail (`tools/ingest/llm.py` over OpenRouter): measured
+$29/400 = $0.0725 — all from `context/process/decisions.md`. Rungs 4 and
+5 (2026-10-08): Icypeas Basic $19/1,000 = $0.019 a find, Enrow Start plan
+$0.017 a find; misses are free on both. `llm_classify` is the model tail (`tools/ingest/llm.py` over OpenRouter): measured
 2026-09-15 on `qwen/qwen3.7-flash`, 30 unclassifiable PM titles in one
 batch, 697 prompt + 4,992 completion tokens, $0.00067 total = $0.0000223 a
 title, rounded up to $0.000025. It is an estimate per title sent, not a
@@ -53,7 +54,13 @@ DEFAULT: dict = {
     'candidates_per_account': 12,
     'consecutive_refusals_stop': 3,
     'drop_on_resolve_failure': False,
-    'finder_order': ['findymail', 'prospeo', 'anymailfinder'],
+    'finder_order': ['findymail', 'prospeo', 'anymailfinder', 'icypeas', 'enrow'],
+    # Icypeas and Enrow start a search, then poll it (finders.PollingFinder).
+    # Icypeas' read route allows 30 calls a minute, so its interval stays at
+    # 2s or more; Enrow's GET is not rate limited. A search still pending at
+    # the timeout is a vendor error, never a miss.
+    'icypeas': {'poll_interval_s': 3, 'poll_timeout_s': 60},
+    'enrow': {'poll_interval_s': 3, 'poll_timeout_s': 60},
     'apify': {
         'roster_actor': 'harvestapi~linkedin-company-employees',
         'profile_actor': 'harvestapi~linkedin-profile-scraper',
@@ -68,6 +75,8 @@ DEFAULT: dict = {
         'findymail_find': 0.0166,
         'prospeo_find': 0.0166,
         'anymailfinder_find': 0.0725,
+        'icypeas_find': 0.019,
+        'enrow_find': 0.017,
         'llm_classify': 0.000025,
         'persona_profile': 0.004,
         'persona_pull_run': 0.01,

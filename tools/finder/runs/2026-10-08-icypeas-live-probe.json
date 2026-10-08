@@ -1,0 +1,96 @@
+{
+  "when": "2026-10-08",
+  "why": "one live call to prove the Icypeas rung end to end",
+  "input": {
+    "firstname": "Julia",
+    "lastname": "Soniat",
+    "domainOrCompany": "soniatrealty.com"
+  },
+  "settings": {
+    "poll_interval_s": 3,
+    "poll_timeout_s": 60
+  },
+  "elapsed_s": 3.51,
+  "find": {
+    "verdict": "found",
+    "email": "juliasoniat@soniatrealty.com",
+    "detail": "FOUND certainty=probable mx=other search=9gRAHKEBlLr-R2M_EydW",
+    "http_status": 200,
+    "credits": 1,
+    "off_domain": false
+  },
+  "answers": [
+    {
+      "url": "https://app.icypeas.com/api/email-search",
+      "request": {
+        "firstname": "Julia",
+        "lastname": "Soniat",
+        "domainOrCompany": "soniatrealty.com"
+      },
+      "http_status": 200,
+      "seconds": 0.25,
+      "body": {
+        "success": true,
+        "item": {
+          "_id": "9gRAHKEBlLr-R2M_EydW",
+          "status": "NONE"
+        }
+      },
+      "text_if_unparsed": null
+    },
+    {
+      "url": "https://app.icypeas.com/api/bulk-single-searchs/read",
+      "request": {
+        "id": "9gRAHKEBlLr-R2M_EydW"
+      },
+      "http_status": 200,
+      "seconds": 0.26,
+      "body": {
+        "success": true,
+        "items": [
+          {
+            "name": "__icypeas__individual",
+            "user": "<redacted>",
+            "results": {
+              "firstname": "Julia",
+              "lastname": "Soniat",
+              "gender": "UNKNOWN",
+              "fullname": "Julia Soniat",
+              "li": "",
+              "emails": [
+                {
+                  "email": "juliasoniat@soniatrealty.com",
+                  "certainty": "probable",
+                  "mxRecords": [
+                    "ppe-hosted.com"
+                  ],
+                  "mxProvider": "other"
+                }
+              ],
+              "phones": [],
+              "saasServices": []
+            },
+            "order": 0,
+            "status": "FOUND",
+            "userData": {
+              "webhookUrl": "",
+              "externalId": "",
+              "provider": "api"
+            },
+            "system": {
+              "createdAt": "2026-10-08T16:02:03.719Z",
+              "modifiedAt": "2026-10-08T16:02:05.433Z"
+            },
+            "_id": "9gRAHKEBlLr-R2M_EydW"
+          }
+        ],
+        "sorts": [
+          [],
+          []
+        ],
+        "total": 1
+      },
+      "text_if_unparsed": null
+    }
+  ]
+}

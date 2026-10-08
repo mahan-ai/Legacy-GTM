@@ -413,6 +413,8 @@ def run_batch(*, accounts_n: int | None, account_domain: str | None, apply: bool
         'findymail_finds': sum(1 for p in found if p.email_source == 'findymail'),
         'prospeo_finds': sum(1 for p in found if p.email_source == 'prospeo'),
         'anymailfinder_finds': sum(1 for p in found if p.email_source == 'anymailfinder'),
+        'icypeas_finds': sum(1 for p in found if p.email_source == 'icypeas'),
+        'enrow_finds': sum(1 for p in found if p.email_source == 'enrow'),
         'total_usd': total_usd,
         'verified_emails': n_verified,
         'catch_all_emails': n_catch_all,

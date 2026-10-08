@@ -116,7 +116,7 @@ class Person:
     approach: str | None = None        # sales | podcast | mentorship | content
     slice: str | None = None           # f'{function}/{target_level}/{approach}'
     email: str | None = None
-    email_source: str | None = None    # convention | findymail | prospeo | anymailfinder
+    email_source: str | None = None    # convention | findymail | prospeo | anymailfinder | icypeas | enrow
     email_verification: str | None = None  # Verified | Invalid | Catch-all | Unknown
     bench: bool = False
 
@@ -145,7 +145,7 @@ class ApifyRun:
 @dataclass
 class Find:
     person_id: str        # Person.ledger_id
-    vendor: str            # findymail | prospeo | anymailfinder
+    vendor: str            # findymail | prospeo | anymailfinder | icypeas | enrow
     verdict: str           # 'found' | 'not_found' | 'refused' | 'error'
     email: str | None = None
     detail: str = ''

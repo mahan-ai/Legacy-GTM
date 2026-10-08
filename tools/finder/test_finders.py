@@ -17,8 +17,10 @@ import os
 import sys
 
 from .budget import Budget
+from .config import load as load_config
 from .finders import (
-    CREDIT_STATUSES, Anymailfinder, Findymail, Prospeo, build_vendors, classify, run_waterfall,
+    CREDIT_STATUSES, Anymailfinder, Enrow, Findymail, Icypeas, Prospeo, build_vendors,
+    classify, run_waterfall,
 )
 from .http import Response
 from .models import Account, Person
@@ -304,6 +306,335 @@ def test_anymailfinder_risky_counts_as_found_not_verified() -> None:
     check('anymailfinder risky: email carried through', results[0].email, 'risky@example.com')
 
 
+# --------------------------------------------------------------- icypeas
+
+IC_START_URL = 'https://app.icypeas.com/api/email-search'
+IC_READ_URL = 'https://app.icypeas.com/api/bulk-single-searchs/read'
+IC_SEARCH_ID = 'p_gfS5EB4liCGm90KDFC'
+
+
+class FakeClock:
+    """Stands in for `time.sleep` / `time.monotonic` so a poll test never
+    waits: every sleep moves the clock forward by exactly what was asked."""
+
+    def __init__(self) -> None:
+        self.now = 0.0
+        self.sleeps: list[float] = []
+
+    def clock(self) -> float:
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.sleeps.append(seconds)
+        self.now += seconds
+
+
+def icypeas(reads: list[str], *, start: str = 'icypeas_start', interval: float = 3,
+            timeout: float = 60) -> tuple[Icypeas, FixtureTransport, FakeClock]:
+    transport = FixtureTransport({IC_START_URL: [start], IC_READ_URL: reads})
+    vendor = Icypeas('key', transport=transport,
+                     settings={'poll_interval_s': interval, 'poll_timeout_s': timeout})
+    fake = FakeClock()
+    vendor.sleep, vendor.clock = fake.sleep, fake.clock
+    return vendor, transport, fake
+
+
+def test_icypeas_found_and_debited_are_finds() -> None:
+    # Live 2026-10-08 a find answered FOUND; the docs' example says DEBITED.
+    for fixture, status in (('icypeas_found', 'FOUND'), ('icypeas_debited', 'DEBITED')):
+        vendor, transport, _ = icypeas([fixture])
+        paid: list = []
+        results = vendor.find([make_person('u1', first='Jane', last='Doe, CPM')], paid.append)
+        check(f'icypeas {status}: verdict', results[0].verdict, 'found')
+        check(f'icypeas {status}: email', results[0].email, 'jane.doe@example.com')
+        check(f'icypeas {status}: on-domain', results[0].off_domain, False)
+        check(f'icypeas {status}: one credit', results[0].credits, 1)
+        check(f'icypeas {status}: status of the read call kept', results[0].http_status, 200)
+        check(f'icypeas {status}: detail records the status, certainty and search',
+              results[0].detail, f'{status} certainty=ultra_sure mx=google search={IC_SEARCH_ID}')
+        check(f'icypeas {status}: saved as it was found', paid, results)
+    # the wire: a start, then a read of that search
+    check('icypeas: start, then one read', [url for url, _ in transport.calls],
+          [IC_START_URL, IC_READ_URL])
+    check('icypeas: start body, credentials stripped from the name', transport.calls[0][1],
+          {'firstname': 'Jane', 'lastname': 'Doe', 'domainOrCompany': 'example.com'})
+    check('icypeas: read body names the search', transport.calls[1][1], {'id': IC_SEARCH_ID})
+
+
+def test_icypeas_auth_header_is_the_bare_key() -> None:
+    seen: list[dict] = []
+
+    def transport(url, headers, body):
+        seen.append(dict(headers))
+        return load_fixture('icypeas_start' if url == IC_START_URL else 'icypeas_found')
+
+    vendor = Icypeas('the-key', transport=transport)
+    vendor.sleep = lambda s: None
+    vendor.find([make_person('u1')], lambda f: None)
+    check('icypeas: Authorization is the key alone on every call',
+          [h.get('Authorization') for h in seen], ['the-key', 'the-key'])
+
+
+def test_icypeas_probable_is_found_not_verified() -> None:
+    vendor, _, _ = icypeas(['icypeas_probable'])
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('icypeas probable: recorded as found (station 5 grades it)', results[0].verdict, 'found')
+    check('icypeas probable: certainty kept in the detail',
+          'certainty=probable' in results[0].detail, True)
+
+
+def test_icypeas_best_certainty_wins() -> None:
+    def transport(url, headers, body):
+        if url == IC_START_URL:
+            return load_fixture('icypeas_start')
+        answer = load_fixture('icypeas_found')
+        answer.body['items'][0]['results']['emails'] = [
+            {'email': 'j.doe@example.com', 'certainty': 'probable'},
+            {'email': 'jane@example.com', 'certainty': 'sure'}]
+        return answer
+
+    vendor = Icypeas('key', transport=transport)
+    vendor.sleep = lambda s: None
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('icypeas: the surest address is the one kept', results[0].email, 'jane@example.com')
+
+
+def test_icypeas_not_found_is_a_miss() -> None:
+    vendor, _, _ = icypeas(['icypeas_not_found'])
+    paid: list = []
+    results = vendor.find([make_person('u1')], paid.append)
+    check('icypeas NOT_FOUND: verdict', results[0].verdict, 'not_found')
+    check('icypeas NOT_FOUND: no email', results[0].email, None)
+    check('icypeas NOT_FOUND: nothing paid for', paid, [])
+    check('icypeas NOT_FOUND: status kept', results[0].http_status, 200)
+
+
+def test_icypeas_polls_until_the_search_is_done() -> None:
+    vendor, transport, fake = icypeas(
+        ['icypeas_scheduled', 'icypeas_in_progress', 'icypeas_found'], interval=2)
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('icypeas pending then found: verdict', results[0].verdict, 'found')
+    check('icypeas pending then found: three reads',
+          [url for url, _ in transport.calls].count(IC_READ_URL), 3)
+    check('icypeas pending then found: waits the interval before every read',
+          fake.sleeps, [2, 2, 2])
+
+
+def test_icypeas_poll_timeout_is_an_error_never_a_miss() -> None:
+    vendor, transport, fake = icypeas(['icypeas_in_progress'], interval=3, timeout=9)
+    paid: list = []
+    results = vendor.find([make_person('u1')], paid.append)
+    check('icypeas timeout: verdict error', results[0].verdict, 'error')
+    check('icypeas timeout: reads stop at the timeout',
+          [url for url, _ in transport.calls].count(IC_READ_URL), 3)
+    check('icypeas timeout: waited no longer than the timeout', fake.now, 9)
+    check('icypeas timeout: detail names the state and the search', results[0].detail,
+          f'http_200: still IN_PROGRESS after 9s of polling, search {IC_SEARCH_ID}')
+    check('icypeas timeout: status of the last read kept', results[0].http_status, 200)
+    check('icypeas timeout: nothing paid for', paid, [])
+
+
+def test_icypeas_401_is_an_error_and_never_polls() -> None:
+    vendor, transport, fake = icypeas(['icypeas_found'], start='icypeas_unauthorized')
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('icypeas 401: verdict error', results[0].verdict, 'error')
+    check('icypeas 401: status kept', results[0].http_status, 401)
+    check('icypeas 401: detail', results[0].detail,
+          'http_401: UnauthorizedAccessError Unauthorized access.')
+    check('icypeas 401: no read was made', [url for url, _ in transport.calls], [IC_START_URL])
+    check('icypeas 401: never waited', fake.sleeps, [])
+
+
+def test_icypeas_credit_refusals() -> None:
+    # A 402 naming credits (the shared classify) and the documented
+    # INSUFFICIENT_FUNDS search status are both refusals, never misses.
+    vendor, _, _ = icypeas(['icypeas_found'], start='icypeas_credits')
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('icypeas 402: refused', (results[0].verdict, results[0].http_status), ('refused', 402))
+
+    vendor, _, _ = icypeas(['icypeas_insufficient_funds'])
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('icypeas INSUFFICIENT_FUNDS: refused', results[0].verdict, 'refused')
+    check('icypeas INSUFFICIENT_FUNDS: detail', results[0].detail, 'http_200: INSUFFICIENT_FUNDS')
+
+    # and they count toward the three-in-a-row stop like any refusal
+    vendor, transport, _ = icypeas(['icypeas_insufficient_funds'])
+    results = vendor.find([make_person(f'u{i}') for i in range(1, 6)], lambda f: None)
+    check('icypeas: 3 refusals stop the adapter',
+          [url for url, _ in transport.calls].count(IC_START_URL), 3)
+    check('icypeas: all 5 refused', [r.verdict for r in results], ['refused'] * 5)
+
+
+def test_icypeas_bad_answers_are_errors() -> None:
+    # a validation error is HTTP 200 {"success": false}: an error, not an answer
+    vendor, transport, _ = icypeas(['icypeas_found'], start='icypeas_validation')
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('icypeas validation error: verdict', results[0].verdict, 'error')
+    check('icypeas validation error: no read', len(transport.calls), 1)
+    # BAD_INPUT is Icypeas saying it could not search: an error
+    vendor, _, _ = icypeas(['icypeas_bad_input'])
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('icypeas BAD_INPUT: error', (results[0].verdict, results[0].detail),
+          ('error', 'http_200: search BAD_INPUT'))
+    # a start answer with no search id cannot be polled
+    calls: list[str] = []
+
+    def no_id(url, headers, body):
+        calls.append(url)
+        return Response(status=200, body={'success': True, 'item': {'status': 'NONE'}}, text='')
+
+    results = Icypeas('key', transport=no_id).find([make_person('u1')], lambda f: None)
+    check('icypeas start without an id: error', (results[0].verdict, results[0].detail),
+          ('error', 'http_200: no search id in the start answer'))
+    check('icypeas start without an id: no read', calls, [IC_START_URL])
+
+
+# ----------------------------------------------------------------- enrow
+
+EN_URL = 'https://api.enrow.io/email/find/single'
+EN_SEARCH_ID = '0cf517bc-16e8-45bc-b967-ab9116b3c804'
+EN_READ_URL = f'{EN_URL}?id={EN_SEARCH_ID}'
+
+
+class RecordingTransport(FixtureTransport):
+    """FixtureTransport that also keeps every call's headers."""
+
+    def __init__(self, by_url):
+        super().__init__(by_url)
+        self.headers: list[dict] = []
+
+    def __call__(self, url, headers, body):
+        self.headers.append(dict(headers))
+        return super().__call__(url, headers, body)
+
+
+def enrow(reads: list[str], *, start: str = 'enrow_start', interval: float = 3,
+          timeout: float = 60) -> tuple[Enrow, RecordingTransport, FakeClock]:
+    transport = RecordingTransport({EN_URL: [start], EN_READ_URL: reads})
+    vendor = Enrow('key', transport=transport,
+                   settings={'poll_interval_s': interval, 'poll_timeout_s': timeout})
+    fake = FakeClock()
+    vendor.sleep, vendor.clock = fake.sleep, fake.clock
+    return vendor, transport, fake
+
+
+def test_enrow_found() -> None:
+    vendor, transport, _ = enrow(['enrow_found'])
+    paid: list = []
+    results = vendor.find([make_person('u1', first='Jane', last='Doe, CPM')], paid.append)
+    check('enrow valid: verdict', results[0].verdict, 'found')
+    check('enrow valid: email', results[0].email, 'jane.doe@example.com')
+    check('enrow valid: one credit, status kept', (results[0].credits, results[0].http_status),
+          (1, 200))
+    check('enrow valid: detail', results[0].detail,
+          f'qualification=valid credits_used=1 search={EN_SEARCH_ID}')
+    check('enrow valid: saved as it was found', paid, results)
+    check('enrow: a POST to start, then a GET (no body) of that search',
+          [(url, body) for url, body in transport.calls],
+          [(EN_URL, {'fullname': 'Jane Doe', 'company_domain': 'example.com'}),
+           (EN_READ_URL, None)])
+    check('enrow: the key rides in x-api-key on every call',
+          [h for h in transport.headers], [{'x-api-key': 'key'}] * 2)
+
+
+def test_enrow_risky_is_found_not_verified() -> None:
+    vendor, _, _ = enrow(['enrow_risky'])
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('enrow risky: recorded as found (station 5 grades it)', results[0].verdict, 'found')
+    check('enrow risky: qualification kept', 'qualification=risky' in results[0].detail, True)
+
+
+def test_enrow_invalid_is_a_miss() -> None:
+    vendor, _, _ = enrow(['enrow_not_found'])
+    paid: list = []
+    results = vendor.find([make_person('u1')], paid.append)
+    check('enrow invalid: not_found', (results[0].verdict, results[0].email), ('not_found', None))
+    check('enrow invalid: nothing paid for', paid, [])
+
+
+def test_enrow_polls_until_the_search_is_done() -> None:
+    vendor, transport, fake = enrow(['enrow_ongoing', 'enrow_ongoing', 'enrow_found'])
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('enrow ongoing then valid: found', results[0].verdict, 'found')
+    check('enrow ongoing then valid: three reads',
+          [url for url, _ in transport.calls].count(EN_READ_URL), 3)
+    check('enrow ongoing then valid: waits before every read', fake.sleeps, [3, 3, 3])
+
+
+def test_enrow_poll_timeout_is_an_error_never_a_miss() -> None:
+    vendor, transport, fake = enrow(['enrow_ongoing'], interval=3, timeout=9)
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('enrow timeout: error', results[0].verdict, 'error')
+    check('enrow timeout: detail', results[0].detail,
+          f'http_202: still ongoing after 9s of polling, search {EN_SEARCH_ID}')
+    check('enrow timeout: last status kept', results[0].http_status, 202)
+    check('enrow timeout: stopped at the timeout', (fake.now,
+          [url for url, _ in transport.calls].count(EN_READ_URL)), (9, 3))
+
+
+def test_enrow_401_is_an_error_and_never_polls() -> None:
+    vendor, transport, fake = enrow(['enrow_found'], start='enrow_unauthorized')
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('enrow 401: error', (results[0].verdict, results[0].http_status, results[0].detail),
+          ('error', 401, 'http_401: This apikey is not valid'))
+    check('enrow 401: no read, no wait', (len(transport.calls), fake.sleeps), (1, []))
+
+
+def test_enrow_402_is_a_refusal() -> None:
+    vendor, transport, _ = enrow(['enrow_found'], start='enrow_credits')
+    results = vendor.find([make_person(f'u{i}') for i in range(1, 6)], lambda f: None)
+    check('enrow 402: refused, detail from `reason`', (results[0].verdict, results[0].detail),
+          ('refused', 'http_402: Insufficient credits'))
+    check('enrow 402: three in a row stop the adapter', len(transport.calls), 3)
+    check('enrow 402: all 5 refused', [r.verdict for r in results], ['refused'] * 5)
+
+
+def test_enrow_unknown_search_is_an_error() -> None:
+    vendor, _, _ = enrow(['enrow_unknown_search'])
+    results = vendor.find([make_person('u1')], lambda f: None)
+    check('enrow 500 on read: error', (results[0].verdict, results[0].http_status),
+          ('error', 500))
+
+
+def test_transport_none_body_is_a_get() -> None:
+    import urllib.request
+    from .http import urllib_transport
+    seen: list = []
+
+    class Answer:
+        status = 200
+
+        def read(self):
+            return b'{"qualification": "ongoing"}'
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    def fake_urlopen(request, timeout=None):
+        seen.append(request)
+        return Answer()
+
+    real = urllib.request.urlopen
+    urllib.request.urlopen = fake_urlopen
+    try:
+        get = urllib_transport('https://api.enrow.io/email/find/single?id=x', {'x-api-key': 'k'},
+                               None)
+        urllib_transport('https://api.enrow.io/email/find/single', {'x-api-key': 'k'},
+                         {'fullname': 'a b'})
+    finally:
+        urllib.request.urlopen = real
+    check('transport: a None body is a GET with no payload and no Content-Type',
+          (seen[0].get_method(), seen[0].data, seen[0].has_header('Content-type')),
+          ('GET', None, False))
+    check('transport: a dict body is still a JSON POST',
+          (seen[1].get_method(), seen[1].data, seen[1].has_header('Content-type')),
+          ('POST', b'{"fullname": "a b"}', True))
+    check('transport: the GET answer is parsed', get.body, {'qualification': 'ongoing'})
+
+
 # -------------------------------------------------------- common adapter rules
 
 
@@ -396,7 +727,8 @@ FM_URL = 'https://app.findymail.com/api/search/name'
 PR_URL = 'https://api.prospeo.io/bulk-enrich-person'
 AM_URL = 'https://api.anymailfinder.com/v5.1/find-email/person'
 _ADAPTERS = {'findymail': (Findymail, FM_URL), 'prospeo': (Prospeo, PR_URL),
-             'anymailfinder': (Anymailfinder, AM_URL)}
+             'anymailfinder': (Anymailfinder, AM_URL), 'icypeas': (Icypeas, IC_START_URL),
+             'enrow': (Enrow, EN_URL)}
 
 # fixture -> the verdict every person in the call must get. Each fixture is
 # a vendor's documented error shape (its `source` says where from). None of
@@ -416,6 +748,16 @@ ERROR_SHAPES = {
     'anymailfinder_upgrade_needed': 'refused',   # 402 upgrade_needed
     'anymailfinder_bad_request': 'error',        # 400 bad_request
     'anymailfinder_unauthorized': 'error',       # 401 unauthorized
+    # Icypeas start-call errors: classify reads them, no poll is ever made
+    'icypeas_unauthorized': 'error',             # 401 UnauthorizedAccessError
+    'icypeas_rate_limited': 'refused',           # 429 RateLimitExceededError
+    'icypeas_credits': 'refused',                # 402 + a credits message
+    'icypeas_validation': 'error',               # 200 {"success": false, validationErrors}
+    # Enrow start-call errors
+    'enrow_unauthorized': 'error',               # 401 This apikey is not valid
+    'enrow_credits': 'refused',                  # 402 {"reason": "Insufficient credits"}
+    'enrow_rate_limited': 'refused',             # 429 Too Many Requests
+    'enrow_bad_request': 'error',                # 400 missing fullname
 }
 
 
@@ -500,6 +842,11 @@ def test_classify() -> None:
     check('RATE_LIMITED reads as a limit', classify(resp(400, {'error': True,
                                                              'error_code': 'RATE_LIMITED'}))[0],
           'refused')
+    check('a 2xx saying success: false is an error (Icypeas validation)',
+          classify(resp(200, {'success': False, 'validationErrors': []}, '{"success": false}')),
+          ('error', 'http_200: {"success": false}'))
+    check('success: true is an answer', classify(resp(200, {'success': True, 'item': {}})),
+          (None, ''))
 
 
 # --------------------------------------------------------------- build_vendors
@@ -516,6 +863,86 @@ def test_build_vendors_skips_missing_keys() -> None:
 def test_build_vendors_no_keys_at_all() -> None:
     vendors = build_vendors({'finder_order': ['findymail', 'prospeo', 'anymailfinder']}, {})
     check('build_vendors: empty env builds nothing, never a crash', vendors, [])
+
+
+def test_icypeas_and_enrow_are_rungs_four_and_five() -> None:
+    cfg = load_config()
+    check('config: icypeas then enrow, after anymailfinder', cfg['finder_order'],
+          ['findymail', 'prospeo', 'anymailfinder', 'icypeas', 'enrow'])
+    check('config: prices per find', (cfg['unit_cost_usd']['icypeas_find'],
+                                      cfg['unit_cost_usd']['enrow_find']), (0.019, 0.017))
+    env = {'FINDYMAIL_API_KEY': 'a', 'PROSPEO_API_KEY': 'b', 'ANYMAILFINDER_API_KEY': 'c',
+           'ICYPEAS_API_KEY': 'd', 'ENROW_API_KEY': 'e'}
+    vendors = build_vendors(cfg, env)
+    check('build_vendors: five rungs in order', [v.name for v in vendors],
+          ['findymail', 'prospeo', 'anymailfinder', 'icypeas', 'enrow'])
+    for vendor in vendors[3:]:
+        check(f'build_vendors: {vendor.name} gets its poll settings from config',
+              (vendor.poll_interval_s, vendor.poll_timeout_s),
+              (float(cfg[vendor.name]['poll_interval_s']),
+               float(cfg[vendor.name]['poll_timeout_s'])))
+    for key, name in (('ICYPEAS_API_KEY', 'icypeas'), ('ENROW_API_KEY', 'enrow')):
+        without = {k: v for k, v in env.items() if k != key}
+        check(f'build_vendors: no {key}, no {name} rung',
+              name in [v.name for v in build_vendors(cfg, without)], False)
+
+
+def test_waterfall_missing_polling_keys_skip_their_rungs() -> None:
+    p = make_person('u1')
+    stage = new_stage()
+    anymailfinder = Anymailfinder('key', transport=FixtureTransport(
+        {AM_URL: ['anymailfinder_not_found']}))
+    found, not_found = run_waterfall(
+        [p], stage, vendors=[anymailfinder], on_found=lambda f: None, budget=no_cap_budget(),
+        config={'finder_order': ['anymailfinder', 'icypeas', 'enrow']})
+    stopped = stage.to_dict()['stopped']
+    check('missing icypeas/enrow keys: the earlier miss still decides the row',
+          (found, not_found, [s['reason'] for s in stopped]), ([], [p], ['finder:not_found']))
+    check('missing icypeas/enrow keys: each skipped rung is flagged',
+          [(f['reason'], f['detail']) for f in stage.to_dict()['flags']],
+          [('finder:vendor_error', 'no_api_key')] * 2)
+    check('missing icypeas/enrow keys: balances', balanced(stage), True)
+
+
+def test_waterfall_icypeas_finds_after_three_misses() -> None:
+    p = make_person('u3')  # prospeo_bulk names u3 in not_matched
+    stage = new_stage()
+    budget = Budget(cap_usd=100.0, unit_cost={'icypeas_find': 0.019})
+    vendor, _, _ = icypeas(['icypeas_scheduled', 'icypeas_found'])
+    rungs = [Findymail('key', transport=FixtureTransport({FM_URL: ['findymail_not_found']})),
+             Prospeo('key', transport=FixtureTransport({PR_URL: ['prospeo_bulk']})),
+             Anymailfinder('key', transport=FixtureTransport({AM_URL: ['anymailfinder_not_found']})),
+             vendor]
+    calls: list = []
+    found, not_found = run_waterfall(
+        [p], stage, vendors=rungs, on_found=lambda f: None, budget=budget,
+        config={'finder_order': ['findymail', 'prospeo', 'anymailfinder', 'icypeas']},
+        calls=calls)
+    check('rung 4: found by icypeas', (found, p.email_source, p.email),
+          ([p], 'icypeas', 'jane.doe@example.com'))
+    check('rung 4: every rung answered in order', [(c['vendor'], c['verdict']) for c in calls],
+          [('findymail', 'not_found'), ('prospeo', 'not_found'),
+           ('anymailfinder', 'not_found'), ('icypeas', 'found')])
+    check('rung 4: charged one icypeas find', budget.by_kind.get('icypeas_find'), 0.019)
+    check('rung 4: balances', balanced(stage), True)
+
+
+def test_waterfall_enrow_finds_after_icypeas_misses() -> None:
+    p = make_person('u1')
+    stage = new_stage()
+    budget = Budget(cap_usd=100.0, unit_cost={'icypeas_find': 0.019, 'enrow_find': 0.017})
+    rung4, _, _ = icypeas(['icypeas_not_found'])
+    rung5, _, _ = enrow(['enrow_ongoing', 'enrow_found'])
+    calls: list = []
+    found, _ = run_waterfall(
+        [p], stage, vendors=[rung4, rung5], on_found=lambda f: None, budget=budget,
+        config={'finder_order': ['icypeas', 'enrow']}, calls=calls)
+    check('rung 5: found by enrow', (found, p.email_source), ([p], 'enrow'))
+    check('rung 5: icypeas missed first', [(c['vendor'], c['verdict']) for c in calls],
+          [('icypeas', 'not_found'), ('enrow', 'found')])
+    check('rung 5: only the enrow find is charged', budget.by_kind,
+          {'icypeas_find': 0.0, 'enrow_find': 0.017})
+    check('rung 5: balances', balanced(stage), True)
 
 
 # --------------------------------------------------------------- run_waterfall
@@ -888,6 +1315,26 @@ TESTS = [
     test_anymailfinder_auth_header_has_no_bearer_prefix,
     test_anymailfinder_not_found,
     test_anymailfinder_risky_counts_as_found_not_verified,
+    test_anymailfinder_v51_email_status_is_read,
+    test_icypeas_found_and_debited_are_finds,
+    test_icypeas_auth_header_is_the_bare_key,
+    test_icypeas_probable_is_found_not_verified,
+    test_icypeas_best_certainty_wins,
+    test_icypeas_not_found_is_a_miss,
+    test_icypeas_polls_until_the_search_is_done,
+    test_icypeas_poll_timeout_is_an_error_never_a_miss,
+    test_icypeas_401_is_an_error_and_never_polls,
+    test_icypeas_credit_refusals,
+    test_icypeas_bad_answers_are_errors,
+    test_enrow_found,
+    test_enrow_risky_is_found_not_verified,
+    test_enrow_invalid_is_a_miss,
+    test_enrow_polls_until_the_search_is_done,
+    test_enrow_poll_timeout_is_an_error_never_a_miss,
+    test_enrow_401_is_an_error_and_never_polls,
+    test_enrow_402_is_a_refusal,
+    test_enrow_unknown_search_is_an_error,
+    test_transport_none_body_is_a_get,
     test_three_consecutive_refusals_stop_the_adapter,
     test_single_refusal_then_success_does_not_stop_the_adapter,
     test_on_found_called_before_the_next_request,
@@ -900,6 +1347,10 @@ TESTS = [
     test_classify,
     test_build_vendors_skips_missing_keys,
     test_build_vendors_no_keys_at_all,
+    test_icypeas_and_enrow_are_rungs_four_and_five,
+    test_waterfall_missing_polling_keys_skip_their_rungs,
+    test_waterfall_icypeas_finds_after_three_misses,
+    test_waterfall_enrow_finds_after_icypeas_misses,
     test_waterfall_ordering_found_never_reaches_the_next_vendor,
     test_waterfall_off_domain_flag_kept_not_dropped,
     test_waterfall_credits_exhausted_is_its_own_reason,
