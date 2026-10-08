@@ -287,6 +287,238 @@ def to_field(text: str, fmt: str) -> str:
 
 # ──────────────────────────────────────────────────────────────── Attio (prod)
 
+# ──────────────────────────────────────────────── the LinkedIn title lookup
+
+LOOKUP_MAX_ITEMS = 5
+LOOKUP_CAP_USD = 0.05
+
+
+def finder_modules():
+    """tools/finder's Apify client, pulls and models: `tools.finder` locally,
+    the top-level `finder` package the deploy zips ship beside `ingest`."""
+    try:
+        from ..finder import apify, budget, models, pulls
+    except (ImportError, ValueError):
+        import finder.apify as apify  # type: ignore[no-redef]
+        import finder.budget as budget  # type: ignore[no-redef]
+        import finder.models as models  # type: ignore[no-redef]
+        import finder.pulls as pulls  # type: ignore[no-redef]
+    return apify, budget, models, pulls
+
+
+def _finder_config() -> dict:
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "finder", "config.json")
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        pass
+    return {"persona_pulls": {"actor": "harvestapi~linkedin-company-employees"},
+            "unit_cost_usd": {"persona_profile": 0.004, "persona_pull_run": 0.01}}
+
+
+def _name_key(first: str | None, last: str | None) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", f"{first or ''} {last or ''}".casefold()))
+
+
+def linkedin_title(apify, *, name: str, company_name: str, company_linkedin: str | None,
+                   config: dict | None = None) -> dict:
+    """One named person at a known company, through the people finder's
+    LinkedIn source (`harvestapi~linkedin-company-employees`, the company's
+    page + `searchQuery` = the name, Short profiles, at most 5). The title
+    is taken only when the name matches and the position is at this company
+    (`finder.pulls._choose_position`, the finder's own rule). Budget-guarded
+    (`finder.budget.Budget`, $0.05 a lookup); the cost is returned either
+    way: Apify's usage, or the finder's unit-cost estimate when that is
+    higher (a run's usage is often still 0 when it ends)."""
+    out = {"title": "", "status": "skipped", "usd": 0.0, "items": 0}
+    if apify is None:
+        out["status"] = "no APIFY_TOKEN"
+        return out
+    if not (name and company_linkedin):
+        out["status"] = "no company LinkedIn page"
+        return out
+    _apify, budget_mod, models, pulls = finder_modules()
+    config = config or _finder_config()
+    unit = config.get("unit_cost_usd") or {}
+    budget = budget_mod.Budget(LOOKUP_CAP_USD, unit)
+    est = LOOKUP_MAX_ITEMS * unit.get("persona_profile", 0.004) + unit.get("persona_pull_run", 0.01)
+    if est > budget.cap_usd:
+        out["status"] = "budget"
+        return out
+    actor = (config.get("persona_pulls") or {}).get("actor") or "harvestapi~linkedin-company-employees"
+    try:
+        run = apify.run_actor(actor, {"companies": [company_linkedin], "searchQuery": name,
+                                      "profileScraperMode": "Short ($4 per 1k)",
+                                      "companyBatchMode": "one_by_one",
+                                      "maxItems": LOOKUP_MAX_ITEMS,
+                                      "maxItemsPerCompany": LOOKUP_MAX_ITEMS}, timeout_s=240)
+    except Exception as e:  # a transport failure is a miss, never a crash
+        out["status"] = f"error {type(e).__name__}"
+        return out
+    items = [i for i in (run.items or []) if isinstance(i, dict)]
+    usd = max(float(run.usd or 0.0), len(items) * unit.get("persona_profile", 0.004)
+              + unit.get("persona_pull_run", 0.01))
+    budget.charge("persona_profile", usd=usd)
+    out.update(status=str(run.status), usd=round(budget.spent_usd, 4), items=len(items))
+    if run.status != "SUCCEEDED":
+        return out
+    wanted = _name_key(*(name.split(" ", 1) + [""])[:2])
+    account = models.Account(record_id="", name=company_name or "", domain="",
+                             linkedin=company_linkedin, employee_range=None, sub_niche=[],
+                             sweep_state=None, catch_all=None, email_convention=None)
+    rejected = []
+    for item in items:
+        who = " ".join(str(item.get(k) or "").strip() for k in ("firstName", "lastName")).strip()
+        positions = [p for p in (item.get("currentPositions") or []) if isinstance(p, dict)]
+        if _name_key(item.get("firstName"), item.get("lastName")) != wanted:
+            rejected.append({"name": who, "why": "name differs"})
+            continue
+        if not positions:
+            rejected.append({"name": who, "why": "no current position"})
+            continue
+        position, at_company = pulls._choose_position(account, positions)
+        if not at_company:
+            # The finder's rule wants the page slug or the exact name; the
+            # position often has neither URL nor id ("PMC Property Group,
+            # Inc" vs Attio's "PMC Property Group Apartments", 2026-10-08).
+            close = [p for p in positions if company_matches(p.get("companyName"), company_name)]
+            if close:
+                position, at_company = close[0], True
+        if at_company and position.get("title"):
+            out.update(title=str(position["title"]).strip(), status="found")
+            return out
+        rejected.append({"name": who, "title": position.get("title"),
+                         "company": position.get("companyName"),
+                         "why": "position not at this company" if not at_company else "no title"})
+    out.update(status="no match", rejected=rejected[:LOOKUP_MAX_ITEMS])
+    return out
+
+
+# Legal and building words two spellings of one company differ by.
+_COMPANY_NOISE = frozenset({"inc", "llc", "corp", "corporation", "co", "ltd", "lp", "llp", "pllc",
+                            "the", "company", "apartments", "apartment"})
+
+
+def company_matches(a: str | None, b: str | None) -> bool:
+    """Two company names for the same firm: their word sets, without legal
+    suffixes and "Apartments", are equal or one contains the other ("PMC
+    Property Group, Inc" ~ "PMC Property Group Apartments")."""
+    ta = set(re.findall(r"[a-z0-9]+", str(a or "").casefold())) - _COMPANY_NOISE
+    tb = set(re.findall(r"[a-z0-9]+", str(b or "").casefold())) - _COMPANY_NOISE
+    return bool(ta) and bool(tb) and (ta <= tb or tb <= ta)
+
+
+# ───────────────────────────────────────────── banking Y on Approve (Attio)
+
+def bank_referral(attio, rec: dict, *, campaign_id: str, campaign_name: str,
+                  smartlead_lead_id: str | None, today: str, previous: dict | None = None) -> dict:
+    """On Approve (REFERRAL_ATTIO_WRITES=on): Y goes into Attio through the
+    batch pipeline's own banking code (`resolve.Resolver` by email first,
+    then `write.Writer.write_row`, fill-blank merges), linked to X's company
+    record, with title, seniority, role and level from `enrich`; Y's
+    campaign_enrollment exactly like dispatch writes one (provider
+    smartlead, smartlead_campaign_id, smartlead_lead_id, Active), so
+    email_sent and replies resolve; and a note on Y and on X. Existing
+    options only (found_via is free text). Idempotent: Y resolved by email,
+    the enrollment looked up before it is created, notes already posted
+    (`previous`) are skipped."""
+    from . import enrich
+    from .attio import Attio
+    from .normalize import Row
+    from .resolve import Resolver
+    from .write import Writer
+    previous = previous or {}
+    done: dict = {"y_person": None, "y_created": False, "company_id": None, "enrollment": None,
+                  "enrollment_created": False, "notes": list(previous.get("notes") or [])}
+    y_email = str(rec.get("y_email") or "").strip().lower()
+    first, last = str(rec.get("first_name") or "").strip(), str(rec.get("last_name") or "").strip()
+    full = " ".join(p for p in (first, last) if p) or str(rec.get("y_name") or "").strip()
+    domain = y_email.rsplit("@", 1)[-1] if "@" in y_email else None
+    title = str(rec.get("title") or "").strip() or None
+    cls = enrich.classify(title)
+    level = rec.get("level") if rec.get("level") in LEVELS else enrich.target_level(title)
+    row = Row(source_index=0, raw={"source": "referral"}, name=full or None,
+              first_name=first or None, last_name=last or None, email=y_email or None,
+              job_title=title, seniority=cls.seniority, role_type=cls.role_type,
+              target_level=level, company_name=rec.get("company") or None,
+              company_domain=domain, found_via="referral")
+    resolver = Resolver(attio)
+    company = None
+    if rec.get("company_id"):
+        company = attio.by_ids("companies", [rec["company_id"]]).get(rec["company_id"])
+    if company is None and domain:
+        company = resolver.company(domain, row.company_name).record
+    elif company is not None and domain:
+        # Y's email domain is X's company here, for the resolver's name tier.
+        resolver.remember_company(domain, company)
+    row.company_record = company
+    found = resolver.person(email=row.email, name=row.name, company_domain=domain)
+    if found.needs_review and found.matched_by == "name_domain" and row.name and domain:
+        # Not by email, but a same-name person at X's company (the finder
+        # banks people without emails). The pipeline's own name + company
+        # rule for name-identity rows decides: exactly one such person, no
+        # conflicting LinkedIn -> it is Y, and Y's email is added to them.
+        by_name = resolver.person(name=row.name, company_domain=domain, name_match=True)
+        if by_name.matched_by == "name_company" and not by_name.needs_review:
+            found = by_name
+            done["adopted_by_name"] = Attio.record_id(by_name.record)
+    row.person_record = found.record
+    if found.needs_review:
+        # The pipeline's rule: a name-only hit is never merged. Reported,
+        # nothing written for Y (the enrollment and Y's note need a record).
+        row.review_reason = found.reason
+        done["review"] = found.reason
+    done["y_created"] = found.record is None and not found.needs_review
+    writer = Writer(attio, resolver, source_batch="")
+    company, person = writer.write_row(row)
+    if writer.last_error:
+        done["error"] = writer.last_error
+    done["company_id"] = Attio.record_id(company) if company else None
+    pid = Attio.record_id(person) if person else None
+    done["y_person"] = pid
+    if pid and campaign_id:
+        existing = [e for e in attio.referencing("campaign_enrollments", "person", [pid])
+                    if str(Attio.value(e, "smartlead_campaign_id") or "") == str(campaign_id)]
+        if existing:
+            done["enrollment"] = Attio.record_id(existing[0])
+        else:
+            created = attio.create("campaign_enrollments", {
+                "name": f"{full or y_email} \u2014 {campaign_name or campaign_id}",
+                "person": [{"target_object": "people", "target_record_id": pid}],
+                **({"company": [{"target_object": "companies", "target_record_id": done["company_id"]}]}
+                   if done["company_id"] else {}),
+                "campaign_name": campaign_name or str(campaign_id),
+                "smartlead_campaign_id": str(campaign_id),
+                **({"smartlead_lead_id": str(smartlead_lead_id)} if smartlead_lead_id else {}),
+                "provider": "smartlead", "enrolled_date": today, "outcome": "Active",
+                "channel": "Email"})
+            done["enrollment"] = Attio.record_id(created["data"]) if created else None
+            done["enrollment_created"] = bool(created)
+    x = rec.get("x_name") or rec.get("x_email")
+    line = f"Referred by {x} ({rec.get('x_email')}), scope: {rec.get('scope') or 'not stated'}"
+    notes = []
+    if pid:
+        notes.append((pid, f"Referred by {x}",
+                      f"{line}. Source: referral (found_via). Queued in "
+                      f"{campaign_name or campaign_id} on {today}."))
+    if rec.get("person_id"):
+        notes.append((rec["person_id"], f"Referred {full or y_email}",
+                      f"{line}: {full or y_email} ({y_email}), queued in "
+                      f"{campaign_name or campaign_id} on {today}."))
+    for parent, title_, content in notes:
+        if parent in done["notes"]:
+            continue
+        if attio.dry_run:
+            attio.writes_skipped += 1
+            continue
+        attio._request("POST", "/notes", {"data": {
+            "parent_object": "people", "parent_record_id": parent, "title": title_,
+            "format": "plaintext", "content": content}})
+        done["notes"].append(parent)
+    return done
+
+
 def attio_writes(attio, rec: dict, *, today: str) -> dict:
     """Prod only, on Approve, behind REFERRAL_ATTIO_WRITES=on. Attio selects
     are create-only (tools/ingest/CLAUDE.md), and there is no "left the
@@ -454,6 +686,14 @@ def cmd_backfill(args) -> int:
     return 0
 
 
+def cmd_refresh_cards(args) -> int:
+    """PENDING referral cards with no title: the lookup again (LinkedIn,
+    then Exa), in the reply-agent Lambda. Dry unless --apply (a dry run
+    still pays the lookups, ~$0.03 each); idempotent."""
+    args.kind = "refresh_cards"
+    return cmd_rebuild_cards(args)
+
+
 def cmd_rebuild_cards(args) -> int:
     """Old single-message PENDING referral cards -> the compact layout, in
     place (a 2-line parent + the email card in its thread). Runs inside the
@@ -465,15 +705,17 @@ def cmd_rebuild_cards(args) -> int:
     with tempfile.TemporaryDirectory() as tmp:
         payload, out = os.path.join(tmp, "in.json"), os.path.join(tmp, "out.json")
         with open(payload, "w") as f:
-            json.dump({"kind": "rebuild_cards", "apply": bool(args.apply)}, f)
+            json.dump({"kind": getattr(args, "kind", "rebuild_cards"), "apply": bool(args.apply)}, f)
         subprocess.run(["aws", "lambda", "invoke", "--function-name", function,
                         "--cli-binary-format", "raw-in-base64-out", "--payload", f"file://{payload}",
                         out], check=True, stdout=subprocess.DEVNULL)
         result = json.load(open(out))
     for card in (result or {}).get("cards") or []:
-        print(f"{card.get('y_email')}: {card.get('action')} (status {card.get('status')}, "
-              f"ts {card.get('ts')}" + (f", thread card {card['detail_ts']}" if card.get("detail_ts") else "")
-              + ")")
+        found = (f", title {card.get('title')!r} via {card.get('source')} -> {card.get('level')}"
+                 if "title" in card else "")
+        print(f"{card.get('y_email')}: {card.get('action')} (status {card.get('status')}"
+              + (f", ts {card.get('ts')}" if card.get("ts") else "")
+              + (f", thread card {card['detail_ts']}" if card.get("detail_ts") else "") + found + ")")
     if not (result or {}).get("ok"):
         print(f"failed: {result}")
         return 1
@@ -577,32 +819,116 @@ def selftest() -> list[str]:
             return {}
 
     rec = {"y_email": "AlexandraH@PMCPropertyGroup.com", "y_name": "Alexandra Haughey",
-           "first_name": "Alexandra", "last_name": "Haughey", "title": "Leasing Manager",
-           "level": "L2", "company_id": "co-pmc", "person_id": "p-sharee",
+           "first_name": "Alexandra", "last_name": "Haughey", "title": "Leasing Agent",
+           "level": "L1", "company_id": "co-pmc", "person_id": "p-sharee",
            "x_name": "Sharee Covington", "x_email": "shareec@pmcpropertygroup.com",
-           "company": "PMC Property Group", "original_left": True, "scope": "leasing items",
-           "campaign_name": "referral/Leasing/L2",
+           "company": "PMC Property Group Apartments", "original_left": True, "scope": "leasing items",
+           "campaign_name": "referral/Leasing/L1",
            "original_campaign": "sales/Leasing/L1/Agent/11-250/intro"}
-    fake = FakeAttio()
-    done = attio_writes(fake, rec, today="2026-10-08")
-    created = fake.created[0][1] if fake.created else {}
-    check("Attio: Y created with existing attributes only (name parts, email, title, company, L2)",
-          done["y_created"] and set(created) == {"email_addresses", "name", "job_title",
-                                                  "target_level", "company"}
-          and created["email_addresses"] == ["alexandrah@pmcpropertygroup.com"]
-          and created["target_level"] == "L2")
-    check("Attio: two notes (on Y and on X), no merges, so no select is ever written",
-          [r[1] for r in fake.requests] == ["/notes", "/notes"] and fake.merged == []
-          and fake.requests[1][2]["data"]["parent_record_id"] == "p-sharee"
-          and "left PMC Property Group" in fake.requests[1][2]["data"]["content"])
-    known = FakeAttio(existing={"id": {"record_id": "y-old"}})
-    done2 = attio_writes(known, rec, today="2026-10-08")
-    check("Attio: an existing person is never re-created, still gets the note",
-          known.created == [] and done2["y_person"] == "y-old" and len(known.requests) == 2)
-    dry = FakeAttio()
-    dry.dry_run = True
-    attio_writes(dry, rec, today="2026-10-08")
-    check("Attio: dry run posts no notes", dry.requests == [] and dry.writes_skipped == 2)
+
+    class BankAttio:
+        """Just enough Attio for resolve.Resolver + write.Writer + notes."""
+
+        def __init__(self, people=None, enrollments=None, dry_run=False):
+            self.people, self.enrollments, self.dry_run = dict(people or {}), list(enrollments or []), dry_run
+            self.companies = {"co-pmc": {"id": {"record_id": "co-pmc"}, "values": {
+                "name": [{"value": "PMC Property Group Apartments"}],
+                "domains": [{"domain": "pmcpropertygroup.com"}]}}}
+            self.created, self.merged, self.appended, self.requests = [], [], [], []
+            self.writes_skipped = 0
+
+        def resolve_by(self, obj, attribute, value):
+            return self.people.get(str(value).lower()) if obj == "people" else None
+
+        def by_ids(self, obj, ids):
+            return {i: self.companies[i] for i in ids if i in self.companies}
+
+        def query(self, obj, filter=None, limit=500):
+            return []
+
+        def create(self, obj, values):
+            if self.dry_run:
+                self.writes_skipped += 1
+                return None
+            self.created.append((obj, values))
+            return {"data": {"id": {"record_id": f"{obj}-new"}, "values": {}}}
+
+        def merge(self, obj, record_id, values):
+            self.merged.append((obj, record_id, values))
+
+        def append_multiselect(self, obj, record_id, values):
+            self.appended.append((obj, record_id, values))
+
+        def referencing(self, obj, attribute, ids, target_object="people"):
+            return [e for e in self.enrollments if e["person"] in ids]
+
+        def _request(self, method, path, body=None):
+            self.requests.append((method, path, body))
+            return {"data": {}}
+
+    bank = BankAttio()
+    done = bank_referral(bank, rec, campaign_id="4104577", campaign_name="referral/Leasing/L1",
+                         smartlead_lead_id="4715000001", today="2026-10-08")
+    people = [v for o, v in bank.created if o == "people"]
+    enrol = [v for o, v in bank.created if o == "campaign_enrollments"]
+    person = people[0] if people else {}
+    check("bank: Y created through write.Writer: name parts, email, title, seniority, level, "
+          "X's company, found_via referral",
+          done["y_created"] and person.get("email_addresses") == ["alexandrah@pmcpropertygroup.com"]
+          and person.get("name", [{}])[0].get("full_name") == "Alexandra Haughey"
+          and person.get("job_title") == "Leasing Agent" and person.get("seniority") == "IC"
+          and person.get("target_level") == "L1" and person.get("found_via") == "referral"
+          and person.get("company") == [{"target_object": "companies", "target_record_id": "co-pmc"}])
+    check("bank: the enrollment like dispatch: smartlead, campaign id, lead id, Active, Email",
+          len(enrol) == 1 and enrol[0]["provider"] == "smartlead"
+          and enrol[0]["smartlead_campaign_id"] == "4104577"
+          and enrol[0]["smartlead_lead_id"] == "4715000001" and enrol[0]["outcome"] == "Active"
+          and enrol[0]["channel"] == "Email" and enrol[0]["campaign_name"] == "referral/Leasing/L1"
+          and enrol[0]["person"][0]["target_record_id"] == "people-new"
+          and enrol[0]["company"][0]["target_record_id"] == "co-pmc")
+    check("bank: a note on Y and on X: 'Referred by Sharee Covington (shareec@...), scope: leasing items'",
+          [r[2]["data"]["parent_record_id"] for r in bank.requests] == ["people-new", "p-sharee"]
+          and all("Referred by Sharee Covington (shareec@pmcpropertygroup.com), scope: leasing items"
+                  in r[2]["data"]["content"] for r in bank.requests))
+    known = BankAttio(people={"alexandrah@pmcpropertygroup.com": {
+        "id": {"record_id": "y-old"}, "values": {"email_addresses": [{"email_address": "x"}]}}},
+        enrollments=[{"person": "y-old", "id": {"record_id": "enr-old"},
+                      "values": {"smartlead_campaign_id": [{"value": "4104577"}]}}])
+    done2 = bank_referral(known, rec, campaign_id="4104577", campaign_name="referral/Leasing/L1",
+                          smartlead_lead_id="1", today="2026-10-08", previous={"notes": ["y-old", "p-sharee"]})
+    check("bank is idempotent: resolved by email, no second person, no second enrollment, no repeat notes",
+          not done2["y_created"] and done2["y_person"] == "y-old" and done2["enrollment"] == "enr-old"
+          and not [o for o, _ in known.created] and known.requests == [])
+    class NameAttio(BankAttio):
+        """Alexandra is banked by the finder (no email): one person by name at PMC."""
+
+        def query(self, obj, filter=None, limit=500):
+            if obj == "people":
+                return [{"id": {"record_id": "y-banked"}, "values": {
+                    "name": [{"full_name": "Alexandra Haughey", "first_name": "Alexandra",
+                              "last_name": "Haughey"}],
+                    "company": [{"target_object": "companies", "target_record_id": "co-pmc"}]}}]
+            return []
+
+        def _request(self, method, path, body=None):
+            if method == "GET" and "/companies/records/co-pmc" in path:
+                return {"data": self.companies["co-pmc"]}
+            return super()._request(method, path, body)
+
+    named = NameAttio()
+    done3 = bank_referral(named, rec, campaign_id="4104577", campaign_name="referral/Leasing/L1",
+                          smartlead_lead_id="1", today="2026-10-08")
+    merged_y = [v for o, rid, v in named.merged if o == "people" and rid == "y-banked"]
+    check("bank: a finder-banked same-name person at X's company (no email) is Y: email added, "
+          "no second person, enrollment on that record",
+          done3.get("adopted_by_name") == "y-banked" and done3["y_person"] == "y-banked"
+          and not [o for o, _ in named.created if o == "people"]
+          and any(v.get("email_addresses") == ["alexandrah@pmcpropertygroup.com"] for v in merged_y)
+          and any(o == "campaign_enrollments" for o, _ in named.created))
+    dry = BankAttio(dry_run=True)
+    bank_referral(dry, rec, campaign_id="4104577", campaign_name="referral/Leasing/L1",
+                  smartlead_lead_id="1", today="2026-10-08")
+    check("bank dry run: nothing created, no notes", dry.created == [] and dry.requests == [])
     print(f"\n{len(failures)} failing check(s)" if failures else "\nall referrals checks passed")
     return failures
 
@@ -620,6 +946,9 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--to", default="lukaeric@naironapp.com")
     f.add_argument("--n", type=int, default=1)
     f.add_argument("--apply", action="store_true")
+    rf = sub.add_parser("refresh-cards", help="pending cards with no title: the lookup again")
+    rf.add_argument("--env", choices=("dev", "prod"), required=True)
+    rf.add_argument("--apply", action="store_true")
     rc = sub.add_parser("rebuild-cards", help="old pending referral cards -> the compact layout")
     rc.add_argument("--env", choices=("dev", "prod"), required=True)
     rc.add_argument("--apply", action="store_true")
@@ -642,6 +971,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_backfill(args)
     if args.cmd == "rebuild-cards":
         return cmd_rebuild_cards(args)
+    if args.cmd == "refresh-cards":
+        return cmd_refresh_cards(args)
     parser.print_help()
     return 1
 

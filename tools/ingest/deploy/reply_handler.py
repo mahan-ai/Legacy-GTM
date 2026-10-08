@@ -9,6 +9,7 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "referral", "event": {...}}       from `referrals backfill --apply`
     {"kind": "category", "event": {...}}       from `reply_agent backfill-categories --apply`
     {"kind": "rebuild_cards", "apply": bool}   from `referrals rebuild-cards`
+    {"kind": "refresh_cards", "apply": bool}   from `referrals refresh-cards`
 
 Both arrive as async invokes. Deploy it with retries off (deploy-dev.sh sets
 MaximumRetryAttempts 0): a reply that sends email is handled at most once,
@@ -81,6 +82,9 @@ def handler(event: dict, context) -> dict:
     if kind == "referral":
         # `referrals backfill --apply`: the referral flow alone for a past reply.
         return agent.handle_referral(event.get("event") or {})
+    if kind == "refresh_cards":
+        # `referrals refresh-cards [--apply]`: the title lookup again for pending cards.
+        return agent.refresh_cards(apply=bool(event.get("apply")))
     if kind == "rebuild_cards":
         # `referrals rebuild-cards [--apply]`: old pending referral cards -> compact.
         return agent.rebuild_cards(apply=bool(event.get("apply")))

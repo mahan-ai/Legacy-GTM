@@ -2866,6 +2866,58 @@ second card for the same Y is never posted. `referrals backfill` now
 defaults to PMC (Sharee) only: TAM and Stellar came from podcast and
 content campaigns.
 
+**Referral title lookup, banking and safety net (Luka 2026-10-08, "go ahead").**
+- Lookup on detection: the dev fixture title (dev only), then Attio (free,
+  read-only: Y by email, else the one same-name person at X's company, the
+  rule banking uses; its `job_title` and `target_level`), then the people
+  finder's LinkedIn source (`tools/finder`'s `ApifyClient` +
+  `harvestapi~linkedin-company-employees` with X's company page from Attio
+  and `searchQuery` = Y's name, Short profiles, at most 5; the title is taken
+  only when the name matches and the position is at that company, via
+  `finder.pulls._choose_position`, else `referrals.company_matches` (word
+  sets without Inc/LLC/Apartments, one inside the other: "PMC Property
+  Group, Inc" ~ "PMC Property Group Apartments"; positions often carry no
+  page URL); a miss logs each rejected candidate's name/title/company and
+  why; `finder.budget.Budget`, $0.05 cap), then
+  one Exa search, then the level buttons. Cost logged per lookup
+  (`kind=title_lookup`). The deploy zips ship `finder/` (apify, budget,
+  models, pulls, config.json) beside `ingest`; the agent needs `APIFY_TOKEN`.
+  Real case, 2026-10-08: Alexandra Haughey → "Leasing Agent" at PMC Property
+  Group, Inc → L1; Shareve Davis → not on LinkedIn (no match with or without
+  the company page) → buttons stay.
+- `python3 -m tools.ingest.referrals refresh-cards --env prod|dev [--apply]`
+  re-runs the lookup for PENDING cards with no level and, when a level is
+  found, updates the record and both card messages in place (Approve & queue
+  replaces the level buttons). Dry unless `--apply`, but a dry run still pays
+  the lookups (~$0.01-0.03 each). Idempotent.
+- Bank on Approve (`REFERRAL_ATTIO_WRITES`, prod default on): Y goes into
+  Attio through the pipeline's own banking code (`resolve.Resolver`, by email
+  first, then `write.Writer.write_row`) linked to X's company, with title,
+  seniority, role and level from `enrich`, `found_via = referral` (a text
+  field, nothing minted); Y's campaign_enrollment like dispatch writes one
+  (provider smartlead, `smartlead_campaign_id`, `smartlead_lead_id`,
+  Active, Email); a note on Y and on X ("Referred by X (x email), scope: …").
+  Idempotent: Y resolved by email, the enrollment looked up first, notes
+  already posted skipped. When Y is not in Attio by email but the finder
+  already banked a same-name person at X's company, the pipeline's own
+  name + company rule for name-identity rows decides: exactly one such
+  person with no conflicting LinkedIn is Y (`adopted_by_name`), and Y's
+  email is added to that record (Alexandra Haughey is one, record
+  dbfc4eb5…); two or more stay the review case, nothing merged.
+- X's company: the event's company id, else X's Attio person by X's email ->
+  their company, else the company whose domain is X's (then Y's) email
+  domain (read-only). Its id and LinkedIn page are stored on the referral
+  record (`company_id`, `company_linkedin`) for the lookup and for banking.
+  Backfilled referrals carry no Attio ids; this is how they find PMC.
+- Safety net in ingest: a reply from a person Attio does not know, in one of
+  the `REFERRAL_CAMPAIGNS_JSON` campaigns (the ingest Lambda now carries that
+  env too, `events.REFERRAL_CAMPAIGN_IDS`), is handed to the reply agent with
+  Smartlead's ids only, no Attio write. Precedence for any unmatched reply:
+  (1) referral campaign → the agent; (2) empty or an auto-reply → a quiet
+  `events:unknown_person` (addresses still printed to the Lambda log);
+  (3) anything else → the "Reply not matched in Attio" alert
+  (`events:unmatched_reply`, commit 9668633).
+
 **Slack Block Kit (prod PMC card, 2026-10-08).** The first prod referral
 card failed `invalid_blocks`: Exa found no title, so the card had four
 "Queue as Ln" buttons sharing one `action_id`, which Slack refuses. Level

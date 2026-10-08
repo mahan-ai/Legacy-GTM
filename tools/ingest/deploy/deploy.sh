@@ -37,7 +37,9 @@
 # Referral follow-up rides the same agent and is off until .env carries
 # REFERRAL_CAMPAIGNS_JSON (the four referral/Leasing/L1..L4 ids, from
 # `referrals campaigns --env prod --apply` with REFERRAL_PROD_GO=1);
-# REFERRAL_ATTIO_WRITES=on in .env lets Approve create Y + notes in Attio.
+# REFERRAL_ATTIO_WRITES (default on, Luka 2026-10-08): Approve banks Y in
+# Attio (pipeline write path), Y's enrollment and the notes. APIFY_TOKEN
+# (from .env) powers the referral title lookup; never printed.
 # Must be a switch in this script, not a hand edit: the whole-environment
 # REPLACE below would silently undo a hand-removed REPLY_AGENT_FUNCTION.
 set -euo pipefail
@@ -123,6 +125,10 @@ BUILD=$(mktemp -d)
 # imports don't depend on where the tool lives in the repo.
 cp -R tools/ingest "$BUILD/ingest"
 cp tools/ingest/deploy/lambda_handler.py tools/ingest/deploy/reply_handler.py "$BUILD/"
+# The people finder's Apify client + LinkedIn source (the referral title
+# lookup), as a top-level `finder` package beside `ingest`: code + config only.
+mkdir -p "$BUILD/finder" && cp tools/finder/__init__.py tools/finder/apify.py tools/finder/budget.py \
+  tools/finder/models.py tools/finder/pulls.py tools/finder/config.json "$BUILD/finder/"
 # Fast reply's static context pack, read by reply_agent.context_dir().
 mkdir -p "$BUILD/reply_context" && cp -R context/reply-agent/. "$BUILD/reply_context/"
 # runs/ (committed run reports) and fleet_credentials.csv (mailbox
@@ -166,13 +172,14 @@ SLACK_ALERTS_CHANNEL="${SLACK_ALERTS_CHANNEL:-}" \
 TYPESAFE_API_KEY="${TYPESAFE_API_KEY:-}" \
 SENDING_PROVIDER="${SENDING_PROVIDER:-instantly}" \
 REPLY_AGENT_FUNCTION="$([ "$FAST_REPLY" = on ] && echo "$REPLY_FUNCTION" || true)" \
+REFERRAL_CAMPAIGNS_JSON="${REFERRAL_CAMPAIGNS_JSON:-}" \
 python3 -c '
 import json, os, sys
 keys = ["INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", "OPENROUTER_API_KEY",
         "OPENROUTER_MODEL", "INSTANTLY_API_KEY", "WEBHOOK_SECRET",
         "SMARTLEAD_API_KEY", "SMARTLEAD_WEBHOOK_SECRET", "SLACK_WEBHOOK_URL",
         "SLACK_BOT_TOKEN", "SLACK_ALERTS_CHANNEL", "TYPESAFE_API_KEY", "SENDING_PROVIDER",
-        "REPLY_AGENT_FUNCTION"]
+        "REPLY_AGENT_FUNCTION", "REFERRAL_CAMPAIGNS_JSON"]
 out = {k: os.environ.get(k, "") for k in keys}
 json.dump({"Variables": out}, sys.stdout)
 ' > "$ENVFILE"
@@ -220,7 +227,8 @@ if [ "$FAST_REPLY" = on ]; then
   REPLY_SHEET_TAB="$REPLY_SHEET_TAB" \
   REFERRAL_CAMPAIGNS_JSON="${REFERRAL_CAMPAIGNS_JSON:-}" \
   REFERRAL_FIELD_FORMAT="html" \
-  REFERRAL_ATTIO_WRITES="${REFERRAL_ATTIO_WRITES:-off}" \
+  REFERRAL_ATTIO_WRITES="${REFERRAL_ATTIO_WRITES:-on}" \
+  APIFY_TOKEN="${APIFY_TOKEN:-}" \
   REFERRAL_LANES="${REFERRAL_LANES:-sales}" \
   EXA_API_KEY="${EXA_API_KEY:-}" \
   REPLY_AUTOBOOK="${REPLY_AUTOBOOK:-off}" \
@@ -234,7 +242,7 @@ keys = ["INGEST_BUCKET", "ATTIO_API_KEY", "SMARTLEAD_API_KEY", "OPENROUTER_API_K
         "REPLY_SEND_DELAY_SECONDS", "REPLY_MAX_AUTO_SENDS", "REPLY_AGENT_MODEL",
         "REPLY_SHEET_ID", "REPLY_SHEET_TAB", "REFERRAL_CAMPAIGNS_JSON", "REFERRAL_FIELD_FORMAT",
         "REFERRAL_ATTIO_WRITES", "REFERRAL_LANES", "EXA_API_KEY", "REPLY_AUTOBOOK",
-        "SMARTLEAD_CATEGORY_WRITES"]
+        "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN"]
 env = {k: os.environ.get(k, "") for k in keys}
 try:
     client = json.load(open(os.environ["GSHEETS_CLIENT_FILE"]))

@@ -121,6 +121,9 @@ aws iam put-role-policy --role-name "$ROLE" --policy-name gtm-dev-inline \
 BUILD="$WORK/build"; mkdir -p "$BUILD/reply_context"
 cp -R tools/ingest "$BUILD/ingest"
 cp tools/ingest/deploy/lambda_handler.py tools/ingest/deploy/reply_handler.py "$BUILD/"
+# The people finder's Apify client + LinkedIn source (the referral title lookup).
+mkdir -p "$BUILD/finder" && cp tools/finder/__init__.py tools/finder/apify.py tools/finder/budget.py \
+  tools/finder/models.py tools/finder/pulls.py tools/finder/config.json "$BUILD/finder/"
 cp -R context/reply-agent/. "$BUILD/reply_context/"
 # runs/ is 40+ MB of reports and fleet_credentials.csv holds mailbox
 # passwords: neither belongs in a dev Lambda.
@@ -160,6 +163,7 @@ REFERRAL_CAMPAIGNS_JSON="$DEV_REFERRAL_CAMPAIGNS" \
 REFERRAL_FIELD_FORMAT="html" \
 REFERRAL_LANES="sales" \
 EXA_API_KEY="${EXA_API_KEY:-}" \
+APIFY_TOKEN="${APIFY_TOKEN:-}" \
 REPLY_AUTOBOOK="on" \
 SMARTLEAD_CATEGORY_WRITES="on" \
 GSHEETS_CLIENT_FILE="$GSHEETS_CLIENT_FILE" \
@@ -172,7 +176,8 @@ keys = ["INGEST_BUCKET", "APP_PASSWORD", "OPENROUTER_API_KEY", "OPENROUTER_MODEL
         "REPLY_STATE_PREFIX", "WEBHOOK_SEEN_PREFIX", "DEV_FIXTURES", "REPLY_AUTOSEND",
         "REPLY_SEND_DELAY_SECONDS", "REPLY_MAX_AUTO_SENDS", "REPLY_AGENT_MODEL", "REPLY_ASSETS_JSON",
         "REPLY_SHEET_ID", "REPLY_SHEET_TAB", "REFERRAL_CAMPAIGNS_JSON", "REFERRAL_FIELD_FORMAT",
-        "REFERRAL_LANES", "EXA_API_KEY", "REPLY_AUTOBOOK", "SMARTLEAD_CATEGORY_WRITES"]
+        "REFERRAL_LANES", "EXA_API_KEY", "REPLY_AUTOBOOK", "SMARTLEAD_CATEGORY_WRITES",
+        "APIFY_TOKEN"]
 env = {k: os.environ.get(k, "") for k in keys}
 try:
     client = json.load(open(os.environ["GSHEETS_CLIENT_FILE"]))

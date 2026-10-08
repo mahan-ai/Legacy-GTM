@@ -166,6 +166,13 @@ def _reply_handoff(event: dict) -> bool:
 
 if REPLY_AGENT_FUNCTION:
     events_mod.REPLY_HANDOFF = _reply_handoff
+# A reply from a person Attio does not know, in a referral campaign, is still
+# handed off (events.REFERRAL_CAMPAIGN_IDS): ids from the same JSON the agent reads.
+try:
+    events_mod.REFERRAL_CAMPAIGN_IDS = frozenset(
+        str(v) for v in (json.loads(os.environ.get("REFERRAL_CAMPAIGNS_JSON") or "{}") or {}).values() if v)
+except ValueError:
+    events_mod.REFERRAL_CAMPAIGN_IDS = frozenset()
 
 # Dev fixture overlay (2026-10-08): DEV_FIXTURES=1 is set only on the -dev
 # Lambdas (deploy/deploy-dev.sh). The webhook route then resolves people

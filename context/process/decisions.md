@@ -594,3 +594,8 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
   - **Empty replies** (Naresha Wallace: blank Outlook body 7 s after our send) are now treated as auto-replies, with no alert.
   - **PMC referral card (fixed 14:02 UTC):** it first failed with Slack `invalid_blocks`; the four level buttons shared one action_id. Fixed, every block is now validated, and a plain-card fallback exists. The two cards (Alexandra Haughey for leasing, Shareve Davis for everything else) are posted in #alerts.
   - **Greg Paielli:** a draft-only replay posted his podcast reply in #alerts for Luka's Send (`reply_agent replay --draft-only`).
+- **Referred people get real research and an Attio record (Luka "go ahead", 2026-10-08):** the PMC cards showed "title unknown" because a referral got a single Exa search, and referred people weren't saved in Attio, so their replies would have been dropped as unknown_person.
+  - **Lookup:** the people-finder's LinkedIn lookup for that one named person (fallback: Exa, then level buttons).
+  - **On Approve:** Y is saved in Attio through the batch save code, linked to X's company with a "referred by" note, plus a campaign enrollment. REFERRAL_ATTIO_WRITES is on in prod.
+  - **Safety net:** a reply in a referral campaign from an unknown person still goes to the reply agent.
+  - **Hold:** Luka holds Approve on Alexandra Haughey until this ships.

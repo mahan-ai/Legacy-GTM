@@ -1209,6 +1209,12 @@ def _is_engagement(event: str, payload: dict, interest: str | None = None,
 # DM, so a failed hand-off never loses the alert.
 REPLY_HANDOFF = None
 
+# The referral campaigns' ids (REFERRAL_CAMPAIGNS_JSON, installed by the
+# Lambda). A reply from a person Attio does not know, in one of these, is
+# still handed to the reply agent (Luka, 2026-10-08: a referral reply is
+# never dropped); nothing is written to Attio for it.
+REFERRAL_CAMPAIGN_IDS: frozenset = frozenset()
+
 
 def _is_category_update(payload: dict) -> bool:
     """A Smartlead LEAD_CATEGORY_UPDATED delivery (the raw name, not ours)."""
@@ -1419,6 +1425,32 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
                 break
     if person is None:
         campaign_name = _dig(payload, "campaign_name", "campaign.name")
+        # Precedence for a reply nobody in Attio holds (2026-10-08): (1) a
+        # referral campaign -> the reply agent; (2) empty or an auto-reply ->
+        # a quiet unknown_person; (3) anything else -> the unmatched alert.
+        reply_class = classify_reply(payload) if event == "reply_received" else None
+        if (event == "reply_received" and REPLY_HANDOFF is not None
+                and str(campaign_id or "") in REFERRAL_CAMPAIGN_IDS):
+            # A referral's reply (Y is not in Attio until Approve banks them,
+            # or ever, for an older card): handed to the agent with
+            # Smartlead's ids only, no Attio write of any kind.
+            handed = hand_off_reply(reply_handoff_event(
+                sink, payload, person={"id": {"record_id": None}, "values": {}}, enrollment=None,
+                company_id=None, email=email, campaign_id=campaign_id, event_id=event_id,
+                interest=interest, reply_class=reply_class))
+            if handed:
+                stage.stop(rid, "events:unknown_person",
+                           detail=f"{email}; referral campaign {campaign_id}, handed to the reply agent")
+                return {"ok": True, "unknown_person": email, "event": event,
+                        "referral_campaign": True, "reply_handoff": True, "reply_class": reply_class}
+        if event == "reply_received" and (_empty_reply(payload)
+                                          or _is_auto_reply(payload, interest, reply_class)):
+            # Nothing a person wrote (an empty body, an out-of-office, a
+            # bounce): no alert; the addresses still reach the Lambda log.
+            print(f"events: unmatched {'empty reply' if _empty_reply(payload) else 'auto-reply'} "
+                  f"(tried {tried}, campaign {campaign_name or campaign_id}), quiet")
+            stage.stop(rid, "events:unknown_person", detail=str(email))
+            return {"ok": True, "unknown_person": email, "event": event, "reply_class": reply_class}
         if event == "reply_received" and not str(campaign_name or "").startswith(DEV_CAMPAIGN_PREFIX):
             # A human wrote to us and nobody in Attio holds any address the
             # event carries. Lost silently, nothing else would ever show it.
@@ -3059,6 +3091,53 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                not _empty_reply({"reply_message": {"html": "<div><br></div>",
                                                    "attachments": [{"name": "plan.pdf"}]}})
                and not _empty_reply({"reply_message": {"html": "<p>Yes</p>"}}), failures)
+
+        # A referral's reply: Y is not in Attio, the campaign is a referral one.
+        global REFERRAL_CAMPAIGN_IDS
+        prior_ref = REFERRAL_CAMPAIGN_IDS
+        REFERRAL_CAMPAIGN_IDS = frozenset({"4104577"})
+        before_ref = (len(handed), len(h_fake.merged), len(h_fake.requests), len(h_dms))
+        r_ref = handle("smartlead", {"event_type": "EMAIL_REPLY", "to_email": "alexandrah@pmc.com",
+                                     "campaign_id": 4104577, "sl_email_lead_id": 99,
+                                     "reply_message": {"html": "<p>Sure, send it.</p>",
+                                                       "message_id": "<ref@x>"}},
+                       h_fake, ledger=h_led, event_id="h-ref")
+        ev_ref = handed[before_ref[0]:]
+        after_ref = (len(h_fake.merged), len(h_fake.requests), len(h_dms))
+        r_ref_other = handle("smartlead", {"event_type": "EMAIL_REPLY", "to_email": "nobody2@x.com",
+                                           "campaign_id": 4091659, "reply_message": {"html": "<p>Hi</p>"}},
+                             h_fake, ledger=h_led, event_id="h-ref-other")
+        REFERRAL_CAMPAIGN_IDS = prior_ref
+        _check("unknown person in a referral campaign: handed to the agent (never dropped, no "
+               "unmatched alert)",
+               r_ref.get("unknown_person") == "alexandrah@pmc.com" and r_ref.get("reply_handoff") is True
+               and r_ref.get("ok") is True
+               and len(ev_ref) == 1 and ev_ref[0].get("lead_email") == "alexandrah@pmc.com"
+               and ev_ref[0].get("campaign_id") == "4104577" and ev_ref[0].get("person_id") is None
+               and (ev_ref[0].get("smartlead") or {}).get("lead_id") == "99", failures)
+        _check("...with no Attio write of any kind; any other campaign is the unmatched-reply path",
+               after_ref == before_ref[1:] and "reply_handoff" not in r_ref_other
+               and r_ref_other.get("ok") is False, failures)
+
+        # (2) an unmatched empty reply or auto-reply: quiet, never the alert
+        dms_before_q = len(h_dms)
+        h_answers["Out of office until Monday, back on the 12th."] = jev_answer("out_of_office", 0.95)
+        r_q_ooo = handle("smartlead", {"event_type": "EMAIL_REPLY", "to_email": "ghost1@nowhere.com",
+                                       "campaign_id": 4091659,
+                                       "reply_message": {"html": "<p>Out of office until Monday, back on the 12th.</p>",
+                                                         "message_id": "<q1@x>"}},
+                         h_fake, ledger=h_led, event_id="h-q-ooo")
+        r_q_empty = handle("smartlead", {"event_type": "EMAIL_REPLY", "to_email": "ghost2@nowhere.com",
+                                         "campaign_id": 4091659,
+                                         "reply_message": {"html": '<div dir="ltr"><br></div>',
+                                                           "message_id": "<q2@x>"}},
+                           h_fake, ledger=h_led, event_id="h-q-empty")
+        _check("unmatched out-of-office and empty reply: quiet unknown_person, no alert",
+               r_q_ooo.get("ok") is True and r_q_ooo.get("unknown_person") == "ghost1@nowhere.com"
+               and r_q_empty.get("ok") is True and r_q_empty.get("unknown_person") == "ghost2@nowhere.com"
+               and len(h_dms) == dms_before_q
+               and not any(f.get("id") in ("h-q-ooo", "h-q-empty") and f.get("reason") == "events:unmatched_reply"
+                           for f in h_led.to_dict()[0].get("stopped", [])), failures)
 
         # Our own category write echoes back as LEAD_CATEGORY_UPDATED: quiet.
         cat_before = len(handed)

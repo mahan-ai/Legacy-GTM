@@ -266,6 +266,7 @@ class Config:
     referral_field_format: str = "html"
     referral_attio_writes: bool = False
     exa_key: str = ""
+    apify_token: str = ""
     autobook: bool = False
     # Luka, 2026-10-08: podcast, mentorship and content are personal asks;
     # a referral there is noted on the sheet, never followed up.
@@ -308,6 +309,7 @@ class Config:
             referral_field_format=(env.get("REFERRAL_FIELD_FORMAT") or "html").strip().lower(),
             referral_attio_writes=str(env.get("REFERRAL_ATTIO_WRITES", "off")).strip().lower() == "on",
             exa_key=env.get("EXA_API_KEY", ""),
+            apify_token=env.get("APIFY_TOKEN", ""),
             autobook=str(env.get("REPLY_AUTOBOOK", "off")).strip().lower() == "on",
             referral_lanes=_lanes(env.get("REFERRAL_LANES", "sales")),
             category_writes=str(env.get("SMARTLEAD_CATEGORY_WRITES", "off")).strip().lower() == "on",
@@ -1436,6 +1438,9 @@ class Agent:
         self.crm = crm or (fixture_crm if config.dev_fixtures else attio_crm)
         self.now = now or _now
         self._log = log or (lambda line: print(line, flush=True))
+        self._apify = None          # tools/finder's ApifyClient, built on first use
+        self._attio_factory = None  # test seam: the Attio writer for banking
+        self._attio_read_factory = None  # test seam: read-only Attio for X's company
 
     @classmethod
     def from_env(cls, store, **kwargs) -> "Agent":
@@ -1772,15 +1777,108 @@ class Agent:
                 return False
             raise
 
-    def _title_for(self, name: str, company: str, email: str) -> tuple[str, str]:
-        """(title, source). Dev: the fixture's job title for a test inbox.
-        Else one Exa search, '' when nothing names the person."""
+    def _apify_client(self):
+        if self._apify is None and self.config.apify_token:
+            apify_mod = referrals_mod.finder_modules()[0]
+            self._apify = apify_mod.ApifyClient(self.config.apify_token, poll_s=3)
+        return self._apify
+
+    def _attio_reader(self):
+        """Read-only Attio (never writes); None in dev (no Attio there)."""
+        if self._attio_read_factory:
+            return self._attio_read_factory()
+        if self.config.dev_fixtures:
+            return None
+        from .attio import Attio
+        return Attio(dry_run=True)
+
+    def _x_company(self, company_id: str | None, x_email: str | None,
+                   y_email: str | None = None) -> tuple[str | None, str | None]:
+        """(company record id, its LinkedIn page) for X's company. The event's
+        company id when it has one; else X's Attio person by X's email ->
+        their company; else the company whose domain is X's (then Y's)
+        email domain. (None, None) when nothing matches or in dev. Read-only
+        (backfilled referrals carry no Attio ids, 2026-10-08)."""
+        try:
+            attio = self._attio_reader()
+            if attio is None:
+                return company_id, None
+            from .attio import Attio
+            cid = company_id
+            if not cid and x_email:
+                person = attio.resolve_by("people", "email_addresses", str(x_email).strip().lower())
+                refs = ((person or {}).get("values") or {}).get("company") or []
+                cid = (refs[0] or {}).get("target_record_id") if refs else None
+            record = attio.by_ids("companies", [cid]).get(cid) if cid else None
+            if record is None:
+                for address in (x_email, y_email):
+                    domain = str(address or "").strip().lower().rpartition("@")[2]
+                    if domain:
+                        record = attio.resolve_by("companies", "domains", domain)
+                        if record:
+                            break
+            if record is None:
+                return company_id, None
+            return Attio.record_id(record), Attio.value(record, "linkedin")
+        except Exception as e:
+            self.log(kind="title_lookup", step="company", error=type(e).__name__)
+            return company_id, None
+
+    def _attio_person(self, email: str, name: str, company_id: str | None) -> dict | None:
+        """Y already in Attio (read-only): by Y's email, else the single
+        same-name person at X's company (the pipeline's name + company rule,
+        the one banking uses; the finder saves people without emails)."""
+        attio = self._attio_reader()
+        if attio is None:
+            return None
+        person = attio.resolve_by("people", "email_addresses", str(email or "").strip().lower())
+        if person is None and name and company_id:
+            from .resolve import Resolver
+            company = attio.by_ids("companies", [company_id]).get(company_id)
+            domain = str(email or "").strip().lower().rpartition("@")[2]
+            if company and domain:
+                resolver = Resolver(attio)
+                resolver.remember_company(domain, company)
+                found = resolver.person(name=name, company_domain=domain, name_match=True)
+                if found.matched_by == "name_company" and not found.needs_review:
+                    person = found.record
+        return person
+
+    def _title_for(self, name: str, company: str, email: str,
+                   company_linkedin: str | None = None, company_id: str | None = None
+                   ) -> tuple[str, str, str | None]:
+        """(title, source, level from Attio). Dev: the fixture's job title
+        for a test inbox. Then Attio (free: Y by email, else the one
+        same-name person at X's company), then the people finder's LinkedIn
+        source (one named person at X's company page), then one Exa search;
+        '' when nothing names them."""
         if self.config.dev_fixtures:
             lead = dev_fixtures.lookup(email)
             if lead and lead.get("job_title"):
-                return str(lead["job_title"]), "dev_fixture"
+                return str(lead["job_title"]), "dev_fixture", None
+        try:
+            person = self._attio_person(email, name, company_id)
+        except Exception as e:
+            person = None
+            self.log(kind="title_lookup", source="attio", error=type(e).__name__)
+        if person is not None:
+            from .attio import Attio
+            title = str(Attio.value(person, "job_title") or "").strip()
+            level = Attio.value(person, "target_level")
+            self.log(kind="title_lookup", source="attio", found=bool(title or level), usd=0)
+            if title or level in referrals_mod.LEVELS:
+                return title, "attio", level if level in referrals_mod.LEVELS else None
+        if name and (self.config.apify_token or self._apify is not None):
+            found = referrals_mod.linkedin_title(
+                self._apify_client(), name=name, company_name=company,
+                company_linkedin=company_linkedin)
+            self.log(kind="title_lookup", source="linkedin", status=found["status"],
+                     usd=found["usd"], items=found["items"], found=bool(found["title"]),
+                     rejected=found.get("rejected") or [])
+            if found["title"]:
+                return found["title"], "linkedin", None
         if not (self.config.exa_key and name):
-            return "", "none"
+            return "", "none", None
         try:
             status, data = self.http.call(
                 "POST", EXA_URL, timeout=20, headers={"x-api-key": self.config.exa_key},
@@ -1788,12 +1886,12 @@ class Agent:
                       "contents": {"text": {"maxCharacters": 300}}})
         except Exception as e:
             self.log(kind="exa_failed", error=type(e).__name__)
-            return "", "exa_error"
+            return "", "exa_error", None
         if not 200 <= status < 300 or not isinstance(data, dict):
             self.log(kind="exa_failed", error=f"http {status}")
-            return "", "exa_error"
+            return "", "exa_error", None
         title = referrals_mod.title_from_results(data.get("results") or [], name, company)
-        return title, "exa" if title else "exa_none"
+        return title, ("exa" if title else "exa_none"), None
 
     def _originals(self, ev: dict, email: str) -> tuple[list[dict], str, list[str]]:
         """The email(s) X received in this campaign, oldest first, the
@@ -1876,8 +1974,10 @@ class Agent:
         y_email = str(ref.get("email")).strip()
         y_name = str(ref.get("name") or "").strip() or referrals_mod.name_from_address(y_email)
         parts = y_name.split()
-        title, title_source = self._title_for(y_name, company, y_email)
-        level = referrals_mod.level_for(title)
+        company_id, company_page = self._x_company(ev.get("company_id"), email, y_email)
+        title, title_source, attio_level = self._title_for(y_name, company, y_email, company_page,
+                                                           company_id)
+        level = referrals_mod.level_for(title) or attio_level
         originals, original_campaign, links = self._originals(ev, email)
         names = referrals_mod.campaign_names(self.config.referral_env)
         rec = {"y_email": y_email, "y_name": y_name, "first_name": parts[0] if parts else "",
@@ -1886,7 +1986,8 @@ class Agent:
                "scope": ref.get("scope"), "kind": ref.get("kind"),
                "original_left": bool(out.get("original_left")), "return_date": out.get("return_date"),
                "x_email": email, "x_name": x_name, "company": company,
-               "company_id": ev.get("company_id"), "person_id": ev.get("person_id"),
+               "company_id": company_id, "company_linkedin": company_page,
+               "person_id": ev.get("person_id"),
                "original_campaign": original_campaign, "original_campaign_id": ev.get("campaign_id"),
                "lane": lane_of(original_campaign), "reply_snippet": " ".join(reply_text.split())[:240],
                "status": "pending", "created_at": _iso(self.now())}
@@ -1989,8 +2090,19 @@ class Agent:
         if self.config.referral_attio_writes and not self.config.dev_fixtures:
             try:
                 from .attio import Attio
-                rec["attio"] = referrals_mod.attio_writes(Attio(dry_run=False), rec,
-                                                          today=self.now().date().isoformat())
+                try:
+                    sl_lead = self.smartlead.lead_id(rec["y_email"])
+                except ReplyAgentError:
+                    sl_lead = None
+                writer = self._attio_factory() if self._attio_factory else Attio(dry_run=False)
+                rec["attio"] = referrals_mod.bank_referral(
+                    writer, rec, campaign_id=cid,
+                    campaign_name=names.get(level, ""), smartlead_lead_id=sl_lead,
+                    today=self.now().date().isoformat(), previous=rec.get("attio"))
+                if rec["attio"].get("error"):
+                    notes.append(f"Attio: {rec['attio']['error'][:80]}")
+                if rec["attio"].get("review"):
+                    notes.append("Attio: a same-name person exists, needs review (not merged)")
             except Exception as e:
                 notes.append(f"Attio not updated ({type(e).__name__})")
         rec.update(status="queued", queued_by=user, queued_at=_iso(self.now()), campaign_id=cid,
@@ -2042,6 +2154,60 @@ class Agent:
                  rebuilt=sum(1 for c in cards if c.get("action") == "rebuilt"),
                  pending=sum(1 for c in cards if c.get("action") in ("would rebuild", "rebuilt")))
         return result
+
+    def refresh_cards(self, apply: bool = False) -> dict:
+        """PENDING referral cards whose title was not found: the lookup again
+        (LinkedIn, then Exa). A title that maps to a level updates the record
+        and both card messages in place (Approve & queue instead of the level
+        buttons). Dry unless `apply` (a dry run still pays the lookups);
+        idempotent (a card with a level is skipped)."""
+        names = referrals_mod.campaign_names(self.config.referral_env)
+        cards = []
+        for key in self.store.list(f"{self.config.prefix}referrals/"):
+            rec = self.store.get(key) or {}
+            card = rec.get("card") or {}
+            item = {"y_email": rec.get("y_email"), "status": rec.get("status")}
+            if rec.get("status") != "pending":
+                item["action"] = "skip: not pending"
+            elif rec.get("level"):
+                item["action"] = "skip: level known"
+            elif not card.get("ts"):
+                item["action"] = "skip: no card"
+            else:
+                company_id, page = rec.get("company_id"), rec.get("company_linkedin")
+                if not page:
+                    company_id, page = self._x_company(rec.get("company_id"), rec.get("x_email"),
+                                                       rec.get("y_email"))
+                title, source, attio_level = self._title_for(
+                    rec.get("y_name") or "", rec.get("company") or "", rec.get("y_email") or "",
+                    page, company_id)
+                level = referrals_mod.level_for(title) or attio_level
+                item.update(title=title, source=source, level=level, company_id=company_id,
+                            company_linkedin=page)
+                if apply and (company_id, page) != (rec.get("company_id"), rec.get("company_linkedin")):
+                    # Kept even with no title: Approve banks Y into this company.
+                    rec.update(company_id=company_id, company_linkedin=page)
+                    self.store.put(key, rec)
+                if not level:
+                    item["action"] = "no title found"
+                elif not apply:
+                    item["action"] = "would update"
+                else:
+                    rec.update(title=title, title_source=source, level=level,
+                               campaign_name=names.get(level, ""), refreshed_at=_iso(self.now()))
+                    self.store.put(key, rec)
+                    parent = card.get("parent_ts")
+                    text, blocks = referral_card_blocks(rec, head=not parent)
+                    self.slack.update(card["channel"], card["ts"], text, blocks)
+                    if parent:
+                        ptext, pblocks = referral_parent_blocks(rec)
+                        self.slack.update(card["channel"], parent, ptext, pblocks)
+                    item["action"] = "updated"
+            cards.append(item)
+        self.log(kind="refresh_cards", apply=apply,
+                 updated=sum(1 for c in cards if c.get("action") == "updated"),
+                 looked_up=sum(1 for c in cards if "title" in c))
+        return {"ok": True, "action": "refresh_cards", "apply": apply, "cards": cards}
 
     def _update_card(self, rec: dict, line: str, keep_actions: bool = False) -> None:
         """The card's thread message (buttons gone, the outcome line) and,
@@ -3674,6 +3840,120 @@ def selftest() -> list[str]:
                      card={"channel": "C-TEST", "ts": "1700000000.000010",
                            "parent_ts": "1700000000.000009"}))
         app77 = a77.rebuild_cards(apply=True)
+        # the LinkedIn lookup (people finder's source) and refresh-cards
+        class FakeApify:
+            def __init__(self, items, status="SUCCEEDED"):
+                self.items, self.status, self.calls = items, status, []
+
+            def run_actor(self, actor, payload, timeout_s=None):
+                self.calls.append((actor, payload))
+                return referrals_mod.finder_modules()[2].ApifyRun(
+                    actor=actor, status=self.status, items=self.items, usd=0.0)
+
+        pmc_li = "https://www.linkedin.com/company/pmc-property-group-inc"
+        alexandra_item = {"firstName": "Alexandra", "lastName": "Haughey",
+                          "currentPositions": [{"title": "Leasing Agent",
+                                                "companyName": "PMC Property Group, Inc",
+                                                "companyLinkedinUrl": pmc_li}]}
+        a78, f78, s78 = make(**ref_cfg, dev_fixtures=False)
+        a78._apify = FakeApify([alexandra_item, dict(alexandra_item, firstName="Alex")])
+        class ReadAttio:
+            """Read-only Attio for X's company: people by email, companies by id/domain."""
+
+            def __init__(self, people=None, domains=None, by_name=None):
+                self.people, self.domains, self.calls = people or {}, domains or {}, []
+                self.by_name = by_name or []
+                self.companies = {"co-pmc": {"id": {"record_id": "co-pmc"},
+                                             "values": {"linkedin": [{"value": pmc_li}]}}}
+
+            def resolve_by(self, obj, attribute, value):
+                self.calls.append((obj, attribute, value))
+                if obj == "people":
+                    return self.people.get(value)
+                return self.companies.get(self.domains.get(value, ""))
+
+            def by_ids(self, obj, ids):
+                return {i: self.companies[i] for i in ids if i in self.companies}
+
+            def query(self, obj, filter=None, limit=500):
+                self.calls.append((obj, "query", json.dumps(filter, sort_keys=True)))
+                return list(self.by_name) if obj == "people" else []
+
+        sharee = {"id": {"record_id": "p-sharee"}, "values": {"company": [
+            {"target_object": "companies", "target_record_id": "co-pmc"}]}}
+        read78 = ReadAttio(people={"shareec@pmcpropertygroup.com": sharee})
+        a78._attio_read_factory = lambda: read78
+        s78.put(a78.referral_key("AlexandraH@PMCPropertyGroup.com"),
+                dict(old_pending, card={"channel": "C-TEST", "ts": "1700000000.000020",
+                                        "parent_ts": "1700000000.000019"}))
+        s78.put(a78.referral_key("kim@oldco.com"), dict(old_rec, status="queued"))
+        dry78 = a78.refresh_cards(apply=False)
+        upd_after_dry78 = len(f78.slack("chat.update"))
+        app78 = a78.refresh_cards(apply=True)
+        rec78 = s78.data.get(a78.referral_key("AlexandraH@PMCPropertyGroup.com")) or {}
+        upds78 = {c["body"]["ts"]: c["body"] for c in f78.slack("chat.update")}
+        again78 = a78.refresh_cards(apply=True)
+        lookup_logs78 = [line for line in logs if '"title_lookup"' in line]
+        # Approve with REFERRAL_ATTIO_WRITES=on banks Y (bank_referral recorded)
+        banked = []
+        real_bank = referrals_mod.bank_referral
+        referrals_mod.bank_referral = lambda attio, rec, **kw: banked.append((rec["y_email"], kw)) or {
+            "y_person": "y-1", "notes": ["y-1"]}
+        try:
+            a80, f80, s80 = make(**ref_cfg, dev_fixtures=False, referral_attio_writes=True)
+            a80._attio_factory = lambda: object()
+            s80.put(a80.referral_key("AlexandraH@PMCPropertyGroup.com"), dict(rec78, status="pending"))
+            r80 = a80.handle_action({"action": "ref_approve", "referral": "AlexandraH@PMCPropertyGroup.com",
+                                     "user_name": "luka"})
+            rec80 = s80.data.get(a80.referral_key("AlexandraH@PMCPropertyGroup.com")) or {}
+            r80b = a80.handle_action({"action": "ref_approve", "referral": "AlexandraH@PMCPropertyGroup.com",
+                                      "user_name": "luka"})
+        finally:
+            referrals_mod.bank_referral = real_bank
+        # LinkedIn finds nobody -> Exa -> nothing: level buttons stay
+        a79, f79, s79 = make(**ref_cfg, dev_fixtures=False)
+        a79._apify = FakeApify([])
+        read79 = ReadAttio()                    # no person, no domain match
+        a79._attio_read_factory = lambda: read79
+        s79.put(a79.referral_key("shareved@pmcpropertygroup.com"),
+                dict(old_pending, y_email="ShareveD@PMCPropertyGroup.com", y_name="Shareve Davis",
+                     card={"channel": "C-TEST", "ts": "1700000000.000030",
+                           "parent_ts": "1700000000.000029"}))
+        app79 = a79.refresh_cards(apply=True)
+        # X's company by the email domain when X is not in Attio by email
+        a81, f81, s81 = make(**ref_cfg, dev_fixtures=False)
+        read81 = ReadAttio(domains={"pmcpropertygroup.com": "co-pmc"})
+        a81._attio_read_factory = lambda: read81
+        x81 = a81._x_company(None, "shareec@pmcpropertygroup.com", "alexandrah@pmcpropertygroup.com")
+        # Attio first: Y by email; else the one same-name person at X's company
+        alexandra_attio = {"id": {"record_id": "y-banked"}, "values": {
+            "name": [{"full_name": "Alexandra Haughey"}], "job_title": [{"value": "Leasing Agent"}],
+            "target_level": [{"option": {"title": "L1"}}],
+            "company": [{"target_object": "companies", "target_record_id": "co-pmc"}]}}
+        a82, f82, s82 = make(**ref_cfg, dev_fixtures=False)
+        a82._apify = FakeApify([alexandra_item])
+        read82 = ReadAttio(people={"shareec@pmcpropertygroup.com": sharee,
+                                   "alexandrah@pmcpropertygroup.com": alexandra_attio})
+        a82._attio_read_factory = lambda: read82
+        t82 = a82._title_for("Alexandra Haughey", "PMC Property Group Apartments",
+                             "AlexandraH@PMCPropertyGroup.com", pmc_li, "co-pmc")
+        a83, f83, s83 = make(**ref_cfg, dev_fixtures=False)
+        a83._apify = FakeApify([alexandra_item])
+        read83 = ReadAttio(people={"shareec@pmcpropertygroup.com": sharee}, by_name=[alexandra_attio])
+        a83._attio_read_factory = lambda: read83
+        t83 = a83._title_for("Alexandra Haughey", "PMC Property Group Apartments",
+                             "AlexandraH@PMCPropertyGroup.com", pmc_li, "co-pmc")
+        # LinkedIn: the prod case (position name only, no page URL)
+        prod_item = {"firstName": "Alexandra", "lastName": "Haughey",
+                     "currentPositions": [{"title": "Leasing Agent", "companyName": "PMC Property Group, Inc",
+                                           "companyLinkedinUrl": None}]}
+        li_prod = referrals_mod.linkedin_title(FakeApify([prod_item]), name="Alexandra Haughey",
+                                               company_name="PMC Property Group Apartments",
+                                               company_linkedin=pmc_li)
+        li_reject = referrals_mod.linkedin_title(
+            FakeApify([dict(prod_item, firstName="Alex"),
+                       dict(prod_item, currentPositions=[{"title": "Agent", "companyName": "Other Realty"}])]),
+            name="Alexandra Haughey", company_name="PMC Property Group Apartments", company_linkedin=pmc_li)
         # the parent posts, the thread card cannot: the parent is taken back
         a74, f74, s74 = make(**ref_cfg)
         f74.slack_invalid, f74.slack_fail_hard, f74.slack_invalid_thread = 99, True, True
@@ -4241,6 +4521,69 @@ def selftest() -> list[str]:
     _check("a half-done rebuild finishes with the update only (no second thread reply)",
            f77.slack("chat.postMessage") == [] and len(f77.slack("chat.update")) == 1
            and [c["action"] for c in app77["cards"]] == ["rebuilt"], failures)
+
+    print("title lookup: the people finder's LinkedIn source, then Exa, then level buttons")
+    actor78, payload78 = (a78._apify.calls or [(None, {})])[0]
+    _check("LinkedIn lookup: the finder's actor, X's company page + the name, Short, at most 5",
+           actor78 == "harvestapi~linkedin-company-employees" and payload78.get("companies") == [pmc_li]
+           and payload78.get("searchQuery") == "Alexandra Haughey" and payload78.get("maxItems") == 5,
+           failures)
+    _check("refresh dry: finds 'Leasing Agent' -> L1, updates nothing; queued cards skipped",
+           [c.get("action") for c in dry78["cards"]] == ["would update", "skip: not pending"]
+           and dry78["cards"][0].get("title") == "Leasing Agent" and dry78["cards"][0].get("level") == "L1"
+           and dry78["cards"][0].get("source") == "linkedin" and upd_after_dry78 == 0, failures)
+    _check("refresh apply: record gets title/level/campaign; both messages updated, Approve replaces "
+           "the level buttons",
+           rec78.get("title") == "Leasing Agent" and rec78.get("level") == "L1"
+           and rec78.get("campaign_name") == "dev-referral/L1"
+           and set(upds78) == {"1700000000.000020", "1700000000.000019"}
+           and REF_APPROVE_ACTION_ID in json.dumps(upds78["1700000000.000020"]["blocks"])
+           and f"{REF_LEVEL_ACTION_ID}_L1" not in json.dumps(upds78["1700000000.000020"]["blocks"])
+           and "Leasing Agent" in json.dumps(upds78["1700000000.000019"]["blocks"]), failures)
+    _check("refresh is idempotent (a card with a level is skipped); cost logged per lookup",
+           [c.get("action") for c in again78["cards"]][0] == "skip: level known"
+           and any('"usd"' in line and '"linkedin"' in line for line in lookup_logs78), failures)
+    _check("no Attio ids on the record: X's person by email -> PMC's company -> its page; "
+           "the company id and page are stored for banking",
+           ("people", "email_addresses", "shareec@pmcpropertygroup.com") in read78.calls
+           and rec78.get("company_id") == "co-pmc" and rec78.get("company_linkedin") == pmc_li,
+           failures)
+    shareve_miss = referrals_mod.linkedin_title(FakeApify([]), name="Shareve Davis",
+                                                company_name="PMC Property Group", company_linkedin=pmc_li)
+    _check("LinkedIn returns nobody: 'no match', no title (then Exa)",
+           shareve_miss["status"] == "no match" and shareve_miss["title"] == "", failures)
+    _check("Attio first, by Y's email: 'Leasing Agent' / L1, source attio, no LinkedIn call",
+           t82 == ("Leasing Agent", "attio", "L1") and a82._apify.calls == [], failures)
+    _check("Attio first, the one same-name person at X's company (the finder's record): attio",
+           t83 == ("Leasing Agent", "attio", "L1") and a83._apify.calls == []
+           and any(c[1] == "query" for c in read83.calls), failures)
+    _check("LinkedIn, the prod case: 'PMC Property Group, Inc' (no page URL) matches "
+           "'PMC Property Group Apartments'",
+           li_prod["title"] == "Leasing Agent" and li_prod["status"] == "found"
+           and referrals_mod.company_matches("PMC Property Group, Inc", "PMC Property Group Apartments")
+           and not referrals_mod.company_matches("PMC Realty", "PMC Property Group Apartments"), failures)
+    _check("a miss says why per candidate (name, title, company strings; never a profile URL)",
+           li_reject["status"] == "no match"
+           and [r["why"] for r in li_reject["rejected"]] == ["name differs", "position not at this company"]
+           and li_reject["rejected"][1]["company"] == "Other Realty"
+           and "linkedin" not in json.dumps(li_reject["rejected"]).lower(), failures)
+    _check("X not in Attio by email: the company by X's email domain",
+           x81 == ("co-pmc", pmc_li)
+           and ("companies", "domains", "pmcpropertygroup.com") in read81.calls, failures)
+    _check("no person, no domain match: no page, the lookup says so and falls to Exa",
+           any(c.get("company_linkedin") is None for c in app79["cards"]) and a79._apify.calls == []
+           and len(f79.exa_queries) == 1, failures)
+    _check("LinkedIn finds nobody, Exa neither: 'no title found', the card is left alone",
+           [c.get("action") for c in app79["cards"]] == ["no title found"]
+           and f79.slack("chat.update") == [] and len(f79.exa_queries) == 1, failures)
+
+    _check("Approve (writes on): Y banked once with the campaign, its name and the Smartlead lead id",
+           r80.get("action") == "queued" and len(banked) == 1
+           and banked[0][1].get("campaign_id") == "9001"
+           and banked[0][1].get("campaign_name") == "dev-referral/L1"
+           and banked[0][1].get("smartlead_lead_id") == "4713616226"
+           and rec80.get("attio", {}).get("y_person") == "y-1"
+           and r80b.get("action") == "noop", failures)
 
     print("referral copy (Luka, 2026-10-08): '<Y>, <X full name> suggested I reach out to you'")
     _check("the rewrite prompt asks for the exact opening and forbids the auto-reply",
