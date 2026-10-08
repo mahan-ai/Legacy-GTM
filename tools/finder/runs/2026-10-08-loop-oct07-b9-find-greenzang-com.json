@@ -1,0 +1,224 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-find-greenzang-com",
+ "label": "loop-oct07-b9-find-greenzang-com",
+ "started": "2026-10-08T08:54:34Z",
+ "ended": "2026-10-08T08:55:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.682
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:greenzang.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:greenzang.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:greenzang.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.057
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.813
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:greenzang.com:ACwAABIER4wBv_r7m0MSRrmo9Xne4UXZgo1SvCk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABIER4wBv_r7m0MSRrmo9Xne4UXZgo1SvCk -> https://www.linkedin.com/in/davidwoloff"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:greenzang.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.042,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000318,
+  "total_usd": 0.0423,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0423,
+  "usd_per_person": 0.0106
+ },
+ "timings": {
+  "total_seconds": 53.557,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.682,
+   "linkedin": 22.057,
+   "website": 30.813,
+   "extract": 0.001,
+   "label": 0.004,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-greenzang-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-greenzang-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0423,
+   "by_kind": {
+    "persona_profile": 0.042,
+    "llm_extract": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "greenzang.com",
+    "record_id": "4cba66f3-b501-464e-97f8-3cc3313af697",
+    "identity": {
+     "attio_name": "Greenzang Properties",
+     "site_name": "Greenzang Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/greenzang-properties",
+     "linkedin": "https://www.linkedin.com/company/greenzang-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.greenzang.com/about"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "Head of operations": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of operations": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "greenzang.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

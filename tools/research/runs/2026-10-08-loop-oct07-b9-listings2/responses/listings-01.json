@@ -1,0 +1,26 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+      "domain": "realtyroundup.com",
+      "name": "Realty Roundup, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 40,
+      "feed_url": "https://realtyroundup.api.findigs.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "4003 Ews Woods Blvd",
+        "address_full": "4003 Ews Woods Blvd, Stockton, CA 95206",
+        "days": 62,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-07",
+        "source_url": "https://www.zillow.com/homes/4003-Ews-Woods-Blvd-Stockton,-CA-95206_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address, rent, and description match Realty Roundup's own live feed (realtyroundup.api.findigs.com/listings, listed as 'Spacious Four Bedroom Home in Western Ranch'), which carries DRE#00656926 (Realty Roundup's license). Zillow's current rent ($2,695, after the 9/9/2026 price change) matches the feed's listed rent exactly."
+      },
+      "evidence": "Realty Roundup's own feed (realtyroundup.api.findigs.com/listings), fetched 2026-10-08, lists 4003 Ews Woods Blvd, Stockton, CA 95206 as 'Available Now' at $2,695. Zillow's price history for that address (https://www.zillow.com/homes/4003-Ews-Woods-Blvd-Stockton,-CA-95206_rb/) shows '8/7/2026 Listed for rent $2,750' then '9/9/2026 Price change $2,695', with no removal event since -- today (2026-10-08) minus 8/7/2026 = 62 days, inside the 30-69 window.",
+      "unknowns": "Checked all ~40 addresses on Realty Roundup's own feed. For a handful of the lower-rent units (4999 Curve Wood Way, 769 Carro Dr #2, 4801 23rd St, 8236 Center Pkwy #59, 837 N Pilgrim St #3, 8419 Feickert Ranch Pl) Zillow resolved the address to a for-sale/Zestimate page rather than a rental listing, so no Zillow-sourced days figure could be pulled for them; MLS/Zumper/HotPads fallback was not attempted for those six given the Exa-call budget, and none looked likely to beat the 62-day pick (several neighboring addresses on the feed that did resolve on Zillow were newer). 5674 Hillsdale Blvd was checked and excluded: its Zillow 'Listed for rent' date is 4/21/2026 (169+ days), well past the 70-day cutoff, so it was not picked even though it is still showing live."
+    }
+  ]
+}

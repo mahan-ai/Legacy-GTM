@@ -1,0 +1,324 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-find-mo2properties-com",
+ "label": "loop-oct07-b9-find-mo2properties-com",
+ "started": "2026-10-08T08:52:28Z",
+ "ended": "2026-10-08T08:53:50Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:mo2properties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Mo2 Properties"
+    }
+   ],
+   "seconds": 0.496
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:mo2properties.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:mo2properties.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 16.919
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.341
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:mo2properties.com:sheryl-durment",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:mo2properties.com:brandon-keene",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mo2properties.com:giancarlo-iannotta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mo2properties.com:natalia-garcia",
+     "reason": "label:not_target",
+     "detail": "Office Manager/Accounting Manager"
+    },
+    {
+     "id": "web:mo2properties.com:grant-sapkin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mo2properties.com:connor-shea",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mo2properties.com:gianna-moffatt",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mo2properties.com:sam-motew",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mo2properties.com:ACwAAAEE1QsBmBSpUK_hJVVLwlud1kT6HVl_2Jk",
+     "reason": "label:company_mismatch",
+     "detail": "Mo2 Properties"
+    },
+    {
+     "id": "li:mo2properties.com:ACwAAAEE1QsBmBSpUK_hJVVLwlud1kT6HVl_2Jk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mo2properties.com:ACwAAFKhNCEBVr1Tr59jv1MQ4VyZjuCQhHw0Hf4",
+     "reason": "label:company_mismatch",
+     "detail": "Mo2 Properties"
+    },
+    {
+     "id": "li:mo2properties.com:ACwAAFKhNCEBVr1Tr59jv1MQ4VyZjuCQhHw0Hf4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mo2properties.com:ACwAAARtpXQBwFJ_xltkn05gI-TppvRtnNT0Rp8",
+     "reason": "label:company_mismatch",
+     "detail": "Mo2 Properties"
+    },
+    {
+     "id": "li:mo2properties.com:ACwAAARtpXQBwFJ_xltkn05gI-TppvRtnNT0Rp8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.903
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:mo2properties.com:ken-motew",
+     "reason": "merge:duplicate",
+     "detail": "li:mo2properties.com:ACwAAAEE1QsBmBSpUK_hJVVLwlud1kT6HVl_2Jk"
+    },
+    {
+     "id": "web:mo2properties.com:max-motew",
+     "reason": "merge:duplicate",
+     "detail": "li:mo2properties.com:ACwAAARtpXQBwFJ_xltkn05gI-TppvRtnNT0Rp8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mo2properties.com:ACwAAAEE1QsBmBSpUK_hJVVLwlud1kT6HVl_2Jk",
+     "reason": "merge:name_variant",
+     "detail": "Ken Motew (web:mo2properties.com:ken-motew)"
+    },
+    {
+     "id": "li:mo2properties.com:ACwAAARtpXQBwFJ_xltkn05gI-TppvRtnNT0Rp8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAARtpXQBwFJ_xltkn05gI-TppvRtnNT0Rp8 -> https://www.linkedin.com/in/maxmotew"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:mo2properties.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.032,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000653,
+  "total_usd": 0.0327,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0327,
+  "usd_per_person": 0.0065
+ },
+ "timings": {
+  "total_seconds": 79.662,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.496,
+   "linkedin": 16.919,
+   "website": 34.341,
+   "extract": 0.002,
+   "label": 27.903,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-mo2properties-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-mo2properties-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0327,
+   "by_kind": {
+    "persona_profile": 0.032,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000327,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mo2properties.com",
+    "record_id": "208de430-eedc-4a2c-8cf3-3c05cbffc6a3",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Mo2 Properties",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/mo2-properties",
+     "linkedin": "https://www.linkedin.com/company/mo2-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'mo2properties'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://mo2properties.com/why-mo2/team/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "mo2properties.com",
+     "old": null,
+     "new": "Mo2 Properties",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "mo2properties.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

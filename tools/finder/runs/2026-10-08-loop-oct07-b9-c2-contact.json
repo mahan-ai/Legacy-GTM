@@ -1,0 +1,548 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-c2-contact",
+ "label": "loop-oct07-b9-c2-contact",
+ "started": "2026-10-08T09:33:21Z",
+ "ended": "2026-10-08T09:36:31Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 9,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "c89d1916-88d4-4536-b874-30d7e2b2fe0e",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "71254237-1556-4e5e-a1ed-61d0733c02f3",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "b331addf-1fe4-41d5-a738-241f1acae470",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "309e51ab-a320-4852-86bd-67316f073d85",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "38782584-8328-49e7-94ba-dc4d68dcc0db",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "794cc7e7-3218-44a4-a8b1-611f2a72a357",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "51164417-085b-4e22-a658-f1ad41916a26",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "c3638cbc-1640-46da-be29-c8d7c77e62ce",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "0dc6fc2a-f145-43e4-8da0-5252e6aaee47",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.773
+  },
+  {
+   "name": "finders",
+   "arrived": 9,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "c89d1916-88d4-4536-b874-30d7e2b2fe0e",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "71254237-1556-4e5e-a1ed-61d0733c02f3",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "b331addf-1fe4-41d5-a738-241f1acae470",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "309e51ab-a320-4852-86bd-67316f073d85",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "38782584-8328-49e7-94ba-dc4d68dcc0db",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "794cc7e7-3218-44a4-a8b1-611f2a72a357",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "c3638cbc-1640-46da-be29-c8d7c77e62ce",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "0dc6fc2a-f145-43e4-8da0-5252e6aaee47",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "c89d1916-88d4-4536-b874-30d7e2b2fe0e",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "71254237-1556-4e5e-a1ed-61d0733c02f3",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "b331addf-1fe4-41d5-a738-241f1acae470",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "309e51ab-a320-4852-86bd-67316f073d85",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "38782584-8328-49e7-94ba-dc4d68dcc0db",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "794cc7e7-3218-44a4-a8b1-611f2a72a357",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "c3638cbc-1640-46da-be29-c8d7c77e62ce",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "0dc6fc2a-f145-43e4-8da0-5252e6aaee47",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 150.853
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.221
+  },
+  {
+   "name": "outcome",
+   "arrived": 9,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "b331addf-1fe4-41d5-a738-241f1acae470",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "c89d1916-88d4-4536-b874-30d7e2b2fe0e",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "309e51ab-a320-4852-86bd-67316f073d85",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "38782584-8328-49e7-94ba-dc4d68dcc0db",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "794cc7e7-3218-44a4-a8b1-611f2a72a357",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "71254237-1556-4e5e-a1ed-61d0733c02f3",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "c3638cbc-1640-46da-be29-c8d7c77e62ce",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "0dc6fc2a-f145-43e4-8da0-5252e6aaee47",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.036
+  },
+  {
+   "name": "write",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.379
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.503
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0167,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.0166,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0167
+ },
+ "timings": {
+  "total_seconds": 186.765,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 11.773,
+   "finders": 150.853,
+   "verify": 6.221,
+   "outcome": 1.036,
+   "write": 8.379,
+   "queue": 8.503
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct07-b9-c2-input.json",
+  "today": "2026-10-08",
+  "rows": [
+   {
+    "record_id": "b331addf-1fe4-41d5-a738-241f1acae470",
+    "account_id": "03808639-92aa-4d1f-9bc1-955dabeba271",
+    "domain": "capstone-properties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "c89d1916-88d4-4536-b874-30d7e2b2fe0e",
+    "account_id": "17158500-df9c-4309-ac15-9531bded178f",
+    "domain": "legendsre.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "309e51ab-a320-4852-86bd-67316f073d85",
+    "account_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+    "domain": "transwest.us",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "38782584-8328-49e7-94ba-dc4d68dcc0db",
+    "account_id": "221c2370-15b4-453f-b0e1-0c29ece04240",
+    "domain": "vidaltalife.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "794cc7e7-3218-44a4-a8b1-611f2a72a357",
+    "account_id": "2582c140-4909-4c24-9c12-e4513589d162",
+    "domain": "cresmanagement.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "51164417-085b-4e22-a658-f1ad41916a26",
+    "account_id": "189063fa-4911-401a-a2c9-364dec1251fd",
+    "domain": "yourmetropolitan.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "mdinuova@yourmetropolitan.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0206,
+    "writes": {
+     "email_addresses": [
+      "mdinuova@yourmetropolitan.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "71254237-1556-4e5e-a1ed-61d0733c02f3",
+    "account_id": "17158500-df9c-4309-ac15-9531bded178f",
+    "domain": "legendsre.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "c3638cbc-1640-46da-be29-c8d7c77e62ce",
+    "account_id": "0e8e785e-e3b2-44b3-9424-e70fb80fd01e",
+    "domain": "sylispm.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "0dc6fc2a-f145-43e4-8da0-5252e6aaee47",
+    "account_id": "189063fa-4911-401a-a2c9-364dec1251fd",
+    "domain": "yourmetropolitan.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4091651"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 8,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "b331addf-1fe4-41d5-a738-241f1acae470",
+   "c89d1916-88d4-4536-b874-30d7e2b2fe0e",
+   "309e51ab-a320-4852-86bd-67316f073d85",
+   "38782584-8328-49e7-94ba-dc4d68dcc0db",
+   "794cc7e7-3218-44a4-a8b1-611f2a72a357",
+   "71254237-1556-4e5e-a1ed-61d0733c02f3",
+   "c3638cbc-1640-46da-be29-c8d7c77e62ce",
+   "0dc6fc2a-f145-43e4-8da0-5252e6aaee47"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.72,
+   "spent_usd": 0.0167,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "capstone-properties.com": "No",
+   "legendsre.com": "No",
+   "transwest.us": "No",
+   "vidaltalife.com": "No",
+   "cresmanagement.com": "No",
+   "yourmetropolitan.com": "No",
+   "sylispm.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {
+   "capstone-properties.com": "flast",
+   "transwest.us": "flast",
+   "vidaltalife.com": "first.last",
+   "cresmanagement.com": "flast",
+   "yourmetropolitan.com": "firstlast",
+   "sylispm.com": "flast"
+  }
+ }
+}

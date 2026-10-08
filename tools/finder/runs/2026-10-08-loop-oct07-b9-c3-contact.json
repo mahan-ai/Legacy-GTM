@@ -1,0 +1,369 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-c3-contact",
+ "label": "loop-oct07-b9-c3-contact",
+ "started": "2026-10-08T09:37:10Z",
+ "ended": "2026-10-08T09:39:25Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "e4dd8314-0e81-4de7-a1ed-96f0470c116b",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "f403ff00-a7e4-4438-90a7-466cd2c3aa69",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "3c52281f-972b-4e4e-bed3-ed76d794a299",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "a8322d8f-f3d5-4bb0-896d-48cfe249f94a",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "580d8bd5-3307-490c-9df9-470a6ad105e1",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.207
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "e4dd8314-0e81-4de7-a1ed-96f0470c116b",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "f403ff00-a7e4-4438-90a7-466cd2c3aa69",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "a8322d8f-f3d5-4bb0-896d-48cfe249f94a",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "580d8bd5-3307-490c-9df9-470a6ad105e1",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "3c52281f-972b-4e4e-bed3-ed76d794a299",
+     "reason": "finder:off_domain",
+     "detail": ""
+    },
+    {
+     "id": "e4dd8314-0e81-4de7-a1ed-96f0470c116b",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "f403ff00-a7e4-4438-90a7-466cd2c3aa69",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "a8322d8f-f3d5-4bb0-896d-48cfe249f94a",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "580d8bd5-3307-490c-9df9-470a6ad105e1",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 88.457
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.44
+  },
+  {
+   "name": "outcome",
+   "arrived": 5,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "e4dd8314-0e81-4de7-a1ed-96f0470c116b",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "f403ff00-a7e4-4438-90a7-466cd2c3aa69",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "a8322d8f-f3d5-4bb0-896d-48cfe249f94a",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "580d8bd5-3307-490c-9df9-470a6ad105e1",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.522
+  },
+  {
+   "name": "write",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.38
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.002
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0207,
+  "by_kind": {
+   "verify": 0.0041,
+   "findymail_find": 0.0166,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0207
+ },
+ "timings": {
+  "total_seconds": 131.008,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 22.207,
+   "finders": 88.457,
+   "verify": 6.44,
+   "outcome": 0.522,
+   "write": 3.38,
+   "queue": 10.002
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct07-b9-c3-input.json",
+  "today": "2026-10-08",
+  "rows": [
+   {
+    "record_id": "e4dd8314-0e81-4de7-a1ed-96f0470c116b",
+    "account_id": "17158500-df9c-4309-ac15-9531bded178f",
+    "domain": "legendsre.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "f403ff00-a7e4-4438-90a7-466cd2c3aa69",
+    "account_id": "03808639-92aa-4d1f-9bc1-955dabeba271",
+    "domain": "capstone-properties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "3c52281f-972b-4e4e-bed3-ed76d794a299",
+    "account_id": "221c2370-15b4-453f-b0e1-0c29ece04240",
+    "domain": "vidaltalife.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "lisbet.mullor@vidaltaresidential.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0206,
+    "writes": {
+     "email_addresses": [
+      "lisbet.mullor@vidaltaresidential.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "a8322d8f-f3d5-4bb0-896d-48cfe249f94a",
+    "account_id": "2582c140-4909-4c24-9c12-e4513589d162",
+    "domain": "cresmanagement.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "580d8bd5-3307-490c-9df9-470a6ad105e1",
+    "account_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+    "domain": "transwest.us",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 4,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "e4dd8314-0e81-4de7-a1ed-96f0470c116b",
+   "f403ff00-a7e4-4438-90a7-466cd2c3aa69",
+   "a8322d8f-f3d5-4bb0-896d-48cfe249f94a",
+   "580d8bd5-3307-490c-9df9-470a6ad105e1"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.4,
+   "spent_usd": 0.0207,
+   "by_kind": {
+    "verify": 0.0041,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "legendsre.com": "No",
+   "capstone-properties.com": "No",
+   "vidaltalife.com": "No",
+   "cresmanagement.com": "No",
+   "transwest.us": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {
+   "capstone-properties.com": "flast",
+   "vidaltalife.com": "first.last",
+   "cresmanagement.com": "flast",
+   "transwest.us": "flast"
+  }
+ }
+}

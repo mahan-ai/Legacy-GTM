@@ -1,0 +1,270 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-find-fcpg-com",
+ "label": "loop-oct07-b9-find-fcpg-com",
+ "started": "2026-10-08T08:54:42Z",
+ "ended": "2026-10-08T08:55:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:fcpg.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> FCPG"
+    }
+   ],
+   "seconds": 0.232
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:fcpg.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:fcpg.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 16.959
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:fcpg.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 26.922
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:fcpg.com:ACwAADxPbBMB717Hk5nWrq9SGfx9h0uyKoXiRiA",
+     "reason": "label:not_target",
+     "detail": "Senior Sales and Leasing Associate"
+    },
+    {
+     "id": "li:fcpg.com:ACwAAAdiVR8BXbj8NiaGWzNHsZstBdNmsTBTGrI",
+     "reason": "label:not_target",
+     "detail": "Commercial Sales & Leasing Associate."
+    },
+    {
+     "id": "li:fcpg.com:ACwAAA9wf6oBwEvg3j2s9V4epuwFX-vJ3VVfvHA",
+     "reason": "label:not_target",
+     "detail": "Sales And Leasing Associate"
+    },
+    {
+     "id": "li:fcpg.com:ACwAAB8KOyABsR3fEnw5-0VcFQICLIuw-xjT2Us",
+     "reason": "label:not_target",
+     "detail": "Senior Sales and Leasing Associate"
+    },
+    {
+     "id": "li:fcpg.com:ACwAAFnKY9QBUu-7qEfr-LIkrVSUfwh3BAX6xgk",
+     "reason": "label:not_target",
+     "detail": "Sales And Leasing Associate"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fcpg.com:ACwAAFbMAcUBt0ZZ99uDA2W1WaE0L41glDRlCQs",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:fcpg.com:ACwAAAIV0ZQBhHP7KSuhXqDgztjimMcWwQjb8ok",
+     "reason": "label:company_mismatch",
+     "detail": "First Capital Property Group, Inc., AMO\u00ae"
+    },
+    {
+     "id": "li:fcpg.com:ACwAAAIV0ZQBhHP7KSuhXqDgztjimMcWwQjb8ok",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.763
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:fcpg.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0505,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000373,
+  "total_usd": 0.0509,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0509,
+  "usd_per_person": 0.0255
+ },
+ "timings": {
+  "total_seconds": 51.876,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.232,
+   "linkedin": 16.959,
+   "website": 26.922,
+   "extract": 0.0,
+   "label": 7.763,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-fcpg-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-fcpg-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0509,
+   "by_kind": {
+    "persona_profile": 0.0505,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.0001,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fcpg.com",
+    "record_id": "73d61b09-414e-4836-9216-865b839c0104",
+    "identity": {
+     "attio_name": null,
+     "site_name": "FCPG",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/first-capital-property-group-inc-",
+     "linkedin": "https://www.linkedin.com/company/first-capital-property-group-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'fcpg'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "fcpg.com",
+     "old": null,
+     "new": "FCPG",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "fcpg.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

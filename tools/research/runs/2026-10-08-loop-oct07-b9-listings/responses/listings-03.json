@@ -1,0 +1,68 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "3d6869a1-ede2-4bf2-8783-589c2d2c0e0b",
+      "domain": "palmpropertymgt.com",
+      "name": "Palm Property Management",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://showmojo.com/b13b79b0c9/listings/mapsearch",
+      "category": "with_days",
+      "listing": {
+        "name": "4419 Caroline Dr - D",
+        "address_full": "4419 Caroline Dr Apt D, Savannah, GA 31404",
+        "days": 48,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-21",
+        "source_url": "https://www.zillow.com/homes/4419-Caroline-Dr-D-Savannah,-GA-31404_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Unit is on Palm Property Management's own ShowMojo feed (showmojo.com/b13b79b0c9/listings/mapsearch) as '4419 Caroline Dr - D, Savannah, GA 31404'; the Zillow listing for the same address/unit has identical description text ('2 Bedroom/ 1 Bath downstairs apartment... near Memorial Hospital, SSU, and the Truman Parkway') and the same contact phone (912) 388-7039 used across Palm's other ShowMojo listings."
+      },
+      "evidence": "Zillow's price history for 4419 Caroline Dr APT D shows the latest 'Listed for rent' row on 8/21/2026 at $1,175; today is 2026-10-08, which is 48 days later. The unit is still shown as available on Palm's own ShowMojo feed.",
+      "unknowns": "Checked 9 of Palm's ~15+ live addresses via Zillow within the Exa budget. 607 E Duffy St and 6830 Skidaway Rd #23 appear to be well past 70 days (HotPads/Trulia signals) and were excluded; 627 1/2 E 54th St and 6830 Skidaway Rd #09/#18 had no Zillow rental price-history page resolve (fetch returned the wrong city or a for-sale-only page) and no compliant MLS/Zumper/HotPads day-count was found, so they could not be dated or ruled in/out as an older candidate; 11 W 50th St Upper B and 609 E Duffy St were listed only ~2-4 days ago per Zumper/PadMapper, too new to beat 4419 Caroline Dr D; 446 Griffin Rd SE-29 (Allenhurst, GA) was not checked."
+    },
+    {
+      "account_id": "4216a815-78b3-45d0-a251-b29e1bc3df97",
+      "domain": "rinehartproperties.com",
+      "name": "Rinehart Property Management",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://www.rinehartproperties.com/rock-hill-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "1424 Crest Creek Court",
+        "address_full": "1424 Crest Creek Ct, Clover, SC 29710",
+        "days": 58,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-11",
+        "source_url": "https://www.zillow.com/homes/1424-Crest-Creek-Court-Clover,-SC-29710_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on Rinehart Property Management's own 'Rock Hill Homes For Rent' feed page as '1424 Crest Creek Court, Clover, SC 29710' (Townhouse, $2,300/mo); the Zillow rental page for the same address shows the identical description (3BR/2.5BA townhome in Paddlers Cove) and the identical $2,300 asking price."
+      },
+      "evidence": "Zillow's price history for 1424 Crest Creek Ct shows the latest 'Listed for rent' row on 8/11/2026 at $2,300; today is 2026-10-08, which is 58 days later. The address is still on Rinehart's own Rock Hill Homes For Rent page today.",
+      "unknowns": "Checked 13 of Rinehart's ~20+ listed addresses via Zillow within the 6-Exa-call budget. 221 Hutchinson St, 1343 Steed St, 1304 Deas St, and 3252 Balkan Dr were all 83-208+ days per Zillow's latest 'Listed for rent' row and excluded as too old; 1116 Camden Ave Apt 102 computed to exactly 70 days and was excluded per the under-70 rule; 760 Goudlock Rd, 325 Walnut St, 242 S Cherry Rd, 1570 Marett Blvd, and 1100 Chandler Dr Apt 103 showed as off-market/for-sale on Zillow with no current rental price history to date; remaining addresses on the feed (3303 Edgeland Rd, 4640 Allison Creek Rd, 645 Greenbriar Ave, 1656-H201 Eagles Place, 1325 Beckton Court, 527 Harjo Dr #85, 1141 Eisenhower Rd, and others) were not checked due to the call budget, so an older-but-still-under-70 listing may exist among them."
+    },
+    {
+      "account_id": "4cba66f3-b501-464e-97f8-3cc3313af697",
+      "domain": "greenzang.com",
+      "name": "Greenzang Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 20,
+      "feed_url": "https://greenzang.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1BR/1BA at 6610 N 8th St",
+        "address_full": "6610 N 8th St, Philadelphia, PA 19126",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://greenzang.appfolio.com/listings/listings",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Greenzang Properties' own AppFolio rental-listings feed ('Newly Renovated and Spacious 1BR/1BA Only $895!', 6610 N 8th St., B-406, Philadelphia, PA 19126), the firm's own leasing portal."
+      },
+      "evidence": "Greenzang Properties (greenzang.com) owns/manages over 2,000 apartments across Philadelphia and operates a single AppFolio feed (greenzang.appfolio.com/listings/listings) listing individual units across many buildings rather than per-address home listings; this is apartment-community-style leasing where no per-unit days-on-market figure is published, so no explicit days signal exists for any unit.",
+      "unknowns": "No per-unit listed-date or days-on-market figure is published anywhere in Greenzang's own feed or on the third-party sites that mirror it (unit detail pages give only move-in month, e.g. 'Available 10/9/26', not a listed date), consistent with the no_days rule for apartment-community operators. Did not exhaustively check every one of the ~20 units on the feed for an outlier dated page."
+    }
+  ]
+}

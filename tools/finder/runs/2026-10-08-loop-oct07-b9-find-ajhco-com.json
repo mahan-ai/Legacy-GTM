@@ -1,0 +1,491 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-find-ajhco-com",
+ "label": "loop-oct07-b9-find-ajhco-com",
+ "started": "2026-10-08T08:51:15Z",
+ "ended": "2026-10-08T08:51:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:ajhco.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> AJH"
+    }
+   ],
+   "seconds": 1.594
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:ajhco.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:ajhco.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 16.894
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:ajhco.com",
+     "reason": "website:budget_exceeded",
+     "detail": "exa_search"
+    }
+   ],
+   "flags": [],
+   "seconds": 16.365
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:ajhco.com:ACwAAAcG-i4BsogxA3NDf3Isrq8EB40ySMTqZkk",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAAEeRqoBf01oMGvUWIkCL_RN0cbrdwwbPeM",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAADxRgJcBPl43EJ4EtisPApcvKzV4_PuSww8",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAABVDu8wB2P5Nz7hTQmOory9Fe2VsJ_F8ClQ",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAAr7AmcBEpLvWoyH9-PatJIdVMBfS1EQ7VE",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAGac7NwBLyy6fVPtPOHypfVmdv_QMeUg7Qo",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAAawHJ8BTqq-kFXfQkVK0Nm5vfsPa3BfoTk",
+     "reason": "label:not_target",
+     "detail": "Sales, Leasing"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAENi990B8amwby8KL0ib-vGxcfl5pCkHFB8",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAEEGRJIBK_BJYRcTV069wTx-SU7HoFjbtjM",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAABteAhUBqvYRMhSzWF0pSTrRxcOfVzG5rTQ",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAFFJjjYBUdyeRDEdVy7M3aICy4NNCzJnFWA",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAADsIFBoBquikCsXcNQ9fzbOGHZ0XyHHjqVY",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAACa4A04BVTYmnbmQHGW52jNomY94ZxO1cXY",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAEq9uWgBvh-iUFc0sPZgomy-qqhyriwhobM",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAF9GPzgBNUTgFr_ldJ8p5MKhvzJBnmURSpA",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAACVneP0Byf9UZs6515ICoUDS5gt93MHi8_I",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAEeCbnwBNmUzXM17PrhVCqjRPuYz7Tw3cBY",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAABUBwowB6Cc_MWscNDEHJiLN9oDXbIQeAPU",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAACYXnFoBSCP_Pu1DEGGaoDfIezx2TTfu6qE",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAABR-fWQB0kvacqi3rnNMiUefpf2nVgT-Rag",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAAYHV5gBAOT6NMiVXikQFll7kAL13cIN10I",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAADvR4icBQ2qzK8HyYuBi7PE0uSvqVk-74YY",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAFGvsJIBzGrTHN7ZQ_vaStOZxHUzu6pxV0g",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAADbONtIBb1yW_E2V8txWMTX6fnRr58MAYtI",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAD2qWX0BVtBoYrr__UFMVxG76c3NTsu_Buk",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAF02im4B89kKN0hdlz_03mbQ61v3KlGgyPk",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:ajhco.com:ACwAADKiQLoB1CI6TBl-zVylfWoCoYZ3depR7Vc",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ajhco.com:ACwAAAcG-i4BsogxA3NDf3Isrq8EB40ySMTqZkk",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAAEeRqoBf01oMGvUWIkCL_RN0cbrdwwbPeM",
+     "reason": "label:company_mismatch",
+     "detail": "AJH, INC,"
+    },
+    {
+     "id": "li:ajhco.com:ACwAADxRgJcBPl43EJ4EtisPApcvKzV4_PuSww8",
+     "reason": "label:company_mismatch",
+     "detail": "AJH INCORPORATED "
+    },
+    {
+     "id": "li:ajhco.com:ACwAABVDu8wB2P5Nz7hTQmOory9Fe2VsJ_F8ClQ",
+     "reason": "label:company_mismatch",
+     "detail": "AJH Inc."
+    },
+    {
+     "id": "li:ajhco.com:ACwAAAr7AmcBEpLvWoyH9-PatJIdVMBfS1EQ7VE",
+     "reason": "label:company_mismatch",
+     "detail": "Flexday"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAGac7NwBLyy6fVPtPOHypfVmdv_QMeUg7Qo",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAENi990B8amwby8KL0ib-vGxcfl5pCkHFB8",
+     "reason": "label:company_mismatch",
+     "detail": "AJH "
+    },
+    {
+     "id": "li:ajhco.com:ACwAAEEGRJIBK_BJYRcTV069wTx-SU7HoFjbtjM",
+     "reason": "label:company_mismatch",
+     "detail": "AJH "
+    },
+    {
+     "id": "li:ajhco.com:ACwAAFFJjjYBUdyeRDEdVy7M3aICy4NNCzJnFWA",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAADsIFBoBquikCsXcNQ9fzbOGHZ0XyHHjqVY",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAACa4A04BVTYmnbmQHGW52jNomY94ZxO1cXY",
+     "reason": "label:company_mismatch",
+     "detail": "AJH "
+    },
+    {
+     "id": "li:ajhco.com:ACwAAEq9uWgBvh-iUFc0sPZgomy-qqhyriwhobM",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAF9GPzgBNUTgFr_ldJ8p5MKhvzJBnmURSpA",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAACVneP0Byf9UZs6515ICoUDS5gt93MHi8_I",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAEeCbnwBNmUzXM17PrhVCqjRPuYz7Tw3cBY",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAABUBwowB6Cc_MWscNDEHJiLN9oDXbIQeAPU",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAACYXnFoBSCP_Pu1DEGGaoDfIezx2TTfu6qE",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAABR-fWQB0kvacqi3rnNMiUefpf2nVgT-Rag",
+     "reason": "label:company_mismatch",
+     "detail": "AJH Management-Plainsboro"
+    },
+    {
+     "id": "li:ajhco.com:ACwAAAYHV5gBAOT6NMiVXikQFll7kAL13cIN10I",
+     "reason": "label:company_mismatch",
+     "detail": "AJH "
+    },
+    {
+     "id": "li:ajhco.com:ACwAADvR4icBQ2qzK8HyYuBi7PE0uSvqVk-74YY",
+     "reason": "label:company_mismatch",
+     "detail": "AJH "
+    },
+    {
+     "id": "li:ajhco.com:ACwAAFGvsJIBzGrTHN7ZQ_vaStOZxHUzu6pxV0g",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAADbONtIBb1yW_E2V8txWMTX6fnRr58MAYtI",
+     "reason": "label:company_mismatch",
+     "detail": "AJH "
+    },
+    {
+     "id": "li:ajhco.com:ACwAAD2qWX0BVtBoYrr__UFMVxG76c3NTsu_Buk",
+     "reason": "label:company_mismatch",
+     "detail": "AJH "
+    },
+    {
+     "id": "li:ajhco.com:ACwAAF02im4B89kKN0hdlz_03mbQ61v3KlGgyPk",
+     "reason": "label:company_mismatch",
+     "detail": "AJH"
+    },
+    {
+     "id": "li:ajhco.com:ACwAADKiQLoB1CI6TBl-zVylfWoCoYZ3depR7Vc",
+     "reason": "label:company_mismatch",
+     "detail": "AJH "
+    }
+   ],
+   "seconds": 0.005
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:ajhco.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded; website:budget_exceeded"
+    },
+    {
+     "id": "acct:ajhco.com",
+     "reason": "result:labels_unanswered",
+     "detail": "label: 26 row(s) the model did not answer"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.129,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0,
+  "total_usd": 0.129,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.129,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 34.858,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.594,
+   "linkedin": 16.894,
+   "website": 16.365,
+   "extract": 0.0,
+   "label": 0.005,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-ajhco-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-ajhco-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.129,
+   "by_kind": {
+    "persona_profile": 0.129
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 17,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {
+     "budget": 17
+    },
+    "unanswered": {
+     "ajhco.com": 26
+    }
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "ajhco.com",
+    "record_id": "14f5bb69-bc83-491a-8843-8c69f5f0c1ce",
+    "identity": {
+     "attio_name": null,
+     "site_name": "AJH",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/ajhco",
+     "linkedin": "https://www.linkedin.com/company/ajhco",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'ajhco'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 21
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:budget_exceeded",
+    "pages": [],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "ajhco.com",
+     "old": null,
+     "new": "AJH",
+     "source": "title"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "ajhco.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded; website:budget_exceeded; label: 26 row(s) the model did not answer"
+   }
+  ]
+ }
+}

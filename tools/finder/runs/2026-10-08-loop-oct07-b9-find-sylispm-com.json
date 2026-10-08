@@ -1,0 +1,332 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-find-sylispm-com",
+ "label": "loop-oct07-b9-find-sylispm-com",
+ "started": "2026-10-08T08:52:34Z",
+ "ended": "2026-10-08T08:55:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:sylispm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> SYLIS Property Mgmt, LLC"
+    }
+   ],
+   "seconds": 1.801
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:sylispm.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:sylispm.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 17.08
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 121.335
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:sylispm.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Mia / Property Manager"
+    },
+    {
+     "id": "xr:sylispm.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "David / Property Manager"
+    },
+    {
+     "id": "xr:sylispm.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Gabby / Property Manager"
+    },
+    {
+     "id": "xr:sylispm.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Jesse / Property Manager"
+    },
+    {
+     "id": "xr:sylispm.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Sandra / Property Manager"
+    },
+    {
+     "id": "xr:sylispm.com:5",
+     "reason": "extract:incomplete_name",
+     "detail": "Yevette / Property Manager"
+    },
+    {
+     "id": "xr:sylispm.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "Edgar / Property Manager"
+    },
+    {
+     "id": "xr:sylispm.com:7",
+     "reason": "extract:incomplete_name",
+     "detail": "Lorine / Regional Manager"
+    },
+    {
+     "id": "xr:sylispm.com:8",
+     "reason": "extract:incomplete_name",
+     "detail": "Perla / Regional Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:sylispm.com:ACwAAA8ol50BzSU02_-cIn9LSvITmesvIXW-v0k",
+     "reason": "label:company_mismatch",
+     "detail": "SYLIS Property Management, LLC"
+    },
+    {
+     "id": "li:sylispm.com:ACwAAA8ol50BzSU02_-cIn9LSvITmesvIXW-v0k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sylispm.com:ACwAADSFbQQBUWnFxh6ASmWOoA84p_0Qf2NFZDM",
+     "reason": "label:company_mismatch",
+     "detail": "SYLIS Property Management, LLC"
+    },
+    {
+     "id": "li:sylispm.com:ACwAADSFbQQBUWnFxh6ASmWOoA84p_0Qf2NFZDM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sylispm.com:ACwAAD8mOZgBkOx66P3V24OXJqg5zqc-61KtbIg",
+     "reason": "label:company_mismatch",
+     "detail": "SYLIS Property Management, LLC"
+    },
+    {
+     "id": "li:sylispm.com:ACwAAD8mOZgBkOx66P3V24OXJqg5zqc-61KtbIg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sylispm.com:ACwAAEu3FnEBsbokZtpvXZ33Xxezh0aIqhM8tHY",
+     "reason": "label:company_mismatch",
+     "detail": "SYLIS Property Management, LLC"
+    },
+    {
+     "id": "li:sylispm.com:ACwAAEu3FnEBsbokZtpvXZ33Xxezh0aIqhM8tHY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sylispm.com:ACwAAEmkygcBaz2Y7MTOTEo08F_hg0ybr5-ht38",
+     "reason": "label:company_mismatch",
+     "detail": "SYLIS Property Management, LLC"
+    },
+    {
+     "id": "li:sylispm.com:ACwAAEmkygcBaz2Y7MTOTEo08F_hg0ybr5-ht38",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 9.16
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:sylispm.com:ACwAAD8mOZgBkOx66P3V24OXJqg5zqc-61KtbIg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAD8mOZgBkOx66P3V24OXJqg5zqc-61KtbIg -> https://www.linkedin.com/in/gilberto-vergara-074993256"
+    },
+    {
+     "id": "li:sylispm.com:ACwAAEmkygcBaz2Y7MTOTEo08F_hg0ybr5-ht38",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAEmkygcBaz2Y7MTOTEo08F_hg0ybr5-ht38 -> https://www.linkedin.com/in/anya-ramirez-59b9412a5"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:sylispm.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0455,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000489,
+  "total_usd": 0.046,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.046,
+  "usd_per_person": 0.0092
+ },
+ "timings": {
+  "total_seconds": 149.377,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.801,
+   "linkedin": 17.08,
+   "website": 121.335,
+   "extract": 0.001,
+   "label": 9.16,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-sylispm-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-sylispm-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.046,
+   "by_kind": {
+    "persona_profile": 0.0455,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000122,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sylispm.com",
+    "record_id": "0e8e785e-e3b2-44b3-9424-e70fb80fd01e",
+    "identity": {
+     "attio_name": null,
+     "site_name": "SYLIS Property Mgmt, LLC",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/sylis-property-management-llc",
+     "linkedin": "https://www.linkedin.com/company/sylis-property-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'sylispm'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "sylispm.com",
+     "old": null,
+     "new": "SYLIS Property Mgmt, LLC",
+     "source": "title"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "sylispm.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1161 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-08-loop-oct07-b9-openers",
+ "label": "loop-oct07-b9-openers",
+ "started": "2026-10-08T09:47:35Z",
+ "today": "2026-10-08",
+ "source": "tools/planner/runs/2026-10-06-loop-oct07-b9-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-08-loop-oct07-b9-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "039f6e9d-bd27-40b6-816b-af0d58123749": {
+   "record_id": "039f6e9d-bd27-40b6-816b-af0d58123749",
+   "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+   "first_name": "Debbie",
+   "job_title": "President/Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "realtyroundup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "4003 Ews Woods Blvd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+     "domain": "realtyroundup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Realty Roundup's own feed (realtyroundup.api.findigs.com/listings), fetched 2026-10-08, lists 4003 Ews Woods Blvd, Stockton, CA 95206 as 'Available Now' at $2,695. Zillow's price history for that address (https://www.zillow.com/homes/4003-Ews-Woods-Blvd-Stockton,-CA-95206_rb/) shows '8/7/2026 Listed for rent $2,750' then '9/9/2026 Price change $2,695', with no removal event since -- today (2026-10-08) minus 8/7/2026 = 62 days, inside the 30-69 window."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+     "domain": "realtyroundup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "4003 Ews Woods Blvd",
+     "source_url": "https://www.zillow.com/homes/4003-Ews-Woods-Blvd-Stockton,-CA-95206_rb/",
+     "evidence": "Address, rent, and description match Realty Roundup's own live feed (realtyroundup.api.findigs.com/listings, listed as 'Spacious Four Bedroom Home in Western Ranch'), which carries DRE#00656926 (Realty Roundup's license). Zillow's current rent ($2,695, after the 9/9/2026 price change) matches the feed's listed rent exactly. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+     "domain": "realtyroundup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/4003-Ews-Woods-Blvd-Stockton,-CA-95206_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-07"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "7",
+    "8",
+    "9",
+    "07",
+    "08",
+    "10",
+    "30",
+    "62",
+    "69",
+    "695",
+    "750",
+    "2026",
+    "4003",
+    "95206",
+    "00656926"
+   ],
+   "body": ""
+  },
+  "c50fd096-3cb8-4e4b-9db1-e8a94f1b8eb9": {
+   "record_id": "c50fd096-3cb8-4e4b-9db1-e8a94f1b8eb9",
+   "account_id": "208de430-eedc-4a2c-8cf3-3c05cbffc6a3",
+   "first_name": "Kenneth",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "mo2properties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "3043 W. Cortland St. #3R",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "208de430-eedc-4a2c-8cf3-3c05cbffc6a3",
+     "domain": "mo2properties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Mo2's own AppFolio feed (motwoprop.appfolio.com/listings) shows 5 real unit listings (excluding two $0 'General Application' placeholder entries). The Cortland St #3R unit's description notes it is 'Available as early as 9/14 and flexible until 10/31' with an unusually long acceptable lease-end window (spring/summer 2027 or 2028), suggesting it has been sitting open longer than the other units, which made it the pick. Zillow has no active rental listing for this address (shows 'Off market'), and no MLS/Zumper/HotPads days figure was found within budget, so no explicit days number could be sourced."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "208de430-eedc-4a2c-8cf3-3c05cbffc6a3",
+     "domain": "mo2properties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "3043 W. Cortland St. #3R",
+     "source_url": "https://motwoprop.appfolio.com/listings/detail/745c22a2-d03a-4bc2-8c03-1cdbcd44adc4",
+     "evidence": "Listed on Mo2 Properties' own AppFolio rental-listings feed (motwoprop.appfolio.com/listings), linked from mo2properties.com/available-rentals/. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "2",
+    "3",
+    "5",
+    "9",
+    "10",
+    "14",
+    "31",
+    "2027",
+    "2028",
+    "3043"
+   ],
+   "body": ""
+  },
+  "d5b4e8df-f979-441f-817e-9eee7e7b7e11": {
+   "record_id": "d5b4e8df-f979-441f-817e-9eee7e7b7e11",
+   "account_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+   "first_name": "Mike",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "transwest.us",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Rio Cancion",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+     "domain": "transwest.us",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Transwest Properties' own map page (transwest.us/map/) is a JS-rendered search widget that did not expose community names to the fetch tool, but CollegeRentals.com's Transwest company page lists 'Rio Cancion' (East River Road, Tucson, AZ 85701) as '1-2 Bed Available Now', attributed to Transwest Properties, Inc. Transwest is an apartment-community operator (per its own homepage and LinkedIn profile), so no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+     "domain": "transwest.us",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Rio Cancion",
+     "source_url": "https://www.collegerentals.com/company-transwest-properties-inc",
+     "evidence": "Listed under Transwest Properties, Inc.'s company profile on CollegeRentals.com, which names Transwest as the managing company for this community, consistent with Transwest's own site describing itself as managing multifamily communities in Arizona and Oklahoma. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "85701"
+   ],
+   "body": ""
+  },
+  "20504e05-cfc1-4487-a269-a043056f8098": {
+   "record_id": "20504e05-cfc1-4487-a269-a043056f8098",
+   "account_id": "21ded3eb-90c9-4272-aee5-a0ac24b97d1b",
+   "first_name": "Mason",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "sylopm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "2424",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "21ded3eb-90c9-4272-aee5-a0ac24b97d1b",
+     "domain": "sylopm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; SYLO (Portland, OR) is a boutique apartment-community operator with 8 named properties found on its own site (BD52, Sunshine, Monroe, 30K, Weidler, 2424, Northwood, Holmes Park Townhomes); the 2424 page markets it as a currently leasing 9-unit building, but no street number or per-unit days figure is published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "21ded3eb-90c9-4272-aee5-a0ac24b97d1b",
+     "domain": "sylopm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "2424",
+     "source_url": "http://www.sylopm.com/2424",
+     "evidence": "sylopm.com/2424 is SYLO's own property page for a building it manages and leases directly; the page shares the same contact details (hello@sylopm.com, 971-347-3166) as SYLO's main site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "8",
+    "9",
+    "30",
+    "52",
+    "347",
+    "971",
+    "2424",
+    "3166"
+   ],
+   "body": ""
+  },
+  "37b6f640-12c9-4953-acd8-2a788c6169dd": {
+   "record_id": "37b6f640-12c9-4953-acd8-2a788c6169dd",
+   "account_id": "2084e670-e350-4791-bf6e-6724f3b15f01",
+   "first_name": "Brooke",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "icmproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "3708 N. Sheffield Ave #307",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2084e670-e350-4791-bf6e-6724f3b15f01",
+     "domain": "icmproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; icm.appfolio.com/listings/ shows dozens of scattered-site Chicago units under ICM's own feed; this unit has no future 'Available <date>' caveat (implying already available) and no posted days-on-market figure. Zillow's profile for the same address (zillow.com/homes/3708-N-Sheffield-Ave-307-Chicago,-IL-60613_rb/) shows 'Off market' with no price history or Listed-for-rent row."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2084e670-e350-4791-bf6e-6724f3b15f01",
+     "domain": "icmproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "3708 N. Sheffield Ave #307",
+     "source_url": "https://icm.appfolio.com/listings/detail/6910b0c7-369b-4f81-92c5-7961280140b8",
+     "evidence": "Listed on ICM Properties' own AppFolio feed (icm.appfolio.com); the detail page footer reads 'ICM Properties has been proudly managing apartments since 1966. Call ICM Properties for details or to arrange a showing at 773 549-5443,' matching the firm's own phone number. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "307",
+    "549",
+    "773",
+    "1966",
+    "3708",
+    "5443",
+    "60613"
+   ],
+   "body": ""
+  },
+  "b2fe6443-4dcc-4374-ba74-0e419364bb9e": {
+   "record_id": "b2fe6443-4dcc-4374-ba74-0e419364bb9e",
+   "account_id": "21ded3eb-90c9-4272-aee5-a0ac24b97d1b",
+   "first_name": "Meena",
+   "job_title": "leasing consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "sylopm.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "2424",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "21ded3eb-90c9-4272-aee5-a0ac24b97d1b",
+     "domain": "sylopm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; SYLO (Portland, OR) is a boutique apartment-community operator with 8 named properties found on its own site (BD52, Sunshine, Monroe, 30K, Weidler, 2424, Northwood, Holmes Park Townhomes); the 2424 page markets it as a currently leasing 9-unit building, but no street number or per-unit days figure is published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "21ded3eb-90c9-4272-aee5-a0ac24b97d1b",
+     "domain": "sylopm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "2424",
+     "source_url": "http://www.sylopm.com/2424",
+     "evidence": "sylopm.com/2424 is SYLO's own property page for a building it manages and leases directly; the page shares the same contact details (hello@sylopm.com, 971-347-3166) as SYLO's main site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "8",
+    "9",
+    "30",
+    "52",
+    "347",
+    "971",
+    "2424",
+    "3166"
+   ],
+   "body": ""
+  },
+  "d648f51b-96a8-4ce8-bb84-2ff9e0495183": {
+   "record_id": "d648f51b-96a8-4ce8-bb84-2ff9e0495183",
+   "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+   "first_name": "Jamie",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "realtyroundup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "4003 Ews Woods Blvd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+     "domain": "realtyroundup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Realty Roundup's own feed (realtyroundup.api.findigs.com/listings), fetched 2026-10-08, lists 4003 Ews Woods Blvd, Stockton, CA 95206 as 'Available Now' at $2,695. Zillow's price history for that address (https://www.zillow.com/homes/4003-Ews-Woods-Blvd-Stockton,-CA-95206_rb/) shows '8/7/2026 Listed for rent $2,750' then '9/9/2026 Price change $2,695', with no removal event since -- today (2026-10-08) minus 8/7/2026 = 62 days, inside the 30-69 window."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+     "domain": "realtyroundup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "4003 Ews Woods Blvd",
+     "source_url": "https://www.zillow.com/homes/4003-Ews-Woods-Blvd-Stockton,-CA-95206_rb/",
+     "evidence": "Address, rent, and description match Realty Roundup's own live feed (realtyroundup.api.findigs.com/listings, listed as 'Spacious Four Bedroom Home in Western Ranch'), which carries DRE#00656926 (Realty Roundup's license). Zillow's current rent ($2,695, after the 9/9/2026 price change) matches the feed's listed rent exactly. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+     "domain": "realtyroundup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/4003-Ews-Woods-Blvd-Stockton,-CA-95206_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-07"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "7",
+    "8",
+    "9",
+    "07",
+    "08",
+    "10",
+    "30",
+    "62",
+    "69",
+    "695",
+    "750",
+    "2026",
+    "4003",
+    "95206",
+    "00656926"
+   ],
+   "body": ""
+  },
+  "f7c7a1b2-15e8-4fc4-a6ca-9c6deb032f82": {
+   "record_id": "f7c7a1b2-15e8-4fc4-a6ca-9c6deb032f82",
+   "account_id": "03808639-92aa-4d1f-9bc1-955dabeba271",
+   "first_name": "Mary",
+   "job_title": "Broker, Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "capstone-properties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Wayland Manor",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "03808639-92aa-4d1f-9bc1-955dabeba271",
+     "domain": "capstone-properties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Capstone's own site markets current availability at Wayland Manor (500 Angell St); third-party listing sites (apartments.com, apartmentfinder.com) show it as an active ~109-unit community with units open now, but as an apartment-community operator Capstone has no per-unit days-on-market figure on its own channel."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "03808639-92aa-4d1f-9bc1-955dabeba271",
+     "domain": "capstone-properties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Wayland Manor",
+     "source_url": "https://capstone-properties.com/wayland-square/",
+     "evidence": "capstone-properties.com/wayland-square advertises 'Available in busy Wayland Square - 500 Angell Street'; the property's own contact page (waylandmanor.com/contact) lists the email office.wayland@capstone-properties.com, confirming Capstone manages this community directly. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "109",
+    "500"
+   ],
+   "body": ""
+  },
+  "51164417-085b-4e22-a658-f1ad41916a26": {
+   "record_id": "51164417-085b-4e22-a658-f1ad41916a26",
+   "account_id": "189063fa-4911-401a-a2c9-364dec1251fd",
+   "first_name": "Myia",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "yourmetropolitan.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the one-bedroom at Metropolitan Bala",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "189063fa-4911-401a-a2c9-364dec1251fd",
+     "domain": "yourmetropolitan.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; yourmetropolitan.appfolio.com/listings/listings shows dozens of units across multiple named apartment communities (Bala, Narberth Square, Highgate, Doylestown, Runnemede, Marlton, etc.) with only forward-looking 'Available <date>' fields, consistent with an apartment-community operator that carries no per-unit days-on-market signal."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "189063fa-4911-401a-a2c9-364dec1251fd",
+     "domain": "yourmetropolitan.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the one-bedroom at Metropolitan Bala",
+     "source_url": "https://yourmetropolitan.appfolio.com/listings/listings",
+     "evidence": "Listed on yourmetropolitan.appfolio.com, Metropolitan Management's own AppFolio feed; the unit's description explicitly names 'metropolitan bala' as the community, matching the firm's branding and its contact page listing a Bala property manager. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [],
+   "body": ""
+  },
+  "87c8a33c-0704-4a08-8e43-e7885bceac6e": {
+   "record_id": "87c8a33c-0704-4a08-8e43-e7885bceac6e",
+   "account_id": "208de430-eedc-4a2c-8cf3-3c05cbffc6a3",
+   "first_name": "Keegan",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "mo2properties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "3043 W. Cortland St. #3R",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "208de430-eedc-4a2c-8cf3-3c05cbffc6a3",
+     "domain": "mo2properties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Mo2's own AppFolio feed (motwoprop.appfolio.com/listings) shows 5 real unit listings (excluding two $0 'General Application' placeholder entries). The Cortland St #3R unit's description notes it is 'Available as early as 9/14 and flexible until 10/31' with an unusually long acceptable lease-end window (spring/summer 2027 or 2028), suggesting it has been sitting open longer than the other units, which made it the pick. Zillow has no active rental listing for this address (shows 'Off market'), and no MLS/Zumper/HotPads days figure was found within budget, so no explicit days number could be sourced."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "208de430-eedc-4a2c-8cf3-3c05cbffc6a3",
+     "domain": "mo2properties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "3043 W. Cortland St. #3R",
+     "source_url": "https://motwoprop.appfolio.com/listings/detail/745c22a2-d03a-4bc2-8c03-1cdbcd44adc4",
+     "evidence": "Listed on Mo2 Properties' own AppFolio rental-listings feed (motwoprop.appfolio.com/listings), linked from mo2properties.com/available-rentals/. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "2",
+    "3",
+    "5",
+    "9",
+    "10",
+    "14",
+    "31",
+    "2027",
+    "2028",
+    "3043"
+   ],
+   "body": ""
+  },
+  "3f2e7e24-726a-473d-b136-5591d51f08ab": {
+   "record_id": "3f2e7e24-726a-473d-b136-5591d51f08ab",
+   "account_id": "4cba66f3-b501-464e-97f8-3cc3313af697",
+   "first_name": "David",
+   "job_title": "Leasing Agent and Assistant Property Manager",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "greenzang.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 1BR/1BA at 6610 N 8th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4cba66f3-b501-464e-97f8-3cc3313af697",
+     "domain": "greenzang.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Greenzang Properties (greenzang.com) owns/manages over 2,000 apartments across Philadelphia and operates a single AppFolio feed (greenzang.appfolio.com/listings/listings) listing individual units across many buildings rather than per-address home listings; this is apartment-community-style leasing where no per-unit days-on-market figure is published, so no explicit days signal exists for any unit."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4cba66f3-b501-464e-97f8-3cc3313af697",
+     "domain": "greenzang.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the 1BR/1BA at 6610 N 8th St",
+     "source_url": "https://greenzang.appfolio.com/listings/listings",
+     "evidence": "Listed directly on Greenzang Properties' own AppFolio rental-listings feed ('Newly Renovated and Spacious 1BR/1BA Only $895!', 6610 N 8th St., B-406, Philadelphia, PA 19126), the firm's own leasing portal. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "8",
+    "000",
+    "406",
+    "895",
+    "6610",
+    "19126"
+   ],
+   "body": ""
+  },
+  "5e0d0b80-7e41-44c3-a820-0c5aaa049d69": {
+   "record_id": "5e0d0b80-7e41-44c3-a820-0c5aaa049d69",
+   "account_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+   "first_name": "Linda",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "transwest.us",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Rio Cancion",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+     "domain": "transwest.us",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Transwest Properties' own map page (transwest.us/map/) is a JS-rendered search widget that did not expose community names to the fetch tool, but CollegeRentals.com's Transwest company page lists 'Rio Cancion' (East River Road, Tucson, AZ 85701) as '1-2 Bed Available Now', attributed to Transwest Properties, Inc. Transwest is an apartment-community operator (per its own homepage and LinkedIn profile), so no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+     "domain": "transwest.us",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Rio Cancion",
+     "source_url": "https://www.collegerentals.com/company-transwest-properties-inc",
+     "evidence": "Listed under Transwest Properties, Inc.'s company profile on CollegeRentals.com, which names Transwest as the managing company for this community, consistent with Transwest's own site describing itself as managing multifamily communities in Arizona and Oklahoma. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "85701"
+   ],
+   "body": ""
+  },
+  "a1a8f699-2176-4535-a6b9-094564d4a2ac": {
+   "record_id": "a1a8f699-2176-4535-a6b9-094564d4a2ac",
+   "account_id": "3d6869a1-ede2-4bf2-8783-589c2d2c0e0b",
+   "first_name": "Hallie",
+   "job_title": "Property Manager- Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "palmpropertymgt.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "4419 Caroline Dr - D",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3d6869a1-ede2-4bf2-8783-589c2d2c0e0b",
+     "domain": "palmpropertymgt.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 4419 Caroline Dr APT D shows the latest 'Listed for rent' row on 8/21/2026 at $1,175; today is 2026-10-08, which is 48 days later. The unit is still shown as available on Palm's own ShowMojo feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3d6869a1-ede2-4bf2-8783-589c2d2c0e0b",
+     "domain": "palmpropertymgt.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "4419 Caroline Dr - D",
+     "source_url": "https://www.zillow.com/homes/4419-Caroline-Dr-D-Savannah,-GA-31404_rb/",
+     "evidence": "Unit is on Palm Property Management's own ShowMojo feed (showmojo.com/b13b79b0c9/listings/mapsearch) as '4419 Caroline Dr - D, Savannah, GA 31404'; the Zillow listing for the same address/unit has identical description text ('2 Bedroom/ 1 Bath downstairs apartment... near Memorial Hospital, SSU, and the Truman Parkway') and the same contact phone (912) 388-7039 used across Palm's other ShowMojo listings. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "3d6869a1-ede2-4bf2-8783-589c2d2c0e0b",
+     "domain": "palmpropertymgt.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "48",
+     "source_url": "https://www.zillow.com/homes/4419-Caroline-Dr-D-Savannah,-GA-31404_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-21"
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "1",
+    "2",
+    "8",
+    "9",
+    "08",
+    "10",
+    "13",
+    "21",
+    "48",
+    "79",
+    "175",
+    "388",
+    "912",
+    "2026",
+    "4419",
+    "7039",
+    "31404"
+   ],
+   "body": ""
+  },
+  "7fb5ab36-3aac-4104-be1d-2da45f49d1c7": {
+   "record_id": "7fb5ab36-3aac-4104-be1d-2da45f49d1c7",
+   "account_id": "0e8e785e-e3b2-44b3-9424-e70fb80fd01e",
+   "first_name": "Gilberto",
+   "job_title": "Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "sylispm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "San Antonio Station",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0e8e785e-e3b2-44b3-9424-e70fb80fd01e",
+     "domain": "sylispm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; SYLIS's own map page (sylispm.com/map/) lists 12 communities, all marked 'For Rent', including 'San Antonio Station' at 7458 Louis Pasteur Dr, San Antonio, TX. SYLIS is a pure apartment-community operator (its homepage describes overseeing 9-12 apartment communities plus retail centers), so no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0e8e785e-e3b2-44b3-9424-e70fb80fd01e",
+     "domain": "sylispm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "San Antonio Station",
+     "source_url": "https://www.sylispm.com/map/",
+     "evidence": "Listed as 'For Rent' on SYLIS Property Mgmt's own communities map page, which lists all 12 communities it manages. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "9",
+    "12",
+    "7458"
+   ],
+   "body": ""
+  },
+  "7ba5e6a5-d424-4899-96e4-3d8fbb26b71c": {
+   "record_id": "7ba5e6a5-d424-4899-96e4-3d8fbb26b71c",
+   "account_id": "2582c140-4909-4c24-9c12-e4513589d162",
+   "first_name": "Judy",
+   "job_title": "Vice President Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "cresmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Pheasant Run Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2582c140-4909-4c24-9c12-e4513589d162",
+     "domain": "cresmanagement.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; CRES Management's own community search page (cresmanagement.com/community-search-list-view.aspx) lists 'Pheasant Run Apartments' at 1102 NE Independence Ave, Lee's Summit, MO with a 'From $1,232' rate and a View Property link, one of several communities with units shown as available. CRES is an apartment-community operator (18 communities per its Apartments.com PMC profile), so no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2582c140-4909-4c24-9c12-e4513589d162",
+     "domain": "cresmanagement.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Pheasant Run Apartments",
+     "source_url": "https://www.cresmanagement.com/community-search-list-view.aspx",
+     "evidence": "Listed as an available community directly on CRES Management's own community-search page, which lists all communities it manages. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "18",
+    "232",
+    "1102"
+   ],
+   "body": ""
+  },
+  "7f55ed9d-0fb1-4b43-a566-6ff530011518": {
+   "record_id": "7f55ed9d-0fb1-4b43-a566-6ff530011518",
+   "account_id": "208de430-eedc-4a2c-8cf3-3c05cbffc6a3",
+   "first_name": "Max",
+   "job_title": "Director Of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "mo2properties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "3043 W. Cortland St. #3R",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "208de430-eedc-4a2c-8cf3-3c05cbffc6a3",
+     "domain": "mo2properties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Mo2's own AppFolio feed (motwoprop.appfolio.com/listings) shows 5 real unit listings (excluding two $0 'General Application' placeholder entries). The Cortland St #3R unit's description notes it is 'Available as early as 9/14 and flexible until 10/31' with an unusually long acceptable lease-end window (spring/summer 2027 or 2028), suggesting it has been sitting open longer than the other units, which made it the pick. Zillow has no active rental listing for this address (shows 'Off market'), and no MLS/Zumper/HotPads days figure was found within budget, so no explicit days number could be sourced."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "208de430-eedc-4a2c-8cf3-3c05cbffc6a3",
+     "domain": "mo2properties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "3043 W. Cortland St. #3R",
+     "source_url": "https://motwoprop.appfolio.com/listings/detail/745c22a2-d03a-4bc2-8c03-1cdbcd44adc4",
+     "evidence": "Listed on Mo2 Properties' own AppFolio rental-listings feed (motwoprop.appfolio.com/listings), linked from mo2properties.com/available-rentals/. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "2",
+    "3",
+    "5",
+    "9",
+    "10",
+    "14",
+    "31",
+    "2027",
+    "2028",
+    "3043"
+   ],
+   "body": ""
+  },
+  "10247454-4400-42d3-b279-1bc3e5feac67": {
+   "record_id": "10247454-4400-42d3-b279-1bc3e5feac67",
+   "account_id": "221c2370-15b4-453f-b0e1-0c29ece04240",
+   "first_name": "Robert",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "vidaltalife.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Enclave at Prestonwood Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "221c2370-15b4-453f-b0e1-0c29ece04240",
+     "domain": "vidaltalife.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Vidalta Residential's own site (vidaltaresidential.com, the live-listings front for vidaltalife.com per BBB's 'Alternate Names' for Vidalta Property Management LLC) lists 15 communities including 'The Enclave at Prestonwood Apartments' at 5930 Arapaho Road, Dallas, TX. Vidalta is a pure apartment-community operator, so no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "221c2370-15b4-453f-b0e1-0c29ece04240",
+     "domain": "vidaltalife.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "The Enclave at Prestonwood Apartments",
+     "source_url": "https://www.vidaltaresidential.com/",
+     "evidence": "Listed on Vidalta Residential's own portfolio homepage (vidaltaresidential.com), the consumer-facing site for Vidalta Property Management LLC (vidaltalife.com), confirmed as an alternate name on Vidalta's BBB profile. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "15",
+    "5930"
+   ],
+   "body": ""
+  },
+  "1341571e-f1a2-44e2-8118-4068fae9aaec": {
+   "record_id": "1341571e-f1a2-44e2-8118-4068fae9aaec",
+   "account_id": "21ded3eb-90c9-4272-aee5-a0ac24b97d1b",
+   "first_name": "Rob",
+   "job_title": "Managing Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "sylopm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "2424",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "21ded3eb-90c9-4272-aee5-a0ac24b97d1b",
+     "domain": "sylopm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; SYLO (Portland, OR) is a boutique apartment-community operator with 8 named properties found on its own site (BD52, Sunshine, Monroe, 30K, Weidler, 2424, Northwood, Holmes Park Townhomes); the 2424 page markets it as a currently leasing 9-unit building, but no street number or per-unit days figure is published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "21ded3eb-90c9-4272-aee5-a0ac24b97d1b",
+     "domain": "sylopm.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "2424",
+     "source_url": "http://www.sylopm.com/2424",
+     "evidence": "sylopm.com/2424 is SYLO's own property page for a building it manages and leases directly; the page shares the same contact details (hello@sylopm.com, 971-347-3166) as SYLO's main site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "8",
+    "9",
+    "30",
+    "52",
+    "347",
+    "971",
+    "2424",
+    "3166"
+   ],
+   "body": ""
+  },
+  "ac9804bb-4025-4dcd-a63f-ffbaec93a7ab": {
+   "record_id": "ac9804bb-4025-4dcd-a63f-ffbaec93a7ab",
+   "account_id": "4cba66f3-b501-464e-97f8-3cc3313af697",
+   "first_name": "Ayodeji",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "greenzang.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 1BR/1BA at 6610 N 8th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4cba66f3-b501-464e-97f8-3cc3313af697",
+     "domain": "greenzang.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Greenzang Properties (greenzang.com) owns/manages over 2,000 apartments across Philadelphia and operates a single AppFolio feed (greenzang.appfolio.com/listings/listings) listing individual units across many buildings rather than per-address home listings; this is apartment-community-style leasing where no per-unit days-on-market figure is published, so no explicit days signal exists for any unit."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4cba66f3-b501-464e-97f8-3cc3313af697",
+     "domain": "greenzang.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the 1BR/1BA at 6610 N 8th St",
+     "source_url": "https://greenzang.appfolio.com/listings/listings",
+     "evidence": "Listed directly on Greenzang Properties' own AppFolio rental-listings feed ('Newly Renovated and Spacious 1BR/1BA Only $895!', 6610 N 8th St., B-406, Philadelphia, PA 19126), the firm's own leasing portal. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "8",
+    "000",
+    "406",
+    "895",
+    "6610",
+    "19126"
+   ],
+   "body": ""
+  },
+  "ae2d94e6-274f-4d0e-88b8-5dfe137a3062": {
+   "record_id": "ae2d94e6-274f-4d0e-88b8-5dfe137a3062",
+   "account_id": "2084e670-e350-4791-bf6e-6724f3b15f01",
+   "first_name": "Seth",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "icmproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "3708 N. Sheffield Ave #307",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2084e670-e350-4791-bf6e-6724f3b15f01",
+     "domain": "icmproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; icm.appfolio.com/listings/ shows dozens of scattered-site Chicago units under ICM's own feed; this unit has no future 'Available <date>' caveat (implying already available) and no posted days-on-market figure. Zillow's profile for the same address (zillow.com/homes/3708-N-Sheffield-Ave-307-Chicago,-IL-60613_rb/) shows 'Off market' with no price history or Listed-for-rent row."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2084e670-e350-4791-bf6e-6724f3b15f01",
+     "domain": "icmproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "3708 N. Sheffield Ave #307",
+     "source_url": "https://icm.appfolio.com/listings/detail/6910b0c7-369b-4f81-92c5-7961280140b8",
+     "evidence": "Listed on ICM Properties' own AppFolio feed (icm.appfolio.com); the detail page footer reads 'ICM Properties has been proudly managing apartments since 1966. Call ICM Properties for details or to arrange a showing at 773 549-5443,' matching the firm's own phone number. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "307",
+    "549",
+    "773",
+    "1966",
+    "3708",
+    "5443",
+    "60613"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "039f6e9d-bd27-40b6-816b-af0d58123749",
+    "c50fd096-3cb8-4e4b-9db1-e8a94f1b8eb9",
+    "d5b4e8df-f979-441f-817e-9eee7e7b7e11",
+    "20504e05-cfc1-4487-a269-a043056f8098",
+    "37b6f640-12c9-4953-acd8-2a788c6169dd",
+    "b2fe6443-4dcc-4374-ba74-0e419364bb9e",
+    "d648f51b-96a8-4ce8-bb84-2ff9e0495183",
+    "f7c7a1b2-15e8-4fc4-a6ca-9c6deb032f82",
+    "51164417-085b-4e22-a658-f1ad41916a26",
+    "87c8a33c-0704-4a08-8e43-e7885bceac6e"
+   ],
+   [
+    "3f2e7e24-726a-473d-b136-5591d51f08ab",
+    "5e0d0b80-7e41-44c3-a820-0c5aaa049d69",
+    "a1a8f699-2176-4535-a6b9-094564d4a2ac",
+    "7fb5ab36-3aac-4104-be1d-2da45f49d1c7",
+    "7ba5e6a5-d424-4899-96e4-3d8fbb26b71c",
+    "7f55ed9d-0fb1-4b43-a566-6ff530011518",
+    "10247454-4400-42d3-b279-1bc3e5feac67",
+    "1341571e-f1a2-44e2-8118-4068fae9aaec",
+    "ac9804bb-4025-4dcd-a63f-ffbaec93a7ab",
+    "ae2d94e6-274f-4d0e-88b8-5dfe137a3062"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "23d4487b-62a8-48fc-b4b3-d5b5b557c559",
+   "reason": "openers:held",
+   "detail": "row 2 (palmpropertymgt.com): pick is held"
+  },
+  {
+   "id": "8a048282-6ddc-4036-869a-d82ccd413eba",
+   "reason": "openers:held",
+   "detail": "row 3 (cresmanagement.com): pick is held"
+  },
+  {
+   "id": "3c52281f-972b-4e4e-bed3-ed76d794a299",
+   "reason": "openers:not_sales",
+   "detail": "row 8 (vidaltalife.com): lane content"
+  },
+  {
+   "id": "d1c11f57-5c92-469a-a26c-73f6319b7967",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (jdmccormick.com): lane content"
+  },
+  {
+   "id": "5890fc4f-8b45-4ab5-96b6-0a96150f95b3",
+   "reason": "openers:not_sales",
+   "detail": "row 14 (capstone-properties.com): lane content"
+  },
+  {
+   "id": "12d2c95d-ad01-41c9-9c4e-e3ceb32fa3c3",
+   "reason": "openers:held",
+   "detail": "row 17 (yourmetropolitan.com): pick is held"
+  },
+  {
+   "id": "51c1eb2d-7c61-4053-912f-61b2b2ab2262",
+   "reason": "openers:not_sales",
+   "detail": "row 18 (cresmanagement.com): lane content"
+  },
+  {
+   "id": "4b51b930-133c-44ce-bf65-fb289d0f3d7c",
+   "reason": "openers:held",
+   "detail": "row 21 (vidaltalife.com): pick is held"
+  },
+  {
+   "id": "3d8e698a-dc35-4965-856b-29475e7b9497",
+   "reason": "openers:not_sales",
+   "detail": "row 23 (rinehartproperties.com): lane content"
+  },
+  {
+   "id": "1c1cb2e4-9fcd-45c3-9e6c-f0cfc9143d4a",
+   "reason": "openers:held",
+   "detail": "row 30 (rinehartproperties.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-08T10:00:54Z"
+}

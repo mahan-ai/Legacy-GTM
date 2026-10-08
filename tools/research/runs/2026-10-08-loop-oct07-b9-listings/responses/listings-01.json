@@ -1,0 +1,110 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "2084e670-e350-4791-bf6e-6724f3b15f01",
+      "domain": "icmproperties.com",
+      "name": "ICM Properties",
+      "listing_model": "per-address",
+      "live_listings": 68,
+      "feed_url": "https://icm.appfolio.com/listings/",
+      "category": "no_days",
+      "listing": {
+        "name": "3708 N. Sheffield Ave #307",
+        "address_full": "3708 N. Sheffield Ave., #307, Chicago, IL 60613",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://icm.appfolio.com/listings/detail/6910b0c7-369b-4f81-92c5-7961280140b8",
+        "still_live_on_feed": true,
+        "attribution": "Listed on ICM Properties' own AppFolio feed (icm.appfolio.com); the detail page footer reads 'ICM Properties has been proudly managing apartments since 1966. Call ICM Properties for details or to arrange a showing at 773 549-5443,' matching the firm's own phone number."
+      },
+      "evidence": "icm.appfolio.com/listings/ shows dozens of scattered-site Chicago units under ICM's own feed; this unit has no future 'Available <date>' caveat (implying already available) and no posted days-on-market figure. Zillow's profile for the same address (zillow.com/homes/3708-N-Sheffield-Ave-307-Chicago,-IL-60613_rb/) shows 'Off market' with no price history or Listed-for-rent row.",
+      "unknowns": "Could not source an explicit days-listed figure for any ICM unit within budget: Zillow treats these addresses as off-market (no active rental ad, no price history), so MLS/Zumper/HotPads were not checked for this large per-address portfolio. Did not verify which of the ~68 live units is actually the single oldest."
+    },
+    {
+      "account_id": "03808639-92aa-4d1f-9bc1-955dabeba271",
+      "domain": "capstone-properties.com",
+      "name": "Capstone Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://capstone-properties.com/wayland-square/",
+      "category": "no_days",
+      "listing": {
+        "name": "Wayland Manor",
+        "address_full": "500 Angell St, Providence, RI 02906",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://capstone-properties.com/wayland-square/",
+        "still_live_on_feed": true,
+        "attribution": "capstone-properties.com/wayland-square advertises 'Available in busy Wayland Square - 500 Angell Street'; the property's own contact page (waylandmanor.com/contact) lists the email office.wayland@capstone-properties.com, confirming Capstone manages this community directly."
+      },
+      "evidence": "Capstone's own site markets current availability at Wayland Manor (500 Angell St); third-party listing sites (apartments.com, apartmentfinder.com) show it as an active ~109-unit community with units open now, but as an apartment-community operator Capstone has no per-unit days-on-market figure on its own channel.",
+      "unknowns": "Could not confirm live public availability copy for Garden City Apartments (Cranston, RI) on capstone-properties.com beyond a 'now managing' announcement page, so it was not used as the pick. No Zillow/MLS days check was done since apartment communities carry no per-unit days signal per the method."
+    },
+    {
+      "account_id": "21ded3eb-90c9-4272-aee5-a0ac24b97d1b",
+      "domain": "sylopm.com",
+      "name": "SYLO Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 8,
+      "feed_url": "http://www.sylopm.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "2424",
+        "address_full": null,
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "http://www.sylopm.com/2424",
+        "still_live_on_feed": true,
+        "attribution": "sylopm.com/2424 is SYLO's own property page for a building it manages and leases directly; the page shares the same contact details (hello@sylopm.com, 971-347-3166) as SYLO's main site."
+      },
+      "evidence": "SYLO (Portland, OR) is a boutique apartment-community operator with 8 named properties found on its own site (BD52, Sunshine, Monroe, 30K, Weidler, 2424, Northwood, Holmes Park Townhomes); the 2424 page markets it as a currently leasing 9-unit building, but no street number or per-unit days figure is published.",
+      "unknowns": "SYLO's own page for 2424 gives only 'right off E Burnside St in Portland,' not a full street address, so address_full could not be verified and was left null rather than invented. Note: syloapartments.com (Zionsville, IN) is an unrelated same-named brand and was excluded as a name collision."
+    },
+    {
+      "account_id": "189063fa-4911-401a-a2c9-364dec1251fd",
+      "domain": "yourmetropolitan.com",
+      "name": "Metropolitan Management",
+      "listing_model": "apartment-community",
+      "live_listings": 30,
+      "feed_url": "https://yourmetropolitan.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the one-bedroom at Metropolitan Bala",
+        "address_full": "2746 Belmont Avenue, APT #503, Philadelphia, PA 19131",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://yourmetropolitan.appfolio.com/listings/listings",
+        "still_live_on_feed": true,
+        "attribution": "Listed on yourmetropolitan.appfolio.com, Metropolitan Management's own AppFolio feed; the unit's description explicitly names 'metropolitan bala' as the community, matching the firm's branding and its contact page listing a Bala property manager."
+      },
+      "evidence": "yourmetropolitan.appfolio.com/listings/listings shows dozens of units across multiple named apartment communities (Bala, Narberth Square, Highgate, Doylestown, Runnemede, Marlton, etc.) with only forward-looking 'Available <date>' fields, consistent with an apartment-community operator that carries no per-unit days-on-market signal.",
+      "unknowns": "The feed's full unit count could not be precisely tallied from the fetched text (it was long and partially truncated); 30 is an approximate lower bound, not an exact count. No per-unit days figure exists for this feed, per the apartment-community rule."
+    },
+    {
+      "account_id": "17158500-df9c-4309-ac15-9531bded178f",
+      "domain": "legendsre.com",
+      "name": "Legends Realty",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://www.centralflrentals.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "205 Fairway Drive",
+        "address_full": "205 Fairway Drive, Longwood, FL 32779",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.centralflrentals.com/_system/listings/389/205-Fairway-Drive-Longwood-FL-32779-US",
+        "still_live_on_feed": true,
+        "attribution": "Listed on centralflrentals.com, Legends Realty's own listing system. legendsre.com and legendsrealty.com both identify the company as Legends Realty, 290 Waymont Ct, Lake Mary, FL, phone 407-333-1010 - matching centralflrentals.com exactly."
+      },
+      "evidence": "centralflrentals.com/_system/listings/389/205-Fairway-Drive-Longwood-FL-32779-US shows this condo as 'For Rent', 'Date Available: Immediately', with no posted days-on-market number. Name-collision check: legendsre.appfolio.com (Jacksonville, Duval County single-family/townhome listings) shares the 'legendsre' name but not the domain's city or phone - it belongs to an unrelated Jacksonville-area 'Legends' brand (propertymanagementlegends.com / Nick Brower, Jacksonville Beach), not to legendsre.com's actual Lake Mary/Orlando company, so it was excluded.",
+      "unknowns": "Zillow had no active rental page or price history for 205 Fairway Drive or for a second candidate (5166 Hawkstone Dr, Sanford) - both resolved to for-sale Zestimate profiles only - so no sourced days-listed number could be found within budget. Could not determine which of Legends Realty's several live listings (only 5 seen via search snippets; the full feed likely has more) is the actual oldest, since none carry a posted listed-date on the firm's own site."
+    }
+  ]
+}

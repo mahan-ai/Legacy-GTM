@@ -1,0 +1,345 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-find-capstone-properties-com",
+ "label": "loop-oct07-b9-find-capstone-properties-com",
+ "started": "2026-10-08T08:51:15Z",
+ "ended": "2026-10-08T08:52:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:capstone-properties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Capstone Properties"
+    }
+   ],
+   "seconds": 0.123
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:capstone-properties.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:capstone-properties.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 16.765
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:capstone-properties.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 24.962
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:capstone-properties.com:ACwAAC4ZgJABoPPz95JfBH53FMlnoLtfHrJcqYo",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:capstone-properties.com:ACwAAAZPGTEBaEqA2T0_HG4-2Z7fGileaMOiCjU",
+     "reason": "label:company_mismatch",
+     "detail": "Capstone Properties"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAZPGTEBaEqA2T0_HG4-2Z7fGileaMOiCjU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAIOgQ8BeClluD02BQTDjBWPAa3WfYvEweQ",
+     "reason": "label:company_mismatch",
+     "detail": "Capstone Properties"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAIOgQ8BeClluD02BQTDjBWPAa3WfYvEweQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAABbWOygB63RW834zNeOriCM8YnxfNuFlf7Q",
+     "reason": "label:company_mismatch",
+     "detail": "Capstone Properties of Lafayette"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAABbWOygB63RW834zNeOriCM8YnxfNuFlf7Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAoSs3gBo5X061pedJVJkFYh2xyRCP8F0zw",
+     "reason": "label:company_mismatch",
+     "detail": "Capstone Properties, LLC"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAoSs3gBo5X061pedJVJkFYh2xyRCP8F0zw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAIdUB4B7qe5fAZ6_I5ly1uTG-i0E9Gwezw",
+     "reason": "label:company_mismatch",
+     "detail": "Capstone Properties, LLC"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAIdUB4B7qe5fAZ6_I5ly1uTG-i0E9Gwezw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAC4ZgJABoPPz95JfBH53FMlnoLtfHrJcqYo",
+     "reason": "label:company_mismatch",
+     "detail": "Augusta Lawn Care"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAFzxBQB9TYP1BrmowIMXD1jpfu7R92dolo",
+     "reason": "label:company_mismatch",
+     "detail": "Capstone Properties"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAFzxBQB9TYP1BrmowIMXD1jpfu7R92dolo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAETsqvsBUauyBTLahuTyCNHcb9r4yFESbv0",
+     "reason": "label:company_mismatch",
+     "detail": "Capstone Properties"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAETsqvsBUauyBTLahuTyCNHcb9r4yFESbv0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAWzdogBxUexsPMrbSM4hbQ9yXIfBRQUB7Y",
+     "reason": "label:company_mismatch",
+     "detail": "Capstone Properties"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAWzdogBxUexsPMrbSM4hbQ9yXIfBRQUB7Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 29.92
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:capstone-properties.com:ACwAAAZPGTEBaEqA2T0_HG4-2Z7fGileaMOiCjU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAZPGTEBaEqA2T0_HG4-2Z7fGileaMOiCjU -> https://www.linkedin.com/in/paul-griesinger-1295462b"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAABbWOygB63RW834zNeOriCM8YnxfNuFlf7Q",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABbWOygB63RW834zNeOriCM8YnxfNuFlf7Q -> https://www.linkedin.com/in/keith-montero-88838ba8"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAETsqvsBUauyBTLahuTyCNHcb9r4yFESbv0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAETsqvsBUauyBTLahuTyCNHcb9r4yFESbv0 -> https://www.linkedin.com/in/joanna-boyer-44b31a283"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAWzdogBxUexsPMrbSM4hbQ9yXIfBRQUB7Y",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAWzdogBxUexsPMrbSM4hbQ9yXIfBRQUB7Y -> https://www.linkedin.com/in/jennifer-klemmer-5a004728"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:capstone-properties.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000515,
+  "total_usd": 0.0565,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0565,
+  "usd_per_person": 0.0071
+ },
+ "timings": {
+  "total_seconds": 71.771,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.123,
+   "linkedin": 16.765,
+   "website": 24.962,
+   "extract": 0.0,
+   "label": 29.92,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-capstone-properties-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-capstone-properties-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0565,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000381,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "capstone-properties.com",
+    "record_id": "03808639-92aa-4d1f-9bc1-955dabeba271",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Capstone Properties",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/capstone-properties",
+     "linkedin": "https://www.linkedin.com/company/capstone-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'capstoneproperties'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 6,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "capstone-properties.com",
+     "old": null,
+     "new": "Capstone Properties",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "capstone-properties.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

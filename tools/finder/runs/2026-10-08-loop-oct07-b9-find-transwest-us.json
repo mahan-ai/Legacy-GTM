@@ -1,0 +1,331 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-find-transwest-us",
+ "label": "loop-oct07-b9-find-transwest-us",
+ "started": "2026-10-08T08:53:27Z",
+ "ended": "2026-10-08T08:54:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:transwest.us",
+     "reason": "identity:name_fix",
+     "detail": "None -> Transwest Properties, Inc."
+    }
+   ],
+   "seconds": 1.771
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:transwest.us:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:transwest.us:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 22.233
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:transwest.us",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:transwest.us",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 24.975
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:transwest.us:ACwAADocm_8BtM0vFua7xDCfU4Mpdn0qUrtqxQA",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:transwest.us:ACwAAAGhfoYBk4b980UHy7sOecniJ8nOrp_E6M4",
+     "reason": "label:company_mismatch",
+     "detail": "Transwest Properties, Inc."
+    },
+    {
+     "id": "li:transwest.us:ACwAAAGhfoYBk4b980UHy7sOecniJ8nOrp_E6M4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:transwest.us:ACwAAAdr6bUBsddYqCdls9MbUxLRlsAHdD5iFjA",
+     "reason": "label:company_mismatch",
+     "detail": "TRANSWEST PROPERTIES, INC."
+    },
+    {
+     "id": "li:transwest.us:ACwAAAdr6bUBsddYqCdls9MbUxLRlsAHdD5iFjA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:transwest.us:ACwAAALwN2YBE_WgyoC9tASSZZOWiJL7F2b8hJg",
+     "reason": "label:company_mismatch",
+     "detail": "TRANSWEST PROPERTIES, INC."
+    },
+    {
+     "id": "li:transwest.us:ACwAAALwN2YBE_WgyoC9tASSZZOWiJL7F2b8hJg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:transwest.us:ACwAACNN27QByhxePu65M6nQQAYtCnyzHXH6bZU",
+     "reason": "label:company_mismatch",
+     "detail": "TRANSWEST PROPERTIES, INC."
+    },
+    {
+     "id": "li:transwest.us:ACwAACNN27QByhxePu65M6nQQAYtCnyzHXH6bZU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:transwest.us:ACwAACN0liwBABsDMi0rxcGBjdPjvnch7lm6kGg",
+     "reason": "label:company_mismatch",
+     "detail": "TRANSWEST PROPERTIES, INC."
+    },
+    {
+     "id": "li:transwest.us:ACwAACN0liwBABsDMi0rxcGBjdPjvnch7lm6kGg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:transwest.us:ACwAAD4fatAB5ZznqW7k6J81lGxzuyjnV8_3rMs",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:transwest.us:ACwAABZtW0cB7xZTCKQVzGqjGufj3fDM0bCQnVo",
+     "reason": "label:company_mismatch",
+     "detail": "Transwest Properties"
+    },
+    {
+     "id": "li:transwest.us:ACwAABZtW0cB7xZTCKQVzGqjGufj3fDM0bCQnVo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:transwest.us:ACwAACVjiRIBrOiqrAYwUyal0NyHzizkZVPT7kw",
+     "reason": "label:company_mismatch",
+     "detail": "TRANSWEST PROPERTIES, INC."
+    },
+    {
+     "id": "li:transwest.us:ACwAACVjiRIBrOiqrAYwUyal0NyHzizkZVPT7kw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.984
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:transwest.us:ACwAAAGhfoYBk4b980UHy7sOecniJ8nOrp_E6M4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAGhfoYBk4b980UHy7sOecniJ8nOrp_E6M4 -> https://www.linkedin.com/in/mike-hanson-a321b59"
+    },
+    {
+     "id": "li:transwest.us:ACwAABZtW0cB7xZTCKQVzGqjGufj3fDM0bCQnVo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABZtW0cB7xZTCKQVzGqjGufj3fDM0bCQnVo -> https://www.linkedin.com/in/linda-meraz-31b016a6"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:transwest.us",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.059,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000207,
+  "total_usd": 0.0662,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0662,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 63.964,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.771,
+   "linkedin": 22.233,
+   "website": 24.975,
+   "extract": 0.0,
+   "label": 14.984,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-transwest-us-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-transwest-us-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0662,
+   "by_kind": {
+    "persona_profile": 0.059,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000207,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "transwest.us",
+    "record_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Transwest Properties, Inc.",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/transwest-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/transwest-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'transwest'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "transwest.us",
+     "old": null,
+     "new": "Transwest Properties, Inc.",
+     "source": "title"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "transwest.us",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

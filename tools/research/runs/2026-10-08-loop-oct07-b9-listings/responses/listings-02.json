@@ -1,0 +1,110 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "2582c140-4909-4c24-9c12-e4513589d162",
+      "domain": "cresmanagement.com",
+      "name": "CRES Management, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 18,
+      "feed_url": "https://www.cresmanagement.com/community-search-list-view.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "Pheasant Run Apartments",
+        "address_full": "1102 Northeast Independence Avenue, Lee's Summit, MO 64086",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.cresmanagement.com/community-search-list-view.aspx",
+        "still_live_on_feed": true,
+        "attribution": "Listed as an available community directly on CRES Management's own community-search page, which lists all communities it manages."
+      },
+      "evidence": "CRES Management's own community search page (cresmanagement.com/community-search-list-view.aspx) lists 'Pheasant Run Apartments' at 1102 NE Independence Ave, Lee's Summit, MO with a 'From $1,232' rate and a View Property link, one of several communities with units shown as available. CRES is an apartment-community operator (18 communities per its Apartments.com PMC profile), so no per-unit days-on-market figure exists.",
+      "unknowns": "No specific unit number or floor plan name was shown on the list page, only the community-level availability and price range; exact move-in/listed date for any single unit is not published."
+    },
+    {
+      "account_id": "208de430-eedc-4a2c-8cf3-3c05cbffc6a3",
+      "domain": "mo2properties.com",
+      "name": "Mo2 Properties",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://motwoprop.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "3043 W. Cortland St. #3R",
+        "address_full": "3043 W Cortland St, Chicago, IL 60647",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://motwoprop.appfolio.com/listings/detail/745c22a2-d03a-4bc2-8c03-1cdbcd44adc4",
+        "still_live_on_feed": true,
+        "attribution": "Listed on Mo2 Properties' own AppFolio rental-listings feed (motwoprop.appfolio.com/listings), linked from mo2properties.com/available-rentals/."
+      },
+      "evidence": "Mo2's own AppFolio feed (motwoprop.appfolio.com/listings) shows 5 real unit listings (excluding two $0 'General Application' placeholder entries). The Cortland St #3R unit's description notes it is 'Available as early as 9/14 and flexible until 10/31' with an unusually long acceptable lease-end window (spring/summer 2027 or 2028), suggesting it has been sitting open longer than the other units, which made it the pick. Zillow has no active rental listing for this address (shows 'Off market'), and no MLS/Zumper/HotPads days figure was found within budget, so no explicit days number could be sourced.",
+      "unknowns": "Could not source an explicit days-on-market figure for any Mo2 unit: Zillow shows the checked addresses as off-market (no rental price history), and MLS mirrors/Zumper/HotPads were not checked due to the per-account Exa call budget."
+    },
+    {
+      "account_id": "0e8e785e-e3b2-44b3-9424-e70fb80fd01e",
+      "domain": "sylispm.com",
+      "name": "SYLIS Property Mgmt, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 12,
+      "feed_url": "https://www.sylispm.com/map/",
+      "category": "no_days",
+      "listing": {
+        "name": "San Antonio Station",
+        "address_full": "7458 Louis Pasteur Dr, San Antonio, TX",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.sylispm.com/map/",
+        "still_live_on_feed": true,
+        "attribution": "Listed as 'For Rent' on SYLIS Property Mgmt's own communities map page, which lists all 12 communities it manages."
+      },
+      "evidence": "SYLIS's own map page (sylispm.com/map/) lists 12 communities, all marked 'For Rent', including 'San Antonio Station' at 7458 Louis Pasteur Dr, San Antonio, TX. SYLIS is a pure apartment-community operator (its homepage describes overseeing 9-12 apartment communities plus retail centers), so no per-unit days-on-market figure exists.",
+      "unknowns": "No specific unit or floor plan availability data was published on the map/portfolio pages checked, only community-level 'For Rent' status."
+    },
+    {
+      "account_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+      "domain": "transwest.us",
+      "name": "Transwest Properties, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://www.transwest.us/map/",
+      "category": "no_days",
+      "listing": {
+        "name": "Rio Cancion",
+        "address_full": "East River Road, Tucson, AZ 85701",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.collegerentals.com/company-transwest-properties-inc",
+        "still_live_on_feed": true,
+        "attribution": "Listed under Transwest Properties, Inc.'s company profile on CollegeRentals.com, which names Transwest as the managing company for this community, consistent with Transwest's own site describing itself as managing multifamily communities in Arizona and Oklahoma."
+      },
+      "evidence": "Transwest Properties' own map page (transwest.us/map/) is a JS-rendered search widget that did not expose community names to the fetch tool, but CollegeRentals.com's Transwest company page lists 'Rio Cancion' (East River Road, Tucson, AZ 85701) as '1-2 Bed Available Now', attributed to Transwest Properties, Inc. Transwest is an apartment-community operator (per its own homepage and LinkedIn profile), so no per-unit days-on-market figure exists.",
+      "unknowns": "Could not load transwest.us/map/'s actual community list directly (JS-rendered, not captured by the fetch tool); relied on a third-party aggregator (CollegeRentals.com) for the specific community name, which explicitly credits Transwest Properties, Inc. as manager. Exact per-unit availability date not published."
+    },
+    {
+      "account_id": "221c2370-15b4-453f-b0e1-0c29ece04240",
+      "domain": "vidaltalife.com",
+      "name": "Vidalta Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 15,
+      "feed_url": "https://www.vidaltaresidential.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Enclave at Prestonwood Apartments",
+        "address_full": "5930 Arapaho Road, Dallas, TX",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.vidaltaresidential.com/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on Vidalta Residential's own portfolio homepage (vidaltaresidential.com), the consumer-facing site for Vidalta Property Management LLC (vidaltalife.com), confirmed as an alternate name on Vidalta's BBB profile."
+      },
+      "evidence": "Vidalta Residential's own site (vidaltaresidential.com, the live-listings front for vidaltalife.com per BBB's 'Alternate Names' for Vidalta Property Management LLC) lists 15 communities including 'The Enclave at Prestonwood Apartments' at 5930 Arapaho Road, Dallas, TX. Vidalta is a pure apartment-community operator, so no per-unit days-on-market figure exists.",
+      "unknowns": "No per-unit or floor-plan-level vacancy/availability data was shown on the portfolio homepage; only community names and addresses. Could not confirm which specific unit(s), if any, are currently vacant at Prestonwood."
+    }
+  ]
+}

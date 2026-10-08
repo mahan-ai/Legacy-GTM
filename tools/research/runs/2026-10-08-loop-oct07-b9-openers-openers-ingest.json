@@ -1,0 +1,86 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-08-loop-oct07-b9-openers-openers-ingest",
+ "label": "loop-oct07-b9-openers-openers-ingest",
+ "started": "2026-10-08T10:00:54Z",
+ "ended": "2026-10-08T10:00:54Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 30,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "23d4487b-62a8-48fc-b4b3-d5b5b557c559",
+     "reason": "openers:held",
+     "detail": "row 2 (palmpropertymgt.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "8a048282-6ddc-4036-869a-d82ccd413eba",
+     "reason": "openers:held",
+     "detail": "row 3 (cresmanagement.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "3c52281f-972b-4e4e-bed3-ed76d794a299",
+     "reason": "openers:not_sales",
+     "detail": "row 8 (vidaltalife.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "d1c11f57-5c92-469a-a26c-73f6319b7967",
+     "reason": "openers:not_sales",
+     "detail": "row 11 (jdmccormick.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "5890fc4f-8b45-4ab5-96b6-0a96150f95b3",
+     "reason": "openers:not_sales",
+     "detail": "row 14 (capstone-properties.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "12d2c95d-ad01-41c9-9c4e-e3ceb32fa3c3",
+     "reason": "openers:held",
+     "detail": "row 17 (yourmetropolitan.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "51c1eb2d-7c61-4053-912f-61b2b2ab2262",
+     "reason": "openers:not_sales",
+     "detail": "row 18 (cresmanagement.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "4b51b930-133c-44ce-bf65-fb289d0f3d7c",
+     "reason": "openers:held",
+     "detail": "row 21 (vidaltalife.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "3d8e698a-dc35-4965-856b-29475e7b9497",
+     "reason": "openers:not_sales",
+     "detail": "row 23 (rinehartproperties.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "1c1cb2e4-9fcd-45c3-9e6c-f0cfc9143d4a",
+     "reason": "openers:held",
+     "detail": "row 30 (rinehartproperties.com): pick is held (carried from prepare)"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-08-loop-oct07-b9-openers",
+  "today": "2026-10-08",
+  "openers_path": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/research/runs/2026-10-08-loop-oct07-b9-openers-openers.json",
+  "openers_written": 20,
+  "file_errors": [],
+  "unknown_record_ids": []
+ }
+}

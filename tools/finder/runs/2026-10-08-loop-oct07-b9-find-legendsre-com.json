@@ -1,0 +1,392 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-find-legendsre-com",
+ "label": "loop-oct07-b9-find-legendsre-com",
+ "started": "2026-10-08T08:51:51Z",
+ "ended": "2026-10-08T08:53:43Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:legendsre.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Legends Realty"
+    }
+   ],
+   "seconds": 1.383
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:legendsre.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:legendsre.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 16.709
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:legendsre.com",
+     "reason": "website:redirected",
+     "detail": "centralflrentals.com"
+    },
+    {
+     "id": "site:legendsre.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 64.981
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:legendsre.com:christina-nelson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:legendsre.com:errol-castro",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor/ Business Developer/Leasing"
+    },
+    {
+     "id": "web:legendsre.com:angel-ednalopez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Staff"
+    },
+    {
+     "id": "web:legendsre.com:yaya-mojica",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant / Maintenance Supervisor"
+    },
+    {
+     "id": "web:legendsre.com:darrell-battlerunner",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor"
+    },
+    {
+     "id": "web:legendsre.com:colin-walkup",
+     "reason": "label:not_target",
+     "detail": "Sales Licensed Realtor"
+    },
+    {
+     "id": "web:legendsre.com:linda-trocine",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:legendsre.com:maria-stinsons",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor/ Business Developer/Leasing"
+    },
+    {
+     "id": "web:legendsre.com:damian-weilbacher",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor/ Business Developer/Leasing"
+    },
+    {
+     "id": "web:legendsre.com:jasmine-lightbourne",
+     "reason": "label:not_target",
+     "detail": "Licensed Sales Associate/Business Developer/Leasing"
+    },
+    {
+     "id": "web:legendsre.com:april-johnson",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor/ Business Developer/Leasing"
+    },
+    {
+     "id": "web:legendsre.com:jim-thomas",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:legendsre.com:ACwAAAFxbp4BOIWuGnlH8Eq_CjgjhMlAXFYE-Dg",
+     "reason": "label:company_mismatch",
+     "detail": "Legends Realty"
+    },
+    {
+     "id": "li:legendsre.com:ACwAAAFxbp4BOIWuGnlH8Eq_CjgjhMlAXFYE-Dg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legendsre.com:ACwAAAJTvPYBnn53_RvD6mysmseqP2oGPwajy98",
+     "reason": "label:company_mismatch",
+     "detail": "Legends Realty"
+    },
+    {
+     "id": "li:legendsre.com:ACwAAAJTvPYBnn53_RvD6mysmseqP2oGPwajy98",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legendsre.com:ACwAAAJUsToBE1JaTQUZESrhHfVan8TvaE-4yF4",
+     "reason": "label:company_mismatch",
+     "detail": "Legends Realty"
+    },
+    {
+     "id": "li:legendsre.com:ACwAAAJUsToBE1JaTQUZESrhHfVan8TvaE-4yF4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legendsre.com:ACwAAEm0xcEBZeRFXotA0y6JC9wh8_tghm76LeI",
+     "reason": "label:company_mismatch",
+     "detail": "Legends Realty"
+    },
+    {
+     "id": "li:legendsre.com:ACwAAEm0xcEBZeRFXotA0y6JC9wh8_tghm76LeI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legendsre.com:ACwAABApXHcBkynwEdS_RCzlofvuBlUIqqaSzYs",
+     "reason": "label:company_mismatch",
+     "detail": "Legends Realty"
+    },
+    {
+     "id": "li:legendsre.com:ACwAABApXHcBkynwEdS_RCzlofvuBlUIqqaSzYs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legendsre.com:ACwAAAu3tvoBJYsch3oQN07y_oG8xIBWdQXJQG0",
+     "reason": "label:company_mismatch",
+     "detail": "Legends Realty"
+    },
+    {
+     "id": "li:legendsre.com:ACwAAAu3tvoBJYsch3oQN07y_oG8xIBWdQXJQG0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:legendsre.com:tina-lopez",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:legendsre.com:dan-lopez",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.211
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:legendsre.com:dan-lopez",
+     "reason": "merge:duplicate",
+     "detail": "li:legendsre.com:ACwAAAJTvPYBnn53_RvD6mysmseqP2oGPwajy98"
+    },
+    {
+     "id": "web:legendsre.com:tina-lopez",
+     "reason": "merge:duplicate",
+     "detail": "li:legendsre.com:ACwAAAJUsToBE1JaTQUZESrhHfVan8TvaE-4yF4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:legendsre.com:ACwAAAJUsToBE1JaTQUZESrhHfVan8TvaE-4yF4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAJUsToBE1JaTQUZESrhHfVan8TvaE-4yF4 -> https://www.linkedin.com/in/tina-m-lopez-68737789"
+    },
+    {
+     "id": "li:legendsre.com:ACwAABApXHcBkynwEdS_RCzlofvuBlUIqqaSzYs",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABApXHcBkynwEdS_RCzlofvuBlUIqqaSzYs -> https://www.linkedin.com/in/karim-pacheco-30798176"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:legendsre.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.044,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001175,
+  "total_usd": 0.0452,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0452,
+  "usd_per_person": 0.0075
+ },
+ "timings": {
+  "total_seconds": 110.292,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.383,
+   "linkedin": 16.709,
+   "website": 64.981,
+   "extract": 0.008,
+   "label": 27.211,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-legendsre-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-legendsre-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0452,
+   "by_kind": {
+    "persona_profile": 0.044,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000334,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "legendsre.com",
+    "record_id": "17158500-df9c-4309-ac15-9531bded178f",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Legends Realty",
+     "name_source": "json_ld",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/legends-realty",
+     "linkedin": "https://www.linkedin.com/company/legends-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'legendsre'; the site's json_ld does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.centralflrentals.com/our-team"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "legendsre.com",
+     "old": null,
+     "new": "Legends Realty",
+     "source": "json_ld"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "legendsre.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

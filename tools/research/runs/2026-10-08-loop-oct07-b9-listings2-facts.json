@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-08-loop-oct07-b9-listings2",
+ "generated_at": "2026-10-08T09:46:05Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+   "domain": "realtyroundup.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Realty Roundup's own feed (realtyroundup.api.findigs.com/listings), fetched 2026-10-08, lists 4003 Ews Woods Blvd, Stockton, CA 95206 as 'Available Now' at $2,695. Zillow's price history for that address (https://www.zillow.com/homes/4003-Ews-Woods-Blvd-Stockton,-CA-95206_rb/) shows '8/7/2026 Listed for rent $2,750' then '9/9/2026 Price change $2,695', with no removal event since -- today (2026-10-08) minus 8/7/2026 = 62 days, inside the 30-69 window."
+  },
+  {
+   "scope": "account",
+   "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+   "domain": "realtyroundup.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_name",
+   "value": "4003 Ews Woods Blvd",
+   "source_url": "https://www.zillow.com/homes/4003-Ews-Woods-Blvd-Stockton,-CA-95206_rb/",
+   "evidence": "Address, rent, and description match Realty Roundup's own live feed (realtyroundup.api.findigs.com/listings, listed as 'Spacious Four Bedroom Home in Western Ranch'), which carries DRE#00656926 (Realty Roundup's license). Zillow's current rent ($2,695, after the 9/9/2026 price change) matches the feed's listed rent exactly. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "133b8d87-6f49-4db0-aa30-179b1497d1fc",
+   "domain": "realtyroundup.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_days",
+   "value": "62",
+   "source_url": "https://www.zillow.com/homes/4003-Ews-Woods-Blvd-Stockton,-CA-95206_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-07"
+  }
+ ]
+}

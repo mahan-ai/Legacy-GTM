@@ -1,0 +1,382 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-find-cresmanagement-com",
+ "label": "loop-oct07-b9-find-cresmanagement-com",
+ "started": "2026-10-08T08:52:05Z",
+ "ended": "2026-10-08T08:53:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:cresmanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> CRES Management, LLC"
+    }
+   ],
+   "seconds": 0.202
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:cresmanagement.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:cresmanagement.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 22.309
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cresmanagement.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 54.636
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 26,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:cresmanagement.com:ACwAAAL4CR4BUeD5CRcUrVGPxUIpnorT8gbfSfI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAAALtgOYByxDGItV77aLLH1nxyNK_mDc2xjc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAAALtk60BMO2u93AnFzRCPmR-APApn5QHz-w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAABhHv8sBQrkthi7mu4jp7TdpuLj-CQ5_hh8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cresmanagement.com:aaron-parker",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:cresmanagement.com:jeff-miller",
+     "reason": "label:not_target",
+     "detail": "Acquisition Analyst"
+    },
+    {
+     "id": "web:cresmanagement.com:berit-evenstad",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cresmanagement.com:laura-heard",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager TX, IN & MO"
+    },
+    {
+     "id": "web:cresmanagement.com:christina-casebolt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cresmanagement.com:ada-owen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cresmanagement.com:terri-richey",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:cresmanagement.com:maddie-crozier",
+     "reason": "label:not_target",
+     "detail": "Assistant Marketing Director"
+    },
+    {
+     "id": "web:cresmanagement.com:marsha-jones",
+     "reason": "label:not_target",
+     "detail": "Accountant/Utility Specialist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cresmanagement.com:ACwAACP4GHgB5Jl3mRBPm1_1TuNLReRD21OpLJQ",
+     "reason": "label:company_mismatch",
+     "detail": "Cres Management"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAACP4GHgB5Jl3mRBPm1_1TuNLReRD21OpLJQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAAFVOpB0BUOV9cT0AFkpRqFp0YxnDHNJazv4",
+     "reason": "label:company_mismatch",
+     "detail": "CRES Management, LLC"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAAFVOpB0BUOV9cT0AFkpRqFp0YxnDHNJazv4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAAFhV7oMBIIXB1bNsuVT-yPiR6FivG6STww0",
+     "reason": "label:company_mismatch",
+     "detail": "CRES Management, LLC"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAAFhV7oMBIIXB1bNsuVT-yPiR6FivG6STww0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAAAZRD3MBDG3y5Mu2-trVH9LD9nxVr1Pf1mg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAACmjX58BeHWQwgE4coc6_CNHUwK1bhDsoUE",
+     "reason": "label:company_mismatch",
+     "detail": "CRES Management, LLC"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAACmjX58BeHWQwgE4coc6_CNHUwK1bhDsoUE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAABO6AGgBwEnxnrKxTj61Tz1sy_sK8ABSKLE",
+     "reason": "label:company_mismatch",
+     "detail": "CRES Management, LLC"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAABO6AGgBwEnxnrKxTj61Tz1sy_sK8ABSKLE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAADmWQ8oBXLKseJx7mhFMoflC6kTOsi5VfwA",
+     "reason": "label:company_mismatch",
+     "detail": "CRES Management, LLC"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAADmWQ8oBXLKseJx7mhFMoflC6kTOsi5VfwA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAABnvlFEBvWLDGnmCqMKazNEWfaIv8MG1bOs",
+     "reason": "label:company_mismatch",
+     "detail": "Cres Management"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAABnvlFEBvWLDGnmCqMKazNEWfaIv8MG1bOs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.768
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "web:cresmanagement.com:john-stephenson",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/john-stephenson-b46b0bb"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:cresmanagement.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000818,
+  "total_usd": 0.0758,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0758,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 91.919,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.202,
+   "linkedin": 22.309,
+   "website": 54.636,
+   "extract": 0.004,
+   "label": 14.768,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-cresmanagement-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-cresmanagement-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0758,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000218,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cresmanagement.com",
+    "record_id": "2582c140-4909-4c24-9c12-e4513589d162",
+    "identity": {
+     "attio_name": null,
+     "site_name": "CRES Management, LLC",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/cres-management",
+     "linkedin": "https://www.linkedin.com/company/cres-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'cresmanagement'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cresmanagement.com/Employee-Directory.aspx"
+    ],
+    "people_found": 13,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "cresmanagement.com",
+     "old": null,
+     "new": "CRES Management, LLC",
+     "source": "title"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "website": 5,
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "cresmanagement.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

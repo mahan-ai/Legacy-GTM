@@ -1,0 +1,385 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-find-vidaltalife-com",
+ "label": "loop-oct07-b9-find-vidaltalife-com",
+ "started": "2026-10-08T08:53:41Z",
+ "ended": "2026-10-08T08:54:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:vidaltalife.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Vidalta Residential"
+    }
+   ],
+   "seconds": 1.15
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:vidaltalife.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:vidaltalife.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 22.202
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:vidaltalife.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:vidaltalife.com",
+     "reason": "website:redirected",
+     "detail": "vidaltaresidential.com"
+    },
+    {
+     "id": "site:vidaltalife.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 13.87
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:vidaltalife.com:ACwAAD69s9cBIeHHZ3__vYDOgpyo7qNz5BguMyU",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:vidaltalife.com:ACwAAAYgXIkBlJQUXJu484QT7djNoknWfZ-gHt8",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Residential"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAAYgXIkBlJQUXJu484QT7djNoknWfZ-gHt8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAABpGSc8B4IlcCGrhox8vtIrhGQYIa_OmCpI",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Residential"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAABpGSc8B4IlcCGrhox8vtIrhGQYIa_OmCpI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAADXvTHkB_tlU_JsI_afKamp4yaVTUEoYDIg",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Property Management"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAADXvTHkB_tlU_JsI_afKamp4yaVTUEoYDIg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAESFpKgB3kiksN4DMcToL_wYixk4bE7P_Zs",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Property Management"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAESFpKgB3kiksN4DMcToL_wYixk4bE7P_Zs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAEExB30ByA7DdFO_R89Wv5EXEzOlZnZllWM",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Property Management"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAEExB30ByA7DdFO_R89Wv5EXEzOlZnZllWM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAADGUq_AB1y_nh-MP2m9HSlnhlChSpq94548",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Property Management"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAADGUq_AB1y_nh-MP2m9HSlnhlChSpq94548",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAACvRHV8BK7mh_Bh-Hjs05S0krFlIUeR3mFU",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Residential"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAACvRHV8BK7mh_Bh-Hjs05S0krFlIUeR3mFU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAD9OEQwBhPaFupEssEwSf9sYRMV1kE27O2A",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Property Management"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAD9OEQwBhPaFupEssEwSf9sYRMV1kE27O2A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAByKBvIB7eO_NUIiaQeqLAFfqDzjMsz2c6c",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Residential"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAByKBvIB7eO_NUIiaQeqLAFfqDzjMsz2c6c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAADkbEs0BevNwYskTnRNiPoWoeK4kibdkk94",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Property Management"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAADkbEs0BevNwYskTnRNiPoWoeK4kibdkk94",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAGzEstYBaXz__JgMkIUL5dSynFY0aKzG9_Y",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Residential"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAGzEstYBaXz__JgMkIUL5dSynFY0aKzG9_Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAF0Eee4B2YTojzCSUU0GHVJ2X0NOZgjXTSg",
+     "reason": "label:company_mismatch",
+     "detail": "Vidalta Residential"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAF0Eee4B2YTojzCSUU0GHVJ2X0NOZgjXTSg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.399
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:vidaltalife.com:ACwAAD9OEQwBhPaFupEssEwSf9sYRMV1kE27O2A",
+     "reason": "merge:duplicate",
+     "detail": "li:vidaltalife.com:ACwAAESFpKgB3kiksN4DMcToL_wYixk4bE7P_Zs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:vidaltalife.com:ACwAAD9OEQwBhPaFupEssEwSf9sYRMV1kE27O2A",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:vidaltalife.com:ACwAAESFpKgB3kiksN4DMcToL_wYixk4bE7P_Zs"
+    },
+    {
+     "id": "li:vidaltalife.com:ACwAAF0Eee4B2YTojzCSUU0GHVJ2X0NOZgjXTSg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAF0Eee4B2YTojzCSUU0GHVJ2X0NOZgjXTSg -> https://www.linkedin.com/in/lisbet-mullor-266772376"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:vidaltalife.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00018,
+  "total_usd": 0.0792,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0792,
+  "usd_per_person": 0.0072
+ },
+ "timings": {
+  "total_seconds": 50.622,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.15,
+   "linkedin": 22.202,
+   "website": 13.87,
+   "extract": 0.0,
+   "label": 13.399,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-vidaltalife-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-vidaltalife-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0792,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.00018,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "vidaltalife.com",
+    "record_id": "221c2370-15b4-453f-b0e1-0c29ece04240",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Vidalta Residential",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/vidalta-property-management",
+     "linkedin": "https://www.linkedin.com/company/vidalta-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'vidaltalife'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 11
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 11,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 10
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "vidaltalife.com",
+     "old": null,
+     "new": "Vidalta Residential",
+     "source": "title"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 10
+  },
+  "found_via_counts": {
+   "linkedin": 11
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "vidaltalife.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

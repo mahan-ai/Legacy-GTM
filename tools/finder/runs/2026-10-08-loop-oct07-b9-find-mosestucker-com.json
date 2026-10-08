@@ -1,0 +1,359 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct07-b9-find-mosestucker-com",
+ "label": "loop-oct07-b9-find-mosestucker-com",
+ "started": "2026-10-08T08:53:40Z",
+ "ended": "2026-10-08T08:54:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:mosestucker.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Moses Tucker"
+    }
+   ],
+   "seconds": 0.369
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:mosestucker.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:mosestucker.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 22.277
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.105
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:mosestucker.com:ACwAAAI5gJ8BYn9Cqnb70_Z3ESCTGZj8xsSxVSo",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAAAGEQIIBWOXYrU3DWgqiztnrMr7KIXNfImw",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAADMMnzIB2MCQoeSv68RDjxcSlV17-FXD_MU",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager & Leasing Administrator "
+    },
+    {
+     "id": "li:mosestucker.com:ACwAABpRaz0BBSWfAxQhj0zKjakso0w3GbAHxMc",
+     "reason": "label:not_target",
+     "detail": "Robotics Engineer"
+    },
+    {
+     "id": "web:mosestucker.com:paul-esterer",
+     "reason": "label:not_target",
+     "detail": "Managing Director - Northwest Arkansas Division"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mosestucker.com:ACwAABs0rcIBoSuGRjhjizj-WcfZq4_CW34fiv4",
+     "reason": "label:company_mismatch",
+     "detail": "Moses Tucker Partners"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAABs0rcIBoSuGRjhjizj-WcfZq4_CW34fiv4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAABP83O4Bu-IAM7iW3bMQb2cKrHesQmLxmiY",
+     "reason": "label:company_mismatch",
+     "detail": "Moses Tucker Partners"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAABP83O4Bu-IAM7iW3bMQb2cKrHesQmLxmiY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAAAJTcSQBD7scUQslIOjHbAX5P0aFSQ3tR_8",
+     "reason": "label:company_mismatch",
+     "detail": "Moses Tucker Partners"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAAAJTcSQBD7scUQslIOjHbAX5P0aFSQ3tR_8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAAAJyk88BX-JfXN3Ym19QzRGgXLAUctcK4GI",
+     "reason": "label:company_mismatch",
+     "detail": "Moses Tucker Partners"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAAAJyk88BX-JfXN3Ym19QzRGgXLAUctcK4GI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAAAa_UDgBJNd5Yy1l0ZrdkIdOsQEmZekjv7Q",
+     "reason": "label:company_mismatch",
+     "detail": "Moses Tucker Partners"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAAAa_UDgBJNd5Yy1l0ZrdkIdOsQEmZekjv7Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mosestucker.com:chris-monroe",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mosestucker.com:john-martin",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mosestucker.com:greyson-skokos",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mosestucker.com:eric-nelson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 9.961
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:mosestucker.com:chris-moses",
+     "reason": "merge:duplicate",
+     "detail": "li:mosestucker.com:ACwAABP83O4Bu-IAM7iW3bMQb2cKrHesQmLxmiY"
+    },
+    {
+     "id": "web:mosestucker.com:jennifer-lester",
+     "reason": "merge:duplicate",
+     "detail": "li:mosestucker.com:ACwAAAJTcSQBD7scUQslIOjHbAX5P0aFSQ3tR_8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mosestucker.com:ACwAAAJTcSQBD7scUQslIOjHbAX5P0aFSQ3tR_8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAJTcSQBD7scUQslIOjHbAX5P0aFSQ3tR_8 -> https://www.linkedin.com/in/jennifer-lester-83009a11"
+    },
+    {
+     "id": "li:mosestucker.com:ACwAAAJyk88BX-JfXN3Ym19QzRGgXLAUctcK4GI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAJyk88BX-JfXN3Ym19QzRGgXLAUctcK4GI -> https://www.linkedin.com/in/rachaelkscott"
+    },
+    {
+     "id": "web:mosestucker.com:chris-monroe",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/chris-monroe-a7054016"
+    },
+    {
+     "id": "web:mosestucker.com:greyson-skokos",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/greyson-skokos-36a0a2108"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:mosestucker.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000518,
+  "total_usd": 0.0565,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0565,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 58.717,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.369,
+   "linkedin": 22.277,
+   "website": 26.105,
+   "extract": 0.003,
+   "label": 9.961,
+   "merge": 0.002,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-mosestucker-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/d67b67e4-73e7-48d3-a66b-5b1f1e45e542/scratchpad/wt-b9/tools/finder/runs/2026-10-08-loop-oct07-b9-find-mosestucker-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0565,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.00015,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mosestucker.com",
+    "record_id": "23a28130-d1b1-42d6-8053-5513a4d9ffe5",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Moses Tucker",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/mosestuckerpartners",
+     "linkedin": "https://www.linkedin.com/company/mosestuckerpartners",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'mosestucker'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mosestucker.com/leadership"
+    ],
+    "people_found": 11,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of leasing": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "mosestucker.com",
+     "old": null,
+     "new": "Moses Tucker",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of leasing": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 6,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "mosestucker.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}
