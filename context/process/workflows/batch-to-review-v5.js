@@ -1,0 +1,169 @@
+export const meta = {
+  name: 'batch-to-review-v5',
+  description: 'One 25-account batch (or a recover re-plan of a past cohort) from find through Attio review, no dispatch; v5: 5-rung email waterfall, team-page emails, plan lock for parallel batches, skip_find for recover runs',
+  phases: [
+    { title: 'Find', detail: 'finder on the cohort, bank, re-plan, prepare listings' },
+    { title: 'Listings', detail: 'parallel listing researchers, extra round when a chain head moves' },
+    { title: 'Contact', detail: 'facts, contact rounds, frozen final plan' },
+    { title: 'Prep', detail: 'prepare openers and hooks (hooks for picks with email or on LinkedIn)' },
+    { title: 'Write', detail: 'openers and hooks in parallel, one judge' },
+    { title: 'Review', detail: 'stamp, render to Attio, batch-index row, report' },
+  ],
+}
+
+const R = args.repo
+const ENV = 'set -a && . ./.env && set +a'
+const D = args.plan_date
+const T = args.today
+const B = args.batch
+const COHORT = args.cohort
+const P = (rel) => `${R}/${rel}`
+const PLAN = `tools/planner/runs/${D}-plan.json`, ROUTING = `tools/planner/runs/${D}-routing.json`, RESEARCH = `tools/planner/runs/${D}-research.json`
+const FINAL = { plan: `tools/planner/runs/${D}-${B}-final-plan.json`, routing: `tools/planner/runs/${D}-${B}-final-routing.json`, research: `tools/planner/runs/${D}-${B}-final-research.json`, emailable: `tools/planner/runs/${D}-${B}-final-research-emailable.json` }
+const GUARD = `Work only inside ${R} (cd there first). Load secrets with "${ENV}" and never print them. Every Bash call you make MUST pass timeout: 600000. Never background a command. If a command still gets moved to the background, wait for it (check its output or report file every 30 seconds) until it has finished; never return while any command of yours is still running, and never return before every step you were given has finished. This is ONE batch of 25 accounts that stops at Luka's Attio review: NEVER run tools.ingest.dispatch, never activate or edit a Smartlead campaign, never pass --apply to tools.planner plan, never edit the planner sheet. Never change a --cap-usd value you were given. Every command writes a run report: read it; if a stage does not balance or a command exits non-zero, stop and report it in notes rather than improvising. Do not commit. Keep tool outputs short (tail/grep/head), never dump whole files.`
+const PRESENCE = `tools/finder/runs/${T}-${B}-presence-presence-facts.json`
+// Every plan writes the shared <date>-plan/-routing/-research.json, so
+// parallel batches take a lock around each plan (and the final plan's copy).
+const PLANLOCK = args.planlock
+const PLAN_CMD = (label, facts) => `${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --label ${label}${facts ? ` --facts ${facts}` : ''}`
+const LOCK_NOTE = `Every tools.planner plan command is prefixed with ${PLANLOCK} (a lock: other batches plan in parallel and share the plan files). Run plan commands EXACTLY as given, prefix included; it may wait a few minutes for the lock, which is normal.`
+const SKIP_FIND = !!args.skip_find
+const LINKEDIN = args.linkedin !== false
+const firstJson = (s) => { const m = String(s || '').match(/\{[\s\S]*\}/); if (!m) return null; try { return JSON.parse(m[0]) } catch (e) { return null } }
+
+const S_FIND = { type: 'object', required: ['find_spend_usd', 'searched', 'people_found', 'banked', 'picks', 'listings_run_id', 'listing_prompts', 'notes'], properties: {
+  find_spend_usd: { type: 'number' }, searched: { type: 'integer' }, people_found: { type: 'integer' }, banked: { type: 'integer' }, picks: { type: 'integer' },
+  listings_run_id: { type: 'string' }, listing_prompts: { type: 'array', items: { type: 'string' } }, notes: { type: 'string' } } }
+const S_WRITTEN = { type: 'object', required: ['written', 'notes'], properties: { written: { type: 'boolean' }, notes: { type: 'string' } } }
+const S_LING = { type: 'object', required: ['facts_path', 'notes'], properties: { facts_path: { type: 'string' }, notes: { type: 'string' } } }
+const S_CONTACT = { type: 'object', required: ['contact_spend_usd', 'rounds', 'emails_found', 'emails_failed', 'budget_exceeded', 'final_picks', 'with_email', 'uncovered_accounts', 'uncovered_path', 'notes'], properties: {
+  contact_spend_usd: { type: 'number' }, rounds: { type: 'integer' }, emails_found: { type: 'integer' }, emails_failed: { type: 'integer' }, budget_exceeded: { type: 'integer' },
+  final_picks: { type: 'integer' }, with_email: { type: 'integer' }, uncovered_accounts: { type: 'integer' }, uncovered_path: { type: 'string' }, notes: { type: 'string' } } }
+const S_PREP = { type: 'object', required: ['opener_run_id', 'opener_prompts', 'hooks_run_id', 'identify_prompts', 'notes'], properties: {
+  opener_run_id: { type: 'string' }, opener_prompts: { type: 'array', items: { type: 'string' } }, hooks_run_id: { type: 'string' }, identify_prompts: { type: 'array', items: { type: 'string' } }, notes: { type: 'string' } } }
+const S_STAGE = { type: 'object', required: ['ok', 'notes'], properties: { ok: { type: 'boolean' }, judge_prompts: { type: 'array', items: { type: 'string' } }, notes: { type: 'string' } } }
+const S_FINAL = { type: 'object', required: ['report_markdown', 'review_rows_written', 'spend_usd', 'index_appended', 'notes'], properties: {
+  report_markdown: { type: 'string' }, review_rows_written: { type: 'integer' }, spend_usd: { type: 'number' }, index_appended: { type: 'boolean' }, notes: { type: 'string' } } }
+
+// ---------------------------------------------------------------- Find
+phase('Find')
+const RESUME = args.resume_from === 'contact'
+const FIND_STEPS = `1. Finder, one run per account, 6 at a time: write a tiny shell script in your scratchpad that runs ONE domain, then run it with xargs -P 6 -n 1 in the FOREGROUND and wait for all of them. Per domain: ${ENV} && python3 -u -m tools.finder find --account <domain> --label ${B}-find-<slug> --cap-usd 0.20   (<slug> = the domain lowercased, each run of non [a-z0-9] -> '-'). Domains (${(args.domains || []).length}): ${(args.domains || []).join(' ')}
+   Each run writes tools/finder/runs/<UTC date>-<label>.json whose report.people_csv / report.accounts_csv name its CSVs, and report.site_email_facts names its team-page email facts file when one was written. Concatenate (python csv, header once) every people CSV into tools/finder/runs/${T}-${B}-people.csv and every accounts CSV into tools/finder/runs/${T}-${B}-accounts.csv. If any run wrote a site_email_facts file, merge them (python json: the first file's top-level keys, "facts" concatenated) into tools/finder/runs/${T}-${B}-site-email-facts.json (the bank reads it beside the people CSV by the same stem). find_spend_usd = sum of every report's cost.total_usd. Do not continue until all ${(args.domains || []).length} reports exist.
+2. Bank: ${ENV} && python3 -u -m tools.ingest.run run tools/finder/runs/${T}-${B}-people.csv --source finder --accounts-file tools/finder/runs/${T}-${B}-accounts.csv --label ${B}-bank --apply   (banked = rows passing its write stage; put its site_emails written/skipped counts in notes).
+`
+const find = RESUME ? args.find : await agent(`You run the ${SKIP_FIND ? 'plan and listing-prep steps of a RECOVER re-plan (no finder, no bank: these accounts were searched before and must NOT be searched again)' : 'find, bank and listing-prep steps'} of batch ${B}. ${GUARD} ${LOCK_NOTE}
+${SKIP_FIND ? '' : FIND_STEPS}${SKIP_FIND ? '1' : '3'}. Plan: ${PLAN_CMD(`${B}-p2`)}   picks = the total of the "picks by channel" line it prints (never read ${PLAN}: other batches overwrite it).
+${SKIP_FIND ? '2' : '4'}. Listings prep: ${ENV} && python3 -m tools.research listings prepare --accounts tools/planner/runs/${D}-${B}-p2-facts-needed.json --label ${B}-listings   It prints "run <run id>" and prompt paths; return them as ABSOLUTE paths (prefix ${R}/ when relative). No prompt = empty list.${SKIP_FIND ? ' Return find_spend_usd 0, searched = the number of accounts in the cohort file, people_found 0, banked 0.' : ''}`,
+  { label: SKIP_FIND ? 'plan+listings-prep' : 'find+bank+plan', phase: 'Find', schema: S_FIND, model: 'sonnet', effort: 'medium' })
+if (!find || !(find.banked >= 0) || find.searched < 1) return { stop: 'find step failed or incomplete', find }
+if (SKIP_FIND && !(find.picks > 0)) return { stop: 'recover re-plan has no picks', find }
+log(`find: ${find.searched} searched, ${find.people_found} people, $${find.find_spend_usd}; banked ${find.banked}; ${find.picks} picks; ${find.listing_prompts.length} listing prompts`)
+
+// ---------------------------------------------------------------- Listings
+const LISTING_RULES = `Hard rules (Luka): today is ${T}. Days = today minus the latest "Listed for rent" row in Zillow's price history, never the days-on-Zillow counter; fetch Zillow only through Exa (zillow.com/homes/<street>-<city>,-<ST>-<zip>_rb/ with the ZIP; check the page's city). No Zillow page: MLS mirrors' List Date, then Zumper "Days on market", then HotPads "Listed <date>". Pick the oldest attributable live RESIDENTIAL RENTAL listing UNDER 70 days; never one at 70+ days, not even by name; never commercial, office or retail space, never a for-sale home. with_days needs a sourced days figure of 30-69; under 30 or no signal = no_days (name the listing only). Apartment communities: the most specific open thing (a unit, a floor plan, the community) = no_days. Nothing live of their own, or everything 70+ days = none. Attribution: the listing names the firm or matches its own feed; a building the firm developed but someone else manages is not theirs. Never invent a listing, address, date or URL. At most 6 Exa calls per account (load mcp__exa__web_search_exa / mcp__exa__web_fetch_exa via ToolSearch).`
+const runListings = async (prompts, tag) => {
+  if (!prompts.length) return []
+  const groups = [[], [], []]
+  prompts.forEach((p, i) => groups[i % 3].push(p.startsWith('/') ? p : P(p)))
+  return parallel(groups.filter(g => g.length).map((g, i) => () => agent(`cd ${R} first. You are a listing researcher (tools/research/listings.py, method R5 in context/process/16-research-driven-allocation.md). For EACH prompt file below: read it in full and write exactly the JSON response it asks for to the exact path it names. ${LISTING_RULES}
+${g.join('\n')}
+Return written=true only when every response file exists and parses.`, { label: `listings-${tag}-${i + 1}`, phase: 'Listings', schema: S_WRITTEN, model: 'sonnet', effort: 'medium' })))
+}
+phase('Listings')
+const presenceRead = async () => RESUME ? { ok: !!args.presence_ok, notes: 'resumed' } : !LINKEDIN ? { ok: false, notes: 'LinkedIn on hold (Luka, 2026-10-08): presence not read' } : agent(`${GUARD} LinkedIn presence read (Luka 2026-10-08: still at the account AND 500+ connections OR posted/commented in 90 days). Run: ${ENV} && python3 -u -m tools.finder presence --needed tools/planner/runs/${D}-${B}-p2-presence-needed.json --label ${B}-presence --cap-usd 0.25 --today ${T}   ok = exit 0 and ${PRESENCE} exists (an empty needed list is ok). notes = its verdict counts and spend.`, { label: 'presence', phase: 'Listings', schema: S_STAGE, model: 'sonnet', effort: 'low' })
+const [presence] = await parallel([presenceRead, async () => { if (!RESUME) await runListings(find.listing_prompts || [], 'r1'); return null }])
+const presenceOk = !!(presence && presence.ok)
+log(`presence: ${presenceOk ? 'ok' : 'NOT read (LinkedIn picks wait for the next batch)'}; ${presence ? presence.notes : ''}`)
+const ing1 = RESUME ? { facts_path: args.facts_path } : find.listings_run_id ? await agent(`${GUARD} Run: ${ENV} && python3 -m tools.research listings ingest tools/research/runs/${find.listings_run_id}/responses/listings-*.json --run ${find.listings_run_id}   facts_path = the "facts <path>" it prints (relative to ${R}).`, { label: 'listings-ingest', phase: 'Listings', schema: S_LING, model: 'sonnet', effort: 'low' }) : null
+let facts = ing1 && ing1.facts_path ? [ing1.facts_path] : []
+
+// ---------------------------------------------------------------- Contact
+phase('Contact')
+const contactPrompt = (factsFiles, skipContact) => {
+  const F = factsFiles.concat(presenceOk ? [PRESENCE] : []).map(f => ` --facts ${f}`).join('')
+  const fl = `${B}-final${skipContact ? '2' : ''}`
+  return `You run ${skipContact ? 'the final re-plan' : 'the contact rounds and the final plan'} of batch ${B}. ${GUARD} ${LOCK_NOTE}
+${skipContact ? '' : `1. Plan with facts: ${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --label ${B}-f1${F}
+2. Contact rounds (emails for picks only), at most 3. Round k reads the latest plan's contact file tools/planner/runs/${D}-<that plan's label>-contact.json, keeping only picks no earlier round tried (round 2+: first write tools/planner/runs/${D}-${B}-c<k>-input.json with only untried record_ids). Run: ${ENV} && python3 -u -m tools.finder contact --picks <input> --label ${B}-c<k> --cap-usd <cap> --apply   with cap = 0.10 x the number of picks in that round's input, rounded up to the cent (the waterfall is now 5 vendors: Findymail, Prospeo, Anymailfinder, Icypeas, Enrow; a smaller cap stops people finder:budget_exceeded untried), and never more than $2.00 summed over all rounds of this batch. A contact round on many picks can take 15+ minutes (Icypeas and Enrow poll): wait for it. After each round re-plan: ${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --label ${B}-r<k>${F}. Stop when no untried pick needs contact, or after round 3. contact_spend_usd = sum of the contact reports' cost.total_usd; emails_found / emails_failed from outcome_counts; budget_exceeded = people stopped finder:budget_exceeded or contact:budget_exceeded (report it, even when 0). In notes, give the finds per vendor (the contact reports' cost.by_kind / the finds logs).
+`}${skipContact ? '1' : '3'}. Final plan, planned and frozen inside ONE lock so no other batch overwrites the shared files in between (run exactly this one command): ${ENV} && ${PLANLOCK} sh -c "python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --label ${fl}${F} && cp ${PLAN} ${FINAL.plan} && cp ${ROUTING} ${FINAL.routing} && cp ${RESEARCH} ${FINAL.research}"   Then check ${FINAL.plan}'s cohort_path is ${COHORT} (if not, the freeze raced: run the same command again). final_picks = picks in ${FINAL.plan}; with_email = those with an email.
+${skipContact ? '2' : '4'}. Coverage: accounts in tools/planner/runs/${D}-${B}-final${skipContact ? '2' : ''}-facts-needed.json with no listing_category in ${factsFiles.join(' or ') || '(no facts file)'} are uncovered (a re-plan moved a chain head). Write them, same shape, to tools/planner/runs/${D}-${B}-uncovered-facts-needed.json; uncovered_accounts = their count, uncovered_path = that path. Do NOT prepare openers or hooks here.${skipContact ? ' contact fields: return 0 / the earlier values are not needed (use 0).' : ''}`
+}
+let ct = await agent(contactPrompt(facts, false), { label: 'contact+final', phase: 'Contact', schema: S_CONTACT, model: 'sonnet', effort: 'medium' })
+if (!ct || !(ct.final_picks > 0)) {
+  log('contact step came back without a final plan; continuing it once')
+  ct = await agent(contactPrompt(facts, false) + `\nA previous attempt stopped early. Check what already exists (contact reports tools/finder/runs/*-${B}-c*-contact.json, plans tools/planner/runs/*-${B}-*.json, ${FINAL.plan}) and continue from the first unfinished step; never re-run a contact round whose report exists. A round whose finds log exists but whose report does not was killed: re-run it under the next free label (${B}-c<k>b).`, { label: 'contact+final-continue', phase: 'Contact', schema: S_CONTACT, model: 'sonnet', effort: 'medium' })
+  if (!ct || !(ct.final_picks > 0)) return { stop: 'contact step incomplete twice', ct }
+}
+const contactSpend = ct.contact_spend_usd, emailsFound = ct.emails_found, budgetExceeded = ct.budget_exceeded
+if (ct.uncovered_accounts > 0) {
+  log(`${ct.uncovered_accounts} accounts moved into sales; researching their listings`)
+  const prep2 = await agent(`${GUARD} Run: ${ENV} && python3 -m tools.research listings prepare --accounts ${ct.uncovered_path} --label ${B}-listings2   notes = ONLY a JSON object {"run_id": "<run id>", "prompts": ["<absolute prompt path>", ...]} and nothing else.`, { label: 'listings2-prep', phase: 'Listings', schema: S_STAGE, model: 'sonnet', effort: 'low' })
+  // The agent may put the JSON in notes or any other string field (b7 put
+  // it in judge_prompts): take the first {...} with a run_id from anywhere.
+  const strings = (o) => o == null ? [] : typeof o === 'string' ? [o] : Array.isArray(o) ? o.flatMap(strings) : typeof o === 'object' ? Object.values(o).flatMap(strings) : []
+  const x = strings(prep2).map(firstJson).find(j => j && j.run_id) || null
+  if (x && x.prompts && x.prompts.length) {
+    await runListings(x.prompts, 'r2')
+    const ing2 = await agent(`${GUARD} Run: ${ENV} && python3 -m tools.research listings ingest tools/research/runs/${x.run_id}/responses/listings-*.json --run ${x.run_id}   facts_path = the "facts <path>" it prints (relative to ${R}).`, { label: 'listings2-ingest', phase: 'Listings', schema: S_LING, model: 'sonnet', effort: 'low' })
+    if (ing2 && ing2.facts_path) facts = facts.concat([ing2.facts_path])
+    const ct2 = await agent(contactPrompt(facts, true), { label: 'final-replan', phase: 'Contact', schema: S_CONTACT, model: 'sonnet', effort: 'low' })
+    if (ct2) ct = { ...ct2, contact_spend_usd: contactSpend, emails_found: emailsFound, budget_exceeded: budgetExceeded }
+  } else log('listings2: no prompts or unreadable prep result; those picks stay as planned')
+}
+log(`contact: ${ct.rounds} rounds, ${emailsFound} emails found, $${contactSpend}, budget_exceeded ${budgetExceeded}; final ${ct.final_picks} picks (${ct.with_email} with email)`)
+
+// ---------------------------------------------------------------- Prep
+phase('Prep')
+const prep = await agent(`You prepare the writing stage of batch ${B}. ${GUARD}
+1. Facts: the facts files are ${facts.join(' ') || '(none)'}. If more than one, merge them into tools/research/runs/${T}-${B}-listings-all-facts.json (same top-level shape as the first, "facts" concatenated; never edit inputs) and use that; else use the one file.
+2. Openers: ${ENV} && python3 -m tools.research openers prepare --facts <that facts file> --people ${FINAL.plan} --label ${B}-openers   (prints "run <id>" and openers-NN.md prompt paths; return them ABSOLUTE).
+3. Hooks: ${ENV} && python3 -m tools.planner hookable ${FINAL.research} --out ${FINAL.emailable}   (keeps entries with an email OR on LinkedIn: a LinkedIn pick's first message is its hook). If it wrote an empty list, return no hook prompts. Else run: ${ENV} && python3 -m tools.research prepare identify --from ${FINAL.emailable} --label ${B}-hooks --max-searches 600 --batch-size 5   (prompt paths identify-NN.md, ABSOLUTE; hooks_run_id from the path).`, { label: 'prep-writes', phase: 'Prep', schema: S_PREP, model: 'sonnet', effort: 'low' })
+if (!prep) return { stop: 'prep failed', ct }
+
+// ---------------------------------------------------------------- Write
+phase('Write')
+const OPENER_RULES = `Luka's opener rules (these win): the first sentence names the listing exactly as listing_name gives it (the subject line is that listing). One or two sentences, a plain fact, never a question, never a judgment, never diagnose their business, no em or en dashes, no company names, no discovery verbs, never name a person (their agent or a colleague), never the website or Zillow as subject, prefer month phrasing over day counts. L4/L3 may mention how long it has been up or a price cut when the facts support it; L2/L1 get the light fact only (no how-long words, counts, month names or price cuts). No two openers in the batch share a sentence shape, especially two at the same firm. Only facts in the prompt evidence or verified at the source with mcp__exa__web_fetch_exa (max 3 calls per person); never claim a unit is available unless the source shows it, and flag a listing that is commercial or no longer available.`
+const HOOK_RULES = `Lanes come from ${FINAL.plan} (each pick's lane); they override any tier in the prompt. Podcast: provenance + the thing in one light phrase + a warm invite on the generalized theme; no-artifact form "I was looking for property management operators in <city> and found you on linkedin. Would love to hear what you make of all the AI stuff coming into the industry, maybe even on my podcast." (reworded so shapes don't repeat). Mentorship: ends on an advice lead-in (e.g. "That's the kind of thinking i want in my corner." / "...the kind of call i'd love to learn from."), never a question, never a podcast invite, never "pick your brain"; no-artifact form "I was looking for property management owners in <city> to learn from, and found you on linkedin." Never name their company; never a chatgpt angle for a no-artifact person; 30-45 words (no-artifact may be shorter); first word lowercase; no em or en dashes; flag anyone deceased, gone from the company, retired/emeritus, or whose identity doesn't hold. LinkedIn picks (channel LinkedIn in ${FINAL.plan}): the pick's campaign id names the sending seat. '-luka-' sends from Luka's LinkedIn: the rules above as written. '-mahan-' sends from Mahan's LinkedIn, so the hook speaks as Mahan: 'our podcast' or 'the podcast my cofounder Luka hosts', never 'my podcast', and never Luka's own story.`
+const openers = async () => {
+  if (!prep.opener_prompts.length) return null
+  return agent(`cd ${R} first. You write sales openers for batch ${B}. Read every prompt file below in full first (and the skills they name), then write each response JSON to the exact path each names, keeping every sentence shape distinct across the whole batch. ${OPENER_RULES}
+${prep.opener_prompts.join('\n')}
+Return written=true only when every response file exists and parses; put every flag in notes.`, { label: 'openers', phase: 'Write', schema: S_WRITTEN })
+}
+const hooks = async () => {
+  if (!prep.identify_prompts.length) return null
+  const RUN = prep.hooks_run_id
+  const idw = await agent(`cd ${R} first. You are a research worker. For each identify prompt below, read it in full and write the JSON it asks for to the exact path it names. Confirm identity (same company, title, city) and pick the single strongest real artifact; use mcp__exa__web_search_exa / web_fetch_exa (load via ToolSearch), at most 6 calls per person. Never invent an artifact: nothing real = kind "none". Flag anyone deceased or no longer at the company in notes.
+${prep.identify_prompts.join('\n')}
+Return written=true only when every response file exists and parses.`, { label: 'hooks-identify', phase: 'Write', schema: S_WRITTEN, model: 'sonnet', effort: 'medium' })
+  if (!idw || !idw.written) return { ok: false, notes: 'identify worker failed' }
+  const wr = await agent(`You run and write the hook stage of research run ${RUN}. ${GUARD}
+1. ${ENV} && python3 -m tools.research ingest identify tools/research/runs/${RUN}/responses/identify-*.json --run ${RUN}
+2. ${ENV} && python3 -m tools.research prepare write --run ${RUN}   (write-NN.md prompts; none = nobody tiered: return ok=true, judge_prompts empty)
+3. Read ~/.claude/skills/outreach-hooks/SKILL.md and ~/.claude/skills/human-copy/SKILL.md in full, then each write prompt, and write each response JSON to the exact path it names. ${HOOK_RULES}
+4. ${ENV} && python3 -m tools.research ingest write tools/research/runs/${RUN}/responses/write-*.json --run ${RUN}
+5. ${ENV} && python3 -m tools.research prepare judge --run ${RUN}   Return its judge-NN.md prompt paths (ABSOLUTE) in judge_prompts.`, { label: 'hooks-write', phase: 'Write', schema: S_STAGE })
+  if (!wr || !wr.ok || !(wr.judge_prompts || []).length) return wr
+  return agent(`You are the judge of research run ${RUN} (the one verifier). ${GUARD} Read ~/.claude/skills/outreach-hooks/SKILL.md and ~/.claude/skills/human-copy/SKILL.md, then each judge prompt below, and write each response JSON to the exact path it names, judging strictly by those skills and these rules: ${HOOK_RULES}
+${wr.judge_prompts.join('\n')}
+Then run: ${ENV} && python3 -m tools.research ingest judge tools/research/runs/${RUN}/responses/judge-*.json --run ${RUN}   ok = exit 0 and balanced; notes = passed/stopped counts, every stop reason, every flag.`, { label: 'hooks-judge', phase: 'Write', schema: S_STAGE })
+}
+const [op, hk] = await parallel([openers, hooks])
+log(`write: openers ${op ? op.written : 'none'}; hooks ${hk ? hk.ok : 'none'}`)
+
+// ---------------------------------------------------------------- Review
+phase('Review')
+const fin = await agent(`You finish batch ${B} into Luka's Attio review. ${GUARD}
+1. ${prep.opener_run_id ? `${ENV} && python3 -m tools.research openers ingest tools/research/runs/${prep.opener_run_id}/responses/openers-*.json --run ${prep.opener_run_id}  then  ${ENV} && python3 -m tools.research openers stamp --run ${prep.opener_run_id} --apply` : 'No openers run.'}
+2. ${prep.hooks_run_id ? `${ENV} && python3 -m tools.research stamp --run ${prep.hooks_run_id} --apply` : 'No hooks run.'}
+3. ${ENV} && python3 -m tools.ingest.review render ${FINAL.routing} --label ${B}-review --apply   review_rows_written = the W it prints; list its stops by reason.
+4. ${ENV} && python3 -m tools.planner.batch_index --batch ${B} --plan-date ${D} --today ${T} --append   index_appended = exit 0 and appended.
+5. report_markdown for Luka, from ${FINAL.plan} (allocation.groups / allocation.walk), the facts file(s) and the run reports:
+   a. Headline: personalized emails now in his Attio review view, how many of them have an email (sendable) and how many don't; content picks with an email (fixed email, by name and company); every hold with its reason.
+   b. Table "Group | Accounts": 1 · Listing with days / 2 · Listing, no days / 3 · No listing of their own (goes to content) / Not researched, over the batch's 25 accounts.
+   c. Bold line "Plan: N people across M accounts", then a table Campaign | Target % | Allotted | Final | Final % of level in this order: C-suite sales, C-suite podcast, C-suite mentorship, C-suite content, L3 sales slow-listing, L3 podcast, L2 sales slow-listing, L2 content, L1 sales intro, L1 content; then one line per gap saying why.
+   d. Funnel line: people in the bank for these accounts -> no_persona -> level_taken (benched for later loops) -> no_row_fits -> other -> picks -> with email (from the final plan's run report fill stage).
+   e. Spend: finder $${find.find_spend_usd}, email lookups $${contactSpend} (budget_exceeded ${budgetExceeded}), hooks Exa from the hooks run reports; spend_usd = the total.
+   f. Flags to check before approving: from these notes — openers: ${op ? JSON.stringify(op.notes).slice(0, 1500) : 'none'} — hooks: ${hk ? JSON.stringify(hk.notes).slice(0, 1500) : 'none'}.`, { label: 'stamp+render+report', phase: 'Review', schema: S_FINAL, model: 'sonnet', effort: 'medium' })
+return { find, contact: ct, prep, openers: op, hooks: hk, final: fin }

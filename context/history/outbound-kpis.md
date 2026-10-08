@@ -18,6 +18,37 @@ Definitions:
   from not-yet-looked-up people at the measured find rate.
 - **Sequenced**: pushed to Smartlead (in sequence, replied or recently contacted).
 
+## 2026-10-09 — first two batches on the new process (loop-oct08-b11, b12)
+
+New process: 12 + 13 size split, account pre-check, full-depth finder ($0.20 cap),
+fixed waterfall (Findymail → Prospeo → Anymailfinder → Icypeas → Enrow) after the
+convention step, plan lock for parallel batches (`context/process/workflows/batch-to-review-v5.js`).
+Source: `context/history/batch-index.jsonl` and the batches' final plans. Numbers
+are to Attio review, before Luka's approval and dispatch.
+
+| Per 25-account batch | b1–b10 avg | b11 | b12 |
+|---|---|---|---|
+| 51–250 accounts | 2.4 | 12 | 12 |
+| Leasing-role people found | 79 (4.1 / account) | 186 (7.4) | 196 (7.8) |
+| Picks in the final plan | 24 | 46 | 51 |
+| Picks with a verified email | 17 | 44 | 47 |
+| Email find rate (lookups that ran) | 43% | 59% | 64% |
+| Personalized emails into review | 13 | 39 (2 rejected) | 39 (2 rejected) |
+| Vendor spend | $1.19 | $2.86 | $2.91 |
+| Spend per emailable pick | $0.07 | $0.065 | $0.062 |
+
+- By size: 11–50 accounts gave 4.1 people and 1.5 emailable picks each (baseline
+  3.3 found, ~0.8 sequenced per account); 51–250 gave 11.5 people and 2.2 emailable
+  picks each.
+- Where the emails came from (b11 + b12): convention (the domain's known pattern)
+  49, Findymail 32, on file 5, Anymailfinder 2, Prospeo 1, Icypeas 0, Enrow 0.
+- Icypeas + Enrow on the 189 hardest leftovers (three-vendor misses): 1 verified
+  each; 6 new sendable emails in total from that pool at $0.094 each (Enrow
+  charges finds only: 5 credits for 5 finds).
+- Recover run (loop-oct08-rc1..rc3, 57 past accounts with open slots, no
+  re-search): 62 picks, 58 with an email, 39 personalized emails into review
+  (3 rejected), $0.66.
+
 ## 2026-10-08 baseline (10 dispatched batches: T1–T3 of 10-06, loop-oct07-b1..b7)
 
 Source: Attio read-only through the planner's own screening
