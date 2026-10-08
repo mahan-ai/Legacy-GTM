@@ -1,0 +1,54 @@
+{
+  "_comment": "Live EMAIL_REPLY shape: the exact key set of the real deliveries logged by gtm-ingest 2026-10-06..08 (key names only were logged), values invented. Note: no lead_email key. The reply came FROM the enrolled address (sl_lead_email == to_email).",
+  "webhook_id": 855794,
+  "webhook_name": "gtm-ingest",
+  "webhook_url": "https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=REDACTED",
+  "event_id": "fx-live-enrolled-1",
+  "event_type": "EMAIL_REPLY",
+  "event_timestamp": "2026-10-07T18:02:11+00:00",
+  "time_replied": "2026-10-07T18:02:11+00:00",
+  "stats_id": "fx-stats-1",
+  "sl_email_lead_id": 4713616226,
+  "sl_email_lead_map_id": 3301122004,
+  "sl_lead_email": "dana@examplepm.com",
+  "sl_senders_mailbox": "luka@naironmail.example",
+  "from_email": "luka@naironmail.example",
+  "to_email": "dana@examplepm.com",
+  "to_name": "Dana Lee",
+  "cc_emails": [],
+  "subject": "Re: owner reports",
+  "campaign_id": 4001,
+  "campaign_name": "sales/Ops/L2/11-250/owner-report",
+  "campaign_status": "ACTIVE",
+  "client_id": null,
+  "sequence_number": 2,
+  "sent_message_body": "<div>Following up on owner reports.</div>",
+  "sent_message": {
+    "message_id": "<fx-sent-1@naironmail.example>",
+    "html": "<div>Following up on owner reports.</div>",
+    "text": "Following up on owner reports.",
+    "time": "2026-10-07T13:00:00.000+00:00"
+  },
+  "message_id": "<fx-reply-1@examplepm.com>",
+  "reply_body": "<p>Thanks for reaching out, happy to grab 15 minutes next week.</p>",
+  "preview_text": "Thanks for reaching out, happy to grab 15 minutes next week.",
+  "reply_message": {
+    "message_id": "<fx-reply-1@examplepm.com>",
+    "html": "<p>Thanks for reaching out, happy to grab 15 minutes next week.</p>",
+    "text": "Thanks for reaching out, happy to grab 15 minutes next week.",
+    "time": "2026-10-07T18:02:11+00:00"
+  },
+  "reply_source": "IMAP",
+  "leadCorrespondence": {
+    "targetLeadEmail": "dana@examplepm.com",
+    "replyReceivedFrom": "dana@examplepm.com",
+    "repliedCompanyDomain": "SameCompany"
+  },
+  "secret_key": "REDACTED",
+  "app_url": "https://app.smartlead.ai/app/master-inbox?leadMap=3301122004",
+  "ui_master_inbox_link": "https://app.smartlead.ai/app/master-inbox?leadMap=3301122004",
+  "description": "dana@examplepm.com replied to Email 2 for campaign - sales/Ops/L2/11-250/owner-report",
+  "metadata": {
+    "webhook_created_at": "2026-09-16T00:23:00.000Z"
+  }
+}

@@ -51,6 +51,9 @@ not the `data` list itself).
 | `event_campaign_status_changed.json` | `CAMPAIGN_STATUS_CHANGED` | VERIFIED (documented sample) — ignored as a lead event; only ever refreshes a cached campaign status |
 | `event_untracked_replies.json` | `UNTRACKED_REPLIES` | VERIFIED (documented sample) — ignored |
 | `event_manual_step_reached.json` | `MANUAL_STEP_REACHED` | VERIFIED (documented sample) — ignored |
+| `event_email_reply_live_enrolled.json` | `EMAIL_REPLY`, live shape, reply from the enrolled address | Key set VERIFIED: the exact keys of the real deliveries `gtm-ingest` logged 2026-10-06..08 (it logs key names only), matching Smartlead's "Threaded Replies" help page. Values invented, `secret_key` is `"REDACTED"`. No `lead_email` key, exactly like the live payload |
+| `event_email_reply_other_address.json` | `EMAIL_REPLY`, live shape, `sl_lead_email` ≠ `to_email` | Same key set. The Kathleen Tandy case (audit 2026-10-08, finding #5): identity must come from `sl_lead_email`. `leadCorrespondence.repliedCompanyDomain: "DifferentCompany"` is a guess (only `"SameCompany"` is in a published sample); no code reads it |
+| `event_email_reply_unmatched.json` | `EMAIL_REPLY`, live shape, neither address held in Attio | Same key set. Must alert (`events:unmatched_reply`), never a quiet ok |
 
 ## HMAC fixtures
 

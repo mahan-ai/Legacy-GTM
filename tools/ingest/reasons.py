@@ -505,7 +505,12 @@ SCREEN_ACCOUNT_PRECEDENCE = (
 # forcing everything through the ingest/dispatch shape.
 EVENT_STAGES = ('events',)
 EVENT_REASONS = {'events': frozenset({
-    'events:unknown_source', 'events:ignored_event', 'events:unknown_person'})}
+    'events:unknown_source', 'events:ignored_event', 'events:unknown_person',
+    # A reply whose person matched no address the event carries (2026-10-08,
+    # audit finding #5). Unlike events:unknown_person it is never quiet: the
+    # reply is alerted on Slack, because a human wrote to us and nothing
+    # else would ever show it. Dev-campaign replies stay events:unknown_person.
+    'events:unmatched_reply'})}
 EVENT_FLAGS = {'events': frozenset({
     'events:no_company', 'events:slack_unreachable', 'events:task_not_created',
     # WP14, review fix (2026-09-15): the cross-invocation seen_store

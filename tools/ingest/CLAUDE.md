@@ -2372,6 +2372,34 @@ Lambda when `TYPESAFE_API_KEY` is set; `deploy.sh` ships the key).
   first live sends plus 5 known cases (confidence 0.80-1.00, 0.5-1.8 s).
   Thresholds are not yet calibrated on a larger set of our replies.
 
+**Who a Smartlead event is about (2026-10-08, audit finding #5).** The live
+`EMAIL_REPLY` carries no `lead_email`; `sl_lead_email` is the address the
+lead was enrolled under and `to_email` is whoever replied. Reading `to_email`
+first dropped every reply sent from another address (Sharee Covington,
+Kathleen Tandy: 2 of the first 8 replies, never in Attio, Jev or Slack).
+- `smartlead.identity_emails` lists the candidates best first:
+  `sl_lead_email`, `leadCorrespondence.targetLeadEmail`, `lead_email`, then
+  `to_email` (never `to_email` for `LEAD_UNSUBSCRIBED`). `apply_event` tries
+  them in order; a fallback match rides back as `matched_email`.
+- A reply that matches nobody stops `events:unmatched_reply`, returns
+  `ok: false` and posts "Reply not matched in Attio" to #alerts (addresses
+  tried, campaign, the reply's words). No Slack: `events:slack_unreachable`
+  plus a `follow_up`; the addresses are printed to the Lambda log either way.
+  Replies on `dev-*` campaigns (finding #15) and every non-reply event stay
+  a quiet `events:unknown_person`.
+- Enrollment keys (finding #10): `smartlead_lead_id` from `sl_email_lead_id`;
+  on sends and replies also `sending_inbox` (`sl_senders_mailbox`, else
+  `from_email`) and `step_reached` (`sequence_number` as text, forward
+  only). Written only onto the enrollment whose `smartlead_campaign_id` is
+  the event's, and only when the value changes.
+- An auto-reply (`_is_auto_reply`) closes an `Active` enrollment
+  `Completed - no reply` + `ended_date`: Smartlead stops a lead on any reply,
+  out-of-office included (finding #6). No company write; `account_state`
+  derives the cooldown from `ended_date` and the last send.
+- Fixtures with the live key set: `fixtures/smartlead/event_email_reply_live_enrolled.json`,
+  `..._other_address.json`, `..._unmatched.json` (`events --selftest` #20,
+  `test_smartlead`).
+
 **4. Subscription level, and why.** Create ONE webhook at
 `association_type: 'user'` — every campaign, one subscription — never 35
 per-campaign ones. A per-campaign scheme is exactly what left

@@ -1,0 +1,54 @@
+{
+  "_comment": "Live EMAIL_REPLY shape (key set of the real 2026-10 deliveries, values invented). Neither the enrolled address nor the reply address is held in Attio: must alert (events:unmatched_reply), never return ok quietly.",
+  "webhook_id": 855794,
+  "webhook_name": "gtm-ingest",
+  "webhook_url": "https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=REDACTED",
+  "event_id": "fx-live-unmatched-1",
+  "event_type": "EMAIL_REPLY",
+  "event_timestamp": "2026-10-06T21:34:05+00:00",
+  "time_replied": "2026-10-06T21:34:05+00:00",
+  "stats_id": "fx-stats-3",
+  "sl_email_lead_id": 4713619901,
+  "sl_email_lead_map_id": 3301122150,
+  "sl_lead_email": "ghost@nowhere.example.com",
+  "sl_senders_mailbox": "luka@naironmail.example",
+  "from_email": "luka@naironmail.example",
+  "to_email": "Ghost.Alias@elsewhere.example.com",
+  "to_name": "Gus Host",
+  "cc_emails": [],
+  "subject": "Re: leasing calls",
+  "campaign_id": 4002,
+  "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+  "campaign_status": "ACTIVE",
+  "client_id": null,
+  "sequence_number": 1,
+  "sent_message_body": "<div>Quick question about leasing calls.</div>",
+  "sent_message": {
+    "message_id": "<fx-sent-3@naironmail.example>",
+    "html": "<div>Quick question about leasing calls.</div>",
+    "text": "Quick question about leasing calls.",
+    "time": "2026-10-06T15:00:00.000+00:00"
+  },
+  "message_id": "<fx-reply-3@elsewhere.example.com>",
+  "reply_body": "<p>Interesting, who should I loop in? See https://example.com/team</p>",
+  "preview_text": "Interesting, who should I loop in? See https://example.com/team",
+  "reply_message": {
+    "message_id": "<fx-reply-3@elsewhere.example.com>",
+    "html": "<p>Interesting, who should I loop in? See https://example.com/team</p>",
+    "text": "Interesting, who should I loop in? See https://example.com/team",
+    "time": "2026-10-06T21:34:05+00:00"
+  },
+  "reply_source": "IMAP",
+  "leadCorrespondence": {
+    "targetLeadEmail": "ghost@nowhere.example.com",
+    "replyReceivedFrom": "Ghost.Alias@elsewhere.example.com",
+    "repliedCompanyDomain": "DifferentCompany"
+  },
+  "secret_key": "REDACTED",
+  "app_url": "https://app.smartlead.ai/app/master-inbox?leadMap=3301122150",
+  "ui_master_inbox_link": "https://app.smartlead.ai/app/master-inbox?leadMap=3301122150",
+  "description": "Ghost.Alias@elsewhere.example.com replied to Email 1 for campaign - sales/Leasing/L1/Agent/11-250/intro",
+  "metadata": {
+    "webhook_created_at": "2026-09-16T00:23:00.000Z"
+  }
+}

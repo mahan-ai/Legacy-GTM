@@ -604,6 +604,67 @@ def load_categories(path: str | None = None) -> dict[str, str]:
     return out
 
 
+# Who an event is about, best address first. `sl_lead_email` is the address
+# the lead was ENROLLED under (Smartlead help, "Threaded Replies": "original
+# email address"), and `leadCorrespondence.targetLeadEmail` says the same.
+# `to_email` on an EMAIL_REPLY is whoever actually replied ("the lead that
+# replies OR alias"), so it differs whenever someone answers from another
+# address. Reading `to_email` first lost two of the first eight replies
+# (2026-10-06/07: Sharee Covington, Kathleen Tandy; audit finding #5). The
+# live EMAIL_REPLY payload carries no `lead_email` at all; it stays in the
+# list for the documented shapes that do.
+IDENTITY_FIELDS = ("sl_lead_email", "leadCorrespondence.targetLeadEmail", "lead_email", "to_email")
+# LEAD_UNSUBSCRIBED never reads `to_email` (design §2.5: it is the wrong
+# person for an unsubscribe event).
+UNSUBSCRIBE_IDENTITY_FIELDS = ("sl_lead_email", "leadCorrespondence.targetLeadEmail", "lead_email")
+
+
+def _field(payload: dict, path: str):
+    node = payload
+    for part in path.split("."):
+        node = node.get(part) if isinstance(node, dict) else None
+    return node
+
+
+def identity_emails(payload: dict) -> list[str]:
+    """Every distinct address that may name this event's person, best
+    first, lowercased. The caller tries them in order and stops at the
+    first one Attio holds."""
+    name = str(payload.get("event_type") or payload.get("event") or payload.get("type") or "")
+    fields = (UNSUBSCRIBE_IDENTITY_FIELDS if name.strip().upper() == "LEAD_UNSUBSCRIBED"
+              else IDENTITY_FIELDS)
+    out: list[str] = []
+    for path in fields:
+        value = _field(payload, path)
+        if isinstance(value, str) and value.strip() and value.strip().lower() not in out:
+            out.append(value.strip().lower())
+    return out
+
+
+def enrollment_keys(payload: dict, our_name: str) -> dict:
+    """The Smartlead keys an event carries for its enrollment row
+    (finding #10): `smartlead_lead_id` from `sl_email_lead_id`, and, on a
+    send or a reply only (the two payloads whose fields are documented),
+    `sending_inbox` (our mailbox) and `step_reached` (the sequence step, as
+    text: the attribute is text, the LinkedIn mirror writes 'm2' into it).
+    Raw values only; `events.apply_event` decides whether to write them."""
+    keys: dict = {}
+    lead_id = payload.get("sl_email_lead_id")
+    if lead_id not in (None, ""):
+        keys["smartlead_lead_id"] = str(lead_id)
+    if our_name in ("email_sent", "reply_received"):
+        inbox = payload.get("sl_senders_mailbox") or payload.get("from_email")
+        if isinstance(inbox, str) and inbox.strip():
+            keys["sending_inbox"] = inbox.strip().lower()
+        try:
+            step = int(payload.get("sequence_number"))
+        except (TypeError, ValueError):
+            step = 0
+        if step > 0:
+            keys["step_reached"] = str(step)
+    return keys
+
+
 def to_event(payload: dict, headers: dict | None = None,
             categories: dict[str, str] | None = None) -> Event | None:
     """PURE: the §2.5 table. `categories` defaults to `load_categories()`
@@ -640,13 +701,11 @@ def to_event(payload: dict, headers: dict | None = None,
         if our_name is None:
             return None
 
-    # Identity: lead_email first, then to_email — EXCEPT LEAD_UNSUBSCRIBED,
-    # which reads lead_email ONLY (design §2.5: to_email is the wrong
-    # person for an unsubscribe event).
-    if name == "LEAD_UNSUBSCRIBED":
-        email = payload.get("lead_email")
-    else:
-        email = payload.get("lead_email") or payload.get("to_email")
+    # Identity: the enrolled address first (`IDENTITY_FIELDS`); `to_email`
+    # only as the last fallback, and never for LEAD_UNSUBSCRIBED. The rest
+    # of the list rides to events.py through `identity_emails`.
+    candidates = identity_emails(payload)
+    email = candidates[0] if candidates else None
 
     cid = payload.get("campaign_id")
     if cid is None:

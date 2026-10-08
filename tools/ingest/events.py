@@ -59,7 +59,10 @@ person.
 
 **Never creates a person.** If an event names someone we don't hold, that is a
 signal worth seeing, not a record worth inventing — an unknown reply means a
-send went out that ingest never staged.
+send went out that ingest never staged. Smartlead events are matched on the
+enrolled address first (`sl_lead_email`), the replying address last, and a
+reply that still matches nobody is alerted on Slack (`events:unmatched_reply`),
+never dropped behind a quiet ok (2026-10-08).
 """
 from __future__ import annotations
 
@@ -520,6 +523,43 @@ def slack_dm_text(person: dict, company_id: str | None, event: str, enrollment: 
 def _reply_snippet(reply_text: str) -> str:
     snippet = _URLS.sub("[link]", reply_text)
     return snippet if len(snippet) <= REPLY_SNIPPET_CHARS else snippet[:REPLY_SNIPPET_CHARS] + "…"
+
+
+# The fast-reply dev campaigns (`dev-fastreply/...`) also post to the prod
+# webhook (audit finding #15) and never match a prod person. Their replies
+# stay a quiet events:unknown_person, never an unmatched-reply alert.
+DEV_CAMPAIGN_PREFIX = "dev-"
+
+
+def unmatched_reply_alert(tried: list[str], campaign: str | None, payload: dict) -> tuple[str, list]:
+    """The Slack text and Block Kit for a reply that matched nobody in Attio
+    (audit finding #5): the addresses tried, the campaign and the reply's
+    own words. Nothing else records such a reply, so this alert and the
+    Lambda log line are its only trace."""
+    reply_text = _reply_text(payload)
+    where = campaign or "an unknown campaign"
+    addresses = ", ".join(tried) or "none in the payload"
+    text = (f"A reply on {where} matched nobody in Attio (addresses tried: {addresses}). "
+            "It was not recorded and has no task. Answer it from Smartlead's inbox.")
+    if reply_text:
+        text += f' They wrote: "{_reply_snippet(reply_text)}"'
+    when = _us_eastern(_dig(payload, "time_replied", "event_timestamp"))
+    words = (f"*They wrote:* {_mrkdwn(_URLS.sub('[link]', reply_text))[:2900]}" if reply_text
+             else "_No reply text came with the event._")
+    blocks = [
+        {"type": "header", "text": {"type": "plain_text", "text": "Reply not matched in Attio",
+                                    "emoji": False}},
+        {"type": "section", "fields": [
+            {"type": "mrkdwn", "text": f"*Addresses tried*\n{_mrkdwn(addresses)}"},
+            {"type": "mrkdwn", "text": f"*Campaign*\n{_mrkdwn(where)}"},
+            {"type": "mrkdwn", "text": f"*Received (US Eastern)*\n{when}"},
+        ]},
+        {"type": "divider"},
+        {"type": "section", "text": {"type": "mrkdwn", "text": words}},
+        {"type": "context", "elements": [{"type": "mrkdwn", "text":
+            "Not written to Attio, no task created · Answer from Smartlead's inbox, same thread"}]},
+    ]
+    return text, blocks
 
 
 # ───────────────────────────────────────────────────────────── suppression
@@ -1267,10 +1307,53 @@ def hand_off_reply(event: dict) -> bool:
         return False
 
 
+def _unmatched_reply(stage, rid: str, *, event: str, email: str | None, tried: list[str],
+                     campaign: str | None, payload: dict) -> dict:
+    """A reply that matched no person: alert on Slack, stop the row
+    `events:unmatched_reply`, and return `ok: False`, never a quiet ok
+    (audit finding #5: two real replies were lost exactly this way). When
+    Slack can't be reached the row is flagged and the alert text rides in
+    `follow_up`, as `_engage` does; there is no person to hang a task on."""
+    text, blocks = unmatched_reply_alert(tried, campaign, payload)
+    sent = notify_slack(text, blocks)
+    stage.stop(rid, "events:unmatched_reply",
+               detail=f"tried {', '.join(tried) or '(no address)'}")
+    result = {"ok": False, "error": "reply matched no person in Attio", "event": event,
+              "unknown_person": email, "tried": tried, "slack_sent": sent}
+    if not sent:
+        stage.flag(rid, "events:slack_unreachable",
+                   detail="unmatched reply: notify_slack unreachable or absent")
+        result["follow_up"] = {"channel": "slack_dm", "to": "Luka", "text": text}
+    # The addresses, so a reply Slack never showed can still be found later.
+    print(f"events: reply matched no person (tried {tried}, campaign {campaign}); "
+          f"slack_sent={sent}")
+    return result
+
+
+def _enrollment_key_values(enrollment: dict, keys: dict) -> dict:
+    """The provider keys worth writing: a value that differs from the
+    stored one, and a `step_reached` only when it moves forward (a reply
+    names the step it answered, which may be behind the last send)."""
+    out: dict = {}
+    for slug, value in keys.items():
+        current = Attio.value(enrollment, slug)
+        if slug == "step_reached":
+            try:
+                current_step = int(current)
+            except (TypeError, ValueError):
+                current_step = 0
+            if int(value) > current_step:
+                out[slug] = value
+        elif str(current or "").strip().lower() != str(value).strip().lower():
+            out[slug] = value
+    return out
+
+
 def apply_event(sink: EventSink, stage, rid: str, *, name: str,
                 email: str | None, campaign_id: str | None,
                 event_id: str | None = None, interest: str | None = None,
-                raw: dict, person: dict | None = None) -> dict:
+                raw: dict, person: dict | None = None,
+                alt_emails=(), enrollment_keys: dict | None = None) -> dict:
     """The eight branch bodies shared by every provider (design §1.8 row 55,
     `context/process/10-smartlead-migration.md`): person values, enrollment
     values, engagement, the Attio task, Slack, and `campaign_completed`'s
@@ -1307,6 +1390,16 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
 
     `person` lets a caller that already resolved the record skip the email
     lookup here; every caller today passes `email` and this resolves it.
+
+    `alt_emails` are further addresses for the same person, tried in order
+    after `email` until one resolves (Smartlead: the enrolled address
+    first, then whoever replied; `smartlead.identity_emails`). A reply that
+    matches none of them alerts (`_unmatched_reply`), never a quiet ok.
+
+    `enrollment_keys` are the provider's own keys for this enrollment
+    (`smartlead.enrollment_keys`: lead id, sending inbox, step), written
+    only onto an enrollment whose `smartlead_campaign_id` is this event's
+    campaign, and only when they change the stored value.
     """
     event = name
     payload = raw
@@ -1315,8 +1408,22 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
         stage.stop(rid, "events:ignored_event", detail=event or "(blank)")
         return {"ok": True, "ignored": event}
 
-    person = person if person is not None else sink.person_by_email(email)
+    tried = list(dict.fromkeys(e.strip().lower() for e in (email, *alt_emails)
+                               if isinstance(e, str) and e.strip()))
+    matched_email = None
     if person is None:
+        for candidate in tried:
+            person = sink.person_by_email(candidate)
+            if person is not None:
+                matched_email = candidate
+                break
+    if person is None:
+        campaign_name = _dig(payload, "campaign_name", "campaign.name")
+        if event == "reply_received" and not str(campaign_name or "").startswith(DEV_CAMPAIGN_PREFIX):
+            # A human wrote to us and nobody in Attio holds any address the
+            # event carries. Lost silently, nothing else would ever show it.
+            return _unmatched_reply(stage, rid, event=event, email=email, tried=tried,
+                                    campaign=campaign_name or campaign_id, payload=payload)
         # A send exists for someone ingest never staged. Worth surfacing —
         # inventing the record would hide it.
         stage.stop(rid, "events:unknown_person", detail=str(email))
@@ -1367,6 +1474,19 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
             # An auto-reply is not a reply from the person.
             if Attio.value(person, "contact_status") in (None, "Not contacted", "In sequence"):
                 person_values["contact_status"] = "Contacted - no reply"
+            # It does end the sequence: Smartlead stops a lead on any reply,
+            # out-of-office included (campaigns are REPLY_TO_AN_EMAIL with
+            # OOO counted as a reply, audit finding #6; Jody and Kathleen
+            # read COMPLETED there). So the enrollment closes the way the
+            # completion sweep closes it, `_campaign_completed`'s enrollment
+            # half, instead of sitting Active (finding #10). The company is
+            # left alone: account_state derives the cooldown from this
+            # `ended_date` and the last send, and an auto-reply stays quiet.
+            # If Smartlead is later set to resume after an OOO, the resumed
+            # sends keep the account In sequence by recency regardless.
+            if enrollment and Attio.value(enrollment, "outcome") == "Active":
+                enroll_values["outcome"] = "Completed - no reply"
+                enroll_values["ended_date"] = _today()
         elif (_jev_says(reply_class, POSITIVE_REPLY_TYPES | NEGATIVE_REPLY_TYPES)
               and Attio.value(person, "contact_status") not in JEV_KEEPS_STATUS
               and (enrollment is None
@@ -1465,8 +1585,19 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
             stage.flag(rid, "events:slack_unreachable", detail="notify_slack unreachable or absent")
             extra["follow_up"] = engage.get("follow_up")
 
+    # Provider keys (finding #10), only onto THIS campaign's enrollment:
+    # `open_enrollment` falls back to the person's latest open row when no
+    # campaign id matches, and a lead id on another campaign's row is wrong.
+    if (enrollment is not None and enrollment_keys and campaign_id is not None
+            and Attio.value(enrollment, "smartlead_campaign_id") == str(campaign_id)):
+        enroll_values.update(_enrollment_key_values(enrollment, enrollment_keys))
+
     sink.touch_person(person, person_values)
     sink.touch_enrollment(enrollment, enroll_values)
+
+    if matched_email and tried and matched_email != tried[0]:
+        # Matched on a fallback address, not the event's first one.
+        extra["matched_email"] = matched_email
 
     # WPU9 suppression push (G14): immediately after the write, for the ONE
     # person this event is about, on every event that changes a
@@ -1536,7 +1667,7 @@ def handle_smartlead(sink: EventSink, stage, rid: str, payload: dict,
     # importable while smartlead.py is being edited by another package in
     # this same parallel run, and there is no cycle either way (smartlead.py
     # never imports events.py).
-    from .smartlead import to_event as smartlead_to_event
+    from .smartlead import enrollment_keys, identity_emails, to_event as smartlead_to_event
     ev = smartlead_to_event(payload, headers)
     if ev is not None and ev.name == "reply_received":
         # Key NAMES only, never values: the real EMAIL_REPLY shape is still
@@ -1555,9 +1686,13 @@ def handle_smartlead(sink: EventSink, stage, rid: str, payload: dict,
         stage.stop(rid, "events:ignored_event", detail=detail)
         return {"ok": True, "ignored": raw_name}
 
+    # `ev.email` is the enrolled address (`sl_lead_email`); the rest of the
+    # payload's addresses, `to_email` last, are tried after it.
     return apply_event(sink, stage, rid, name=ev.name, email=ev.email,
                        campaign_id=ev.campaign_id, event_id=ev.event_id,
-                       interest=ev.interest, raw=payload)
+                       interest=ev.interest, raw=payload,
+                       alt_emails=[e for e in identity_emails(payload) if e != ev.email],
+                       enrollment_keys=enrollment_keys(payload, ev.name))
 
 
 # ───────────────────────────────────────────────────────────────── ledgered entry
@@ -2656,6 +2791,9 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                    and r["_company_merges"] == 0, failures)
             _check(f"{kind} (0.90): the person reads 'Contacted - no reply'",
                    r["person_values"].get("contact_status") == "Contacted - no reply", failures)
+            _check(f"{kind} (0.90): the Active enrollment closes 'Completed - no reply'",
+                   r["enrollment_values"].get("outcome") == "Completed - no reply"
+                   and r["enrollment_values"].get("ended_date") == _today(), failures)
             _check(f"{kind} (0.90): the classification rides in the result",
                    (r.get("reply_class") or {}).get("type") == kind, failures)
 
@@ -3512,6 +3650,186 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     _check("no seen_store passed: processes exactly as every existing caller already expects",
            r_none.get("ok") is True and not r_none.get("duplicate")
            and r_none["enrollment_values"].get("emails_sent", 0) >= 1, failures)
+
+    # ---- 20. who replied: the enrolled address first (audit 2026-10-08, #5, #10) ----
+    # Fixtures carry the live EMAIL_REPLY key set (no `lead_email`; the
+    # enrolled address is `sl_lead_email`, the replier is `to_email`).
+    def dana_with(enr_values: dict, rid: str):
+        enr = {"id": {"record_id": rid}, "values": {
+            "outcome": [{"value": "Active"}],
+            "company": [{"target_record_id": "co-dana"}],
+            "smartlead_campaign_id": [{"value": "4001"}],
+            "campaign_name": [{"value": "sales/Ops/L2/11-250/owner-report"}],
+            **enr_values}}
+        return enr, _FakeEventsAttio(dry_run=False, people=[dana],
+                                     enrollments_by_person={"person-dana": [enr]})
+
+    def enrollment_merge(fake, rid: str) -> dict:
+        merged: dict = {}
+        for obj, record_id, values in fake.merged:
+            if obj == "campaign_enrollments" and record_id == rid:
+                merged.update(values)
+        return merged
+
+    led20 = Ledger("ingest", vocabulary=EVENT_REASONS, flag_vocabulary=EVENT_FLAGS)
+
+    def stop_of(rid: str):
+        return next((s for s in led20.to_dict()[0]["stopped"] if s["id"] == rid), None)
+
+    def flags_of(rid: str) -> list:
+        return [f["reason"] for f in led20.to_dict()[0]["flags"] if f["id"] == rid]
+
+    print("smartlead: reply from the enrolled address, live shape (#20a)")
+    fx_enrolled = load_fixture("event_email_reply_live_enrolled.json")
+    _enr20a, fake20a = dana_with({}, "enr-20a")
+    r20a = handle("smartlead", fx_enrolled, fake20a, ledger=led20, event_id="req-20a")
+    _check("resolved to the enrolled person, ok, row passed",
+           r20a.get("ok") is True and r20a.get("person") == "person-dana"
+           and stop_of("req-20a") is None, failures)
+    _check("the reply is recorded: last_replied + replies",
+           r20a["person_values"].get("last_replied") == _today()
+           and r20a["enrollment_values"].get("replies", 0) >= 1, failures)
+    keys20a = enrollment_merge(fake20a, "enr-20a")
+    _check("smartlead_lead_id written from sl_email_lead_id (finding #10)",
+           keys20a.get("smartlead_lead_id") == "4713616226", failures)
+    _check("sending_inbox written from sl_senders_mailbox",
+           keys20a.get("sending_inbox") == "luka@naironmail.example", failures)
+    _check("step_reached written from sequence_number, as text",
+           keys20a.get("step_reached") == "2", failures)
+    _check("no fallback address was needed", "matched_email" not in r20a, failures)
+
+    print("smartlead: reply from a DIFFERENT address than the enrolled one (#20b)")
+    fx_other = load_fixture("event_email_reply_other_address.json")
+    _enr20b, fake20b = dana_with({"step_reached": [{"value": "2"}],
+                                  "sending_inbox": [{"value": "luka@naironmail.example"}]},
+                                 "enr-20b")
+    _check("precondition: the reply address alone matches nobody (the old to_email read "
+           "is exactly how Kathleen Tandy's reply was lost)",
+           fake20b.resolve_by("people", "email_addresses", fx_other["to_email"].lower()) is None,
+           failures)
+    _check("to_event names the enrolled address, not the reply address",
+           smartlead_mod.to_event(fx_other).email == "dana@examplepm.com", failures)
+    r20b = handle("smartlead", fx_other, fake20b, ledger=led20, event_id="req-20b")
+    _check("matched via sl_lead_email: ok, person-dana, row passed (not unknown_person)",
+           r20b.get("ok") is True and r20b.get("person") == "person-dana"
+           and "unknown_person" not in r20b and stop_of("req-20b") is None, failures)
+    _check("the reply reaches Attio: last_replied + replies bumped",
+           r20b["person_values"].get("last_replied") == _today()
+           and r20b["enrollment_values"].get("replies", 0) >= 1, failures)
+    _check("and reaches triage: a human reply with no classifier engages (task + alert path)",
+           "engage" in r20b and bool(r20b["engage"].get("task_id")), failures)
+    keys20b = enrollment_merge(fake20b, "enr-20b")
+    _check("its own lead id is written",
+           keys20b.get("smartlead_lead_id") == "4713617788", failures)
+    _check("step_reached only moves forward (a reply to step 1 after step 2 writes nothing)",
+           "step_reached" not in keys20b, failures)
+    _check("an unchanged sending_inbox is not rewritten", "sending_inbox" not in keys20b, failures)
+
+    print("smartlead: a reply nobody matches ALERTS, never a quiet ok (#20c)")
+    fx_unmatched = load_fixture("event_email_reply_unmatched.json")
+    fake20c = _FakeEventsAttio(dry_run=False, people=[dana],
+                               enrollments_by_person={"person-dana": []})
+    alerts20: list = []
+    prior20 = (SLACK_NOTIFIER, REPLY_CLASSIFIER)
+    SLACK_NOTIFIER = lambda text, blocks=None: alerts20.append((text, blocks)) is None
+    try:
+        r20c = handle("smartlead", fx_unmatched, fake20c, ledger=led20, event_id="req-20c")
+        stop20c = stop_of("req-20c")
+        _check("ok is False, with the reason in the result",
+               r20c.get("ok") is False and "no person" in (r20c.get("error") or ""), failures)
+        _check("stopped events:unmatched_reply, detail names every address tried",
+               stop20c is not None and stop20c["reason"] == "events:unmatched_reply"
+               and "ghost@nowhere.example.com" in stop20c["detail"]
+               and "ghost.alias@elsewhere.example.com" in stop20c["detail"], failures)
+        _check("tried the enrolled address first, then the reply address",
+               r20c.get("tried") == ["ghost@nowhere.example.com",
+                                     "ghost.alias@elsewhere.example.com"], failures)
+        _check("exactly one Slack alert, sent", len(alerts20) == 1
+               and r20c.get("slack_sent") is True and "follow_up" not in r20c, failures)
+        text20, blocks20 = alerts20[0] if alerts20 else ("", [])
+        _check("the alert names both addresses, the campaign and the reply's words",
+               "ghost@nowhere.example.com" in text20
+               and "ghost.alias@elsewhere.example.com" in text20
+               and "sales/Leasing/L1/Agent/11-250/intro" in text20
+               and "who should I loop in" in text20, failures)
+        _check("the alert's Block Kit has its own header and no raw link",
+               bool(blocks20) and blocks20[0]["text"]["text"] == "Reply not matched in Attio"
+               and "https://" not in json.dumps(blocks20[3]), failures)
+        _check("nothing written to Attio, no person created, no task",
+               not fake20c.merged and not fake20c.created and not fake20c.requests, failures)
+
+        SLACK_NOTIFIER = None
+        fx_unmatched_2 = dict(fx_unmatched, event_id="fx-live-unmatched-2")
+        r20c2 = handle("smartlead", fx_unmatched_2, fake20c, ledger=led20, event_id="req-20c2")
+        _check("Slack unreachable: still ok False, flagged events:slack_unreachable, "
+               "alert text kept as a follow_up",
+               r20c2.get("ok") is False and r20c2.get("slack_sent") is False
+               and "events:slack_unreachable" in flags_of("req-20c2")
+               and "ghost@nowhere.example.com" in (r20c2.get("follow_up") or {}).get("text", ""),
+               failures)
+
+        SLACK_NOTIFIER = lambda text, blocks=None: alerts20.append((text, blocks)) is None
+        alerts_before = len(alerts20)
+        fx_dev = dict(fx_unmatched, campaign_name="dev-fastreply/podcast/guest-invite")
+        r20dev = handle("smartlead", fx_dev, fake20c, ledger=led20, event_id="req-20dev")
+        _check("a dev-campaign reply (finding #15) stays a quiet events:unknown_person",
+               r20dev.get("ok") is True and stop_of("req-20dev")["reason"] == "events:unknown_person"
+               and len(alerts20) == alerts_before, failures)
+        r20sent = handle("smartlead", {"event_type": "EMAIL_SENT",
+                                       "sl_lead_email": "ghost@nowhere.example.com",
+                                       "to_email": "ghost@nowhere.example.com",
+                                       "campaign_id": 4002, "sequence_number": 1},
+                         fake20c, ledger=led20, event_id="req-20sent")
+        _check("an unknown person on a SEND is unchanged: quiet events:unknown_person",
+               r20sent.get("ok") is True
+               and stop_of("req-20sent")["reason"] == "events:unknown_person"
+               and len(alerts20) == alerts_before, failures)
+
+        print("smartlead: an auto-reply closes its enrollment (#20d, finding #10)")
+        REPLY_CLASSIFIER = lambda text: {"type": "out_of_office", "confidence": 0.95,
+                                         "probabilities": {"out_of_office": 0.95}}
+        fx_ooo = dict(fx_enrolled, event_id="fx-ooo-1",
+                      reply_message={"text": "I am out of the office until Monday."})
+        _enr20d, fake20d = dana_with({}, "enr-20d")
+        r20d = handle("smartlead", fx_ooo, fake20d, ledger=led20, event_id="req-20d")
+        _check("Active -> 'Completed - no reply' + ended_date today (existing options only)",
+               r20d["enrollment_values"].get("outcome") == "Completed - no reply"
+               and r20d["enrollment_values"].get("ended_date") == _today(), failures)
+        _check("still quiet: no task, no alert, no company write",
+               "engage" not in r20d and not any(m[0] == "companies" for m in fake20d.merged)
+               and len(alerts20) == alerts_before, failures)
+        _enr20d2, fake20d2 = dana_with({"outcome": [{"value": "Replied - positive"}]}, "enr-20d2")
+        r20d2 = handle("smartlead", dict(fx_ooo, event_id="fx-ooo-2"), fake20d2, ledger=led20,
+                       event_id="req-20d2")
+        _check("an enrollment that already ended is never reopened or relabelled",
+               "outcome" not in r20d2["enrollment_values"]
+               and "ended_date" not in r20d2["enrollment_values"], failures)
+    finally:
+        SLACK_NOTIFIER, REPLY_CLASSIFIER = prior20
+    _check("module globals restored after #20", (SLACK_NOTIFIER, REPLY_CLASSIFIER) == prior20,
+           failures)
+
+    print("smartlead: EMAIL_SENT writes the keys onto ITS campaign's enrollment only (#20e)")
+    sent20 = {"event_type": "EMAIL_SENT", "sl_lead_email": "dana@examplepm.com",
+              "to_email": "dana@examplepm.com", "from_email": "Luka@NaironMail.example",
+              "sl_email_lead_id": 4713616226, "campaign_id": 4001, "sequence_number": 3,
+              "event_timestamp": "2026-10-08T13:00:00.000Z"}
+    _enr20e, fake20e = dana_with({"step_reached": [{"value": "2"}]}, "enr-20e")
+    r20e = handle("smartlead", sent20, fake20e, ledger=led20, event_id="req-20e")
+    keys20e = enrollment_merge(fake20e, "enr-20e")
+    _check("step 3 after step 2 moves step_reached forward; inbox from from_email, lowercased",
+           keys20e.get("step_reached") == "3"
+           and keys20e.get("sending_inbox") == "luka@naironmail.example"
+           and keys20e.get("smartlead_lead_id") == "4713616226", failures)
+    _enr20f, fake20f = dana_with({}, "enr-20f")
+    r20f = handle("smartlead", dict(sent20, campaign_id=4999), fake20f, ledger=led20,
+                  event_id="req-20f")
+    keys20f = enrollment_merge(fake20f, "enr-20f")
+    _check("another campaign's event: the fallback enrollment is still counted, but gets "
+           "no lead id, inbox or step",
+           r20f["enrollment_values"].get("emails_sent", 0) >= 1
+           and not {"smartlead_lead_id", "sending_inbox", "step_reached"} & set(keys20f), failures)
+    _check("the #20 ledger balances", led20.balanced(), failures)
 
     # ---- the WP6b deliverable: persist the big fixture ledger ----
     if report:

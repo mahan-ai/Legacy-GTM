@@ -998,6 +998,41 @@ def test_normalise_event_every_name_and_alias():
     check("LEAD_CATEGORY_UPDATED (Interested) -> lead_interested", ev.name, "lead_interested")
 
 
+def test_identity_is_the_enrolled_address_first():
+    # Audit 2026-10-08 finding #5: the live EMAIL_REPLY has no lead_email;
+    # sl_lead_email is the enrolled address, to_email whoever replied.
+    other = fx("event_email_reply_other_address.json")
+    check("live reply payload carries no lead_email key", "lead_email" in other, False)
+    check("reply from another address: Event.email is sl_lead_email",
+          to_event(other).email, "dana@examplepm.com")
+    check("then the reply address, lowercased, as the fallback",
+          smartlead.identity_emails(other), ["dana@examplepm.com", "dlee@pmgroupmail.example"])
+    enrolled = fx("event_email_reply_live_enrolled.json")
+    check("reply from the enrolled address: one candidate, no duplicate",
+          smartlead.identity_emails(enrolled), ["dana@examplepm.com"])
+    check("an older shape with only lead_email/to_email still resolves",
+          to_event(fx(EVENT_FIXTURES["EMAIL_REPLY"])).email, "dana@examplepm.com")
+    unsub = fx(EVENT_FIXTURES["LEAD_UNSUBSCRIBED"])
+    check("LEAD_UNSUBSCRIBED never offers to_email, even as a fallback",
+          "noreply@smartlead.ai" in smartlead.identity_emails(unsub), False)
+
+
+def test_enrollment_keys():
+    # Finding #10: the lead id, our sending inbox and the step, as text.
+    live = fx("event_email_reply_live_enrolled.json")
+    check("reply: lead id, inbox and step from the live payload",
+          smartlead.enrollment_keys(live, "reply_received"),
+          {"smartlead_lead_id": "4713616226", "sending_inbox": "luka@naironmail.example",
+           "step_reached": "2"})
+    check("bounce (fields undocumented): only the unambiguous lead id",
+          smartlead.enrollment_keys({"sl_email_lead_id": 7, "from_email": "a@b.c",
+                                     "sequence_number": 2}, "email_bounced"),
+          {"smartlead_lead_id": "7"})
+    bare = {k: v for k, v in fx(EVENT_FIXTURES["EMAIL_REPLY"]).items() if k != "sequence_number"}
+    check("no sequence_number, no lead id, no inbox: nothing invented",
+          smartlead.enrollment_keys(bare, "reply_received"), {})
+
+
 def test_first_email_sent_is_refused():
     check("FIRST_EMAIL_SENT normalises to None",
           to_event(fx(EVENT_FIXTURES["FIRST_EMAIL_SENT"])), None)
@@ -1541,6 +1576,8 @@ TESTS = (
     test_analytics_row_shape,
     test_verify_webhook,
     test_normalise_event_every_name_and_alias,
+    test_identity_is_the_enrolled_address_first,
+    test_enrollment_keys,
     test_first_email_sent_is_refused,
     test_ignored_events_return_none,
     test_unmapped_category_returns_none,

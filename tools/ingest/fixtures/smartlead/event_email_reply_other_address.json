@@ -1,0 +1,54 @@
+{
+  "_comment": "Live EMAIL_REPLY shape (key set of the real 2026-10 deliveries, values invented). The Kathleen Tandy case (2026-10-07, audit finding #5): enrolled as one address (sl_lead_email), replied from another (to_email, mixed case). Reading to_email first dropped this reply. repliedCompanyDomain 'DifferentCompany' is a guess, only 'SameCompany' is seen in a published sample; no code reads it.",
+  "webhook_id": 855794,
+  "webhook_name": "gtm-ingest",
+  "webhook_url": "https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=REDACTED",
+  "event_id": "fx-live-other-address-1",
+  "event_type": "EMAIL_REPLY",
+  "event_timestamp": "2026-10-07T21:46:40+00:00",
+  "time_replied": "2026-10-07T21:46:40+00:00",
+  "stats_id": "fx-stats-2",
+  "sl_email_lead_id": 4713617788,
+  "sl_email_lead_map_id": 3301122077,
+  "sl_lead_email": "dana@examplepm.com",
+  "sl_senders_mailbox": "luka@naironmail.example",
+  "from_email": "luka@naironmail.example",
+  "to_email": "DLee@pmgroupmail.example",
+  "to_name": "Dana Lee",
+  "cc_emails": [],
+  "subject": "Re: owner reports",
+  "campaign_id": 4001,
+  "campaign_name": "sales/Ops/L2/11-250/owner-report",
+  "campaign_status": "ACTIVE",
+  "client_id": null,
+  "sequence_number": 1,
+  "sent_message_body": "<div>Quick question about owner reports.</div>",
+  "sent_message": {
+    "message_id": "<fx-sent-2@naironmail.example>",
+    "html": "<div>Quick question about owner reports.</div>",
+    "text": "Quick question about owner reports.",
+    "time": "2026-10-07T14:00:00.000+00:00"
+  },
+  "message_id": "<fx-reply-2@pmgroupmail.example>",
+  "reply_body": "<p>Yes, we are looking at this. Can you send pricing?</p>",
+  "preview_text": "Yes, we are looking at this. Can you send pricing?",
+  "reply_message": {
+    "message_id": "<fx-reply-2@pmgroupmail.example>",
+    "html": "<p>Yes, we are looking at this. Can you send pricing?</p>",
+    "text": "Yes, we are looking at this. Can you send pricing?",
+    "time": "2026-10-07T21:46:40+00:00"
+  },
+  "reply_source": "IMAP",
+  "leadCorrespondence": {
+    "targetLeadEmail": "dana@examplepm.com",
+    "replyReceivedFrom": "DLee@pmgroupmail.example",
+    "repliedCompanyDomain": "DifferentCompany"
+  },
+  "secret_key": "REDACTED",
+  "app_url": "https://app.smartlead.ai/app/master-inbox?leadMap=3301122077",
+  "ui_master_inbox_link": "https://app.smartlead.ai/app/master-inbox?leadMap=3301122077",
+  "description": "DLee@pmgroupmail.example replied to Email 1 for campaign - sales/Ops/L2/11-250/owner-report",
+  "metadata": {
+    "webhook_created_at": "2026-09-16T00:23:00.000Z"
+  }
+}
