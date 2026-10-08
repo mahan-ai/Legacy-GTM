@@ -162,7 +162,7 @@ spine of this path.
 | `icp` (the `identity` command only; `reasons.ICP_REASONS` / `ICP_FLAGS`, kept out of `FIND_STAGES`) | `icp:out_commercial` · `icp:out_hoa` · `icp:out_str` · `icp:out_not_pm` (detail = the page phrase quoted) | `icp:in_icp` · `icp:unclear` · `icp:status_set` · `icp:no_text` · `icp:not_checked` |
 | `linkedin` | `linkedin:no_company_linkedin` · `linkedin:budget_exceeded` · `linkedin:actor_failed` · `linkedin:empty` | `linkedin:capped` · `linkedin:duplicate_profile` · `linkedin:repaired` (old -> new) · `linkedin:repair_none`, both on the account's `pull:<domain>:E` row |
 | `website` | `website:model_unavailable` · `website:exa_failed` · `website:budget_exceeded` · `website:no_team_page` · `website:model_error` · `website:no_people` | `website:redirected` · `website:fetch_errors` · `website:exa_used` · `website:truncated` |
-| `extract` | `extract:no_title` · `extract:name_not_on_page` · `extract:title_not_on_page` · `extract:title_not_near_name` · `extract:incomplete_name` · `extract:duplicate` | |
+| `extract` | `extract:no_title` · `extract:name_not_on_page` · `extract:title_not_on_page` · `extract:title_not_near_name` · `extract:incomplete_name` · `extract:duplicate` | `extract:site_email` (the person's own address, printed next to them; detail = the address) |
 | `label` | `label:no_name` · `label:no_title` · `label:not_current` · `label:title_noise` · `label:franchise_owner` · `label:board_or_advisor` · `label:different_company` · `label:side_business` · `label:not_target` · `label:unclassified` · `label:unchecked` | `label:model` · `label:model_disagreed` · `label:company_mismatch` |
 | `merge` | `merge:duplicate` | `merge:persona_conflict` · `merge:same_name_two_profiles` · `merge:name_variant` · `merge:linkedin_from_bank` |
 | `result` | `result:source_failed` | `result:labels_unanswered` · `result:some_sources_failed` (retired 2026-10-08, kept so old reports read) |
@@ -221,6 +221,14 @@ cap is hit after every source ran).
     staff are `Operations` or `Leasing`.
   - `found_via`: `linkedin`, `website` or `linkedin, website`.
   - `source_list`: `finder-persona-<date>`.
+- `tools/finder/runs/<date>-<label>-site-email-facts.json` (2026-10-08),
+  only when a team page printed someone's own address: C1 has no email
+  columns, so the address rides beside the CSV as an R1-shaped facts file
+  (`tools/ingest/site_emails.py` writes and reads it; scope `person`, name
+  `site_email`, the person named by LinkedIn else full name + domain,
+  `source_url` the page, `expires_at` +30 days). `run --source finder`
+  reads it from beside the people CSV and banks the address as
+  `email_verification = Unknown`; see "Email waterfall: the free checks".
 - `tools/finder/runs/<date>-<label>-accounts.csv`, columns
   `record_id,company_domain,people_found,attio_name,site_name,name_action,attio_linkedin,linkedin,linkedin_action`
   (C9; the first three unchanged and first): every account searched,
@@ -631,6 +639,74 @@ X Co" the model decides), one C-only executive left out of truth, and
 three non-truth rows; `test_replay_spec_fixture` asserts its recall and
 precision as exact fractions.
 
+## Email waterfall: the free checks (2026-10-08)
+
+**Why.** The pay-per-find report (`context/research/reports/Pay per find
+email finders.md`, "Three free checks") asked for three near-free checks
+before buying another finder. Evidence for all three:
+`runs/2026-10-08-email-free-checks.json`.
+
+**1. Team-page emails (built).** `teampage.site_email` keeps a person's
+own address when the page prints it: copied from the page text (mailto
+links and Cloudflare-obfuscated spans are written into the text by
+`html_to_text`), at the account's domain or its redirect host, never a
+shared inbox (`ROLE_LOCALS` / `ROLE_PREFIXES`: info@, leasing@, office@...),
+within 150 characters of the name with no other extracted name between,
+reading as the person's (`fits_name`: firstlast, flast, firstl, lastfirst,
+lastf with any separators, or starts/ends with the first name; the bare
+last name never counts), and only when exactly one address qualifies.
+Deterministic, no model, no spend; the find path still imports no email
+station. `merge` carries it onto `FoundPerson.email`, `find` writes the
+facts file above, ingest banks it `Unknown`, and `contact` checks it first
+(below). Measured on 30 already-searched accounts (free re-read, no Apify,
+no model): **9 of 96** website-found target-role people (9.4%) had their
+own address printed, on 3 of 30 accounts (3 C-suite, 1 head of leasing, 1
+head of operations, 4 leasing agents); 14 of 30 accounts print some
+own-domain address, mostly `info@`.
+
+**`contact`: an unverified address on file goes first.** A pick whose
+record holds an address at the account's domain with no grade or
+`Unknown` (`contact.PENDING_GRADES`, flag `contact:pending_on_file`) is
+verified on the `recheck` stage (vulnv, $0.002) before any paid rung:
+valid is used (writes only the grade and `contact_checked_at`, and the
+pattern teaches its colleagues in the same run); invalid falls through and
+the dead address is dropped (Invalid written if nothing else is found);
+unconfirmed falls through and is never graded Invalid. Report block
+`pending_on_file` (`picks`, `used`, `fell_through`).
+
+**2. The catch-all control could never say yes (fixed).** Asked the
+domains' own MX at RCPT about one random garbage address (free SMTP probe
+from the operator machine, no DATA): of 125 account domains of failed
+lookups, **28 accept any address (22%; 28 of 101 with a definite answer,
+28%)**, 73 reject, 23 unknown, 1 blocked. On those 28 garbage addresses
+vulnv said `invalid` 28/28, Icypeas not found 28/28, Enrow invalid 27/28.
+Why: vulnv's README lists only `valid` / `invalid` / `invalid_format` /
+`error`; it resolves accept-all servers itself, so a garbage control run
+through it can never come back all-valid. Its `valid` on real people at
+those domains held up: on 25 vulnv-Verified addresses there, Enrow agreed
+24/25 and Icypeas 21/25 (6 "probable"); on 10 vulnv-Invalid ones the
+vendors called 4-5 valid (vulnv is conservative). The fix:
+`probe_catch_all(..., mx_probe=)` asks the domain's own MX
+(`mxprobe.probe`) about the SAME three garbage addresses; all three
+accepted is `'Yes'` whatever vulnv says, so verify grades a valid address
+there `Catch-all` (sendable, one per account per cycle, the 2026-09-14
+rule). `contact` passes it on a real run only (`catch_all_mx_probe`,
+config, default on; never with fixtures or an injected verifier). Port 25
+closed (AWS Lambda, many networks), no MX, greylisting or a policy block:
+every answer `unknown` and vulnv alone decides, as before. **Not
+backfilled:** the 157 domains Attio already holds as `catch_all = No` are
+never re-probed (`contact` probes only blank / Unknown), so today's
+Verified people stay Verified; re-probing them is Luka's call.
+
+**3. Every-pattern test (not built).** 50 people whose lookup failed
+(`convention:no_pattern` / `finder:not_found`, contact runs 10-05..08,
+still no sendable email in Attio; at most 2 per domain, domains whose own
+MX rejects garbage): the 6 common patterns, 300 addresses, **0 valid**
+($0.49 of vulnv), and the MXs themselves rejected all 300 at RCPT as
+"no such user". Bar: 8% at under $0.03 a find. These misses have no
+name-pattern mailbox at that domain; only stored databases, the firm's
+own pages or a role-inbox decision can reach them.
+
 ## The run path (2026-09): stays for history and replays
 
 `python3 -m tools.finder run` is the email-first finder this package
@@ -841,8 +917,12 @@ behaviour exactly.
   joins the resolve response back to a pick by NAME within each account's
   window, never by id, with a positional fallback only when the name match
   is ambiguous.
-- **Catch-all is decided by a garbage-address control on vulnv, and by
-  nothing else** (2026-09-15, `decisions.md` 23:15). One vulnv row says
+- **Since 2026-10-08 the domain's own MX is asked too** (`mxprobe.py`,
+  "Email waterfall: the free checks" above): vulnv resolves accept-all
+  servers, so the vulnv-only control below never said yes (157 of 157).
+  The MX accepting all three garbage addresses is `'Yes'`.
+- **Catch-all is decided by a garbage-address control on vulnv** (2026-09-15,
+  `decisions.md` 23:15). One vulnv row says
   nothing about a domain — it is `{input_email, email, checked, is_valid,
   status, provider, error}` — so `convention.probe_catch_all` asks the SAME
   actor about `CONTROL_LOCALS` (3) random 12-character locals nobody owns:

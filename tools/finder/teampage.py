@@ -30,7 +30,7 @@ import re
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from .budget import Budget
 from .http import Page, PageFetcher, Transport
@@ -38,6 +38,28 @@ from .model import ModelError, parse_json_object
 from .models import Account, SourceRecord, bare_domain, name_key, split_full_name
 
 EXA_ENDPOINT = 'https://api.exa.ai/search'
+
+EMAIL_RE = re.compile(r'[A-Za-z0-9][A-Za-z0-9._%+\-]*@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}')
+
+# Shared inboxes, never a person's address (the report: 96 of 111 own-domain
+# addresses on small local-business sites were role addresses). Compared on
+# the local part's letters only ("leasing.office2" -> "leasingoffice").
+ROLE_LOCALS = frozenset({
+    'info', 'sales', 'admin', 'support', 'contact', 'contactus', 'hello', 'help', 'office',
+    'team', 'marketing', 'billing', 'accounts', 'accounting', 'hr', 'jobs', 'careers',
+    'noreply', 'donotreply', 'webmaster', 'postmaster', 'enquiries', 'inquiries', 'inquiry',
+    'service', 'services', 'customerservice', 'mail', 'general', 'leasing', 'rent', 'rentals',
+    'rental', 'lease', 'leases', 'management', 'manager', 'propertymanagement', 'pm',
+    'property', 'properties', 'maintenance', 'repairs', 'workorders', 'frontdesk', 'reception',
+    'applications', 'apply', 'residents', 'resident', 'tenants', 'owners', 'owner', 'operations',
+    'ops', 'ar', 'ap', 'payments', 'payables', 'receivables', 'compliance', 'legal', 'media',
+    'press', 'news', 'events', 'feedback', 'privacy', 'security', 'it', 'tech', 'web',
+    'website', 'online', 'mailbox', 'email', 'hiring', 'recruiting', 'staff', 'all',
+})
+# Role words that start a longer shared local ("leasingoffice", "rentals2").
+ROLE_PREFIXES = ('leasing', 'rental', 'maintenance', 'accounting', 'billing', 'career',
+                 'application', 'frontdesk', 'reception', 'noreply', 'donotreply', 'info',
+                 'office', 'propertymanag', 'customerserv', 'workorder', 'resident')
 
 EXTRACT_SYSTEM = """You read the text of a company's own web pages and list the people who work there.
 
@@ -58,17 +80,59 @@ _BLOCK_TAGS = frozenset({'p', 'div', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', '
                          'figcaption', 'blockquote', 'address'})
 
 
+def decode_cfemail(hex_text: str) -> str | None:
+    """Cloudflare's email obfuscation (`data-cfemail="<hex>"`, or a link to
+    `/cdn-cgi/l/email-protection#<hex>`): the first byte is the key, every
+    following byte XOR the key is one character. What a visitor's browser
+    shows; None when the hex is not that."""
+    try:
+        raw = bytes.fromhex((hex_text or '').strip())
+    except ValueError:
+        return None
+    if len(raw) < 4:
+        return None
+    text = ''.join(chr(b ^ raw[0]) for b in raw[1:])
+    return text if EMAIL_RE.fullmatch(text) else None
+
+
+def _link_email(href: str) -> str | None:
+    href = (href or '').strip()
+    if href.lower().startswith('mailto:'):
+        address = unquote(href[7:].split('?', 1)[0]).strip()
+        return address if EMAIL_RE.fullmatch(address) else None
+    if '/cdn-cgi/l/email-protection#' in href:
+        return decode_cfemail(href.rsplit('#', 1)[1])
+    return None
+
+
 class _TextParser(HTMLParser):
+    """Visible text. An address a visitor sees but the markup hides (a
+    mailto: link behind "Email Jane", Cloudflare's obfuscated span) is
+    written into the text where the link sits, so the team-page email
+    check reads what the page shows."""
+
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
         self.skip = 0
+        self.links: list[tuple[str | None, int]] = []   # open <a>: (address, parts index)
+        self.hidden: list[str] = []                       # open tags whose text is replaced
 
     def handle_starttag(self, tag, attrs) -> None:
         if tag in _SKIP_TAGS:
             self.skip += 1
         elif tag in _BLOCK_TAGS:
             self.parts.append('\n')
+        values = dict(attrs)
+        if values.get('data-cfemail') is not None:
+            address = decode_cfemail(values.get('data-cfemail') or '')
+            if address and not self.skip:
+                self.parts.append(f' {address} ')
+            self.hidden.append(tag)
+        elif self.hidden and tag == self.hidden[-1]:
+            self.hidden.append(tag)
+        if tag == 'a':
+            self.links.append((_link_email(values.get('href') or ''), len(self.parts)))
 
     def handle_startendtag(self, tag, attrs) -> None:
         if tag in _BLOCK_TAGS:
@@ -79,9 +143,16 @@ class _TextParser(HTMLParser):
             self.skip = max(0, self.skip - 1)
         elif tag in _BLOCK_TAGS:
             self.parts.append('\n')
+        if self.hidden and tag == self.hidden[-1]:
+            self.hidden.pop()
+        if tag == 'a' and self.links:
+            address, start = self.links.pop()
+            if address and not self.skip and \
+                    address.lower() not in ''.join(self.parts[start:]).lower():
+                self.parts.append(f' {address} ')
 
     def handle_data(self, data) -> None:
-        if not self.skip:
+        if not self.skip and not self.hidden:
             self.parts.append(data)
 
 
@@ -304,6 +375,63 @@ def validate_rows(rows: list, page_text: str) -> list[tuple[dict, str | None]]:
     return out
 
 
+def is_role_local(local: str) -> bool:
+    core = re.sub(r'[^a-z]', '', (local or '').lower())
+    return not core or core in ROLE_LOCALS or core.startswith(ROLE_PREFIXES)
+
+
+def _letters(value: str) -> str:
+    folded = unicodedata.normalize('NFKD', value or '').encode('ascii', 'ignore').decode('ascii')
+    return re.sub(r'[^a-z]', '', folded.lower())
+
+
+def fits_name(local: str, first: str, last: str) -> bool:
+    """The address reads as this person's: its letters spell a common
+    pattern of the name (firstlast, flast, firstl, lastfirst, lastf, with
+    any separators: jane.doe, j.doe, jdoe, doe.j), or start or end with the
+    whole first name (3+ letters: jane, janed, doe.jane; never "joanne"
+    for Ann). The bare last name alone does
+    not count (a sister or a son shares it at a family firm), so a
+    colleague's address printed next to the name fails here. Kept apart
+    from `convention.py`: the find path never imports the email stations."""
+    core, f, l = _letters(local), _letters(first), _letters(last)
+    if not core or not f or not l:
+        return False
+    spelled = {f + l, f[0] + l, f + l[0], l + f, l + f[0]}
+    return core in spelled or (len(f) >= 3 and (core.startswith(f) or core.endswith(f)))
+
+
+def site_email(name: str, first: str, last: str, others: set[str], page_text: str,
+               hosts: set[str]) -> str | None:
+    """The person's own email when the page prints one next to them, else
+    None. Pure. Every rule fails closed:
+
+    - copied from the page text verbatim (the regex reads the text, it never
+      builds an address), lowercased;
+    - at the firm's own domain (the account's domain or the host its
+      homepage redirects to, or a subdomain of either);
+    - not a shared inbox (`is_role_local`);
+    - within NEAR_CHARS of the person's name with no other extracted name in
+      between (the same rule as the title);
+    - reads as this person's (`fits_name`);
+    - exactly one such address: two different ones next to a name is a
+      shared card, so neither is kept."""
+    flat_page = _flat(page_text)
+    flat_name = _flat(name)
+    found: set[str] = set()
+    for match in EMAIL_RE.finditer(page_text or ''):
+        address = match.group(0).strip('.').lower()
+        local, _, host = address.partition('@')
+        if not any(host == h or host.endswith('.' + h) for h in hosts if h):
+            continue
+        if is_role_local(local) or not fits_name(local, first, last):
+            continue
+        if not _near(flat_name, _flat(address), others, flat_page):
+            continue
+        found.add(address)
+    return found.pop() if len(found) == 1 else None
+
+
 def site_row_id(account: Account) -> str:
     return f'site:{account.domain}'
 
@@ -342,8 +470,10 @@ def read_team_pages(accounts: list[Account], website_stage, extract_stage, *,
 
     # Phase B: flags and the paid Exa fallback, main thread, input order.
     ready: list[tuple[Account, list[Page]]] = []
+    hosts: dict[str, set[str]] = {}
     for account, (pages, info) in zip(accounts, gathered):
         row = site_row_id(account)
+        hosts[account.domain] = {account.domain, info['final_host']}
         if info['redirected']:
             website_stage.flag(row, 'website:redirected', detail=info['final_host'])
         if info['errors']:
@@ -416,6 +546,8 @@ def read_team_pages(accounts: list[Account], website_stage, extract_stage, *,
         ids = [f'xr:{account.domain}:{i}' for i in range(len(people))]
         extract_stage.arrive(ids)
         page_text = '\n'.join(page.text for page in pages)
+        names = {_flat(p['name']) for p in people
+                 if isinstance(p, dict) and isinstance(p.get('name'), str) and _flat(p['name'])}
         for xr_id, (person, code) in zip(ids, validate_rows(people, page_text)):
             if code is not None:
                 shown = person if not isinstance(person, dict) else \
@@ -424,9 +556,15 @@ def read_team_pages(accounts: list[Account], website_stage, extract_stage, *,
                 continue
             first, last = split_full_name(person['name'])
             page_url = person.get('page') if isinstance(person.get('page'), str) else ''
+            flat_name = _flat(person['name'])
+            email = site_email(person['name'], first, last,
+                               {n for n in names if flat_name not in n and n not in flat_name},
+                               page_text, hosts.get(account.domain) or {account.domain})
             records.append(SourceRecord(
                 account=account, source='website', first_name=first, last_name=last,
                 job_title=person['title'].strip(), linkedin=None, company_match=None,
-                page_url=page_url.strip() or pages[0].url))
+                page_url=page_url.strip() or pages[0].url, email=email))
+            if email:
+                extract_stage.flag(xr_id, 'extract:site_email', detail=email)
             extract_stage.pass_on(xr_id)
     return records, status

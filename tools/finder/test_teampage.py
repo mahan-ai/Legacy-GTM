@@ -33,6 +33,7 @@ from .config import load as load_config  # noqa: E402
 from .http import Page, Response  # noqa: E402
 from .model import FixtureModel  # noqa: E402
 from .reasons import FIND_FLAGS, FIND_REASONS  # noqa: E402
+from . import teampage  # noqa: E402
 from .teampage import fetch_home, gather_pages, html_to_text, read_team_pages  # noqa: E402
 
 FAILURES: list[str] = []
@@ -336,10 +337,71 @@ def test_homepage_reused_and_site_name_query() -> None:
     balanced('homes', ledger)
 
 
+# ------------------------------------------------- printed emails (2026-10-08)
+
+_EMAIL_PAGE = os.path.join(_FIX, 'team_emails.html')
+_HARBOR = [('Jane Doe', 'President'), ('Mark Ruiz', 'Director of Leasing'),
+           ('Lisa Park', 'Leasing Manager'), ('Tom Hale', 'Leasing Agent'),
+           ('Ben Cole', 'Leasing Agent'), ('Amy West', 'Leasing Agent'),
+           ('Sara Lin', 'Operations Manager'), ('Dave Kim', 'Chief Operating Officer')]
+
+
+def test_site_email_rules() -> None:
+    """team_emails.html: one card per rule. Only a person's own address,
+    printed next to them, at the firm's domain, is kept."""
+    with open(_EMAIL_PAGE) as f:
+        text = html_to_text(f.read())
+    check('mailto behind "Email Jane" is in the text, query cut',
+          'jane.doe@harborres.com' in text and '?subject' not in text, True)
+    check('Cloudflare-obfuscated address decoded', 'mark.ruiz@harborres.com' in text, True)
+    check('the placeholder text is gone', '[email' in text, False)
+    check('script text never read', text.count('jane.doe@harborres.com'), 1)
+    names = {teampage._flat(n) for n, _ in _HARBOR}
+    got = {}
+    for name, _title in _HARBOR:
+        first, last = name.split()
+        flat = teampage._flat(name)
+        got[name] = teampage.site_email(name, first, last, {n for n in names if n != flat},
+                                        text, {'harborres.com'})
+    check('kept and refused, card by card', got, {
+        'Jane Doe': 'jane.doe@harborres.com',     # mailto link
+        'Mark Ruiz': 'mark.ruiz@harborres.com',   # Cloudflare span
+        'Lisa Park': None,                        # leasing@ is a shared inbox
+        'Tom Hale': None,                         # gmail.com is not the firm's domain
+        'Ben Cole': None,                         # the address next to Ben is Amy's
+        'Amy West': 'amy.west@harborres.com',     # her own address, one card up
+        'Sara Lin': None,                         # two addresses: no answer
+        'Dave Kim': None,                         # dkim@ is in the footer, far away
+    })
+    check('role locals', [teampage.is_role_local(x) for x in
+                          ('info', 'leasing', 'Office', 'leasing.office2', 'rentals2', 'jdoe')],
+          [True, True, True, True, True, False])
+    check('name fits', [teampage.fits_name(x, 'Ann', 'Able') for x in
+                        ('ann.able', 'aable', 'a.able', 'anna', 'able', 'joanne.smith', 'able.a')],
+          [True, True, True, True, False, False, True])
+
+
+def test_read_team_pages_keeps_site_email() -> None:
+    """alpha-pm.com/team prints Ann's address behind a mailto link and
+    Wendy's as text; Thomas sits next to leasing@ and the footer has info@."""
+    ledger, records, _ = run(Recorder())
+    emails = {r.full_name if hasattr(r, 'full_name') else f'{r.first_name} {r.last_name}': r.email
+              for r in records if r.account.domain == 'alpha-pm.com'}
+    check('alpha emails', emails, {'Ann Able': 'ann.able@alpha-pm.com',
+                                   'Wendy Web': 'wendy@alpha-pm.com', 'Thomas Team': None})
+    check('every other record has no email',
+          [r.email for r in records if r.account.domain != 'alpha-pm.com' and r.email], [])
+    site_flags = sorted(d for _, reason, d in flags(ledger, 'extract')
+                        if reason == 'extract:site_email')
+    check('extract:site_email flags', site_flags, ['ann.able@alpha-pm.com', 'wendy@alpha-pm.com'])
+    balanced('site emails', ledger)
+
+
 TESTS = (
     test_fixture_rows, test_alpha_pages, test_homepage_reused_and_site_name_query, test_model_unavailable_before_any_spend,
     test_model_error, test_no_people, test_exa_failed, test_budget_exceeded,
-    test_flags_fetch_errors_and_truncated,
+    test_flags_fetch_errors_and_truncated, test_site_email_rules,
+    test_read_team_pages_keeps_site_email,
 )
 
 

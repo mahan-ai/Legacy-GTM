@@ -160,7 +160,8 @@ def test_vocabulary_shape() -> None:
     check("extract stops", FIND_REASONS['extract'], frozenset({
         'extract:no_title', 'extract:name_not_on_page', 'extract:title_not_on_page',
         'extract:title_not_near_name', 'extract:incomplete_name', 'extract:duplicate'}))
-    check("extract has no flags", FIND_FLAGS['extract'], frozenset())
+    # 2026-10-08: the one extract flag, a team page's own printed address
+    check("extract's one flag", FIND_FLAGS['extract'], frozenset({'extract:site_email'}))
 
 
 # ------------------------------------------------------------------ config

@@ -63,6 +63,7 @@ from ..ingest.ledger import Ledger
 from ..ingest.write import SENDABLE_VERIFICATION
 from . import accounts as accounts_mod
 from . import convention, finders, verify as verify_mod
+from . import mxprobe as mxprobe_mod
 from .apify import ApifyClient
 from .budget import Budget
 from .config import load as load_config
@@ -122,7 +123,12 @@ FLAGS: dict[str, frozenset[str]] = {
     'pick': frozenset({'contact:needs_contact_stale',
                        # a sendable address on file verified over STALE_DAYS
                        # ago (or on no known date): re-verified, not reused
-                       'contact:stale_on_file'}),
+                       'contact:stale_on_file',
+                       # an address on file at the account's domain that was
+                       # never verified (blank or Unknown grade: a team-page
+                       # address banked by ingest): vulnv first, finders only
+                       # if it is not valid
+                       'contact:pending_on_file'}),
     # the re-verified address was rejected: it is dropped and the pick is
     # looked up through the convention and the waterfall instead
     'recheck': FINDER_FLAGS['verify'] | frozenset({'contact:recheck_fell_through'}),
@@ -624,7 +630,8 @@ def _stop(stage, row: dict, code: str, detail: str = '') -> None:
 
 
 def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: date,
-                rows, recheck_days: int = RECHECK_DAYS) -> list[PickPerson]:
+                rows, recheck_days: int = RECHECK_DAYS,
+                pending_ids: set[str] | None = None) -> list[PickPerson]:
     """First match wins, in the order the contract lists. Returns the picks
     that go on, in file order: a lookup (no email yet) or a re-check (a
     stale sendable address, preset on the person, for the `recheck` stage's
@@ -634,7 +641,12 @@ def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: da
     paid, in file order: by a fresh Catch-all on file, by a re-check at a
     catch-all account or of a Catch-all address, and by the first lookup at
     an account already known catch_all=Yes. A later pick at that account
-    stops `contact:catch_all_taken`."""
+    stops `contact:catch_all_taken`.
+
+    A pick with an unverified address on file at its account's domain
+    (`_pending_on_file`, a team-page address) goes on preset like a
+    re-check, its id added to `pending_ids`."""
+    pending_ids = pending_ids if pending_ids is not None else set()
     stage.arrive([p.record_id for p in picks])
     passed: list[PickPerson] = []
     for pick in picks:
@@ -659,6 +671,7 @@ def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: da
         row['domain'] = account.domain
         first, last = _name(record)
         fresh = False
+        pending = False
         if sendable:
             row.update(email=email, email_source='on_file', email_verification=verification)
             age = _verification_age(record, today)
@@ -677,6 +690,7 @@ def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: da
                 _stop(stage, row, 'contact:checked_recently', checked.isoformat())
                 continue
             claims = account.catch_all == 'Yes'
+            pending = _pending_on_file(email, verification, account)
         holder = _other_holder(holders, account_id, rid) if claims else None
         if holder:
             _stop(stage, row, 'contact:catch_all_taken', f'held by {holder}')
@@ -691,8 +705,31 @@ def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: da
                             job_title=Attio.value(record, 'job_title'), record_id=rid)
         if sendable:
             person.email, person.email_source = email, 'on_file'
+        elif pending:
+            # verified on the `recheck` stage (vulnv, $0.002) before any
+            # paid finder: valid is used, anything else falls through
+            person.email, person.email_source = email, 'on_file'
+            pending_ids.add(rid)
+            row.update(email=email, email_source='on_file', email_verification=verification)
+            stage.flag(rid, 'contact:pending_on_file',
+                       detail=f'{email} ({verification or "no grade"})')
         passed.append(person)
     return passed
+
+
+# Grades an address on file can hold and still be worth one vulnv check
+# before a paid lookup: none yet, or the `Unknown` a team-page address is
+# banked with (tools/ingest/site_emails.py). Invalid and Risky are not.
+PENDING_GRADES = (None, 'Unknown')
+
+
+def _pending_on_file(email: str | None, verification: str | None, account: Account) -> bool:
+    """An unverified address on file at the account's own domain."""
+    if not email or verification not in PENDING_GRADES or '@' not in email:
+        return False
+    host = bare_domain(email.rsplit('@', 1)[1]) or ''
+    domain = account.domain or ''
+    return bool(domain) and (host == domain or host.endswith('.' + domain))
 
 
 def _is_recheck(person: PickPerson) -> bool:
@@ -950,7 +987,8 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
                 attio=None, apify=None, vendor_env=None, transport=None, queue=None,
                 today: str | None = None, fixtures_dir: str | None = None,
                 runs_directory: str | None = None, no_report: bool = False,
-                config: dict | None = None, retry_failed: bool = False) -> tuple[int, dict]:
+                config: dict | None = None, retry_failed: bool = False,
+                mx_probe=None) -> tuple[int, dict]:
     """The contact step end to end; returns `(exit_code, report)`.
 
     `picks` is a path to the planner's contact.json or an in-memory list.
@@ -987,6 +1025,7 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
                       {'total_usd': 0.0}, error=True)
 
     rows = {p.record_id: _new_row(p) for p in pick_list}
+    pending_ids: set[str] = set()   # picks with an unverified address on file
 
     # ---- 1. reads (read-only in a dry run)
     setup_error = None
@@ -1000,6 +1039,12 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
             attio, apify, vendor_env, transport, queue = (
                 given if given is not None else made
                 for given, made in zip((attio, apify, vendor_env, transport, queue), built))
+        # The catch-all control's second opinion, the domain's own MX
+        # (free; `mxprobe.py`): only on a real run, never with fixtures or
+        # an injected verifier, and off with `catch_all_mx_probe: false`.
+        if mx_probe is None and not fixtures_dir and isinstance(apify, ApifyClient) \
+                and cfg.get('catch_all_mx_probe', True):
+            mx_probe = mxprobe_mod.probe
         people = attio.by_ids(PEOPLE, [p.record_id for p in pick_list])
         account_ids = list(dict.fromkeys(
             a for a in (p.account_id or _company_id(people.get(p.record_id)) for p in pick_list) if a))
@@ -1027,10 +1072,13 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         passed = _pick_stage(pick_list, pick_stage, people=people, companies=companies,
                              accounts=accounts, holders=holders,
                              today=date.fromisoformat(today_s), rows=rows,
-                             recheck_days=0 if retry_failed else RECHECK_DAYS)
+                             recheck_days=0 if retry_failed else RECHECK_DAYS,
+                             pending_ids=pending_ids)
 
     # A re-check is re-verified on its own stage first; it reaches the
-    # convention and the finders only when vulnv rejects its address.
+    # convention and the finders only when vulnv rejects its address. A
+    # pending address (never verified) also falls through when vulnv has
+    # nothing definite to say: only a valid one is used.
     lookups = [p for p in passed if not _is_recheck(p)]
     rechecks = [p for p in passed if _is_recheck(p)]
     rechecked_ok: list = []
@@ -1054,24 +1102,37 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
     try:
         if passed:
             probed = convention.probe_catch_all(need_probe, apify=apify, config=cfg,
-                                                budget=budget, evidence=control)
+                                                budget=budget, evidence=control,
+                                                mx_probe=mx_probe)
             catch_all_map.update(probed)
         recheck_stage = ledger.stage('recheck')
         rechecked_ok = verify_mod.verify(rechecks, recheck_stage, apify=apify, config=cfg,
                                          budget=budget, catch_all=catch_all_map)
-        rejected = {s['id'] for s in recheck_stage.to_dict()['stopped']
-                    if s['reason'] == 'verify:invalid'}
+        recheck_stops = {s['id']: s['reason'] for s in recheck_stage.to_dict()['stopped']}
+        rejected = {rid for rid, reason in recheck_stops.items() if reason == 'verify:invalid'}
+        unsure = {rid for rid, reason in recheck_stops.items()
+                  if rid in pending_ids and reason == 'verify:unknown'}
+        for person in rechecked_ok:
+            # a team-page address vulnv just confirmed teaches its domain's
+            # convention to the colleagues looked up below, this run
+            if person.record_id in pending_ids and person.email_verification == 'Verified' \
+                    and not person.account.email_convention:
+                person.account.known_emails.append(
+                    (person.first_name, person.last_name, person.email or ''))
         for person in rechecks:
-            if person.record_id not in rejected or not (person.first_name and person.last_name):
+            if person.record_id not in rejected | unsure \
+                    or not (person.first_name and person.last_name):
                 continue
             row = rows[person.record_id]
-            row['recheck_invalid'] = person.email
+            if person.record_id in rejected:
+                row['recheck_invalid'] = person.email
             # a rejected address never teaches its domain's convention
             dead = (person.email or '').strip().lower()
             person.account.known_emails[:] = [k for k in person.account.known_emails
                                               if (k[2] or '').strip().lower() != dead]
+            why = 'rejected' if person.record_id in rejected else 'not confirmed'
             recheck_stage.flag(person.record_id, 'contact:recheck_fell_through',
-                               detail=f'{person.email} rejected; looked up instead')
+                               detail=f'{person.email} {why}; looked up instead')
             person.email = person.email_source = person.email_verification = None
             person.bench = False
             fallthrough.add(person.record_id)
@@ -1146,6 +1207,13 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
                       'fell_through': len(fallthrough),
                       'replaced': sum(1 for rid in fallthrough
                                       if rows[rid]['reason'] == 'found')},
+        # unverified addresses on file (team-page addresses): checked with
+        # vulnv before any paid finder
+        'pending_on_file': {'picks': len(pending_ids),
+                            'used': sum(1 for rid in pending_ids
+                                        if rows[rid]['reason'] == 'found'
+                                        and rows[rid]['email_source'] == 'on_file'),
+                            'fell_through': len(pending_ids & fallthrough)},
         'budget': budget.to_dict(),
         'catch_all': catch_all_map,
         'catch_all_control': control,

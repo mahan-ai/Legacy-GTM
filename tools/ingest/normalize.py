@@ -114,6 +114,12 @@ class Row:
     # full name + company domain is enough to identify the person, so the
     # resolver may match on it and write.py banks the row.
     name_match: bool = False
+    # A finder bank row's own address printed on the firm's team page
+    # (site_emails.py, 2026-10-08). Never an identity key: matching runs on
+    # LinkedIn / name + domain exactly as without it. write.py banks it as
+    # `email_verification = Unknown` on a record that holds no email.
+    site_email: str | None = None
+    site_email_outcome: str | None = None   # 'written' or why not (write.py)
 
     @property
     def is_company_only(self) -> bool:

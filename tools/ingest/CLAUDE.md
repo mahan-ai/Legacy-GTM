@@ -1230,6 +1230,20 @@ reached the resolver would be created twice.
 - Existing people keep their emails, verification and history: a bank row
   carries no email, so `email_addresses` and `email_verification` are never
   sent. Name components still go through PATCH with `full_name`.
+- **One exception, the team-page address (2026-10-08, `site_emails.py`).**
+  C1 has no email columns, so `find` writes a person's own address, when
+  the firm's page prints one, to `<date>-<label>-site-email-facts.json`
+  beside the people CSV (R1 shape). `run --source finder` reads that file
+  from beside the CSV it is given (no flag) and sets `row.site_email` by
+  LinkedIn, else full name + company domain; it is never an identity key,
+  so matching is unchanged. `write.py` banks it as `email_addresses =
+  [it]` and `email_verification = Unknown` (never Verified) only on a
+  record with no email and no grade but Unknown, and only when no other
+  Attio person owns the address; the row stays benched and is never
+  queued. The contact step verifies it with vulnv before any paid finder.
+  Report block `site_emails` (`file`, `facts`, `expired`, `matched`,
+  `written`, `skipped` by reason: `record_has_email`, `record_graded`,
+  `owned_by_other`). Test: `test_bank.test_site_email_banked_unverified`.
 
 **Queueing.** A bank row joins the Campaign queue only when the matched
 record already holds a Verified or Catch-all email (`write.record_sendable`).

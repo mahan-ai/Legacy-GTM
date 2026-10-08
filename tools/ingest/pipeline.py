@@ -24,6 +24,7 @@ from .attio import Attio
 from .bank import AccountsFileError, read_accounts_file, stamp_people_found
 from .enrich import enrich_row
 from . import llm
+from . import site_emails
 from .ledger import Ledger, LedgerError
 from .normalize import normalize
 from .queue import Queue
@@ -225,6 +226,11 @@ def run_pipeline(
 
     say(f"reading {os.path.basename(csv_path)}")
     kept, dropped = normalize(rows, mapping)
+    # A finder people CSV's team-page addresses ride beside it in an R1
+    # facts file (C1 has no email columns); read it when it is there.
+    site_report = None
+    if getattr(mapping, "name_identity", False):
+        site_report = site_emails.attach(kept, csv_path, today or date.today().isoformat())
     drops: dict[str, int] = {}
     for d in dropped:
         drops[d.reason] = drops.get(d.reason, 0) + 1
@@ -433,6 +439,11 @@ def run_pipeline(
         },
         "pending_writes": attio.writes_skipped if not apply else 0,
         "stamp": stamp or None,
+        # team-page addresses beside a finder CSV (site_emails.py): banked
+        # as email_verification Unknown, or why not; null without the file
+        "site_emails": (dict(site_report, written=w.site_emails_written,
+                             skipped=dict(w.site_emails_skipped))
+                        if site_report and site_report.get("file") else None),
     }
 
     run_label = label or batch_label or os.path.basename(csv_path)

@@ -50,6 +50,8 @@ BANK_LABEL_FIELDS = ("persona", "target_level", "role_type", "job_title")
 # function; this function only answers "is this person eligible to be
 # considered for dispatch at all."
 SENDABLE_VERIFICATION = frozenset({"Verified", "Catch-all"})
+# A team-page address banked before anything verified it (site_emails.py).
+PENDING_GRADE = "Unknown"
 
 
 def record_sendable(record: dict | None) -> bool:
@@ -117,6 +119,9 @@ class WriteStats:
     people_updated: int = 0
     people_unchanged: int = 0
     skipped_review: int = 0
+    # team-page addresses (site_emails.py): banked Unknown, or why not
+    site_emails_written: int = 0
+    site_emails_skipped: dict[str, int] = field(default_factory=dict)
     failures: list[str] = field(default_factory=list)
     filled: dict[str, int] = field(default_factory=dict)
 
@@ -318,10 +323,14 @@ class Writer:
         if row.person_record is None:
             if getattr(row, "found_via", None):
                 proposed["found_via"] = row.found_via
+            site = self._site_email(row, None)
+            if site:
+                proposed["email_addresses"] = [site]
+                proposed["email_verification"] = PENDING_GRADE
             created = self.attio.create(PEOPLE, proposed)
             self.stats.people_created += 1
             record = created["data"] if created else None
-            self.resolver.remember_person(row.linkedin, row.email, record)
+            self.resolver.remember_person(row.linkedin, row.email or site, record)
             row.person_record = record
             return record
 
@@ -351,6 +360,12 @@ class Writer:
         # even under --overwrite.
         if _has(record, "email_addresses"):
             values.pop("email_addresses", None)
+        site = self._site_email(row, record)
+        if site:
+            values["email_addresses"] = [site]
+            if Attio.value(record, "email_verification") != PENDING_GRADE:
+                values["email_verification"] = PENDING_GRADE
+            self.resolver.remember_person(None, site, record)
         # `_merge_fields` already drops anything that would overwrite an
         # existing value unless `--overwrite` — both writes stay merge-safe
         # by construction. Called out explicitly for `email_verification`
@@ -373,6 +388,33 @@ class Writer:
         else:
             self.stats.people_unchanged += 1
         return record
+
+    def _site_email(self, row, record: dict | None) -> str | None:
+        """The team-page address to bank on this person, or None. Only on a
+        record that holds no email and no grade but `Unknown` (a bounce's
+        Invalid, or any address already there, always wins), and only when
+        no other Attio person owns the address (addresses are unique).
+        Banked as `Unknown`: the contact step verifies it first."""
+        site = getattr(row, "site_email", None)
+        if not site or row.email:
+            return None
+        why = None
+        if record is not None and _has(record, "email_addresses"):
+            why = "record_has_email"
+        elif record is not None and Attio.value(record, "email_verification") not in (None, PENDING_GRADE):
+            why = "record_graded"
+        else:
+            owner = self.resolver._person_by_email(site)
+            if owner is not None and (record is None
+                                      or Attio.record_id(owner) != Attio.record_id(record)):
+                why = "owned_by_other"
+        if why:
+            self.stats.site_emails_skipped[why] = self.stats.site_emails_skipped.get(why, 0) + 1
+            row.site_email_outcome = why
+            return None
+        self.stats.site_emails_written += 1
+        row.site_email_outcome = "written"
+        return site
 
     # -------------------------------------------------------------------- row
 

@@ -45,6 +45,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 
 from ..ingest import report as report_mod
+from ..ingest import site_emails as site_emails_mod
 from ..ingest.attio import Attio
 from ..ingest.ledger import Ledger, LedgerError
 from . import accounts as accounts_mod
@@ -631,12 +632,20 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         os.makedirs(directory, exist_ok=True)
         _write_people_csv(people_path, people, source_list)
         _write_accounts_csv(accounts_path, complete, counts, identities, binned)
+        site_facts = site_emails_mod.facts_for(people, run_id=f'{run_id}-site-email', found_at=date)
+        if site_facts['facts']:
+            site_emails_mod.write(site_emails_mod.facts_path(people_path), site_facts)
 
     extract_calls = sum(1 for s in site_status.values()
                         if s in ('passed', 'website:no_people', 'website:model_error'))
     extra = {
         'people_csv': people_path if not ledger_errors else None,
         'accounts_csv': accounts_path if not ledger_errors else None,
+        # C1 has no email columns: a team page's printed address rides in
+        # an R1-shaped facts file beside the people CSV (ingest reads it)
+        'site_email_facts': (site_emails_mod.facts_path(people_path)
+                             if not ledger_errors and any(p.email for p in people) else None),
+        'site_emails': sum(1 for p in people if p.email),
         'source_list': source_list,
         'budget': budget.to_dict(),
         'model': {'used': model is not None, 'label': model_stats,

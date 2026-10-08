@@ -130,6 +130,10 @@ def _person_from_group(group: list[SourceRecord], stage) -> FoundPerson:
 
     sources = {r.source for r in group}
     job_title = best.job_title or ''
+    # a team page that printed the person's own address (one per person:
+    # two different addresses for one person is no answer)
+    emails = {r.email for r in group if r.email}
+    emailed = next((r for r in group if r.email), None) if len(emails) == 1 else None
     return FoundPerson(
         account=primary.account,
         first_name=named.first_name,
@@ -141,6 +145,8 @@ def _person_from_group(group: list[SourceRecord], stage) -> FoundPerson:
         role_type=role_type_for(best.persona, job_title),
         found_via=', '.join(s for s in _SOURCES if s in sources),
         record_ids=[primary.ledger_id] + [r.ledger_id for r in others],
+        email=emailed.email if emailed else None,
+        email_page=emailed.page_url if emailed else None,
     )
 
 

@@ -11,7 +11,13 @@ directly, `learn()` never runs) or `learn()` over `Account.known_emails`
 verified 46% of the time, three blind guesses only 11% — not worth a
 verify credit, so there is no fallback here to "try common patterns" when
 neither source has an answer; that person's row moves on to `finders`
-instead, via `convention:no_pattern`.
+instead, via `convention:no_pattern`. Re-measured 2026-10-08 on the
+residual: 50 people whose lookup failed (`convention:no_pattern` /
+`finder:not_found` since 10-05, still no sendable email), on domains whose
+own MX rejects a garbage address. The 6 most common patterns (first,
+first.last, firstlast, flast, f.last, first_last) gave 0 valid of 300
+($0.49 of vulnv), and the MXs themselves rejected all 300 at RCPT as "no
+such user". Bar to build the step: 8% at under $0.03 a find. Not built.
 
 Catch-all domains are the one place a candidate is never verified: SMTP
 can't confirm a mailbox on a domain that accepts anything, so spending a
@@ -25,8 +31,11 @@ module (this module only skips a KNOWN 'Yes' when deciding whether to
 spend a verify credit at all).
 
 **Catch-all is decided by a garbage-address control on the same verifier
-the run grades people with, and by nothing else** (2026-09-15, Luka;
-`context/process/decisions.md` 23:15). `sumitr_mardy~email-verifier` used
+the run grades people with** (2026-09-15, Luka;
+`context/process/decisions.md` 23:15), **plus, since 2026-10-08, the
+domain's own mail server asked about the same garbage addresses**
+(`mxprobe.py`): vulnv resolves accept-all servers itself, so on its own the
+control could never say yes (`probe_catch_all`). `sumitr_mardy~email-verifier` used
 to be the decider and was wrong: on the pinned cohort it answered
 "accept-all: Yes" for all five domains while `vulnv~email-validator`
 rejected every one of fifteen random 12-character locals on the same
@@ -45,6 +54,7 @@ from __future__ import annotations
 import random
 import string
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 
 from .models import Account, ApifyRun, Person, bare_domain
 
@@ -170,9 +180,15 @@ def garbage_locals(n: int = CONTROL_LOCALS, *, rng: random.Random | None = None)
             for _ in range(n)]
 
 
+def mx_accepts_all(verdicts: list[str] | None) -> bool:
+    """The domain's own server accepted every garbage address at RCPT."""
+    return bool(verdicts) and all(v == 'accept' for v in verdicts)
+
+
 def probe_catch_all(domains: list[str], *, apify, config: dict, budget,
                      rng: random.Random | None = None,
-                     evidence: dict | None = None) -> dict[str, str]:
+                     evidence: dict | None = None,
+                     mx_probe=None) -> dict[str, str]:
     """Is each domain genuinely accept-all? Decided by ONE control and one
     only: `CONTROL_LOCALS` (3) random 12-character local parts per domain,
     pushed through `vulnv~email-validator` — the same actor `verify.py`
@@ -199,6 +215,19 @@ def probe_catch_all(domains: list[str], *, apify, config: dict, budget,
     Pass `evidence` to collect `{domain: {'addresses': [...], 'verdicts':
     [...]}}` for the run report; the return value stays the plain verdict
     map every call site already reads.
+
+    **The control could never say yes through vulnv alone (measured
+    2026-10-08).** vulnv is a binary validator (`valid` / `invalid` /
+    `invalid_format` / `error`, its README) that resolves accept-all
+    servers itself: on 28 of our domains whose own MX accepted a garbage
+    address at RCPT, vulnv called all 28 garbage addresses `invalid`
+    (Icypeas and Enrow agreed on 28 and 27). So `mx_probe` (`mxprobe.probe`,
+    free, `(domain, addresses) -> ['accept'|'reject'|'unknown', ...]`) asks
+    the domain's own server about the SAME three addresses: it accepting all
+    three is `'Yes'` whatever vulnv says (a server that takes three mailboxes
+    nobody owns takes anything). Its answers ride in `evidence[d]['mx']`.
+    Without `mx_probe` (tests, the run path, a host with port 25 closed:
+    every answer `unknown`) the verdict is vulnv's alone, as before.
 
     Returns `{}` outright when the batch would exceed the run's soft cap —
     every domain then reads as absent, which every caller treats the same
@@ -244,18 +273,38 @@ def probe_catch_all(domains: list[str], *, apify, config: dict, budget,
         if key:
             rows[key] = item
 
+    mx: dict[str, list[str]] = {}
+    if mx_probe is not None:
+        with ThreadPoolExecutor(max_workers=max(1, min(8, len(seen)))) as pool:
+            for d, answer in zip(seen, pool.map(lambda d: _safe_mx(mx_probe, d, by_domain[d]), seen)):
+                mx[d] = answer
+
     result: dict[str, str] = {}
     for d in seen:
         verdicts = [_vulnv_verdict(rows.get(a.strip().lower())) for a in by_domain[d]]
         if evidence is not None:
             evidence[d] = {'addresses': by_domain[d], 'verdicts': verdicts}
-        if any(v == 'invalid' for v in verdicts):
+            if d in mx:
+                evidence[d]['mx'] = mx[d]
+        if mx_accepts_all(mx.get(d)):
+            result[d] = 'Yes'
+        elif any(v == 'invalid' for v in verdicts):
             result[d] = 'No'
         elif all(v == 'valid' for v in verdicts):
             result[d] = 'Yes'
         else:
             result[d] = 'Unknown'
     return result
+
+
+def _safe_mx(mx_probe, domain: str, addresses: list[str]) -> list[str]:
+    """The MX answers, or all `unknown` when the probe itself raises: a
+    failed second opinion never fails the control."""
+    try:
+        answer = list(mx_probe(domain, addresses))
+    except Exception:  # noqa: BLE001
+        return ['unknown'] * len(addresses)
+    return answer if len(answer) == len(addresses) else ['unknown'] * len(addresses)
 
 
 def apply_convention(people: list[Person], stage, *, apify, config: dict, budget,

@@ -485,12 +485,30 @@ def test_fixture_batch() -> None:
         check('report file written',
               os.path.exists(os.path.join(tmp, f"{report['run_id']}.json")), True)
 
+        # The team page prints Ann's and Wendy's own addresses (a mailto
+        # link, plain text); leasing@ and info@ are shared inboxes. C1
+        # keeps no email column: they ride in the R1 facts file beside it.
+        facts_path = extra['site_email_facts']
+        check('site-email facts file sits beside the people CSV',
+              facts_path, extra['people_csv'].replace('-people.csv', '-site-email-facts.json'))
+        with open(facts_path) as f:
+            facts = json.load(f)
+        check('facts: one per printed personal address',
+              sorted((x['full_name'], x['value'], x['scope'], x['name']) for x in facts['facts']),
+              [('Ann Able', 'ann.able@alpha-pm.com', 'person', 'site_email'),
+               ('Wendy Web', 'wendy@alpha-pm.com', 'person', 'site_email')])
+        check('facts carry the account and the page',
+              {(x['domain'], x['source_url']) for x in facts['facts']},
+              {('alpha-pm.com', 'https://alpha-pm.com/team')})
+        check('report counts the site emails', extra['site_emails'], 2)
+
         code2, report2, err = _batch(tmp, clients=_fixture_clients())
         check('label collision exits 2', code2, 2)
         check('label collision says why', 'new --label' in err, True)
         check('label collision returns no report', report2, {})
         check('label collision writes no second report',
-              len([f for f in os.listdir(tmp) if f.endswith('.json')]), 1)
+              len([f for f in os.listdir(tmp)
+                   if f.endswith('.json') and not f.endswith('-site-email-facts.json')]), 1)
 
 
 def test_cli_and_guards() -> None:

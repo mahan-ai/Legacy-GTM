@@ -292,6 +292,9 @@ class SourceRecord:
     current: bool = True
     pulls: list[str] = field(default_factory=list)
     page_url: str | None = None
+    # website only: the person's own address printed next to them on the
+    # firm's page (`teampage.site_email`), unverified
+    email: str | None = None
     seq: int = 0
     persona: str | None = None
     persona_reason: str | None = None
@@ -331,6 +334,10 @@ class FoundPerson:
     role_type: str
     found_via: str                   # 'linkedin' | 'website' | 'linkedin, website'
     record_ids: list[str]            # SourceRecord.ledger_id values, primary first
+    # printed on the firm's team page next to the person; never in the C1
+    # CSV (no email columns), handed to ingest in the site-email facts file
+    email: str | None = None
+    email_page: str | None = None
 
     @property
     def full_name(self) -> str:

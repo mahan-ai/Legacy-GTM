@@ -452,6 +452,92 @@ def test_probe_catch_all_garbage_accepted_is_catch_all() -> None:
     check('all three garbage accepted -> Yes', result, {'catchall-realty.com': 'Yes'})
 
 
+def test_probe_catch_all_mx_can_say_yes() -> None:
+    """2026-10-08: vulnv resolves accept-all servers, so it rejected the
+    garbage on all 28 domains whose own MX accepted it. The MX's own answer
+    on the SAME addresses decides Yes; vulnv's rejection still decides No
+    when the MX rejects or cannot be asked."""
+    asked: dict[str, list[str]] = {}
+
+    def mx(domain, addresses):
+        asked[domain] = list(addresses)
+        return {'gw-accepts.com': ['accept'] * 3,
+                'one-reject.com': ['accept', 'reject', 'accept'],
+                'port25-closed.com': ['unknown'] * 3}[domain]
+
+    apify = FakeApify(garbage_verdicts={'gw-accepts.com': 'invalid', 'one-reject.com': 'invalid',
+                                        'port25-closed.com': 'invalid'})
+    evidence: dict = {}
+    result = probe_catch_all(['gw-accepts.com', 'one-reject.com', 'port25-closed.com'],
+                             apify=apify, config=_config(), budget=_budget(), evidence=evidence,
+                             mx_probe=mx)
+    check('MX accepts all three -> Yes although vulnv rejected them', result,
+          {'gw-accepts.com': 'Yes', 'one-reject.com': 'No', 'port25-closed.com': 'No'})
+    sent = {e.rsplit('@', 1)[1]: [] for e in apify.calls[0][1]['emails']}
+    for e in apify.calls[0][1]['emails']:
+        sent[e.rsplit('@', 1)[1]].append(e)
+    check('the MX is asked about the same three addresses vulnv checked', asked, sent)
+    check('the MX answers ride in the evidence', evidence['gw-accepts.com']['mx'], ['accept'] * 3)
+
+    def broken(domain, addresses):
+        raise OSError('port 25 blocked')
+    result = probe_catch_all(['catchall-realty.com', 'renewinginc.com'],
+                             apify=FakeApify(garbage_verdicts={'catchall-realty.com': 'valid',
+                                                               'renewinginc.com': 'invalid'}),
+                             config=_config(), budget=_budget(), mx_probe=broken)
+    check('a probe that raises leaves vulnv the decider', result,
+          {'catchall-realty.com': 'Yes', 'renewinginc.com': 'No'})
+    check('a short MX answer is no answer',
+          probe_catch_all(['short.com'], apify=FakeApify(garbage_verdicts={'short.com': 'invalid'}),
+                          config=_config(), budget=_budget(),
+                          mx_probe=lambda d, a: ['accept']), {'short.com': 'No'})
+
+
+def test_mxprobe_classify_and_session() -> None:
+    """The RCPT reply reading, and one fake SMTP session: no DATA, one RCPT
+    per address, QUIT; a connection failure moves to the next MX."""
+    from . import mxprobe
+    check('reply classes', [mxprobe.classify(c, m) for c, m in (
+        (250, '2.1.5 OK'), (550, '5.1.1 The email account that you tried to reach does not exist'),
+        (550, '5.7.1 Service unavailable; client host blocked using Spamhaus'),
+        (451, '4.7.1 greylisted'), (452, '4.5.3 Recipients belong to multiple regions'),
+        (553, 'sorry, no mailbox here by that name'))],
+        ['accept', 'reject', 'unknown', 'unknown', 'unknown', 'reject'])
+
+    class FakeSMTP:
+        sessions: list = []
+
+        def __init__(self, host, port, timeout=None, local_hostname=None):
+            if host == 'down.example.com':
+                raise OSError('connection refused')
+            self.cmds = []
+            FakeSMTP.sessions.append((host, self.cmds))
+
+        def ehlo_or_helo_if_needed(self):
+            self.cmds.append('EHLO')
+
+        def docmd(self, cmd):
+            self.cmds.append(cmd)
+            if cmd.startswith('RCPT') and 'aaa' in cmd:
+                return 250, b'2.1.5 OK'
+            if cmd.startswith('RCPT'):
+                return 550, b'5.1.1 user unknown'
+            return 250, b'OK'
+
+        def quit(self):
+            self.cmds.append('QUIT')
+
+    got = mxprobe.probe('acme.com', ['aaa@acme.com', 'bbb@acme.com'],
+                        hosts=['down.example.com', 'mx2.acme.com'], smtp_factory=FakeSMTP)
+    check('verdicts in input order', got, ['accept', 'reject'])
+    host, cmds = FakeSMTP.sessions[-1]
+    check('second MX used after the first refused', host, 'mx2.acme.com')
+    check('never DATA', any('DATA' in c for c in cmds), False)
+    check('the session', cmds, ['EHLO', 'MAIL FROM:<>', 'RCPT TO:<aaa@acme.com>',
+                                'RCPT TO:<bbb@acme.com>', 'QUIT'])
+    check('no MX: all unknown', mxprobe.probe('nomx.com', ['x@nomx.com'], hosts=[]), ['unknown'])
+
+
 def test_probe_catch_all_vulnv_error_is_unknown_not_a_verdict() -> None:
     budget = _budget()
     apify = FakeApify(garbage_verdicts={'flaky.com': 'error', 'silent.com': 'missing'})
@@ -680,6 +766,8 @@ def main() -> int:
         test_probe_catch_all_garbage_rejected_is_not_catch_all,
         test_probe_catch_all_garbage_accepted_is_catch_all,
         test_probe_catch_all_vulnv_error_is_unknown_not_a_verdict,
+        test_probe_catch_all_mx_can_say_yes,
+        test_mxprobe_classify_and_session,
         test_probe_catch_all_one_rejection_out_of_three_is_enough,
         test_probe_catch_all_records_its_evidence,
         test_probe_catch_all_budget_gate,

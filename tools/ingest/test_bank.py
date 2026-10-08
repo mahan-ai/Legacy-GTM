@@ -752,6 +752,89 @@ def test_first_banking_label_set() -> None:
         check(label, written, want)
 
 
+def test_site_email_banked_unverified() -> None:
+    """2026-10-08: a team-page address rides beside the C1 CSV in an R1
+    facts file (C1 has no email columns). It is matched by LinkedIn, else
+    name + domain, never used as an identity, and banked as
+    `email_verification = Unknown` (never Verified) on a record that holds
+    no email; a record with an email, a graded record, or an address
+    another person owns is left alone. The row stays benched."""
+    from . import site_emails
+    from .write import Writer
+    header = ["first_name", "last_name", "full_name", "job_title", "linkedin", "company_domain",
+              "company_name", "persona", "target_level", "role_type", "found_via", "source_list"]
+    rows = [
+        ["Ann", "Able", "Ann Able", "CEO", "", "alpha-pm.example.com", "Alpha", "C-suite", "L4",
+         "Executive / Owner", "website", "finder-persona-2026-10-08"],
+        ["Bob", "Burr", "Bob Burr", "Leasing Manager", "https://www.linkedin.com/in/bobburr",
+         "alpha-pm.example.com", "Alpha", "Leasing manager", "L2", "Leasing", "linkedin, website",
+         "finder-persona-2026-10-08"],
+        ["Cy", "Cole", "Cy Cole", "Leasing Agent", "", "alpha-pm.example.com", "Alpha",
+         "Leasing agent", "L1", "Leasing", "website", "finder-persona-2026-10-08"],
+    ]
+    with tempfile.TemporaryDirectory() as tmp:
+        people_csv = os.path.join(tmp, "2026-10-08-b1-people.csv")
+        with open(people_csv, "w", newline="") as f:
+            csv.writer(f).writerows([header] + rows)
+        fact = lambda name, email, linkedin="", expires="2026-11-07": {  # noqa: E731
+            "scope": "person", "account_id": CO_ALPHA, "domain": "alpha-pm.example.com",
+            "full_name": name, "linkedin": linkedin, "name": "site_email", "value": email,
+            "source_url": "https://alpha-pm.example.com/team", "found_at": "2026-10-08",
+            "expires_at": expires}
+        site_emails.write(site_emails.facts_path(people_csv), {"facts": [
+            fact("Ann Able", "ann.able@alpha-pm.example.com"),
+            fact("Robert Burr", "bob@alpha-pm.example.com", "https://linkedin.com/in/bobburr/"),
+            fact("Cy Cole", "cy@alpha-pm.example.com", expires="2026-10-01"),
+        ]})
+        check("facts file sits beside the people CSV",
+              os.path.basename(site_emails.facts_path(people_csv)),
+              "2026-10-08-b1-site-email-facts.json")
+        raw, headers = read_csv(people_csv)
+        kept, _ = normalize(raw, FINDER.bind(headers))
+        block = site_emails.attach(kept, people_csv, "2026-10-08")
+        check("attach: matched by name + domain and by LinkedIn; the expired fact skipped",
+              ({r.name: r.site_email for r in kept}, block["matched"], block["expired"]),
+              ({"Ann Able": "ann.able@alpha-pm.example.com",
+                "Bob Burr": "bob@alpha-pm.example.com", "Cy Cole": None}, 2, 1))
+        check("the site email is never the row's identity email",
+              [r.email for r in kept], [None, None, None])
+
+    raw = {"first_name": "Uma", "last_name": "Vo", "company_domain": "alpha-pm.example.com",
+           "job_title": "Leasing Manager", "persona": "Leasing manager", "target_level": "L2",
+           "role_type": "Leasing", "found_via": "website"}
+    mapping = FINDER.bind(list(raw.keys()))
+    site = "uma@alpha-pm.example.com"
+    owner = _person("p-other", "Una", "Other", company=CO_ALPHA, email=site, verification="Verified")
+    cases = (
+        ("new person: created with the address, Unknown", None, [], "written",
+         {"email_addresses": [site], "email_verification": "Unknown"}),
+        ("bank-only record: address + Unknown", _person("p-uma", "Uma", "Vo", company=CO_ALPHA),
+         [], "written", {"email_addresses": [site], "email_verification": "Unknown"}),
+        ("record already holds an email: untouched",
+         _person("p-uma", "Uma", "Vo", company=CO_ALPHA, email="uma.vo@alpha-pm.example.com"),
+         [], "record_has_email", {}),
+        ("record graded Invalid with no email: untouched",
+         _person("p-uma", "Uma", "Vo", company=CO_ALPHA, verification="Invalid"),
+         [], "record_graded", {}),
+        ("address owned by another person: untouched",
+         _person("p-uma", "Uma", "Vo", company=CO_ALPHA), [owner], "owned_by_other", {}),
+    )
+    for label, record, others, outcome, want in cases:
+        fake = FakeAttio(([record] if record else []) + others, [], dry_run=False)
+        (row,), _ = normalize([raw], mapping)
+        row.site_email = site
+        row.person_record = record
+        writer = Writer(fake, Resolver(fake), "b")
+        writer.write_person(row, None)
+        written = [values for _, values in fake.creates] + [v for _, _, v in fake.merges]
+        got = {k: v for values in written for k, v in values.items()
+               if k in ("email_addresses", "email_verification")}
+        check(f"{label}: writes", got, want)
+        check(f"{label}: outcome", row.site_email_outcome, outcome)
+        check(f"{label}: still benched, never queueable",
+              bench_decision(row), (True, "no_verified_email"))
+
+
 def test_limit_with_accounts_file_refused() -> None:
     """--limit N would leave accounts whose people were cut stamped as
     searched: both callers refuse the pair before any Attio work."""
@@ -1476,7 +1559,7 @@ TESTS = (
     test_helpers, test_mapping_coverage, test_normalize_buckets, test_resolver_name_tier,
     test_bench_decision_bank, test_pipeline_dry, test_fresh_bank_account_not_exhausted,
     test_banked_people_are_account_supply,
-    test_pipeline_apply_writes, test_first_banking_label_set,
+    test_pipeline_apply_writes, test_first_banking_label_set, test_site_email_banked_unverified,
     test_limit_with_accounts_file_refused,
     test_pipeline_write_failure_holds_the_account, test_stamp_direct, test_accounts_file,
     test_cli, test_identity_file, test_stamp_identity, test_write_identity, test_identity_icp,

@@ -874,6 +874,81 @@ def test_stale_invalid_falls_through():
               round(2 * unit['verify'] + unit.get('findymail_find', 0.0), 6))
 
 
+def test_pending_site_email():
+    """2026-10-08: a team-page address ingest banked as `Unknown` (or any
+    address on file with no grade) at the account's own domain is checked
+    with vulnv before any paid finder. Valid: used, nothing paid, only the
+    grade and the check date written, and its pattern teaches the
+    colleagues looked up in the same run. Invalid: falls through and the
+    dead address is dropped. Not confirmed: falls through, never Invalid."""
+    attio = {
+        'companies': [_company('c-p', 'p.example.com', catch_all='No'),
+                      _company('c-q', 'q.example.com', catch_all='No')],
+        'people': [
+            _person('p-ok', 'Ann', 'Lee', 'c-p', emails=['ann@p.example.com'],
+                    verification='Unknown'),
+            _person('p-bad', 'Bob', 'Ray', 'c-p', emails=['bob.r@p.example.com'],
+                    verification='Unknown'),
+            _person('p-colleague', 'Cal', 'Fox', 'c-p'),
+            _person('q-unsure', 'Cy', 'Doe', 'c-q', emails=['cy@q.example.com']),
+            _person('q-elsewhere', 'Di', 'Ng', 'c-q', emails=['di@gmail.com'],
+                    verification='Unknown'),
+        ],
+        'queue': [],
+    }
+    vendors = {'verify': {'ann@p.example.com': 'valid', 'bob.r@p.example.com': 'invalid',
+                          'bob@p.example.com': 'invalid', 'cal@p.example.com': 'valid',
+                          'cy@q.example.com': 'error', 'bob.ray@p.example.com': 'valid'},
+               'garbage': {}, 'vendor_errors': [],
+               'finds': {'findymail': {'bob ray@p.example.com': 'bob.ray@p.example.com'}}}
+    picks = [{'record_id': rid, 'account_id': rid.startswith('p') and 'c-p' or 'c-q',
+              'campaign_ids': ['1'], 'needs_contact': True}
+             for rid in ('p-ok', 'p-bad', 'p-colleague', 'q-unsure', 'q-elsewhere')]
+    with tempfile.TemporaryDirectory() as d:
+        fakes, sent = _fakes(attio, vendors, dry_run=False)
+        code, report = run_contact(picks=picks, apply=True, label='t', today=TODAY,
+                                   runs_directory=d, **fakes)
+        check('pending: exit 0', code, 0)
+        _balanced('pending', report)
+        rows = _rows(report)
+        check('pending: outcomes and sources',
+              {r: (rows[r]['outcome'], rows[r]['email'], rows[r]['email_source']) for r in rows},
+              {'p-ok': ('found_verified', 'ann@p.example.com', 'on_file'),
+               'p-bad': ('found_verified', 'bob.ray@p.example.com', 'findymail'),
+               'p-colleague': ('found_verified', 'cal@p.example.com', 'convention'),
+               'q-unsure': ('not_found', None, None),
+               'q-elsewhere': ('not_found', None, None)})
+        check('pending: flagged at pick (an address at another domain is not pending)',
+              sorted(f['id'] for f in _stage(report, 'pick')['flags']
+                     if f['reason'] == 'contact:pending_on_file'),
+              ['p-bad', 'p-ok', 'q-unsure'])
+        check('pending: the first verify run is the three on-file addresses',
+              sorted(fakes['apify'].calls[0][1]['emails']),
+              ['ann@p.example.com', 'bob.r@p.example.com', 'cy@q.example.com'])
+        check('pending: invalid and unconfirmed fall through',
+              sorted((f['id'], f['detail'].split(';')[0]) for f in _stage(report, 'recheck')['flags']
+                     if f['reason'] == 'contact:recheck_fell_through'),
+              [('p-bad', 'bob.r@p.example.com rejected'),
+               ('q-unsure', 'cy@q.example.com not confirmed')])
+        check('pending: the confirmed address taught the colleague the pattern',
+              [f['detail'] for f in _stage(report, 'convention')['flags']
+               if f['reason'] == 'convention:pattern_learned'], ['first'])
+        people = {rid: v for obj, rid, v in fakes['attio'].merge_calls if obj == 'people'}
+        check('pending: writes', people, {
+            'p-ok': {'email_verification': 'Verified', 'contact_checked_at': TODAY},
+            'p-bad': {'email_addresses': ['bob.ray@p.example.com'],
+                      'email_verification': 'Verified', 'contact_checked_at': TODAY},
+            'p-colleague': {'email_addresses': ['cal@p.example.com'],
+                            'email_verification': 'Verified', 'contact_checked_at': TODAY},
+            'q-unsure': {'contact_checked_at': TODAY},
+            'q-elsewhere': {'contact_checked_at': TODAY}})
+        check('pending: findymail asked only for the rows nothing free resolved',
+              sorted(b['name'] for u, b in sent if 'findymail' in u),
+              ['Bob Ray', 'Cy Doe', 'Di Ng'])
+        check('pending: report block', report['report']['pending_on_file'],
+              {'picks': 3, 'used': 1, 'fell_through': 2})
+
+
 class EntryAttio(FixtureContactAttio):
     """`email_verification` as Attio stores it (probed live 2026-10-08 on a
     real person): writing the option the select already holds keeps its
@@ -1027,6 +1102,7 @@ TESTS = [
     test_probed_catch_all_cap,
     test_stale_on_file,
     test_stale_invalid_falls_through,
+    test_pending_site_email,
     test_regrade_reads_fresh,
     test_reverify_age_matches_preflight,
     test_duplicate_record_id,

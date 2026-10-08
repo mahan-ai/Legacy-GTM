@@ -405,7 +405,8 @@ FIND_FLAGS: dict[str, frozenset[str]] = {
         # the page text was cut at team_pages.max_chars before extraction.
         'website:truncated',
     }),
-    'extract': frozenset(),
+    # the person's own address, printed next to them at the firm's domain
+    'extract': frozenset({'extract:site_email'}),
     'label': frozenset({
         # the model decided or confirmed this persona.
         'label:model',
