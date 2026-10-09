@@ -2795,7 +2795,8 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
   lead who wants the video, `tour_video_url`), fewer
   than `REPLY_MAX_AUTO_SENDS` auto-sends in the thread, `REPLY_AUTOSEND=on`,
   and `text_guards` pass (no dash, no placeholder, no link that is not an
-  asset, the asset link present for `yes`, ≤1,600 chars), nothing of ours
+  asset, the asset link present for `yes`, ≤1,600 chars, no sign-off the
+  model wrote itself: "model wrote a sign-off"), nothing of ours
   still queued, and no reply of ours after theirs. Otherwise a draft with
   Send (`fastreply_send`, value = draft id, confirm dialog) + Open in
   Smartlead, headed "📝 Draft, needs your OK · <intent> · <the model's
@@ -2888,6 +2889,20 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
   `/v2/slots` can show a just-booked slot for about a minute, so the
   booking POST's own answer decides. `cal.Cal.cancel(uid)` exists for ops
   and tests only.
+- **One sign-off** (send hygiene, 2026-10-09). `strip_signoff` cuts any
+  sign-off the model wrote anyway before `compose` adds "Best,\nLuka": a last
+  line "Luka" / "Luka Eric" (a "-", "–" or "—" before it allowed) plus the
+  short closing line above it ("Talk soon,", "Best regards", "Thank you,", or
+  any line of up to 4 words ending in a comma), "Best, Luka" on one line, or a
+  known closing left last with its comma ("Best regards,"). The chase's
+  `finish_text` uses the same rule. `text_guards(..., model_text=)` adds
+  "model wrote a sign-off" when the model's own lines had one, so that
+  auto-send becomes a draft (normal turn, objection / other, chase touch).
+  Sample of 11 real Opus 5.5 turns on 2026-10-09: none signed off, even when
+  the lead asked it to. Live on dev 2026-10-09 (lukaeric+sh1, campaign 4102456): a yes
+  whose real model text was given "Talk soon,\nLuka Eric" drafted with the one gate
+  reason "model wrote a sign-off"; Send delivered one "Best,\nLuka" (read in
+  the test inbox).
 - The reply sheet (Luka 2026-10-08, "a simple google sheet with all the
   replies and responses from us"): spreadsheet
   `1lmqrTyC8lY5zuK_Le3rF7MsioZdEZ6jtYEtHe_fH8fU`, tab `REPLY_SHEET_TAB`
@@ -2903,7 +2918,8 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
   `values.append` on `'<tab>'!A:O`, RAW, INSERT_ROWS, Status sent as null
   (skipped). **Column N, Status, is Luka's dropdown: nothing here ever
   writes it.** The row number (from `updates.updatedRange`) is stored on the
-  draft, and a Send-button send updates only `I<row>:L<row>` (sent text,
+  draft (a replay or a redraft adds no row: its draft gets the lead's
+  existing row, below), and a Send-button send updates only `I<row>:L<row>` (sent text,
   "sent by <user> via Slack", sent at, minutes). Auth: stdlib OAuth refresh
   as crm@naironai.com (`grant_type=refresh_token` at
   `https://oauth2.googleapis.com/token`), the access token cached per warm
@@ -2917,7 +2933,8 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
   after their reply)". Smartlead's queue adds ~0-90 s, so it lands 3-4.5
   min after their reply. A second reply inside that window drafts, because
   our first answer is still queued (SENT with `time: null`). The Send
-  button sends now (no `scheduled_time`).
+  button sends now (no `scheduled_time`; Luka 2026-10-09: "when i send
+  send, it sends instantly": never schedule it to the lead's morning).
 - Send: Slack → `tools/web-uploader/api/slack-action.ts` (signature checked
   with `SLACK_SIGNING_SECRET`, 5-minute window) → async invoke
   `{kind: "slack_action"}` → `handle_action`: draft `pending→sending→sent`
@@ -3084,7 +3101,18 @@ and a second replay of the same message is a no-op.
   a normal (or `reply`) thread re-runs the normal reply turn for their
   LATEST reply (the full thread to the model), posts the new draft in the
   same thread (one-open-draft rule deletes the old one), no "replied" post,
-  no new sheet row (the old draft's row gets I-L + "redrafted <date>").
+  no new sheet row (the old draft's row gets I-L + "redrafted <date>"; an
+  old draft with no row, a replay's, uses the lead's existing row).
+- **Replays and redrafts fill the lead's row** (2026-10-09: Greg's and
+  John's rows never showed the answer Luka sent from a replay draft).
+  `ReplySheet.find_row(email, campaign)` reads A:O once and takes the LAST
+  row whose D is the email (any case) and E the campaign name;
+  `_existing_row` uses it only when that row is still unanswered (I empty or
+  "DRAFT: "), so a Send never writes over a logged answer. A replay's draft
+  (and its objection, for the re-engaged note) gets that row and its Notes;
+  the objection and thread redrafts fall back to it. A failed read logs
+  `kind=sheet_failed` ("row lookup ...") and never blocks the draft. Column N
+  is never written.
   Refused with no thread, no open draft, a sent/sending draft, a reply of
   ours after their latest (state or Smartlead history), a follow-up thread;
   deduped per minute. An objection thread (or `--objection`) gets the
@@ -3222,7 +3250,9 @@ reply-email-thread call is built, adds `cc = REPLY_CC` (comma-separated)
 for every path: auto-send, Send, Book it, booking confirmations, objection
 and follow-up drafts, replays. Prod `REPLY_CC` defaults to
 luka@naironai.com in `deploy.sh`; dev uses lukaeric@naironteam.com (a test
-inbox). Referral campaign emails are campaign sends, never cc'd.
+inbox). Referral campaign emails are campaign sends, never cc'd. Luka
+2026-10-09: "dont mention the cc": the CC stays as it is (no BCC, no
+display-name change).
 
 **Attio lead lists (Luka 2026-10-09, `lead_lists.py`).** `replied_leads` = every human reply, `interested_leads` = yes / later / question; one entry per person (by email), 11 entry attributes (`lead_lists schema --apply`, create-only, live since 2026-10-09). Contract: `sync_lead(state, *, email, attio=None, now=None, extra=None)`: values derived from the thread state (lane, campaign, Slack link, last email from us, and the chase view from `chase.plan`, the one cadence: Waiting on Luka / Scheduled + "Follow-up n if no reply" due 2 / 5 / 10 / 20 days after our answer / Booked / Closed / Stopped), `extra` (slug keys) always wins, never raises (`kind=lead_lists_failed`), not in Attio = no entry.
 - Chase status words are mapped at the sync boundary (`lead_lists.attio_status`): Chasing / Waiting for their date -> Scheduled; Waiting on our answer, or any draft pending -> Waiting on Luka; Stopped -> Stopped - unsubscribed (opted out / unsubscribed in Smartlead) or Closed - said no (a second no). Only the 6 existing options are written; code never creates an option.
