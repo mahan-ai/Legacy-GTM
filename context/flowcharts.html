@@ -360,6 +360,41 @@ const AI_DETAILS = {
       "Same text checks as fast reply: no dashes, no placeholders, only configured links."
     ],
     cost: "One extraction call + one rewrite call per qualifying referral — a few cents each. 4 of the first 8 real replies named a replacement."
+  },
+
+  CR1: {
+    title: "Reply agent — the answer that sets the chase branch",
+    label: "ai reply agent answers auto send or a draft for luka",
+    when: "Every human reply from a lead: the first one, and every one after it, because any reply resets the touch to 0. Never on auto-replies or empty replies. The same Opus 5.5 reply agent as tab 11. Here the part that matters is the intent it reads, because the intent picks the chase branch.",
+    input: "The same context pack as tab 11: Nairon + the offer, Luka's voice, the lane playbook, the Attio person + company + research, and the whole thread so far, ours and theirs.",
+    outLabel: "Output — intent (closed list) → the branch",
+    opts: ["hard no → Stopped","soft no → Closed (said no)","objection → Closed (said no)","later + a date → touch 1 on that date","yes → cadence","question → cadence","other → cadence"],
+    rules: [
+      "<b>Intent is a closed list.</b> First pass: yes · later · question · objection · other. A reply that isn't a clear yes gets a second pass: hard no · soft no · objection · question · other. Code maps intent to branch; the model never sets the chase status.",
+      "<b>Hard no is never answered</b> and never chased.",
+      "<b>Soft no and objection get one reply</b>, and it ends \"Either way, I'll stop emailing.\" so it reads as our last email. No chase follows.",
+      "<b>Later:</b> the model returns their date as <code>follow_up_date</code> (YYYY-MM-DD). That date becomes next step due; touch 1 waits for it.",
+      "<b>Same guards as tab 11:</b> auto-send only for a clear yes or later; everything else is a draft Luka sends. No dash, no placeholder, no link outside the asset pack."
+    ],
+    cost: "No new call: this is the tab 11 reply, measured at ~$0.02 a reply in dev on 10-08. A reply that isn't a clear yes runs one extra classification pass."
+  },
+
+  CT1: {
+    title: "Chase touch — Opus 5.5 writes the follow-up draft",
+    label: "ai write touch n as a draft opus 5 5",
+    when: "Only when the daily run (weekdays 9am ET) finds a touch due: 2, 5, 10 or 20 days after our last email, or the lead's own date after a later. Two code checks run first: did they reply since, did they book on Cal.com. Either one means no draft. The model is never asked whether to chase, only what to say.",
+    input: "The touch number (1–4) · the lead's lane and campaign · the whole thread so far, ours and theirs · the Attio person + company + research · the same context pack as the reply agent (Nairon + the offer, Luka's voice, the lane playbook) · the asset pack.",
+    outLabel: "Output — one draft; the touch number fixes its content",
+    opts: ["touch 1 · bump + demo or guest page","touch 2 · video or academy","touch 3 · one question","touch 4 · \"Either way, I'll stop emailing.\""],
+    rules: [
+      "<b>Draft only, every touch.</b> It lands in the lead's Slack thread with a 🟠 reaction. Nothing goes out until Luka taps Send (→ ✅). The chase has no auto-send path.",
+      "<b>The touch number fixes the content type.</b> The model writes the words around it; it does not pick which kind of touch this is.",
+      "<b>Assets only from the pack</b> (<code>context/reply-agent/assets.json</code>), a new one each touch. No link outside the pack.",
+      "<b>Gap today:</b> the pack holds the demo booking link and the podcast guest page. <code>tour_video_url</code> is empty and there is no academy entry, so touch 2 has nothing to link until they're added.",
+      "<b>Touch 4 is the last email</b> and must end \"Either way, I'll stop emailing.\" No reply after it → Closed (no answer after 4), ⚪.",
+      "<b>Voice:</b> the human-copy rules. No dash, casual caps, short, signed Luka. Promises only the confirmed offer list."
+    ],
+    cost: "One Opus 5.5 call per touch via OpenRouter, ~$0.02–0.04 each. At most 4 per silence; a reply resets the count to 0."
   }
 };
 
@@ -418,6 +453,7 @@ id:"system", tab:"1 · Whole system",
     T10["<b>TAB 10</b><br/>event ingress<br/>Smartlead webhooks via the Vercel proxy ·<br/>LinkedIn via the engine's Attio mirror"]
     T11["<b>TAB 11</b><br/>fast reply — one Slack thread per lead<br/>our answer in the thread within 5 min"]
     T12["<b>TAB 12</b><br/>referrals — rewrite for the replacement,<br/>approve on a Slack card"]
+    T13["<b>TAB 13</b><br/>chase — up to 4 drafted follow-ups<br/>2 / 5 / 10 / 20 days · Luka sends<br/><i>designed 10-09 · not built</i>"]
     RC["Attio recomputes<br/>Last Touched -> Next Eligible +90d"]
   end
 
@@ -426,7 +462,8 @@ id:"system", tab:"1 · Whole system",
   T10 --> RC
   T10 -->|"positive reply"| T11
   T11 -->|"names a replacement"| T12
-  RC --> SWEEP{{"<b>TAB 13</b><br/>sweep built (WP14) — daily-loop step 0"}}
+  T11 -->|"we answered"| T13
+  RC --> SWEEP{{"<b>TAB 14</b><br/>sweep built (WP14) — daily-loop step 0"}}
   SWEEP -->|"cooling off expired"| RETQ(["↺ re-enters the<br/>CAMPAIGN QUEUE"])
   HELD -.-> SWEEP
 
@@ -442,7 +479,8 @@ id:"system", tab:"1 · Whole system",
   click T10 call goTab(9) "open tab 10"
   click T11 call goTab(10) "open tab 11"
   click T12 call goTab(11) "open tab 12"
-  click SWEEP call goTab(12) "open tab 13"
+  click T13 call goTab(12) "open tab 13"
+  click SWEEP call goTab(13) "open tab 14"
 
   style T2 fill:#8A919922,stroke:#8A9199,stroke-width:2px
   style T3 fill:#8A919922,stroke:#8A9199,stroke-width:2px
@@ -455,6 +493,7 @@ id:"system", tab:"1 · Whole system",
   style T10 fill:#8A919922,stroke:#8A9199,stroke-width:2px
   style T11 fill:#8A919922,stroke:#8A9199,stroke-width:2px
   style T12 fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style T13 fill:#8A919922,stroke:#8A9199,stroke-width:2px
   style SWEEP fill:#8A919922,stroke:#8A9199,stroke-width:2px
   style LANES fill:#B7791F22,stroke:#B7791F`
 },
@@ -716,7 +755,7 @@ id:"events", tab:"10 · Event ingress",
   R --> E2["email_bounced<br/>-> email_verification = Invalid<br/><i>blocks email, not the person</i>"]
   R --> E3["reply_received<br/>-> last_replied + contact_status"]
   R --> E4["lead_interested<br/>-> create Deal + Attio task<br/><i>+ Slack DM when SLACK_WEBHOOK_URL is set</i>"]
-  R --> E5["campaign_completed<br/>-> derived by the daily sweep — tab 13<br/><i>Smartlead publishes no such event</i>"]
+  R --> E5["campaign_completed<br/>-> derived by the daily sweep — tab 14<br/><i>Smartlead publishes no such event</i>"]
   R --> E6["LinkedIn engine reply<br/>-> linkedin_activities row<br/><i>written by the engine's Attio mirror<br/>on Convex, not this proxy</i>"]
 
   E5 -.- FIX["Instantly-era gap: nothing was<br/>subscribed to this event, which is<br/>why 10,118 enrollments never closed.<br/>Smartlead has no equivalent event at all —<br/>closed by deriving it, not by subscribing."]
@@ -757,11 +796,13 @@ id:"fastreply", tab:"11 · Event ingress · fast reply",
   AUTO --> SENT(["<b>reply in the Slack thread</b><br/>'Scheduled · goes out ~02:03' + the full text"])
   SEND2 --> SENT
   SENT --> LOG(["Attio: logged on the person ·<br/>later → task dated to their date"])
+  SENT --> CHASE(["if they go quiet<br/>→ the chase · tab 13"])
 
   OPEN -.- WHY1["<b>why the bot token, not the webhook URL</b><br/>an incoming webhook can't thread —<br/>it never returns the message id.<br/><code>chat.postMessage</code> does; that id is<br/>saved on the enrollment and every<br/>later message replies under it"]
   CLEAR -.- GUARD["<b>guards</b><br/>max 2 auto-sends per thread, then drafts only<br/>a reply of ours still queued → draft<br/>text checks: no dash, no placeholder,<br/>no link that isn't a configured asset<br/>auto-replies are never answered<br/>kill switch: <code>REPLY_AUTOSEND=off</code><br/><i>questions + objections stay drafts until<br/>Luka retrains on real replies</i>"]
 
   click IN call goTab(9) "open tab 10"
+  click CHASE call goTab(12) "open tab 13"
   style WHY1 fill:#B7791F22,stroke:#B7791F
   style GUARD fill:#B7791F22,stroke:#B7791F
   style CTX fill:#8A919922,stroke:#8A9199`
@@ -788,7 +829,40 @@ id:"referrals", tab:"12 · Event ingress · referrals",
   style WHY fill:#B7791F22,stroke:#B7791F`
 },
 {
-id:"sweep", tab:"13 · Queue refill",
+id:"chase", tab:"13 · Event ingress · chase",
+  ai:["CR1","CT1"],
+  src:`flowchart LR
+  IN(["<b>a human reply arrives</b><br/>not an auto-reply, not empty<br/><i>tab 11</i>"]) --> CR1["AI · reply agent answers<br/>auto-send or a draft for Luka"]
+  IN --> UPS["<b>upsert into Attio</b><br/><code>replied_leads</code> · every human reply<br/>+ <code>interested_leads</code> if<br/>yes · later · question"]
+  UPS -.- ATT[("<b>Attio list entry — the mirror Luka views</b><br/>last message from them · date + preview, their words only<br/>intent · lane / campaign · touch 0–4<br/>next step · next step due · chase status · Slack thread<br/><i>every chase step writes touch, next step, due date, status here</i>")]
+
+  CR1 --> INT{"their intent?"}
+  INT -->|"hard no"| STOP(["<b>Stopped</b><br/>never chased"])
+  INT -->|"soft no · objection"| SOFT["our one reply ends<br/>'Either way, I'll stop emailing.'"]
+  SOFT --> CLNO(["<b>Closed — said no</b><br/>no chase"])
+  INT -->|"later, with a date"| WAIT["nothing until their date<br/>then touch 1"]
+  INT -->|"yes · question · other"| CAD["after our answer<br/><b>the cadence starts</b><br/>touch 0"]
+
+  WAIT --> RUN
+  CAD --> RUN["<b>daily run</b> · weekdays 9am ET<br/>finds touches due<br/>2 / 5 / 10 / 20 days<br/>after our last email"]
+  RUN -.->|"reads + writes"| S3[("<b>S3 thread record</b><br/>the engine state<br/><i>Attio only mirrors it</i>")]
+  RUN --> CHK{"since our<br/>last email?"}
+  CHK -->|"they replied"| RESET(["<b>touch resets to 0</b><br/>the agent answers again"])
+  CHK -->|"they booked<br/>on Cal.com"| BOOKED(["<b>Booked</b><br/>chase stops · ✅"])
+  CHK -->|"neither"| CT1["AI · write touch N as a draft<br/>Opus 5.5"]
+  PACK["<b>what each touch brings</b><br/>1 · bump + demo or guest page<br/>2 · video or academy<br/>3 · one question<br/>4 · 'Either way, I'll stop emailing.'"] --> CT1
+  CT1 --> SEND["draft in the lead's Slack thread · 🟠<br/><b>Luka taps Send</b> → sent · ✅"]
+  SEND -->|"touch 1–3 · next touch due"| RUN
+  SEND -->|"touch 4 · no reply"| CLQ(["<b>Closed — no answer after 4</b><br/>chase ends · ⚪"])
+
+  RESET -.- ANY["<b>any reply, at any point</b><br/>resets the touch to 0 and the agent answers<br/>again through tab 11. the daily run re-checks<br/>reply + booking before every draft, so a<br/>stale touch never reaches Slack"]
+
+  click IN call goTab(10) "open tab 11"
+  style ANY fill:#B7791F22,stroke:#B7791F
+  style PACK fill:#8A919922,stroke:#8A9199`
+},
+{
+id:"sweep", tab:"14 · Queue refill",
   ai:[],
   src:`flowchart LR
   SWEEPC(["<b>step 0 — sweep_completed</b><br/>closes enrollments idle past<br/>first_sent + 8d + 7d reply window<br/>with no reply · starts the<br/><b>14-day cooldown</b>"]) --> CRON["<b>then — the daily loop</b><br/><code>workflows/daily-loop.js</code><br/>Claude Code swarm · batches of<br/>25 accounts · --max-push pilot cap"]

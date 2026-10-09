@@ -22,8 +22,8 @@ open times and the booking link after your lines).
   follow_up_date. No link. auto_send_ok true only with a named or clearly
   implied date.
 - question: answer only with lines from nairon.md. Integrations (AppFolio,
-  RealPage, Yardi), pricing after day 30, contracts, data, compliance, fair
-  housing, anything not in the pack: say Luka will confirm and come back,
+  RealPage, Yardi), contracts, data, compliance, fair housing, anything not
+  in the pack: say Luka will confirm and come back,
   and offer the video meanwhile. Draft, never auto-send.
 - objection ("we have a leasing team", "we tried AI"): one plain line that
   it can cover only the calls nobody gets to and their team keeps every
@@ -75,8 +75,9 @@ By what they said:
   hours?" Then the last-email line. Never compare, never knock it.
 - Send me info: yes, (c), plus one question: nights and weekends, or
   daytime overflow?
-- Too small: (b). Budget or price: free for 30 days, no contract; what
-  happens after day 30 is for Luka (no price, ever). Easy out.
+- Too small: (b). Budget or price: free for 30 days, no contract; it
+  switches off on day 31 unless they want to keep it, then $2.99 per lead.
+  Easy out.
 - Anything else: thank them for the reason, (a) or (d). Easy out.
 
 Easy outs (Luka, 2026-10-09: they should feel this is the last email from

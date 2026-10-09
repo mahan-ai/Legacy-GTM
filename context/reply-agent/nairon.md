@@ -8,7 +8,8 @@ company's rental listings and books tours, nights and weekends included.
 
 - Free for 30 days. No contract, nothing to cancel.
 - Covers up to 10 of their listings.
-- Live 48 hours after they say yes. We do the setup.
+- Live 48 hours after they say yes. We do the setup; it takes about an hour
+  of their time (Luka, 2026-10-09).
 - They put a separate phone number on those listings. Their main line stays
   as it is.
 - They share their tour calendar. Every tour it books lands there, and their
@@ -19,7 +20,9 @@ company's rental listings and books tours, nights and weekends included.
 - It can cover only the calls nobody gets to: nights, weekends, overflow.
 - Our bar is booking tours for at least 30% of the leads that come in.
 - On day 31 they get a list of every call it answered and which ones turned
-  into tours, then it switches off on its own.
+  into tours, then it switches off on its own. It only continues if they
+  agree to continue (Luka, 2026-10-09), and then it's $2.99 per lead
+  (Luka, 2026-10-09; the same price as naironai.com/voice-agent).
 - A short video of it booking a tour exists. Offering to send it is the
   easiest next step.
 
@@ -33,7 +36,7 @@ company's rental listings and books tours, nights and weekends included.
 ## Never promise (not confirmed)
 
 - Integrations with AppFolio, RealPage, Yardi or any other software.
-- Any price, or what happens after day 30.
+- Any price other than $2.99 per lead after the free 30 days, or any discount.
 - No-show texts, reminders, or any feature not listed above.
 - Any number, date, time or name that is not in this pack or the thread.
 
