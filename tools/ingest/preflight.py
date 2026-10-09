@@ -39,6 +39,7 @@ from . import render_linkedin
 from .attio import Attio, AttioError
 from .dispatch import (REQUIRED_BCC, Instantly, _email, _email_ok, lead_payload,
                        resolve_required, use_case_token)
+from .normalize import not_a_person
 from .provider import Account, Campaign, Step, Variant
 from .qualify import load_icp, qualify
 from .reasons import ACCOUNT_STATE_TO_GATE_CODE
@@ -133,16 +134,27 @@ def delays_ok(delays: list[int]) -> bool:
     return all(d > 0 for d in delays[:-1]) and delays[-1] == 0
 
 
-def real_first_name(first: str | None) -> bool:
+def real_first_name(first: str | None, full_name: str | None = None) -> bool:
     """A single name token with at least one letter and no punctuation that
     only a full name or a scraper artefact would carry. "Mitch" yes;
-    "Mitch Walters" and "Mitch," no; "Mary-Jane", "O'Neil", "J.R." yes."""
+    "Mitch Walters" and "Mitch," no; "Mary-Jane", "O'Neil", "J.R." yes.
+    Template text ("undefined", "null", "none") no. Initials of 2-3 capitals
+    are held only when another given name follows them in `full_name`:
+    "WL" of "WL Bill Sisson" no (the email opened "Hi WL"), "AJ" of
+    "AJ Smith" yes. A `full_name` that is not one person ("John Doe",
+    "Circle Point Homes", two people) no (bug sweep 2026-10-09 #11)."""
     if not first:
         return False
     s = first.strip()
     if not s or len(s.split()) != 1:
         return False
     if not any(ch.isalpha() for ch in s):
+        return False
+    if s.lower() in ("undefined", "null", "none") or not_a_person(full_name):
+        return False
+    tokens = (full_name or "").split()
+    if (2 <= len(s) <= 3 and s.isalpha() and s.isupper()
+            and len(tokens) >= 3 and tokens[0] == s):
         return False
     return not any(ch in _BAD_FIRST for ch in s)
 
@@ -909,7 +921,7 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
                              else f"email_verification is {v}, not Verified or Catch-all"))
 
     first = payload["first_name"]
-    if not real_first_name(first):
+    if not real_first_name(first, Attio.value(person, "name")):
         failures.append(("first_name", f"first_name {first!r} is not a single name"))
 
     if in_campaigns:

@@ -271,6 +271,24 @@ def test_judge_lead_no_gates_unchanged() -> None:
           judge_lead(clean, icp=_ICP, in_campaigns=set(), gates=None), ([], []))
 
 
+def test_judge_lead_first_name_reads_full_name() -> None:
+    """Bug sweep 2026-10-09 #11: Attio holds WL Bill Sisson as first "WL",
+    last "Sisson", full "WL Bill Sisson", and the email opened "Hi WL,".
+    `judge_lead` judges the first name against the record's full name, so
+    initials before another given name, and a full name that is not a
+    person, hold `first_name`; "AJ Smith" still goes."""
+    co = _company("co-names")
+    for first, last, full, held in (("WL", "Sisson", "WL Bill Sisson", True),
+                                    ("AJ", "Smith", "AJ Smith", False),
+                                    ("John", "Doe", "John Doe", True),
+                                    ("Circle", "Homes", "Circle Point Homes", True),
+                                    ("Brittney", "undefined", "Brittney undefined", True)):
+        person = _person(f"p-{first.lower()}", first, last, company="co-names")
+        person["values"]["name"][0]["full_name"] = full
+        failures, _ = judge_lead(Lead(person=person, company=co), icp=_ICP, in_campaigns=set())
+        check(f"{full!r}: first_name held", [c for c, _ in failures] == ["first_name"], held)
+
+
 # --------------------------------------------------------- account state
 
 def test_judge_lead_account_state() -> None:
@@ -1900,6 +1918,7 @@ TESTS = (
     test_dispatch_needs_activation,
     test_verification_age_days,
     test_judge_lead_no_gates_unchanged,
+    test_judge_lead_first_name_reads_full_name,
     test_judge_lead_account_state,
     test_judge_lead_account_cap_and_slice_active,
     test_judge_lead_stale_verification,

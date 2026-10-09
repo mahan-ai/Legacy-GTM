@@ -40,6 +40,15 @@ NAME_SUFFIXES = {
     "jr", "sr", "ii", "iii", "iv", "mba", "phd", "md", "cpa", "esq", "pmp",
     "cfa", "rn", "dds", "jd", "ma", "ms", "bs", "ba", "cfp", "crs", "gri", "abr",
 }
+# A finder "person" that is not one (bug sweep 2026-10-09 #11): website
+# template text, a LinkedIn company page, two people in one record. Short and
+# conservative on purpose: only words no person's name carries. "John Smith"
+# is a real name and stays.
+PLACEHOLDER_NAMES = {"john doe", "jane doe", "jane smith", "test user"}
+NOT_A_PERSON_WORDS = {
+    "undefined", "null", "apartments", "properties", "property", "management",
+    "leasing", "realty", "homes", "rentals", "communities", "builders", "llc", "inc",
+}
 # Stripped for *matching* only — the legal name stays on the record.
 COMPANY_SUFFIXES = {
     "inc", "llc", "ltd", "limited", "corp", "corporation", "co", "company",
@@ -397,6 +406,20 @@ def clean_person_name(raw: str | None) -> tuple[str | None, str | None, str | No
     return full, keep[0], (keep[-1] if len(keep) > 1 else None)
 
 
+def not_a_person(name: str | None) -> bool:
+    """True for a name that is not one person: a placeholder ("John Doe",
+    "undefined"), two people ("Michael Fogarty and Sandra Wilkinson"), or a
+    company / property / role page ("Creekside Apartments", "Leasing
+    Parkside", "The BradfordLP"). Shared by `normalize` and preflight."""
+    lower = " ".join((name or "").lower().split())
+    tokens = [t.strip(".,") for t in lower.split()]
+    return bool(tokens) and (
+        lower in PLACEHOLDER_NAMES
+        or " and " in lower or "&" in lower
+        or tokens[0] == "the"
+        or any(t in NOT_A_PERSON_WORDS for t in tokens))
+
+
 def clean_job_title(raw: str | None) -> str | None:
     if not raw:
         return None
@@ -523,6 +546,11 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
                 continue
         elif not row.name:
             dropped.append(Dropped(i, "missing_name"))
+            continue
+
+        # -- DENY: a finder name that is not a person (bug sweep #11) ---------
+        if name_rows and not_a_person(row.name):
+            dropped.append(Dropped(i, "not_a_person", row.name))
             continue
 
         # -- DENY: same person twice in one file ------------------------------

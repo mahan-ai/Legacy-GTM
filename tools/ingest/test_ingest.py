@@ -425,6 +425,32 @@ def test_normalize() -> None:
     check("domain derived from work email", derived.company_domain, "acme.com")
 
 
+def test_normalize_not_a_person() -> None:
+    """Bug sweep 2026-10-09 #11: a finder row whose name is a placeholder,
+    two people, or a company / property page stops `clean:not_a_person`.
+    Real names, initials included, are kept; other sources are untouched."""
+    from .sources import FINDER
+
+    names = [("John", "Doe"), ("Jane", "Smith"), ("Test", "User"), ("Brittney", "undefined"),
+             ("Michael", "Fogarty and Sandra Wilkinson"), ("Bob", "& Sue Lee"),
+             ("Creekside", "Apartments"), ("Leasing", "Parkside"),
+             ("Triumph", "Property Management"), ("Peace", "Properties Builders"),
+             ("Savoy", "Properties"), ("The", "BradfordLP"), ("Circle", "Point Homes"),
+             # kept: real people, initials and common names included
+             ("John", "Smith"), ("AJ", "Smith"), ("WL", "Bill Sisson"), ("Alexander", "Anderson")]
+    raw = [{"first_name": f, "last_name": l, "company_domain": f"c{i}.example.com",
+            "linkedin": "", "found_via": "website"} for i, (f, l) in enumerate(names)]
+    kept, dropped = normalize(raw, FINDER.bind(list(raw[0].keys())))
+    check("not_a_person: the thirteen non-people drop",
+          sorted((d.source_index, d.reason) for d in dropped),
+          [(i, "not_a_person") for i in range(13)])
+    check("not_a_person: real people kept", [r.name for r in kept],
+          ["John Smith", "AJ Smith", "WL Bill Sisson", "Alexander Anderson"])
+    other, other_dropped = normalize(
+        [{"name": "Creekside Apartments", "email": "c@creekside.com"}], _FakeMapping())
+    check("not_a_person: finder rows only", (len(other), other_dropped), (1, []))
+
+
 # ---------------------------------------------------------------- dispatch
 
 def test_dispatch_assign() -> None:
@@ -837,8 +863,17 @@ def test_preflight_campaign() -> None:
     # "Mitch Walters," opened a real email because the full name sat in first_name.
     for first, want in (("Mitch", True), ("Mitch Walters", False), ("Mitch Walters,", False),
                         ("Mitch,", False), ("", False), (None, False), ("  Mitch ", True),
-                        ("Mary-Jane", True), ("O'Neil", True), ("J.R.", True)):
+                        ("Mary-Jane", True), ("O'Neil", True), ("J.R.", True),
+                        ("undefined", False), ("null", False), ("None", False)):
         check(f"real_first_name {first!r}", real_first_name(first), want)
+    # Bug sweep 2026-10-09 #11: "Hi WL," went out to WL Bill Sisson; a nickname
+    # with no second given name stays; a non-person full name is held.
+    for first, full, want in (("WL", "WL Bill Sisson", False), ("AJ", "AJ Smith", True),
+                              ("TJ", None, True), ("Bill", "WL Bill Sisson", True),
+                              ("John", "John Doe", False), ("Circle", "Circle Point Homes", False),
+                              ("Michael", "Michael Fogarty and Sandra Wilkinson", False),
+                              ("Brittney", "Brittney undefined", False)):
+        check(f"real_first_name {first!r} of {full!r}", real_first_name(first, full), want)
 
     c = _campaign()
     c["sequences"][0]["steps"][0]["variants"] = [
@@ -3262,8 +3297,16 @@ def test_ledger_ingest_stations() -> None:
     # vanishing. Rows 10 and 11 (company-only) ride the batch through to the
     # write station below.
     batch = [by_idx[0], by_idx[4], by_idx[9], by_idx[10]]
+    # clean:not_a_person is a finder-row check and this fixture is GENERIC:
+    # one finder row ("John Doe") goes through the same normalize and joins
+    # this ledger as row 12 (bug sweep 2026-10-09 #11).
+    from .normalize import Dropped
+    from .sources import FINDER
+    doe = [{"first_name": "John", "last_name": "Doe", "company_domain": "doe.example.com"}]
+    _, doe_dropped = normalize(doe, FINDER.bind(list(doe[0])))
+    dropped = dropped + [Dropped(len(rows), d.reason, d.detail) for d in doe_dropped]
     led = pipeline.new_ledger()
-    pipeline.ledger_clean(led, len(rows), kept, dropped, batch)
+    pipeline.ledger_clean(led, len(rows) + 1, kept, dropped, batch)
     clean_stage = led.stage("clean")
     check("clean: balances", clean_stage.balance(), None)
     clean_reasons = _by_reason(clean_stage)
@@ -4642,6 +4685,67 @@ def test_dispatch_push_failed_rollback_write_fails() -> None:
           flags, ["push:rollback_failed"])
 
 
+def test_dispatch_add_lead_refused_rolls_back() -> None:
+    """Bug sweep 2026-10-09 #30: a provider that answers `add_lead` with
+    False (Smartlead's 2xx refusal: blocked, unsubscribed, already in
+    another campaign) is a failed push, never a sent one. The refused
+    person stops `push:failed`, the enrollment closes never-sent, and their
+    queue entry stays; the colleague who landed is routed as before."""
+    from .dispatch import PUSH_FAILED_ENROLLMENT_OUTCOME, Dispatcher, segment_key
+
+    class _RefusingInstantly(_FakeInstantly):
+        def add_lead(self, cid, lead):
+            if lead["email"] == "no@refuse.example":
+                return False
+            return super().add_lead(cid, lead)
+
+    co = _company("co-refuse", sweep_state="Available")
+    p_ok = _person("p-refuse-ok", "Ok", "Lands", "ok@refuse.example", company="co-refuse")
+    p_no = _person("p-refuse-no", "No", "Refused", "no@refuse.example", company="co-refuse")
+    routing = {segment_key(p_ok, co)[0]: ["cid-a"]}
+    log: list = []
+    attio = _FakeAttio([p_ok, p_no], [co], [], dry_run=False, log=log)
+    inst = _RefusingInstantly({"cid-a": _campaign(id="cid-a")}, dry_run=False, log=log)
+    report = Dispatcher(attio, inst, icp=_ICP).execute(routing, write_run_report=False)
+
+    check("refused: balanced", report["balanced"], True)
+    check("refused: only the one that landed is routed", report["routed"], 1)
+    push_stage = next(s for s in report["ledger"] if s["name"] == "push")
+    stopped = {r["id"]: r["reason"] for r in push_stage["stopped"]}
+    check("refused: stopped push:failed", stopped.get("p-refuse-no"), "push:failed")
+    check("refused: flagged push:rolled_back",
+          [f["reason"] for f in push_stage["flags"] if f["id"] == "p-refuse-no"],
+          ["push:rolled_back"])
+    check("refused: the enrollment closes never-sent",
+          [m for m in attio.merges if m[0] == "campaign_enrollments"],
+          [("campaign_enrollments", "enr-new-p-refuse-no",
+            {"outcome": PUSH_FAILED_ENROLLMENT_OUTCOME})])
+    check("refused: only the landed person leaves the queue",
+          [e for kind, e in log if kind == "delete"], ["e-p-refuse-ok"])
+
+
+def test_dispatch_push_removes_every_queue_entry() -> None:
+    """Bug sweep 2026-10-09 #31: a person the 09-15 double import queued
+    twice is still one person to dispatch (one ledger row, one push), and
+    a push removes BOTH entries, not one."""
+    from .dispatch import Dispatcher, segment_key
+
+    co = _company("co-dup", sweep_state="Available")
+    p = _person("p-dup", "Bill", "Twice", "bill@dup.example", company="co-dup")
+    routing = {segment_key(p, co)[0]: ["cid-a"]}
+    log: list = []
+    attio = _FakeAttio([p], [co], [], dry_run=False, log=log)
+    attio.entries.append({"parent_record_id": "p-dup", "id": {"entry_id": "e-p-dup-2"}})
+    inst = _FakeInstantly({"cid-a": _campaign(id="cid-a")}, dry_run=False, log=log)
+    report = Dispatcher(attio, inst, icp=_ICP).execute(routing, write_run_report=False)
+
+    check("dup entries: balanced", report["balanced"], True)
+    check("dup entries: pushed once", [e for kind, e in log if kind == "add_lead"],
+          ["bill@dup.example"])
+    check("dup entries: both queue entries removed",
+          sorted(e for kind, e in log if kind == "delete"), ["e-p-dup", "e-p-dup-2"])
+
+
 def test_dispatch_push_failed_rollback_dry_run() -> None:
     """Dry run reports the same compensation counts but writes nothing —
     `attio.merges` stays empty, exactly like every other dispatch write."""
@@ -5525,7 +5629,8 @@ def main() -> int:
     _before_runs = real_runs_snapshot()
     with _no_real_run_reports():
         for fn in (test_linkedin, test_email, test_domain, test_name, test_enrich,
-                   test_normalize, test_dispatch_assign, test_variables_and_segments,
+                   test_normalize, test_normalize_not_a_person,
+                   test_dispatch_assign, test_variables_and_segments,
                    test_events, test_icp_gate, test_preflight_campaign, test_preflight_leads,
                    test_instantly_client, test_attio_batches, test_dispatch_gate,
                    test_planner_writeback, test_dispatch_lead_cap_integration,
@@ -5539,6 +5644,8 @@ def main() -> int:
                    test_dispatch_push_failed_rollback,
                    test_dispatch_push_failed_rollback_mixed_company,
                    test_dispatch_push_failed_rollback_write_fails,
+                   test_dispatch_add_lead_refused_rolls_back,
+                   test_dispatch_push_removes_every_queue_entry,
                    test_dispatch_push_failed_rollback_dry_run,
                    test_ledger_preflight_email_code,
                    test_screen_running_campaign_second_variant,

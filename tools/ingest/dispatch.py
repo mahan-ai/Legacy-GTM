@@ -141,6 +141,9 @@ class Queued:
     person: dict
     company: dict | None
     entry_id: str | None = None
+    # Every queue entry this person holds (`entry_id` included): the 09-15
+    # double import queued 85 people twice (bug sweep 2026-10-09 #31).
+    entry_ids: tuple[str, ...] = ()
 
     @property
     def record_id(self) -> str:
@@ -1128,8 +1131,11 @@ class Dispatcher:
         # Read the queued people and their companies by id, in batches. The
         # reads scale with the queue, never with the CRM (a full walk over
         # 38k people to pick out 3k was ~10 minutes of rate-limited paging).
-        entry_by_person = {e["parent_record_id"]: e["id"]["entry_id"]
-                           for e in entries if e.get("parent_record_id")}
+        # One row per person, holding ALL their entries (bug sweep #31).
+        entry_by_person: dict[str, list[str]] = {}
+        for e in entries:
+            if e.get("parent_record_id"):
+                entry_by_person.setdefault(e["parent_record_id"], []).append(e["id"]["entry_id"])
         if ledger is not None:
             ledger.arrive(list(entry_by_person.keys()))
         say(f"loading {len(entry_by_person)} queued people")
@@ -1143,7 +1149,7 @@ class Dispatcher:
         companies = self.attio.by_ids("companies", company_ids)
 
         out = []
-        for pid, entry_id in entry_by_person.items():
+        for pid, entry_ids in entry_by_person.items():
             person = people.get(pid)
             if person is None:
                 if ledger is not None:
@@ -1151,7 +1157,8 @@ class Dispatcher:
                 continue          # entry points at a deleted record
             ref = (person.get("values") or {}).get("company") or []
             company = companies.get(ref[0].get("target_record_id")) if ref else None
-            out.append(Queued(person=person, company=company, entry_id=entry_id))
+            out.append(Queued(person=person, company=company, entry_id=entry_ids[-1],
+                              entry_ids=tuple(entry_ids)))
         return out
 
     def _history(self, wanted: set[str], progress=None) -> dict[str, dict]:
@@ -2513,7 +2520,11 @@ class Dispatcher:
         # `custom_variables` (`lead_payload`'s `channel="LinkedIn"` branch)
         # is built the same way, just smaller.
         try:
-            provider.add_lead(campaign_id, payload)
+            # A refusal answered with a 2xx (blocked, unsubscribed, already
+            # in another campaign) reads False: it is a failed push, never
+            # a sent one (bug sweep 2026-10-09 #30).
+            if not provider.add_lead(campaign_id, payload):
+                raise RuntimeError(f"{name} refused the lead (add_lead returned False)")
         except Exception as e:
             # The enrollment row above is now the "wrote before the push"
             # exposure. WPU9: for the Unipile provider specifically, a
@@ -2536,13 +2547,16 @@ class Dispatcher:
         self._remove_entry(q)
 
     def _remove_entry(self, q: Queued) -> None:
-        if not q.entry_id:
+        """Removes ALL of the person's queue entries, never only one."""
+        entry_ids = q.entry_ids or ((q.entry_id,) if q.entry_id else ())
+        if not entry_ids:
             return
         if self.attio.dry_run:
-            self.attio.writes_skipped += 1
+            self.attio.writes_skipped += len(entry_ids)
             return
         list_id = self._queue_list_id()
-        self.attio._request("DELETE", f"/lists/{list_id}/entries/{q.entry_id}")
+        for entry_id in entry_ids:
+            self.attio._request("DELETE", f"/lists/{list_id}/entries/{entry_id}")
 
 
 def planner_writeback(planner_run: str, report: dict, *, attio=None, apply: bool = False) -> dict:

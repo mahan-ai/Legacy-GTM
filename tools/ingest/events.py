@@ -1516,7 +1516,10 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
 
     if event == "email_sent":
         person_values["last_contacted"] = _today()
-        if Attio.value(person, "contact_status") in (None, "Not contacted"):
+        # A re-contacted person (an older campaign left them "Contacted -
+        # no reply") is back in a sequence too (bug sweep 2026-10-09 #35).
+        if Attio.value(person, "contact_status") in (None, "Not contacted",
+                                                     "Contacted - no reply"):
             person_values["contact_status"] = "In sequence"
         if enrollment:
             enroll_values["last_contacted"] = _today()
@@ -1533,13 +1536,18 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
         enroll_values["ended_date"] = _today()
 
     elif event == "reply_received":
-        person_values["last_replied"] = _today()
         if enrollment:
-            enroll_values["replied_date"] = _today()
             enroll_values["replies"] = sink._bump(enrollment, "replies")
         reply_class = classify_reply(payload)
         extra["reply_class"] = reply_class
         sentiment = _reply_sentiment(payload, interest)
+        auto_reply = not sentiment and _is_auto_reply(payload, interest, reply_class)
+        if not auto_reply:
+            # An auto-reply is not the person replying, and the planner
+            # skips anyone with a reply date forever (bug sweep 2026-10-09 #9).
+            person_values["last_replied"] = _today()
+            if enrollment:
+                enroll_values["replied_date"] = _today()
         if sentiment:
             # A positive reply is an engagement, not just a reply.
             enroll_values["interest_status"] = sentiment
@@ -1547,23 +1555,16 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
                                         else "Replied - positive")
             person_values["contact_status"] = ("Meeting booked" if sentiment == "Meeting booked"
                                                else "Replied - positive")
-        elif _is_auto_reply(payload, interest, reply_class):
+        elif auto_reply:
             # An auto-reply is not a reply from the person.
             if Attio.value(person, "contact_status") in (None, "Not contacted", "In sequence"):
                 person_values["contact_status"] = "Contacted - no reply"
-            # It does end the sequence: Smartlead stops a lead on any reply,
-            # out-of-office included (campaigns are REPLY_TO_AN_EMAIL with
-            # OOO counted as a reply, audit finding #6; Jody and Kathleen
-            # read COMPLETED there). So the enrollment closes the way the
-            # completion sweep closes it, `_campaign_completed`'s enrollment
-            # half, instead of sitting Active (finding #10). The company is
-            # left alone: account_state derives the cooldown from this
-            # `ended_date` and the last send, and an auto-reply stays quiet.
-            # If Smartlead is later set to resume after an OOO, the resumed
-            # sends keep the account In sequence by recency regardless.
-            if enrollment and Attio.value(enrollment, "outcome") == "Active":
-                enroll_values["outcome"] = "Completed - no reply"
-                enroll_values["ended_date"] = _today()
+            # It no longer ends the sequence: since 2026-10-08 Smartlead
+            # resumes a lead after an out-of-office (bug sweep 2026-10-09
+            # #9), so the enrollment stays Active and the next send puts
+            # the person back "In sequence". Closing it here stopped
+            # emails 2 and 3 in Attio's view and, with `last_replied`,
+            # blocked the person from ever being picked again.
         elif (_jev_says(reply_class, POSITIVE_REPLY_TYPES | NEGATIVE_REPLY_TYPES)
               and Attio.value(person, "contact_status") not in JEV_KEEPS_STATUS
               and (enrollment is None
@@ -2883,9 +2884,11 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                    and r["_company_merges"] == 0, failures)
             _check(f"{kind} (0.90): the person reads 'Contacted - no reply'",
                    r["person_values"].get("contact_status") == "Contacted - no reply", failures)
-            _check(f"{kind} (0.90): the Active enrollment closes 'Completed - no reply'",
-                   r["enrollment_values"].get("outcome") == "Completed - no reply"
-                   and r["enrollment_values"].get("ended_date") == _today(), failures)
+            _check(f"{kind} (0.90): the Active enrollment stays Active, no reply date",
+                   "outcome" not in r["enrollment_values"]
+                   and "ended_date" not in r["enrollment_values"]
+                   and "replied_date" not in r["enrollment_values"]
+                   and "last_replied" not in r["person_values"], failures)
             _check(f"{kind} (0.90): the classification rides in the result",
                    (r.get("reply_class") or {}).get("type") == kind, failures)
 
@@ -3360,6 +3363,18 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
            r1["person_values"].get("contact_status") == "In sequence", failures)
     _check("enrollment emails_sent bumped", r1["enrollment_values"].get("emails_sent", 0) >= 1, failures)
     _check("first_sent set", r1["enrollment_values"].get("first_sent") == _today(), failures)
+    # Bug sweep 2026-10-09 #35: a re-contacted person left "Contacted - no
+    # reply" by an older campaign moves back to "In sequence"; a person who
+    # replied keeps their status.
+    for prior, expected in (("Contacted - no reply", "In sequence"), ("Replied - positive", None)):
+        dana_prior = {"id": dana["id"], "values": {
+            **dana["values"], "contact_status": [{"option": {"title": prior}}]}}
+        prior_fake = _FakeEventsAttio(dry_run=False, people=[dana_prior],
+                                      enrollments_by_person={"person-dana": [enr_dana]})
+        r1p = sl_run(load_fixture("event_email_sent.json"), attio=prior_fake,
+                     ledger=Ledger("ingest", vocabulary=EVENT_REASONS, flag_vocabulary=EVENT_FLAGS))
+        _check(f"EMAIL_SENT on a '{prior}' person writes contact_status {expected!r}",
+               r1p["person_values"].get("contact_status") == expected, failures)
 
     # ---- 2. EMAIL_REPLY / EMAIL_REPLIED / LEAD_REPLIED -> reply_received ----
     print("smartlead: reply aliases (#2)")
@@ -3965,16 +3980,19 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                and stop_of("req-20sent")["reason"] == "events:unknown_person"
                and len(alerts20) == alerts_before, failures)
 
-        print("smartlead: an auto-reply closes its enrollment (#20d, finding #10)")
+        print("smartlead: an auto-reply leaves its enrollment Active (#20d, bug sweep #9)")
         REPLY_CLASSIFIER = lambda text: {"type": "out_of_office", "confidence": 0.95,
                                          "probabilities": {"out_of_office": 0.95}}
         fx_ooo = dict(fx_enrolled, event_id="fx-ooo-1",
                       reply_message={"text": "I am out of the office until Monday."})
         _enr20d, fake20d = dana_with({}, "enr-20d")
         r20d = handle("smartlead", fx_ooo, fake20d, ledger=led20, event_id="req-20d")
-        _check("Active -> 'Completed - no reply' + ended_date today (existing options only)",
-               r20d["enrollment_values"].get("outcome") == "Completed - no reply"
-               and r20d["enrollment_values"].get("ended_date") == _today(), failures)
+        _check("an out-of-office never closes the enrollment (Smartlead resumes the lead)",
+               "outcome" not in r20d["enrollment_values"]
+               and "ended_date" not in r20d["enrollment_values"], failures)
+        _check("an out-of-office writes no last_replied and no replied_date",
+               "last_replied" not in r20d["person_values"]
+               and "replied_date" not in r20d["enrollment_values"], failures)
         _check("still quiet: no task, no alert, no company write",
                "engage" not in r20d and not any(m[0] == "companies" for m in fake20d.merged)
                and len(alerts20) == alerts_before, failures)

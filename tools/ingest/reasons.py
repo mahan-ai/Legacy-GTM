@@ -43,6 +43,9 @@ REASONS: dict[str, frozenset[str]] = {
         'clean:missing_name',
         'clean:in_batch_duplicate',
         'clean:over_limit',
+        # A finder name that is not one person: a placeholder, two people,
+        # or a company / property page (bug sweep 2026-10-09 #11).
+        'clean:not_a_person',
     }),
     'match': frozenset(),
     'enrich': frozenset(),
