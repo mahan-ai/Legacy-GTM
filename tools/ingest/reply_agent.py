@@ -90,6 +90,7 @@ from . import dev_fixtures
 from . import events as events_mod
 from . import cal as cal_mod
 from . import referrals as referrals_mod
+from .reply_text import html_to_text, reply_body, split_name
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_MODEL = "anthropic/claude-opus-5.5"
@@ -193,7 +194,7 @@ INSTRUCTIONS = """You answer replies to Luka's cold emails, as Luka. A lead repl
 Rules
 - Write ONLY the opening: 1 to 3 short lines in Luka's voice (voice.md). Never an em dash. No sign-off: code adds "Best,\\nLuka".
 - Never write a clock time, a date range or a calendar link. When offer_times is true, code appends Luka's availability block right after your lines: the open times, the booking link and an offer to use their calendar link. It is shown in the user message as AVAILABILITY_BLOCK. Lead into it naturally and never repeat or summarize it.
-- The only link you may write is the sales tour video, and only when a sales lead asked for it (it is given in the user message).
+- The only links you may write: the sales tour video, only when a sales lead asked for it, and this lane's info page, only when they ask who Luka is, what this is, or for more info. Both are given in the user message; never any other link.
 - Only promise what this context pack says. Never invent a time, date, price, number, integration, feature, result, person or link. If they ask for something the pack does not answer, say Luka will check and come back (or ask one short question), and set auto_send_ok to false.
 - Follow this lane's playbook. Read the whole thread. Answer what they actually wrote. Never repeat our earlier emails and never re-pitch.
 - Never mention AI drafting or that you are an assistant.
@@ -225,8 +226,11 @@ Return only the JSON object."""
 
 # Objections (Luka, 2026-10-08: "turn neutral/light objections/not
 # interested into conversations, at least 25% of the time").
-OBJECTION_KINDS = ("hard_no", "soft_no", "objection", "other")
+OBJECTION_KINDS = ("hard_no", "soft_no", "objection", "question", "other")
 OBJECTION_DRAFT_REASON = "objection: draft only"
+# "other" (not a no, not a question: "Thanks!", "ok"), Luka 2026-10-09: "even
+# if it was a soft-no check, it should have been responded to".
+OTHER_DRAFT_REASON = "reply: draft only"
 OBJECTION_HINT = "Draft in thread \u2193"
 FOLLOWUP_DRAFT_REASON = "follow-up: draft only"
 OBJECTION_SCHEMA = {
@@ -236,20 +240,22 @@ OBJECTION_SCHEMA = {
                    "reply_text": {"type": "string"}, "why": {"type": "string"}},
     "required": ["kind", "reason", "timing", "reply_text", "why"],
 }
-OBJECTION_INSTRUCTIONS = """A lead declined or pushed back on Luka's cold email. Classify their reply and, unless it is a hard no, write a short reply as Luka.
+OBJECTION_INSTRUCTIONS = """A lead answered Luka's cold email with something that is not a clear yes. Classify their reply and, unless it is a hard no or a question, write a short reply as Luka.
 
 kind:
 - hard_no: remove me, stop, unsubscribe, never contact me, hostile or rude. Never answered.
 - soft_no: not interested, not right now, we're good, with no reason given.
 - objection: they give a reason (already have an answering service or a call center, too small, timing, budget, we don't miss calls, ...).
-- other: not a no at all (a thank-you, "who is this?", anything else). Never answered here.
+- question: they ask us something ("who are you?", "send me info", "what is this?", "what's the format?", "how much is it?"). Code answers it in the normal reply flow: reply_text "".
+- other: not a no and not a question (a thank-you, "ok", "got it", anything else).
 reason: for an objection, the reason in 2 to 6 plain words ("already have an answering service"); "" otherwise.
 timing: true when the no is about timing ("not right now", "busy season", "maybe next quarter").
-reply_text: for soft_no and objection only ("" for hard_no and other). 2 to 4 short lines in Luka's voice (voice.md). No sign-off: code adds "Best,\nLuka".
-- Follow the lane playbook's Objections section exactly: line one accepts the no with thanks, then the ask its list gives for their kind of no (one small ask; a timing no gets its own questions), then an easy out. At most 60 words. Never argue.
-- Never a meeting ask, a calendar link or a time. Never repeat our first email's hook (their listing) or proof. No link; offering to send the video is an ask, not a link.
-- Other lanes: no ask beyond one curious question.
-- Always end with an easy out, "Either way, I'll stop emailing." (it must read as our last email)
+reply_text: for soft_no, objection and other ("" for hard_no and question). 2 to 4 short lines in Luka's voice (voice.md). No sign-off: code adds "Best,\nLuka".
+- soft_no and objection: follow the lane playbook's Objections section exactly: line one accepts the no with thanks, then the ask its list gives for their kind of no (one small ask; a timing no gets its own questions), then an easy out. At most 60 words. Never argue.
+- soft_no and objection: never a meeting ask, a calendar link or a time. Never repeat our first email's hook (their listing) or proof. No link; offering to send the video is an ask, not a link.
+- soft_no and objection, other lanes: no ask beyond one curious question.
+- soft_no and objection: always end with an easy out, "Either way, I'll stop emailing." (it must read as our last email)
+- other: 1 to 3 short, warm lines that answer what they actually wrote and keep the door open with one easy question about the lane's next step from the playbook. No link, no time, no pitch, no off-ramp needed. At most 50 words.
 - Never an em dash, never a clock time, never a number or fact the pack does not give.
 why: one short line on the kind you picked.
 
@@ -423,6 +429,14 @@ def lane_asset(lane: str | None, assets: dict, *, offer_times: bool = True
     return "calendar", cal_mod.lane_link(assets, lane)
 
 
+def lane_info_link(lane: str | None, assets: dict) -> str:
+    """The lane's info page (`<lane>_info_url` in assets.json; podcast:
+    naironai.com/podcast/guest, Luka 2026-10-09). A top-level link, so
+    `cal.asset_links` (the guards' allow-list) already allows it."""
+    value = (assets or {}).get(f"{lane}_info_url") if lane else None
+    return value.strip() if isinstance(value, str) and value.strip().startswith("http") else ""
+
+
 def strip_signoff(text: str) -> str:
     """The model's lines without any sign-off it added anyway."""
     return re.sub(r"(?is)\s*(best|thanks|cheers),?\s*\n*\s*luka\.?\s*$", "", str(text or "")).strip()
@@ -464,51 +478,16 @@ def lane_of(campaign_name: str | None) -> str | None:
 
 # ───────────────────────────────────────────────────────────── text helpers
 
-_HTML_QUOTE_START = re.compile(
-    r'(?is)<div[^>]*class="[^"]*gmail_quote|<blockquote|<div[^>]*id="divRplyFwdMsg"'
-    r'|<div[^>]*id="appendonsend"|<hr[^>]*id="stopSpelling"')
-_TEXT_QUOTE_START = re.compile(
-    r"(?im)^[ \t]*(On\b[^\n]{0,300}(\n[^\n]{0,300})?wrote:[ \t]*$"
-    r"|-{2,}[ \t]*Original Message[ \t]*-{2,}|_{10,}[ \t]*$"
-    r"|From:[^\n]*\n(Sent|Date):)")
 _URL = re.compile(r"https?://[^\s<>\"')\]]+")
-_HTML_TAG = re.compile(r"(?i)<(p|div|br|html|body|span|blockquote|table|font|b|i|a)\b[^>]*>")
 _PLACEHOLDER = re.compile(r"\{\{|\}\}|\[[A-Za-z _/-]{2,40}\]|<[a-z_ ]{2,30}>")
 
 
-def html_to_text(value: str | None, *, cut_quotes: bool = True) -> str:
-    """Readable text from an email body: line breaks kept, tags and
-    entities gone, quoted history cut (Gmail/Outlook markers, `On ...
-    wrote:`, `>` lines). Falls back to the uncut text if cutting would
-    leave nothing."""
-    raw = str(value or "")
-    text = raw
-    if _HTML_TAG.search(raw):
-        body = raw
-        if cut_quotes:
-            match = _HTML_QUOTE_START.search(body)
-            if match and match.start() > 0:
-                body = body[:match.start()]
-        body = re.sub(r"(?is)<(script|style|head)\b.*?</\1>", " ", body)
-        body = re.sub(r"(?i)<br\s*/?>", "\n", body)
-        body = re.sub(r"(?i)</(p|div|li|tr|h[1-6]|blockquote)>", "\n", body)
-        body = re.sub(r"<[^>]+>", "", body)
-        text = html_mod.unescape(body)
-    text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\xa0", " ")
-    if cut_quotes:
-        match = _TEXT_QUOTE_START.search(text)
-        if match and text[:match.start()].strip():
-            text = text[:match.start()]
-        lines = text.split("\n")
-        for i, line in enumerate(lines):
-            if line.lstrip().startswith(">") and "\n".join(lines[:i]).strip():
-                text = "\n".join(lines[:i])
-                break
-    text = "\n".join(line.rstrip() for line in text.split("\n"))
-    text = re.sub(r"\n{3,}", "\n\n", text).strip()
-    if not text and cut_quotes:
-        return html_to_text(value, cut_quotes=False)
-    return text
+def their_words(ev: dict, text: str | None) -> str:
+    """What they wrote, without signature, disclaimer or quoted history
+    (`reply_text.reply_body`, Luka 2026-10-09): every Slack quote of their
+    reply and the sheet's "Their reply". The model still reads it all."""
+    first, last = split_name(ev.get("lead_name"))
+    return reply_body(text, first, last)
 
 
 def text_to_html(text: str) -> str:
@@ -683,7 +662,6 @@ def _attio_shaped(ev: dict, lead: dict | None) -> tuple[dict, dict]:
     return person, enrollment
 
 
-QUESTION_TITLE = "Question from a lead"
 POSITIVE_TITLE = "🚨 Positive email reply"  # siren: Luka 2026-10-08
 
 
@@ -716,14 +694,26 @@ def needs_reply(ev: dict) -> bool:
     return bool(ev.get("needs_reply", ev.get("is_positive")))
 
 
+def is_question_only(ev: dict) -> bool:
+    """Positive only because it is a question: answered, but as a draft
+    until retraining (Luka, 2026-10-08). `is_question` from the hand-off;
+    an older hand-off: needs a reply without being positive."""
+    if "is_question" in ev:
+        return bool(ev.get("is_question"))
+    return bool(needs_reply(ev) and not ev.get("is_positive"))
+
+
 def parent_title(ev: dict) -> str:
-    return POSITIVE_TITLE if ev.get("is_positive") else QUESTION_TITLE
+    """Every thread a reply opens is headed like a positive reply: a
+    question is positive (Luka, 2026-10-09: "all these questions are all
+    positive!"), never "Question from a lead"."""
+    return POSITIVE_TITLE
 
 
 def parent_blocks(ev: dict, lead: dict | None, reply_text: str) -> list:
     """Today's alert (`events.slack_alert_blocks`) minus its footer; the
-    fast-reply status footer is appended by `_with_status`. A question-only
-    reply gets its own header."""
+    fast-reply status footer is appended by `_with_status`. `reply_text` is
+    their words only (`their_words`)."""
     person, enrollment = _attio_shaped(ev, lead)
     company = ev.get("company_name") or ((lead or {}).get("company") or {}).get("name")
     blocks = events_mod.slack_alert_blocks(person, company, "reply_received", enrollment,
@@ -821,6 +811,8 @@ def draft_blocks(intent: str, reason: str, text: str, draft_id: str | None,
     return "Draft reply needs your OK", blocks
 
 
+# Threads whose parent is the compact 2-line one (no alert, no reply text).
+COMPACT_KINDS = ("objection", "followup", "reply")
 REPLACED_BY_DRAFT = "\u2193 Replaced by a newer draft"
 REPLACED_BY_SEND = "\u2193 Replaced: a newer reply was sent"
 ALREADY_REPLACED = "Already replaced \u2014 use the newest draft"
@@ -1435,6 +1427,8 @@ def build_messages(*, pack: list[tuple[str, str]], assets: dict, lane: str | Non
         "never repeat it, never write times or the link yourself):",
         availability or "(none: this lane has no calendar)",
         f"Tour video (sales only, only when they asked for it): {tour_video or 'none'}",
+        f"Info page (only when they ask who Luka is, what this is, or for more info): "
+        f"{lane_info_link(lane, assets) or 'none'}",
         "",
         "## The lead (CRM record)",
         "```json", json.dumps(lead or {}, indent=2, default=str)[:12000], "```",
@@ -1633,14 +1627,21 @@ class Agent:
                                                   + [key])[-PROCESSED_IDS_KEPT:]
                 self.store.put(self.thread_key(email), state)
             return {"ok": True, "action": "empty_reply"}
+        routed: dict = {}
         if state is None and not needs_reply(ev):
-            if objection_candidate(ev) and not referral_candidate(ev, email):
+            if not (objection_candidate(ev) and not referral_candidate(ev, email)):
                 # A "talk to my colleague <address>" is the referral path's.
-                return self._objection_turn(ev, email, key)
-            return {"ok": True, "action": "quiet"}
+                return {"ok": True, "action": "quiet"}
+            turn = self._objection_turn(ev, email, key)
+            if turn.get("action") != "question":
+                return turn
+            # A question ("who are you?", Bill Sisson 2026-10-09) is positive:
+            # the normal reply flow, the 🚨 header, a draft only.
+            ev = {**ev, "is_positive": True, "is_question": True, "needs_reply": True}
+            routed = {"objection_read": "question", "objection_usage": turn.get("usage")}
         lead = self._safe_crm(ev)
         name = ev.get("lead_name") or (lead or {}).get("name") or email
-        their_text = html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
+        their_text = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
         self._row.update(name=name, company=ev.get("company_name")
                          or ((lead or {}).get("company") or {}).get("name"))
         if state is None:
@@ -1692,7 +1693,7 @@ class Agent:
                                    "re-engaged")
             action = "posted_in_thread"
             self._set_status(state, "drafting…")
-        return {"ok": True, "action": action, **self._answer(ev, state, lead, name)}
+        return {"ok": True, "action": action, **routed, **self._answer(ev, state, lead, name)}
 
     def _log_row(self, ev: dict, email: str, result: dict) -> int | None:
         """Append this reply's row; store the row number on its draft. Never
@@ -1700,7 +1701,8 @@ class Agent:
         if not self.sheet.enabled:
             return None
         try:
-            row_number = self.sheet.append(self.sheet_row(ev, email, result))
+            row = self.sheet_row(ev, email, result)
+            row_number = self.sheet.append(row)
         except Exception as e:
             self.log(kind="sheet_failed", lead=email,
                      error=str(e) if isinstance(e, SheetError) else type(e).__name__)
@@ -1709,7 +1711,8 @@ class Agent:
             try:
                 draft = self.store.get(self.draft_key(result["draft_id"]))
                 if draft:
-                    draft["sheet_row"] = row_number
+                    # Notes too: a redraft appends to them (`_redraft_thread_row`).
+                    draft.update(sheet_row=row_number, sheet_notes=row[-1] or "")
                     self.store.put(self.draft_key(result["draft_id"]), draft)
             except Exception as e:
                 self.log(kind="sheet_failed", lead=email, error=f"draft row link {type(e).__name__}")
@@ -1719,7 +1722,8 @@ class Agent:
         """The A-O row for one reply (Status, N, is left to Luka)."""
         r = self._row
         moment = r.get("reply_moment") or _parse_time(ev.get("reply_time"))
-        their = r.get("reply_text") or html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
+        their = their_words(ev, r.get("reply_text")
+                            or html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
         campaign = r.get("campaign") or ev.get("campaign_name") or ""
         decision, action = result.get("decision"), result.get("action")
         if decision == "failed" or not result.get("ok", True):
@@ -1769,10 +1773,12 @@ class Agent:
     # objections (Luka, 2026-10-08) ----------------------------------------
 
     def _objection_turn(self, ev: dict, email: str, key: str) -> dict:
-        """A human no with no thread: classify (hard no / soft no / objection
-        / other). A hard no and "other" stay quiet; a soft no or an objection
-        opens a compact thread (2-line parent, their reply and a DRAFT ONLY
-        with Send in its thread)."""
+        """A human non-positive reply with no thread: classify (hard no /
+        soft no / objection / question / other). A hard no stays quiet; a
+        question comes back as action "question" for the normal reply flow
+        (Luka, 2026-10-09); a soft no, an objection or an "other" opens a
+        compact thread (2-line parent, their reply and a DRAFT ONLY with
+        Send in its thread)."""
         name = ev.get("lead_name") or email
         company = ev.get("company_name") or ""
         self._row.update(name=name, company=company)
@@ -1790,13 +1796,18 @@ class Agent:
         self._row.update(campaign=ctx["campaign_name"], lane=lane, reply_text=ctx["reply_text"],
                          reply_moment=ctx.get("reply_moment"))
         base = {"objection": kind, "objection_reason": reason_text, "lane": lane, "usage": usage}
-        if kind == "other":
-            return {"ok": True, "action": "quiet", **base}
-        self._row["category_override"] = 3
+        if kind == "question":
+            return {"ok": True, "action": "question", **base}
         if kind == "hard_no":
+            self._row["category_override"] = 3
             self._row.update(type="hard no", how="no reply needed", notes="consider DNC")
             return {"ok": True, "action": "hard_no", **base}
-        self._row["type"] = "soft no" if kind == "soft_no" else f"objection: {reason_text}"
+        no = kind in ("soft_no", "objection")
+        if no:
+            self._row["category_override"] = 3
+            self._row["type"] = "soft no" if kind == "soft_no" else f"objection: {reason_text}"
+        else:
+            self._row["type"] = "other"
         campaign = ctx["campaign_name"] or ev.get("campaign_name") or ""
         title, pblocks = self._objection_parent(kind, reason_text, name, company, campaign)
         try:
@@ -1804,25 +1815,29 @@ class Agent:
         except ReplyAgentError as e:
             return {"ok": False, "action": "slack_failed", "error": str(e), **base}
         now = _iso(self.now())
-        state = {"channel": self.config.channel, "thread_ts": ts, "kind": "objection",
+        # An "other" thread is a plain compact thread (kind "reply"): no
+        # one-no-per-thread rule, a later no there is answered as usual.
+        state = {"channel": self.config.channel, "thread_ts": ts, "kind": "objection" if no else "reply",
                  "campaign_id": ev.get("campaign_id"), "campaign_name": campaign,
                  "lead_email": email, "lead_name": name, "title": title,
                  "auto_sends": 0, "manual_sends": 0, "processed_message_ids": [key],
-                 "parent_blocks": pblocks, "opened_at": now, "last_reply_at": now,
-                 "objection": {"type": kind, "reason": reason_text, "timing": bool(out.get("timing")),
-                               "opened_at": now}}
+                 "parent_blocks": pblocks, "opened_at": now, "last_reply_at": now}
+        if no:
+            state["objection"] = {"type": kind, "reason": reason_text, "timing": bool(out.get("timing")),
+                                  "opened_at": now}
         self.store.put(self.thread_key(email), state)
         self._row["thread"] = slack_thread_link(state["channel"], ts)
-        their = html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
+        their = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
         fallback, blocks = their_reply_blocks(name, their, ev.get("reply_class"), False)
         self._post_in_thread(state, fallback, blocks)
         text = compose(out.get("reply_text") or "")
+        gate = self._objection_gate(text) if no else self._other_gate(text)
         result = self._deliver(ev, state, ctx, text=text, intent=kind, reason=str(out.get("why") or "")[:200],
-                               reasons=self._objection_gate(text), base=base, first=_first_name(name),
-                               name=name)
-        state["objection"]["draft_id"] = result.get("draft_id")
-        self.store.put(self.thread_key(email), state)
-        return {"ok": True, "action": "objection_opened", **result}
+                               reasons=gate, base=base, first=_first_name(name), name=name)
+        if no:
+            state["objection"]["draft_id"] = result.get("draft_id")
+            self.store.put(self.thread_key(email), state)
+        return {"ok": True, "action": "objection_opened" if no else "reply_opened", **result}
 
     def _objection_model(self, ev: dict, state: dict) -> tuple[dict, dict, dict]:
         """The one objection call (`OBJECTION_INSTRUCTIONS`) with the current
@@ -1842,12 +1857,21 @@ class Agent:
     @staticmethod
     def _objection_parent(kind: str, reason_text: str, name: str, company: str,
                           campaign: str) -> tuple[str, list]:
-        """The compact parent's title and first line ("🟡 Soft no · …")."""
-        label = "Soft no" if kind == "soft_no" else f"Objection: {reason_text or 'a reason'}"
+        """The compact parent's title and first line ("🟡 Soft no · …", or
+        "🟢 Reply · …" for a reply that is not a no)."""
+        label = ("Soft no" if kind == "soft_no" else "Reply" if kind == "other"
+                 else f"Objection: {reason_text or 'a reason'}")
+        dot = "\U0001F7E2" if kind == "other" else "\U0001F7E1"
         m = events_mod._mrkdwn
-        head = (f"\U0001F7E1 *{m(label)}* · {m(name)}" + (f" ({m(company)})" if company else "")
+        head = (f"{dot} *{m(label)}* · {m(name)}" + (f" ({m(company)})" if company else "")
                 + (f" · {m(campaign)}" if campaign else ""))
         return f"{label} from {name}", [_section(head)]
+
+    def _other_gate(self, text: str) -> list[str]:
+        """A reply to an "other" (a thank-you, an ok) is always a draft."""
+        return [OTHER_DRAFT_REASON] + text_guards(
+            text, intent="other", asset_value="",
+            allowed_links=cal_mod.asset_links(self.config.assets))
 
     def _objection_gate(self, text: str) -> list[str]:
         """An objection reply is always a draft; the guards ride along."""
@@ -1861,14 +1885,16 @@ class Agent:
     # redraft an unsent objection draft (2026-10-08: the soft-no rules changed)
 
     def handle_redraft(self, ev: dict) -> dict:
-        """`replay --objection --redraft`: the event carries `redraft` (and
+        """`replay --redraft [--objection]`: the event carries `redraft` (and
         `redraft_apply` for a real run). Never sends; no sheet row, no
-        category, no referral."""
+        category, no referral. An objection thread (or `--objection`) gets
+        the objection redraft; any other thread the normal reply turn again
+        (Luka, 2026-10-09: redraft any unsent thread draft)."""
         started = time.monotonic()
         email = str(ev.get("lead_email") or "").strip().lower()
         self._row = {}
         try:
-            result = self.redraft_objection(ev, apply=bool(ev.get("redraft_apply")))
+            result = self.redraft(ev, apply=bool(ev.get("redraft_apply")))
         except Exception as e:
             result = {"ok": False, "action": "crashed", "error": type(e).__name__}
         self.log(**{"kind": "redraft", "lead": email, "campaign": ev.get("campaign_id"),
@@ -1876,13 +1902,117 @@ class Agent:
                     **{k: v for k, v in result.items() if k != "text"}})
         return result
 
+    def redraft(self, ev: dict, apply: bool = False) -> dict:
+        """The objection redraft for an objection thread or when the CLI said
+        `--objection`; otherwise the normal-thread redraft."""
+        if ev.get("redraft_objection"):
+            return self.redraft_objection(ev, apply=apply)
+        email = str(ev.get("lead_email") or "").strip().lower()
+        try:
+            state = self.store.get(self.thread_key(email)) if email else None
+        except Exception as e:
+            return {"ok": False, "action": "state_unreadable", "lead": email,
+                    "error": f"couldn't read the thread state ({type(e).__name__})"}
+        if state and state.get("kind") == "objection":
+            return self.redraft_objection(ev, apply=apply)
+        return self.redraft_thread(ev, state, apply=apply)
+
+    def _thread_redraft_refusal(self, state: dict | None) -> tuple[str, dict]:
+        """Why this thread's open draft must not be redrafted ("" = go), and
+        the open draft's record."""
+        if not state:
+            return "no thread for this lead yet: use plain replay (without --redraft)", {}
+        if state.get("kind") == "followup":
+            return "a follow-up thread: its draft belongs to the follow-up run", {}
+        open_drafts = state.get("open_drafts") or []
+        if not open_drafts:
+            return "no unsent draft in this thread: a sent reply is never redrafted", {}
+        try:
+            draft = self.store.get(self.draft_key(open_drafts[-1])) or {}
+        except Exception as e:
+            return f"couldn't read the open draft ({type(e).__name__})", {}
+        if draft.get("status") in ("sent", "sending"):
+            return f"the open draft is {draft['status']}: a sent reply is never redrafted", draft
+        if draft.get("status") not in (None, "pending"):
+            return f"the open draft is {draft.get('status')}: nothing to redraft", draft
+        last_sent, last_reply = str(state.get("last_sent_at") or ""), str(state.get("last_reply_at") or "")
+        if last_sent and last_sent > last_reply:
+            return "a reply of ours went out after their latest reply: nothing to redraft", draft
+        return "", draft
+
+    def redraft_thread(self, ev: dict, state: dict | None, apply: bool = False) -> dict:
+        """A NEW draft for a thread whose open draft was never sent: the
+        normal reply turn again, for their LATEST reply (the replay event's
+        message), under the current pack. Posted in the same Slack thread
+        through `_deliver`, so the one-open-draft rule deletes the old one.
+        No "Name replied" post, no new sheet row: the old draft's row shows
+        the new draft (I-L) and "redrafted <date>" in Notes. Dry unless
+        `apply` (no model call, no Smartlead call). Deduped per minute."""
+        email = str(ev.get("lead_email") or "").strip().lower()
+        refused, old = self._thread_redraft_refusal(state)
+        if refused:
+            return {"ok": False, "action": "redraft_refused", "lead": email, "error": refused}
+        plan = {"lead": email, "thread": slack_thread_link(state.get("channel"), state.get("thread_ts")),
+                "old_draft": old.get("id"), "old_type": old.get("intent"), "old_reason": old.get("reason")}
+        if not apply:
+            return {"ok": True, "action": "redraft_dry", **plan}
+        mid = _norm_id((ev.get("smartlead") or {}).get("message_id")) or message_key(ev)
+        key = f"redraft:{mid}:{self.now().strftime('%Y-%m-%dT%H:%M')}"
+        if key in (state.get("processed_message_ids") or []):
+            return {"ok": True, "action": "duplicate", **plan}
+        try:
+            ctx = self._gather(ev, state)
+        except Exception as e:
+            reason = str(e)[:120] if isinstance(e, ReplyAgentError) else type(e).__name__
+            return {"ok": False, "action": "redraft_failed", "error": reason, **plan}
+        if "already answered in Smartlead after this reply" in ctx["guard_notes"]:
+            return {"ok": False, "action": "redraft_refused", "lead": email, **plan,
+                    "error": "Smartlead shows a reply of ours after their latest reply: nothing to redraft"}
+        state["processed_message_ids"] = ((state.get("processed_message_ids") or [])
+                                          + [key])[-PROCESSED_IDS_KEPT:]
+        self.store.put(self.thread_key(email), state)
+        name = state.get("lead_name") or ev.get("lead_name") or email
+        result = self._answer({**ev, "force_draft": True}, state, self._safe_crm(ev), name, ctx=ctx)
+        new_id = result.get("draft_id")
+        if result.get("decision") != "draft" or not new_id:
+            return {"ok": False, "action": "redraft_failed", **plan, **result,
+                    "error": result.get("error") or "no draft was posted"}
+        new = self.store.get(self.draft_key(new_id)) or {}
+        self._redraft_thread_row(email, old, new_id, new)
+        return {"ok": True, "action": "redrafted", **plan, **result, "text": new.get("reply_text")}
+
+    def _redraft_thread_row(self, email: str, old: dict, new_id: str, new: dict) -> None:
+        """The old draft's sheet row now stands for the new draft: I-L show
+        it and Notes get "redrafted <date>". Never raises."""
+        row = old.get("sheet_row")
+        if not (self.sheet.enabled and row):
+            return
+        base = old.get("sheet_notes")
+        if base is None:
+            # A draft from before sheet_notes was kept: its notes, rebuilt.
+            parts = ["; ".join(old.get("gate") or [])[:300],
+                     f"follow up {old['follow_up_date']}" if old.get("follow_up_date") else ""]
+            base = " · ".join(p for p in parts if p)
+        note = f"redrafted {_et(self.now()).date().isoformat()}"
+        try:
+            self.sheet.update_sent(row, [f"DRAFT: {new.get('reply_text') or ''}", "draft waiting", "", ""])
+        except Exception as e:
+            self.log(kind="sheet_failed", lead=email,
+                     error=str(e) if isinstance(e, SheetError) else type(e).__name__)
+        self._note_row(row, base, note)
+        try:
+            new.update(sheet_row=row, sheet_notes=" · ".join(p for p in (base, note) if p))
+            self.store.put(self.draft_key(new_id), new)
+        except Exception as e:
+            self.log(kind="sheet_failed", lead=email, error=f"draft row link {type(e).__name__}")
+
     def _redraft_refusal(self, state: dict | None) -> str:
         """Why this thread's objection draft must not be redrafted ("" = go)."""
         if not state:
             return "no thread for this lead yet: use plain replay --objection (without --redraft)"
         obj = state.get("objection")
         if state.get("kind") != "objection" or not isinstance(obj, dict):
-            return "not an objection thread: --redraft only replaces an objection draft"
+            return "not an objection thread: --redraft --objection only replaces an objection draft"
         if obj.get("sent_at") or int(state.get("manual_sends") or 0) or int(state.get("auto_sends") or 0):
             return "the objection reply was already sent: a sent reply is never redrafted"
         if obj.get("closed_at"):
@@ -1984,6 +2114,100 @@ class Agent:
         note = f"redrafted {_et(self.now()).date().isoformat()}"
         self._note_row(row, obj.get("sheet_notes"), note)
         obj["sheet_notes"] = " · ".join(p for p in (obj.get("sheet_notes"), note) if p)
+
+    # redraw parents with trimmed reply text (Luka, 2026-10-09) ------------
+
+    _REPLY_SECTION = re.compile(r"^(\*[^*\n]{1,80}:\* )(.*)$", re.S)
+
+    def _trimmed_parent(self, state: dict) -> list | None:
+        """The parent's blocks with their reply section cut to their words
+        (`reply_body`), or None when there is nothing to cut."""
+        blocks = list(state.get("parent_blocks") or [])
+        at = next((i + 1 for i, b in enumerate(blocks) if b.get("type") == "divider"), None)
+        if at is None or at >= len(blocks) or blocks[at].get("type") != "section":
+            return None
+        text = str(((blocks[at].get("text") or {}).get("text")) or "")
+        match = self._REPLY_SECTION.match(text)
+        if not match:
+            return None
+        shown = match.group(2)
+        words = shown.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+        first, last = split_name(state.get("lead_name"))
+        trimmed = reply_body(words, first, last)
+        if trimmed == words.strip():
+            return None
+        blocks[at] = {**blocks[at], "text": {**blocks[at]["text"],
+                                             "text": (match.group(1) + events_mod._mrkdwn(trimmed))[:2900]}}
+        return blocks
+
+    @staticmethod
+    def _footer_status(state: dict) -> str:
+        """The parent's current footer: kept on the state since 2026-10-09
+        (`_set_status`); for an older thread, rebuilt from its sends/drafts."""
+        if state.get("status"):
+            return str(state["status"])
+        open_drafts = state.get("open_drafts") or []
+        last_sent, last_draft = str(state.get("last_sent_at") or ""), str(state.get("last_draft_at") or "")
+        if open_drafts and last_draft >= last_sent:
+            return "draft waiting for Send"
+        if last_sent:
+            entry = (state.get("speed_to_lead") or [{}])[-1]
+            shown = _display_time(_parse_time(entry.get("at") or last_sent) or _parse_time(last_sent))
+            by = entry.get("by")
+            if by == SPEED_AUTO:
+                return f"auto-reply scheduled ~{shown}"
+            return f"sent by {by} {shown}" if by else f"sent {shown}"
+        return "draft waiting for Send" if open_drafts else "no reply sent"
+
+    def rebuild_parents(self, apply: bool = False, days: int = 7) -> dict:
+        """`reply_agent rebuild-parents`: every alert-style parent of a
+        thread active in the last `days` days whose quoted reply still
+        carries a signature / disclaimer gets it cut (`reply_body`) and is
+        redrawn with `chat.update`, footer status kept. Compact parents
+        (objection, reply, follow-up) carry no reply text and are skipped.
+        Dry unless `apply`; idempotent (a trimmed parent is unchanged)."""
+        cutoff = self.now() - timedelta(days=max(0, int(days)))
+        items, changed = [], 0
+        for key in self.store.list(f"{self.config.prefix}reply-threads/"):
+            try:
+                state = self.store.get(key) or {}
+            except Exception as e:
+                items.append({"key": key, "action": f"skip: unreadable ({type(e).__name__})"})
+                continue
+            item = {"lead": state.get("lead_email") or key}
+            moments = [_parse_time(state.get(k)) for k in ("opened_at", "last_reply_at", "last_sent_at",
+                                                           "last_draft_at")]
+            recent = max((m for m in moments if m), default=None)
+            blocks = None
+            if state.get("kind") in COMPACT_KINDS:
+                item["action"] = "skip: compact parent (no reply text)"
+            elif not (state.get("parent_blocks") and state.get("thread_ts") and state.get("channel")):
+                item["action"] = "skip: no parent message"
+            elif not recent or recent < cutoff:
+                item["action"] = f"skip: older than {days} days"
+            else:
+                blocks = self._trimmed_parent(state)
+                item["action"] = "unchanged" if blocks is None else ("would update" if not apply else "")
+            if blocks is not None and apply:
+                status = self._footer_status(state)
+                try:
+                    self.slack.update(state["channel"], state["thread_ts"],
+                                      state.get("title") or f"{POSITIVE_TITLE} from {state.get('lead_name')}",
+                                      _with_status(blocks, status, state.get("campaign_name")))
+                except ReplyAgentError as e:
+                    item["action"] = f"failed: {str(e)[:80]}"
+                else:
+                    state["parent_blocks"] = blocks
+                    self.store.put(key, state)
+                    item.update(action="updated", footer=status)
+                    changed += 1
+            items.append(item)
+        result = {"ok": True, "action": "rebuild_parents", "apply": apply, "days": days,
+                  "threads": items, "changed": changed,
+                  "would_change": sum(1 for i in items if i["action"] == "would update")}
+        self.log(kind="rebuild_parents", apply=apply, days=days, scanned=len(items), changed=changed,
+                 would_change=result["would_change"])
+        return result
 
     def objection_stats(self) -> dict:
         """Objection threads: drafted, sent, re-engaged, closed, the rate."""
@@ -2243,9 +2467,30 @@ class Agent:
         refs = [r for r in (out.get("referrals") or []) if isinstance(r, dict)][:3]
         notes, posted, skipped = [], [], []
         lane = self._original_lane(ev)
+        left_date = out.get("left_date")
+        stale = referrals_mod.stale_left(left_date, _parse_time(ev.get("reply_time")) or self.now())
         for ref in refs:
             why = referrals_mod.qualify(ref, original_email=email)
             y_email = str(ref.get("email") or "").strip()
+            if not why and stale:
+                # Luka, 2026-10-09: X left over 90 days ago (a years-old
+                # auto-reply): no lookup, no rewrite, no card. A `stale` record
+                # keeps a second auto-reply from X from posting one.
+                note = (f"Referral not pursued: {x_name} left {left_date}, "
+                        f"over {referrals_mod.STALE_LEFT_DAYS} days ago")
+                if note not in notes:
+                    notes.append(note)
+                skipped.append({"email": y_email, "kind": ref.get("kind"), "why": f"left {left_date}"})
+                self.log(kind="referral_stale", lead=email, y=y_email, left_date=left_date)
+                try:
+                    if not self.store.get(self.referral_key(y_email)):
+                        self.store.put(self.referral_key(y_email), {
+                            "y_email": y_email, "y_name": str(ref.get("name") or "").strip(),
+                            "x_email": email, "x_name": x_name, "company": company, "kind": ref.get("kind"),
+                            "status": "stale", "left_date": left_date, "created_at": _iso(self.now())})
+                except Exception as e:
+                    self.log(kind="referral_failed", lead=email, error=f"stale record {type(e).__name__}")
+                continue
             if not why and lane not in self.config.referral_lanes:
                 # Personal lane (Luka, 2026-10-08): noted, never pursued. No
                 # Exa, no rewrite, no card.
@@ -2505,7 +2750,7 @@ class Agent:
                "company_id": company_id, "company_linkedin": company_page,
                "person_id": ev.get("person_id"),
                "original_campaign": original_campaign, "original_campaign_id": ev.get("campaign_id"),
-               "lane": lane_of(original_campaign), "reply_snippet": " ".join(reply_text.split())[:240],
+               "lane": lane_of(original_campaign), "reply_snippet": " ".join(their_words(ev, reply_text).split())[:240],
                "status": "pending", "created_at": _iso(self.now())}
         rewrite, problems, usage = self._rewrite(rec, originals, links, reply_text)
         rec.update(subject=str(rewrite.get("subject") or "").strip(),
@@ -2779,10 +3024,11 @@ class Agent:
         except Exception as e:
             return {"source": "error", "error": type(e).__name__}
 
-    def _answer(self, ev: dict, state: dict, lead: dict | None, name: str, extra: str = "") -> dict:
+    def _answer(self, ev: dict, state: dict, lead: dict | None, name: str, extra: str = "",
+                ctx: dict | None = None) -> dict:
         first = _first_name(name)
         try:
-            ctx = self._gather(ev, state)
+            ctx = ctx or self._gather(ev, state)
             lane = ctx["lane"]
             avail = self.availability(lane, state.get("lead_email"))
             messages = build_messages(
@@ -2825,11 +3071,13 @@ class Agent:
             notes.append("cancel or reschedule: needs Luka")
         elif kind != "none" or names_a_time(ctx["reply_text"]):
             notes.append("booking a time needs Luka")
-        if not ev.get("is_positive"):
+        if is_question_only(ev):
             # Luka, 2026-10-08: a question is answered, but only after his
-            # tap. Any turn not triggered by a positive reply is draft-only.
-            notes.insert(0, "question: needs your call" if needs_reply(ev)
-                         else "not a positive reply: needs your call")
+            # tap (positive since 2026-10-09, still draft-only).
+            notes.insert(0, "question: needs your call")
+        elif not ev.get("is_positive"):
+            # Any turn not triggered by a positive reply is draft-only.
+            notes.insert(0, "not a positive reply: needs your call")
         reasons = self.gate(out, lane=lane, asset_value=asset[1], state=state,
                             allowed_links=cal_mod.asset_links(self.config.assets), notes=notes,
                             text=text)
@@ -3259,9 +3507,12 @@ class Agent:
             return None
 
     def _set_status(self, state: dict, status: str) -> None:
+        # Kept on the state (saved by the caller's next put) so the parent
+        # can be redrawn later with its footer (`rebuild_parents`).
+        state["status"] = status
         if not state.get("parent_blocks"):
             return
-        if state.get("kind") in ("objection", "followup"):
+        if state.get("kind") in COMPACT_KINDS:
             # The compact parent: its second line is the status.
             line = OBJECTION_HINT if status.startswith("draft waiting") else status
             blocks = list(state["parent_blocks"]) + [_context(line)]
@@ -4639,10 +4890,16 @@ def selftest() -> list[str]:
         r92 = a92.handle_reply(obj_event("Remove me from your list.", "<h1@x>", email="h@x.com",
                                          jev="unsubscribe"))
         row92 = (f92.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
-        a93, f93, s93 = make()
+        a93, f93, s93 = make(category_writes=True, **sheet_cfg)
         f93.history = history(mid="<t1@x>", text="Thanks!")
-        f93.model_outputs = [{"kind": "other", "reason": "", "timing": False, "reply_text": "", "why": "thanks"}]
-        r93 = a93.handle_reply(obj_event("Thanks!", "<t1@x>", email="t@x.com", jev="other_human"))
+        f93.model_outputs = [{"kind": "other", "reason": "", "timing": False,
+                              "reply_text": "Glad it landed. Want to grab a quick call to see if it fits?",
+                              "why": "a thank-you"}]
+        r93 = a93.handle_reply(obj_event("Thanks!\n\nJohn Hifi\nCell: 555 222 1111", "<t1@x>", email="t@x.com",
+                                         jev="other_human"))
+        posts93 = f93.slack("chat.postMessage")
+        state93 = s93.data.get(a93.thread_key("t@x.com")) or {}
+        row93 = (f93.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
         a94, f94, s94 = make()
         f94.history = history(mid="<o1@x>", text="We're good.")
         f94.model_outputs = [dict(soft_out, reply_text="No worries, John.")]
@@ -4744,13 +5001,13 @@ def selftest() -> list[str]:
         f86.history = history(mid="<john1@x>", text=john_text)
         f86.model_outputs = [new_rules_out]
         rev86 = replay_event(Smartlead(Http(f86.opener), "k"), "john@hifipm.com", "4102459", objection=True)
-        r86 = a86.handle_reply({**rev86, "redraft": True, "redraft_apply": True})
+        r86 = a86.handle_reply({**rev86, "redraft": True, "redraft_apply": True, "redraft_objection": True})
         a85, f85, s85 = make()
         s85.put(a85.thread_key("lukaeric@naironapp.com"), {
             "channel": "C-TEST", "thread_ts": "1700000000.000050", "lead_email": "lukaeric@naironapp.com",
             "campaign_id": "4102456", "processed_message_ids": [], "auto_sends": 0})
         f85.history = history()
-        r85 = a85.handle_reply({**rev, "redraft": True, "redraft_apply": True})
+        r85 = a85.handle_reply({**rev, "redraft": True, "redraft_apply": True, "redraft_objection": True})
         # ...the model now reads it as a hard no: nothing posted, nothing changed
         a84, f84, s84 = make()
         f84.history = history(mid="<john1@x>", text=john_text)
@@ -4761,6 +5018,166 @@ def selftest() -> list[str]:
         rev84 = replay_event(Smartlead(Http(f84.opener), "k"), "john@hifipm.com", "4102459", objection=True)
         posts84 = len(f84.slack("chat.postMessage"))
         r84 = a84.handle_reply({**rev84, "redraft": True, "redraft_apply": True})
+        # ---- 2026-10-09 (Bill Sisson): questions are positive, their words only,
+        # no silent human reply, the podcast guest page, redraft any thread draft
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures",
+                               "reply_bill_sisson_2026-10-09.html")) as f_bill:
+            bill_html = f_bill.read()
+        guest_page = "https://naironai.com/podcast/guest"
+        trims = {
+            "bill": reply_body(html_to_text(bill_html), "Bill", "Sisson"),
+            "thanks_john": reply_body("Sounds good, send it over.\n\nThanks,\nJohn\nAcme PM\n555-123-4567",
+                                      "John", "Doe"),
+            "iphone": reply_body("Sure, what's the format?\n\nSent from my iPhone"),
+            "outlook": reply_body("Yes please, send it.\n\nFrom: Luka Eric <luka@naironapp.com>\n"
+                                  "Sent: Thursday, October 8, 2026 3:33 AM\nTo: John Doe\nSubject: guest?\n\n"
+                                  "Hi John, ...", "John", "Doe"),
+            "sentence": reply_body("Hi Luka,\n\nYes, Bill would love to.\n\nBill Sisson\nCEO", "Bill", "Sisson"),
+            "greeting": reply_body("Thanks Luka,\n\nWhat's this about?\n\nJohn", "John", "Doe"),
+            "only_name": reply_body("Bill", "Bill", "Sisson"),
+            "disclaimer": reply_body("Not now.\n\nCONFIDENTIALITY NOTICE: This email may contain ..."),
+        }
+        bill_hist = [history()[0], {"type": "REPLY", "time": _iso(reply_at), "stats_id": "st-1",
+                                    "message_id": "<bill1@x>", "subject": "Re: guest on my podcast?",
+                                    "email_body": bill_html}]
+        info_out = {"intent": "question", "auto_send_ok": False, "reason": "asks who Luka is",
+                    "reply_text": "Thanks Bill. I'm Luka, I host a new show where operators talk about what "
+                                  f"they keep human. Here's a short intro on who I am and what the podcast is: "
+                                  f"{guest_page}",
+                    "follow_up_date": None, "offer_times": False, "booking": {"kind": "none"}}
+        bill_q = {"type": "question", "confidence": 0.95, "probabilities": {"question": 0.95}}
+
+        def bill_event(mid="<bill1@x>", text="Please send me info on who you are?", **extra):
+            return event(email="wls@x.com", mid=mid, text=text, **{
+                "reply_raw": bill_html, "lead_name": "Bill Sisson", "company_name": "W.L.S. Interests", **extra})
+
+        # a Jev question from the new hand-off: positive + is_question
+        ab1, fb1, sb1 = make(**sheet_cfg)
+        ab1.config.assets = {**ab1.config.assets, "podcast_info_url": guest_page}
+        fb1.history = list(bill_hist)
+        fb1.model_outputs = [info_out]
+        rb1 = ab1.handle_reply(bill_event(is_question=True, reply_class=bill_q))
+        postsb1 = fb1.slack("chat.postMessage")
+        rowb1 = (fb1.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+        userb1 = ((fb1.model_calls() or [{}])[0].get("body") or {}).get("messages", [{}, {}])[1].get("content", "")
+        systemb1 = ((fb1.model_calls() or [{}])[0].get("body") or {}).get("messages", [{}])[0].get("content", "")
+        # a later reply in that thread: "*Bill Sisson replied:*" shows his words only
+        fb1.history = bill_hist + [{"type": "REPLY", "time": _iso(now), "stats_id": "st-1", "message_id": "<bill2@x>",
+                                     "email_body": "<div>Got it, thanks.</div><div>W.L. Sisson &lt;&gt;&lt;</div>"
+                                                   "<div>Ph: (713)355-4379</div>"}]
+        fb1.model_outputs = [dict(info_out, reply_text="Anytime, Bill.")]
+        callsb1 = len(fb1.calls)
+        ab1.handle_reply(bill_event(mid="<bill2@x>", text="Got it, thanks.", positive=False,
+                                     reply_raw="<div>Got it, thanks.</div><div>W.L. Sisson &lt;&gt;&lt;</div>"
+                                               "<div>Ph: (713)355-4379</div>"))
+        repliedb1 = [c for c in fb1.calls[callsb1:] if c["url"].endswith("chat.postMessage")][:1]
+        # the same email from an older Jev reading (other_human 0.53): the objection
+        # path reads it as a question and hands it to the normal reply flow
+        a101, f101, s101 = make(**sheet_cfg)
+        f101.history = list(bill_hist)
+        f101.model_outputs = [{"kind": "question", "reason": "", "timing": False, "reply_text": "",
+                               "why": "asks who we are"}, info_out]
+        r101 = a101.handle_reply(bill_event(positive=False, needs=False, reply_class={
+            "type": "other_human", "confidence": 0.53, "probabilities": {"other_human": 0.53, "question": 0.42}}))
+        posts101 = f101.slack("chat.postMessage")
+        names101 = [((c.get("body") or {}).get("response_format") or {}).get("json_schema", {}).get("name")
+                    for c in f101.model_calls()]
+        row101 = (f101.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+        # replay --redraft on a normal thread (Bill: the open draft was never sent)
+        bill_later_out = {"intent": "later", "auto_send_ok": False, "reason": "info, then next month",
+                     "reply_text": "Thanks Bill. I'm Luka, I host a new show for operators. Here's a short intro on "
+                                   f"who I am and what the podcast is: {guest_page}\nI'll reach back out in early "
+                                   "November.",
+                     "follow_up_date": "2026-11-02", "offer_times": False, "booking": {"kind": "none"}}
+        a102, f102, s102 = make(**sheet_cfg)
+        f102.history = list(bill_hist)
+        f102.lead_names = {"wls@x.com": ("Bill", "Sisson")}
+        f102.model_outputs = [info_out, bill_later_out, bill_later_out]
+        r102_open = a102.handle_reply(bill_event(is_question=True, reply_class=bill_q))
+        old102 = json.loads(json.dumps(s102.data.get(a102.draft_key(r102_open.get("draft_id") or "")) or {}))
+        state102_0 = json.loads(json.dumps(s102.data.get(a102.thread_key("wls@x.com")) or {}))
+        f102.history = bill_hist + [{"type": "REPLY", "time": _iso(now - timedelta(seconds=10)), "stats_id": "st-1",
+                                     "message_id": "<bill2@x>", "email_body": "<div>I'll think about it .reach out "
+                                                                              "next month.</div>"}]
+        rev102 = replay_event(Smartlead(Http(f102.opener), "k"), "wls@x.com", "4102456")
+        calls102 = len(f102.calls)
+        r102_dry = a102.handle_reply({**rev102, "redraft": True})
+        dry102 = f102.calls[calls102:]
+        appends102, posts102 = len(f102.sheet_calls(":append")), len(f102.slack("chat.postMessage"))
+        r102 = a102.handle_reply({**rev102, "redraft": True, "redraft_apply": True})
+        posts102_new = f102.slack("chat.postMessage")[posts102:]
+        state102 = s102.data.get(a102.thread_key("wls@x.com")) or {}
+        old102_after = s102.data.get(a102.draft_key(r102_open.get("draft_id") or "")) or {}
+        new102 = s102.data.get(a102.draft_key(r102.get("draft_id") or "")) or {}
+        sent102 = [c for c in f102.sheet_calls() if "%21I" in c["url"]]
+        notes102 = [c for c in f102.sheet_calls() if "%21O" in c["url"]]
+        user102 = ((f102.model_calls() or [{}, {}])[-1].get("body") or {}).get("messages", [{}, {}])[1].get("content", "")
+        r102_again = a102.handle_reply({**rev102, "redraft": True, "redraft_apply": True})
+        # ...refused: no thread; the draft was sent; a reply of ours after theirs (state, Smartlead)
+        a103, f103, s103 = make()
+        f103.history = list(bill_hist)
+        r103_none = a103.handle_reply({**rev102, "redraft": True, "redraft_apply": True})
+        a102.handle_action({"action": "send", "draft_id": r102.get("draft_id"), "user_name": "luka"})
+        model102 = len(f102.model_calls())
+        r102_sent = a102.handle_reply({**rev102, "redraft": True, "redraft_apply": True})
+        s103.put(a103.draft_key("d-old"), {"id": "d-old", "status": "pending", "lead_email": "wls@x.com"})
+        s103.put(a103.thread_key("wls@x.com"), {
+            "channel": "C-TEST", "thread_ts": "1.1", "lead_email": "wls@x.com", "campaign_id": "4102456",
+            "open_drafts": ["d-old"], "last_reply_at": "2026-10-08T07:30:00.000Z",
+            "last_sent_at": "2026-10-08T07:35:00.000Z", "processed_message_ids": []})
+        r103_ours = a103.handle_reply({**rev102, "redraft": True, "redraft_apply": True})
+        s103.put(a103.thread_key("wls@x.com"), {
+            "channel": "C-TEST", "thread_ts": "1.1", "lead_email": "wls@x.com", "campaign_id": "4102456",
+            "open_drafts": ["d-old"], "last_reply_at": "2026-10-08T07:30:00.000Z", "processed_message_ids": []})
+        f103.history = bill_hist + [{"type": "SENT", "time": _iso(now - timedelta(seconds=5)), "stats_id": "st-1",
+                                     "message_id": "<s9@x>", "email_body": "<p>Answered by hand</p>"}]
+        r103_sl = a103.handle_reply({**rev102, "redraft": True, "redraft_apply": True})
+        model103 = len(f103.model_calls())
+        # rebuild-parents: a recent alert parent still quoting a signature is cut;
+        # compact parents and old threads are left alone; idempotent
+        a104, f104, s104 = make()
+        untrimmed = html_to_text(bill_html)
+        pb104 = parent_blocks(bill_event(), None, untrimmed)
+        s104.put(a104.thread_key("wls@x.com"), {
+            "channel": "C-TEST", "thread_ts": "1.5", "lead_email": "wls@x.com", "lead_name": "Bill Sisson",
+            "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite", "title": f"{POSITIVE_TITLE} from Bill",
+            "parent_blocks": pb104, "opened_at": _iso(now - timedelta(hours=3)), "open_drafts": ["d-1"],
+            "last_draft_at": _iso(now - timedelta(hours=3))})
+        s104.put(a104.thread_key("old@x.com"), {
+            "channel": "C-TEST", "thread_ts": "1.6", "lead_email": "old@x.com", "lead_name": "Bill Sisson",
+            "parent_blocks": pb104, "opened_at": _iso(now - timedelta(days=30))})
+        s104.put(a104.thread_key("john@x.com"), {
+            "channel": "C-TEST", "thread_ts": "1.7", "lead_email": "john@x.com", "kind": "objection",
+            "parent_blocks": [_section("\U0001F7E1 *Soft no* · John")], "opened_at": _iso(now)})
+        rb_dry = a104.rebuild_parents(apply=False, days=7)
+        updates104_dry = len(f104.slack("chat.update"))
+        rb_apply = a104.rebuild_parents(apply=True, days=7)
+        updates104 = f104.slack("chat.update")
+        state104 = s104.data.get(a104.thread_key("wls@x.com")) or {}
+        rb_again = a104.rebuild_parents(apply=True, days=7)
+        # referrals: X left over 90 days ago (Shinel Fairchild, 2020) -> no card
+        stale_ev = ref_event("shareec@pmcpropertygroup.com", "As of Monday, September 21, 2020, I am no "
+                             "longer with PMC. Please contact Alexandra Haughey AlexandraH@PMCPropertyGroup.com",
+                             "<stale1@x>", lead_name="Sharee Covington", company_name="PMC Property Group",
+                             campaign_name="sales/Leasing/L1/Agent/11-250/intro")
+        a105, f105, s105 = make(**sheet_cfg, **ref_cfg)
+        f105.not_leads = {"alexandrah@pmcpropertygroup.com"}
+        f105.history = original_sent
+        f105.model_outputs = [dict(pmc_extract, left_date="2020-09-21"), dict(pmc_extract, left_date=None)]
+        logs_before105 = len(logs)
+        r105 = a105.handle_reply(stale_ev)
+        row105 = (f105.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+        rec105 = s105.data.get(a105.referral_key("alexandrah@pmcpropertygroup.com")) or {}
+        r105b = a105.handle_reply(dict(stale_ev, smartlead={**stale_ev["smartlead"], "message_id": "<stale2@x>"}))
+        logs105 = logs[logs_before105:]
+        # ...a left date 30 days ago: the card as today
+        a106, f106, s106 = make(**sheet_cfg, **ref_cfg)
+        f106.not_leads = {"alexandrah@pmcpropertygroup.com"}
+        f106.exa_results = f40.exa_results
+        f106.history = original_sent
+        f106.model_outputs = [dict(pmc_extract, left_date="2026-09-08"), rewrite_ok]
+        a106.handle_reply(pmc_ev)
+        rec106 = s106.data.get(a106.referral_key("alexandrah@pmcpropertygroup.com")) or {}
         # add-followup (Clint): a minimal state, a compact parent when it is due
         a99, f99, s99 = make(**sheet_cfg)
         f99.lead_names = {"cthomas@porticopm.com": ("Clint", "Thomas")}
@@ -4963,10 +5380,11 @@ def selftest() -> list[str]:
            r16.get("decision") == "auto_sent"
            and send16.get("scheduled_time") == _iso(now + timedelta(seconds=30)), failures)
     print("questions (Luka, 2026-10-08)")
-    _check("a question with no thread opens one titled 'Question from a lead'",
+    _check("a question with no thread (an older hand-off: needs_reply, not positive) opens one headed "
+           "like a positive reply (Luka, 2026-10-09: questions are positive)",
            r22.get("action") == "thread_opened" and posts22
-           and posts22[0]["body"]["blocks"][0]["text"]["text"] == "Question from a lead"
-           and posts22[0]["body"]["text"].startswith("Question from a lead"), failures)
+           and posts22[0]["body"]["blocks"][0]["text"]["text"] == POSITIVE_TITLE
+           and posts22[0]["body"]["text"].startswith(POSITIVE_TITLE), failures)
     _check("...and gets a draft with a Send button, never an auto-send (model said yes)",
            r22.get("decision") == "draft" and "question: needs your call" in r22.get("gate", [])
            and f22.sends() == [] and any(b.get("type") == "actions"
@@ -5578,8 +5996,22 @@ def selftest() -> list[str]:
            and row92[7] == "hard no" and "consider DNC" in (row92[14] or "")
            and [p_["category_id"] for p_ in f92.category_posts] == [3]
            and not any(p_["category_id"] == 4 for p_ in f92.category_posts), failures)
-    _check("not a no at all ('Thanks!'): quiet, nothing posted",
-           r93.get("action") == "quiet" and f93.slack("chat.postMessage") == [], failures)
+    p93 = posts93[0]["body"] if posts93 else {"blocks": [], "text": ""}
+    _check("not a no at all ('Thanks!', Luka 2026-10-09: never silent): a compact '🟢 Reply · John Hifi "
+           "(HiFi PM) · campaign' thread, their words only, then a DRAFT (reply: draft only), never sent",
+           r93.get("action") == "reply_opened" and r93.get("decision") == "draft"
+           and "thread_ts" not in p93 and "\U0001F7E2 *Reply* · John Hifi (HiFi PM)" in json.dumps(p93["blocks"],
+                                                                                         ensure_ascii=False)
+           and "Draft in thread" in json.dumps(p93["blocks"]) and "\U0001F6A8" not in p93["text"]
+           and len(posts93) == 3 and "Thanks!" in json.dumps(posts93[1]["body"])
+           and "555 222" not in json.dumps(posts93[1]["body"])
+           and OTHER_DRAFT_REASON in r93.get("gate", []) and "no off-ramp line" not in r93.get("gate", [])
+           and f93.sends() == [], failures)
+    _check("...a plain compact thread (kind reply, no objection rule), sheet Type 'other' with their words, "
+           "no Not Interested category",
+           state93.get("kind") == "reply" and "objection" not in state93
+           and row93[7] == "other" and row93[6] == "Thanks!" and row93[9] == "draft waiting"
+           and not any(p_["category_id"] == 3 for p_ in f93.category_posts), failures)
     _check("a draft with no off-ramp line is flagged", "no off-ramp line" in r94.get("gate", []), failures)
     _check("the model fails: quiet as before, the error logged, nothing posted",
            r95.get("action") == "quiet" and r95.get("objection_error")
@@ -5645,9 +6077,99 @@ def selftest() -> list[str]:
            and f84.slack("chat.delete") == []
            and json.dumps(s84.data.get(a84.thread_key("john@hifipm.com")), sort_keys=True) == state84_0,
            failures)
-    _check("replay CLI refuses --redraft without --objection",
-           main(["replay", "--lead", "x@y.com", "--campaign", "1", "--draft-only", "--redraft"]) == 2,
+    _check("replay CLI still refuses --redraft without --draft-only",
+           main(["replay", "--lead", "x@y.com", "--campaign", "1", "--redraft"]) == 2, failures)
+
+    print("2026-10-09 (Bill Sisson): questions positive, their words only, no silent reply, redraft")
+    _check("reply_body: Bill's exact email -> 'Please send me info on who you are?'",
+           trims["bill"] == "Please send me info on who you are?", failures)
+    _check("reply_body: 'Thanks,' kept and the name after it cut; 'Sent from my iPhone' cut; "
+           "an Outlook From: block cut; a disclaimer cut",
+           trims["thanks_john"] == "Sounds good, send it over.\n\nThanks,"
+           and trims["iphone"] == "Sure, what's the format?" and trims["outlook"] == "Yes please, send it."
+           and trims["disclaimer"] == "Not now.", failures)
+    _check("reply_body: a sentence with their name stays, a greeting-led question stays, never empty",
+           trims["sentence"] == "Hi Luka,\n\nYes, Bill would love to."
+           and trims["greeting"] == "Thanks Luka,\n\nWhat's this about?"
+           and trims["only_name"] == "Bill", failures)
+    pb1 = postsb1[0]["body"] if postsb1 else {"blocks": [], "text": ""}
+    _check("a question (is_question): the 🚨 positive header, his words only in the parent, a DRAFT "
+           "('question: needs your call'), never sent",
+           rb1.get("action") == "thread_opened" and rb1.get("decision") == "draft"
+           and pb1["blocks"][0]["text"]["text"] == POSITIVE_TITLE
+           and "*Bill:* Please send me info on who you are?" in json.dumps(pb1["blocks"])
+           and "Sisson &lt;" not in json.dumps(pb1["blocks"]) and "NOTE TO RECIPIENT" not in json.dumps(pb1)
+           and "question: needs your call" in rb1.get("gate", []) and fb1.sends() == [], failures)
+    _check("...the guest page is an allowed asset link (no guard), shown to the model as the Info page; "
+           "the model still reads the whole email (signature included)",
+           not any("not a configured asset" in g for g in rb1.get("gate", []))
+           and f"Info page (only when they ask who Luka is, what this is, or for more info): {guest_page}" in userb1
+           and "this lane's info page" in systemb1 and "W.L.S. Interests" in userb1, failures)
+    _check("...sheet 'Their reply' is his words only",
+           rowb1[6] == "Please send me info on who you are?" and rowb1[7] == "question", failures)
+    _check("'*Name replied:*' in the thread quotes their words only (no signature, no phone)",
+           bool(repliedb1) and "Got it, thanks." in json.dumps(repliedb1[0]["body"])
+           and "W.L." not in json.dumps(repliedb1[0]["body"]) and "(713)" not in json.dumps(repliedb1[0]["body"]),
            failures)
+    p101 = posts101[0]["body"] if posts101 else {"blocks": [], "text": ""}
+    _check("objection path, kind 'question' (Bill's real Jev reading): the normal reply flow, the 🚨 header, "
+           "a draft from the playbook, draft-only",
+           r101.get("action") == "thread_opened" and r101.get("objection_read") == "question"
+           and names101 == ["objection", "reply_decision"] and p101["blocks"][0]["text"]["text"] == POSITIVE_TITLE
+           and r101.get("decision") == "draft" and "question: needs your call" in r101.get("gate", [])
+           and row101[7] == "question" and f101.sends() == [], failures)
+    _check("redraft (normal thread) dry: what it would do, no model call, nothing posted",
+           r102_open.get("decision") == "draft" and r102_dry.get("action") == "redraft_dry"
+           and r102_dry.get("old_draft") == r102_open.get("draft_id")
+           and not any(c["url"].startswith(OPENROUTER_URL) or c["url"].startswith(SLACK_API)
+                       or "/message-history" in c["url"] for c in dry102), failures)
+    _check("redraft: the normal turn for their LATEST reply, a new draft in the SAME thread, the old one "
+           "deleted, no 'replied' post, never sent",
+           r102.get("action") == "redrafted" and r102.get("decision") == "draft"
+           and r102.get("draft_id") not in (None, r102_open.get("draft_id"))
+           and len(posts102_new) == 1 and posts102_new[0]["body"].get("thread_ts") == state102_0.get("thread_ts")
+           and "early November" in json.dumps(posts102_new[0]["body"])
+           and "reach out next month" in user102.split("## The reply to answer now")[-1]
+           and any(c["body"].get("ts") == old102.get("message_ts") for c in f102.slack("chat.delete"))
+           and old102_after.get("status") == "superseded" and state102.get("open_drafts") == [r102.get("draft_id")]
+           and REPLAY_DRAFT_REASON in r102.get("gate", []) and r102.get("follow_up_date") == "2026-11-02"
+           and new102.get("follow_up_date") == "2026-11-02", failures)
+    _check("...no new sheet row: the old row shows the new draft (I-L), Notes 'redrafted 2026-10-08'",
+           len(f102.sheet_calls(":append")) == appends102 and new102.get("sheet_row") == old102.get("sheet_row")
+           and any("DRAFT: Thanks Bill" in json.dumps(c["body"]) for c in sent102)
+           and any("redrafted 2026-10-08" in json.dumps(c["body"]) for c in notes102), failures)
+    _check("...a second redraft in the same minute is a duplicate",
+           r102_again.get("action") == "duplicate", failures)
+    _check("redraft refused: no thread; once sent; a reply of ours after theirs (state or Smartlead); "
+           "no model call",
+           r103_none.get("action") == "redraft_refused" and "no thread" in str(r103_none.get("error"))
+           and r102_sent.get("action") == "redraft_refused" and "never redrafted" in str(r102_sent.get("error"))
+           and len(f102.model_calls()) == model102
+           and r103_ours.get("action") == "redraft_refused" and "after their latest reply" in str(r103_ours.get("error"))
+           and r103_sl.get("action") == "redraft_refused" and "Smartlead shows" in str(r103_sl.get("error"))
+           and model103 == 0, failures)
+    up104 = updates104[0]["body"] if updates104 else {"blocks": []}
+    _check("rebuild-parents: dry changes nothing; apply redraws the one recent alert parent with his words "
+           "and keeps the footer; compact and old parents skipped; a second run changes nothing",
+           rb_dry.get("would_change") == 1 and updates104_dry == 0
+           and rb_apply.get("changed") == 1 and len(updates104) == 1
+           and "*Bill:* Please send me info on who you are?" in json.dumps(up104["blocks"])
+           and "Sisson &lt;" not in json.dumps(up104["blocks"])
+           and "Fast reply: draft waiting for Send" in json.dumps(up104["blocks"])
+           and "Sisson &lt;" not in json.dumps(state104.get("parent_blocks"))
+           and rb_again.get("changed") == 0 and rb_again.get("would_change") == 0
+           and {t["lead"]: t["action"] for t in rb_apply["threads"]}.get("john@x.com", "").startswith("skip: compact")
+           and {t["lead"]: t["action"] for t in rb_apply["threads"]}.get("old@x.com", "").startswith("skip: older"),
+           failures)
+    _check("referral, X left 2020-09-21 (over 90 days): no lookup, no rewrite, no card; Notes say why; "
+           "record 'stale'; logged referral_stale; a second auto-reply with no date posts no card either",
+           f105.exa_queries == [] and len(f105.model_calls()) == 2
+           and not any("Referral" in c["body"]["text"] for c in f105.slack("chat.postMessage"))
+           and "Referral not pursued: Sharee Covington left 2020-09-21, over 90 days ago" in (row105[14] or "")
+           and rec105.get("status") == "stale" and any('"referral_stale"' in line for line in logs105)
+           and referrals_mod.STALE_LEFT_DAYS == 90, failures)
+    _check("referral, a left date 30 days ago: the card as today (no date: the PMC case above)",
+           rec106.get("status") == "pending" and (rec106.get("card") or {}).get("ts"), failures)
     _check("add-followup dry: a new thread planned, nothing saved; a bad date is refused",
            add_dry.get("thread") == "new (opened when due)" and stored_after_dry is None
            and add_bad.get("ok") is False, failures)
@@ -6034,9 +6556,6 @@ def cmd_replay(args) -> int:
     if not args.draft_only:
         print("refused: replay is draft-only, pass --draft-only")
         return 2
-    if args.redraft and not args.objection:
-        print("refused: --redraft replaces an objection draft, pass --objection too")
-        return 2
     sl = Smartlead(Http(_default_opener), os.environ.get("SMARTLEAD_API_KEY", ""))
     ev = replay_event(sl, args.lead, args.campaign, objection=args.objection)
     if args.redraft:
@@ -6058,18 +6577,21 @@ def cmd_replay(args) -> int:
 
 
 def _cmd_redraft(args, ev: dict) -> int:
-    """`replay --objection --redraft`: one synchronous invoke of the agent
+    """`replay --redraft [--objection]`: one synchronous invoke of the agent
     Lambda (kind "redraft", the event flagged `redraft`). Dry: the agent reads
-    the thread and says what it would do, no model call. --apply: the
-    objection call again and a new DRAFT in the same thread (the old one is
-    deleted by the one-open-draft rule). Never sends."""
+    the thread and says what it would do, no model call. --apply: the model
+    call again (an objection thread: the objection call; any other thread:
+    the normal reply turn for their latest reply) and a new DRAFT in the same
+    thread (the old one is deleted by the one-open-draft rule). Never sends."""
+    mode = "objection redraft" if args.objection else "redraft"
     print(f"{ev['lead_email']}: campaign {ev['campaign_id']} ({ev['campaign_name']}), reply "
-          f"{ev['reply_time']}, message {ev['smartlead']['message_id']} [objection redraft] -> "
+          f"{ev['reply_time']}, message {ev['smartlead']['message_id']} [{mode}] -> "
           + (f"invoke {args.function}" if args.apply else f"invoke {args.function} read-only (dry run)"))
     # The model call takes up to 150 s; one attempt only (no CLI retry = no second redraft).
     # Kind "redraft", not "reply": a Lambda without this code answers "unknown
     # kind" instead of reading the event as a second no (which closes the thread).
     r = _invoke(args.function, {"kind": "redraft", "event": {**ev, "redraft": True,
+                                                            "redraft_objection": bool(args.objection),
                                                             "redraft_apply": bool(args.apply)}},
                 read_timeout=330)
     action = r.get("action")
@@ -6079,12 +6601,13 @@ def _cmd_redraft(args, ev: dict) -> int:
     old = f"old draft {r.get('old_draft')} ({r.get('old_type')}" + (
         f": {r['old_reason']})" if r.get("old_reason") else ")")
     if action == "redraft_dry":
-        print(f"would redraft: {old} in {r.get('thread')} -> one objection model call, a new DRAFT in "
+        print(f"would redraft: {old} in {r.get('thread')} -> one model call, a new DRAFT in "
               "the same thread, the old draft deleted; no sheet row (Notes: redrafted). Dry run: "
               "nothing changed")
     elif action == "redrafted":
-        print(f"redrafted: new draft {r.get('draft_id')} ({r.get('objection')}"
+        print(f"redrafted: new draft {r.get('draft_id')} ({r.get('objection') or r.get('intent')}"
               + (f": {r['objection_reason']}" if r.get("objection_reason") else "")
+              + (f", follow up {r['follow_up_date']}" if r.get("follow_up_date") else "")
               + f") in {r.get('thread')}, {old} superseded\ngate: {'; '.join(r.get('gate') or [])}\n"
               f"---\n{r.get('text')}\n---")
     elif action == "redraft_skipped":
@@ -6118,6 +6641,18 @@ def _invoke(function: str, payload: dict, read_timeout: int | None = None) -> di
 
 def _agent_function(env: str) -> str:
     return "gtm-reply-agent" if env == "prod" else "gtm-reply-agent-dev"
+
+
+def cmd_rebuild_parents(args) -> int:
+    """Redraw recent alert parents with their reply cut to their words."""
+    r = _invoke(_agent_function(args.env), {"kind": "rebuild_parents", "apply": bool(args.apply),
+                                            "days": int(args.days)})
+    for t in r.get("threads") or []:
+        print(f"{t.get('lead')}: {t.get('action')}" + (f" (footer: {t['footer']})" if t.get("footer") else ""))
+    print(f"{_agent_function(args.env)}: last {r.get('days')} days, "
+          + (f"{r.get('changed')} parent(s) updated" if args.apply
+             else f"{r.get('would_change')} would change (dry run, nothing updated)"))
+    return 0 if r.get("ok") else 1
 
 
 def cmd_objection_stats(args) -> int:
@@ -6167,10 +6702,15 @@ def main(argv: list[str] | None = None) -> int:
                    help="a no: route it through the objection path (soft no / objection -> "
                         "compact thread + draft; hard no -> nothing)")
     r.add_argument("--redraft", action="store_true",
-                   help="with --objection: a NEW draft for an objection thread whose reply was never "
-                        "sent, under the current rules (same Slack thread, old draft deleted)")
+                   help="a NEW draft for a thread whose open draft was never sent, under the current "
+                        "rules, for their latest reply (same Slack thread, old draft deleted); with "
+                        "--objection, an objection thread's draft")
     r.add_argument("--function", default="gtm-reply-agent")
     r.add_argument("--apply", action="store_true")
+    rp = sub.add_parser("rebuild-parents", help="cut signatures from recent alert parents (dry unless --apply)")
+    rp.add_argument("--env", choices=("dev", "prod"), required=True)
+    rp.add_argument("--days", type=int, default=7)
+    rp.add_argument("--apply", action="store_true")
     o = sub.add_parser("objection-stats", help="objection replies: drafted / sent / re-engaged / rate")
     o.add_argument("--env", choices=("dev", "prod"), required=True)
     af = sub.add_parser("add-followup", help="register a follow-up promise (dry unless --apply)")
@@ -6187,6 +6727,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if not selftest() else 1
     if args.cmd == "objection-stats":
         return cmd_objection_stats(args)
+    if args.cmd == "rebuild-parents":
+        return cmd_rebuild_parents(args)
     if args.cmd == "followups":
         return cmd_followups(args)
     if args.cmd == "add-followup":

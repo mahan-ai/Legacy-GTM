@@ -2731,16 +2731,39 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
   `app_url`), the reply, Jev's answer, `is_positive` (the SAME rule as
   today's alert, `_is_engagement`), `is_auto_reply`, and `needs_reply` =
   positive OR a Jev `question` (top answer `question`, or its probability
-  >= 0.5; never an auto-reply; Luka 2026-10-08). Questions change nothing
-  else in ingest (no Attio task, no DM, no company write). The result carries
+  >= 0.5; never an auto-reply; Luka 2026-10-08). The result carries
   `reply_handoff: true/false` (absent when the hook is not installed).
+  **Questions are positive** (Luka 2026-10-09, Bill Sisson "Please send me
+  info on who you are?": "all these questions are all positive!"): a Jev
+  question is `is_positive` everywhere (`_is_engagement`): Attio task,
+  Engaged freeze, "Replied - positive" status. The hand-off also carries
+  `is_question` (positive only because of the question), which keeps the
+  agent's turn DRAFT-ONLY (gate "question: needs your call"); category 5.
 - Hook installed: `_engage` posts no Slack DM for replies (the agent owns
   Slack); the Attio task and the Engaged freeze still happen. A failed
   hand-off (hook raised or answered False) falls back to the DM.
+- **Their words only** (Luka 2026-10-09: "dont include trimmings of their
+  email signature" / "i just want to know what text they wrote and sent").
+  `reply_text.reply_body(text, first, last)` (stdlib, shared by events and
+  the agent; `html_to_text` lives there too) cuts at the first quoted-history
+  line ("On ... wrote:", "From:", "-----Original", ">"), "Sent from my",
+  "--"/"__", a disclaimer (NOTE TO RECIPIENT, CONFIDENTIAL, "This email and
+  any attachments"), a phone/Ph/Tel/Fax/Cell line, a bare email/URL line, or
+  a short signature line with their name ("W.L. Sisson <><"); a sign-off
+  line (Thanks, Best, Regards, ...) is kept, the rest goes. Never empty.
+  Used for: the text Jev classifies (Bill read question 0.42 whole, 0.95
+  trimmed), the alert parent, "*Name replied:*", the compact threads, the
+  referral card quote, the Attio task, the sheet's G. The model still reads
+  the full Smartlead thread. `python3 -m tools.ingest.reply_agent
+  rebuild-parents --env prod|dev [--days 7] [--apply]` (Lambda kind
+  `rebuild_parents`, dry by default, idempotent) redraws recent alert
+  parents whose quote still carries a signature, footer kept (`_set_status`
+  now keeps `status` on the thread state; older threads derive it).
 - Agent: no thread + `needs_reply` → opens the thread (parent = today's
-  alert via `events.slack_alert_blocks`, header "Positive email reply" or
-  "Question from a lead", + a "Fast reply: <status>" footer it keeps
-  updated); no thread + neither → quiet; thread exists → posts
+  alert via `events.slack_alert_blocks`, header "🚨 Positive email reply"
+  for every opened thread, questions included, + a "Fast reply: <status>"
+  footer it keeps updated); no thread + neither → the objection path below
+  (never silent for a human reply); thread exists → posts
   "*Name replied:*" + quote; auto-replies stop there. An empty reply (no
   visible text, no attachment; Naresha Wallace, 2026-10-08) is an
   auto-reply: ingest hands it off with `is_positive`/`needs_reply` false and
@@ -2831,7 +2854,7 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
   replies and responses from us"): spreadsheet
   `1lmqrTyC8lY5zuK_Le3rF7MsioZdEZ6jtYEtHe_fH8fU`, tab `REPLY_SHEET_TAB`
   ("Replies" = prod, "Dev tests" = dev), columns A-O: Date (ET) · Lead ·
-  Company · Email · Campaign · Lane · Their reply (quotes cut, ≤600) · Type
+  Company · Email · Campaign · Lane · Their reply (their words only, ≤600) · Type
   (model intent, else Jev: out of office / left company / bounce / not
   interested / referral / other) · Our response ("DRAFT: " prefix for a
   draft) · How (auto (scheduled) / draft waiting / no reply needed / failed:
@@ -2927,7 +2950,19 @@ reply_text). Kinds:
   "I won't keep emailing"); sheet Type "soft no" / "objection: <reason>";
   category 3. The draft answers the reason only from the lane playbook's
   Objections section; sales may offer the tour video.
-- `other` (not a no, e.g. "Thanks!"): quiet, as before.
+- `question` (Luka 2026-10-09: "who are you?", "send me info", "what is
+  this?"): the normal reply flow, exactly like a positive question: the 🚨
+  thread, a draft from the lane playbook, draft-only (`objection_read:
+  question` in the log). The podcast playbook answers "who is Luka / send me
+  info" with one or two lines + `podcast_info_url`
+  (https://naironai.com/podcast/guest, a top-level asset so the guards allow
+  it; the model sees it as "Info page").
+- `other` (not a no, not a question: "Thanks!", "ok"): a compact thread
+  with a DRAFT too (Luka 2026-10-09: "it should have been responded to"):
+  "🟢 Reply · Name (Company) · campaign" + "Draft in thread ↓", their words,
+  a draft (gate "reply: draft only", no off-ramp needed); thread kind
+  `reply` (no one-no rule); sheet Type "other", no category 3.
+- Never answered: `hard_no`, auto-replies, empty replies.
 - One objection reply per thread, ever: a second non-positive human reply in
   that thread is a quiet hard stop (no model call; Type "hard no (second
   no)"). A positive reply or a question is answered as usual.
@@ -2970,7 +3005,17 @@ reply through the objection path (soft no / objection → compact thread +
 draft; hard no → nothing). A replay is deduped on its own key
 (`replay:<message id>`), so a live reply already processed never blocks it
 and a second replay of the same message is a no-op.
-- **Redraft** (2026-10-08, new soft-no rules): add `--redraft` to replace an
+- **Redraft any unsent thread draft** (2026-10-09): `replay --lead EMAIL
+  --campaign ID --draft-only --redraft [--apply]` without `--objection` on
+  a normal (or `reply`) thread re-runs the normal reply turn for their
+  LATEST reply (the full thread to the model), posts the new draft in the
+  same thread (one-open-draft rule deletes the old one), no "replied" post,
+  no new sheet row (the old draft's row gets I-L + "redrafted <date>").
+  Refused with no thread, no open draft, a sent/sending draft, a reply of
+  ours after their latest (state or Smartlead history), a follow-up thread;
+  deduped per minute. An objection thread (or `--objection`) gets the
+  objection redraft below.
+- **Objection redraft** (2026-10-08, new soft-no rules): `--redraft` replaces an
   UNSENT objection draft under the current pack. One sync invoke (Lambda kind
   `redraft`, so an older Lambda refuses it; dry = read-only, no model call); `--apply` re-runs the objection
   call and posts the new draft in the SAME thread via `_deliver`, so the
@@ -2988,7 +3033,13 @@ call. Only when the original campaign's lane is in `REFERRAL_LANES`
 (default `sales`; Luka: podcast, mentorship and content are personal asks)
 does it go on: Exa for Y's title (dev: the fixture's title) → level
 (`enrich.target_level`), one rewrite of X's original email for Y, and a
-card in Slack. The card is two messages (Luka, 2026-10-08: "much smaller"):
+card in Slack. **Only when X left within the last 90 days** (Luka 2026-10-09;
+`referrals.STALE_LEFT_DAYS`): the extraction returns `left_date` (only when
+the reply states it); an older one (Shinel Fairchild's 2020 auto-reply ->
+Debbie Reed) gets no lookup, no rewrite, no card, Notes "Referral not
+pursued: X left <date>, over 90 days ago", log `kind=referral_stale`, and a
+`stale` record so a later auto-reply from X posts nothing; no date = as before.
+The card is two messages (Luka, 2026-10-08: "much smaller"):
 a top-level line ("🔁 Referral · X left Company → Y (scope) · title ·
 L2 → referral/Leasing/L2" + "Email + approve in thread ↓") and, in its
 thread, the subject, the email, the labelled bump and the buttons. A click

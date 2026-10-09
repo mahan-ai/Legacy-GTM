@@ -1,6 +1,7 @@
 {
-  "_doc": "Fixed next-step assets the reply agent may link to (Luka, 2026-10-08). Every lane's next step is a call on its own Cal.com event: `calendars.<lane>` names the owner (`team` for the team event, `user` for Luka's own), the event slug and the public booking link. Code reads each calendar's open ranges (public slots API, no key) and appends the availability block; the model never writes times or links. tour_video_url is the sales lane's other next step (empty = a sales lead who wants the video gets a draft). The dev Lambda overrides tour_video_url with a placeholder through REPLY_ASSETS_JSON.",
+  "_doc": "Fixed next-step assets the reply agent may link to (Luka, 2026-10-08). Every lane's next step is a call on its own Cal.com event: `calendars.<lane>` names the owner (`team` for the team event, `user` for Luka's own), the event slug and the public booking link. Code reads each calendar's open ranges (public slots API, no key) and appends the availability block; the model never writes times or links. tour_video_url is the sales lane's other next step (empty = a sales lead who wants the video gets a draft). `<lane>_info_url` is the lane's info page, shared only when a lead asks who Luka is, what this is, or for more info (podcast: naironai.com/podcast/guest, Luka 2026-10-09); a top-level link, so the guards allow it. The dev Lambda overrides tour_video_url with a placeholder through REPLY_ASSETS_JSON.",
   "tour_video_url": "",
+  "podcast_info_url": "https://naironai.com/podcast/guest",
   "calendars": {
     "sales": {
       "team": "nairon-ai",

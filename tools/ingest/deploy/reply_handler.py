@@ -4,7 +4,7 @@ the env-built `reply_agent.Agent`, nothing else.
 
     {"kind": "reply", "event": {...}}          from the ingest Lambda's
                                                 `events.REPLY_HANDOFF`
-    {"kind": "redraft", "event": {...}}        from `reply_agent replay --objection --redraft`
+    {"kind": "redraft", "event": {...}}        from `reply_agent replay --redraft [--objection]`
                                                 (sync; its own kind so an older Lambda refuses it
                                                 instead of reading it as a second no)
     {"kind": "slack_action", "payload": {...}} from Vercel /api/slack-action
@@ -15,6 +15,7 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "refresh_cards", "apply": bool}   from `referrals refresh-cards`
     {"kind": "followups", "apply": bool}       EventBridge (weekdays 13:00 UTC) / `reply_agent followups`
     {"kind": "objection_stats"}                from `reply_agent objection-stats`
+    {"kind": "rebuild_parents", "apply", "days"}  from `reply_agent rebuild-parents`
     {"kind": "add_followup", "lead", "campaign_id", "date", "apply"}  from `reply_agent add-followup`
 
 Both arrive as async invokes. Deploy it with retries off (deploy-dev.sh sets
@@ -84,7 +85,7 @@ def handler(event: dict, context) -> dict:
     if kind == "reply":
         return reply_agent.handle_reply(event.get("event") or {}, agent)
     if kind == "redraft":
-        # `replay --objection --redraft [--apply]`: a new draft for an unsent objection.
+        # `replay --redraft [--objection] [--apply]`: a new draft for an unsent thread draft.
         return agent.handle_redraft({**(event.get("event") or {}), "redraft": True})
     if kind == "slack_action":
         return reply_agent.handle_action(event.get("payload") or {}, agent)
@@ -98,6 +99,8 @@ def handler(event: dict, context) -> dict:
         # `reply_agent add-followup`: a promise made outside the agent.
         return agent.add_followup(event.get("lead"), event.get("campaign_id"), event.get("date"),
                                   apply=bool(event.get("apply")))
+    if kind == "rebuild_parents":
+        return agent.rebuild_parents(apply=bool(event.get("apply")), days=int(event.get("days") or 7))
     if kind == "objection_stats":
         # `reply_agent objection-stats`: drafted / sent / re-engaged / rate.
         return agent.objection_stats()

@@ -82,6 +82,7 @@ from .attio import Attio
 from .ledger import Ledger, LedgerError
 from .provider import SEND_EVENTS
 from .reasons import EVENT_FLAGS, EVENT_REASONS
+from . import reply_text as reply_text_mod
 
 PEOPLE = "people"
 ENROLLMENTS = "campaign_enrollments"
@@ -536,7 +537,7 @@ def unmatched_reply_alert(tried: list[str], campaign: str | None, payload: dict)
     (audit finding #5): the addresses tried, the campaign and the reply's
     own words. Nothing else records such a reply, so this alert and the
     Lambda log line are its only trace."""
-    reply_text = _reply_text(payload)
+    reply_text = _reply_shown(payload)
     where = campaign or "an unknown campaign"
     addresses = ", ".join(tried) or "none in the payload"
     text = (f"A reply on {where} matched nobody in Attio (addresses tried: {addresses}). "
@@ -950,7 +951,7 @@ def _engage(sink: EventSink, person: dict, company_id: str | None,
 
     pid = Attio.record_id(person)
     name = Attio.value(person, "name") or pid
-    reply_text = _reply_text(payload) if event == "reply_received" else ""
+    reply_text = _reply_shown(payload, person) if event == "reply_received" else ""
     content = f"{event}: {name} — review and reply"
     label = _reply_label(reply_class)
     if label:
@@ -1110,15 +1111,33 @@ def _empty_reply(payload: dict) -> bool:
     return True
 
 
-def classify_reply(payload: dict) -> dict | None:
+def _reply_shown(payload: dict, person: dict | None = None) -> str:
+    """What they wrote, as one plain line: the reply without quoted history,
+    signature or disclaimer (`reply_text.reply_body`, Luka 2026-10-09). Jev
+    reads this, and every alert, task and Slack quote shows it. Falls back
+    to `_reply_text` when the body has no readable text."""
+    raw = _reply_raw(payload)
+    if raw:
+        name = Attio.value(person, "name") if person else None
+        first, last = reply_text_mod.split_name(name or _dig(payload, "to_name", "lead_name"))
+        body = reply_text_mod.reply_body(reply_text_mod.html_to_text(raw), first, last)
+        shown = re.sub(r"\s+", " ", body).strip()
+        if shown:
+            return shown
+    return _reply_text(payload)
+
+
+def classify_reply(payload: dict, person: dict | None = None) -> dict | None:
     """The reply's one Jev answer, or None: no classifier installed, no
     reply text, a classifier that raised, or an answer without a `type`.
     `apply_event` calls this exactly once per reply and hands the result to
-    everything that needs it, so a reply never costs two calls. The text is
-    never logged here."""
+    everything that needs it, so a reply never costs two calls. Jev reads
+    the trimmed reply (`_reply_shown`): Bill Sisson's question under a
+    15-line signature read question 0.42 whole, 0.95 alone (2026-10-09).
+    The text is never logged here."""
     if REPLY_CLASSIFIER is None:
         return None
-    text = _reply_text(payload)
+    text = _reply_shown(payload, person)
     if not text:
         return None
     try:
@@ -1190,9 +1209,12 @@ def _jev_positive(reply_class: dict | None) -> bool:
 def _is_engagement(event: str, payload: dict, interest: str | None = None,
                    reply_class: dict | None = None) -> bool:
     """True for the events that mean a human is now engaged: the two
-    positive lead events, and a positive reply (`_jev_positive`, or the
-    provider's own sentiment). A reply Jev could not read at all also
-    counts, unless the provider itself called it an auto-reply."""
+    positive lead events, and a positive reply (`_jev_positive`, a Jev
+    `question`, or the provider's own sentiment). A reply Jev could not
+    read at all also counts, unless the provider itself called it an
+    auto-reply. Luka, 2026-10-09: "all these questions are all positive!
+    classify them as positive" (Bill Sisson, "Please send me info on who
+    you are?")."""
     if event in ("lead_interested", "lead_meeting_booked"):
         return True
     if event == "reply_received":
@@ -1200,7 +1222,7 @@ def _is_engagement(event: str, payload: dict, interest: str | None = None,
             return True
         if reply_class is None:
             return not _is_auto_reply(payload, interest, None)
-        return _jev_positive(reply_class)
+        return _jev_positive(reply_class) or _jev_question(reply_class)
     return False
 
 
@@ -1276,6 +1298,10 @@ def reply_handoff_event(sink: EventSink, payload: dict, *, person: dict,
     # An empty reply is an auto-reply for the agent: no thread, no answer.
     positive = not empty and _is_engagement("reply_received", payload, interest, reply_class)
     auto = empty or _is_auto_reply(payload, interest, reply_class)
+    # Positive only because Jev read a question (Luka, 2026-10-09: questions
+    # are positive everywhere, but stay draft-only until retraining).
+    question = (positive and not auto and _jev_question(reply_class)
+                and _reply_sentiment(payload, interest) is None and not _jev_positive(reply_class))
     campaign_name = (_dig(payload, "campaign_name", "campaign.name")
                      or (Attio.value(enrollment, "campaign_name") if enrollment else None))
     lead_id = _dig(payload, "sl_email_lead_id", "lead_id", "lead.id")
@@ -1289,7 +1315,7 @@ def reply_handoff_event(sink: EventSink, payload: dict, *, person: dict,
         "enrollment_id": Attio.record_id(enrollment) if enrollment else None,
         "campaign_id": str(campaign_id) if campaign_id is not None else None,
         "campaign_name": campaign_name,
-        "reply_text": _reply_text(payload),
+        "reply_text": _reply_shown(payload, person),
         "reply_raw": _reply_raw(payload),
         "reply_time": _dig(payload, "reply_message.time", "time_replied", "event_timestamp"),
         "subject": _dig(payload, "subject"),
@@ -1305,13 +1331,15 @@ def reply_handoff_event(sink: EventSink, payload: dict, *, person: dict,
         },
         "reply_class": reply_class,
         "is_positive": positive,
+        "is_question": question,
         "is_auto_reply": auto,
         "empty_reply": empty,
         # "inbox_check": found by our 2-minute check before Smartlead saw it;
         # the agent answers with our SENT's stats_id only.
         "reply_source": payload.get("fast_reply_source") or "smartlead",
-        # Opens a thread when none exists (Luka, 2026-10-08): positive, or a
-        # question. A question-only turn is draft-only on the agent side.
+        # Opens a thread when none exists (Luka, 2026-10-08): positive (a
+        # question included). A question-only turn is draft-only on the
+        # agent side (`is_question`).
         "needs_reply": positive or (not auto and _jev_question(reply_class)),
     }
 
@@ -1549,7 +1577,7 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
     elif event == "reply_received":
         if enrollment:
             enroll_values["replies"] = sink._bump(enrollment, "replies")
-        reply_class = classify_reply(payload)
+        reply_class = classify_reply(payload, person)
         extra["reply_class"] = reply_class
         sentiment = _reply_sentiment(payload, interest)
         auto_reply = not sentiment and _is_auto_reply(payload, interest, reply_class)
@@ -1581,14 +1609,17 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
                     and Attio.value(enrollment, "outcome") == "Active"):
                 enroll_values["outcome"] = "Completed - no reply"
                 enroll_values["ended_date"] = _today()
-        elif (_jev_says(reply_class, POSITIVE_REPLY_TYPES | NEGATIVE_REPLY_TYPES)
+        elif ((_jev_question(reply_class)
+               or _jev_says(reply_class, POSITIVE_REPLY_TYPES | NEGATIVE_REPLY_TYPES))
               and Attio.value(person, "contact_status") not in JEV_KEEPS_STATUS
               and (enrollment is None
                    or Attio.value(enrollment, "outcome") not in JEV_KEEPS_STATUS)):
             # Jev read a sentiment Smartlead left uncategorised. The same
             # three values the provider's own lead_interested /
-            # lead_not_interested write; never do_not_contact.
-            row = ("lead_interested" if reply_class["type"] in POSITIVE_REPLY_TYPES
+            # lead_not_interested write; never do_not_contact. A question
+            # is positive (Luka, 2026-10-09).
+            row = ("lead_interested" if (_jev_question(reply_class)
+                                         or reply_class["type"] in POSITIVE_REPLY_TYPES)
                    else "lead_not_interested")
             mapped_interest, outcome, status = _INTEREST[row]
             person_values["contact_status"] = status
@@ -3027,8 +3058,13 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
         "campaign_name": [{"value": "podcast/Leasing/L4/C-suite/11-250/guest-invite"}],
     }}
     co_h = {"id": {"record_id": "co-h"}, "values": {"name": [{"value": "Hart Realty"}]}}
-    h_fake = _FakeEventsAttio(dry_run=False, people=[person_h],
-                              enrollments_by_person={"person-h": [enr_h]},
+    person_bill = {"id": {"record_id": "person-bill"}, "values": {
+        "email_addresses": [{"email_address": "wls@x.com"}],
+        "name": [{"full_name": "Bill Sisson"}],
+        "company": [{"target_record_id": "co-h"}],
+    }}
+    h_fake = _FakeEventsAttio(dry_run=False, people=[person_h, person_bill],
+                              enrollments_by_person={"person-h": [enr_h], "person-bill": []},
                               companies={"co-h": co_h})
     h_led = Ledger("ingest", vocabulary=EVENT_REASONS, flag_vocabulary=EVENT_FLAGS)
     handed: list[dict] = []
@@ -3126,11 +3162,43 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
         r_q = h_run("h-q", "What does it cost after the 30 days, and does it plug into AppFolio?",
                     jev_answer("question", 0.9))
         ev_q = (r_q["_handed"] or [{}])[0]
-        _check("a Jev question: handed off, not positive, needs_reply (Luka, 2026-10-08)",
-               ev_q.get("is_positive") is False and ev_q.get("needs_reply") is True, failures)
-        _check("a question changes nothing else in ingest: no task, no DM, no company write",
-               "engage" not in r_q and r_q["_tasks"] == 0 and r_q["_dms"] == []
-               and r_q["_company_merges"] == 0, failures)
+        _check("a Jev question is positive (Luka, 2026-10-09): handed off, is_positive, "
+               "needs_reply, is_question (draft-only on the agent side)",
+               ev_q.get("is_positive") is True and ev_q.get("needs_reply") is True
+               and ev_q.get("is_question") is True, failures)
+        _check("a question engages like any positive reply: one task, the company frozen, "
+               "'Replied - positive', no DM (the agent owns Slack)",
+               "engage" in r_q and r_q["_tasks"] == 1 and r_q["_dms"] == []
+               and r_q["_company_merges"] == 1
+               and r_q["person_values"].get("contact_status") == "Replied - positive"
+               and r_q["enrollment_values"].get("interest_status") == "Interested"
+               and r_q["enrollment_values"].get("outcome") == "Replied - positive", failures)
+        _check("a positive reply is not a question (auto-send stays possible)",
+               ev.get("is_question") is False, failures)
+        # Bill Sisson (2026-10-09): the question under a 15-line signature
+        # and a NOTE TO RECIPIENT disclaimer. Jev reads only his words.
+        bill_html = ('<body dir="auto">Please send me info on who you are?<br id="lineBreakAtBeginningOfSignature">'
+                     '<div dir="ltr"><div><p class="MsoNormal">W.L. Sisson&nbsp;&lt;&gt;&lt;<o:p></o:p></p>'
+                     '<p class="MsoNormal">W.L.S. Interests, Inc.</p><p class="MsoNormal">Ph:&nbsp;'
+                     '<a href="tel:(713)355-4379">(713)355-4379</a></p><p class="MsoNormal">Houston, Texas 77008</p>'
+                     '<p>&quot;NOTE TO RECIPIENT: &nbsp;I try to make a concerted effort to respond to as many '
+                     'emails as possible in a timely manner. &nbsp;Thank you.&quot;</p></div>Sent from my iPhone</div>'
+                     '<div dir="ltr"><br><blockquote type="cite">On Oct 9, 2026, at 8:14 AM, Luka Eric '
+                     '&lt;luka@naironapp.com&gt; wrote:<br></blockquote></div></body>')
+        h_answers["Please send me info on who you are?"] = jev_answer("question", 0.95)
+        before_bill = len(handed)
+        r_bill = h_run("h-bill", "", None, to_email="wls@x.com",
+                       reply_message={"html": bill_html, "message_id": "<h-bill@x.com>",
+                                      "time": "2026-10-09T13:25:14.000Z"})
+        ev_bill = (handed[before_bill:] or [{}])[0]
+        _check("Bill's email: Jev reads only 'Please send me info on who you are?' (signature, "
+               "disclaimer and quote cut) -> question, positive, a task",
+               (r_bill.get("reply_class") or {}).get("type") == "question"
+               and ev_bill.get("reply_text") == "Please send me info on who you are?"
+               and ev_bill.get("is_positive") is True and ev_bill.get("is_question") is True
+               and "NOTE TO RECIPIENT" in (ev_bill.get("reply_raw") or "")
+               and r_bill["_tasks"] == 1
+               and "W.L. Sisson" not in json.dumps(h_fake.requests[-1:]), failures)
         r_q2 = h_run("h-q2", "How does the setup work exactly?",
                      {"type": "other_human", "confidence": 0.4,
                       "probabilities": {"question": 0.55, "other_human": 0.4}})

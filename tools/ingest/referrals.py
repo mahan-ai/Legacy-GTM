@@ -89,6 +89,28 @@ def name_from_address(email: str | None) -> str:
     return " ".join(p.capitalize() for p in parts) if len(parts) >= 2 else ""
 
 
+# Luka, 2026-10-09: only pursue a referral when the person left within the
+# last 90 days. Shinel Fairchild's auto-reply ("As of Monday, September 21,
+# 2020, I am no longer with Blanton Turner ... contact Debbie Reed") made a
+# prod card for someone nobody can find now.
+STALE_LEFT_DAYS = 90
+
+
+def stale_left(left_date, reply_date) -> bool:
+    """True when the reply says X left more than `STALE_LEFT_DAYS` days
+    before the reply. No date, or one that does not parse: False (today's
+    behaviour)."""
+    from datetime import date as _date, datetime as _datetime
+    try:
+        left = _date.fromisoformat(str(left_date or "").strip()[:10])
+    except ValueError:
+        return False
+    when = reply_date.date() if isinstance(reply_date, _datetime) else reply_date
+    if not isinstance(when, _date):
+        return False
+    return (when - left).days > STALE_LEFT_DAYS
+
+
 def qualify(ref: dict, *, original_email: str) -> str | None:
     """None when this referral is acted on, else the reason it is skipped.
     (Smartlead membership and the one-card dedupe need network/state and
@@ -156,8 +178,9 @@ EXTRACT_SCHEMA = {
             "required": ["name", "email", "scope", "kind"]}},
         "original_left": {"type": "boolean"},
         "return_date": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+        "left_date": {"anyOf": [{"type": "string"}, {"type": "null"}]},
     },
-    "required": ["referrals", "original_left", "return_date"],
+    "required": ["referrals", "original_left", "return_date", "left_date"],
 }
 
 EXTRACT_INSTRUCTIONS = """Read one email reply to a cold email and list every person or mailbox it points us to instead of the sender.
@@ -168,7 +191,7 @@ kind, exactly one per entry:
 - generic_inbox: a shared or role mailbox, not a person (info@, processing@, office@, leasing@).
 - human_referral: the sender (a person, not an auto-reply) points us to a colleague ("talk to my colleague Sam, she runs leasing").
 
-For each: name (as written, else null), email (exactly as written, else null), scope (what they handle, e.g. "leasing items", else null). original_left: true when the reply says the sender left the company or the mailbox is no longer monitored. return_date: YYYY-MM-DD when an out-of-office names one, else null. Never invent a name or an address. Return only the JSON object."""
+For each: name (as written, else null), email (exactly as written, else null), scope (what they handle, e.g. "leasing items", else null). original_left: true when the reply says the sender left the company or the mailbox is no longer monitored. return_date: YYYY-MM-DD when an out-of-office names one, else null. left_date: YYYY-MM-DD, the date the reply says the sender left or stopped (e.g. "As of Monday, September 21, 2020, I am no longer with ..." -> 2020-09-21), only when the reply states it; never guess, else null. Never invent a name or an address. Return only the JSON object."""
 
 REWRITE_SCHEMA = {
     "type": "object", "additionalProperties": False,
