@@ -28,7 +28,8 @@ SOURCE_SHAPES = ('hook_snapshot', 'person_list', 'id_list')
 # lowercase 'sales', so both spellings are accepted and stored as 'Sales'.
 # Attio's 'Direct Sale' alone still stops: it does not say the person is a
 # LinkedIn pick, and an email sales pick gets an opener (openers.py), never a
-# hook.
+# hook. So a 'Sales' row passes only when its own `channel` says LinkedIn;
+# an email or channel-less sales row stops here whatever list it came in.
 SALES_LANE = 'Sales'
 _LANE_ALIASES = {'sales': SALES_LANE}
 _ALLOWED_LANES = ('', 'Not assigned', 'Podcast', 'Mentorship', SALES_LANE)
@@ -108,6 +109,7 @@ def parse_source(raw, shape: str | None = None) -> list[Person]:
                 lane=(d.get('lane') or '').strip(),
                 hook_status=(d.get('hook_status') or '').strip(),
                 target_level=(d.get('target_level') or '').strip(),
+                channel=(d.get('channel') or '').strip(),
             ))
         return out
 
@@ -205,7 +207,8 @@ def intake(people: list[Person], stage: Stage, state: dict) -> list[Person]:
     1. key already seen this call     -> intake:duplicate
     2. no usable name                 -> intake:no_name
     3. hook_status == 'approved'      -> intake:hook_approved
-    4. lane not in the allowed set    -> intake:other_lane (detail = lane)
+    4. lane not in the allowed set,
+       or Sales not on LinkedIn       -> intake:other_lane (detail = lane)
     5. target_level set, not L3/L4    -> intake:not_target_level (detail = level)
     6. no company AND no domain       -> intake:no_company
 
@@ -246,6 +249,10 @@ def intake(people: list[Person], stage: Stage, state: dict) -> list[Person]:
         p.lane = _LANE_ALIASES.get(p.lane, p.lane)
         if p.lane not in _ALLOWED_LANES:
             stage.stop(p, 'intake:other_lane', detail=p.lane)
+            continue
+        if p.lane == SALES_LANE and p.channel.lower() != 'linkedin':
+            stage.stop(p, 'intake:other_lane',
+                       detail=f'Sales on {p.channel or "no channel"}: hooks are LinkedIn only')
             continue
 
         if p.target_level and p.target_level not in _ALLOWED_LEVELS:

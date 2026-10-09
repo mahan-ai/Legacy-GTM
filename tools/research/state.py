@@ -53,6 +53,7 @@ class Person:
     lane: str = ''          # raw Attio outreach_track title, '' when unset
     hook_status: str = ''   # '' | none | draft | approved | rejected
     target_level: str = ''  # '' | L1..L4
+    channel: str = ''       # the planner pick's channel ('LinkedIn' | 'Email'), '' when unknown
 
     @property
     def ledger_id(self) -> str:

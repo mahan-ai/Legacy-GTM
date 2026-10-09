@@ -1114,13 +1114,27 @@ def test_sales_lane_intake_and_tier() -> None:
 
     # Title case passes too; Attio's own 'Direct Sale' still stops (INT-4).
     stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
-    passed = intake([_mk_person('sal-3', lane='Sales')], stage, _fresh_state())
+    passed = intake([_mk_person('sal-3', lane='Sales', channel='LinkedIn')], stage, _fresh_state())
     check('SAL-3 "Sales" passes intake', len(passed), 1)
 
     # No lane in the source: Attio's outreach_track still fills it.
     blank = parse_source([dict(planner_entry, lane='')])
     check('SAL-4 a blank source lane is filled from Attio',
           enrich_from_attio(blank, _LaneAttio())[0].lane, 'Podcast')
+
+    # An email sales pick gets an opener, never a hook: a 'sales' row whose
+    # channel is Email, or not given at all, stops at intake whatever list
+    # it arrived in.
+    off = parse_source([dict(planner_entry, record_id='rec-email', channel='Email'),
+                        dict(planner_entry, record_id='rec-nochan', channel='')])
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state5 = _fresh_state()
+    passed = intake(off, stage, state5)
+    check('SAL-5 email and channel-less sales rows never pass', passed, [])
+    check('SAL-5 both stop at intake:other_lane',
+          [s.reason for s in stage._stopped], ['intake:other_lane', 'intake:other_lane'])
+    check('SAL-5 nothing written to state', state5['people'], {})
+    stage.balance()
 
 
 TESTS = (
@@ -1146,7 +1160,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all research spine tests passed "
-          "(INT-1..10, SAL-1..4, EXA-1..3, DIS-1..16, VOC-1..3, REP-1..2, answer-key, CLI-1..4)")
+          "(INT-1..10, SAL-1..5, EXA-1..3, DIS-1..16, VOC-1..3, REP-1..2, answer-key, CLI-1..4)")
     return 0
 
 
