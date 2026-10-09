@@ -25,7 +25,7 @@ const PRESENCE = `tools/finder/runs/${T}-${B}-presence-presence-facts.json`
 // Every plan writes the shared <date>-plan/-routing/-research.json, so
 // parallel batches take a lock around each plan (and the final plan's copy).
 const PLANLOCK = args.planlock
-const PLAN_CMD = (label, facts) => `${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --label ${label}${facts ? ` --facts ${facts}` : ''}`
+const PLAN_CMD = (label, facts) => `${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --today ${T} --label ${label}${facts ? ` --facts ${facts}` : ''}`
 const LOCK_NOTE = `Every tools.planner plan command is prefixed with ${PLANLOCK} (a lock: other batches plan in parallel and share the plan files). Run plan commands EXACTLY as given, prefix included; it may wait a few minutes for the lock, which is normal.`
 const SKIP_FIND = !!args.skip_find
 const LINKEDIN = args.linkedin !== false
@@ -48,13 +48,17 @@ const S_FINAL = { type: 'object', required: ['report_markdown', 'review_rows_wri
 // ---------------------------------------------------------------- Find
 phase('Find')
 const RESUME = args.resume_from === 'contact'
-const FIND_STEPS = `1. Finder, one run per account, 6 at a time: write a tiny shell script in your scratchpad that runs ONE domain, then run it with xargs -P 6 -n 1 in the FOREGROUND and wait for all of them. Per domain: ${ENV} && python3 -u -m tools.finder find --account <domain> --label ${B}-find-<slug> --cap-usd 0.20   (<slug> = the domain lowercased, each run of non [a-z0-9] -> '-'). Domains (${(args.domains || []).length}): ${(args.domains || []).join(' ')}
+// Bug 28 (2026-10-09): the completion sweep lived only in daily-loop.js,
+// which no longer runs; it closes finished sequences before the plan reads them.
+const SWEEP = `1. Completion sweep: ${ENV} && python3 -m tools.ingest.sweep_completed --apply   (closes finished sequences and starts their accounts' cooldown; put its ledger counts in notes).
+`
+const FIND_STEPS = `2. Finder, one run per account, 6 at a time: write a tiny shell script in your scratchpad that runs ONE domain, then run it with xargs -P 6 -n 1 in the FOREGROUND and wait for all of them. Per domain: ${ENV} && python3 -u -m tools.finder find --account <domain> --label ${B}-find-<slug> --cap-usd 0.50   (<slug> = the domain lowercased, each run of non [a-z0-9] -> '-'). Domains (${(args.domains || []).length}): ${(args.domains || []).join(' ')}
    Each run writes tools/finder/runs/<UTC date>-<label>.json whose report.people_csv / report.accounts_csv name its CSVs, and report.site_email_facts names its team-page email facts file when one was written. Concatenate (python csv, header once) every people CSV into tools/finder/runs/${T}-${B}-people.csv and every accounts CSV into tools/finder/runs/${T}-${B}-accounts.csv. If any run wrote a site_email_facts file, merge them (python json: the first file's top-level keys, "facts" concatenated) into tools/finder/runs/${T}-${B}-site-email-facts.json (the bank reads it beside the people CSV by the same stem). find_spend_usd = sum of every report's cost.total_usd. Do not continue until all ${(args.domains || []).length} reports exist.
-2. Bank: ${ENV} && python3 -u -m tools.ingest.run run tools/finder/runs/${T}-${B}-people.csv --source finder --accounts-file tools/finder/runs/${T}-${B}-accounts.csv --label ${B}-bank --apply   (banked = rows passing its write stage; put its site_emails written/skipped counts in notes).
+3. Bank: ${ENV} && python3 -u -m tools.ingest.run run tools/finder/runs/${T}-${B}-people.csv --source finder --accounts-file tools/finder/runs/${T}-${B}-accounts.csv --label ${B}-bank --apply   (banked = rows passing its write stage; put its site_emails written/skipped counts in notes).
 `
 const find = RESUME ? args.find : await agent(`You run the ${SKIP_FIND ? 'plan and listing-prep steps of a RECOVER re-plan (no finder, no bank: these accounts were searched before and must NOT be searched again)' : 'find, bank and listing-prep steps'} of batch ${B}. ${GUARD} ${LOCK_NOTE}
-${SKIP_FIND ? '' : FIND_STEPS}${SKIP_FIND ? '1' : '3'}. Plan: ${PLAN_CMD(`${B}-p2`)}   picks = the total of the "picks by channel" line it prints (never read ${PLAN}: other batches overwrite it).
-${SKIP_FIND ? '2' : '4'}. Listings prep: ${ENV} && python3 -m tools.research listings prepare --accounts tools/planner/runs/${D}-${B}-p2-facts-needed.json --label ${B}-listings   It prints "run <run id>" and prompt paths; return them as ABSOLUTE paths (prefix ${R}/ when relative). No prompt = empty list.${SKIP_FIND ? ' Return find_spend_usd 0, searched = the number of accounts in the cohort file, people_found 0, banked 0.' : ''}`,
+${SWEEP}${SKIP_FIND ? '' : FIND_STEPS}${SKIP_FIND ? '2' : '4'}. Plan: ${PLAN_CMD(`${B}-p2`)}   picks = the total of the "picks by channel" line it prints (never read ${PLAN}: other batches overwrite it).
+${SKIP_FIND ? '3' : '5'}. Listings prep: ${ENV} && python3 -m tools.research listings prepare --accounts tools/planner/runs/${D}-${B}-p2-facts-needed.json --label ${B}-listings   It prints "run <run id>" and prompt paths; return them as ABSOLUTE paths (prefix ${R}/ when relative). No prompt = empty list.${SKIP_FIND ? ' Return find_spend_usd 0, searched = the number of accounts in the cohort file, people_found 0, banked 0.' : ''}`,
   { label: SKIP_FIND ? 'plan+listings-prep' : 'find+bank+plan', phase: 'Find', schema: S_FIND, model: 'sonnet', effort: 'medium' })
 if (!find || !(find.banked >= 0) || find.searched < 1) return { stop: 'find step failed or incomplete', find }
 if (SKIP_FIND && !(find.picks > 0)) return { stop: 'recover re-plan has no picks', find }
@@ -80,14 +84,15 @@ let facts = ing1 && ing1.facts_path ? [ing1.facts_path] : []
 
 // ---------------------------------------------------------------- Contact
 phase('Contact')
-const contactPrompt = (factsFiles, skipContact) => {
+const contactPrompt = (factsFiles, skipContact, spent = 0) => {
   const F = factsFiles.concat(presenceOk ? [PRESENCE] : []).map(f => ` --facts ${f}`).join('')
   const fl = `${B}-final${skipContact ? '2' : ''}`
   return `You run ${skipContact ? 'the final re-plan' : 'the contact rounds and the final plan'} of batch ${B}. ${GUARD} ${LOCK_NOTE}
-${skipContact ? '' : `1. Plan with facts: ${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --label ${B}-f1${F}
-2. Contact rounds (emails for picks only), at most 3. Round k reads the latest plan's contact file tools/planner/runs/${D}-<that plan's label>-contact.json, keeping only picks no earlier round tried (round 2+: first write tools/planner/runs/${D}-${B}-c<k>-input.json with only untried record_ids). Run: ${ENV} && python3 -u -m tools.finder contact --picks <input> --label ${B}-c<k> --cap-usd <cap> --apply   with cap = 0.10 x the number of picks in that round's input, rounded up to the cent (the waterfall is now 5 vendors: Findymail, Prospeo, Anymailfinder, Icypeas, Enrow; a smaller cap stops people finder:budget_exceeded untried), and never more than $2.00 summed over all rounds of this batch. A contact round on many picks can take 15+ minutes (Icypeas and Enrow poll): wait for it. After each round re-plan: ${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --label ${B}-r<k>${F}. Stop when no untried pick needs contact, or after round 3. contact_spend_usd = sum of the contact reports' cost.total_usd; emails_found / emails_failed from outcome_counts; budget_exceeded = people stopped finder:budget_exceeded or contact:budget_exceeded (report it, even when 0). In notes, give the finds per vendor (the contact reports' cost.by_kind / the finds logs).
-`}${skipContact ? '1' : '3'}. Final plan, planned and frozen inside ONE lock so no other batch overwrites the shared files in between (run exactly this one command): ${ENV} && ${PLANLOCK} sh -c "python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --label ${fl}${F} && cp ${PLAN} ${FINAL.plan} && cp ${ROUTING} ${FINAL.routing} && cp ${RESEARCH} ${FINAL.research}"   Then check ${FINAL.plan}'s cohort_path is ${COHORT} (if not, the freeze raced: run the same command again). final_picks = picks in ${FINAL.plan}; with_email = those with an email.
-${skipContact ? '2' : '4'}. Coverage: accounts in tools/planner/runs/${D}-${B}-final${skipContact ? '2' : ''}-facts-needed.json with no listing_category in ${factsFiles.join(' or ') || '(no facts file)'} are uncovered (a re-plan moved a chain head). Write them, same shape, to tools/planner/runs/${D}-${B}-uncovered-facts-needed.json; uncovered_accounts = their count, uncovered_path = that path. Do NOT prepare openers or hooks here.${skipContact ? ' contact fields: return 0 / the earlier values are not needed (use 0).' : ''}`
+${skipContact ? '' : `1. Plan with facts: ${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --today ${T} --label ${B}-f1${F}
+2. Contact rounds (emails for picks only). Round k reads the latest plan's contact file tools/planner/runs/${D}-<that plan's label>-contact.json, keeping only picks no earlier round tried (round 2+: first write tools/planner/runs/${D}-${B}-c<k>-input.json with only untried record_ids). Run: ${ENV} && python3 -u -m tools.finder contact --picks <input> --label ${B}-c<k> --cap-usd <cap> --apply   with cap = 0.10 x the number of picks in that round's input, rounded up to the cent (the waterfall is now 5 vendors: Findymail, Prospeo, Anymailfinder, Icypeas, Enrow; a smaller cap stops people finder:budget_exceeded untried), and never more than $2.00 summed over all rounds of this batch. A contact round on many picks can take 15+ minutes (Icypeas and Enrow poll): wait for it. After each round re-plan: ${ENV} && ${PLANLOCK} python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --today ${T} --label ${B}-r<k>${F}. Repeat rounds until the latest plan's contact file has no untried pick; hard stop after round 6. contact_spend_usd = sum of the contact reports' cost.total_usd; emails_found / emails_failed from outcome_counts; budget_exceeded = people stopped finder:budget_exceeded or contact:budget_exceeded (report it, even when 0). In notes, give the finds per vendor (the contact reports' cost.by_kind / the finds logs).
+`}${skipContact ? '1' : '3'}. Final plan, planned and frozen inside ONE lock so no other batch overwrites the shared files in between (run exactly this one command): ${ENV} && ${PLANLOCK} sh -c "python3 -m tools.planner plan --cohort ${COHORT} --date ${D} --today ${T} --label ${fl}${F} && cp ${PLAN} ${FINAL.plan} && cp ${ROUTING} ${FINAL.routing} && cp ${RESEARCH} ${FINAL.research}"   Then check ${FINAL.plan}'s cohort_path is ${COHORT} (if not, the freeze raced: run the same command again). final_picks = picks in ${FINAL.plan}; with_email = those with an email.
+${skipContact ? '2' : '4'}. Last contact round on the frozen plan, with NO re-plan after it (the final plan refills failed slots with colleagues nobody looked up yet): take the picks in tools/planner/runs/${D}-${fl}-contact.json that no earlier round tried (a pick was tried when its record_id is in tools/planner/runs/${D}-${B}-f1-contact.json or in any tools/planner/runs/${D}-${B}-c*-input.json). None: skip this step. Else write them to tools/planner/runs/${D}-${B}-c<k>-input.json (k = one more than the highest round number in tools/finder/runs/*-${B}-c*-contact.json) and run: ${ENV} && python3 -u -m tools.finder contact --picks <that input> --label ${B}-c<k> --cap-usd <cap> --apply   with cap = 0.10 x its picks, rounded up to the cent, and never more than what is left of the $2.00 batch total${skipContact ? ` (the earlier rounds spent $${spent})` : ''}; nothing left = skip it and say so in notes. Never re-plan or re-freeze after it: the contact step queues what it finds and dispatch reads the email from Attio.${skipContact ? '' : ' Count it in rounds and in the spend / finds fields above.'}
+${skipContact ? '3' : '5'}. Coverage: accounts in tools/planner/runs/${D}-${B}-final${skipContact ? '2' : ''}-facts-needed.json with no listing_category in ${factsFiles.join(' or ') || '(no facts file)'} are uncovered (a re-plan moved a chain head). Write them, same shape, to tools/planner/runs/${D}-${B}-uncovered-facts-needed.json; uncovered_accounts = their count, uncovered_path = that path. Do NOT prepare openers or hooks here.${skipContact ? ' contact fields (rounds, contact_spend_usd, emails_found, emails_failed, budget_exceeded): step 2\'s round only, all 0 when it did not run.' : ''}`
 }
 let ct = await agent(contactPrompt(facts, false), { label: 'contact+final', phase: 'Contact', schema: S_CONTACT, model: 'sonnet', effort: 'medium' })
 if (!ct || !(ct.final_picks > 0)) {
@@ -95,7 +100,7 @@ if (!ct || !(ct.final_picks > 0)) {
   ct = await agent(contactPrompt(facts, false) + `\nA previous attempt stopped early. Check what already exists (contact reports tools/finder/runs/*-${B}-c*-contact.json, plans tools/planner/runs/*-${B}-*.json, ${FINAL.plan}) and continue from the first unfinished step; never re-run a contact round whose report exists. A round whose finds log exists but whose report does not was killed: re-run it under the next free label (${B}-c<k>b).`, { label: 'contact+final-continue', phase: 'Contact', schema: S_CONTACT, model: 'sonnet', effort: 'medium' })
   if (!ct || !(ct.final_picks > 0)) return { stop: 'contact step incomplete twice', ct }
 }
-const contactSpend = ct.contact_spend_usd, emailsFound = ct.emails_found, budgetExceeded = ct.budget_exceeded
+let contactSpend = ct.contact_spend_usd, emailsFound = ct.emails_found, budgetExceeded = ct.budget_exceeded
 if (ct.uncovered_accounts > 0) {
   log(`${ct.uncovered_accounts} accounts moved into sales; researching their listings`)
   const prep2 = await agent(`${GUARD} Run: ${ENV} && python3 -m tools.research listings prepare --accounts ${ct.uncovered_path} --label ${B}-listings2   notes = ONLY a JSON object {"run_id": "<run id>", "prompts": ["<absolute prompt path>", ...]} and nothing else.`, { label: 'listings2-prep', phase: 'Listings', schema: S_STAGE, model: 'sonnet', effort: 'low' })
@@ -107,8 +112,11 @@ if (ct.uncovered_accounts > 0) {
     await runListings(x.prompts, 'r2')
     const ing2 = await agent(`${GUARD} Run: ${ENV} && python3 -m tools.research listings ingest tools/research/runs/${x.run_id}/responses/listings-*.json --run ${x.run_id}   facts_path = the "facts <path>" it prints (relative to ${R}).`, { label: 'listings2-ingest', phase: 'Listings', schema: S_LING, model: 'sonnet', effort: 'low' })
     if (ing2 && ing2.facts_path) facts = facts.concat([ing2.facts_path])
-    const ct2 = await agent(contactPrompt(facts, true), { label: 'final-replan', phase: 'Contact', schema: S_CONTACT, model: 'sonnet', effort: 'low' })
-    if (ct2) ct = { ...ct2, contact_spend_usd: contactSpend, emails_found: emailsFound, budget_exceeded: budgetExceeded }
+    const ct2 = await agent(contactPrompt(facts, true, contactSpend), { label: 'final-replan', phase: 'Contact', schema: S_CONTACT, model: 'sonnet', effort: 'low' })
+    if (ct2) {
+      contactSpend += ct2.contact_spend_usd || 0; emailsFound += ct2.emails_found || 0; budgetExceeded += ct2.budget_exceeded || 0
+      ct = { ...ct2, rounds: (ct.rounds || 0) + (ct2.rounds || 0), contact_spend_usd: contactSpend, emails_found: emailsFound, emails_failed: (ct.emails_failed || 0) + (ct2.emails_failed || 0), budget_exceeded: budgetExceeded }
+    }
   } else log('listings2: no prompts or unreadable prep result; those picks stay as planned')
 }
 log(`contact: ${ct.rounds} rounds, ${emailsFound} emails found, $${contactSpend}, budget_exceeded ${budgetExceeded}; final ${ct.final_picks} picks (${ct.with_email} with email)`)
@@ -131,6 +139,7 @@ const openers = async () => {
 ${prep.opener_prompts.join('\n')}
 Return written=true only when every response file exists and parses; put every flag in notes.`, { label: 'openers', phase: 'Write', schema: S_WRITTEN })
 }
+let hkWrite = null // bug 2: the hooks writer's own notes carry flags (gone, retired, identity) the judge may not repeat
 const hooks = async () => {
   if (!prep.identify_prompts.length) return null
   const RUN = prep.hooks_run_id
@@ -138,7 +147,7 @@ const hooks = async () => {
 ${prep.identify_prompts.join('\n')}
 Return written=true only when every response file exists and parses.`, { label: 'hooks-identify', phase: 'Write', schema: S_WRITTEN, model: 'sonnet', effort: 'medium' })
   if (!idw || !idw.written) return { ok: false, notes: 'identify worker failed' }
-  const wr = await agent(`You run and write the hook stage of research run ${RUN}. ${GUARD}
+  const wr = hkWrite = await agent(`You run and write the hook stage of research run ${RUN}. ${GUARD}
 1. ${ENV} && python3 -m tools.research ingest identify tools/research/runs/${RUN}/responses/identify-*.json --run ${RUN}
 2. ${ENV} && python3 -m tools.research prepare write --run ${RUN}   (write-NN.md prompts; none = nobody tiered: return ok=true, judge_prompts empty)
 3. Read ~/.claude/skills/outreach-hooks/SKILL.md and ~/.claude/skills/human-copy/SKILL.md in full, then each write prompt, and write each response JSON to the exact path it names. ${HOOK_RULES}
@@ -165,5 +174,5 @@ const fin = await agent(`You finish batch ${B} into Luka's Attio review. ${GUARD
    c. Bold line "Plan: N people across M accounts", then a table Campaign | Target % | Allotted | Final | Final % of level in this order: C-suite sales, C-suite podcast, C-suite mentorship, C-suite content, L3 sales slow-listing, L3 podcast, L2 sales slow-listing, L2 content, L1 sales intro, L1 content; then one line per gap saying why.
    d. Funnel line: people in the bank for these accounts -> no_persona -> level_taken (benched for later loops) -> no_row_fits -> other -> picks -> with email (from the final plan's run report fill stage).
    e. Spend: finder $${find.find_spend_usd}, email lookups $${contactSpend} (budget_exceeded ${budgetExceeded}), hooks Exa from the hooks run reports; spend_usd = the total.
-   f. Flags to check before approving: from these notes — openers: ${op ? JSON.stringify(op.notes).slice(0, 1500) : 'none'} — hooks: ${hk ? JSON.stringify(hk.notes).slice(0, 1500) : 'none'}.`, { label: 'stamp+render+report', phase: 'Review', schema: S_FINAL, model: 'sonnet', effort: 'medium' })
+   f. Flags to check before approving: from these notes — openers: ${op ? JSON.stringify(op.notes) : 'none'} — hooks: ${hk ? JSON.stringify(hk.notes) : 'none'}${hkWrite && hkWrite !== hk ? ` — hooks writer: ${JSON.stringify(hkWrite.notes)}` : ''}.`, { label: 'stamp+render+report', phase: 'Review', schema: S_FINAL, model: 'sonnet', effort: 'medium' })
 return { find, contact: ct, prep, openers: op, hooks: hk, final: fin }
