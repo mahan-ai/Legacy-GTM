@@ -56,10 +56,16 @@ The asks:
   would you rather I leave it alone?"
 
 By what they said:
-- Not right now, busy season, maybe later: (b), using their word: "If it's
-  the timing, would it be a bad idea to run it on nights and weekends only?
-  Your team's day stays the same and you'd see every conversation." Then
-  "If it's something else, no worries, I'll leave it here."
+- Not right now, busy season, maybe later (Luka, 2026-10-09: take the
+  timing at its word, don't shrink the offer, be frank and direct, entice a
+  reply): own the ask openly, then ask what the next six months look like
+  for them and whether early next year (Q1) is a better time, then one
+  curious question about their results. E.g. "I'd be a lousy salesman if I
+  didn't ask though: what does the next six months look like on your end?
+  Would Q1 be a better time to look at this? And honestly, are you happy
+  with how many of your inquiries turn into booked tours?" Then "No worries
+  either way." No offer, no trial, no video here. These questions replace
+  the one-ask rule for a timing no.
 - No reason ("not interested", "no thanks"): (a).
 - We're good, we don't miss calls, our team answers everything: one
   coverage question, e.g. "When a renter calls on a Sunday night, does
