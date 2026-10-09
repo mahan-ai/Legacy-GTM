@@ -1188,15 +1188,20 @@ TIMES_STALE = "Times went stale, redraft"
 
 def stale_times(draft: dict, now: datetime) -> str:
     """Why the times a draft puts in front of them have gone stale ('' =
-    fresh): a Book it time, or the first range it offers, starting before
-    now + `STALE_TIMES_HOURS`. Send re-renders the code-built block
-    (`Agent._fresh_times`) or refuses; the morning digest flags it."""
+    fresh): the first range it offers starting before now +
+    `STALE_TIMES_HOURS`, or a Book it time already past. Send re-renders the
+    code-built block (`Agent._fresh_times`) or refuses; the morning digest
+    flags it."""
     cutoff = now + timedelta(hours=STALE_TIMES_HOURS)
     book = draft.get("book") or {}
     if book:
+        # Book it (review 2026-10-09, "when i send send, it sends instantly"):
+        # "can we do 11 today?" at 8:30 must book. Only a time already past is
+        # refused; Cal.com's own minimum notice decides anything sooner, and
+        # its refusal is a warning in the thread with nothing sent.
         start = _parse_time(book.get("start"))
-        return (f"{book.get('label') or 'the booked time'} is under {STALE_TIMES_HOURS} h away or past"
-                if start and start < cutoff else "")
+        return (f"{book.get('label') or 'the booked time'} has already passed"
+                if start and start <= now else "")
     first = cal_mod.first_offered_start(draft.get("offered"))
     if first and first < cutoff:
         return f"the first time offered, {cal_mod.when_label(first)}, is under {STALE_TIMES_HOURS} h away or past"
@@ -1275,7 +1280,13 @@ def their_quote_source(ev: dict, state: dict) -> dict:
     address = str(given.get("email") or ev.get("lead_email") or state.get("lead_email") or "").strip()
     name = str(given.get("name") or ev.get("lead_name") or state.get("lead_name") or "").strip()
     raw = str(ev.get("reply_raw") or ev.get("reply_text") or "")
-    body = raw if re.search(r"<(p|div|br|span|table|html|body)\b", raw, re.I) else text_to_html(raw)
+    if re.search(r"<(p|div|br|span|table|html|body)\b", raw, re.I):
+        body = raw   # HTML keeps its own nested quote markup
+    else:
+        # Plain text is the WHOLE message, our earlier email included (review
+        # 2026-10-09): only their message is quoted, its own quoted history
+        # cut, so our email never sits flattened at the level of their words.
+        body = text_to_html(html_to_text(raw))
     return {"time": ev.get("reply_time"), "email_body": body, "from": address,
             "from_name": "" if "@" in name else name}
 
@@ -4647,7 +4658,12 @@ class Agent:
             return None
         label = booking_label(start, tz)
         zone_note = ", no time zone given, read as ET" if b["kind"] == "new_time_no_tz" else ""
-        text = compose(f"{strip_signoff(out['reply_text'])}\n"
+        # The model's lines answer a yes or a question (the Yardi answer).
+        # Any other read wrote for a reply that books nothing ("I'll reach
+        # back out on the 19th."), which would sit above "Booked…" (review
+        # 2026-10-09): Luka can only tap Book it, so those get "Thanks Dana."
+        lines = strip_signoff(out["reply_text"]) if out["intent"] in ("yes", "question") else ""
+        text = compose(f"{lines or thanks_line(name) + '.'}\n"
                        f"Booked, the invite is on its way for {label}.")
         book = {"start": _iso(start), "tz": tz, "label": label, "cal": avail["cal"]}
         reasons = [hold, f"they named {label}: tap Book it"]
@@ -4664,10 +4680,12 @@ class Agent:
                              base={**base, "held": hold}, first=first, name=name, book=book)
 
     def _other_times_draft(self, ev, state, ctx, out, avail, base, first, name, *, day: date,
-                           ranges: list, why: str, opening: str = "") -> dict:
+                           ranges: list, why: str, opening: str = "",
+                           exclude: datetime | None = None) -> dict:
         """A time or day we can't match (2026-10-09): never an auto-sent
         "That time just got taken". A DRAFT for Luka with that day's open
-        ranges, or the next days' block when the day has none."""
+        ranges, or the next days' block when the day has none. `exclude`: a
+        time Cal.com refused, left out of the fallback block too."""
         lead_tz = ctx.get("lead_tz") or cal_mod.TZ
         spans = cal_mod.day_spans(ranges, day, after=self.now() + timedelta(hours=1), lead_tz=lead_tz)
         spans = spans[:cal_mod.MAX_RANGES_PER_DAY]
@@ -4679,6 +4697,9 @@ class Agent:
             offered = cal_mod.offered_record([{"date": day.isoformat(), "ranges": spans}], avail["cal"],
                                              link, lane=ctx["lane"], at=self.now(), lead_tz=lead_tz)
         else:
+            if exclude is not None:
+                # The block was read before Cal.com refused: read it again without that time.
+                avail = self.availability(ctx["lane"], state.get("lead_email"), lead_tz=lead_tz, exclude=exclude)
             text = compose(f"Sorry, I'm not free on {day.strftime('%a %b')} {day.day}.", avail["block"])
             offered = avail["offered"]
         return self._deliver(ev, state, ctx, text=text, intent=out["intent"],
@@ -4736,9 +4757,17 @@ class Agent:
             # 2026-10-09: only a 409 or Cal.com's "already has booking" is
             # "taken"; any other refusal (out of bounds, pending, a bad field)
             # is a draft and a warning, never an auto-sent "just got taken".
-            return self._booking_problem(ev, state, ctx, out, avail, base, first, name,
-                                         f"Cal.com didn't accept {label} (http {status}, "
-                                         f"{data.get('error') or data.get('status') or 'no status'})")
+            # Review 2026-10-09: never the model's "Monday works great" over
+            # a block that offers the refused time again: "Sorry, <time>
+            # doesn't work for me." + that day's other times, refused slot cut.
+            why = (f"Cal.com didn't accept {label} (http {status}, "
+                   f"{data.get('error') or data.get('status') or 'no status'})")
+            note = f"⚠️ {events_mod._mrkdwn(why)}. Nothing booked."
+            self._post_in_thread(state, note, [_section(note)])
+            return self._other_times_draft(ev, state, ctx, out, avail, base, first, name,
+                                           day=cal_mod.to_local(start).date(),
+                                           ranges=cal_mod.without(ranges, start), why=why,
+                                           opening=f"Sorry, {label} doesn't work for me.", exclude=start)
         if not accepted:
             note = (f"\u26A0\uFE0F Cal.com didn't accept {label} (http {status}, "
                     f"{data.get('error') or data.get('status') or 'no status'}): offering fresh times")
@@ -9732,6 +9761,18 @@ def selftest() -> list[str]:
                      "from": "sam@x.com", "from_name": ""}
            and 'EDT &lt;<a href="mailto:sam@x.com">sam@x.com</a>&gt; wrote:' in our_quote(plain, default_name="")
            and "Luka Eric" not in our_quote(plain, default_name=""), failures)
+    # Review 2026-10-09: InboxKit's plain text is the WHOLE Gmail-style message, our earlier email under
+    # their signature; quoted as is, it sat flat under a second "On ... Luka Eric ... wrote:".
+    whole = ("Yes, Thursday works.\n\nSam Lee\nLeasing Director\n\n"
+             "On Wed, Oct 7, 2026 at 10:02 AM Luka Eric <l.eric@naironscale.com> wrote:\n\n"
+             "> Sam, would a short call work?\n>\n> Best,\n> Luka\n")
+    gq = their_quote_source({"reply_raw": whole, "reply_time": "2026-10-08T15:00:00Z",
+                             "reply_from": {"email": "sam@x.com", "name": "Sam Lee"}}, {})
+    _check("their_quote_source on a whole Gmail-style plain-text reply: their words and signature only, our "
+           "earlier email and its 'On ... Luka Eric ... wrote:' line cut",
+           gq["email_body"] == "<p>Yes, Thursday works.</p><p>Sam Lee<br>Leasing Director</p>"
+           and our_quote(gq, default_name="").count(" wrote:") == 1
+           and "Luka" not in our_quote(gq, default_name="") and "short call" not in gq["email_body"], failures)
 
     print("Smartlead categories (Luka, 2026-10-08)")
     jev_ = lambda t, c=0.9: {"type": t, "confidence": c}
@@ -10976,6 +11017,12 @@ def _booking_sends_selftest(make, event, history, yes_out: dict, question_out: d
                                  "Monday 9am works.")
         aA4, fA4, sA4, rA4 = run(book("offered_range_time", "2026-10-12T09:00", text="Great, 9am it is."),
                                  "Monday 9am works.")
+        # (a) review 2026-10-09: a "later" read naming a time: the Book it draft never carries its
+        # "I'll reach back out on the 19th." above "Booked..."
+        aA5, fA5, sA5, rA5 = run(book("new_time_with_tz", "2026-10-19T10:00", intent="later", auto_send_ok=False,
+                                      text="Totally get it, thanks Dana.\nI'll reach back out on the 19th."),
+                                 "Swamped this week. Try me Monday the 19th at 10am?")
+        draftA5 = draft_of(sA5, aA5, rA5)
         # (b) a colleague names the time: Book it books them, the lead a guest
         aB, fB, sB, rB = run(book("new_time_with_tz", "2026-10-12T09:00"),
                              "I run leasing here, Monday 9am ET works for me.",
@@ -11014,10 +11061,15 @@ def _booking_sends_selftest(make, event, history, yes_out: dict, question_out: d
         digestE = aE.digest_items()
         sendE = click(aE, rE)
         draftE = draft_of(sE, aE, rE)
-        # (d) a Book it time now under 2 h away: refused, nothing booked or sent
+        # (d) review 2026-10-09 ("when i send send, it sends instantly"): a Book it time 1.5 h away books
+        # and sends at once; Cal.com's own minimum notice decides, not ours
         aF, fF, sF, rF = run(book("new_time_no_tz", "2026-10-12T09:30", tz=None), "Monday 9:30 works.")
         aF.now = lambda: datetime(2026, 10, 12, 12, 0, tzinfo=timezone.utc)   # Mon 8am ET
         sendF = click(aF, rF)
+        # (d) ...a Book it time already past: refused, nothing booked or sent
+        aF2, fF2, sF2, rF2 = run(book("new_time_no_tz", "2026-10-12T09:30", tz=None), "Monday 9:30 works.")
+        aF2.now = lambda: datetime(2026, 10, 12, 13, 45, tzinfo=timezone.utc)   # Mon 9:45am ET
+        sendF2 = click(aF2, rF2)
         # (d) that day's ranges in a sentence (4pm after a 3pm close), stale: refused, not rewritten
         aG, fG, sG, rG = run(book("offered_range_time", "2026-10-12T16:00"), "Monday 4pm works.")
         aG.now = lambda: datetime(2026, 10, 12, 12, 0, tzinfo=timezone.utc)
@@ -11075,6 +11127,19 @@ def _booking_sends_selftest(make, event, history, yes_out: dict, question_out: d
            and "That time just got taken" not in draft_of(sC2, aC2, rC2).get("reply_text", "")
            and any("can't be booked" in g for g in rC2.get("gate", []))
            and any("Nothing booked" in t for t in thread_texts(fC2)), failures)
+    textC2 = draft_of(sC2, aC2, rC2).get("reply_text", "")
+    _check("(c) ...the draft never says the refused time works nor offers it again (review 2026-10-09): "
+           "'Sorry, <time> doesn't work for me.' + that day's other times, 9:00 cut",
+           textC2.startswith("Sorry, Mon Oct 12, 9am ET doesn't work for me.")
+           and "8:30-9am or 9:30-10am ET" in textC2 and "8:30-10am" not in textC2
+           and "Perfect." not in textC2, failures)
+    _check("(a) a 'later' read naming a time: the Book it draft opens 'Thanks Dana.', never the model's "
+           "'I'll reach back out' above 'Booked...'",
+           rA5.get("decision") == "draft" and fA5.bookings == [] and fA5.sends() == []
+           and BOOK_ACTION_ID in buttons(fA5)
+           and draftA5.get("reply_text", "").startswith("Thanks Dana.\n\nBooked, the invite is on its way for "
+                                                        "Mon Oct 19, 10am ET.")
+           and "reach back out" not in draftA5.get("reply_text", ""), failures)
     old_block_D = cal_mod.block_text([d["label"] for d in draftD_before["offered"]["days"]],
                                      draftD_before["offered"]["link"])
     _check("(d) Send a day later: the block re-rendered from fresh slots (Fri gone), the model's lines untouched",
@@ -11094,9 +11159,14 @@ def _booking_sends_selftest(make, event, history, yes_out: dict, question_out: d
     _check("(d) stale and Cal.com down: refused ('Times went stale, redraft'), nothing sent, still pending",
            sendE.get("action") == "stale_times" and fE.sends() == [] and draftE.get("status") == "pending"
            and any(TIMES_STALE in t for t in thread_texts(fE)), failures)
-    _check("(d) a Book it time under 2 h away: refused, nothing booked or sent",
-           sendF.get("action") == "stale_times" and fF.bookings == [] and fF.sends() == []
-           and draft_of(sF, aF, rF).get("status") == "pending", failures)
+    _check("(d) a Book it time 1.5 h away: booked and sent now, never refused as stale",
+           sendF.get("action") == "sent" and len(fF.bookings) == 1 and len(fF.sends()) == 1
+           and draft_of(sF, aF, rF).get("status") == "sent"
+           and not any(TIMES_STALE in t for t in thread_texts(fF)), failures)
+    _check("(d) a Book it time already past: refused, nothing booked or sent, still pending",
+           sendF2.get("action") == "stale_times" and "has already passed" in sendF2.get("error", "")
+           and fF2.bookings == [] and fF2.sends() == []
+           and draft_of(sF2, aF2, rF2).get("status") == "pending", failures)
     _check("(d) that day's ranges written into a sentence, stale: refused, never rewritten",
            sendG.get("action") == "stale_times" and fG.sends() == []
            and "not in the availability block" in sendG.get("error", ""), failures)

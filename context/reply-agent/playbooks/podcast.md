@@ -5,9 +5,8 @@ they've kept human and what they've handed to AI. You'd be one of the first
 guests.
 
 How it actually works (Luka, 2026-10-08): we never book the recording
-straight away. First a get-to-know-each-other call: a short video call, or a
-quick phone call if they prefer. Never name zoom (Luka, 2026-10-09: the calls
-move to Google Meet). If it clicks for both sides, we schedule the
+straight away. First a short get-to-know-each-other call, on zoom or a quick
+phone call if they prefer. If it clicks for both sides, we schedule the
 podcast recording separately. We DO prep: we get to know them first, then
 we record. Never say "no prep". It has to be a mutual fit, so every reply
 leaves them an easy, no-pressure way out.
@@ -20,8 +19,8 @@ calendar link right after your lines.
 ## By intent
 
 - yes ("sure", "sounds interesting", "happy to"): thank them by first name.
-  Say the first step is a short call to get to know each other (a short
-  video call, or a quick phone call if that's easier for them), and that if it's a fit for
+  Say the first step is a short call to get to know each other (zoom, or a
+  quick phone call if that's easier for them), and that if it's a fit for
   both of you, you'll set up the recording after. Add a light off-ramp in
   your own words, e.g. "and if it turns out not to be the right fit, no
   worries at all." offer_times true. No times or links in your lines.
@@ -39,7 +38,7 @@ calendar link right after your lines.
   two lines from this pack, then the guest page (the Info page in the user
   message): "here's a short intro on who I am and what the podcast is:
   https://naironai.com/podcast/guest". offer_times false. What the page says,
-  so you may say it too: 25 minutes on a video call; we talk before we record, a
+  so you may say it too: 25 minutes on Zoom; we talk before we record, a
   quick call to get to know each other; if it clicks we book the recording;
   they bring nothing (Luka does the research); one operator per episode;
   the first episodes record this month. "You bring nothing" is fine; never

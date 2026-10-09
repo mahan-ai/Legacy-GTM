@@ -8,7 +8,7 @@ is the podcast lane.
 | Lane | What we asked for | The yes we want |
 |---|---|---|
 | sales | Let us run the leasing assistant free for 30 days on their listings | They watch the tour video, then we set it up on one listing |
-| podcast | Be a guest on Luka's podcast about what operators keep human as AI arrives | A short get-to-know-each-other call (a short video call, or phone), booked through the link; the recording is scheduled separately only if it's a mutual fit |
+| podcast | Be a guest on Luka's podcast about what operators keep human as AI arrives | A short get-to-know-each-other call (zoom or phone), booked through the link; the recording is scheduled separately only if it's a mutual fit |
 | mentorship | Give Luka 20 minutes of advice on where AI should and shouldn't touch renters and owners | A 20 minute call, booked through the link |
 | content | Tell Luka what AI content would actually help them | A one line answer. No fixed next step yet |
 

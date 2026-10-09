@@ -2866,17 +2866,25 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
     - The model's read decides too: intent not `yes`, `auto_send_ok` false, or a clock time in its
       lines = a Book it draft, never an auto-booking. The confirmation is its lines + "Booked, the
       invite is on its way for …" (`Thanks Dana.` only when it wrote none), like a Book it draft.
+      A Book it draft keeps the model's lines only for a `yes` or `question` read; `later`,
+      `objection` or `other` opens `Thanks Dana.` (review 2026-10-09: "I'll reach back out on the
+      19th." sat above "Booked…", and Luka can only tap Book it).
     - A colleague names the time: Book it books THEM as the attendee, the lead in Cal.com `guests`
       (2024-08-13 body); both addresses are checked for an existing booking first.
     - "That time just got taken" only on a 409 or Cal.com's "already has booking at this time"
       (`cal.is_taken`; Cal.com answers 400 with that message). Anything else (out of bounds,
-      pending) is a draft + ⚠️. The fresh times leave out the refused slot (`cal.without`).
-    - Stale times at Send (`stale_times`): a draft's first offered range (or its Book it time)
-      starting before now + 2 h. Send re-fetches `/v2/slots` and replaces ONLY the code-built
-      block (found by `cal.block_text` of the stored labels; the model's lines never change);
-      the "Sent" message shows the exact text + "🔄 … fresh times at Send". A Book it time, ranges
-      written into a sentence, or a failed/empty fetch: refused "⚠️ Times went stale, redraft",
-      the draft stays pending. The morning digest marks such drafts "⚠️ times went stale".
+      pending) is a draft + ⚠️: "Sorry, <time> doesn't work for me." + that day's other times with
+      the refused slot cut, else the next days without it (`_other_times_draft(exclude=)`; review
+      2026-10-09: it used to keep the model's "Monday works great" over a block offering the
+      refused time again). The fresh times leave out the refused slot (`cal.without`).
+    - Stale times at Send (`stale_times`): a draft's first offered range starting before now +
+      2 h, or a Book it time already PAST (review 2026-10-09, "when i send send, it sends
+      instantly": "can we do 11 today?" at 8:30 books; Cal.com's own minimum notice decides,
+      its refusal is a ⚠️ with nothing sent). Send re-fetches `/v2/slots` and replaces ONLY the
+      code-built block (found by `cal.block_text` of the stored labels; the model's lines never
+      change); the "Sent" message shows the exact text + "🔄 … fresh times at Send". A past Book
+      it time, ranges written into a sentence, or a failed/empty fetch: refused "⚠️ Times went
+      stale, redraft", the draft stays pending. The digest marks such drafts "⚠️ times went stale".
     - Shown ranges (`cal.tidy`): starts rounded up to :00/:30 ("8:40-10am" → "9-10am"), and
       nothing before 8am in the lead's zone (`cal.lead_zone`: person `primary_location`, else
       company, state → `tools/linkedin/timezones.py`; else ET). Labels stay ET. Both deploy zips
@@ -3290,7 +3298,9 @@ display-name change).
   Smartlead quotes nothing: `_send` ends the body with OUR quote of THEIR
   message (audit 2026-10-09; `their_quote_source` + `our_quote`, Gmail's
   format "On <time ET> <Name> <address> wrote:" over the InboxKit body,
-  plain text made HTML; no name known: "<address>", never "Luka Eric"), and
+  plain text made HTML with its own quoted history cut (review 2026-10-09:
+  InboxKit's text is the whole message, so our earlier email sat flattened
+  inside the quote); no name known: "<address>", never "Luka Eric"), and
   does not add the "not in Smartlead's history yet" note, so a clear yes
   auto-sends as usual. A SECOND reply found this way is answered as itself:
   `_gather` never falls back to their older Smartlead REPLY for an
