@@ -2999,6 +2999,12 @@ Follow-up due · Name (Company) · lane" + "Draft in thread ↓") and drafts in
 its thread. Clint Thomas (Portico, 4091647, "I'll circle back next week",
 2026-10-07) is the first: date 2026-10-13.
 
+**Morning digest (Luka 2026-10-09, "morning digest of all drafts. and they can be in the threads").**
+EventBridge `gtm-reply-agent-digest`, `cron(0 7 * * ? *)` (8am UK in summer time, 7am after the clocks go back; `deploy.sh`, `DIGEST=off` disables it) → `{"kind": "digest", "apply": true}`; by hand `python3 -m tools.ingest.reply_agent digest --env prod|dev [--apply]` (dry by default).
+ONE top-level #alerts message "☀️ Morning: N drafts waiting", nothing when N = 0. Lines oldest first: `Name (Company) · reply draft|follow-up|objection|referral|unsubscribe? · waiting 14h · <thread link>` (`slack_thread_link`).
+Counted: each thread's `open_drafts` whose record is `pending` and not older than the thread's last send/draft (Send's own stale rule); `referrals/` records `pending`; and any record whose `kind` starts `unsub` with `status: pending` (the thread state, a dict on it, its open draft, or a referral record).
+Not seen: a draft Luka answered by hand in Smartlead (it stays pending, so it is listed).
+
 **Replay a past no as an objection:** `python3 -m tools.ingest.reply_agent
 replay --lead EMAIL --campaign ID --draft-only --objection [--apply]` sends the
 reply through the objection path (soft no / objection → compact thread +
