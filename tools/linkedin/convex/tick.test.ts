@@ -494,6 +494,26 @@ describe("tick.runSlot", () => {
     expect(run!.balanced).toBe(true);
   });
 
+  test("2026-10-09 live bug: a fresh order (state planned, nextDueAt never set) is found by the recovery scan and reserves its invite", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    // Exactly what orders.ts inserts: planned, nextStepId invite, nextDueAt undefined.
+    const enrollmentId = await t.run((ctx) =>
+      ctx.db.insert("enrollments", enrollmentDoc(seatId, { nextDueAt: undefined })),
+    );
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.stop).not.toBe("select:nothing_due");
+    expect(result.reserved).toBe(true);
+    const row = await t.run((ctx) => ctx.db.get(enrollmentId));
+    expect(row?.nextDueAt).toBeTypeOf("number");
+  });
+
   test("select:nothing_due when the scan finds no eligible row, and every held row is reported", async () => {
     const t = newT();
     await seedGlobalControl(t);

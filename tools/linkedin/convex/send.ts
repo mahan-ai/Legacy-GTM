@@ -880,7 +880,24 @@ export const run = internalAction({
     let resolveFailure: RecordCallArgs | null = null;
     if (order.stepId === "invite" && !order.providerId) {
       const resolved = await resolveInviteProviderId(ctx, order, args);
-      if (resolved.kind === "superseded") return null;
+      if (resolved.kind === "superseded") {
+        // The lane was taken over during the profile fetch (review
+        // 2026-10-09). Nothing was sent: close this attempt as exactly that,
+        // so its event and outbox are not left reserved/sending, counted in
+        // the budget, for the reconciler to "verify" with Unipile reads.
+        // `record` is a no-op on a stale fence or an already-resolved event,
+        // and a retired attempt never touches the lane or the enrollment.
+        await ctx.runMutation(RECORD_REF, {
+          eventId: args.eventId,
+          attemptId: args.attemptId,
+          fence: args.fence,
+          outcome: "failed",
+          reason: "send:begin_refused",
+          delivered: "no",
+          disposition: "retry_once",
+        });
+        return null;
+      }
       if (resolved.kind === "failed") resolveFailure = resolved.record;
       else sendOrder = { ...order, providerId: resolved.providerId };
     }

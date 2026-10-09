@@ -242,8 +242,13 @@ export const create = internalMutation({
       return refused(order.orderKey, NOTE_NEEDS_PREMIUM, noteNeedsPremiumDetail(seat.seatId));
     }
 
-    // (f) Insert. nextDueAt is left undefined for the tick to set — this
-    // transaction accepts the order, it does not schedule the send.
+    // (f) Insert. The invite is due from the moment the order is accepted
+    // (2026-10-09): `nextDueAt: now` puts the row in the tick's
+    // `by_seat_and_nextDueAt` queue at once. It used to be left undefined
+    // "for the tick to set", which nothing did (the first live day sent zero
+    // invites), and the tick's recovery scan, kept as a safety net, reads 25
+    // rows across BOTH seats, so one seat's backlog could hide the other's.
+    // The slot's own window and stop rules still decide when it goes.
     const enrollmentId = `${order.campaignId}#${order.personId}`;
     await ctx.db.insert("enrollments", {
       enrollmentId,
@@ -256,7 +261,7 @@ export const create = internalMutation({
       stateSince: now,
       updatedAt: now,
       nextStepId: "invite",
-      nextDueAt: undefined,
+      nextDueAt: now,
       publicIdentifier: order.publicIdentifier,
       profileUrl: order.profileUrl,
       steps: order.steps,

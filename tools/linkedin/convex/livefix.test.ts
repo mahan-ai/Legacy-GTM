@@ -533,3 +533,208 @@ describe("(b) the m-step delays on the live campaign shape [invite 0, m1 3, m2 0
     expect(enrollment?.nextDueAt).toBe(FRIDAY_SAME_TIME);
   });
 });
+
+// ===========================================================================
+// (c) review 2026-10-09: messages before invites, orders due at once, the
+//     last message, a lane taken over mid-fetch. Each test fails on the code
+//     before the fix.
+// ===========================================================================
+
+const ORDERS_CREATE_REF = makeFunctionReference<"mutation", { order: Record<string, unknown>; now: number }, { outcome: string; enrollmentId: string | null }>(
+  "orders:create",
+);
+
+/** One more planned invite on the seat's live campaign, its own person. */
+async function seedInvite(t: T, seatId: Id<"seats">, i: number, nextDueAt: number): Promise<Id<"enrollments">> {
+  const now = Date.now();
+  await t.run((ctx) =>
+    ctx.db.insert("suppressions", { personId: `person-${i}`, state: "clear", reasons: [], observedAt: now, source: "engine_refresh", localHold: false, updatedAt: now }),
+  );
+  return await t.run((ctx) =>
+    ctx.db.insert(
+      "enrollments",
+      enrollmentDoc(seatId, {
+        enrollmentId: `li-sales-l4-luka-no-note#person-${i}`,
+        orderKey: `order-${i}`,
+        personId: `person-${i}`,
+        attioRecordId: `attio-${i}`,
+        nextDueAt,
+        orderAcceptedAt: nextDueAt,
+      }),
+    ),
+  );
+}
+
+describe("(c) review 2026-10-09", () => {
+  test("messages first: 3 older due invites plus 1 fresh accept, the slot reserves message 1 (it used to take the oldest invite)", async () => {
+    const t = newT();
+    const now = Date.now();
+    const { seatId, slotId, enrollmentId } = await seed(t, {
+      enrollment: { state: "connected", providerId: CLASSIC_ID, invitationId: "inv-1", inviteSentAt: now - DAY, acceptDetectedAt: now, nextStepId: undefined, nextDueAt: undefined },
+    });
+    const invites = [];
+    for (let i = 2; i <= 4; i++) invites.push(await seedInvite(t, seatId, i, now - 10 * DAY + i));
+
+    const result = await runSlot(t, slotId);
+    expect(result.reserved).toBe(true);
+    const accepted = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(accepted?.state).toBe("m1_sending");
+    for (const id of invites) expect((await t.run((ctx) => ctx.db.get("enrollments", id)))?.state).toBe("planned");
+  });
+
+  test("messages first: a due message 2 behind 51 older due invites (past the 50-row scan) is still read and reserved", async () => {
+    const t = newT();
+    const now = Date.now();
+    const { seatId, slotId, enrollmentId } = await seed(t, {
+      enrollment: {
+        state: "m1_sent",
+        providerId: CLASSIC_ID,
+        invitationId: "inv-1",
+        inviteSentAt: now - 6 * DAY,
+        acceptDetectedAt: now - 5 * DAY,
+        m1SentAt: now - 4 * DAY,
+        m1MessageId: "msg-m1",
+        chatId: "chat-1",
+        nextStepId: "m2",
+        nextDueAt: now - 1000,
+      },
+    });
+    for (let i = 2; i <= 52; i++) await seedInvite(t, seatId, i, now - 20 * DAY + i);
+
+    const result = await runSlot(t, slotId);
+    expect(result.reserved).toBe(true);
+    expect((await t.run((ctx) => ctx.db.get("enrollments", enrollmentId)))?.state).toBe("m2_sending");
+  });
+
+  test("orders are due at once: 26 orders on one seat never hide the other seat's own order (the recovery scan read 25 rows across both seats)", async () => {
+    const t = newT();
+    const now = Date.now();
+    await t.run((ctx) => ctx.db.insert("control", { scope: "global", paused: false, dryRun: false, maxActionsPerTick: 1, updatedAt: now } as any));
+    const seatA: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc({ seatId: "seat-a", unipileAccountId: "acc-a" })));
+    const seatB: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc({ seatId: "seat-b", unipileAccountId: "acc-b" })));
+    await t.run((ctx) => ctx.db.insert("campaigns", { ...campaignDoc(seatA), campaignId: "camp-a" }));
+    await t.run((ctx) => ctx.db.insert("campaigns", { ...campaignDoc(seatB), campaignId: "camp-b" }));
+    const order = (seat: string, campaignId: string, person: string) => ({
+      orderKey: `order-${person}`,
+      orderImmutableHash: `hash-${person}`,
+      campaignId,
+      personId: person,
+      seatId: seat,
+      attioRecordId: `attio-${person}`,
+      publicIdentifier: SALES_NAV_ID,
+      profileUrl: `https://www.linkedin.com/in/${person}`,
+      steps: [
+        { stepId: "invite", text: "", bodyHash: "hash-invite" },
+        { stepId: "m1", text: "Hello.", bodyHash: "hash-m1" },
+        { stepId: "m2", text: "Following up.", bodyHash: "hash-m2" },
+      ],
+      noteRequiresHook: false,
+      variantIndex: 0,
+      recipientTimezone: "America/New_York",
+      recipientTzSource: "state",
+      recipientState: "NY",
+      campaignWindow: { startLocal: "09:00", endLocal: "17:00", days: [1, 2, 3, 4, 5], source: "default" },
+      orderedAt: now,
+    });
+    const people = [...Array.from({ length: 26 }, (_, i) => ["seat-a", "camp-a", `a${i + 1}`]), ["seat-b", "camp-b", "b1"]];
+    for (const [seat, campaignId, person] of people) {
+      await t.run((ctx) =>
+        ctx.db.insert("suppressions", { personId: person, state: "clear", reasons: [], observedAt: now, source: "engine_refresh", localHold: false, updatedAt: now }),
+      );
+      const created = await t.mutation(ORDERS_CREATE_REF, { order: order(seat, campaignId, person), now });
+      expect(created.outcome).toBe("created");
+    }
+    const b1 = await t.run((ctx) => ctx.db.query("enrollments").withIndex("by_orderKey", (q) => q.eq("orderKey", "order-b1")).unique());
+    expect(b1?.nextDueAt).toBe(now);
+
+    const planId = await t.run((ctx) =>
+      ctx.db.insert("dayPlans", {
+        seatId: seatB,
+        localDate: "2026-09-15",
+        revision: 0,
+        drawnCap: 16,
+        windowOpen: "2026-09-15T00:00:00.000Z",
+        windowClose: "2026-09-15T23:59:00.000Z",
+        windowBasis: "test",
+        randomSeed: "seed-b",
+        drawnAt: now,
+        superseded: false,
+        expiresAt: now + 90 * DAY,
+      } as any),
+    );
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", { planId, seatId: seatB, index: 0, at: now, state: "open", expiresAt: now + 90 * DAY } as any));
+
+    const result = await runSlot(t, slotId);
+    expect(result.stop).toBeNull();
+    expect(result.reserved).toBe(true);
+    expect((await t.run((ctx) => ctx.db.get("enrollments", b1!._id)))?.state).toBe("invite_sending");
+  });
+
+  test("the last message (m2 on [invite, m1, m2]) records cleanly: m2_sent, nothing more scheduled, the lane freed (recording it used to throw 'has no step m3' and roll back)", async () => {
+    const t = newT();
+    const now = Date.now();
+    const { seatId, enrollmentId } = await seed(t, {
+      enrollment: {
+        state: "m1_sent",
+        providerId: CLASSIC_ID,
+        invitationId: "inv-1",
+        inviteSentAt: now - 6 * DAY,
+        acceptDetectedAt: now - 5 * DAY,
+        m1SentAt: now - 4 * DAY,
+        chatId: "chat-1",
+        nextStepId: "m2",
+        nextDueAt: now - 1000,
+      },
+    });
+    const r = await reserve(t, { seatId, enrollmentId, stepId: "m1", actionType: "message" });
+    // `reserve` only knows invite/m1: turn this attempt into the m2 send.
+    await t.run(async (ctx) => {
+      const outbox = (await ctx.db.query("outbox").first())!;
+      await ctx.db.patch("outbox", outbox._id, { stepId: "m2", actionKey: "li-sales-l4-luka-no-note#person-1#m2" });
+      await ctx.db.patch("actionEvents", r.eventId, { actionKey: "li-sales-l4-luka-no-note#person-1#m2" });
+      await ctx.db.patch("seats", seatId, { activeAttemptActionKey: "li-sales-l4-luka-no-note#person-1#m2" });
+      await ctx.db.patch("enrollments", enrollmentId, { state: "m2_sending" });
+    });
+
+    const recorded = await t.mutation(RECORD_REF, { eventId: r.eventId, attemptId: r.attemptId, fence: r.fence, outcome: "sent", externalId: "msg-m2", chatId: "chat-1" });
+    expect(recorded.applied).toBe(true);
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.state).toBe("m2_sent");
+    expect(enrollment?.m2SentAt).toBe(now);
+    expect(enrollment?.nextStepId).toBeUndefined();
+    expect(enrollment?.nextDueAt).toBeUndefined();
+    expect((await t.run((ctx) => ctx.db.get("seats", seatId)))?.activeAttemptId).toBeUndefined();
+  });
+
+  test("a lane taken over during the invite's profile fetch: no invite, and the attempt is closed as not sent (event failed, outbox released), never left reserved/sending", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seed(t);
+    const r = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite" });
+
+    fake.enqueue("profile_classic.json");
+    fake.enqueue("invite_ok_no_note.json");
+    const inner = fake.fetch;
+    vi.stubGlobal("fetch", (async (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if (url.includes("/api/v1/users/") && (init?.method ?? "GET") === "GET") {
+        // A human / the reconciler takes the seat's lane while the fetch is out.
+        await t.run((ctx) => ctx.db.patch("seats", seatId, { activeAttemptId: "taken-over#9" }));
+      }
+      return inner(input, init);
+    }) as typeof fetch);
+
+    await t.action(RUN_REF, { eventId: r.eventId, attemptId: r.attemptId, fence: r.fence });
+
+    expect(unipileCalls().map((c) => c.method)).toEqual(["GET"]);
+    const event = await t.run((ctx) => ctx.db.get("actionEvents", r.eventId));
+    expect(event?.outcome).toBe("failed");
+    expect(event?.resolvedAt).toBeTypeOf("number");
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").first());
+    expect(outbox?.state).toBe("released");
+    expect(outbox?.reason).toBe("send:begin_refused");
+    // A retired attempt never touches the lane it lost.
+    expect((await t.run((ctx) => ctx.db.get("seats", seatId)))?.activeAttemptId).toBe("taken-over#9");
+    assertLedgerLawful(await t.run((ctx) => ctx.db.query("runs").collect()));
+  }, 20_000);
+});

@@ -25,6 +25,21 @@
   each m-step the previous step's number: m1 on the accept, m2 three business
   days after m1. Both `definitionFromCampaign` copies (tick.ts, send.ts) call it.
 - Tests: `convex/livefix.test.ts` (both bugs, through the real tick/send path).
+- **Same day, review fixes** (`livefix.test.ts` group (c), each fails on the old code):
+  - `orders.ts` inserts every order with `nextDueAt: now` (it was undefined "for the
+    tick to set", which nothing did: the first live day sent zero invites). The tick's
+    recovery scan, now also reading `planned`, stays as a safety net for the 22 rows
+    created before; it reads 25 rows across BOTH seats, so it is not a queue.
+  - Messages first: a slot walks due m1/m2/m3 rows (read by state, so past the 50-row
+    due scan) before any invite or withdrawal. Slots come from the invite number, so a
+    fresh accept used to wait behind every older due invite.
+  - The last message ends the schedule: `nextStepFor` returns no step when the
+    campaign has no next m-step. On the live `[invite, m1, m2]` shape, recording a
+    sent m2 used to throw "has no step m3" and roll back (row stuck in m2_sending,
+    the seat's lane never cleared).
+  - A lane taken over during the invite's profile fetch: `run` records the attempt
+    `failed` / `delivered: no` / `retry_once` / `send:begin_refused` instead of
+    leaving the event reserved and the outbox sending for the reconciler.
 
 ## Two real seats: the runbook (Luka, 2026-10-08)
 

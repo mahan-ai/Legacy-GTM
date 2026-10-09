@@ -135,7 +135,13 @@ export const PINNED_ROW_CAP = 200;
 // needs this recovery path again. This SETS `nextDueAt` for the first
 // time; it never moves one already set (due is never re-anchored).
 const RECOVERY_SCAN_CAP = 25;
-const RECOVERY_STATES: readonly EnrollmentState[] = ["connected", "m1_sent", "m2_sent", "accept_window_closed"];
+// "planned" (2026-10-09): orders.ts inserts every new enrollment as
+// planned with nextDueAt undefined "for the tick to set", but nothing else
+// ever set it, so the first live day sent zero invites (22 planned rows,
+// every slot select:nothing_due). The tests seeded nextDueAt, which hid it.
+const RECOVERY_STATES: readonly EnrollmentState[] = ["planned", "connected", "m1_sent", "m2_sent", "accept_window_closed"];
+// The states whose next step is a message (m1/m2/m3): walked first.
+const MESSAGE_STATES: readonly EnrollmentState[] = ["connected", "m1_sent", "m2_sent"];
 
 const NINETY_DAYS_MS = 90 * DAY_MS;
 const SEVEN_DAYS_MS = 7 * DAY_MS;
@@ -521,7 +527,33 @@ export const runSlot = internalMutation({
         if (row.seatId === seat._id && row.nextDueAt === undefined) recoveredCandidates.push(row);
       }
     }
-    const candidates = [...dueCandidates, ...recoveredCandidates];
+    // MESSAGES FIRST (review 2026-10-09). A slot does one action, slots come
+    // from the invite number, and the walk stops at the first sendable row,
+    // oldest due first. So a fresh accept's m1 (and m2, 3 business days on)
+    // queued behind every older due invite: with 17 invites due and 4-6 slots
+    // a day, "message 1 after they accept" waited days. A due m1/m2/m3 is
+    // read by its own state (so it is seen even past SELECT_SCAN_CAP due
+    // invites) and walked before any invite or withdrawal; the governor's
+    // message cap still applies.
+    const messageDue: Doc<"enrollments">[] = [];
+    for (const state of MESSAGE_STATES) {
+      const rows = await ctx.db
+        .query("enrollments")
+        .withIndex("by_state_and_nextDueAt", (q) => q.eq("state", state).gte("nextDueAt", 1).lte("nextDueAt", now))
+        .take(SELECT_SCAN_CAP);
+      for (const row of rows) {
+        if (row.seatId === seat._id) messageDue.push(row);
+      }
+    }
+    const seenIds = new Set<string>();
+    const walk = [...messageDue, ...dueCandidates, ...recoveredCandidates].filter((row) => {
+      const key = String(row._id);
+      if (seenIds.has(key)) return false;
+      seenIds.add(key);
+      return true;
+    });
+    const isMessageRow = (row: Doc<"enrollments">): boolean => (MESSAGE_STATES as readonly string[]).includes(row.state);
+    const candidates = [...walk.filter(isMessageRow), ...walk.filter((row) => !isMessageRow(row))];
 
     let chosen: Doc<"enrollments"> | null = null;
     let chosenStepId: StepId | null = null;

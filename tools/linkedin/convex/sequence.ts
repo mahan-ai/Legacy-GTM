@@ -1204,6 +1204,13 @@ export function nextStepFor(input: {
     return { stepId, dueAt: result.at };
   }
 
+  // The campaign's LAST message ends the schedule (2026-10-09): every live
+  // campaign is [invite, m1, m2], and `delayFor("m3")` used to throw on an
+  // m2_sent row, so `send.record` rolled back after m2 had gone out (the row
+  // stuck in m2_sending, the seat's lane never cleared). No such step in the
+  // definition = nothing left to schedule, exactly like m3_sent below.
+  const hasStep = (stepId: "m1" | "m2" | "m3"): boolean => definition.steps.some((s) => s.id === stepId);
+
   switch (enrollment.state) {
     case "planned":
       return due(enrollment.orderAcceptedAt, 0, "invite");
@@ -1212,6 +1219,7 @@ export function nextStepFor(input: {
       if (enrollment.acceptDetectedAt === undefined) {
         throw new Error("nextStepFor: a connected enrollment must carry acceptDetectedAt");
       }
+      if (!hasStep("m1")) return { stepId: null, reason: null };
       return due(enrollment.acceptDetectedAt, delayFor("m1"), "m1");
     }
 
@@ -1219,6 +1227,7 @@ export function nextStepFor(input: {
       if (enrollment.m1SentAt === undefined) {
         throw new Error("nextStepFor: an m1_sent enrollment must carry m1SentAt");
       }
+      if (!hasStep("m2")) return { stepId: null, reason: null };
       return due(enrollment.m1SentAt, delayFor("m2"), "m2");
     }
 
@@ -1226,6 +1235,7 @@ export function nextStepFor(input: {
       if (enrollment.m2SentAt === undefined) {
         throw new Error("nextStepFor: an m2_sent enrollment must carry m2SentAt");
       }
+      if (!hasStep("m3")) return { stepId: null, reason: null };
       return due(enrollment.m2SentAt, delayFor("m3"), "m3");
     }
 
