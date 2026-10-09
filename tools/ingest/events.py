@@ -1157,6 +1157,17 @@ def _is_auto_reply(payload: dict, interest: str | None = None,
     return _jev_says(reply_class, AUTO_REPLY_TYPES)
 
 
+def _is_out_of_office(payload: dict, interest: str | None = None,
+                      reply_class: dict | None = None) -> bool:
+    """The one auto-reply Smartlead resumes the lead after (since
+    2026-10-08). A left-company or bounce/block auto-reply still stops the
+    lead there, so it still closes here (bug sweep 2026-10-09 #9)."""
+    category = str(interest or _dig(payload, "lead_category", "category") or "").strip().lower()
+    if category in AUTO_REPLY_CATEGORIES:
+        return category == "out of office"
+    return _jev_says(reply_class, frozenset({"out_of_office"}))
+
+
 # Luka, 2026-10-07: "i dont want any negative alerts. only postive please,
 # the ones i need to get back to." A reply alerts (task + DM + company
 # frozen at Engaged) only when it is positive: the provider's own positive
@@ -1542,8 +1553,9 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
         extra["reply_class"] = reply_class
         sentiment = _reply_sentiment(payload, interest)
         auto_reply = not sentiment and _is_auto_reply(payload, interest, reply_class)
-        if not auto_reply:
-            # An auto-reply is not the person replying, and the planner
+        out_of_office = auto_reply and _is_out_of_office(payload, interest, reply_class)
+        if not out_of_office:
+            # An out-of-office is not the person replying, and the planner
             # skips anyone with a reply date forever (bug sweep 2026-10-09 #9).
             person_values["last_replied"] = _today()
             if enrollment:
@@ -1559,12 +1571,16 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
             # An auto-reply is not a reply from the person.
             if Attio.value(person, "contact_status") in (None, "Not contacted", "In sequence"):
                 person_values["contact_status"] = "Contacted - no reply"
-            # It no longer ends the sequence: since 2026-10-08 Smartlead
-            # resumes a lead after an out-of-office (bug sweep 2026-10-09
+            # An out-of-office no longer ends the sequence: since
+            # 2026-10-08 Smartlead resumes the lead (bug sweep 2026-10-09
             # #9), so the enrollment stays Active and the next send puts
-            # the person back "In sequence". Closing it here stopped
-            # emails 2 and 3 in Attio's view and, with `last_replied`,
-            # blocked the person from ever being picked again.
+            # the person back "In sequence". A left-company or bounce/block
+            # auto-reply still stops the lead in Smartlead, so its Active
+            # enrollment closes the way the completion sweep closes it.
+            if (not out_of_office and enrollment
+                    and Attio.value(enrollment, "outcome") == "Active"):
+                enroll_values["outcome"] = "Completed - no reply"
+                enroll_values["ended_date"] = _today()
         elif (_jev_says(reply_class, POSITIVE_REPLY_TYPES | NEGATIVE_REPLY_TYPES)
               and Attio.value(person, "contact_status") not in JEV_KEEPS_STATUS
               and (enrollment is None
@@ -2884,11 +2900,18 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                    and r["_company_merges"] == 0, failures)
             _check(f"{kind} (0.90): the person reads 'Contacted - no reply'",
                    r["person_values"].get("contact_status") == "Contacted - no reply", failures)
-            _check(f"{kind} (0.90): the Active enrollment stays Active, no reply date",
-                   "outcome" not in r["enrollment_values"]
-                   and "ended_date" not in r["enrollment_values"]
-                   and "replied_date" not in r["enrollment_values"]
-                   and "last_replied" not in r["person_values"], failures)
+            if kind == "out_of_office":
+                _check(f"{kind} (0.90): the Active enrollment stays Active, no reply date",
+                       "outcome" not in r["enrollment_values"]
+                       and "ended_date" not in r["enrollment_values"]
+                       and "replied_date" not in r["enrollment_values"]
+                       and "last_replied" not in r["person_values"], failures)
+            else:
+                # Smartlead resumes only an out-of-office; these still stop.
+                _check(f"{kind} (0.90): the Active enrollment closes 'Completed - no reply'",
+                       r["enrollment_values"].get("outcome") == "Completed - no reply"
+                       and r["enrollment_values"].get("ended_date") == _today()
+                       and r["person_values"].get("last_replied") == _today(), failures)
             _check(f"{kind} (0.90): the classification rides in the result",
                    (r.get("reply_class") or {}).get("type") == kind, failures)
 

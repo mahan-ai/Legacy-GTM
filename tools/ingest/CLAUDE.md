@@ -2460,10 +2460,13 @@ Kathleen Tandy: 2 of the first 8 replies, never in Attio, Jev or Slack).
   `from_email`) and `step_reached` (`sequence_number` as text, forward
   only). Written only onto the enrollment whose `smartlead_campaign_id` is
   the event's, and only when the value changes.
-- An auto-reply (`_is_auto_reply`) closes an `Active` enrollment
-  `Completed - no reply` + `ended_date`: Smartlead stops a lead on any reply,
-  out-of-office included (finding #6). No company write; `account_state`
-  derives the cooldown from `ended_date` and the last send.
+- An out-of-office (`_is_out_of_office`) leaves the enrollment `Active` and
+  writes no `last_replied` / `replied_date`: since 2026-10-08 Smartlead
+  resumes the lead (bug sweep 2026-10-09 #9). Any other auto-reply
+  (left company, bounce/block) still closes an `Active` enrollment
+  `Completed - no reply` + `ended_date`, because Smartlead still stops it.
+  No company write; `account_state` derives the cooldown from `ended_date`
+  and the last send.
 - Fixtures with the live key set: `fixtures/smartlead/event_email_reply_live_enrolled.json`,
   `..._other_address.json`, `..._unmatched.json` (`events --selftest` #20,
   `test_smartlead`).
