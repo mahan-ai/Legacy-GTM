@@ -859,8 +859,13 @@ def status_reaction(state: dict) -> str:
     - nothing pending and nothing sent: archived.
     An unsubscribed lead is archived; a pending "Unsubscribe?" card is
     pending, a decided one with no conversation archived (2026-10-09). A
-    chase closed after touch 4 with no answer is archived (tab 13)."""
+    thread a possible opt-out closed as a hard no is archived until they
+    write again. A chase closed after touch 4 with no answer is archived
+    (tab 13)."""
     if state.get("opted_out"):
+        return REACTION_ARCHIVED
+    closed = str((state.get("possible_opt_out") or {}).get("at") or "")
+    if closed and closed >= str(state.get("last_reply_at") or "") and not state.get("open_drafts"):
         return REACTION_ARCHIVED
     if (state.get(UNSUB_CONFIRM) or {}).get("status") == "pending":
         return REACTION_PENDING
@@ -899,14 +904,18 @@ def referral_reaction(rec: dict) -> str:
 # systematic"; decisions.md 2026-10-09). A reply that asks us to stop is
 # read twice: a keyword check over their words and the objection model's
 # `opt_out`. Both agree: Smartlead global unsubscribe, Attio do_not_contact,
-# off the Campaign queue, the thread stopped, one ⚪ line in #alerts. Only
-# one: an "Unsubscribe?" card for Luka. A plain "not interested" is not an
-# opt-out (a hard no, closed, never chased).
+# off the Campaign queue, the thread stopped. Only one: a hard no (quiet,
+# never answered or chased, NOT unsubscribed). Nothing about either in
+# Slack (Luka, 2026-10-09: "i dont want unsubscribe alerts in slack"): the
+# "Unsubscribe?" card is no longer posted; its two buttons still work on an
+# old one. A plain "not interested" is not an opt-out (a hard no, closed,
+# never chased).
 UNSUB_ACTION_ID = "fastreply_unsub"
 UNSUB_NO_ACTION_ID = "fastreply_unsub_no"
-UNSUB_CONFIRM = "unsub_confirm"   # the pending card, kept on the thread state
-UNSUB_KIND = "unsubscribe"        # a thread state with no conversation: the card / the ⚪ line
+UNSUB_CONFIRM = "unsub_confirm"   # an old card's pending record, kept on the thread state
+UNSUB_KIND = "unsubscribe"        # a thread state with no conversation (an opt-out with no thread)
 UNSUBSCRIBED_HEADER = "⛔ Unsubscribed: not sent"
+POSSIBLE_OPT_OUT_HEADER = "⛔ Possible opt-out: not sent"
 CAMPAIGN_QUEUE_SLUG = "campaign_queue"
 CAMPAIGN_QUEUE_LIST_ID = "76e09719-ced8-42cb-9b04-9466c1f1093e"
 SAID_CHARS = 200
@@ -2448,10 +2457,6 @@ class Agent:
         if result.get("action") == "objection_opened" and objection and not objection.get("sheet_row"):
             objection.update(sheet_row=row, sheet_notes=self.sheet_notes_text())
             changed = True
-        unsub = state.get(UNSUB_CONFIRM) or {}
-        if result.get("action") == "unsub_card" and unsub and not unsub.get("sheet_row"):
-            unsub.update(sheet_row=row, sheet_notes=self.sheet_notes_text())
-            changed = True
         if changed:
             self.store.put(self.thread_key(email), state)
 
@@ -2538,8 +2543,11 @@ class Agent:
                          reply_moment=ctx.get("reply_moment"))
         if out.get("opt_out") is True and not ev.get("opt_out_cleared"):
             # Only the model reads a stop request (no keyword, else
-            # `_opt_out_check` had it): Luka decides on the card.
-            return self._unsub_card(ev, email, key, None, ctx=ctx, keyword="", model=True, usage=usage)
+            # `_opt_out_check` had it): a hard no, never unsubscribed.
+            writer = ctx.get("writer") or {}
+            fired = f"written by {writer.get('email') or 'someone else'}, not the lead" if writer.get("other") else ""
+            return self._possible_opt_out(ev, email, key, None, ctx=ctx, keyword="", model=True, usage=usage,
+                                          fired=fired)
         base = {"objection": kind, "objection_reason": reason_text, "lane": lane, "usage": usage}
         if kind == "question":
             return {"ok": True, "action": "question", **base}
@@ -5071,9 +5079,10 @@ class Agent:
         answered. A reply whose words ask us to stop (`opt_out_words`) is
         read by the objection model too (`opt_out`): both agree, the lead is
         unsubscribed now; only the keyword (the model says no, or failed),
-        the "Unsubscribe?" card. None: not an opt-out, carry on. Auto-replies
-        and the re-run after "Not an opt-out" are never checked; a reply only
-        the model reads as an opt-out is caught in `_objection_turn`."""
+        a hard no (`_possible_opt_out`). None: not an opt-out, carry on.
+        Auto-replies and the re-run after an old card's "Not an opt-out" are
+        never checked; a reply only the model reads as an opt-out is caught
+        in `_objection_turn`."""
         if is_machine_reply(ev) or ev.get("opt_out_cleared"):
             return None
         said = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
@@ -5094,14 +5103,17 @@ class Agent:
             self.log(kind="opt_out_model_failed", lead=email,
                      error=str(e)[:120] if isinstance(e, ReplyAgentError) else type(e).__name__)
         writer = (ctx or {}).get("writer") or {}
-        if model and writer.get("other"):
-            # A colleague or a cc'd person asked (review 2026-10-09): the
-            # irreversible opt-out of the LEAD is Luka's call, never automatic.
-            return self._unsub_card(ev, email, key, state, ctx=ctx, keyword=keyword, model=model, usage=usage,
-                                    why=f"written by {writer.get('email') or 'someone else'}, not the lead")
+        if writer.get("other"):
+            # A colleague or a cc'd person asked (review 2026-10-09): the LEAD
+            # is never unsubscribed on someone else's words. Under Luka's "no
+            # unsubscribe alerts in slack" (2026-10-09) that is a quiet hard
+            # no, not a card.
+            return self._possible_opt_out(ev, email, key, state, ctx=ctx, keyword=keyword, model=model,
+                                          usage=usage,
+                                          fired=f"written by {writer.get('email') or 'someone else'}, not the lead")
         if model:
             return self._opt_out(ev, email, key, state, said, ctx=ctx, usage=usage)
-        return self._unsub_card(ev, email, key, state, ctx=ctx, keyword=keyword, model=model, usage=usage)
+        return self._possible_opt_out(ev, email, key, state, ctx=ctx, keyword=keyword, model=model, usage=usage)
 
     @staticmethod
     def _lead_names(ev: dict, state: dict | None, email: str) -> tuple[str, str]:
@@ -5113,8 +5125,8 @@ class Agent:
                     name: str, company: str, ctx: dict | None = None) -> dict:
         """The thread state this reply lands on: the lead's own thread (this
         reply marked processed), or with no thread a state with no
-        conversation (kind `unsubscribe`) whose parent is `ts`, the card or
-        the ⚪ line. The caller saves it."""
+        conversation (kind `unsubscribe`) whose parent is `ts` (None: no
+        Slack message since 2026-10-09). The caller saves it."""
         now = _iso(self.now())
         if state is None:
             return {"channel": self.config.channel, "thread_ts": ts, "kind": UNSUB_KIND,
@@ -5135,81 +5147,54 @@ class Agent:
 
     def _opt_out(self, ev: dict, email: str, key: str, state: dict | None, said: str, *,
                  ctx: dict | None = None, usage: dict | None = None) -> dict:
-        """Both reads agree: unsubscribed now, by "auto". One ⚪ line in
-        #alerts; their reply goes into their own thread when they have one.
-        Never an email."""
+        """Both reads agree: unsubscribed now, by "auto". Nothing in Slack
+        (Luka, 2026-10-09: "i dont want unsubscribe alerts in slack"): no
+        line, no reaction, their reply not posted. Their own thread, when
+        they have one, is stopped (`_mark_opted_out`: open drafts deleted,
+        the parent reads "⛔ unsubscribed"). A step that failed is in the
+        sheet's Notes and the `opt_out` log line. Never an email. Intent
+        "unsubscribed" for the lists (Stopped - unsubscribed)."""
         name, company = self._lead_names(ev, state, email)
         results = self._block_lead(email, ev.get("person_id"))
         problems = unsub_problems(results)
         short = said_line(said)
-        text, blocks = unsubscribed_blocks(name, company, short, problems)
-        try:
-            ts = self.slack.post(self.config.channel, text, blocks)
-        except ReplyAgentError as e:
-            self.log(kind="slack_error", lead=email, error=str(e))
-            ts = None
-        own_thread = state is not None
-        state = self._stop_state(state, ev, email, key, ts, name, company, ctx)
-        if own_thread:
-            fallback, reply_blocks = their_reply_blocks(name, said, ev.get("reply_class"), False)
-            if state.get("thread_ts"):  # (a hand-added follow-up has no message yet)
-                self._post_in_thread(state, fallback, reply_blocks)
-            if ts:
-                self._apply_reaction(self.config.channel, ts, REACTION_ARCHIVED, None, lead=email)
-        else:
-            self._row["thread"] = slack_thread_link(self.config.channel, ts)
-        self._mark_opted_out(state, short, by="auto", results=results, line_ts=ts)
+        state = self._stop_state(state, ev, email, key, None, name, company, ctx)
+        self._mark_opted_out(state, short, by="auto", results=results, line_ts=None)
         self._row_from_ctx(ctx)
         self._row.update(name=name, company=company, type="unsubscribed", how="no reply (opt-out)",
                          notes="; ".join(problems), category_override=3)
-        return {"ok": True, "action": "unsubscribed", "by": "auto", **results,
+        return {"ok": True, "action": "unsubscribed", "by": "auto", "intent": "unsubscribed", **results,
                 **({"usage": usage} if usage else {})}
 
-    def _unsub_card(self, ev: dict, email: str, key: str, state: dict | None, *, ctx: dict | None,
-                    keyword: str, model: bool | None, usage: dict | None = None, why: str = "") -> dict:
-        """Only one read says opt-out: the compact "Unsubscribe?" card in
-        #alerts (Unsubscribe / Not an opt-out), kept on the thread state as
-        `unsub_confirm` (status pending) for the morning digest. No thread
-        yet: a state with no conversation whose parent is the card. Nothing
-        is sent and nothing is written until Luka clicks."""
+    def _possible_opt_out(self, ev: dict, email: str, key: str, state: dict | None, *, ctx: dict | None,
+                          keyword: str, model: bool | None, usage: dict | None = None,
+                          fired: str = "") -> dict:
+        """Only one read says opt-out, or someone other than the lead wrote
+        it (Luka, 2026-10-09): a hard no, nothing in Slack. Quiet, never
+        answered, never chased, category 3, NOT unsubscribed. No thread:
+        nothing kept (as any hard no). Their own thread: the reply marked
+        processed, open drafts deleted, the chase Stopped, `possible_opt_out`
+        on the state, the parent ⚪. The sheet row says which check fired
+        (`fired`: "written by <address>, not the lead" for a colleague); the
+        lists read Closed - said no."""
         name, company = self._lead_names(ev, state, email)
-        said = said_line(their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text"))))
-        why = why or ("their words ask to stop; the model says it is not an opt-out" if keyword and model is False
-                      else "their words ask to stop; the model could not read it" if keyword
-                      else "the model reads a stop request; no stop words in their reply")
-        text, blocks = unsub_card_blocks(name, company, said, email, why)
-        try:
-            ts = self.slack.post(self.config.channel, text, blocks)
-        except ReplyAgentError as e:
-            return {"ok": False, "action": "slack_failed", "error": str(e)}
-        own_thread = state is not None
-        state = self._stop_state(state, ev, email, key, ts, name, company, ctx)
-        if own_thread:
-            # Nothing older goes out while Luka decides (review 2026-10-09):
-            # "Not an opt-out" answers their reply with a fresh draft.
-            self._supersede_open(state, keep=None, header=REPLACED_BY_REPLY)
-        state[UNSUB_CONFIRM] = {
-            "kind": UNSUB_CONFIRM, "status": "pending", "created_at": _iso(self.now()),
-            "channel": self.config.channel, "ts": ts, "link": slack_thread_link(self.config.channel, ts),
-            "card": {"channel": self.config.channel, "ts": ts},  # the referral card's shape (digest links)
-            "said": said, "why": why, "keyword": bool(keyword), "model": model,
-            "lead_name": name, "company_name": company,
-            "ev": {k: v for k, v in ev.items() if k not in ("redraft", "redraft_apply")}}
-        self.store.put(self.thread_key(email), state)
-        if own_thread:
-            # The card is its own message; their thread's parent waits too.
-            self._apply_reaction(self.config.channel, ts, REACTION_PENDING, None, lead=email)
-        else:
-            self._row["thread"] = slack_thread_link(self.config.channel, ts)
-        self._set_status(state, "unsubscribe? waiting on Luka")
-        self.store.put(self.thread_key(email), state)
+        fired = fired or ("model" if not keyword else "keyword" if model is False else "keyword, model failed")
+        if state is not None:
+            state = self._stop_state(state, ev, email, key, None, name, company, ctx)
+            state["possible_opt_out"] = {"at": state["last_reply_at"], "keyword": bool(keyword), "model": model,
+                                         "fired": fired}
+            # Never "unsubscribed" in the reason: the lists read that as Stopped - unsubscribed.
+            state.update(chase_status=chase_mod.STOPPED, chase_reason="a hard no (possible opt-out)")
+            self._supersede_open(state, keep=None, header=POSSIBLE_OPT_OUT_HEADER)
+            self.store.put(self.thread_key(email), state)
+            self._set_status(state, "possible opt-out: a hard no, not answered")
+            self.store.put(self.thread_key(email), state)
         self._row_from_ctx(ctx)
-        self._row.update(name=name, company=company, type="unsubscribe?",
-                         how="waiting on Luka (Unsubscribe?)",
-                         notes=f"opt-out check: keyword {'yes' if keyword else 'no'}, model "
-                               f"{'yes' if model else 'no' if model is False else 'failed'}")
-        self.log(kind="opt_out_card", lead=email, keyword=bool(keyword), model=model)
-        return {"ok": True, "action": "unsub_card", "opt_out_keyword": bool(keyword), "opt_out_model": model,
+        self._row.update(name=name, company=company, type="hard no", how="no reply needed",
+                         notes=f"possible opt-out ({fired}), not unsubscribed", category_override=3)
+        self.log(kind="possible_opt_out", lead=email, keyword=bool(keyword), model=model)
+        return {"ok": True, "action": "hard_no", "objection": "hard_no", "possible_opt_out": fired,
+                "opt_out_keyword": bool(keyword), "opt_out_model": model,
                 **({"usage": usage} if usage else {})}
 
     def _after_opt_out(self, ev: dict, email: str, key: str, state: dict, said: str) -> dict:
@@ -5332,8 +5317,9 @@ class Agent:
                 self.log(kind="slack_error", lead=lead, error=str(e))
 
     def _handle_unsub_action(self, kind: str, value: str | None, user: str) -> dict:
-        """The card's buttons (value = the lead's address). Unsubscribe: the
-        opt-out by `user`, the card becomes the ⚪ line. Not an opt-out: the
+        """An old card's buttons (none are posted since 2026-10-09; value =
+        the lead's address). Unsubscribe: the opt-out by `user`, the card
+        becomes the ⚪ line. Not an opt-out: the
         reply goes through the normal flow (the objection path, a question,
         or their own thread) as a draft, on its original sheet row, and the
         card says what happened. A second click is a no-op."""
@@ -5886,7 +5872,8 @@ class Agent:
 
 ACTION_KINDS = {SEND_ACTION_ID: "send", BOOK_ACTION_ID: "send", REF_APPROVE_ACTION_ID: "ref_approve",
                 REF_SKIP_ACTION_ID: "ref_skip", REF_LEVEL_ACTION_ID: "ref_level"}
-# The "Unsubscribe?" card (2026-10-09): Unsubscribe / Not an opt-out.
+# The "Unsubscribe?" card (2026-10-09): Unsubscribe / Not an opt-out. No new
+# card is posted (Luka, 2026-10-09); an old one's buttons still work.
 ACTION_KINDS.update({UNSUB_ACTION_ID: "unsub", UNSUB_NO_ACTION_ID: "unsub_no"})
 
 
@@ -9938,9 +9925,14 @@ def _digest_selftest(make, now: datetime, failures: list[str]) -> None:
 
 def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list) -> None:
     """Systematic unsubscribe (Luka, 2026-10-09), fakes only: Smartlead's
-    unsubscribe answered by a wrapped opener, Attio by a fake writer. No
-    real lead is ever unsubscribed."""
+    unsubscribe answered by a wrapped opener, Attio by a fake writer, the
+    lead lists by `lead_lists._FakeAttio`. No real lead is ever
+    unsubscribed. Nothing about an opt-out reaches Slack (Luka, 2026-10-09:
+    "i dont want unsubscribe alerts in slack"); an old card's buttons still
+    work."""
     import contextlib
+
+    from . import lead_lists
 
     sheet_cfg = dict(sheet_id="SHEET-1", sheet_tab="Dev tests", gsheets_client_id="cid-1",
                      gsheets_client_secret="gs-SECRET-xyz", gsheets_refresh_token="rt-SECRET-abc")
@@ -9972,12 +9964,16 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
         return {"list_id": CAMPAIGN_QUEUE_LIST_ID, "list_api_slug": CAMPAIGN_QUEUE_SLUG, "entry_id": eid}
 
     def setup(email: str, **cfg):
-        agent, fakes, store = make(dev_fixtures=False, category_writes=True, **sheet_cfg, **cfg)
+        agent, fakes, store = make(dev_fixtures=False, category_writes=True, lead_lists=True, **sheet_cfg, **cfg)
         agent.crm = lambda ev: {"source": "selftest"}
         attio = FakeAttio({email: person("p-" + email.split("@")[0])},
                           {"p-" + email.split("@")[0]: [queue_entry("e-1"), {
                               "list_id": "other-list", "list_api_slug": "replied_leads", "entry_id": "e-2"}]})
         agent._attio_factory = lambda: attio
+        lists = lead_lists._FakeAttio({email: "p-" + email.split("@")[0]})
+        lead_lists.ensure_schema(lists, apply=True)
+        agent.lead_lists_attio = lists
+        agent.chase_lead_sync = lambda state, email=None, extra=None: None   # never a real Attio call
         unsubs: list = []
         base = fakes.opener
 
@@ -10000,8 +9996,8 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
         return {"kind": kind, "reason": "", "timing": False, "reply_text": reply_text, "why": "x",
                 "opt_out": opt_out}
 
-    def top_posts(fakes) -> list:
-        return [c["body"] for c in fakes.slack("chat.postMessage") if not c["body"].get("thread_ts")]
+    def slack_calls(fakes) -> list:
+        return [c for c in fakes.calls if c["url"].startswith(SLACK_API)]
 
     def action_ids(body: dict) -> list:
         return [e.get("action_id") for b in body.get("blocks") or [] if b.get("type") == "actions"
@@ -10013,9 +10009,30 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
     def hj_updates(fakes) -> list:
         return [c["body"]["values"][0] for c in fakes.sheet_calls() if "%21H" in c["url"]]
 
+    def listed(agent, email: str) -> dict:
+        return agent.lead_lists_attio.entry(lead_lists.REPLIED_LIST, "p-" + email.split("@")[0]) or {}
+
     def click(agent, action_id: str, email: str, user: str = "luka") -> dict:
         return agent.handle_action({"type": "block_actions", "user": {"name": user},
                                     "actions": [{"action_id": action_id, "value": email}]})
+
+    def old_card(agent, fakes, store, email: str, text: str, mid: str) -> str:
+        """A pending "Unsubscribe?" card as the old code left it (none in
+        prod, none posted since 2026-10-09): a stub state whose parent is
+        the card, 🟠 on it, its sheet row 7."""
+        ts = "1759999999.000100"
+        ev = uev(text, mid, email)
+        fakes.reactions[ts] = [REACTION_PENDING]
+        store.put(agent.thread_key(email), {
+            "channel": "C-TEST", "thread_ts": ts, "kind": UNSUB_KIND, "lead_email": email,
+            "lead_name": "Alison Sowers", "company_name": "Keener Management", "campaign_id": "4102459",
+            "auto_sends": 0, "manual_sends": 0, "processed_message_ids": [message_key(ev)],
+            "reaction": REACTION_PENDING, "status": "unsubscribe? waiting on Luka",
+            UNSUB_CONFIRM: {"kind": UNSUB_CONFIRM, "status": "pending", "channel": "C-TEST", "ts": ts,
+                            "card": {"channel": "C-TEST", "ts": ts}, "said": text,
+                            "lead_name": "Alison Sowers", "company_name": "Keener Management",
+                            "sheet_row": 7, "sheet_notes": "", "ev": ev}})
+        return ts
 
     soft = model("soft_no", False, "Totally fair, Alison. Is Q1 better?\n\nEither way, I'll stop emailing.")
     q_out = {"intent": "question", "auto_send_ok": False, "reason": "asks the price",
@@ -10023,13 +10040,13 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
              "offer_times": False, "booking": {"kind": "none"}}
     _TOKEN_CACHE.clear()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-        # U1 "Stop": the keyword and the model agree -> unsubscribed now
+        # U1 "Stop": the keyword and the model agree -> unsubscribed now, nothing in Slack
         a1, f1, s1, at1, un1 = setup("stop@keener.com")
         f1.history = history(mid="<u1@x>", text="Stop")
         f1.model_outputs = [model("hard_no", True)]
         r1 = a1.handle_reply(uev("Stop", "<u1@x>", "stop@keener.com"))
         st1 = s1.data.get(a1.thread_key("stop@keener.com")) or {}
-        posts1, rows1 = top_posts(f1), appended(f1)
+        rows1, list1 = appended(f1), listed(a1, "stop@keener.com")
         # U2 "please stop by our office Tuesday": no keyword -> never automatic
         a2, f2, s2, at2, un2 = setup("visit@keener.com")
         f2.history = history(mid="<u2@x>", text="please stop by our office Tuesday")
@@ -10041,31 +10058,27 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
         f2b.model_outputs = [model("other", True, "Thanks Alison.")]   # the model misreads it
         r2b = a2b.handle_reply(uev("please stop by our office Tuesday", "<u2@x>", "visit@keener.com",
                                    jev="other_human"))
-        # U3 "unsubscribe" + the model says no -> the card; U4 Unsubscribe on it (twice)
-        a3, f3, s3, at3, un3 = setup("card@keener.com")
+        rows2b, list2b = appended(f2b), listed(a2b, "visit@keener.com")
+        # U3 "unsubscribe" + the model says no -> a hard no, never unsubscribed, nothing in Slack
+        a3, f3, s3, at3, un3 = setup("kw@keener.com")
         f3.history = history(mid="<u3@x>", text="unsubscribe")
         f3.model_outputs = [model("hard_no", False)]
-        r3 = a3.handle_reply(uev("unsubscribe", "<u3@x>", "card@keener.com"))
-        st3 = json.loads(json.dumps(s3.data.get(a3.thread_key("card@keener.com")) or {}))
-        posts3, rows3 = top_posts(f3), appended(f3)
-        writes3 = (len(un3), len(at3.merges), len(at3.requests))
-        card3_ts = (st3.get(UNSUB_CONFIRM) or {}).get("ts")
-        on3_before = list(f3.reactions.get(str(card3_ts)) or [])
-        # the morning digest x the card (integration, 2026-10-09): listed while pending
-        dig3 = a3.digest_items()
-        digest3 = a3.digest(apply=True)
-        digest3_post = (top_posts(f3) or [{}])[-1]
-        r4 = click(a3, UNSUB_ACTION_ID, "card@keener.com")
-        r4b = click(a3, UNSUB_ACTION_ID + "__2", "card@keener.com")
-        st4 = s3.data.get(a3.thread_key("card@keener.com")) or {}
-        dig4 = a3.digest_items()
-        upd4 = [c["body"] for c in f3.slack("chat.update") if c["body"].get("ts") == card3_ts]
-        # U5 "unsubscribe" + model no -> card -> Not an opt-out: the normal objection flow, a draft
+        r3 = a3.handle_reply(uev("unsubscribe", "<u3@x>", "kw@keener.com"))
+        rows3, list3 = appended(f3), listed(a3, "kw@keener.com")
+        # U4 an OLD card (none in prod): Unsubscribe on it (twice) still works
+        a4, f4, s4, at4, un4 = setup("card@keener.com")
+        card4_ts = old_card(a4, f4, s4, "card@keener.com", "unsubscribe", "<u4@x>")
+        dig4_before = a4.digest_items()   # the digest still lists an old pending card...
+        r4 = click(a4, UNSUB_ACTION_ID, "card@keener.com")
+        r4b = click(a4, UNSUB_ACTION_ID + "__2", "card@keener.com")
+        dig4 = a4.digest_items()          # ...and drops it once decided
+        st4 = s4.data.get(a4.thread_key("card@keener.com")) or {}
+        upd4 = [c["body"] for c in f4.slack("chat.update") if c["body"].get("ts") == card4_ts]
+        # U5 an OLD card -> Not an opt-out: the normal objection flow, a draft
         a5, f5, s5, at5, un5 = setup("notout@keener.com")
+        card5_ts = old_card(a5, f5, s5, "notout@keener.com", "unsubscribe", "<u5@x>")
         f5.history = history(mid="<u5@x>", text="unsubscribe")
-        f5.model_outputs = [model("soft_no", False), soft]
-        r5a = a5.handle_reply(uev("unsubscribe", "<u5@x>", "notout@keener.com"))
-        card5_ts = ((s5.data.get(a5.thread_key("notout@keener.com")) or {}).get(UNSUB_CONFIRM) or {}).get("ts")
+        f5.model_outputs = [soft]
         r5 = click(a5, UNSUB_NO_ACTION_ID, "notout@keener.com")
         r5b = click(a5, UNSUB_NO_ACTION_ID, "notout@keener.com")
         st5 = s5.data.get(a5.thread_key("notout@keener.com")) or {}
@@ -10082,13 +10095,14 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
         seeded["follow_up"] = {"date": "2026-10-12", "promised_at": "2026-10-08T07:00:00.000Z"}
         s6.put(key6, seeded)
         parent6 = seeded.get("thread_ts")
+        posts6 = len(f6.slack("chat.postMessage"))
         f6.history = history(mid="<u6b@x>", text="Please take me off your list.")
         f6.model_outputs = [model("hard_no", True)]
         r6 = a6.handle_reply(uev("Please take me off your list.", "<u6b@x>", "thread@keener.com"))
         st6 = s6.data.get(key6) or {}
         draft6 = s6.data.get(a6.draft_key(r6a.get("draft_id") or "")) or {}
-        line6 = [p for p in top_posts(f6) if p["text"].startswith("⛔ Unsubscribed")]
-        in_thread6 = [c["body"] for c in f6.slack("chat.postMessage") if c["body"].get("thread_ts") == parent6]
+        new_posts6 = f6.slack("chat.postMessage")[posts6:]
+        list6 = listed(a6, "thread@keener.com")
         fu6 = a6.followups(apply=False)
         send6 = a6.handle_action({"action": "send", "draft_id": r6a.get("draft_id"), "user_name": "luka"})
         # U7 they write again after unsubscribing: posted, never answered
@@ -10096,11 +10110,12 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
         f6.history = history(mid="<u6c@x>", text="Ok, sorry about that.")
         r7 = a6.handle_reply(uev("Ok, sorry about that.", "<u6c@x>", "thread@keener.com", jev="other_human"))
         in_thread7 = [c["body"] for c in f6.slack("chat.postMessage") if c["body"].get("thread_ts") == parent6]
-        # U8 the keyword, the model call fails -> the card
+        # U8 the keyword, the model call fails -> a hard no, never unsubscribed
         a8, f8, s8, at8, un8 = setup("down@keener.com")
         f8.history = history(mid="<u8@x>", text="Please remove me from your list.")
         f8.model_outputs = [{"status": 500}]
         r8 = a8.handle_reply(uev("Please remove me from your list.", "<u8@x>", "down@keener.com"))
+        rows8 = appended(f8)
         # U9 dev (DEV_FIXTURES): Attio skipped; already do-not-contact: not merged again
         a9, _f9, _s9 = make()
         dev9 = a9._attio_block("x@y.com", None)
@@ -10115,8 +10130,32 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
         f11.history = history(mid="<u11@x>", text="I'm out of the office. To unsubscribe from our newsletter, reply.")
         r11 = a11.handle_reply(uev("I'm out of the office. To unsubscribe from our newsletter, reply.", "<u11@x>",
                                    "ooo@keener.com", jev="out_of_office"))
+        # U12 their own thread (an open draft), then "unsubscribe" + model no -> a hard no, the thread closed
+        a12, f12, s12, at12, un12 = setup("own@keener.com")
+        f12.history = history(mid="<u12a@x>", text="What does it cost?")
+        f12.model_outputs = [q_out]
+        r12a = a12.handle_reply(uev("What does it cost?", "<u12a@x>", "own@keener.com", jev="question",
+                                    positive=True))
+        key12 = a12.thread_key("own@keener.com")
+        parent12 = (s12.data.get(key12) or {}).get("thread_ts")
+        posts12 = len(f12.slack("chat.postMessage"))
+        f12.history = history(mid="<u12b@x>", text="unsubscribe")
+        f12.model_outputs = [model("hard_no", False)]
+        r12 = a12.handle_reply(uev("unsubscribe", "<u12b@x>", "own@keener.com"))
+        st12 = s12.data.get(key12) or {}
+        draft12 = s12.data.get(a12.draft_key(r12a.get("draft_id") or "")) or {}
+        rows12, list12 = appended(f12), listed(a12, "own@keener.com")
+        send12 = a12.handle_action({"action": "send", "draft_id": r12a.get("draft_id"), "user_name": "luka"})
+        # U13 a colleague writes "Please remove me from your list." (keyword + model agree): a quiet hard no
+        a13, f13, s13, at13, un13 = setup("lead13@keener.com")
+        f13.history = history(mid="<u13@x>", text="Please remove me from your list.")
+        f13.model_outputs = [model("hard_no", True)]
+        r13 = a13.handle_reply(dict(uev("Please remove me from your list.", "<u13@x>", "lead13@keener.com"),
+                                    reply_from={"email": "bob@keener.com", "name": "Bob Keener"}))
+        rows13, list13 = appended(f13), listed(a13, "lead13@keener.com")
 
-    print("systematic unsubscribe (Luka, 2026-10-09: \"the stop/unsubscribe to be systematic\")")
+    print("systematic unsubscribe (Luka, 2026-10-09: \"the stop/unsubscribe to be systematic\"; "
+          "no unsubscribe alerts in Slack)")
     yes = ["Stop", "STOP", "Stop.", "Please stop", "unsubscribe", "Unsubscribe me please",
            "Please remove me from your list", "take me off your list", "Do not contact me again",
            "don't contact us", "Don’t email me again", "do not email", "No more emails please",
@@ -10135,7 +10174,6 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
            OBJECTION_SCHEMA["properties"].get("opt_out") == {"type": "boolean"}
            and "opt_out" in OBJECTION_SCHEMA["required"] and "opt_out: true only when" in OBJECTION_INSTRUCTIONS,
            failures)
-    line1 = posts1[0] if posts1 else {"text": "", "blocks": []}
     _check("'Stop' + model opt_out: Smartlead global unsubscribe once, Attio do_not_contact by record id, "
            "the Campaign queue entry removed (not the other list's), never an email",
            r1.get("action") == "unsubscribed" and r1.get("by") == "auto" and un1 == ["/leads/4713616226/unsubscribe"]
@@ -10143,89 +10181,97 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
            and ("DELETE", f"/lists/{CAMPAIGN_QUEUE_LIST_ID}/entries/e-1") in at1.requests
            and not any("e-2" in p for _, p in at1.requests) and r1.get("queue_removed") == 1
            and f1.sends() == [] and len(f1.model_calls()) == 1, failures)
-    _check("'Stop': ONE compact ⚪ line in #alerts '⛔ Unsubscribed · Alison Sowers (Keener Management) · "
-           "said: Stop', no buttons, ⚪ on it, the lead's state stopped",
-           len(posts1) == 1 and line1["text"] == "⛔ Unsubscribed · Alison Sowers (Keener Management) · said: Stop"
-           and not action_ids(line1) and len(line1["blocks"]) == 1
-           and f1.reactions.get(str(st1.get("thread_ts"))) == [REACTION_ARCHIVED]
-           and is_opted_out(st1) and st1.get("kind") == UNSUB_KIND and (st1.get("opted_out") or {}).get("by") == "auto"
-           and status_reaction(st1) == REACTION_ARCHIVED, failures)
+    _check("'Stop': nothing in Slack at all (no line, no card, no reaction, no update); the lead's state "
+           "stopped (opted_out by auto, no Slack parent)",
+           slack_calls(f1) == [] and is_opted_out(st1) and st1.get("kind") == UNSUB_KIND
+           and (st1.get("opted_out") or {}).get("by") == "auto" and not st1.get("thread_ts")
+           and st1.get("status") == "⛔ unsubscribed", failures)
     _check("'Stop': the sheet row Type 'unsubscribed', How 'no reply (opt-out)', Smartlead category 3",
            len(rows1) == 1 and rows1[0][7] == "unsubscribed" and rows1[0][9] == "no reply (opt-out)"
            and [p["category_id"] for p in f1.category_posts] == [3], failures)
+    _check("'Stop': the lists say intent unsubscribed, Stopped - unsubscribed, no next step",
+           r1.get("intent") == "unsubscribed" and list1.get("intent") == "unsubscribed"
+           and list1.get("chase_status") == lead_lists.STOPPED and not list1.get("next_step"), failures)
     _check("'please stop by our office Tuesday' (model no): no keyword, the normal flow (a draft), "
            "nothing unsubscribed",
            r2.get("action") == "reply_opened" and r2.get("decision") == "draft" and un2 == []
            and at2.merges == [] and f2.sends() == [], failures)
-    _check("...and when the model misreads it as an opt-out: only the card, never automatic",
-           r2b.get("action") == "unsub_card" and r2b.get("opt_out_keyword") is False
-           and r2b.get("opt_out_model") is True and un2b == [] and at2b.merges == [] and f2b.sends() == [],
-           failures)
-    card3 = posts3[0] if posts3 else {"text": "", "blocks": []}
-    pend3 = st3.get(UNSUB_CONFIRM) or {}
-    _check("'unsubscribe' + model no: one compact card 'Unsubscribe? · Alison Sowers (Keener Management) · "
-           "“unsubscribe”' with Unsubscribe / Not an opt-out (value = the address), 🟠 on it",
-           r3.get("action") == "unsub_card" and r3.get("opt_out_keyword") is True and r3.get("opt_out_model") is False
-           and len(posts3) == 1 and card3["text"].startswith("Unsubscribe? · Alison Sowers (Keener Management)")
-           and action_ids(card3) == [UNSUB_ACTION_ID, UNSUB_NO_ACTION_ID]
-           and all(e.get("value") == "card@keener.com" for b in card3["blocks"] if b.get("type") == "actions"
-                   for e in b["elements"])
-           and on3_before == [REACTION_PENDING], failures)
-    _check("the card waits on the thread state (unsub_confirm, kind/status pending, its sheet row) for the "
-           "morning digest; nothing unsubscribed, nothing sent; the row says 'unsubscribe?'",
-           pend3.get("kind") == UNSUB_CONFIRM and pend3.get("status") == "pending" and pend3.get("ts") == card3_ts
-           and pend3.get("sheet_row") and st3.get("kind") == UNSUB_KIND and writes3 == (0, 0, 0) and f3.sends() == []
-           and rows3 and rows3[0][7] == "unsubscribe?" and rows3[0][9] == "waiting on Luka (Unsubscribe?)"
-           and "keyword yes, model no" in (rows3[0][14] or ""), failures)
-    _check("Unsubscribe click: the opt-out by luka (Smartlead once, Attio, queue), the card becomes the "
-           "⛔ line without buttons, ⚪ replaces 🟠, the row H-J 'unsubscribed'/''/'no reply (opt-out)'",
-           r4.get("action") == "unsubscribed" and r4.get("by") == "luka" and len(un3) == 1
-           and at3.merges == [("people", "p-card", {"do_not_contact": True})]
+    _check("...and when only the model reads it as an opt-out: a hard no (model), nothing in Slack, never "
+           "unsubscribed, never answered, no thread kept",
+           r2b.get("action") == "hard_no" and r2b.get("possible_opt_out") == "model"
+           and r2b.get("opt_out_keyword") is False and r2b.get("opt_out_model") is True
+           and slack_calls(f2b) == [] and un2b == [] and at2b.merges == [] and f2b.sends() == []
+           and a2b.thread_key("visit@keener.com") not in s2b.data, failures)
+    _check("model only: sheet Type 'hard no', Notes 'possible opt-out (model), not unsubscribed', category 3; "
+           "the lists say hard no, Closed - said no",
+           len(rows2b) == 1 and rows2b[0][7] == "hard no" and rows2b[0][9] == "no reply needed"
+           and rows2b[0][14] == "possible opt-out (model), not unsubscribed"
+           and [p["category_id"] for p in f2b.category_posts] == [3]
+           and list2b.get("intent") == "hard no" and list2b.get("chase_status") == lead_lists.CLOSED_NO, failures)
+    _check("'unsubscribe' + model no: a hard no (keyword), nothing in Slack, nothing unsubscribed (no Smartlead, "
+           "no Attio, no queue write), never answered, no thread kept",
+           r3.get("action") == "hard_no" and r3.get("possible_opt_out") == "keyword"
+           and r3.get("opt_out_keyword") is True and r3.get("opt_out_model") is False
+           and slack_calls(f3) == [] and un3 == [] and at3.merges == [] and at3.requests == []
+           and f3.sends() == [] and a3.thread_key("kw@keener.com") not in s3.data, failures)
+    _check("keyword only: sheet Type 'hard no', How 'no reply needed', Notes 'possible opt-out (keyword), not "
+           "unsubscribed', category 3; the lists say hard no, Closed - said no",
+           len(rows3) == 1 and rows3[0][7] == "hard no" and rows3[0][9] == "no reply needed"
+           and rows3[0][14] == "possible opt-out (keyword), not unsubscribed"
+           and [p["category_id"] for p in f3.category_posts] == [3]
+           and list3.get("intent") == "hard no" and list3.get("chase_status") == lead_lists.CLOSED_NO, failures)
+    _check("an old card's Unsubscribe click still works: the opt-out by luka (Smartlead once, Attio, queue), the "
+           "card becomes the ⛔ line without buttons, ⚪ replaces 🟠, the row H-J 'unsubscribed'/''/'no reply "
+           "(opt-out)'",
+           r4.get("action") == "unsubscribed" and r4.get("by") == "luka" and len(un4) == 1
+           and at4.merges == [("people", "p-card", {"do_not_contact": True})]
            and upd4 and upd4[-1]["text"].startswith("⛔ Unsubscribed · Alison Sowers") and not action_ids(upd4[-1])
            and "by luka" in json.dumps(upd4[-1]["blocks"])
-           and f3.reactions.get(str(card3_ts)) == [REACTION_ARCHIVED]
+           and f4.reactions.get(str(card4_ts)) == [REACTION_ARCHIVED]
            and (st4.get("opted_out") or {}).get("by") == "luka"
            and (st4.get(UNSUB_CONFIRM) or {}).get("status") == "unsubscribed"
-           and ["unsubscribed", "", "no reply (opt-out)"] in hj_updates(f3)
-           and [p["category_id"] for p in f3.category_posts][-1:] == [3] and f3.sends() == [], failures)
+           and ["unsubscribed", "", "no reply (opt-out)"] in hj_updates(f4)
+           and [p["category_id"] for p in f4.category_posts][-1:] == [3] and f4.sends() == [], failures)
     _check("a second Unsubscribe click is a no-op (nothing called twice)",
-           r4b.get("action") == "noop" and len(un3) == 1 and len(at3.merges) == 1, failures)
+           r4b.get("action") == "noop" and len(un4) == 1 and len(at4.merges) == 1, failures)
     upd5_last = upd5[-1] if upd5 else {"blocks": [], "text": ""}
-    _check("Not an opt-out: the normal objection flow (a soft-no DRAFT in its own compact thread), nothing "
-           "unsubscribed, the card says so without buttons and goes ⚪",
-           r5a.get("action") == "unsub_card" and r5.get("action") == "not_opt_out"
-           and r5.get("reply_action") == "objection_opened" and r5.get("decision") == "draft"
-           and un5 == [] and at5.merges == [] and f5.sends() == [] and len(f5.model_calls()) == 2
+    _check("an old card's Not an opt-out: the normal objection flow (a soft-no DRAFT in its own compact thread), "
+           "nothing unsubscribed, the card says so without buttons and goes ⚪",
+           r5.get("action") == "not_opt_out" and r5.get("reply_action") == "objection_opened"
+           and r5.get("decision") == "draft" and un5 == [] and at5.merges == [] and f5.sends() == []
+           and len(f5.model_calls()) == 1
            and "Not an opt-out (by luka): a draft is waiting" in json.dumps(upd5_last["blocks"])
            and not action_ids(upd5_last) and f5.reactions.get(str(card5_ts)) == [REACTION_ARCHIVED]
            and st5.get("kind") == "objection" and (st5.get(UNSUB_CONFIRM) or {}).get("status") == "not_opt_out",
            failures)
-    rows5 = appended(f5)
-    _check("Not an opt-out: no second sheet row; the card's row now reads 'soft no' / the draft / "
-           "'draft waiting' and the new draft is linked to it (Send fills I-L there)",
-           len(rows5) == 1 and any(v[0] == "soft no" and str(v[1]).startswith("DRAFT: ") and v[2] == "draft waiting"
-                                   for v in hj_updates(f5))
-           and draft5.get("sheet_row") == (st5.get(UNSUB_CONFIRM) or {}).get("sheet_row")
-           and (st5.get("objection") or {}).get("sheet_row") == draft5.get("sheet_row")
+    _check("Not an opt-out: no new sheet row; the card's row 7 now reads 'soft no' / the draft / "
+           "'draft waiting' and the new draft is linked to it (Send fills I-L there); a second click is a no-op",
+           appended(f5) == [] and any(v[0] == "soft no" and str(v[1]).startswith("DRAFT: ")
+                                      and v[2] == "draft waiting" for v in hj_updates(f5))
+           and draft5.get("sheet_row") == 7 and (st5.get("objection") or {}).get("sheet_row") == 7
            and r5b.get("action") == "noop", failures)
-    _check("their own thread: 'Please take me off your list.' + model -> unsubscribed; their reply posted in "
-           "the thread, a separate ⚪ line, the parent ⚪, the open draft deleted, the promised follow-up dropped",
+    _check("their own thread: 'Please take me off your list.' + model -> unsubscribed with nothing posted "
+           "(no line, their reply not posted); the parent reads '⛔ unsubscribed' ⚪, the open draft deleted, "
+           "the promised follow-up dropped",
            r6a.get("decision") == "draft" and r6.get("action") == "unsubscribed" and len(un6) == 1
-           and len(line6) == 1 and f6.reactions.get(str(parent6)) == [REACTION_ARCHIVED]
-           and any("Please take me off your list." in json.dumps(b) for b in in_thread6)
+           and new_posts6 == [] and f6.reactions.get(str(parent6)) == [REACTION_ARCHIVED]
            and draft6.get("status") == "superseded" and draft6.get("deleted")
            and "follow_up" not in st6 and ((st6.get("opted_out") or {}).get("follow_up") or {}).get("date") == "2026-10-12"
            and not any(t.get("lead") == "thread@keener.com" and t.get("action") in ("would draft", "drafted")
                        for t in fu6.get("threads") or [])
-           and st6.get("status") == "⛔ unsubscribed", failures)
+           and st6.get("status") == "⛔ unsubscribed"
+           and list6.get("intent") == "unsubscribed" and list6.get("chase_status") == lead_lists.STOPPED, failures)
     _check("Send on a draft from before the opt-out sends nothing",
            send6.get("action") == "noop" and f6.sends() == [], failures)
     _check("they write again after unsubscribing: posted in their thread, never answered, no model call",
            r7.get("action") == "after_opt_out" and len(f6.model_calls()) == models6 and f6.sends() == []
            and "not answered" in json.dumps(in_thread7[-1] if in_thread7 else {}), failures)
-    _check("keyword + the model call failing: the card, never automatic",
-           r8.get("action") == "unsub_card" and r8.get("opt_out_model") is None and un8 == [] and at8.merges == [],
-           failures)
+    _check("keyword + the model call failing: a hard no ('keyword, model failed'), nothing in Slack, never "
+           "unsubscribed",
+           r8.get("action") == "hard_no" and r8.get("opt_out_model") is None
+           and r8.get("possible_opt_out") == "keyword, model failed" and slack_calls(f8) == []
+           and un8 == [] and at8.merges == [] and len(rows8) == 1 and rows8[0][7] == "hard no"
+           and rows8[0][14] == "possible opt-out (keyword, model failed), not unsubscribed", failures)
     _check("dev (DEV_FIXTURES): Attio skipped; a person already do-not-contact is not merged again but "
            "still taken off the queue",
            dev9.get("attio") == "skipped (dev)" and dnc9.get("attio") == "do_not_contact already set"
@@ -10233,19 +10279,41 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
     _check("no Smartlead key: reported as failed, never as unsubscribed",
            nokey10.startswith("failed") and unsub_problems({"smartlead": nokey10, "attio": "do_not_contact set"}),
            failures)
-    _check("an out-of-office mentioning 'unsubscribe' is never checked: quiet, no model call, no card",
-           r11.get("action") == "quiet" and f11.model_calls() == [] and top_posts(f11) == [] and un11 == [],
+    _check("an out-of-office mentioning 'unsubscribe' is never checked: quiet, no model call, nothing in Slack",
+           r11.get("action") == "quiet" and f11.model_calls() == [] and slack_calls(f11) == [] and un11 == [],
            failures)
-    _check("the pending card carries the referral card's shape for the digest's links",
-           (pend3.get("card") or {}).get("ts") == card3_ts, failures)
-    card_link = slack_thread_link(pend3.get("channel"), card3_ts)
-    _check("the morning digest lists the real pending card (state['unsub_confirm'], kind unsub_confirm, status "
-           "pending, card {channel, ts}) once, as 'unsubscribe?', linking to the card; one ☀️ Morning post",
-           [(i["type"], i["name"], i["link"]) for i in dig3] == [("unsubscribe?", "Alison Sowers", card_link)]
-           and digest3.get("posted") and digest3.get("count") == 1
-           and str(digest3_post.get("text", "")).startswith("☀️ Morning: 1 draft waiting")
-           and "unsubscribe?" in json.dumps(digest3_post.get("blocks")), failures)
-    _check("...and drops it once Luka clicked Unsubscribe", dig4 == [], failures)
+    _check("their own thread: 'unsubscribe' + model no -> a hard no, nothing posted, never unsubscribed; the "
+           "open draft deleted, the chase Stopped (not as unsubscribed), the parent ⚪, the lists Closed - said no",
+           r12a.get("decision") == "draft" and r12.get("action") == "hard_no"
+           and r12.get("possible_opt_out") == "keyword" and len(f12.slack("chat.postMessage")) == posts12
+           and un12 == [] and at12.merges == [] and not is_opted_out(st12)
+           and st12.get("chase_status") == chase_mod.STOPPED
+           and "unsubscribed" not in str(st12.get("chase_reason") or "")
+           and (st12.get("possible_opt_out") or {}).get("keyword") is True
+           and draft12.get("status") == "superseded" and draft12.get("deleted") and st12.get("open_drafts") == []
+           and status_reaction(st12) == REACTION_ARCHIVED and f12.reactions.get(str(parent12)) == [REACTION_ARCHIVED]
+           and rows12 and rows12[-1][7] == "hard no"
+           and rows12[-1][14] == "possible opt-out (keyword), not unsubscribed"
+           and list12.get("intent") == "hard no" and list12.get("chase_status") == lead_lists.CLOSED_NO, failures)
+    _check("...and Send on the draft from before it sends nothing",
+           send12.get("action") == "noop" and f12.sends() == [], failures)
+    _check("a later reply re-opens the parent's reaction rules (the hard no closed only what came before)",
+           status_reaction({**st12, "last_reply_at": "2999-01-01T00:00:00.000Z"}) == REACTION_PENDING, failures)
+    _check("a colleague's 'Please remove me from your list.' (keyword + model agree): a quiet hard no, nothing "
+           "in Slack, the LEAD never unsubscribed (no Smartlead, no Attio do_not_contact, no queue write), "
+           "never answered",
+           r13.get("action") == "hard_no" and r13.get("possible_opt_out") == "written by bob@keener.com, not the lead"
+           and slack_calls(f13) == [] and un13 == [] and at13.merges == [] and at13.requests == []
+           and f13.sends() == [], failures)
+    _check("...sheet Notes 'possible opt-out (written by bob@keener.com, not the lead), not unsubscribed', Type "
+           "'hard no', category 3; the lists say hard no, Closed - said no",
+           len(rows13) == 1 and rows13[0][7] == "hard no"
+           and rows13[0][14] == "possible opt-out (written by bob@keener.com, not the lead), not unsubscribed"
+           and [p["category_id"] for p in f13.category_posts] == [3]
+           and list13.get("intent") == "hard no" and list13.get("chase_status") == lead_lists.CLOSED_NO, failures)
+    _check("the morning digest still lists an old pending card once (as 'unsubscribe?') and drops it once decided",
+           [(i["type"], i["name"]) for i in dig4_before] == [("unsubscribe?", "Alison Sowers")] and dig4 == [],
+           failures)
     _check("the Slack route's ids parse: fastreply_unsub / fastreply_unsub_no (and a __2 suffix)",
            parse_action({"type": "block_actions", "user": {"name": "luka"},
                          "actions": [{"action_id": "fastreply_unsub__2", "value": "a@b.c"}]}) == ("unsub", "a@b.c", "luka")
@@ -10286,7 +10354,8 @@ def _review_selftest(make, event, history, yes_out: dict, question_out: dict, no
 
     soft = objection("soft_no", text="Totally fair, Dana. Is it timing?\n\nEither way, I'll stop emailing.")
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-        # V1 an Unsubscribe? card in their own thread: the open draft can never go out
+        # V1 a possible opt-out in their own thread (a quiet hard no since 2026-10-09): the open draft can
+        # never go out
         a1, f1, s1 = make()
         f1.history = history()
         f1.model_outputs = [question_out]
@@ -10294,8 +10363,10 @@ def _review_selftest(make, event, history, yes_out: dict, question_out: dict, no
         a1.now = lambda: later
         f1.history = history() + [reply_item("<v1@x>", "please don't email me until Q1", later)]
         f1.model_outputs = [objection("soft_no", opt_out=False)]
+        posts1_before = len(f1.slack("chat.postMessage"))
         r1 = a1.handle_reply(event(mid="<v1@x>", text="please don't email me until Q1", positive=False,
                                    needs=False, reply_class={"type": "not_interested", "confidence": 0.9}))
+        posts1 = len(f1.slack("chat.postMessage"))
         st1 = s1.data.get(a1.thread_key(lead)) or {}
         dr1 = s1.data.get(a1.draft_key(d1 or "x")) or {}
         dig1 = a1.digest_items()
@@ -10370,14 +10441,14 @@ def _review_selftest(make, event, history, yes_out: dict, question_out: dict, no
         r7 = a7.handle_reply(event(text="I run leasing here, Monday 9am ET works for me.",
                                    reply_from={"email": "bob@devtestrealty.com", "name": "Bob Smith"}))
         dr7 = s7.data.get(a7.draft_key(r7.get("draft_id") or "x")) or {}
-        # V8 a colleague's "remove me": the card, never the lead's automatic opt-out
+        # V8 a colleague's "remove me": a quiet hard no, never the lead's automatic opt-out
         a8, f8, s8 = make()
         f8.history = history(text="Please remove me from your list")
         f8.model_outputs = [objection("hard_no", opt_out=True)]
         r8 = a8.handle_reply(event(text="Please remove me from your list", positive=False, needs=False,
                                    reply_class={"type": "unsubscribe", "confidence": 0.9},
                                    reply_from={"email": "bob@devtestrealty.com", "name": "Bob Smith"}))
-        card8 = (top_posts(f8) or [{}])[0]
+        slack8 = [c for c in f8.calls if c["url"].startswith(SLACK_API)]
         # V9 a person Jev reads as out-of-office at 0.45: never silent
         a9, f9, s9 = make()
         f9.history = history(text="Traveling this week, interested though, ping me Monday")
@@ -10472,11 +10543,11 @@ def _review_selftest(make, event, history, yes_out: dict, question_out: dict, no
         sent18 = html_to_text(((f18.sends() or [{}])[0].get("body") or {}).get("email_body"))
 
     print("review 2026-10-09: sends and safety, silence and state")
-    _check("an Unsubscribe? card in their own thread: the open draft is superseded, the digest lists only the "
-           "card, and Send on the old draft sends nothing",
-           r1.get("action") == "unsub_card" and dr1.get("status") == "superseded" and st1.get("open_drafts") == []
-           and [i["type"] for i in dig1] == ["unsubscribe?"] and send1.get("action") == "noop"
-           and f1.sends() == [], failures)
+    _check("a possible opt-out in their own thread (keyword only): a quiet hard no, the open draft superseded, "
+           "nothing new posted, the digest empty, and Send on the old draft sends nothing",
+           r1.get("action") == "hard_no" and r1.get("possible_opt_out") == "keyword"
+           and dr1.get("status") == "superseded" and st1.get("open_drafts") == [] and posts1 == posts1_before
+           and dig1 == [] and send1.get("action") == "noop" and f1.sends() == [], failures)
     _check("a second no in an objection thread: closed, its unsent soft-no draft superseded, Send sends nothing",
            r2a.get("action") == "objection_opened" and r2.get("action") == "objection_closed"
            and dr2.get("status") == "superseded" and send2.get("action") == "noop" and f2.sends() == [], failures)
@@ -10509,10 +10580,10 @@ def _review_selftest(make, event, history, yes_out: dict, question_out: dict, no
     _check("a colleague names the time: a Book it draft naming who wrote, nothing booked for the lead",
            r7.get("decision") == "draft" and f7.bookings == [] and f7.sends() == [] and dr7.get("book")
            and any("written by bob@devtestrealty.com" in g for g in dr7.get("gate") or []), failures)
-    _check("a colleague's 'remove me' (keyword + model agree): the Unsubscribe? card saying who wrote, never the "
-           "lead's automatic opt-out",
-           r8.get("action") == "unsub_card" and r8.get("opt_out_model") is True
-           and "written by bob@devtestrealty.com, not the lead" in json.dumps(card8.get("blocks"))
+    _check("a colleague's 'remove me' (keyword + model agree): a quiet hard no naming who wrote, nothing in "
+           "Slack, never the lead's automatic opt-out",
+           r8.get("action") == "hard_no" and r8.get("opt_out_model") is True
+           and r8.get("possible_opt_out") == "written by bob@devtestrealty.com, not the lead" and slack8 == []
            and not any(c["path"].endswith("/unsubscribe") for c in f8.calls), failures)
     _check("a person Jev reads as out-of-office at 0.45: answered (a draft in a compact thread), never quiet; "
            "at 0.9 it stays a machine",
@@ -10703,11 +10774,8 @@ def _lead_lists_selftest() -> list[str]:
         f9.history = history("<ll9@x>", "Please remove me.")
         f9.model_outputs = [opt_model(False)]
         r9 = a9.handle_reply(event("h@x.com", "<ll9@x>", "Please remove me.", positive=False, jev="unsubscribe"))
-        rep9a = dict(at9.entry(lead_lists.REPLIED_LIST, "p-h") or {})
-        r9b = a9.handle_action({"type": "block_actions", "user": {"name": "luka"},
-                                "actions": [{"action_id": UNSUB_ACTION_ID, "value": "h@x.com"}]})
         rep9 = at9.entry(lead_lists.REPLIED_LIST, "p-h") or {}
-        st9 = s9.get(a9.thread_key("h@x.com")) or {}
+        slack9 = [c for c in f9.calls if c["url"].startswith(SLACK_API)]
 
     print("Attio lead lists (lead_lists.py, 2026-10-09)")
     _check("a yes auto-sent: replied + interested entries, intent yes, touch 0, their words, Slack link",
@@ -10754,12 +10822,10 @@ def _lead_lists_selftest() -> list[str]:
            r8.get("action") == "unsubscribed" and rep8.get("intent") == "unsubscribed"
            and rep8.get("chase_status") == lead_lists.STOPPED and not rep8.get("next_step")
            and at8.entry(lead_lists.INTERESTED_LIST, "p-h") is None, failures)
-    _check("an Unsubscribe? card: Waiting on Luka while he decides; his Unsubscribe click: intent "
-           "unsubscribed, Stopped - unsubscribed, the chase Stopped",
-           r9.get("action") == "unsub_card" and rep9a.get("chase_status") == lead_lists.WAITING
-           and r9b.get("action") == "unsubscribed" and rep9.get("intent") == "unsubscribed"
-           and rep9.get("chase_status") == lead_lists.STOPPED and st9.get("chase_status") == chase_mod.STOPPED,
-           failures)
+    _check("'Please remove me.' with the model saying no (Luka, 2026-10-09: no unsubscribe alerts in Slack): "
+           "a hard no, nothing in Slack; replied_leads says intent hard no, Closed - said no",
+           r9.get("action") == "hard_no" and r9.get("possible_opt_out") == "keyword" and slack9 == []
+           and rep9.get("intent") == "hard no" and rep9.get("chase_status") == lead_lists.CLOSED_NO, failures)
     _check("every lead-lists log line is one fastreply JSON line",
            all(line.startswith("fastreply {") for line in logs), failures)
     return failures

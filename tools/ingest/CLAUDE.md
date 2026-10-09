@@ -3011,8 +3011,10 @@ reply_text). Kinds:
 
 **Unsubscribe is systematic (Luka 2026-10-09; replaces "never automate DNC" for explicit opt-outs only).**
 Before any other path, a human reply's words (`their_words`) go through `opt_out_words` (stop on its own line, unsubscribe, remove me, take me off, do not / don't contact or email, no more emails, opt out; never "stop by"); a hit asks the objection model too (`opt_out` in `OBJECTION_SCHEMA`; the objection path's own call can raise it alone).
-- Both agree: `SmartleadProvider.unsubscribe_lead` (global, IRREVERSIBLE, over the agent's transport), Attio `do_not_contact = true` (person by email, merged by record id), every `campaign_queue` entry deleted (`GET /objects/people/records/{id}/entries`), the thread state gets `opted_out` (follow-up dropped, open drafts deleted, Send refused, ⚪), one top-level line "⛔ Unsubscribed · Name (Company) · said: …", sheet Type "unsubscribed" / How "no reply (opt-out)", category 3. Never an email; a later reply is posted, never answered. Dev skips Attio.
-- Only one agrees: a compact "Unsubscribe? · Name (Company) · …" card (🟠) with Unsubscribe (`fastreply_unsub`) / Not an opt-out (`fastreply_unsub_no`), value = the address; pending on the thread state as `unsub_confirm` (no thread: a stub state, kind `unsubscribe`, whose parent is the card). Unsubscribe = the above by the clicker; Not an opt-out = the reply re-run through the normal flow as a draft (`opt_out_cleared`), its original sheet row updated (H-J).
+- **Nothing in Slack** (Luka 2026-10-09: "i dont want unsubscribe alerts in slack"): no ⛔ line, no card, no reaction for an opt-out of either kind.
+- Both agree: `SmartleadProvider.unsubscribe_lead` (global, IRREVERSIBLE, over the agent's transport), Attio `do_not_contact = true` (person by email, merged by record id), every `campaign_queue` entry deleted (`GET /objects/people/records/{id}/entries`), the thread state gets `opted_out` (follow-up dropped, open drafts deleted, Send refused; no thread: a state with no conversation, kind `unsubscribe`, no Slack parent; their own thread: their reply not posted, the parent's status "⛔ unsubscribed" ⚪), sheet Type "unsubscribed" / How "no reply (opt-out)" (a failed step in Notes and the `opt_out` log line), category 3, lists intent unsubscribed (Stopped - unsubscribed). Never an email; a later reply in their own thread is posted, never answered. Dev skips Attio.
+- Only one agrees, or someone other than the lead wrote it (`_possible_opt_out`): a hard no, NOT unsubscribed. Quiet, never answered, never chased, category 3; sheet Type "hard no", Notes "possible opt-out (keyword | model | keyword, model failed | written by <address>, not the lead), not unsubscribed"; lists intent hard no (Closed - said no). No thread: nothing kept. Their own thread: open drafts deleted, `chase_status` Stopped (reason never says "unsubscribed"), `possible_opt_out` on the state, the parent ⚪ until they write again.
+- The old "Unsubscribe?" card is never posted now. Its buttons (`fastreply_unsub` / `fastreply_unsub_no`, `_handle_unsub_action`, `unsub_confirm` on the state) still work on an old card (none in prod): Unsubscribe = the above by the clicker; Not an opt-out = the reply re-run as a draft (`opt_out_cleared`), its sheet row updated (H-J).
 - `is_opted_out(state)` is the check every send/chase path must honour. events: `LEAD_UNSUBSCRIBED` sets do_not_contact unless already set.
 
 **Follow-up dates (2026-10-08).** A reply that promises "I'll reach back out
@@ -3379,8 +3381,9 @@ lead to a `dev-fastreply/<lane>/...` campaign with a `+tag` test address
   auto-send or Send that failed with no answer or a 5xx flags the draft
   `send_uncertain_at`; its next click checks from that moment and refuses
   when the read fails.
-- Turns that end without a draft supersede the thread's open drafts: the
-  Unsubscribe? card, a second no, a failed model call (`REPLACED_BY_REPLY`).
+- Turns that end without a draft supersede the thread's open drafts: a
+  possible opt-out (`POSSIBLE_OPT_OUT_HEADER`), a second no, a failed model
+  call (`REPLACED_BY_REPLY`).
 - A reply's `last_reply_at` is written with its message-id claim; a failed
   Slack post alerts top-level (`_orphan_failure`). A failed turn (`ok:
   False`) never changes the chase status.
@@ -3389,7 +3392,10 @@ lead to a `dev-fastreply/<lane>/...` campaign with a `+tag` test address
   booking gate carries the guard notes. The confirmation greets "Thanks."
   when the name is an address or a title.
 - The opt-out is automatic only when the LEAD wrote it: a colleague's
-  stop request is a card. Our own "Either way, I'll stop emailing." is
+  stop request is a quiet hard no (since Luka's "no unsubscribe alerts in
+  slack": no card; the lead NOT unsubscribed; sheet Notes "possible
+  opt-out (written by <address>, not the lead), not unsubscribed"; lists
+  Closed - said no). Our own "Either way, I'll stop emailing." is
   stripped before the keyword check. Out-of-office / bounce counts as a
   machine only at Jev confidence >= 0.6 (`is_machine_reply`).
 - Links are per lane (`lane_allowed_links`): the lane's calendar, info

@@ -33,7 +33,8 @@ const MAX_SKEW_SECONDS = 60 * 5
 // no time zone, REPLY_AUTOBOOK), the referral card's Approve / Skip /
 // level buttons (referral follow-up, 2026-10-08), and the "Unsubscribe?"
 // card's Unsubscribe / Not an opt-out (systematic unsubscribe, 2026-10-09;
-// value = the lead's address).
+// value = the lead's address). No new card is posted since Luka's "no
+// unsubscribe alerts in slack" (2026-10-09); kept so an old card still works.
 const ACTION_IDS = new Set([
   'fastreply_send',
   'fastreply_book',
