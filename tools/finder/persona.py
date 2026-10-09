@@ -294,9 +294,10 @@ def _send(indices: list[int], rows: list[dict], answers: dict, why: dict, *, mod
         if model is None or not model.available():
             why.update({i: 'no_model' for i in batch})
             continue
-        if budget is not None and budget.would_exceed('llm_persona', len(batch)):
-            why.update({i: 'budget' for i in batch})
-            continue
+        # Never gated on the cap, only charged (2026-10-09 reach leak): a row
+        # costs about $0.00005, but the LinkedIn pulls before it overrun their
+        # estimate, so at a $0.20 account cap the gate refused the rows and
+        # 91 people stopped label:unchecked / label:unclassified (b8-b11).
         system = system or build_label_system()
         user = 'TASK: label_personas\n' + '\n'.join(
             json.dumps({'n': j, **rows[i]}) for j, i in enumerate(batch))
@@ -333,8 +334,8 @@ def label_records(records: list[SourceRecord], stage, *, model=None,
     or stopped with a declared reason. Returns the kept records in input
     order. Sets persona / persona_reason / persona_source on every record.
 
-    A row the model had to read but did not answer (no model, budget, error,
-    no reply) fails closed: a check row stops `label:unchecked`, an unknown
+    A row the model had to read but did not answer (no model, an error, no
+    reply) fails closed: a check row stops `label:unchecked`, an unknown
     row `label:unclassified`, and `model_stats['unanswered']` counts them per
     account domain so `find` leaves that account unsearched.
 

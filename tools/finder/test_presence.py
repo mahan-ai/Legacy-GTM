@@ -83,7 +83,27 @@ def test_same_company() -> None:
         {'companyName': 'Zeta Communities', 'companyUniversalName': 'zeta'}, need), False)
     check('a short prefix never matches', presence.same_company(
         {'companyName': 'Bay'}, {'company_name': 'Baymont Partners'}), False)
-    check('blank names never match', presence.same_company({'companyName': ''}, need), False)
+    check('a blank Attio name never matches', presence.same_company(
+        {'companyName': 'Acme'}, {'company_name': ''}), False)
+    # Bug 12 (2026-10-09): a blank company on a current position is no
+    # evidence of leaving, and the account's company page name is a second
+    # name to match (the three li-pool3 owners read `left`).
+    check('a blank position company reads as still there',
+          [presence.same_company({'companyName': c}, need) for c in ('', '  ', None)],
+          [True, True, True])
+    for li, attio, page in (
+            ('Professional Real Estate Appraisal', 'Preas Inc.',
+             'https://www.linkedin.com/company/professional-real-estate-appraisal-services'),
+            ('Imperium, LLC', 'RealWise Property Management',
+             'https://www.linkedin.com/company/imperium-llc')):
+        check(f'{li} is the page {page.rsplit("/", 1)[-1]}', presence.same_company(
+            {'companyName': li}, {'company_name': attio, 'company_linkedin': page}), True)
+    check('another firm matches neither the name nor the page', presence.same_company(
+        {'companyName': 'Zeta Communities'}, need), False)
+    check('a numeric page names nobody', presence.same_company(
+        {'companyName': '10237494'}, {'company_name': 'Acme',
+                                       'company_linkedin': 'https://www.linkedin.com/company/10237494'}),
+          False)
     # 2026-10-09: the same firm under another name is not a leaver.
     for li, attio in (('The Hamilton Companies', 'The Hamilton Company'),
                       ('Bay Management, LLC', 'Bay Property Management Group Austin'),
@@ -108,6 +128,10 @@ def test_judge_profile() -> None:
           ('weak', 'presence:no_current_position'))
     check('another company: left', presence.judge_profile(
         {'currentPosition': [{'companyName': 'Other'}], 'connectionsCount': 5000}, need)[0], 'left')
+    check('a blank current company is never left (RST & Associates, bug 12)', presence.judge_profile(
+        {'currentPosition': [{'companyName': ''}], 'connectionsCount': 5000},
+        {'company_name': 'RST & Associates',
+         'company_linkedin': 'https://www.linkedin.com/company/rst-associates'})[0], 'strong')
     check('500 connections exactly: strong', presence.judge_profile(
         {'currentPosition': at, 'connectionsCount': 500}, need)[0], 'strong')
     check('499: read the activity', presence.judge_profile(

@@ -80,7 +80,9 @@ class Identity:
     # What confirmed the account: 'attio_name' (it spells the domain), 'site'
     # (the homepage writes it), 'site_name' (a homepage firm name spells the
     # domain), 'site_name+linkedin' (a homepage name spells the company
-    # LinkedIn page), 'linkedin' (the company page spells the domain), or ''.
+    # LinkedIn page), 'linkedin' (the company page spells the domain),
+    # 'site_text' (the homepage's visible text carries every meaningful word
+    # of the Attio name), or ''.
     confirmed_by: str = ''
 
 
@@ -388,19 +390,24 @@ def _clean(value: str | None, domain: str, source: str) -> str | None:
 
 
 class _HomeParser(HTMLParser):
-    """og:site_name, the first <title> and the JSON-LD blocks of a page."""
+    """og:site_name, the first <title>, the JSON-LD blocks and the visible
+    text (outside <script> and <style>) of a page."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.site_name: str | None = None
         self.title_parts: list[str] = []
         self.ld_blocks: list[str] = []
+        self.text_parts: list[str] = []
         self._in_title = False
         self._title_done = False
         self._ld: list[str] | None = None
+        self._code = False      # inside <script> or <style>: code, not text
 
     def handle_starttag(self, tag, attrs) -> None:
         a = {k.lower(): v or '' for k, v in attrs}
+        if tag in ('script', 'style'):
+            self._code = True
         if tag == 'meta' and self.site_name is None:
             key = (a.get('property') or a.get('name') or '').strip().lower()
             if key == 'og:site_name' and a.get('content', '').strip():
@@ -411,6 +418,8 @@ class _HomeParser(HTMLParser):
             self._ld = []
 
     def handle_endtag(self, tag) -> None:
+        if tag in ('script', 'style'):
+            self._code = False
         if tag == 'title' and self._in_title:
             self._in_title, self._title_done = False, True
         elif tag == 'script' and self._ld is not None:
@@ -422,6 +431,8 @@ class _HomeParser(HTMLParser):
             self.title_parts.append(data)
         elif self._ld is not None:
             self._ld.append(data)
+        elif not self._code:
+            self.text_parts.append(data)
 
 
 def _ld_names(blocks: list[str]) -> list[str]:
@@ -478,6 +489,25 @@ def site_candidates(html: str, domain: str) -> list[tuple[str, str]]:
                 seen.add(name.casefold())
                 out.append((name, source))
     return out
+
+
+def name_in_text(name: str | None, html: str) -> bool:
+    """Every meaningful word of the name (`name_tokens`: generic words like
+    property, management, group, realty, inc, llc and the dropped) is a word
+    of the page's visible text. Firms on vanity domains write their name in
+    the body, not the title (landlordaustin.com: "RPM Reliable Property
+    Management, Inc., our name, says it all"; 2026-10-09). False when the
+    name has no such word ("Property Management"). Pure."""
+    own = name_tokens(name)
+    if not own or not html:
+        return False
+    parser = _HomeParser()
+    try:
+        parser.feed(html)
+        parser.close()
+    except Exception:  # html.parser is lenient; a broken page just yields less
+        pass
+    return set(own) <= set(_words(' '.join(parser.text_parts)))
 
 
 # --------------------------------------------------------- LinkedIn pages
@@ -599,6 +629,8 @@ def site_identity(account: Account, home: Page | None) -> Identity:
       write   a homepage name that reads as a firm's spells the domain, or a
               homepage name spells the company LinkedIn page (two sources);
       keep    the company LinkedIn page spells the domain (nothing to write);
+      keep    the homepage's visible text carries every meaningful word of
+              the Attio name (a vanity domain whose title names no firm);
       retry   the homepage could not be read: never evidence against the
               firm, so the account is searched again later, not binned;
       unverified  binned.
@@ -644,6 +676,9 @@ def site_identity(account: Account, home: Page | None) -> Identity:
         detail = f'{no_word}; the company page {_slug(page)} does'
         if unread:
             detail += f' (homepage not read: {unread})'
+    elif name_in_text(attio_name, html):
+        action, pick, by = 'keep', (candidates or [(None, None)])[0], 'site_text'
+        detail = f"{no_word}; the homepage text carries its words {name_tokens(attio_name)}"
     elif unread:
         action, pick, by = 'retry', (None, None), ''
         detail = f'homepage not read ({unread}); {no_word}; searched again later, not binned'

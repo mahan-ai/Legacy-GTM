@@ -108,6 +108,10 @@ REAL_CASES = (
     # name verifies; the title writes the Attio name, so it is kept.
     ('Middleton Street Property Management LLC', 'beaufort.rent', 'keep',
      'Middleton Street Property Management', 'title'),
+    # The fixture page names only the agent. The live site also writes
+    # "Vision Real Estate & Property Management" in its body, which since
+    # bug 16 confirms it (test_name_in_homepage_text); this fixture keeps the
+    # person-only page so the batch below still has one binned account.
     ('Vision Real Estate & Property Management', 'realestate-elevated.com', 'unverified',
      'Emily Kelley', 'title'),
 )
@@ -786,8 +790,10 @@ BINNED = _load('binned_2026-10-08.json')
 # The 36 accounts the identity station binned 2026-10-05..08 (Attio
 # icp_status Unreachable), with the homepage heads fetched 2026-10-08
 # (`fixtures/identity/binned_2026-10-08.json`). domain -> (action,
-# confirmed_by, site name). Four stay binned: nothing on the homepage, the
-# domain or the company page ties the Attio record to the domain.
+# confirmed_by, site name). Four stay binned on these heads: nothing on the
+# homepage head, the domain or the company page ties the Attio record to the
+# domain. The live bodies of all four name the firm, which confirms them
+# since bug 16 (2026-10-09, test_name_in_homepage_text).
 BINNED_WANT = {
     'jewishhomelife.org': ('keep', 'linkedin', None),          # 403; jewish-homelife
     '3lliving.com': ('write', 'site_name', '3L Living'),       # 3l + living
@@ -1221,12 +1227,69 @@ def test_identity_command_icp() -> None:
               (0, [], {'icp_status set': 1, 'no model': 7}))
 
 
+def test_name_in_homepage_text() -> None:
+    """Bug 16 (2026-10-09): firms on vanity domains whose title names no
+    firm write their name in the homepage body. Every meaningful word of
+    the Attio name in the visible text confirms the account (`keep`,
+    `site_text`); generic words alone, a missing word, or words only in a
+    script never do. Bodies are short excerpts of the live homepages."""
+    li = 'https://www.linkedin.com/company/'
+    cases = (
+        ('landlordaustin.com', 'RPM Reliable Property Management, Inc.',
+         li + 'reliable-property-management-inc.',
+         '<html><head><title>Home </title></head><body><p>Button</p><h2>RPM Reliable '
+         'Property Management</h2><p>RPM Reliable Property Management, Inc., our name, '
+         'says it all.</p></body></html>', ('keep', 'site_text')),
+        ('inv-rel.com', 'Investment Realty, Inc. - Ft. Leonard Wood', li + 'investment-realty-inc',
+         '<html><head><title>Real Estate and Apartment Complexes in Rolla and St. Robert'
+         '</title></head><body><h1>Welcome to Investment Realty, Inc.!</h1><p>my wife was '
+         'stationed in fort leonard wood base.</p></body></html>', ('keep', 'site_text')),
+        ('899-rent.com', 'Louisiana Coastal Management', li + 'louisiana-coastal-management',
+         '<html><head><title>Rent</title></head><body><h1>Welcome to LA COASTAL MANAGEMENT'
+         '</h1><p>an American zoo located in New Orleans, Louisiana.</p></body></html>',
+         ('keep', 'site_text')),
+        # The live realestate-elevated.com (binned 2026-10-05 as an agent's site).
+        ('realestate-elevated.com', 'Vision Real Estate & Property Management', None,
+         '<html><head><title>Home - Emily Kelley</title></head><body><p>TWO STATES. ONE '
+         'TRUSTED TEAM.</p><h1>Vision Real Estate &amp; Property Management</h1><p>A local, '
+         'boutique real estate and property management</p></body></html>', ('keep', 'site_text')),
+        # Generic words only: nothing distinctive to find (left for a human look).
+        ('mgmtpmi.com', 'Property Management', li + 'rentpmi',
+         '<html><head><meta property="og:site_name" content="Property Management, Inc">'
+         '</head><body><p>Property Management, Inc</p></body></html>', ('unverified', '')),
+        # One of the two distinctive words is missing from the page.
+        ('899-rent.com', 'Louisiana Coastal Management', None,
+         '<html><head><title>Rent</title></head><body><p>Welcome to Coastal Rentals</p>'
+         '</body></html>', ('unverified', '')),
+        # The words sit only in a script or a style block, never the visible text.
+        ('landlordaustin.com', 'RPM Reliable Property Management, Inc.', None,
+         '<html><head><title>Home</title><style>.rpm{}</style></head><body><script>'
+         'var name = "RPM Reliable";</script><p>Austin homes</p></body></html>',
+         ('unverified', '')),
+    )
+    for domain, name, page, html, want in cases:
+        got = idm.site_identity(account(domain, name, page), html_page(html, f'https://{domain}/'))
+        check(f'homepage text: {name} / {domain}', (got.name_action, got.confirmed_by), want)
+    # A homepage not read has no text: still retry, never confirmed by it.
+    got = idm.site_identity(account('899-rent.com', 'Louisiana Coastal Management'),
+                            Page(status=403, url='https://899-rent.com/',
+                                 text='<p>Louisiana Coastal Management</p>'))
+    check('a 403 body is never read as homepage text', got.name_action, 'retry')
+    # Attio's own name confirmed by the body never replaces a firm name the
+    # homepage writes: the site's firm name still wins (`write`).
+    got = idm.site_identity(account('irtliving.com', 'Highland Ridge Apartments'),
+                            html_page('<title>IRT Living</title><p>Highland Ridge</p>'))
+    check('a firm name on the homepage still beats the body text',
+          (got.name_action, got.confirmed_by, got.site_name), ('write', 'site_name', 'IRT Living'))
+
+
 TESTS = (
     test_real_name_cases, test_verification, test_candidates, test_review_cases, test_linkedin_rules,
     test_repair_unit, test_label_account_text, test_find_batch, test_no_budget_no_repair_search,
     test_identity_command, test_binned_batch_cases, test_spelled_rules, test_page_rules,
     test_candidates_2026_10_08, test_retry_in_find, test_unread_history, test_retry_cap_in_find,
     test_retry_cap_in_identity_command, test_icp_unit, test_identity_command_icp,
+    test_name_in_homepage_text,
 )
 
 

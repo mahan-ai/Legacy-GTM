@@ -194,14 +194,29 @@ def same_company(position: dict, need: dict) -> bool:
     is enough (a false `left` would also stop the person's email): the
     company LinkedIn page (slug or universal name), the company name read
     the way `rank._company_matches` reads it, or one name key starting
-    with the other (at least `NAME_PREFIX_MIN` characters)."""
+    with the other (at least `NAME_PREFIX_MIN` characters), against the
+    Attio name or the account's company page name (its slug, hyphens as
+    spaces). A position with no company name is no evidence of leaving,
+    so it reads as still there (2026-10-09, bug 12: Preas Inc's page is
+    professional-real-estate-appraisal-services, RealWise's imperium-llc,
+    and RST & Associates' owner had a blank company; all three read
+    `left`)."""
     account_slug = _slug(need.get('company_linkedin'), 'company')
     if account_slug and account_slug in (
             _slug(position.get('companyLinkedinUrl'), 'company'),
             (position.get('companyUniversalName') or '').strip().lower()):
         return True
-    have = _company_key(position.get('companyName'))
-    want = _company_key(need.get('company_name'))
+    if not (position.get('companyName') or '').strip():
+        return True
+    page_name = '' if account_slug.replace('-', '').isdigit() else account_slug.replace('-', ' ')
+    return any(_same_name(position.get('companyName'), want)
+               for want in (need.get('company_name'), page_name))
+
+
+def _same_name(position_name: str | None, account_name: str | None) -> bool:
+    """The position's company name and one account name are one firm."""
+    have = _company_key(position_name)
+    want = _company_key(account_name)
     if not have or not want:
         return False
     if have == want:
@@ -215,10 +230,9 @@ def same_company(position: dict, need: dict) -> bool:
     # "domino realty managment", "Professional Real Estate Appraisal
     # Services" for Preas Inc.): one shared distinctive word, or one name
     # is the other's initials.
-    a, b = _distinct_words(position.get('companyName')), _distinct_words(need.get('company_name'))
-    if a & b:
+    if _distinct_words(position_name) & _distinct_words(account_name):
         return True
-    return have in (_initials(need.get('company_name')),) or want == _initials(position.get('companyName'))
+    return have == _initials(account_name) or want == _initials(position_name)
 
 
 # Fields only a real profile item carries. The scraper answers an id it

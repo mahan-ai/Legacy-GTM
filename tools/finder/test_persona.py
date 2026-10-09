@@ -525,18 +525,20 @@ def test_label_records_without_model() -> None:
 def test_label_records_budget_and_errors() -> None:
     records = _records()
     ledger, stage = _stage()
-    model = FixtureModel(labels=LABELS)
+    # The persona model is never gated on the cap, only charged (2026-10-09
+    # reach leak: at a spent $0.20 account cap every row stopped unchecked).
+    model = FixtureModel(labels=LABELS, usd_per_call=0.002)
     stats: dict = {}
-    persona.label_records(records, stage, model=model,
-                          budget=Budget(0.0, {'llm_persona': 0.00005}), model_stats=stats)
+    spent = Budget(0.0, {'llm_persona': 0.00005})
+    persona.label_records(records, stage, model=model, budget=spent, model_stats=stats)
     stops, flags = _outcomes(stage)
-    check('budget refusal: no call', model.calls, [])
-    check('budget refusal: skipped', stats['skipped'], {'budget': 8})
-    check('budget refusal: check row stops unchecked', stops.get(records[6].ledger_id),
-          ('label:unchecked', 'budget'))
-    check('budget refusal: unknown unclassified', stops.get(records[9].ledger_id),
-          ('label:unclassified', 'budget'))
-    check('budget refusal: balanced', ledger.balanced(), True)
+    check('spent cap: the model is still asked', len(model.calls) > 0, True)
+    check('spent cap: nothing skipped for budget', stats['skipped'].get('budget'), None)
+    check('spent cap: the check row is confirmed, not unchecked',
+          (stops.get(records[6].ledger_id), records[6].persona, records[6].persona_source),
+          (None, 'C-suite', 'model'))
+    check('spent cap: the spend is still charged', spent.by_kind.get('llm_persona', 0.0) > 0, True)
+    check('spent cap: balanced', ledger.balanced(), True)
 
     records = _records()
     ledger, stage = _stage()
