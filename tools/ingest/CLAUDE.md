@@ -3242,7 +3242,10 @@ inbox). Referral campaign emails are campaign sends, never cc'd.
   format "On <time ET> <Name> <address> wrote:" over the InboxKit body,
   plain text made HTML; no name known: "<address>", never "Luka Eric"), and
   does not add the "not in Smartlead's history yet" note, so a clear yes
-  auto-sends as usual.
+  auto-sends as usual. A SECOND reply found this way is answered as itself:
+  `_gather` never falls back to their older Smartlead REPLY for an
+  inbox-check event (2026-10-09: it answered the first reply's words and
+  quoted it).
 - Never twice: `events.handle` marks `reply-mid:<Message-ID>` and the
   source's minute (`reply-t:<inbox|webhook>:<lead>:<campaign>:<minute>`);
   Smartlead's later webhook for the same reply is a duplicate on the same

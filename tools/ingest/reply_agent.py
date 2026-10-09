@@ -4828,7 +4828,10 @@ class Agent:
         wanted = _norm_id(sl.get("message_id"))
         match = next((m for m in reversed(replies)
                       if wanted and _norm_id(m["_raw"].get("message_id")) == wanted), None)
-        match = match or (replies[-1] if replies else None)
+        # An inbox-check reply is not in Smartlead yet: never fall back to an
+        # OLDER reply of theirs (2026-10-09: a second reply from a Microsoft
+        # sender's lead was answered as their first one, quote and all).
+        match = match or (replies[-1] if replies and ev.get("reply_source") != "inbox_check" else None)
 
         notes: list[str] = []
         if queued:
@@ -8203,6 +8206,15 @@ def selftest() -> list[str]:
         send100 = (f100.sends() or [{}])[0].get("body") or {}
         user100 = ((f100.model_calls() or [{}])[0].get("body") or {}).get("messages", [{}, {}])[1] \
             .get("content", "")
+        # ...their SECOND reply, found by the inbox check: Smartlead has only their first
+        a_ic2, f_ic2, _ = make()
+        f_ic2.history = history()                 # our SENT + their FIRST reply (r1)
+        f_ic2.model_outputs = [question_out]
+        second_ic2 = "Quick question first: how long does setup take?"
+        r_ic2 = a_ic2.handle_reply(event(mid="<CAF2@mail.gmail.com>", text=second_ic2, reply_source="inbox_check"))
+        draft_ic2 = a_ic2.store.get(a_ic2.draft_key(r_ic2.get("draft_id") or "x")) or {}
+        user_ic2 = ((f_ic2.model_calls() or [{}])[0].get("body") or {}).get("messages", [{}, {}])[1] \
+            .get("content", "")
 
         # Smartlead categories (Luka, 2026-10-08)
         a60, f60, s60 = make(category_writes=True)
@@ -9305,6 +9317,13 @@ def selftest() -> list[str]:
                'lukaeric@naironapp.com</a>&gt; wrote:' in quoted100
            and f"<p>{reply_words}</p></blockquote></div>" in quoted100
            and html100.count(" wrote:") == 1 and "Luka Eric" not in quoted100, failures)
+    target_ic2 = draft_ic2.get("target") or {}
+    _check("their SECOND reply found by the inbox check (Smartlead has only the first): answered as itself, "
+           "never as the older reply; the target is our SENT's stats_id with OUR quote of the new message",
+           r_ic2.get("decision") == "draft" and second_ic2 in user_ic2.split("## The reply to answer now")[-1]
+           and target_ic2.get("message_id") is None and target_ic2.get("stats_id") == "st-1"
+           and (target_ic2.get("quote") or {}).get("email_body") == f"<p>{second_ic2}</p>"
+           and reply_words not in str((target_ic2.get("quote") or {}).get("email_body")), failures)
     plain = their_quote_source({"reply_raw": "Yes please.\nThu works\n\nSam", "reply_time": "2026-10-08T15:00:00Z",
                                 "reply_from": {"email": "sam@x.com", "name": None}}, {"lead_name": "sam@x.com"})
     _check("their_quote_source: InboxKit's plain text becomes HTML (escaped, line breaks kept); no name known -> "
