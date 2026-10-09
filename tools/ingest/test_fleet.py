@@ -1074,6 +1074,87 @@ def test_pool_admission_uses_platform_specific_threshold():
           by_email["other-young@nairon-pm.com"]["reason"], "pool:warmup_incomplete")
 
 
+# ---------------------------------------------------------------- Google-only pool (2026-10-09)
+
+def _two_admitted_platforms():
+    """One Google and one Microsoft mailbox, each passing every other pool
+    rule (30 days warm, good reputation, a name, a signature, the BCC) —
+    so the platform allow-list is the ONLY thing that can tell them apart."""
+    common = {"is_suspended": False, "first_name": "Luka", "last_name": "Eric",
+             "bcc": "crm@naironai.com", "signature": "Luka"}
+    accounts_raw = [
+        {**common, "id": 1, "from_email": "g-ok@nairon-pm.com", "type": "GMAIL",
+         "smtp_host": "smtp.gmail.com"},
+        {**common, "id": 2, "from_email": "ms-ok@nairon-pm.com", "type": "OUTLOOK",
+         "smtp_host": "smtp.office365.com"},
+    ]
+    warmup = {e["from_email"]: {"warmup_reputation": "100%", "days_in_warmup": 30}
+             for e in accounts_raw}
+    return _accounts_from_raw(accounts_raw, warmup), warmup
+
+
+def test_pool_platforms_allowed_keeps_microsoft_out():
+    """Luka 2026-10-09: "keep microsoft out completely". An otherwise fully
+    admitted Microsoft mailbox never joins the pool when only google is
+    allowed; the reason is checked first and names the platform."""
+    accounts, warmup = _two_admitted_platforms()
+    platforms = {"google": {"min_days_in_warmup": 14},
+                "microsoft": {"min_days_in_warmup": 21}}
+    pool, exclusions = smartlead_pool(accounts, warmup, platforms=platforms,
+                                      platforms_allowed=("google",))
+    check("google-only: only the Google mailbox is in the pool", pool, ["g-ok@nairon-pm.com"])
+    by_email = {e["email"]: e for e in exclusions}
+    check("google-only: the Microsoft mailbox is excluded pool:platform_not_allowed",
+          by_email.get("ms-ok@nairon-pm.com", {}).get("reason"), "pool:platform_not_allowed")
+    check("google-only: the detail names the platform and the allow-list",
+          "'microsoft'" in by_email["ms-ok@nairon-pm.com"]["detail"]
+          and "'google'" in by_email["ms-ok@nairon-pm.com"]["detail"], True)
+    # Checked FIRST: an unhealthy Microsoft mailbox still reads the platform reason.
+    sick = dict(accounts)
+    sick_raw = dict(accounts["ms-ok@nairon-pm.com"].raw, is_suspended=True)
+    sick["ms-ok@nairon-pm.com"] = to_account(sick_raw, warmup["ms-ok@nairon-pm.com"])
+    _pool, sick_excl = smartlead_pool(sick, warmup, platforms=platforms,
+                                      platforms_allowed=["google"])
+    check("google-only: a suspended Microsoft mailbox still reads platform_not_allowed (first rule)",
+          {e["email"]: e["reason"] for e in sick_excl}.get("ms-ok@nairon-pm.com"),
+          "pool:platform_not_allowed")
+
+
+def test_pool_platforms_allowed_none_admits_every_platform():
+    """Back-compat: no allow-list (None, the default) admits both."""
+    accounts, warmup = _two_admitted_platforms()
+    platforms = {"google": {"min_days_in_warmup": 14},
+                "microsoft": {"min_days_in_warmup": 21}}
+    pool, exclusions = smartlead_pool(accounts, warmup, platforms=platforms)
+    check("no allow-list: both platforms admitted", pool,
+          ["g-ok@nairon-pm.com", "ms-ok@nairon-pm.com"])
+    check("no allow-list: nothing excluded", exclusions, [])
+
+
+def test_checked_in_config_keeps_microsoft_out_of_active_pool():
+    """The real `fleet_config.json` carries `pool.platforms_allowed ==
+    ["google"]`, and the path every campaign assignment uses
+    (`instantly_setup.active_pool`, smartlead branch) reads it."""
+    from .instantly_setup import active_pool
+    config = load_config()
+    check("fleet_config.json: pool.platforms_allowed is exactly ['google']",
+          config["pool"].get("platforms_allowed"), ["google"])
+    accounts, warmup = _two_admitted_platforms()
+    pool, exclusions = active_pool(accounts, provider_name="smartlead", warmup=warmup,
+                                   config=config)
+    check("active_pool with the real config: Google admitted, Microsoft not",
+          pool, ["g-ok@nairon-pm.com"])
+    check("active_pool with the real config: Microsoft excluded pool:platform_not_allowed",
+          {e["email"]: e["reason"] for e in exclusions}.get("ms-ok@nairon-pm.com"),
+          "pool:platform_not_allowed")
+    # The referral campaigns' sender list goes through the same call
+    # (referrals.prod_senders, require_signature=False).
+    pool_nosig, _ = active_pool(accounts, provider_name="smartlead", warmup=warmup,
+                                config=config, require_signature=False)
+    check("active_pool, require_signature=False (referrals): still Google only",
+          pool_nosig, ["g-ok@nairon-pm.com"])
+
+
 # ---------------------------------------------------------------- 16. oauth-status
 
 def test_oauth_status_counts_and_lists_the_remaining():
@@ -1460,6 +1541,10 @@ TESTS = (
     test_ramp_limit_table_microsoft,
     test_ramp_limit_bare_config_falls_back_to_entry_limit,
     test_pool_admission_uses_platform_specific_threshold,
+    # Google-only pool (Luka 2026-10-09: keep microsoft out completely)
+    test_pool_platforms_allowed_keeps_microsoft_out,
+    test_pool_platforms_allowed_none_admits_every_platform,
+    test_checked_in_config_keeps_microsoft_out_of_active_pool,
     test_oauth_status_counts_and_lists_the_remaining,
     test_oauth_status_survives_a_duplicate_and_two_blank_rows,
     test_fleet_py_never_mentions_save_oauth_account,

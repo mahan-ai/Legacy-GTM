@@ -461,6 +461,7 @@ def smartlead_pool(accounts: dict[str, "Account"], warmup: dict[str, dict], *,
                    required_bcc: str = REQUIRED_BCC,
                    platforms: dict[str, dict] | None = None,
                    require_signature: bool = True,
+                   platforms_allowed=None,
                    ) -> tuple[list[str], list[dict]]:
     """PURE, no network. `(sorted unique pool emails, exclusions)` — the
     exact return shape `instantly_setup.active_pool` already has, so its
@@ -469,11 +470,21 @@ def smartlead_pool(accounts: dict[str, "Account"], warmup: dict[str, dict], *,
     decided (design §4.2). Each exclusion is
     `{'email', 'reason', 'detail'}`; FIRST TRUE REASON WINS, in this order:
 
+        0. platform_of(raw) not in platforms_allowed -> 'pool:platform_not_allowed'
         1. not account.healthy                       -> 'pool:connection_error'
         2. not warmup_ready(warmup.get(email), ...)   -> 'pool:warmup_incomplete'
         3. not account.from_name                      -> 'pool:no_sender_name'
         4. no signature on the account                -> 'pool:no_signature'
         5. required_bcc not in account.bcc            -> 'pool:no_bcc'
+
+    `platforms_allowed` (2026-10-09, Luka: "keep microsoft out
+    completely") is `fleet_config.json`'s `pool.platforms_allowed`: the
+    only `platform_of` families the shared campaign pool may ever assign.
+    It is checked FIRST, so a Microsoft mailbox reads
+    `pool:platform_not_allowed` however healthy or warm it is. `None`
+    (the default) allows every platform, the behaviour before this rule.
+    Warm-up is not this function's business: `cmd_warm`/`cmd_limits` never
+    read this list, so an excluded platform keeps warming.
 
     Signature lives on `acct.raw['signature']` (Smartlead's own field on the
     account, not a normalised `Account` attribute — same posture as reading
@@ -501,10 +512,19 @@ def smartlead_pool(accounts: dict[str, "Account"], warmup: dict[str, dict], *,
     detail naming it, changes per mailbox.
     """
     platforms = platforms or {}
+    allowed = (None if platforms_allowed is None
+               else tuple(str(p).strip().lower() for p in platforms_allowed))
     pool: list[str] = []
     exclusions: list[dict] = []
     for email in sorted(accounts):
         acct = accounts[email]
+        if allowed is not None:
+            acct_platform = platform_of(acct.raw)
+            if acct_platform not in allowed:
+                exclusions.append({"email": email, "reason": "pool:platform_not_allowed",
+                                    "detail": f"platform {acct_platform!r} is not in "
+                                              f"pool.platforms_allowed {list(allowed)!r}"})
+                continue
         if not acct.healthy:
             exclusions.append({"email": email, "reason": "pool:connection_error",
                                 "detail": "account is not healthy (suspended or unreachable)"})
@@ -913,6 +933,7 @@ def cmd_report(*, label: str | None = None, config: dict | None = None,
         min_reputation_percent=float(pool_cfg.get("min_reputation_percent", 90)),
         required_bcc=REQUIRED_BCC,
         platforms=config.get("platforms") or {},
+        platforms_allowed=pool_cfg.get("platforms_allowed"),
     )
     pool_set = set(pool_emails)
     excl_by_email = {e["email"]: e for e in exclusions}

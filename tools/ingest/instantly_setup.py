@@ -133,6 +133,11 @@ VOCABULARY: dict[str, frozenset] = {
         # campaign's copy on the promise that a real one is set on the
         # mailbox here — see `fleet.smartlead_pool`'s docstring.
         "pool:no_signature",
+        # Smartlead-only (2026-10-09, Luka: "keep microsoft out
+        # completely"): a mailbox whose platform (`fleet.platform_of`) is
+        # not in `fleet_config.json`'s `pool.platforms_allowed`. It keeps
+        # warming; it never joins a campaign.
+        "pool:platform_not_allowed",
     }),
     "discover": frozenset({
         "setup:not_pm_lane", "setup:tab_drift",
@@ -304,6 +309,9 @@ def active_pool(accounts, *, provider_name: str = "instantly",
             required_bcc=REQUIRED_BCC,
             platforms=(config or {}).get("platforms", {}),
             require_signature=require_signature,
+            # Luka 2026-10-09: only these platforms ever join a campaign
+            # (fleet_config.json pool.platforms_allowed, ["google"]).
+            platforms_allowed=pool_cfg.get("platforms_allowed"),
         )
 
     emails: list[str] = []
@@ -1425,6 +1433,29 @@ def selftest() -> bool:
               wp13_pool_reasons.get("nosig@nairon-pm.com"), "pool:no_signature")
         check("smartlead pool: all 9 rows accounted for (1 admitted + 8 excluded)",
               len(wp13_pool_emails) + len(wp13_pool_exclusions), 9)
+        # Luka 2026-10-09 ("keep microsoft out completely"): the config's
+        # pool.platforms_allowed reaches fleet.smartlead_pool through here.
+        # An OUTLOOK twin of the one admitted mailbox, identical otherwise.
+        ok_raw = next(a for a in wp13_raw_accounts if a["from_email"] == "pool-ok@nairon-pm.com")
+        ms_raw = dict(ok_raw, id=9101, from_email="pool-ok-ms@nairon-pm.com", type="OUTLOOK",
+                      smtp_host="smtp.office365.com")
+        g_raw = dict(ok_raw, type="GMAIL")   # the fixture carries no platform of its own
+        both = dict(wp13_accounts, **{"pool-ok@nairon-pm.com": _to_account(g_raw),
+                                      "pool-ok-ms@nairon-pm.com": _to_account(ms_raw)})
+        both_warmup = dict(wp13_warmup, **{"pool-ok-ms@nairon-pm.com":
+                                           wp13_warmup.get("pool-ok@nairon-pm.com")})
+        g_only, g_excl = active_pool(both, provider_name="smartlead", warmup=both_warmup,
+                                     config={"pool": {"platforms_allowed": ["google"]}})
+        check("smartlead pool, platforms_allowed ['google']: the OUTLOOK twin is "
+              "pool:platform_not_allowed, the Google one admitted",
+              (g_only, {e["email"]: e["reason"] for e in g_excl}.get("pool-ok-ms@nairon-pm.com")),
+              (["pool-ok@nairon-pm.com"], "pool:platform_not_allowed"))
+        any_plat, _ = active_pool(both, provider_name="smartlead", warmup=both_warmup, config={})
+        check("smartlead pool, no allow-list: the OUTLOOK twin is admitted (old behaviour)",
+              any_plat, ["pool-ok-ms@nairon-pm.com", "pool-ok@nairon-pm.com"])
+        from .fleet import load_config as _load_fleet_config  # noqa: PLC0415
+        check("fleet_config.json: pool.platforms_allowed is exactly ['google']",
+              _load_fleet_config().get("pool", {}).get("platforms_allowed"), ["google"])
 
         # ---- a minimal stand-in for SmartleadProvider exposing exactly the
         # surface `smartlead_run` calls, recording every write so the

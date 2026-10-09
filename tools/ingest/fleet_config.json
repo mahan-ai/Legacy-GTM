@@ -7,6 +7,10 @@
     "reply_rate_percentage": 30
   },
   "pool": {
+    "_comment": "platforms_allowed: the only mailbox platforms (fleet.platform_of) the shared campaign pool may assign. Microsoft stays warming but never joins a campaign (Luka 2026-10-09: keep microsoft out completely).",
+    "platforms_allowed": [
+      "google"
+    ],
     "min_days_in_warmup": 14,
     "good_reputation": [
       "good",

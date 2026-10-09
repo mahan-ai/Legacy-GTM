@@ -353,6 +353,7 @@ def check_fleet(ctx: _Ctx) -> tuple[str, str]:
         min_days=pool_cfg.get("min_days_in_warmup", MIN_WARMUP_DAYS),
         good_reputation=tuple(pool_cfg.get("good_reputation", ("good", "excellent"))),
         min_reputation_percent=float(pool_cfg.get("min_reputation_percent", 90)),
+        platforms_allowed=pool_cfg.get("platforms_allowed"),
     )
     detail = f"{len(pool)} of {len(accounts)} mailboxes pool-ready with BCC"
     if len(pool) >= ctx.min_mailboxes:

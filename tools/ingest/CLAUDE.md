@@ -3835,6 +3835,16 @@ findings, and where each landed:
   of `set_account_bcc` — which does not exist and is out of this package's
   file list to add. Until it does, `fleet.py` has no backfill command for
   signature the way `fleet bcc` backfills BCC.
+- **The campaign pool is Google-only (Luka 2026-10-09: "keep microsoft out
+  completely").** `fleet_config.json` `pool.platforms_allowed: ["google"]`
+  is read by `fleet.smartlead_pool` (via `instantly_setup.active_pool`,
+  `referrals.prod_senders`, `fleet report`, `cutover check_fleet`) and is
+  checked FIRST: any other `platform_of` family stops
+  `pool:platform_not_allowed`, however warm. Warm-up never reads it, so the
+  80 Microsoft mailboxes keep warming. A mailbox with neither `type` nor
+  `smtp_host` reads `other` and is excluded too (all 143 live ones resolve).
+  Live check 2026-10-10 (`runs/2026-10-10-ms-out-check.json`): 0 Microsoft
+  mailboxes on any campaign. Removing the key restores every platform.
 - **`oauth-status` crashed on a repeated or blank email in the expected-
   mailbox file.** `cmd_oauth_status` arrived every row under its bare
   (lowercased) email; a second row for the same address (this file is meant
