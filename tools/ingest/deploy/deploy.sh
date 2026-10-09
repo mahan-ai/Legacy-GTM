@@ -257,8 +257,9 @@ keys = ["INGEST_BUCKET", "ATTIO_API_KEY", "SMARTLEAD_API_KEY", "OPENROUTER_API_K
         "REFERRAL_ATTIO_WRITES", "REFERRAL_LANES", "EXA_API_KEY", "REPLY_AUTOBOOK",
         "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN", "REPLY_CC"]
 env = {k: os.environ.get(k, "") for k in keys}
-# Booking fixes (2026-10-09): before any auto-booking the agent reads the
-# Cal.com bookings of the lead (read-only GET /v2/bookings) with CAL_API_KEY.
+# Cal.com bookings of the lead (read-only GET /v2/bookings, Bearer CAL_API_KEY):
+# booking fixes check them before any auto-booking, the chase before any touch
+# (both 2026-10-09).
 env["CAL_API_KEY"] = os.environ.get("CAL_API_KEY", "")
 if env["REPLY_AUTOBOOK"] == "on" and not env["CAL_API_KEY"]:
     print("NOTE: no CAL_API_KEY in .env: every booking turn drafts for Luka", file=sys.stderr)
@@ -306,6 +307,7 @@ json.dump({"Variables": env}, sys.stdout)
   # Follow-up dates (2026-10-08): weekdays 13:00 UTC (9am ET), EventBridge
   # invokes the agent with {"kind": "followups", "apply": true}: every
   # thread whose promised follow-up date has come gets a DRAFT in its thread.
+  # Since 2026-10-09 that run is the chase (touches 1-4, drafts only).
   # Idempotent: put-rule / put-targets replace, add-permission once.
   FOLLOWUP_RULE="gtm-reply-agent-followups"
   aws events put-rule --name "$FOLLOWUP_RULE" --region "$REGION" --state ENABLED \
