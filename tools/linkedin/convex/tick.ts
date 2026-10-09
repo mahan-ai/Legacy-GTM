@@ -84,6 +84,7 @@ import {
   campaignWindowFromDoc,
   evaluateStopRules,
   mayArmRetry,
+  messageStepsFromCampaignSteps,
   nextStepFor,
   seatDescriptorFromDoc,
   type EnrollmentState,
@@ -154,9 +155,9 @@ function definitionFromCampaign(campaign: Doc<"campaigns">): SequenceDefinition 
     seat: campaign.seatId as unknown as string,
     request: { maxChars: 300 },
     accept: { windowDays: 4, withdrawAfterDays: 21, lateAcceptResumes: false },
-    steps: campaign.steps
-      .filter((s): s is { stepId: "m1" | "m2" | "m3"; delayAfterDays: number } => s.stepId === "m1" || s.stepId === "m2" || s.stepId === "m3")
-      .map((s) => ({ id: s.stepId, anchor: "on_accept" as const, delayBusinessDays: s.delayAfterDays, body: "" })),
+    // Each m-step waits the PREVIOUS step's delayAfterDays (2026-10-09; see
+    // sequence.ts `messageStepsFromCampaignSteps`).
+    steps: messageStepsFromCampaignSteps(campaign.steps),
     end: { noReplyGraceDays: 14 },
     variables: [],
   };
@@ -748,7 +749,7 @@ export const runSlot = internalMutation({
     const planDoc = await ctx.db.get("dayPlans", slot.planId);
     if (planDoc) plan = await loadDayPlan(ctx, planDoc, seat.seatId);
 
-    const decision = decide({
+    const governInput: GovernorInput = {
       seat: seatDescriptor,
       actionType,
       now,
@@ -761,7 +762,8 @@ export const runSlot = internalMutation({
       recipient: { zone: enrollment.recipientTimezone, tzSource: enrollment.recipientTzSource, campaignWindow },
       health: { pendingInvites: seat.pendingInvites, invitations: [], checkpointCooldownUntil: null, pollCooldownUntil: null },
       seatAttemptInFlight: false,
-    });
+    };
+    const decision = decide(governInput);
 
     await ctx.db.insert("decisions", {
       seatId: seat._id,
@@ -775,7 +777,38 @@ export const runSlot = internalMutation({
       expiresAt: now + NINETY_DAYS_MS,
     });
 
-    if (decision.verdict !== "allow") {
+    // 8b. An invite with no stored providerId spends one profile view first
+    // (send.ts `run` resolves it by profile fetch, 2026-10-09). The view is a
+    // metered LinkedIn action with its own caps (30/day, PRD §2.3), so the
+    // governor answers for it too, on the same windows, before anything is
+    // reserved. send.ts charges the view itself as a `profile_view`
+    // actionEvents row once it has happened.
+    let blocking: Decision | null = decision.verdict !== "allow" ? decision : null;
+    if (blocking === null && stepId === "invite" && !enrollment.providerId) {
+      const viewById = new Map<string, Doc<"actionEvents">>();
+      for (const r of perType.profile_view ?? []) viewById.set(String(r._id), r);
+      for (const r of pinnedForSeat) if (r.actionType === "profile_view") viewById.set(String(r._id), r);
+      const viewDecision = decide({
+        ...governInput,
+        actionType: "profile_view",
+        windows: { rows: Array.from(viewById.values()).map(actionRowFromDoc), atCap: false, asOf: now },
+      });
+      await ctx.db.insert("decisions", {
+        seatId: seat._id,
+        at: now,
+        actionType: "profile_view",
+        actionKey,
+        verdict: viewDecision.verdict,
+        reason: viewDecision.reason ?? undefined,
+        nextEligibleAt: viewDecision.nextEligibleAt ?? undefined,
+        snapshot: viewDecision.snapshot,
+        expiresAt: now + NINETY_DAYS_MS,
+      });
+      if (viewDecision.verdict !== "allow") blocking = viewDecision;
+    }
+
+    if (blocking !== null) {
+      const decision = blocking;
       await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: decision.reason ?? "govern:no_window_today" });
       await writeSlotRun(ctx, {
         slotId: slot._id,

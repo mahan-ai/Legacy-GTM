@@ -1,5 +1,31 @@
 # tools/linkedin — Nairon's LinkedIn engine on Unipile (Convex runtime)
 
+## Two live bugs fixed 2026-10-09 (read before touching send.ts / tick.ts)
+
+- **The invite resolves its own provider id.** Nothing upstream stores
+  `enrollments.providerId`; the order's `publicIdentifier` is the finder's
+  Sales Navigator `ACw…` id (or a vanity slug). Neither works on a classic
+  invite, and an `ACw…` id would never match the accept join (relations
+  `member_id` is classic). So:
+  - `sequence.ts` rule 10 lets an `invite` through without a providerId when
+    there is a publicIdentifier; every other step still needs one.
+  - `tick.ts` asks the governor about the profile view too (`profile_view`
+    caps, 30/day) before reserving such an invite.
+  - `send.ts` `run`, after `beginSend` authorises: one
+    `GET /users/{publicIdentifier}?notify=false`, then
+    `send:storeResolvedProvider` charges a `profile_view` actionEvents row and
+    stores the classic `provider_id`, then the invite goes with it.
+  - A fetch that yields no classic id (an `ACw…`/`AE…` echo, a 404, a network
+    error) never invites: the invite is recorded `failed`, nothing sent, the
+    row parked `needs_human` with `sequence:no_provider_id`. Seat-level
+    errors keep `halt_seat`.
+- **m-step delays read the other way.** `campaigns.steps[].delayAfterDays` is
+  the wait AFTER a step (copy_doc: `[invite 0, m1 3, m2 0]`); `nextStepFor`
+  wants the wait BEFORE. `sequence.ts` `messageStepsFromCampaignSteps` gives
+  each m-step the previous step's number: m1 on the accept, m2 three business
+  days after m1. Both `definitionFromCampaign` copies (tick.ts, send.ts) call it.
+- Tests: `convex/livefix.test.ts` (both bugs, through the real tick/send path).
+
 ## Two real seats: the runbook (Luka, 2026-10-08)
 
 **Where it stands (2026-10-08 night, seat setup pass).**

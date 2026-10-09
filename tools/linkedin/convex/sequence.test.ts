@@ -56,6 +56,7 @@ import {
   isMaybeSent,
   loadSequence,
   mayArmRetry,
+  messageStepsFromCampaignSteps,
   nextStepFor,
   normalizeOutboundText,
   preflightNote,
@@ -1200,10 +1201,31 @@ describe("evaluateStopRules", () => {
     });
   });
 
-  it("fails closed on a missing providerId", () => {
-    expect(evaluateStopRules(stopRuleInput({ enrollment: fakeEnrollment({ providerId: undefined }) }))).toMatchObject({
-      reason: "sequence:no_provider_id",
-    });
+  it("fails closed on a missing providerId for every step but the invite", () => {
+    for (const stepId of ["m1", "m2", "m3", "withdraw"] as const) {
+      expect(
+        evaluateStopRules(stopRuleInput({ stepId, enrollment: fakeEnrollment({ state: "connected", providerId: undefined }) })),
+      ).toMatchObject({ reason: "sequence:no_provider_id" });
+    }
+  });
+
+  // 2026-10-09: nothing upstream stores a provider id, so every live
+  // enrollment was held here forever. The invite resolves one itself (send.ts
+  // `run`, a profile fetch after beginSend), so rule 10 lets it through when
+  // there is a publicIdentifier to resolve from, and only then.
+  it("lets an invite with no providerId through when it has a publicIdentifier to resolve from", () => {
+    // The default fixture instant sits outside the window, so evaluation
+    // stops at rule 11: proof that rule 10 let the invite through.
+    const withId = evaluateStopRules(stopRuleInput());
+    const withoutId = evaluateStopRules(stopRuleInput({ enrollment: fakeEnrollment({ providerId: undefined }) }));
+    expect(withoutId).toEqual(withId);
+    expect(withoutId).not.toMatchObject({ reason: "sequence:no_provider_id" });
+  });
+
+  it("still fails closed on an invite with neither a providerId nor a publicIdentifier", () => {
+    expect(
+      evaluateStopRules(stopRuleInput({ enrollment: fakeEnrollment({ providerId: undefined, publicIdentifier: "" }) })),
+    ).toMatchObject({ reason: "sequence:no_provider_id" });
   });
 
   it("fails on a closed window with govern:no_window_today", () => {
@@ -1257,6 +1279,78 @@ describe("evaluateStopRules", () => {
       replyFreshness: { hold: null },
     });
     expect(evaluateStopRules(input)).toEqual({ pass: true });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// messageStepsFromCampaignSteps — the m-step delays (2026-10-09 live bug)
+// ---------------------------------------------------------------------------
+
+describe("messageStepsFromCampaignSteps", () => {
+  // The two step shapes on fine-ladybug-452 (`npx convex data campaigns`,
+  // 2026-10-09): the 12 Oct-copy campaigns (5 live) and the 4 older drafts.
+  const LIVE = [
+    { stepId: "invite", delayAfterDays: 0 },
+    { stepId: "m1", delayAfterDays: 3 },
+    { stepId: "m2", delayAfterDays: 0 },
+  ];
+  const OLD_DRAFT = [
+    { stepId: "invite", delayAfterDays: 0 },
+    { stepId: "m1", delayAfterDays: 3 },
+    { stepId: "m2", delayAfterDays: 7 },
+    { stepId: "m3", delayAfterDays: 0 },
+  ];
+
+  it("gives each m-step the PREVIOUS step's wait: m1 on the accept, m2 three days after m1", () => {
+    expect(messageStepsFromCampaignSteps(LIVE).map((s) => [s.id, s.delayBusinessDays])).toEqual([
+      ["m1", 0],
+      ["m2", 3],
+    ]);
+    expect(messageStepsFromCampaignSteps(OLD_DRAFT).map((s) => [s.id, s.delayBusinessDays])).toEqual([
+      ["m1", 0],
+      ["m2", 3],
+      ["m3", 7],
+    ]);
+  });
+
+  it("looks predecessors up by stepId, never by array position, and a missing one waits 0", () => {
+    const shuffled = [LIVE[2]!, LIVE[0]!, LIVE[1]!];
+    expect(messageStepsFromCampaignSteps(shuffled).map((s) => [s.id, s.delayBusinessDays])).toEqual([
+      ["m2", 3],
+      ["m1", 0],
+    ]);
+    expect(messageStepsFromCampaignSteps([{ stepId: "m1", delayAfterDays: 3 }])).toEqual([
+      { id: "m1", anchor: "on_accept", delayBusinessDays: 0, body: "" },
+    ]);
+  });
+
+  it("through nextStepFor, on the live shape: accept Tue 11:00 New York -> m1 Tue 11:00 -> m2 Fri 11:00, never the same minute", () => {
+    const definition: SequenceDefinition = {
+      id: "li-sales-l4-luka-no-note",
+      channel: "linkedin",
+      variant: "no-note",
+      seat: "luka-main",
+      request: { maxChars: 300 },
+      accept: { windowDays: 4, withdrawAfterDays: 21, lateAcceptResumes: false },
+      steps: messageStepsFromCampaignSteps(LIVE),
+      end: { noReplyGraceDays: 14 },
+      variables: [],
+    };
+    // The live seats: Asia/Dubai, Monday to Friday. The live window:
+    // 09:00-17:00 Mon-Fri, recipient-local.
+    const seat = seatDescriptorFromDoc(fakeSeat({ timezone: "Asia/Dubai", activeDays: [1, 2, 3, 4, 5] }));
+    const window: CampaignWindow = { startMinute: 9 * 60, endMinute: 17 * 60, days: [1, 2, 3, 4, 5] };
+    const accept = instantFromLocal("2026-10-13", 11 * 60, "America/New_York"); // Tue
+    const m1 = nextStepFor({
+      enrollment: fakeEnrollment({ state: "connected", acceptDetectedAt: accept }),
+      definition, nowMs: accept, seat, recipientZone: "America/New_York", campaignWindow: window, rng: makeRng("s"),
+    });
+    expect(m1).toEqual({ stepId: "m1", dueAt: accept });
+    const m2 = nextStepFor({
+      enrollment: fakeEnrollment({ state: "m1_sent", m1SentAt: accept }),
+      definition, nowMs: accept, seat, recipientZone: "America/New_York", campaignWindow: window, rng: makeRng("s"),
+    });
+    expect(m2).toEqual({ stepId: "m2", dueAt: instantFromLocal("2026-10-16", 11 * 60, "America/New_York") }); // Fri
   });
 });
 

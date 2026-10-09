@@ -1106,8 +1106,17 @@ export function evaluateStopRules(i: StopRuleInput): StopRuleResult {
   // as refused as a paused one.
   if (i.campaign === null || !i.campaign.live) return fail(9, "sequence:copy_invalid");
 
-  // 10: no resolved LinkedIn identifier to write to.
-  if (!i.enrollment.providerId) return fail(10, "sequence:no_provider_id");
+  // 10: no resolved LinkedIn identifier to write to. The INVITE is the one
+  // exception (2026-10-09): nothing upstream ever stores a provider id, and
+  // the order's publicIdentifier (a vanity slug, or the finder's Sales
+  // Navigator `ACw…` member id) is not one a classic invite accepts. So the
+  // invite resolves it itself: send.ts `run` makes the profile fetch right
+  // after beginSend authorises the step and before the invite, and stores
+  // the classic `provider_id` it returns (PRD §7.1 "provider_id from the
+  // preceding profile fetch"). Every later step needs it already stored.
+  if (!i.enrollment.providerId && !(i.stepId === "invite" && i.enrollment.publicIdentifier)) {
+    return fail(10, "sequence:no_provider_id");
+  }
 
   // 11: both time windows open right now, for THIS recipient.
   const gate = sendableNow({
@@ -1134,6 +1143,33 @@ export function evaluateStopRules(i: StopRuleInput): StopRuleResult {
   if (i.enrollment.attributionHold !== undefined) return fail(13, "sequence:attribution_hold");
 
   return { pass: true };
+}
+
+/**
+ * The m-step delays `nextStepFor` reads, from a campaign row's
+ * `steps[].delayAfterDays` (2026-10-09 fix). The two files read the number
+ * in opposite directions, so it is translated here, once:
+ *
+ *   - `campaigns.steps[].delayAfterDays` is the wait AFTER that step, last
+ *     step 0 (copy_doc.py writes `[invite 0, m1 3, m2 0]` from "Message 2
+ *     (+3 days)"; unipile_provider.py documents it as the engine's contract).
+ *   - `delayBusinessDays` is the wait BEFORE that step, from its anchor
+ *     (`nextStepFor`: m1 from the accept, m2 from m1, m3 from m2).
+ *
+ * So each m-step takes the PREVIOUS step's `delayAfterDays`: m1 <- invite's,
+ * m2 <- m1's, m3 <- m2's. A missing predecessor waits 0. Looked up by
+ * stepId, never by array position (orders.ts does not validate the order).
+ * Mapping the number straight across (the old code) sent m1 three business
+ * days after the accept and m2 in the same minute as m1.
+ */
+export function messageStepsFromCampaignSteps(
+  steps: readonly { stepId: string; delayAfterDays: number }[],
+): { id: "m1" | "m2" | "m3"; anchor: "on_accept"; delayBusinessDays: number; body: string }[] {
+  const waitAfter = (stepId: string): number => steps.find((s) => s.stepId === stepId)?.delayAfterDays ?? 0;
+  const previous = { m1: "invite", m2: "m1", m3: "m2" } as const;
+  return steps
+    .filter((s): s is { stepId: "m1" | "m2" | "m3"; delayAfterDays: number } => s.stepId === "m1" || s.stepId === "m2" || s.stepId === "m3")
+    .map((s) => ({ id: s.stepId, anchor: "on_accept" as const, delayBusinessDays: waitAfter(previous[s.stepId]), body: "" }));
 }
 
 // ---------------------------------------------------------------------------
