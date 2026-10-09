@@ -63,6 +63,7 @@ import {
   campaignWindowFromDoc,
   evaluateStopRules,
   isMaybeSent,
+  messageStepsFromCampaignSteps,
   nextStepFor,
   seatDescriptorFromDoc,
   type SequenceDefinition,
@@ -73,6 +74,8 @@ import {
 } from "./sequence";
 import { type Disposition, type UnipileErrorCode } from "./errors";
 import {
+  getProfile,
+  isNonClassicProviderId,
   loadConfigFromEnv,
   sendInvitation,
   sendMessage,
@@ -137,6 +140,7 @@ type Order = {
   enrollmentId: Id<"enrollments"> | null;
   replyStateAsOf: number | null;
   orderAcceptedAt: number | null;
+  publicIdentifier: string | null;
 };
 
 const LOAD_REF = makeFunctionReference<"query", { eventId: Id<"actionEvents">; now: number }, Order | null>("send:load");
@@ -185,9 +189,9 @@ function definitionFromCampaign(campaign: Doc<"campaigns">): SequenceDefinition 
     seat: campaign.seatId as unknown as string,
     request: { maxChars: 300 },
     accept: { windowDays: 4, withdrawAfterDays: 21, lateAcceptResumes: false },
-    steps: campaign.steps
-      .filter((s): s is { stepId: "m1" | "m2" | "m3"; delayAfterDays: number } => s.stepId === "m1" || s.stepId === "m2" || s.stepId === "m3")
-      .map((s) => ({ id: s.stepId, anchor: "on_accept" as const, delayBusinessDays: s.delayAfterDays, body: "" })),
+    // Each m-step waits the PREVIOUS step's delayAfterDays (2026-10-09; see
+    // sequence.ts `messageStepsFromCampaignSteps`).
+    steps: messageStepsFromCampaignSteps(campaign.steps),
     end: { noReplyGraceDays: 14 },
     variables: [],
   };
@@ -257,6 +261,7 @@ const orderValidator = v.object({
   enrollmentId: v.union(v.id("enrollments"), v.null()),
   replyStateAsOf: v.union(v.number(), v.null()),
   orderAcceptedAt: v.union(v.number(), v.null()),
+  publicIdentifier: v.union(v.string(), v.null()),
 });
 
 export const load = internalQuery({
@@ -292,6 +297,7 @@ export const load = internalQuery({
       enrollmentId: enrollment?._id ?? null,
       replyStateAsOf: enrollment?.replyStateAsOf ?? null,
       orderAcceptedAt: enrollment?.orderAcceptedAt ?? null,
+      publicIdentifier: enrollment?.publicIdentifier ?? null,
     };
   },
 });
@@ -530,6 +536,140 @@ export const beginSend = internalMutation({
 });
 
 // ---------------------------------------------------------------------------
+// storeResolvedProvider — the invite's profile fetch, written down (2026-10-09).
+// ---------------------------------------------------------------------------
+
+const STORE_RESOLVED_REF = makeFunctionReference<
+  "mutation",
+  { eventId: Id<"actionEvents">; attemptId: string; fence: number; viewedAt: number; providerId?: string; errorType?: string },
+  { current: boolean }
+>("send:storeResolvedProvider");
+
+/**
+ * Called by `run` right after the invite step's profile fetch. Two facts,
+ * written whoever owns the seat's lane by now (like `record`'s
+ * always-writable fields):
+ *   - the view itself, as a resolved `profile_view` actionEvents row (cost 1,
+ *     charged at the fetch time) so the governor's rolling windows count it
+ *     against the seat's profile-view caps. Charged even when the fetch
+ *     failed: the request may still have reached LinkedIn.
+ *   - the classic `provider_id`, onto the enrollment (only when it has none)
+ *     and onto the invite's own actionEvents row as `targetProviderId`.
+ * `current` tells `run` whether the attempt still owns the lane; when it
+ * does not, `run` stops without sending the invite.
+ */
+export const storeResolvedProvider = internalMutation({
+  args: {
+    eventId: v.id("actionEvents"),
+    attemptId: v.string(),
+    fence: v.number(),
+    viewedAt: v.number(),
+    providerId: v.optional(v.string()),
+    errorType: v.optional(v.string()),
+  },
+  returns: v.object({ current: v.boolean() }),
+  handler: async (ctx, args) => {
+    const now = Date.now();
+    const event = await ctx.db.get("actionEvents", args.eventId);
+    if (!event) return { current: false };
+    const seat = await ctx.db.get("seats", event.seatId);
+    if (!seat) return { current: false };
+
+    await ctx.db.insert("actionEvents", {
+      seatId: event.seatId,
+      actionType: "profile_view",
+      reservedAt: args.viewedAt,
+      chargeAt: args.viewedAt,
+      chargeBasis: "observed",
+      resolvedAt: now,
+      completedAt: args.viewedAt,
+      source: "machine",
+      cost: 1,
+      outcome: "sent",
+      actionKey: event.actionKey,
+      fence: event.fence,
+      targetProviderId: args.providerId,
+      errorType: args.errorType,
+    });
+
+    const current =
+      event.outcome === "reserved" && event.fence === args.fence && seat.activeAttemptId === args.attemptId && seat.fence === args.fence;
+
+    if (args.providerId !== undefined) {
+      const enrollment = (await resolveContext(ctx, event))?.enrollment ?? null;
+      if (enrollment && !enrollment.providerId) {
+        await ctx.db.patch("enrollments", enrollment._id, { providerId: args.providerId, providerIdResolvedAt: now, updatedAt: now });
+      }
+      if (current) await ctx.db.patch("actionEvents", event._id, { targetProviderId: args.providerId });
+    }
+    return { current };
+  },
+});
+
+/**
+ * The invite's provider id, resolved by ONE profile fetch (`notify: false`)
+ * on the order's publicIdentifier — a vanity slug or the finder's `ACw…`
+ * member id, neither of which a classic invite accepts (unipile.ts
+ * `sendInvitation`: "never a public identifier"). Runs only after
+ * `beginSend` authorised the invite, so every stop rule (pause, suppression,
+ * reply, window) has passed before LinkedIn sees anything.
+ *
+ * A fetch that does not yield a usable classic id never sends the invite: it
+ * records the invite `failed`, `delivered: "no"` (nothing was sent), parked
+ * `needs_human` with `sequence:no_provider_id` and the fetch's own error
+ * code. Never `terminate`: a 404 here may mean Unipile could not read an
+ * `ACw…` id, not that the person is gone. A seat-level failure (checkpoint,
+ * restriction, disconnect) keeps its `halt_seat`, and a 429 keeps its
+ * penalty reason, exactly as on any other write.
+ */
+async function resolveInviteProviderId(
+  ctx: ActionCtx,
+  order: Order,
+  args: { eventId: Id<"actionEvents">; attemptId: string; fence: number },
+): Promise<{ kind: "resolved"; providerId: string } | { kind: "failed"; record: RecordCallArgs } | { kind: "superseded" }> {
+  const identifier = order.publicIdentifier ?? "";
+  if (identifier === "") {
+    return { kind: "failed", record: { outcome: "failed", reason: "sequence:no_provider_id", delivered: "no", disposition: "needs_human" } };
+  }
+
+  let result: Awaited<ReturnType<typeof getProfile>> | null = null;
+  try {
+    result = await getProfile(loadConfigFromEnv(order.unipileAccountId), { identifier, notify: false });
+  } catch {
+    result = null;
+  }
+  const viewedAt = Date.now();
+  const fetched = result !== null && result.ok ? result.data.provider_id : null;
+  const providerId = fetched !== null && fetched !== "" && !isNonClassicProviderId(fetched) ? fetched : null;
+  const failure = result !== null && !result.ok ? result.error : null;
+  const errorType = providerId !== null ? undefined : failure?.code ?? (result === null ? "connection_dropped" : undefined);
+
+  const store = await ctx.runMutation(STORE_RESOLVED_REF, {
+    eventId: args.eventId,
+    attemptId: args.attemptId,
+    fence: args.fence,
+    viewedAt,
+    ...(providerId !== null ? { providerId } : {}),
+    ...(errorType !== undefined ? { errorType } : {}),
+  });
+  if (!store.current) return { kind: "superseded" };
+  if (providerId !== null) return { kind: "resolved", providerId };
+
+  const keepsOwnReason =
+    failure !== null && (failure.disposition === "halt_seat" || failure.reason === "send:api_429" || failure.reason === "send:provider_429");
+  return {
+    kind: "failed",
+    record: {
+      outcome: "failed",
+      ...(errorType !== undefined ? { errorType } : {}),
+      reason: keepsOwnReason && failure !== null ? failure.reason : "sequence:no_provider_id",
+      delivered: "no",
+      disposition: failure?.disposition === "halt_seat" ? "halt_seat" : "needs_human",
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------
 // run — the action. Six steps, nothing checked between 2 and 4.
 // ---------------------------------------------------------------------------
 
@@ -732,10 +872,23 @@ export const run = internalAction({
       return null;
     }
 
+    // 4b. THE INVITE'S PROVIDER ID (2026-10-09). Nothing upstream stores
+    // one, so an invite without it resolves it here by one profile fetch —
+    // see resolveInviteProviderId. A fetch that yields no classic id is the
+    // outcome this attempt records, and the invite is never sent.
+    let sendOrder = order;
+    let resolveFailure: RecordCallArgs | null = null;
+    if (order.stepId === "invite" && !order.providerId) {
+      const resolved = await resolveInviteProviderId(ctx, order, args);
+      if (resolved.kind === "superseded") return null;
+      if (resolved.kind === "failed") resolveFailure = resolved.record;
+      else sendOrder = { ...order, providerId: resolved.providerId };
+    }
+
     // 5. THE ONE FETCH, at most once, never retried by Convex.
     let outcomeArgs: RecordCallArgs;
     try {
-      outcomeArgs = await performOneFetch(order);
+      outcomeArgs = resolveFailure ?? (await performOneFetch(sendOrder));
     } catch {
       // Same certainty/disposition rule as performOneFetch above: a thrown
       // fetch is delivered:"unknown" (the write may have reached the wire

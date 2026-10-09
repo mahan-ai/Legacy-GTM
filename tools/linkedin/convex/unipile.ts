@@ -665,6 +665,22 @@ function looksLikeUrlOrSlug(value: string): boolean {
   return looksLikeUrl || looksLikeSlug;
 }
 
+/**
+ * True for a provider id of ANOTHER LinkedIn product: Sales Navigator `ACw…`
+ * or Recruiter `AE…` (Unipile docs/users-overview: "Each user has a multiple
+ * fixed provider ID for Classic, Recruiter and Sales Navigator ... Sales
+ * Navigator: ACw... Recruiter: AE... Classic: ACo...(and since few time
+ * ADo...)"). Our seats send on classic, where such an id is not the
+ * person's id: an invite with it fails, and the accept join (relations
+ * `member_id`, classic) would never match it. The finder's Short-mode
+ * profile URLs carry exactly these `ACw…` ids, so the invite path
+ * (send.ts `run`) refuses one coming back from a profile fetch rather than
+ * storing it as the enrollment's provider id.
+ */
+export function isNonClassicProviderId(value: string): boolean {
+  return value.startsWith("ACw") || value.startsWith("AE");
+}
+
 // ---------------------------------------------------------------------------
 // The fourteen methods (`enc = encodeURIComponent`).
 // ---------------------------------------------------------------------------

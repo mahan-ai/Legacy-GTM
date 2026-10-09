@@ -658,11 +658,14 @@ describe("tick.runSlot", () => {
     const t = newT();
     await seedGlobalControl(t);
     const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
-    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    // m1 waits the PREVIOUS step's delayAfterDays (2026-10-09 fix): a
+    // 3-day wait after the invite puts m1's due date in the future.
+    const steps = [{ stepId: "invite", delayAfterDays: 3 }, ...campaignDoc(seatId).steps];
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId, { steps })));
     await seedSuppressionClear(t, "person-1");
     const now = Date.now();
-    // acceptDetectedAt just now: m1's own 3-business-day delay (campaignDoc's
-    // default) puts its due date days in the future, not now.
+    // acceptDetectedAt just now: m1's 3-business-day delay puts its due
+    // date days in the future, not now.
     const base = enrollmentDoc(seatId, { state: "connected", acceptDetectedAt: now, invitationId: "inv-1" });
     delete base.nextStepId;
     delete base.nextDueAt;
