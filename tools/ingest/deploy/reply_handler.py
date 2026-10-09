@@ -18,6 +18,12 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "rebuild_parents", "apply", "days"}  from `reply_agent rebuild-parents`
     {"kind": "reactions", "apply": bool}       from `reply_agent reactions` (status reactions backfill)
     {"kind": "add_followup", "lead", "campaign_id", "date", "apply"}  from `reply_agent add-followup`
+    {"kind": "health"}                         from `reply_agent health` (read-only)
+
+Every invocation runs inside a `reply_agent.CrashGuard` (failure-alerts,
+2026-10-09): an exception that escapes, or the run still going 20 s before
+the 300 s limit, posts "⚠️ Fast reply crashed for <lead>: <reason>" in
+#alerts (the lead's thread when it has one).
 
 Both arrive as async invokes. Deploy it with retries off (deploy-dev.sh sets
 MaximumRetryAttempts 0): a reply that sends email is handled at most once,
@@ -80,7 +86,7 @@ class S3Store:
             token = page.get("NextContinuationToken")
 
 
-def handler(event: dict, context) -> dict:
+def _handle(event: dict, context) -> dict:
     agent = reply_agent.Agent.from_env(S3Store(BUCKET))
     kind = (event or {}).get("kind")
     if kind == "reply":
@@ -108,6 +114,9 @@ def handler(event: dict, context) -> dict:
     if kind == "objection_stats":
         # `reply_agent objection-stats`: drafted / sent / re-engaged / rate.
         return agent.objection_stats()
+    if kind == "health":
+        # `reply_agent health`: last fastreply log, open drafts, errors in 24 h.
+        return agent.health(read_logs=_read_own_logs)
     if kind == "refresh_cards":
         # `referrals refresh-cards [--apply]`: the title lookup again for pending cards.
         return agent.refresh_cards(apply=bool(event.get("apply")))
@@ -119,3 +128,57 @@ def handler(event: dict, context) -> dict:
         return agent.handle_category(event.get("event") or {})
     print(f"reply agent: unknown kind {kind!r}")
     return {"ok": False, "error": f"unknown kind {kind!r}"}
+
+
+# ── failure alerts and health (2026-10-09) ─────────────────────────────────
+
+HEALTH_MAX_PAGES = 20
+
+
+def _read_own_logs(since_ms: int) -> list[tuple[int, str]]:
+    """This Lambda's own `fastreply` log lines since `since_ms`, for the
+    `health` kind. Needs `logs:FilterLogEvents` on its own log group
+    (deploy.sh / deploy-dev.sh grant it); without it `health` reports the
+    logs as unreadable and still counts the open drafts."""
+    client = boto3.client("logs")
+    group = f"/aws/lambda/{os.environ.get('AWS_LAMBDA_FUNCTION_NAME') or 'gtm-reply-agent'}"
+    lines: list[tuple[int, str]] = []
+    token = None
+    for _ in range(HEALTH_MAX_PAGES):
+        kwargs = {"logGroupName": group, "startTime": int(since_ms), "filterPattern": '"fastreply"'}
+        if token:
+            kwargs["nextToken"] = token
+        page = client.filter_log_events(**kwargs)
+        lines += [(int(e["timestamp"]), str(e.get("message") or "")) for e in page.get("events") or []]
+        token = page.get("nextToken")
+        if not token:
+            break
+    return lines
+
+
+def handler(event: dict, context) -> dict:
+    """The entry point: `_handle` inside a `CrashGuard`, so no crash is
+    silent. A timeout kills the process with nothing to catch, so the
+    guard's timer posts 20 s before the limit (the context's remaining
+    time). A crash answers `{"ok": false, "action": "crashed"}`; async
+    retries stay 0, so nothing is ever retried."""
+    guard = remaining = None
+    try:
+        remaining = context.get_remaining_time_in_millis()
+    except Exception:
+        print("reply agent: no remaining time on the context, near-timeout alert off")
+    try:
+        guard = reply_agent.CrashGuard(reply_agent.Agent.from_env(S3Store(BUCKET)), event,
+                                       remaining_ms=remaining)
+    except Exception as e:
+        print(f"reply agent: crash guard not armed ({type(e).__name__})")
+    try:
+        return _handle(event, context)
+    except Exception as e:
+        print(f"reply agent: {(event or {}).get('kind')!r} crashed ({type(e).__name__})")
+        if guard is not None:
+            guard.crashed(e)
+        return {"ok": False, "action": "crashed", "error": type(e).__name__}
+    finally:
+        if guard is not None:
+            guard.cancel()

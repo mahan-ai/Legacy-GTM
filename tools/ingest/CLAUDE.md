@@ -2742,6 +2742,15 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
 - Hook installed: `_engage` posts no Slack DM for replies (the agent owns
   Slack); the Attio task and the Engaged freeze still happen. A failed
   hand-off (hook raised or answered False) falls back to the DM.
+- **No failure is silent** (2026-10-09). Failed hand-off: flag
+  `events:reply_handoff_failed`; a non-positive human reply gets "⚠️ Reply ·
+  fast reply never got it" (no task); auto/empty stay silent. A reply webhook
+  that raises answers 200 + "⚠️ Reply ingest failed for <lead> (<campaign>):
+  <reason>" (`events.short_reason`: no links, keys or reply words). The agent
+  Lambda's `CrashGuard`: an escaped exception, a crashed turn/Send, or 20 s
+  before the 300 s limit -> "⚠️ Fast reply crashed for <lead>: <reason>" (lead's
+  thread, else top-level). `reply_agent health --env prod|dev` (read-only):
+  last fastreply log, open drafts, 24 h errors (`logs:FilterLogEvents`, own group).
 - **Their words only** (Luka 2026-10-09: "dont include trimmings of their
   email signature" / "i just want to know what text they wrote and sent").
   `reply_text.reply_body(text, first, last)` (stdlib, shared by events and
@@ -3334,7 +3343,7 @@ produce exactly the env described.
 - `FAST_REPLY` (default `on`): creates/updates role `gtm-reply-agent-role`
   (logs + S3 get/put on `prod/reply-threads/*`, `prod/reply-drafts/*`,
   `prod/referrals/*` and `prod/reply-categories/*`, ListBucket on those
-  prefixes only, nothing else) and function
+  prefixes only, FilterLogEvents on its own log group, nothing else) and function
   `gtm-reply-agent` (python3.12, `reply_handler.handler`, 300 s, 512 MB,
   async retries 0, same zip + `reply_handler.py` + `reply_context/`). Its
   env: `ATTIO_API_KEY`, `SMARTLEAD_API_KEY`, `OPENROUTER_API_KEY`,

@@ -78,6 +78,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -1694,7 +1695,9 @@ class Agent:
             result = self._handle_reply(ev, email)
         except Exception as e:
             result = {"ok": False, "action": "crashed", "error": type(e).__name__}
-            self._orphan_failure(ev, f"unexpected {type(e).__name__}")
+            # In the lead's thread when there is one (failure-alerts, 2026-10-09).
+            self.crash_alert(email, self.crash_reason(e, {"kind": "reply", "event": ev}),
+                             lead_name=ev.get("lead_name"))
         if result.get("action") not in ("duplicate", "no_email", "state_unreadable", "empty_reply"):
             notes = self._maybe_referral(ev, email)
             if notes:
@@ -3890,6 +3893,128 @@ class Agent:
         except ReplyAgentError as e:
             self.log(kind="slack_error", lead=ev.get("lead_email"), error=str(e))
 
+    # failure alerts and health (2026-10-09) --------------------------------
+
+    def crash_target(self, event: dict | None) -> tuple[str | None, str | None]:
+        """`(lead email, label)` a crash alert names, from the Lambda event:
+        the lead of a reply-shaped event, the draft's lead for a Send click,
+        else the run ("the followups run"). Never raises."""
+        event = event if isinstance(event, dict) else {}
+        kind = event.get("kind")
+        ev = event.get("event") if isinstance(event.get("event"), dict) else {}
+        if ev.get("lead_email"):
+            return str(ev["lead_email"]).strip().lower(), ev.get("lead_name")
+        if event.get("lead"):
+            return str(event["lead"]).strip().lower(), None
+        if kind == "slack_action":
+            try:
+                action, value, _ = parse_action(event.get("payload") or {})
+                draft = self.store.get(self.draft_key(value)) if action == "send" and value else None
+            except Exception:
+                draft = None
+            if draft and draft.get("lead_email"):
+                return str(draft["lead_email"]).strip().lower(), draft.get("lead_name")
+            return None, "a Slack button click"
+        return None, f"the {kind or 'unknown'} run"
+
+    def crash_reason(self, error: BaseException, event: dict | None) -> str:
+        """`events.short_reason` with the lead's words and our draft's text
+        kept out (a Send click's draft is read for that)."""
+        event = event if isinstance(event, dict) else {}
+        ev = event.get("event") if isinstance(event.get("event"), dict) else {}
+        avoid = [ev.get("reply_text"), ev.get("text")]
+        if event.get("kind") == "slack_action":
+            try:
+                _, value, _ = parse_action(event.get("payload") or {})
+                avoid.append((self.store.get(self.draft_key(value)) or {}).get("reply_text") if value else None)
+            except Exception:
+                pass
+        return events_mod.short_reason(error, avoid=tuple(a for a in avoid if a))
+
+    def crash_alert(self, lead_email: str | None, reason: str, *, lead_name: str | None = None) -> bool:
+        """'⚠️ Fast reply crashed for <lead>: <reason>' in #alerts, in the
+        lead's thread when its state has one, else top-level (no failure is
+        silent, 2026-10-09). True when Slack took it. Never raises; logs
+        `kind=crash`. `reason` is already short and carries no reply text."""
+        email = str(lead_email or "").strip().lower()
+        who = str(lead_name or email or "a lead")
+        text = f"⚠️ Fast reply crashed for {events_mod._mrkdwn(who)}: {events_mod._mrkdwn(reason)}"
+        thread_ts = None
+        channel = self.config.channel
+        if email:
+            try:
+                state = self.store.get(self.thread_key(email)) or {}
+            except Exception:
+                state = {}
+            if state.get("channel") and state.get("thread_ts"):
+                channel, thread_ts = state["channel"], state["thread_ts"]
+        posted = False
+        for where, ts in ((channel, thread_ts), (self.config.channel, None)):
+            try:
+                self.slack.post(where, text, [_section(text)], thread_ts=ts)
+                posted = True
+                break
+            except Exception as e:
+                self.log(kind="slack_error", lead=email or who, error=str(e))
+                if ts is None:
+                    break
+        self.log(kind="crash", lead=email or who, reason=reason, posted=posted,
+                 in_thread=bool(posted and thread_ts))
+        return posted
+
+    def health(self, read_logs=None, *, hours: int = 24) -> dict:
+        """Read-only: when the agent last logged a `fastreply` line, how many
+        drafts wait for Send, and its errors in the last `hours`.
+        `read_logs(since_ms) -> [(timestamp_ms, message)]` reads this Lambda's
+        own log group (`deploy/reply_handler.py`); without it, or when it
+        fails, `logs` says why and the draft count still comes back."""
+        now = self.now()
+        drafts = threads = 0
+        oldest = None
+        for key in self.store.list(f"{self.config.prefix}reply-threads/"):
+            state = self.store.get(key) or {}
+            if state.get("open_drafts"):
+                drafts += len(state["open_drafts"])
+                threads += 1
+                at = str(state.get("last_draft_at") or "")
+                if at and (oldest is None or at < oldest):
+                    oldest = at
+        result = {"ok": True, "action": "health", "hours": hours, "open_drafts": drafts,
+                  "threads_with_open_drafts": threads, "oldest_open_draft_at": oldest,
+                  "last_log_at": None, "last_log_kind": None, "last_reply_at": None,
+                  "errors": None, "errors_by_kind": {}, "recent_errors": [], "logs": "ok"}
+        lines = None
+        if read_logs is None:
+            result["logs"] = "no log reader"
+        else:
+            try:
+                lines = read_logs(int((now - timedelta(days=HEALTH_LOOKBACK_DAYS)).timestamp() * 1000))
+            except Exception as e:
+                code = ((getattr(e, "response", None) or {}).get("Error") or {}).get("Code")
+                result["logs"] = f"unreadable ({code or type(e).__name__})"
+        if lines is not None:
+            cutoff = (now - timedelta(hours=hours)).timestamp() * 1000
+            errors = []
+            for ts, message in sorted(lines, key=lambda line: line[0]):
+                fields = parse_log_line(message)
+                if fields is None or fields.get("kind") == "health":
+                    continue
+                at = _iso(datetime.fromtimestamp(ts / 1000, timezone.utc))
+                result.update(last_log_at=at, last_log_kind=fields.get("kind"))
+                if fields.get("kind") == "reply":
+                    result["last_reply_at"] = at
+                if ts >= cutoff and is_error_line(fields):
+                    errors.append({"at": at, "kind": error_label(fields), "lead": fields.get("lead"),
+                                   "error": str(fields.get("error") or fields.get("reason") or "")[:160]})
+            result["errors"] = len(errors)
+            for e in errors:
+                result["errors_by_kind"][e["kind"]] = result["errors_by_kind"].get(e["kind"], 0) + 1
+            result["errors_by_kind"] = dict(sorted(result["errors_by_kind"].items()))
+            result["recent_errors"] = errors[-HEALTH_RECENT_ERRORS:][::-1]
+        self.log(kind="health", open_drafts=drafts, errors=result["errors"], logs=result["logs"],
+                 last_log_at=result["last_log_at"])
+        return result
+
     # the Send button -------------------------------------------------------
 
     def handle_action(self, payload: dict) -> dict:
@@ -3904,6 +4029,10 @@ class Agent:
                 result = {"ok": True, "action": "ignored"}
         except Exception as e:
             result = {"ok": False, "action": "crashed", "error": type(e).__name__}
+            # A Send click that crashed is never silent (failure-alerts, 2026-10-09).
+            crash_event = {"kind": "slack_action", "payload": payload}
+            lead, label = self.crash_target(crash_event)
+            self.crash_alert(lead, self.crash_reason(e, crash_event), lead_name=label)
         self.log(kind="action", action_kind=kind, target=value, user=user,
                  seconds=round(time.monotonic() - started, 2), **result)
         return result
@@ -4106,6 +4235,123 @@ def handle_reply(ev: dict, agent: Agent) -> dict:
 
 def handle_action(payload: dict, agent: Agent) -> dict:
     return agent.handle_action(payload)
+
+
+# ──────────────────────────────────────── failure alerts and health (2026-10-09)
+
+CRASH_MARGIN_S = 20          # the near-timeout alert goes out this long before the limit
+HEALTH_LOOKBACK_DAYS = 7     # how far back `health` looks for the last fastreply line
+HEALTH_RECENT_ERRORS = 5
+
+
+class CrashGuard:
+    """No crash of the reply-agent Lambda is silent. `deploy/reply_handler.py`
+    wraps every invocation in one: an exception that escapes the handler
+    (`crashed`), or the invocation still running `margin_s` before the
+    Lambda's limit (a timer from the context's remaining time: a timeout
+    kills the process with nothing left to catch), posts ONE "⚠️ Fast reply
+    crashed for <lead>: <reason>" through `Agent.crash_alert`. The handler
+    calls `cancel()` when it returns."""
+
+    def __init__(self, agent: Agent, event: dict | None, *, remaining_ms: int | None = None,
+                 margin_s: float = CRASH_MARGIN_S, timer=threading.Timer) -> None:
+        self.agent, self.event, self.margin_s = agent, event if isinstance(event, dict) else {}, margin_s
+        self.posted = False
+        self._lock = threading.Lock()
+        self._timer = None
+        if remaining_ms is not None:
+            self._timer = timer(max(0.0, remaining_ms / 1000 - margin_s), self.near_timeout)
+            self._timer.daemon = True
+            self._timer.start()
+
+    def near_timeout(self) -> bool:
+        return self.alert(f"still running {int(self.margin_s)} s before the Lambda's time limit, "
+                          "about to be cut off. Check the thread; reply in Smartlead if nothing follows")
+
+    def crashed(self, error: BaseException) -> bool:
+        try:
+            reason = self.agent.crash_reason(error, self.event)
+        except Exception:
+            reason = type(error).__name__
+        return self.alert(reason)
+
+    def alert(self, reason: str) -> bool:
+        with self._lock:
+            if self.posted:
+                return False
+            self.posted = True
+        try:
+            lead, label = self.agent.crash_target(self.event)
+            return self.agent.crash_alert(lead, reason, lead_name=label)
+        except Exception:
+            return False
+
+    def cancel(self) -> None:
+        if self._timer is not None:
+            self._timer.cancel()
+
+
+def parse_log_line(message: str) -> dict | None:
+    """The fields of one `fastreply {...}` log line (`Agent.log`), else None."""
+    text = str(message or "")
+    start = text.find("fastreply {")
+    if start < 0:
+        return None
+    try:
+        fields = json.loads(text[start + len("fastreply "):].strip())
+    except ValueError:
+        return None
+    return fields if isinstance(fields, dict) else None
+
+
+def is_error_line(fields: dict) -> bool:
+    """A failure the agent logged: `ok: false`, a failed draft, a crash, a
+    Slack error, or any `*_failed` kind (sheet, category, referral, ...)."""
+    kind = str(fields.get("kind") or "")
+    return (fields.get("ok") is False or fields.get("decision") == "failed"
+            or kind in ("crash", "slack_error") or kind.endswith("_failed"))
+
+
+def error_label(fields: dict) -> str:
+    kind = str(fields.get("kind") or "unknown")
+    if fields.get("ok") is False and fields.get("action"):
+        return f"{kind}:{fields['action']}"
+    if fields.get("decision") == "failed":
+        return f"{kind}:draft_failed"
+    return kind
+
+
+def format_health(r: dict, now: datetime | None = None) -> str:
+    """The `health` CLI's lines, from the Lambda's `health` result."""
+    now = now or _now()
+
+    def when(value) -> str:
+        moment = _parse_time(value)
+        if moment is None:
+            return "none"
+        minutes = max(0, int((now - moment).total_seconds() // 60))
+        ago = (f"{minutes} min ago" if minutes < 120 else f"{minutes // 60} h ago" if minutes < 2880
+               else f"{minutes // 1440} d ago")
+        return f"{_et(moment).strftime('%a %b %-d, %-I:%M %p %Z')} ({ago})"
+
+    lines = []
+    if r.get("logs") == "ok":
+        last = when(r.get("last_log_at"))
+        lines.append(f"- last fastreply log: {last if r.get('last_log_at') else f'none in {HEALTH_LOOKBACK_DAYS} days'}"
+                     + (f" · {r['last_log_kind']}" if r.get("last_log_kind") else ""))
+        lines.append(f"- last reply handled: {when(r.get('last_reply_at'))}")
+    else:
+        lines.append(f"- logs: {r.get('logs') or r.get('error') or 'no answer'}")
+    lines.append(f"- open drafts waiting for Send: {r.get('open_drafts')} in "
+                 f"{r.get('threads_with_open_drafts')} thread(s)"
+                 + (f", oldest {when(r['oldest_open_draft_at'])}" if r.get("oldest_open_draft_at") else ""))
+    if r.get("errors") is not None:
+        kinds = ", ".join(f"{k} {v}" for k, v in (r.get("errors_by_kind") or {}).items())
+        lines.append(f"- errors, last {r.get('hours', 24)} h: {r['errors']}" + (f" ({kinds})" if kinds else ""))
+        for e in r.get("recent_errors") or []:
+            lines.append(f"  - {when(e.get('at'))} · {e.get('kind')} · {e.get('lead') or '-'}"
+                         + (f" · {e['error']}" if e.get("error") else ""))
+    return "\n".join(lines)
 
 
 # ──────────────────────────────────────────────────────────────── selftest
@@ -7224,6 +7470,140 @@ def selftest() -> list[str]:
            and all(t["action"] in ("unchanged", "skip: no parent message", "skip: no card")
                    for t in app2.get("targets") or []), failures)
 
+    print("failure alerts and health (2026-10-09)")
+    fa, ffa, sfa = make()
+    sfa.put(fa.thread_key("dana@x.com"), {"channel": "C-THREADS", "thread_ts": "1760000000.000777",
+                                          "lead_email": "dana@x.com", "open_drafts": ["d-open"],
+                                          "last_draft_at": "2026-10-08T05:00:00.000Z"})
+    sfa.put(fa.thread_key("sam@x.com"), {"channel": "C-THREADS", "thread_ts": "1760000000.000888",
+                                         "lead_email": "sam@x.com", "open_drafts": []})
+    ok_in = fa.crash_alert("Dana@X.com", "KeyError: 'thread_ts'", lead_name="Dana Hart")
+    ok_top = fa.crash_alert("nobody@x.com", "RuntimeError: boom")
+    fa_posts = [c["body"] for c in ffa.slack("chat.postMessage")]
+    _check("crash alert: '⚠️ Fast reply crashed for <lead>: <reason>' in the lead's thread",
+           ok_in is True and fa_posts[0]["text"] == "⚠️ Fast reply crashed for Dana Hart: KeyError: 'thread_ts'"
+           and fa_posts[0]["channel"] == "C-THREADS" and fa_posts[0]["thread_ts"] == "1760000000.000777",
+           failures)
+    _check("crash alert: no thread state -> top-level in #alerts",
+           ok_top is True and fa_posts[1]["channel"] == "C-TEST" and "thread_ts" not in fa_posts[1]
+           and fa_posts[1]["text"] == "⚠️ Fast reply crashed for nobody@x.com: RuntimeError: boom", failures)
+
+    def fa_boom(*args, **kwargs):
+        raise ValueError(reply_words)
+    fa._handle_reply = fa_boom
+    before_fa = len(ffa.slack("chat.postMessage"))
+    r_fa = fa.handle_reply(event(email="dana@x.com", mid="<crash@x>"))
+    crash_post = (ffa.slack("chat.postMessage")[before_fa:] or [{}])[0].get("body") or {}
+    _check("a reply turn that raises: 'crashed', alert in the lead's thread, the reply's words never in it",
+           r_fa.get("action") == "crashed" and crash_post.get("thread_ts") == "1760000000.000777"
+           and crash_post.get("text") == "⚠️ Fast reply crashed for Dana Podcast: ValueError", failures)
+    sfa.put(fa.draft_key("d-open"), {"id": "d-open", "status": "pending", "lead_email": "dana@x.com",
+                                     "lead_name": "Dana Hart", "reply_text": reply_words})
+    fa._handle_action = fa_boom
+    before_fa = len(ffa.slack("chat.postMessage"))
+    r_fa_send = fa.handle_action({"action": "send", "draft_id": "d-open", "user_name": "luka"})
+    send_post = (ffa.slack("chat.postMessage")[before_fa:] or [{}])[0].get("body") or {}
+    _check("a Send click that raises: 'crashed', alert names the draft's lead, in its thread, "
+           "never the draft's text",
+           r_fa_send.get("action") == "crashed" and send_post.get("thread_ts") == "1760000000.000777"
+           and send_post.get("text") == "⚠️ Fast reply crashed for Dana Hart: ValueError", failures)
+
+    class _FakeTimer:
+        made: list = []
+
+        def __init__(self, delay, fn):
+            self.delay, self.fn, self.cancelled, self.daemon = delay, fn, False, False
+            _FakeTimer.made.append(self)
+
+        def start(self):
+            pass
+
+        def cancel(self):
+            self.cancelled = True
+
+    ga, fga, _ = make()
+    guard = CrashGuard(ga, {"kind": "followups", "apply": True}, remaining_ms=299_500, timer=_FakeTimer)
+    timer = _FakeTimer.made[-1]
+    first = timer.fn()
+    second = guard.crashed(RuntimeError("late"))
+    guard.cancel()
+    g_posts = [c["body"]["text"] for c in fga.slack("chat.postMessage")]
+    _check("CrashGuard: the timer is set 20 s before the Lambda's limit and posts ONE near-timeout alert",
+           abs(timer.delay - 279.5) < 0.01 and first is True and second is False and timer.cancelled
+           and g_posts == ["⚠️ Fast reply crashed for the followups run: still running 20 s before the "
+                           "Lambda's time limit, about to be cut off. Check the thread; reply in "
+                           "Smartlead if nothing follows"], failures)
+    ga2, fga2, _ = make()
+    CrashGuard(ga2, {"kind": "reply", "event": {"lead_email": "kim@x.com", "lead_name": "Kim",
+                                                "reply_text": reply_words}}).crashed(
+        RuntimeError(f"model said: {reply_words}"))
+    ga3, fga3, sga3 = make()
+    sga3.put(ga3.draft_key("d-9"), {"id": "d-9", "lead_email": "lee@x.com", "lead_name": "Lee"})
+    CrashGuard(ga3, {"kind": "slack_action", "payload": {"action": "send", "draft_id": "d-9"}}).crashed(
+        KeyError("x"))
+    ga4, fga4, _ = make()
+    real = CrashGuard(ga4, {"kind": "reply", "event": {"lead_email": "pat@x.com"}},
+                      remaining_ms=20_050)
+    for _ in range(100):
+        if real.posted:
+            break
+        time.sleep(0.02)
+    real.cancel()
+    _check("CrashGuard: an escaped exception names the lead with the class only (never the reply), a "
+           "Send click names the draft's lead, and a real timer fires before the limit",
+           [c["body"]["text"] for c in fga2.slack("chat.postMessage")]
+           == ["⚠️ Fast reply crashed for Kim: RuntimeError"]
+           and [c["body"]["text"] for c in fga3.slack("chat.postMessage")]
+           == ["⚠️ Fast reply crashed for Lee: KeyError: 'x'"]
+           and real.posted and len(fga4.slack("chat.postMessage")) == 1, failures)
+
+    def ms(delta: timedelta) -> int:
+        return int((now - delta).timestamp() * 1000)
+    fa_lines = [
+        (ms(timedelta(days=3)), 'fastreply {"kind": "reply", "ok": true, "lead": "a@x.com"}'),
+        (ms(timedelta(hours=26)), 'fastreply {"kind": "slack_error", "lead": "old@x.com", "error": "x"}'),
+        (ms(timedelta(hours=2)), 'fastreply {"kind": "sheet_failed", "lead": "a@x.com", "error": "invalid_grant"}'),
+        (ms(timedelta(hours=1)), 'fastreply {"action": "crashed", "error": "KeyError", "kind": "reply", '
+                                 '"lead": "b@x.com", "ok": false}'),
+        (ms(timedelta(minutes=30)), 'fastreply {"decision": "failed", "error": "model timeout", '
+                                    '"kind": "reply", "lead": "c@x.com", "ok": true}'),
+        (ms(timedelta(minutes=10)), 'fastreply {"kind": "health", "open_drafts": 1}'),
+        (ms(timedelta(minutes=9)), "START RequestId: 1234 Version: $LATEST"),
+        (ms(timedelta(minutes=8)), "fastreply {not json"),
+    ]
+    data_before = json.dumps(sfa.data, sort_keys=True)
+    calls_before = len(ffa.calls)
+    h_ok = fa.health(read_logs=lambda since: [line for line in fa_lines if line[0] >= since])
+    _check("health: open drafts from the thread states, errors in the last 24 h by kind, newest first",
+           h_ok.get("ok") is True and h_ok["open_drafts"] == 1 and h_ok["threads_with_open_drafts"] == 1
+           and h_ok["oldest_open_draft_at"] == "2026-10-08T05:00:00.000Z" and h_ok["errors"] == 3
+           and h_ok["errors_by_kind"] == {"reply:crashed": 1, "reply:draft_failed": 1, "sheet_failed": 1}
+           and [e["lead"] for e in h_ok["recent_errors"]] == ["c@x.com", "b@x.com", "a@x.com"], failures)
+    _check("health: the last fastreply line (its own health lines and non-fastreply lines skipped)",
+           h_ok["last_log_at"] == _iso(now - timedelta(minutes=30)) and h_ok["last_log_kind"] == "reply"
+           and h_ok["last_reply_at"] == h_ok["last_log_at"] and h_ok["logs"] == "ok", failures)
+    _check("health is read-only: no store write, no Slack or vendor call",
+           json.dumps(sfa.data, sort_keys=True) == data_before and len(ffa.calls) == calls_before, failures)
+
+    class _Denied(Exception):
+        response = {"Error": {"Code": "AccessDeniedException"}}
+
+    def fa_denied(since):
+        raise _Denied("no")
+    h_denied = fa.health(read_logs=fa_denied)
+    h_none = fa.health()
+    _check("health: unreadable logs say why; the draft count still comes back",
+           h_denied["logs"] == "unreadable (AccessDeniedException)" and h_denied["errors"] is None
+           and h_denied["open_drafts"] == 1 and h_none["logs"] == "no log reader", failures)
+    shown = format_health(h_ok, now=now)
+    _check("health CLI lines: last log, open drafts, errors by kind, the newest error first",
+           "- last fastreply log: Thu Oct 8, 3:10 AM EDT (30 min ago) · reply" in shown
+           and "- open drafts waiting for Send: 1 in 1 thread(s), oldest Thu Oct 8, 1:00 AM EDT (2 h ago)"
+           in shown
+           and "- errors, last 24 h: 3 (reply:crashed 1, reply:draft_failed 1, sheet_failed 1)" in shown
+           and shown.index("c@x.com") < shown.index("b@x.com")
+           and "- logs: unreadable (AccessDeniedException)" in format_health(h_denied, now=now), failures)
+
     print("nothing private in logs or output")
     printed = out.getvalue() + "\n".join(logs)
     _check("no key in any log line (Slack, Smartlead, OpenRouter, Google, Exa)",
@@ -7445,6 +7825,13 @@ def cmd_objection_stats(args) -> int:
     return 0 if r.get("ok") else 1
 
 
+def cmd_health(args) -> int:
+    """Read-only: the last fastreply log, open drafts, errors in the last 24 h."""
+    r = _invoke(_agent_function(args.env), {"kind": "health"})
+    print(f"{_agent_function(args.env)} health\n{format_health(r)}")
+    return 0 if r.get("ok") else 1
+
+
 def cmd_add_followup(args) -> int:
     r = _invoke(args.function, {"kind": "add_followup", "lead": args.lead, "campaign_id": str(args.campaign),
                                 "date": args.date, "apply": bool(args.apply)})
@@ -7498,6 +7885,8 @@ def main(argv: list[str] | None = None) -> int:
     rx.add_argument("--apply", action="store_true")
     o = sub.add_parser("objection-stats", help="objection replies: drafted / sent / re-engaged / rate")
     o.add_argument("--env", choices=("dev", "prod"), required=True)
+    hl = sub.add_parser("health", help="last fastreply log, open drafts, errors in 24 h (read-only)")
+    hl.add_argument("--env", choices=("dev", "prod"), required=True)
     af = sub.add_parser("add-followup", help="register a follow-up promise (dry unless --apply)")
     af.add_argument("--lead", required=True)
     af.add_argument("--campaign", required=True)
@@ -7512,6 +7901,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if not selftest() else 1
     if args.cmd == "objection-stats":
         return cmd_objection_stats(args)
+    if args.cmd == "health":
+        return cmd_health(args)
     if args.cmd == "rebuild-parents":
         return cmd_rebuild_parents(args)
     if args.cmd == "reactions":

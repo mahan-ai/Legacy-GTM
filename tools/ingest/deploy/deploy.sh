@@ -205,7 +205,8 @@ if [ "$FAST_REPLY" = on ]; then
     sleep 10  # IAM is eventually consistent
   fi
   # Its own state only. ListBucket (prefix-scoped) makes a missing key a 404,
-  # so the agent never mistakes "no access" for "no thread yet".
+  # so the agent never mistakes "no access" for "no thread yet". Plus a read
+  # of its own log group (FilterLogEvents) for `reply_agent health`.
   aws iam put-role-policy --role-name "$REPLY_ROLE" --policy-name gtm-reply-agent-inline \
     --policy-document "{\"Version\":\"2012-10-17\",\"Statement\":[
       {\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\"],
@@ -217,7 +218,9 @@ if [ "$FAST_REPLY" = on ]; then
        \"Condition\":{\"StringLike\":{\"s3:prefix\":[\"${REPLY_STATE_PREFIX}reply-threads/*\",
                                                  \"${REPLY_STATE_PREFIX}reply-drafts/*\",
                                                  \"${REPLY_STATE_PREFIX}referrals/*\",
-                                                 \"${REPLY_STATE_PREFIX}reply-categories/*\"]}}}]}" >/dev/null
+                                                 \"${REPLY_STATE_PREFIX}reply-categories/*\"]}}},
+      {\"Effect\":\"Allow\",\"Action\":\"logs:FilterLogEvents\",
+       \"Resource\":\"arn:aws:logs:$REGION:$ACCOUNT:log-group:/aws/lambda/$REPLY_FUNCTION:*\"}]}" >/dev/null
 
   REPLY_ENVFILE=$(mktemp -t gtm-reply-agent-env)
   trap 'rm -f "$ENVFILE" "$REPLY_ENVFILE"' EXIT

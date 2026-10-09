@@ -546,6 +546,10 @@ EVENT_FLAGS = {'events': frozenset({
     # Fast reply (2026-10-08): a reply with no text and no attachment while
     # the agent is installed. Handed off as an auto-reply; no engagement.
     'events:empty_reply',
+    # failure-alerts (2026-10-09): the reply agent's hand-off raised or
+    # answered False. A human reply then falls back to a Slack alert
+    # (events.apply_event); this flag makes the failure visible either way.
+    'events:reply_handoff_failed',
     })}
 
 # ---------------------------------------------------------------- identity (C10)
