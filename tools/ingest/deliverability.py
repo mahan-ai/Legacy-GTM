@@ -559,6 +559,9 @@ class InboxKitMCP:
         self._sleep = sleep
         self.attempts = attempts
         self.session_id: str | None = None
+        # The tools this client may call (every one a read). The inbox check
+        # (inbox_check.py) widens it to `list_email_threads` only.
+        self.allowed_tools = READ_ONLY_TOOLS
         self._lock = threading.RLock()  # connect() takes it again via _id()
         self._next_id = 0
         self.calls = 0
@@ -604,7 +607,7 @@ class InboxKitMCP:
             return self.session_id
 
     def call(self, name: str, args: dict) -> dict | None:
-        if name not in READ_ONLY_TOOLS:
+        if name not in self.allowed_tools:
             raise ValueError(f"{name} is not a read-only InboxKit tool; this collector never writes")
         if "confirm" in args:
             raise ValueError("this collector never sends `confirm` to InboxKit")
