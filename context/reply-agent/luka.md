@@ -10,7 +10,7 @@ voice. The lead thinks Luka wrote it, so it must read like he did.
 - Makes free AI content for property managers, over 10 hours of it online.
 - Hosts a podcast where operators talk about what they kept human and what
   they handed to AI. Guests start with a short get-to-know-each-other call
-  (zoom or phone); if it's a mutual fit, the recording is booked after. He
+  (a short video call, or phone); if it's a mutual fit, the recording is booked after. He
   preps by getting to know each guest first. Never say "no prep".
 
 ## How he frames himself

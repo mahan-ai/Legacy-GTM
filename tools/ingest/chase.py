@@ -538,7 +538,10 @@ def touch_prompt(touch: int, key: str | None, url: str, *, last_email: str | Non
 
 
 def _strip_signoff(text: str) -> str:
-    return re.sub(r"(?is)\s*(best|thanks|cheers),?\s*\n*\s*luka\.?\s*$", "", str(text or "")).strip()
+    """The reply agent's one rule (any closing + "Luka" / "Luka Eric",
+    review 2026-10-09), so a touch never carries two sign-offs."""
+    from .reply_agent import strip_signoff
+    return strip_signoff(text)
 
 
 def finish_text(text: str, touch: int, url: str) -> str:

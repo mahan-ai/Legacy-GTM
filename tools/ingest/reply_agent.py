@@ -494,9 +494,48 @@ def lane_allowed_links(lane: str | None, assets: dict) -> set[str]:
     return {link for link in links if link.startswith("http")}
 
 
+# A sign-off the model wrote anyway (doubled sign-off, review 2026-10-09:
+# "Talk soon,\nLuka" came out as "...Talk soon,\n\nLuka\n\nBest,\nLuka").
+# A closing: a known closing phrase, or any line of up to 4 words ending in a
+# comma ("Talk to you soon,"). Never a question or a longer sentence.
+_CLOSING_WORDS = (r"(?:all the |very )?best(?: regards| wishes)?|(?:kind|warm|warmest|best) regards"
+                  r"|regards|many thanks|thanks(?: again| so much)?|thank you(?: again| so much)?"
+                  r"|cheers|talk soon|speak soon|warmly|sincerely|take care")
+_CLOSING_LINE = re.compile(rf"(?i)^\s*(?:(?:{_CLOSING_WORDS})\s*[,.!]?|(?:[\w'’]+\s+){{0,3}}[\w'’]+\s*,)\s*$")
+# Luka's name as the last line: "Luka", "Luka Eric", "-Luka", "– Luka".
+_NAME_LINE = re.compile(r"(?i)^\s*[-–—~]*\s*luka(?:\s+eric)?\s*[.!]?\s*$")
+# A closing and the name on one line: "Best, Luka", "Talk soon - Luka".
+_CLOSING_NAME_LINE = re.compile(
+    rf"(?i)^\s*(?:{_CLOSING_WORDS}|(?:[\w'’]+\s+){{0,3}}[\w'’]+(?=\s*,))"
+    r"\s*[,.!]?\s*[-–—]?\s*luka(?:\s+eric)?\s*[.!]?\s*$")
+
+
 def strip_signoff(text: str) -> str:
-    """The model's lines without any sign-off it added anyway."""
-    return re.sub(r"(?is)\s*(best|thanks|cheers),?\s*\n*\s*luka\.?\s*$", "", str(text or "")).strip()
+    """The model's lines without any sign-off it added anyway: a last line
+    that is Luka's name (and the short closing line just above it), a
+    closing and the name on one line, or a known closing left last with its
+    comma ("Best regards,"). Code adds the one sign-off (`compose`)."""
+    lines = str(text or "").strip().splitlines()
+
+    def last() -> str:
+        while lines and not lines[-1].strip():
+            lines.pop()
+        return lines[-1] if lines else ""
+
+    if _NAME_LINE.match(last()):
+        lines.pop()
+        if _CLOSING_LINE.match(last()):
+            lines.pop()
+    elif _CLOSING_NAME_LINE.match(last()):
+        lines.pop()
+    elif re.match(rf"(?i)^\s*(?:{_CLOSING_WORDS})\s*,\s*$", last()):
+        lines.pop()
+    return "\n".join(lines).strip()
+
+
+def wrote_signoff(text: str) -> bool:
+    """The model signed off itself (`strip_signoff` had something to cut)."""
+    return strip_signoff(text) != str(text or "").strip()
 
 
 def compose(opening: str, block: str = "") -> str:
@@ -700,10 +739,14 @@ def message_key(ev: dict) -> str:
 
 
 def text_guards(reply_text: str, *, intent: str, asset_value: str,
-                allowed_links: set[str]) -> list[str]:
+                allowed_links: set[str], model_text: str | None = None) -> list[str]:
     """Deterministic checks on the model's text before anything auto-sends.
-    Any hit turns an auto-send into a draft; none ever edits the text."""
+    Any hit turns an auto-send into a draft; none ever edits the text.
+    `model_text`: the model's own lines before `compose`, which cuts a
+    sign-off it wrote anyway; Luka reads those before Send (2026-10-09)."""
     problems = []
+    if model_text is not None and wrote_signoff(model_text):
+        problems.append("model wrote a sign-off")
     if not reply_text.strip():
         problems.append("empty reply text")
     if len(reply_text) > MAX_REPLY_CHARS:
@@ -1796,6 +1839,21 @@ class ReplySheet:
         found = re.search(r"![A-Z]+(\d+)", str((data.get("updates") or {}).get("updatedRange") or ""))
         return int(found.group(1)) if found else None
 
+    def find_row(self, email: str, campaign: str) -> tuple[int, list] | None:
+        """The lead's LAST row for this campaign (D = the email, any case;
+        E = the campaign name when given): `(row number, its 15 cells as
+        text)`, or None. One read of A:O (2026-10-09)."""
+        url = f"{SHEETS_API}{self.config.sheet_id}/values/{self._range('A:O')}"
+        data = self._call("GET", url, None)
+        want, found = str(email or "").strip().lower(), None
+        for n, row in enumerate(data.get("values") or [], start=1):
+            cells = [str(c if c is not None else "") for c in row][:15]
+            cells += [""] * (15 - len(cells))
+            if n > 1 and cells[3].strip().lower() == want \
+                    and (not campaign or cells[4].strip() == str(campaign).strip()):
+                found = (n, cells)
+        return found
+
     def update_how(self, row_number: int, how: str) -> None:
         """Column J (How) of one row only."""
         cells = f"J{int(row_number)}:J{int(row_number)}"
@@ -2294,6 +2352,10 @@ class Agent:
             result["sheet_row"] = self._log_row(ev, email, result)
             self._remember_row(email, result)
             self._link_referral_rows(result.get("sheet_row"))
+        elif ev.get("replay") and result.get("draft_id") and not ev.get("opt_out_cleared"):
+            # No row of its own: the draft points at the lead's existing row,
+            # so Send fills I-L there (Greg's and John's rows, 2026-10-09).
+            result["sheet_row"] = self._link_replay_row(ev, email, result)
         # The chase (2026-10-09): any human reply resets it to touch 0.
         self._chase_on_reply(ev, email, result)
         self._lead_lists_reply(ev, email, result)
@@ -2513,6 +2575,46 @@ class Agent:
         if changed:
             self.store.put(self.thread_key(email), state)
 
+    def _existing_row(self, email: str, campaign: str | None) -> tuple[int | None, str]:
+        """The lead's existing sheet row for a replay or a redraft (neither
+        adds one), by email and campaign: `(row number, its Notes)`. Only a
+        row not yet answered (Our response empty or a "DRAFT: "), so a Send
+        never writes over an answer already logged. Never raises."""
+        if not (self.sheet.enabled and email):
+            return None, ""
+        try:
+            found = self.sheet.find_row(email, campaign or "")
+        except Exception as e:
+            self.log(kind="sheet_failed", lead=email,
+                     error=f"row lookup {str(e) if isinstance(e, SheetError) else type(e).__name__}")
+            return None, ""
+        if not found or (found[1][8].strip() and not found[1][8].startswith("DRAFT: ")):
+            return None, ""
+        return found[0], found[1][14]
+
+    def _link_replay_row(self, ev: dict, email: str, result: dict) -> int | None:
+        """A replay's draft (and its objection, for the re-engaged note)
+        gets the lead's existing row. Never raises."""
+        try:
+            state = self.store.get(self.thread_key(email)) or {}
+        except Exception:
+            state = {}
+        row, notes = self._existing_row(email, ev.get("campaign_name") or state.get("campaign_name"))
+        if not row:
+            return None
+        try:
+            draft = self.store.get(self.draft_key(result["draft_id"]))
+            if draft and not draft.get("sheet_row"):
+                draft.update(sheet_row=row, sheet_notes=notes)
+                self.store.put(self.draft_key(result["draft_id"]), draft)
+            objection = state.get("objection") or {}
+            if objection.get("draft_id") == result["draft_id"] and not objection.get("sheet_row"):
+                objection.update(sheet_row=row, sheet_notes=notes)
+                self.store.put(self.thread_key(email), state)
+        except Exception as e:
+            self.log(kind="sheet_failed", lead=email, error=f"draft row link {type(e).__name__}")
+        return row
+
     # Attio lead lists (lead_lists.py, Luka 2026-10-09) ---------------------
 
     def _lead_lists(self, state: dict | None, email: str, **extra) -> dict | None:
@@ -2641,7 +2743,8 @@ class Agent:
         fallback, blocks = their_reply_blocks(name, their, ev.get("reply_class"), False)
         self._post_in_thread(state, fallback, blocks)
         text = compose(out.get("reply_text") or "")
-        gate = self._objection_gate(text, lane) if no else self._other_gate(text, lane)
+        mine = str(out.get("reply_text") or "")
+        gate = self._objection_gate(text, lane, mine) if no else self._other_gate(text, lane, mine)
         result = self._deliver(ev, state, ctx, text=text, intent=kind, reason=str(out.get("why") or "")[:200],
                                reasons=gate, base=base, first=_first_name(name), name=name)
         if no:
@@ -2678,17 +2781,17 @@ class Agent:
                 + (f" · {m(campaign)}" if campaign else ""))
         return f"{label} from {name}", [_section(head)]
 
-    def _other_gate(self, text: str, lane: str | None) -> list[str]:
+    def _other_gate(self, text: str, lane: str | None, model_text: str | None = None) -> list[str]:
         """A reply to an "other" (a thank-you, an ok) is always a draft."""
         return [OTHER_DRAFT_REASON] + text_guards(
             text, intent="other", asset_value="",
-            allowed_links=lane_allowed_links(lane, self.config.assets))
+            allowed_links=lane_allowed_links(lane, self.config.assets), model_text=model_text)
 
-    def _objection_gate(self, text: str, lane: str | None) -> list[str]:
+    def _objection_gate(self, text: str, lane: str | None, model_text: str | None = None) -> list[str]:
         """An objection reply is always a draft; the guards ride along."""
         reasons = [OBJECTION_DRAFT_REASON] + text_guards(
             text, intent="objection", asset_value="",
-            allowed_links=lane_allowed_links(lane, self.config.assets))
+            allowed_links=lane_allowed_links(lane, self.config.assets), model_text=model_text)
         if not _OFF_RAMP.search(text):
             reasons.append("no off-ramp line")
         return reasons
@@ -2792,16 +2895,19 @@ class Agent:
             return {"ok": False, "action": "redraft_failed", **plan, **result,
                     "error": result.get("error") or "no draft was posted"}
         new = self.store.get(self.draft_key(new_id)) or {}
-        self._redraft_thread_row(email, old, new_id, new)
+        self._redraft_thread_row(email, old, new_id, new, campaign=state.get("campaign_name") or "")
         return {"ok": True, "action": "redrafted", **plan, **result, "text": new.get("reply_text")}
 
-    def _redraft_thread_row(self, email: str, old: dict, new_id: str, new: dict) -> None:
+    def _redraft_thread_row(self, email: str, old: dict, new_id: str, new: dict,
+                            campaign: str = "") -> None:
         """The old draft's sheet row now stands for the new draft: I-L show
-        it and Notes get "redrafted <date>". Never raises."""
-        row = old.get("sheet_row")
+        it and Notes get "redrafted <date>". An old draft with no row (a
+        replay's) uses the lead's existing row. Never raises."""
+        row, base = old.get("sheet_row"), old.get("sheet_notes")
+        if self.sheet.enabled and not row:
+            row, base = self._existing_row(email, campaign)
         if not (self.sheet.enabled and row):
             return
-        base = old.get("sheet_notes")
         if base is None:
             # A draft from before sheet_notes was kept: its notes, rebuilt.
             parts = ["; ".join(old.get("gate") or [])[:300],
@@ -2898,7 +3004,8 @@ class Agent:
         self.store.put(self.thread_key(email), state)
         text = compose(out.get("reply_text") or "")
         result = self._deliver(ev, state, ctx, text=text, intent=kind, reason=str(out.get("why") or "")[:200],
-                               reasons=self._objection_gate(text, ctx["lane"]), base=base,
+                               reasons=self._objection_gate(text, ctx["lane"], str(out.get("reply_text") or "")),
+                               base=base,
                                first=_first_name(name),
                                name=name)
         new_id = result.get("draft_id")
@@ -2906,15 +3013,19 @@ class Agent:
             obj.update(type=kind, reason=reason_text, timing=bool(out.get("timing")), draft_id=new_id,
                        redrafted_at=_iso(self.now()))
             self.store.put(self.thread_key(email), state)
-            self._redraft_row(email, obj, new_id, text)
+            self._redraft_row(email, obj, new_id, text, campaign=state.get("campaign_name") or "")
             self.store.put(self.thread_key(email), state)
         return {"ok": True, "action": "redrafted", **plan, **result, "text": text}
 
-    def _redraft_row(self, email: str, obj: dict, new_id: str, text: str) -> None:
-        """The objection's sheet row (when it has one) now stands for the new
-        draft: I-L show it (a Send updates them again) and Notes get
-        "redrafted <date>". Never raises."""
+    def _redraft_row(self, email: str, obj: dict, new_id: str, text: str, campaign: str = "") -> None:
+        """The objection's sheet row (when it has one, else the lead's
+        existing row) now stands for the new draft: I-L show it (a Send
+        updates them again) and Notes get "redrafted <date>". Never raises."""
         row = obj.get("sheet_row")
+        if self.sheet.enabled and not row:
+            row, notes = self._existing_row(email, campaign)
+            if row:
+                obj.update(sheet_row=row, sheet_notes=notes)
         if not (self.sheet.enabled and row):
             return
         try:
@@ -3473,7 +3584,8 @@ class Agent:
         unchecked = bool(cal_note) and cal_note != "checked"
         reasons = ([f"chase touch {touch}: draft only"]
                    + text_guards(text, intent="later", asset_value="",
-                                 allowed_links=lane_allowed_links(lane, self.config.assets))
+                                 allowed_links=lane_allowed_links(lane, self.config.assets),
+                                 model_text=str(out.get("reply_text") or ""))
                    + chase_mod.touch_problems(text, touch) + ([f"Cal.com {cal_note}"] if unchecked else []))
         why = " ".join(str(out.get("why") or "").split())[:160]
         result = self._deliver(ev, state, ctx, text=text, intent=f"chase touch {touch}",
@@ -4725,7 +4837,8 @@ class Agent:
         if int(state.get("auto_sends") or 0) >= self.config.max_auto_sends:
             reasons.append(f"auto-send cap ({self.config.max_auto_sends}) reached")
         reasons += text_guards(out["reply_text"] if text is None else text, intent=out["intent"],
-                               asset_value=asset_value, allowed_links=allowed_links)
+                               asset_value=asset_value, allowed_links=allowed_links,
+                               model_text=out["reply_text"])
         reasons += notes
         return reasons
 
@@ -6198,6 +6311,7 @@ class _Fakes:
         self.lead_companies: dict[str, str] = {}
         self.sheet_status = 200
         self.sheet_rows = 1  # row 1 is the header
+        self.sheet_values: list | None = None   # GET A:O answers these rows (find_row)
 
     def opener(self, request: urllib.request.Request, timeout: float) -> tuple[int, bytes]:
         url = request.full_url
@@ -6240,6 +6354,8 @@ class _Fakes:
         if url.startswith(SHEETS_API):
             if self.sheet_status != 200:
                 return self.sheet_status, b'{"error": {"status": "INTERNAL"}}'
+            if request.get_method() == "GET" and self.sheet_values is not None:
+                return 200, json.dumps({"range": "'Dev tests'!A1:O99", "values": self.sheet_values}).encode()
             if ":append" in url:
                 self.sheet_rows += 1
                 n = self.sheet_rows
@@ -6803,6 +6919,164 @@ def _selftest_concurrency(failures: list[str], make, event, history, yes_out: di
            (s9.data.get(dk9) or {}).get("status") == "sending" and deletes9b == 0, failures)
 
 
+def _selftest_send_hygiene(failures: list[str], make, event, history, yes_out: dict, sheet_cfg: dict,
+                           out) -> None:
+    """Send hygiene (2026-10-09): one sign-off whatever the model wrote, and
+    replays / redrafts fill the lead's existing sheet row (Greg, John)."""
+    import contextlib
+    print("send hygiene (2026-10-09): one sign-off; replays and redrafts fill the lead's row")
+    opening = "Amazing, thanks Dana."
+    variants = ["Talk soon,\nLuka", "Best regards,\nLuka", "Thank you,\nLuka", "Luka", "-Luka",
+                "Best,\nLuka Eric", "Best, Luka", "Cheers - Luka", "\u2014 Luka Eric", "Best regards,",
+                "Talk to you soon,\nLuka", "Best,\nLuka", "Thanks,\n\nLuka.\n"]
+    plain = [opening, "Thanks Dana, happy to help.", "Either way, I'll stop emailing.",
+             "If not, no worries at all,\nand thanks again.", "Thanks Dana.\nThanks!"]
+    _check("every sign-off the model writes is cut: compose leaves ONE 'Best,\\nLuka'",
+           all(compose(f"{opening}\n\n{v}") == f"{opening}\n\n{SIGN_OFF}" for v in variants), failures)
+    _check("...each counts as the model signing off; plain lines never do and are kept whole",
+           all(wrote_signoff(f"{opening}\n{v}") for v in variants)
+           and not any(wrote_signoff(t) for t in plain)
+           and all(strip_signoff(t) == t.strip() for t in plain), failures)
+    guards = lambda t, m: text_guards(t, intent="yes", asset_value="", allowed_links=set(),  # noqa: E731
+                                      model_text=m)
+    _check("text_guards: 'model wrote a sign-off' from the model's own lines (compose already cut it)",
+           "model wrote a sign-off" in guards(compose(f"{opening}\nTalk soon,\nLuka"),
+                                              f"{opening}\nTalk soon,\nLuka")
+           and "model wrote a sign-off" not in guards(compose(opening), opening)
+           and "model wrote a sign-off" not in guards(f"{opening}\n\n{SIGN_OFF}", None), failures)
+    _check("a chase touch cuts it the same way: touch 4 ends on the stop line, no 'Luka'",
+           chase_mod.finish_text("Last note from me.\n\nTalk soon,\nLuka", 4, "")
+           == f"Last note from me.\n{chase_mod.STOP_LINE}", failures)
+
+    def draft_of(agent, store, result) -> dict:
+        return store.data.get(agent.draft_key(result.get("draft_id") or "x")) or {}
+
+    camp, sales = "dev-fastreply/podcast/guest-invite", "dev-fastreply/sales/slow-listing"
+    header = ["Date (ET)", "Lead", "Company", "Email", "Campaign", "Lane", "Their reply", "Type",
+              "Our response", "How", "Sent at (ET)", "Minutes to reply", "Slack thread", "Status", "Notes"]
+
+    def row(email: str, campaign: str, ours: str = "", notes: str = "") -> list:
+        return ["2026-10-07 17:58", "Dana Podcast", "Dev Test Realty", email, campaign, "podcast",
+                "Sure, sounds interesting.", "yes", ours, "not answered yet", "", "", "", "Open", notes]
+
+    no_text = "No thanks, not interested right now."
+    soft = {"kind": "soft_no", "reason": "", "timing": True, "why": "no reason given",
+            "reply_text": "Totally fair, John. When would be a better time to check back?\n\n"
+                          "Either way, I won't keep emailing.\n\nBest regards,\nLuka"}
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        # a clear yes whose model signed off itself: a draft, one sign-off, then Send
+        a1, f1, s1 = make()
+        f1.history = history()
+        f1.model_outputs = [dict(yes_out, reply_text=yes_out["reply_text"] + "\n\nTalk soon,\nLuka Eric")]
+        r1 = a1.handle_reply(event())
+        d1 = draft_of(a1, s1, r1)
+        sends1 = len(f1.sends())
+        a1.handle_action({"action": "send", "draft_id": r1.get("draft_id"), "user_name": "luka"})
+        body1 = html_to_text(((f1.sends() or [{}])[-1].get("body") or {}).get("email_body", ""),
+                             cut_quotes=False)
+        # an objection draft the model signed: the reason rides along, one sign-off
+        a2, f2, s2 = make()
+        f2.history = history(mid="<john1@x>", text=no_text)
+        f2.model_outputs = [soft]
+        r2 = a2.handle_reply(event(email="john@hifipm.com", text=no_text, mid="<john1@x>", cid="4102459",
+                                   positive=False, needs=False, lead_name="John Hifi",
+                                   reply_class={"type": "not_interested", "confidence": 0.9}))
+        d2 = draft_of(a2, s2, r2)
+        # a replay links the lead's existing, unanswered row (email any case + campaign)
+        f_r = _Fakes()
+        f_r.history = history()
+        rev = replay_event(Smartlead(Http(f_r.opener), "k"), "lukaeric@naironapp.com", "4102456")
+        a3, f3, s3 = make(**sheet_cfg)
+        f3.history = history()
+        f3.model_outputs = [yes_out]
+        f3.sheet_values = [header, row("someone@else.com", camp),
+                           row("LukaEric@naironapp.com", camp, notes="Podcast yes, needs the booking reply"),
+                           row("lukaeric@naironapp.com", sales)]
+        r3 = a3.handle_reply(rev)
+        d3 = draft_of(a3, s3, r3)
+        sent3 = a3.handle_action({"action": "send", "draft_id": r3.get("draft_id"), "user_name": "luka"})
+        puts3 = [c for c in f3.sheet_calls() if ":append" not in c["url"] and c["body"]]
+        # an answered row is never written over
+        a4, f4, s4 = make(**sheet_cfg)
+        f4.history = history()
+        f4.model_outputs = [yes_out]
+        f4.sheet_values = [header, row("lukaeric@naironapp.com", camp, ours="Amazing, thanks Dana.")]
+        r4 = a4.handle_reply(rev)
+        sent4 = a4.handle_action({"action": "send", "draft_id": r4.get("draft_id"), "user_name": "luka"})
+        puts4 = [c for c in f4.sheet_calls() if ":append" not in c["url"] and c["body"]]
+        # an objection replay (John): its row on the draft AND the objection
+        f_o = _Fakes()
+        f_o.history = history(text=no_text)
+        rev_no = replay_event(Smartlead(Http(f_o.opener), "k"), "lukaeric@naironapp.com", "4102459",
+                              objection=True)
+        a5, f5, s5 = make(**sheet_cfg)
+        f5.history = history(text=no_text)
+        f5.model_outputs = [dict(soft, reply_text="Totally fair. When should I check back?\n\n"
+                                                  "Either way, I won't keep emailing.")]
+        f5.sheet_values = [header, row("lukaeric@naironapp.com", sales, notes="")]
+        r5 = a5.handle_reply(rev_no)
+        st5 = s5.data.get(a5.thread_key("lukaeric@naironapp.com")) or {}
+        # a redraft of a replay's draft (no row then): the lead's row now
+        a6, f6, s6 = make(**sheet_cfg)
+        f6.history = history()
+        f6.model_outputs = [yes_out, yes_out]
+        r6a = a6.handle_reply(rev)
+        f6.sheet_values = [header, row("lukaeric@naironapp.com", camp, notes="hand note")]
+        r6 = a6.handle_reply({**rev, "redraft": True, "redraft_apply": True})
+        d6 = draft_of(a6, s6, r6)
+        puts6 = [c for c in f6.sheet_calls() if ":append" not in c["url"] and c["body"]]
+        # the lookup failing never blocks the replay
+        a7, f7, s7 = make(**sheet_cfg)
+        f7.history = history()
+        f7.model_outputs = [yes_out]
+        f7.sheet_status = 500
+        r7 = a7.handle_reply(rev)
+    _check("a clear yes the model signed itself: a DRAFT, the only gate reason 'model wrote a sign-off'",
+           r1.get("decision") == "draft" and r1.get("gate") == ["model wrote a sign-off"]
+           and sends1 == 0, failures)
+    _check("...its text has ONE sign-off ('Best,\\nLuka', no 'Talk soon', no 'Luka Eric')",
+           d1.get("reply_text", "").endswith(f"Grab any time here: https://cal.com/nairon-dev-test/25min\n\n"
+                                             f"{SIGN_OFF}")
+           and "Talk soon" not in d1.get("reply_text", "") and "Luka Eric" not in d1.get("reply_text", ""),
+           failures)
+    _check("...and Send mails exactly that: one 'Best,' and one 'Luka' line in the email body",
+           body1.count("Best,") == 1 and [ln.strip() for ln in body1.splitlines()].count("Luka") == 1
+           and "Talk soon" not in body1, failures)
+    _check("an objection draft the model signed: 'model wrote a sign-off' in the gate, one sign-off",
+           r2.get("decision") == "draft" and "model wrote a sign-off" in r2.get("gate", [])
+           and d2.get("reply_text", "").endswith("Either way, I won't keep emailing.\n\nBest,\nLuka")
+           and "Best regards" not in d2.get("reply_text", ""), failures)
+    _check("a replay adds no row but links the lead's existing one (email any case, same campaign): "
+           "row 3, its Notes kept",
+           r3.get("decision") == "draft" and f3.sheet_calls(":append") == [] and r3.get("sheet_row") == 3
+           and d3.get("sheet_row") == 3 and d3.get("sheet_notes") == "Podcast yes, needs the booking reply",
+           failures)
+    _check("...Send fills I3:L3 only: sent text / 'sent by luka via Slack' / ET time / minutes",
+           sent3.get("sheet_updated") is True and len(puts3) == 1
+           and "%27Dev%20tests%27%21I3%3AL3" in puts3[0]["url"]
+           and puts3[0]["body"]["values"][0][:2] == [d3.get("reply_text"), "sent by luka via Slack"]
+           and len(puts3[0]["body"]["values"][0]) == 4, failures)
+    _check("an answered row (Our response filled) is never linked or written over",
+           r4.get("decision") == "draft" and not draft_of(a4, s4, r4).get("sheet_row")
+           and sent4.get("action") == "sent" and sent4.get("sheet_updated") is None and puts4 == [], failures)
+    _check("an objection replay (John): the row on the draft and on the objection (re-engaged note)",
+           r5.get("action") == "objection_opened" and draft_of(a5, s5, r5).get("sheet_row") == 2
+           and (st5.get("objection") or {}).get("sheet_row") == 2 and f5.sheet_calls(":append") == [],
+           failures)
+    _check("a redraft of a replay's draft (no row then): the lead's row shows the new DRAFT, "
+           "'redrafted' added to its Notes",
+           r6a.get("decision") == "draft" and r6.get("action") == "redrafted" and d6.get("sheet_row") == 2
+           and any("%21I2%3AL2" in c["url"] and str(c["body"]["values"][0][0]).startswith("DRAFT: ")
+                   for c in puts6)
+           and any("%21O2%3AO2" in c["url"] and c["body"]["values"][0][0] == "hand note \u00b7 redrafted 2026-10-08"
+                   for c in puts6), failures)
+    _check("the sheet down (500): the replay still drafts, no row linked",
+           r7.get("decision") == "draft" and not draft_of(a7, s7, r7).get("sheet_row"), failures)
+    _check("column N (Status) is never written by any of these",
+           not any("%21N" in c["url"] for f in (f3, f4, f5, f6) for c in f.sheet_calls()
+                   if c["body"] and ":append" not in c["url"]), failures)
+
+
 def selftest() -> list[str]:
     import contextlib
     import io
@@ -6869,11 +7143,13 @@ def selftest() -> list[str]:
                          "email_body": "<p>Thanks!</p>"})
         return rows
 
+    # The model writes no sign-off (its contract); one it writes anyway makes
+    # a draft ("model wrote a sign-off", 2026-10-09; `_selftest_signoff`).
     yes_out = {"intent": "yes", "auto_send_ok": True, "reason": "clear yes to the recording",
-               "reply_text": f"Amazing, thanks Dana.\n\nGrab any time here: {booking}\n\nBest,\nLuka",
+               "reply_text": f"Amazing, thanks Dana.\n\nGrab any time here: {booking}",
                "follow_up_date": None, "offer_times": False, "booking": {"kind": "none"}}
     question_out = {"intent": "question", "auto_send_ok": False, "reason": "asks about format",
-                    "reply_text": "Good question, Luka will come back on that.\n\nBest,\nLuka",
+                    "reply_text": "Good question, Luka will come back on that.",
                     "follow_up_date": None, "offer_times": False, "booking": {"kind": "none"}}
 
     out = io.StringIO()
@@ -8560,7 +8836,7 @@ def selftest() -> list[str]:
                          "lukaeric@naironapp.com", "dev-fastreply/podcast/guest-invite", "podcast",
                          reply_words, "yes"], failures)
     _check("auto row: our text, 'auto (scheduled)', sent at ET, 3 minutes, Slack thread link",
-           first[8] == yes_out["reply_text"] and first[9] == "auto (scheduled)"
+           first[8] == compose(yes_out["reply_text"]) and first[9] == "auto (scheduled)"
            and first[10] == "2026-10-08 03:42" and first[11] == 3
            and first[12] == "https://naironai.slack.com/archives/C-TEST/p1760000000000001", failures)
     _check("quiet reply: 'no reply needed', type from Jev, no response, no thread",
@@ -8577,7 +8853,7 @@ def selftest() -> list[str]:
            sent30.get("action") == "sent" and sent30.get("sheet_updated") is True
            and len(updates30) == 1 and "%27Dev%20tests%27%21I5%3AL5" in updates30[0]["url"]
            and updates30[0]["body"]["values"][0][:2]
-           == [question_out["reply_text"], "sent by luka via Slack"]
+           == [compose(question_out["reply_text"]), "sent by luka via Slack"]
            and len(updates30[0]["body"]["values"][0]) == 4, failures)
     _check("one token refresh for the whole run (cached)", len(f30.token_calls()) == 1
            and f30.token_calls()[0]["body"]["_form"].get("grant_type") == "refresh_token", failures)
@@ -9472,6 +9748,7 @@ def selftest() -> list[str]:
            (lambda c: (c.autosend, c.send_delay_seconds, c.max_auto_sends, c.model))(
                Config.from_env({})) == (False, 180, 2, DEFAULT_MODEL), failures)
     _selftest_concurrency(failures, make, event, history, yes_out, question_out, now, out)
+    _selftest_send_hygiene(failures, make, event, history, yes_out, sheet_cfg, out)
 
     print("every reply CCs Luka (2026-10-08: \"ALL replies!\")")
     _check("every reply-email-thread call in this run (auto, Send, Book it, booking confirmations, "
