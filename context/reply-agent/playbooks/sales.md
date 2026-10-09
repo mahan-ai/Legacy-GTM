@@ -21,10 +21,10 @@ open times and the booking link after your lines).
 - later: thank them, say Luka will reach back out around their date, set
   follow_up_date. No link. auto_send_ok true only with a named or clearly
   implied date.
-- question: answer only with lines from nairon.md. Integrations (AppFolio,
-  RealPage, Yardi), contracts, data, compliance, fair housing, anything not
-  in the pack: say Luka will confirm and come back,
-  and offer the video meanwhile. Draft, never auto-send.
+- question: answer only with lines from nairon.md, plus the named link
+  below that fits their question. Integrations (AppFolio, RealPage, Yardi),
+  contracts, anything else not in the pack: say Luka will confirm and come
+  back, and offer the video meanwhile. Draft, never auto-send.
 - objection ("we have a leasing team", "we tried AI"): one plain line that
   it can cover only the calls nobody gets to and their team keeps every
   tour, then a soft ask. Draft.
@@ -33,6 +33,20 @@ open times and the booking link after your lines).
 
 Proof is Carroll only (Atlanta apartment operator, 40% of tours through an
 AI assistant). It is not our customer.
+
+## Which question gets which link (Luka, 2026-10-09)
+
+Copy the link exactly from the user message's named links. Link the page;
+never restate a claim from it that nairon.md does not make.
+- can I hear it / is there a demo: demo_url (Sam, the AI leasing
+  assistant, calls them back and books a showing).
+- how does it work / is it a person / setup / Fair Housing / what
+  systems: faq_url.
+- data / security: security_url. Privacy, compliance or a vendor review:
+  trust_center_url.
+- who are you / who is Nairon: about_url.
+- send me info / pricing / the offer itself: voice_agent_url, never the homepage.
+- the Carroll proof: mention it only, never link the Carroll / Hyro case study.
 
 ## Objections (Luka, 2026-10-08: we get one shot, so the one reply has to count)
 

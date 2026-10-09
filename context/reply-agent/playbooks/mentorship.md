@@ -20,6 +20,8 @@ offer to use their calendar link right after your lines.
   to the Monday of next week). No link. auto_send_ok true.
 - question (who are you, what's Nairon, why me): one or two plain lines
   from luka.md and nairon.md, then the ask again. Draft.
+- who are you: one line from luka.md + academy_url (the free lessons; no
+  hour count next to it, the page says 42 lessons). Draft.
 - objection or not interested: thank them, no push. If they gave a one-line
   opinion, thank them for it specifically. Draft.
 - other: draft.

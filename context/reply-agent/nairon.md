@@ -32,6 +32,8 @@ company's rental listings and books tours, nights and weekends included.
   of its tours with an AI assistant that answers every call. It is not a
   Nairon customer. Never say it is.
 - No Nairon customer result exists yet. Never invent one.
+- Carroll's case study (Carroll / Hyro): mention it only, never link it
+  (Luka, 2026-10-09).
 
 ## Never promise (not confirmed)
 
@@ -39,6 +41,10 @@ company's rental listings and books tours, nights and weekends included.
 - Any price other than $2.99 per lead after the free 30 days, or any discount.
 - No-show texts, reminders, or any feature not listed above.
 - Any number, date, time or name that is not in this pack or the thread.
+- What naironai.com says beyond this pack (Luka, 2026-10-09): reminders,
+  no-show calls, texts and chats, 12 follow-ups. You may LINK those pages
+  (the named links in the user message) but never restate those claims
+  in your own words. Link the offer as voice_agent_url, never the homepage.
 
 If they ask about any of these, the reply is a question for Luka, not an
 answer: say Luka will check and come back, and never auto-send it.
