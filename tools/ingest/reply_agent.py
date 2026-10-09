@@ -902,14 +902,16 @@ def status_reaction(state: dict) -> str:
     - nothing pending and nothing sent: archived.
     An unsubscribed lead is archived; a pending "Unsubscribe?" card is
     pending, a decided one with no conversation archived (2026-10-09). A
-    thread a possible opt-out closed as a hard no is archived until they
-    write again. A chase closed after touch 4 with no answer is archived
-    (tab 13)."""
+    thread a possible opt-out closed as a hard no, or one marked `ignored`
+    (a generic-inbox referral), is archived until they write again. A chase
+    closed after touch 4 with no answer is archived (tab 13)."""
     if state.get("opted_out"):
         return REACTION_ARCHIVED
-    closed = str((state.get("possible_opt_out") or {}).get("at") or "")
-    if closed and closed >= str(state.get("last_reply_at") or "") and not state.get("open_drafts"):
-        return REACTION_ARCHIVED
+    for closing in ("possible_opt_out", "ignored"):
+        # `ignored`: a generic-inbox referral, cleaned up (2026-10-09).
+        closed = str((state.get(closing) or {}).get("at") or "")
+        if closed and closed >= str(state.get("last_reply_at") or "") and not state.get("open_drafts"):
+            return REACTION_ARCHIVED
     if (state.get(UNSUB_CONFIRM) or {}).get("status") == "pending":
         return REACTION_PENDING
     if state.get("kind") == UNSUB_KIND and not state.get("open_drafts"):
@@ -1373,14 +1375,62 @@ def referral_card_blocks(rec: dict, *, status_line: str = "", with_actions: bool
 def referral_candidate(ev: dict, email: str) -> bool:
     """Worth an extraction call: Jev read it as left company / out of
     office / referral, or THEIR OWN WORDS (`their_words`: no signature, no
-    quoted history) name another address at the lead's company. A
-    "Leasing inquiries: leasing@acme.com" signature line is not a referral
-    (2026-10-09: that reply ended with no Slack post)."""
+    quoted history) name another address at the lead's company, a shared
+    or role mailbox at any domain, or say we have the wrong person
+    (2026-10-09). A "Leasing inquiries: leasing@acme.com" signature line is
+    not a referral (2026-10-09: that reply ended with no Slack post)."""
     if str((ev.get("reply_class") or {}).get("type")) in referrals_mod.REFERRAL_JEV_TYPES:
         return True
     text = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
-    return any(referrals_mod.same_company(found, email) and found.lower() != email.lower()
-               for found in re.findall(r"[\w.+'-]+@[\w-]+(?:\.[\w-]+)+", text))
+    return wrong_person_words(text) or any(
+        (referrals_mod.same_company(found, email) or referrals_mod.is_role_mailbox(found))
+        and found.lower() != email.lower()
+        for found in re.findall(r"[\w.+'-]+@[\w-]+(?:\.[\w-]+)+", text))
+
+
+# Human or machine (Luka, 2026-10-09, Jaazyel Benzant: "Good afternoon Luke I
+# do not work at that property I think you have me confused" went quiet as an
+# auto-reply because Jev read it left_company): the reply's own signals. These
+# are the guard; the extraction model's `automated` decides.
+_WRONG_PERSON = re.compile(
+    r"(?i)\bwrong (person|contact|guy|gal|email|e-mail|address|property|company)\b"
+    r"|\bnot the (right|correct|best|appropriate) (person|contact|one)\b"
+    r"|\b(have|got|must have|has) me (confused|mixed up|mistaken)\b|\b(confused|mistaken) me (with|for)\b"
+    r"|\bi (do not|don'?t|dont|never) (work|worked|handle|manage|deal with|oversee) (at|for|with|that|this|those|there|leasing|any)\b"
+    r"|\bnot my (property|department|area|role|building|company)\b"
+    r"|\bi'?m not (the right|the correct|the person|with (that|this|the) (company|property|firm))\b")
+_AUTOMATED = re.compile(
+    r"(?i)\bauto(matic|mated)?[- ]?(reply|response|message|generated)\b|\bout of (the )?office\b"
+    r"|\bmailbox (is )?(not|no longer) (being )?monitored\b|\bno longer monitored\b"
+    r"|\bdo not reply to this\b|\bthis is an? automat|\bas of\b[^.\n]{0,60}\bno longer\b"
+    r"|\bno longer\b[^.\n]{0,80}\bas of\b|\bplease be advised\b|\bthis individual\b")
+_HUMAN = re.compile(r"(?i)^\s*(hi|hello|hey|good (morning|afternoon|evening|day)|dear|morning|afternoon)\b"
+                    r"|\b(i|i'm|im|i've|i'd|i'll|me|my)\b")
+
+
+def wrong_person_words(text: str | None) -> bool:
+    """A person telling us we have the wrong person ("you have me
+    confused", "I do not work at that property", "not the right person")."""
+    return bool(_WRONG_PERSON.search(str(text or "")))
+
+
+def looks_automated(text: str | None) -> bool:
+    """A machine's words: "automatic reply", "out of office", "no longer with
+    ... as of <date>", "this mailbox is not monitored", or an all-caps notice
+    (the part before any confidentiality boilerplate)."""
+    text = str(text or "")
+    if _AUTOMATED.search(text):
+        return True
+    head = re.split(r"(?i)confidential", text, maxsplit=1)[0]
+    letters = [c for c in head if c.isalpha()]
+    return len(letters) >= 20 and sum(c.isupper() for c in letters) >= 0.8 * len(letters)
+
+
+def looks_human(text: str | None) -> bool:
+    """A person's words: a greeting, a first-person sentence, or a wrong-person
+    line, with nothing a machine says."""
+    text = str(text or "")
+    return not looks_automated(text) and bool(_HUMAN.search(text) or wrong_person_words(text))
 
 
 # ─────────────────────────────── silent paths (2026-10-09: never silent, never misread)
@@ -1395,6 +1445,33 @@ REFERRAL_FALLBACK_EXTRA = (
     "point to someone: kind other; reply_text thanks them in one line and asks, as the lane "
     "playbook's referral line says, for a quick intro to that person or their direct email. One "
     "ask, no pitch, no link. If it points to no one, classify it as usual.")
+# Luka, 2026-10-09 (Daisey Alvarez): a referral that points only to a shared
+# or role mailbox, or a phone number, naming no person, is ignored: no Slack,
+# no draft, no reaction; one sheet row; category 7 like a referral.
+GENERIC_REFERRAL_TYPE = "referral (generic inbox)"
+GENERIC_REFERRAL_STATUS = "Fast reply: ignored (generic inbox referral)"
+# Luka, 2026-10-09 (Jaazyel Benzant: "I do not work at that property I think
+# you have me confused"): "we need to take advantage of these!" A person who
+# says we have the wrong person gets the normal thread and a DRAFT asking who
+# handles it. Category stays 7.
+WRONG_PERSON_TYPE = "wrong person"
+WRONG_PERSON_EXTRA = (
+    "WRONG PERSON, A PERSON WROTE THIS: they tell us we have the wrong person (they don't work at "
+    "that property or company, don't handle this, or we have them confused). It is a chance to find "
+    "the right person, never a no. intent other; auto_send_ok false; offer_times false; booking kind "
+    "none; follow_up_date null. reply_text, short: thank them, one line saying sorry for the mix-up, "
+    "then {ask} If they name the right person, ask for a quick intro or that person's email instead. "
+    "One ask, no pitch, no link.")
+WRONG_PERSON_ASK = {
+    "sales": "ask who handles leasing there (for that property, or at the company) and for that "
+             "person's name or email.",
+    None: "ask whether someone at the company would be a better fit, only if that reads naturally; "
+          "otherwise end on a short, gracious note.",
+}
+
+
+def wrong_person_extra(lane: str | None) -> str:
+    return WRONG_PERSON_EXTRA.format(ask=WRONG_PERSON_ASK.get(lane) or WRONG_PERSON_ASK[None])
 # In an objection thread a reply that answers our own question ("Q1",
 # "January", "try me in the spring", "next year") is a LATER, not a second no.
 TIMING_ANSWER_EXTRA = (
@@ -2388,12 +2465,22 @@ class Agent:
             # In the lead's thread when there is one (failure-alerts, 2026-10-09).
             self.crash_alert(email, self.crash_reason(e, {"kind": "reply", "event": ev}),
                              lead_name=ev.get("lead_name"))
+        if self._row.get("human_reread"):
+            # A person, not a machine (`_human_reread`): every hook below reads it so.
+            ev = {**ev, "is_auto_reply": False}
         if result.get("action") not in ("duplicate", "no_email", "state_unreadable", "empty_reply") \
                 and not self._row.get("referral_checked"):
             notes = self._maybe_referral(ev, email)
             if notes:
                 self._row["referral_notes"] = notes
                 result["referrals"] = list(self._row.get("referrals") or [])
+            if result.get("action") == "quiet" and not self._row.get("referrals"):
+                # An automated notice pointing only to a shared mailbox or a
+                # phone (Luka, 2026-10-09): already quiet; its row says so.
+                found = self._generic_referral(ev, email)
+                if found:
+                    self._ignore_generic(ev, email, found)
+                    result["referral_ignored"] = found
         if result.get("action") not in ("duplicate", "no_email", "state_unreadable", "empty_reply"):
             category = self._maybe_category(ev, email, result)
             if category:
@@ -2443,6 +2530,7 @@ class Agent:
                                                   + [key])[-PROCESSED_IDS_KEPT:]
                 self.store.put(self.thread_key(email), state)
             return {"ok": True, "action": "empty_reply"}
+        ev = self._human_reread(ev, email)
         stop = self._opt_out_check(ev, email, key, state)
         if stop is not None:
             return stop
@@ -2454,20 +2542,31 @@ class Agent:
             hint = ""
             if referral_candidate(ev, email):
                 # A "talk to my colleague <address>" is the referral path's
-                # first; no card (no usable address, another domain, a shared
-                # mailbox, a personal lane, referrals off) falls back to the
-                # normal flow, never silent (2026-10-09).
-                carded, hint = self._referral_first(ev, email)
-                if carded:
+                # first; no card (no usable address, another domain, a
+                # personal lane, referrals off) falls back to the normal
+                # flow, never silent (2026-10-09). A shared mailbox or a
+                # phone only, naming no one, is ignored (Luka, 2026-10-09).
+                outcome, hint = self._referral_first(ev, email)
+                if outcome == "card":
                     return {"ok": True, "action": "quiet",
                             "referrals": list(self._row.get("referrals") or [])}
-            turn = self._objection_turn(ev, email, key, extra=hint)
-            if turn.get("action") != "question":
-                return turn
-            # A question ("who are you?", Bill Sisson 2026-10-09) is positive:
-            # the normal reply flow, the 🚨 header, a draft only.
-            ev = {**ev, "is_positive": True, "is_question": True, "needs_reply": True}
-            routed = {"objection_read": "question", "objection_usage": turn.get("usage")}
+                if outcome == "ignored":
+                    return {"ok": True, "action": "referral_ignored",
+                            "referral_ignored": list(self._row.get("referral_ignored") or [])}
+            if self._row.get("wrong_person"):
+                # "You have me confused" (Jaazyel Benzant, 2026-10-09): the
+                # normal thread, a DRAFT asking who handles it.
+                ev = {**ev, "needs_reply": True, "is_question": False}
+                extra = wrong_person_extra(self._original_lane(ev))
+                routed = {"wrong_person": True}
+            else:
+                turn = self._objection_turn(ev, email, key, extra=hint)
+                if turn.get("action") != "question":
+                    return turn
+                # A question ("who are you?", Bill Sisson 2026-10-09) is positive:
+                # the normal reply flow, the 🚨 header, a draft only.
+                ev = {**ev, "is_positive": True, "is_question": True, "needs_reply": True}
+                routed = {"objection_read": "question", "objection_usage": turn.get("usage")}
         lead = self._safe_crm(ev)
         name = ev.get("lead_name") or (lead or {}).get("name") or email
         their_text = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
@@ -2542,6 +2641,13 @@ class Agent:
                                    "re-engaged")
             action = "posted_in_thread"
             self._set_status(state, "drafting…")
+        if not extra and wrong_person_words(their_text) and str(
+                (ev.get("reply_class") or {}).get("type")) not in ("interested", "meeting_request"):
+            # In a thread, or a replay: the same wrong-person draft (2026-10-09).
+            extra = wrong_person_extra(lane_of(state.get("campaign_name")) or self._original_lane(ev))
+            routed["wrong_person"] = True
+        if routed.get("wrong_person"):
+            self._row.update(type=WRONG_PERSON_TYPE, category_override=7)
         answer = self._answer(ev, state, lead, name, extra=extra)
         if answer.get("decision") == "failed" and state.get("open_drafts"):
             # Their reply is unanswered ("couldn't draft"): an older draft
@@ -2682,7 +2788,9 @@ class Agent:
         booking): replied_leads, and interested_leads for yes / later /
         question; their words and time; touch back to 0."""
         if (not self.config.lead_lists or ev.get("is_auto_reply") or is_empty_reply(ev)
-                or result.get("action") in ("duplicate", "no_email", "state_unreadable", "empty_reply")):
+                or result.get("action") in ("duplicate", "no_email", "state_unreadable", "empty_reply",
+                                            "referral_ignored")):
+            # A generic-inbox referral writes nothing to Attio (Luka, 2026-10-09).
             return
         from . import lead_lists
         try:
@@ -2705,9 +2813,13 @@ class Agent:
 
     # objections (Luka, 2026-10-08) ----------------------------------------
 
-    def _referral_first(self, ev: dict, email: str) -> tuple[bool, str]:
+    def _referral_first(self, ev: dict, email: str) -> tuple[str, str]:
         """The referral path for a human reply with no thread, before the
-        objection path: (a card was posted, the hint for the fallback turn).
+        objection path: `(outcome, hint)`. "card": a card was posted.
+        "ignored": it points only to a shared or role mailbox or a phone
+        number and names no one (Luka, 2026-10-09, `_ignore_generic`). Else
+        "" and the hint for the fallback turn; `_row["wrong_person"]` when a
+        person says we have the wrong person and names no one (2026-10-09).
         Its sheet notes ("Referral not pursued (personal lane): ...") are
         kept either way."""
         notes = self._maybe_referral(ev, email)
@@ -2715,11 +2827,96 @@ class Agent:
         if notes:
             self._row["referral_notes"] = notes
         if self._row.get("referrals"):
-            return True, ""
+            return "card", ""
+        said = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
+        if "extract" not in self._row and (_ADDRESS.search(said) or referrals_mod.PHONE.search(said)
+                                           or wrong_person_words(said)):
+            # Referrals off: the extraction alone, only when their words could
+            # point to a mailbox or a phone, or say we have the wrong person.
+            self._extract(ev, email)
+        found = self._generic_referral(ev, email)
+        if found:
+            self._ignore_generic(ev, email, found)
+            return "ignored", ""
+        out = (self._row.get("extract") or {}).get("out") or {}
+        refs = [r for r in out.get("referrals") or [] if isinstance(r, dict)]
+        wrong = out["wrong_person_human"] if isinstance(out.get("wrong_person_human"), bool) \
+            else wrong_person_words(said)
+        if wrong and not any(referrals_mod.points_to_person(r) for r in refs):
+            self._row["wrong_person"] = True
+            return "", ""
         why = "; ".join(dict.fromkeys(str(s.get("why")) for s in self._row.get("referral_skipped") or []
                                       if s.get("why"))) or (
             "referrals are off" if not self.config.referral_campaigns else "no usable address in their reply")
-        return False, REFERRAL_FALLBACK_EXTRA.format(why=why[:200])
+        return "", REFERRAL_FALLBACK_EXTRA.format(why=why[:200])
+
+    def _human_reread(self, ev: dict, email: str) -> dict:
+        """Ingest marks a reply automatic when Jev reads left_company
+        confidently; "Good afternoon Luke I do not work at that property I
+        think you have me confused" is a person (Jaazyel Benzant,
+        2026-10-09). Only that reading is re-checked: their words look like a
+        person's (`looks_human`, the guard) AND the referral extraction says
+        `automated: false`. Then the reply is a person's for the whole turn
+        (`_row["human_reread"]`). Out-of-office, bounce and Smartlead's own
+        auto categories stay as they are."""
+        if not ev.get("is_auto_reply") or str((ev.get("reply_class") or {}).get("type")) != "left_company":
+            return ev
+        if not looks_human(their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))):
+            return ev
+        out = (self._extract(ev, email) or {}).get("out") or {}
+        if out.get("automated") is not False:
+            return ev
+        self._row["human_reread"] = True
+        self.log(kind="human_reread", lead=email, wrong_person=out.get("wrong_person_human"))
+        return {**ev, "is_auto_reply": False}
+
+    def _extract(self, ev: dict, email: str) -> dict | None:
+        """The one referral extraction for this reply, cached on the turn:
+        `{"out", "usage", "text"}`, or None when the call failed (logged
+        `referral_failed`, never raised)."""
+        if "extract" in self._row:
+            return self._row["extract"]
+        self._row["extract"] = None
+        text = html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
+        messages = [{"role": "system", "content": referrals_mod.EXTRACT_INSTRUCTIONS},
+                    {"role": "user", "content": f"Sender: {ev.get('lead_name') or email} <{email}> at "
+                                                f"{ev.get('company_name') or 'unknown'}\n\nTheir reply:\n{text}"}]
+        try:
+            out, usage = self.model.complete_json(messages, referrals_mod.EXTRACT_SCHEMA, "referral_extract")
+        except Exception as e:
+            self.log(kind="referral_failed", lead=email,
+                     error=str(e) if isinstance(e, ReplyAgentError) else type(e).__name__)
+            return None
+        self._row["extract"] = {"out": out if isinstance(out, dict) else {}, "usage": usage, "text": text}
+        return self._row["extract"]
+
+    def _generic_referral(self, ev: dict, email: str) -> list[str]:
+        """`referrals.generic_only` over this turn's extraction (never a new
+        call): the shared mailboxes and phone numbers it points to when it
+        points only there. [] without an extraction, and for an
+        out-of-office (a return date, a stand-in, Jev's out_of_office)."""
+        extract = self._row.get("extract")
+        if not extract:
+            return []
+        out = extract.get("out") or {}
+        refs = [r for r in out.get("referrals") or [] if isinstance(r, dict)]
+        if out.get("return_date") or any(r.get("kind") == "delegate" for r in refs) \
+                or str((ev.get("reply_class") or {}).get("type")) == "out_of_office":
+            return []
+        return referrals_mod.generic_only(refs, their_words(ev, extract.get("text") or ""),
+                                          original_email=email)
+
+    def _ignore_generic(self, ev: dict, email: str, found: list[str]) -> None:
+        """Luka, 2026-10-09 (Daisey Alvarez: "CALL 214.265.7227 OR
+        INFO@MAYFAIRMGT.COM"): a referral to a shared mailbox or a phone only
+        is ignored. The sheet row (Type "referral (generic inbox)", How
+        "ignored", Notes the address) and category 7 like any referral;
+        nothing in Slack, no draft, no reaction, no Attio write of ours."""
+        self._row.update(name=self._row.get("name") or ev.get("lead_name") or email,
+                         company=self._row.get("company") or ev.get("company_name"),
+                         type=GENERIC_REFERRAL_TYPE, how="ignored", notes=", ".join(found),
+                         category_override=7, referral_ignored=list(found))
+        self.log(kind="referral_ignored", lead=email, pointed_to=found)
 
     def _objection_turn(self, ev: dict, email: str, key: str, extra: str = "") -> dict:
         """A human non-positive reply with no thread: classify (hard no /
@@ -3922,14 +4119,12 @@ class Agent:
         return name or email
 
     def _referrals(self, ev: dict, email: str) -> list[str]:
-        text = html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
+        extract = self._extract(ev, email)   # cached: one call per reply
+        if extract is None:
+            return []
+        out, usage, text = extract["out"], extract["usage"], extract["text"]
         x_name = ev.get("lead_name") or email
         company = ev.get("company_name") or ""
-        messages = [{"role": "system", "content": referrals_mod.EXTRACT_INSTRUCTIONS},
-                    {"role": "user", "content": f"Sender: {x_name} <{email}> at {company or 'unknown'}"
-                                                f"\n\nTheir reply:\n{text}"}]
-        out, usage = self.model.complete_json(messages, referrals_mod.EXTRACT_SCHEMA,
-                                              "referral_extract")
         refs = [r for r in (out.get("referrals") or []) if isinstance(r, dict)][:3]
         notes, posted, skipped = [], [], []
         lane = self._original_lane(ev)
@@ -6770,9 +6965,8 @@ def _silent_paths_selftest(h: dict, failures: list[str]) -> None:
            and names(f1) == ["objection"] and r1.get("action") == "objection_opened"
            and r1.get("decision") == "draft", failures)
     # 1b + 2 · a referral with no card falls back to a 🟢 thread + a draft asking for the intro
+    # (a shared mailbox only is ignored since 2026-10-09: `_generic_and_wrong_person_selftest`)
     cases = {
-        "shared mailbox": ("Please send this to leasing@devco.com instead.", "other_human", "4102459",
-                           {"name": None, "email": "leasing@devco.com", "scope": None, "kind": "generic_inbox"}),
         "no address": ("Talk to Sarah, she handles leasing.", "referral", "4102459",
                        {"name": "Sarah", "email": None, "scope": "leasing", "kind": "human_referral"}),
         "other domain": ("Talk to Sarah at sarah@othermgmt.com.", "referral", "4102459",
@@ -6905,6 +7099,236 @@ def _silent_paths_selftest(h: dict, failures: list[str]) -> None:
            tag["cc_extra"] == [] and tag["writer_note"] == "" and not tag["writer"]["other"]
            and alias["cc_extra"] == ["ktandy@tamcmail.com"]
            and "WHO WROTE THIS REPLY: <ktandy@tamcmail.com>, not Kathleen" in alias["writer_note"], failures)
+
+
+def _generic_and_wrong_person_selftest(h: dict, failures: list[str]) -> None:
+    """Luka, 2026-10-09. Daisey Alvarez (Mayfair): a referral to a shared
+    mailbox or a phone only, naming no person, is ignored (no Slack, no
+    draft, no reaction; one sheet row; category 7). Jaazyel Benzant (Dwell):
+    a person saying we have the wrong person is no auto-reply: the normal
+    thread and a DRAFT asking who handles leasing."""
+    make, event, history = h["make"], h["event"], h["history"]
+    ref_cfg, sheet_cfg = h["ref_cfg"], h["sheet_cfg"]
+
+    def names(fakes) -> list:
+        return [((c.get("body") or {}).get("response_format") or {}).get("json_schema", {}).get("name")
+                for c in fakes.model_calls()]
+
+    def prompt(fakes, i=-1) -> str:
+        calls = fakes.model_calls()
+        return calls[i]["body"]["messages"][1]["content"] if calls else ""
+
+    def row(fakes) -> list:
+        return (fakes.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+
+    def slack_calls(fakes) -> list:
+        return [c for c in fakes.calls if c["url"].startswith(SLACK_API)]
+
+    def extract(refs, automated=False, wrong=False, **extra) -> dict:
+        return {"referrals": refs, "original_left": False, "return_date": None, "left_date": None,
+                "automated": automated, "wrong_person_human": wrong, **extra}
+
+    print("generic-inbox referrals are ignored; wrong-person replies get a draft (2026-10-09)")
+    _check("looks_automated / looks_human: Daisey's all-caps notice and 'no longer with ... as of' are "
+           "machines; Jaazy's 'Good afternoon Luke ... you have me confused' is a person",
+           looks_automated("KINDLY CONTACT THE NEW POINT OF CONTACT WITH ANY QUESTIONS OR FEEDBACK, CALL "
+                           "214.265.7227.\n\nTHANK YOU. Confidentiality Notice: The information contained")
+           and looks_automated("As of September 21, 2020, I am no longer with Mayfair.")
+           and looks_automated("Automatic reply: I am out of the office")
+           and not looks_automated("Good afternoon Luke I do not work at that property I think you have "
+                                   "me confused")
+           and looks_human("Good afternoon Luke I do not work at that property I think you have me confused")
+           and not looks_human("Please contact leasing@acme.com.")
+           and wrong_person_words("I think you have me confused") and wrong_person_words("Wrong person.")
+           and wrong_person_words("I'm not the right person for this")
+           and not wrong_person_words("Not interested, thanks."), failures)
+    _check("status_reaction: an `ignored` thread is ⚪ until they write again or a draft opens",
+           status_reaction({"ignored": {"at": "2026-10-09T19:12:29Z"}, "last_reply_at": "2026-10-09T19:12:29Z",
+                            "open_drafts": []}) == REACTION_ARCHIVED
+           and status_reaction({"ignored": {"at": "2026-10-09T19:12:29Z"},
+                                "last_reply_at": "2026-10-10T08:00:00Z"}) == REACTION_PENDING, failures)
+
+    # 1 · Daisey's exact notice (Jev: referral 0.96, a person per ingest): ignored
+    daisey = "daisey.alvarez@mayfairmgt.com"
+    daisey_raw = ("<html><body>\nKINDLY CONTACT THE NEW POINT OF CONTACT WITH ANY QUESTIONS OR FEEDBACK, CALL "
+                  "214.265.7227 OR INFO@MAYFAIRMGT.COM.<br>\n<br>\nTHANK YOU. Confidentiality Notice: The "
+                  "information contained in and transmitted with this communication is strictly confidential, "
+                  "is intended only for the use of the intended recipient, and is the property of Mayfair "
+                  "Management Group.\n</body></html>")
+    daisey_text = html_to_text(daisey_raw)
+    info = {"name": None, "email": "INFO@MAYFAIRMGT.COM", "scope": "questions or feedback",
+            "kind": "generic_inbox"}
+
+    def daisey_ev(mid, **kw):
+        base = dict(email=daisey, text=daisey_text, mid=mid, cid="4102459", positive=False, needs=False,
+                    reply_class={"type": "referral", "confidence": 0.96}, lead_name="Daisey Alvarez",
+                    company_name="Mayfair Management Group", reply_raw=daisey_raw)
+        base.update(kw)
+        return event(**base)
+
+    runs = {}
+    for label, cfg, out in (
+            ("referrals on", dict(**ref_cfg), extract([info], automated=True)),
+            ("the model calls it a replacement named 'new point of contact'", dict(**ref_cfg),
+             extract([dict(info, name="new point of contact", kind="replacement")])),
+            ("referrals off", {}, extract([info], automated=True))):
+        a_, f_, s_ = make(category_writes=True, **cfg, **sheet_cfg)
+        f_.history = history(mid=f"<d-{len(runs)}@x>", text=daisey_text)
+        f_.model_outputs = [out]
+        r_ = a_.handle_reply(daisey_ev(f"<d-{len(runs)}@x>"))
+        runs[label] = r_
+        _check(f"Daisey ({label}): one extraction call, then ignored: zero Slack calls, no thread, no "
+               "draft, nothing sent; the row says 'referral (generic inbox)' / 'ignored' / the address "
+               "and phone; category 7",
+               names(f_) == ["referral_extract"] and r_.get("action") == "referral_ignored"
+               and r_.get("referral_ignored") == ["info@mayfairmgt.com", "214.265.7227"]
+               and slack_calls(f_) == [] and f_.sends() == [] and s_.data.get(a_.thread_key(daisey)) is None
+               and not any(k.startswith("dev/reply-drafts/") for k in s_.data)
+               and row(f_)[7] == GENERIC_REFERRAL_TYPE and row(f_)[9] == "ignored"
+               and row(f_)[14] == "info@mayfairmgt.com, 214.265.7227" and row(f_)[8] == ""
+               and row(f_)[12] == "" and row(f_)[13] is None
+               and [p["category_id"] for p in f_.category_posts] == [7], failures)
+    # ...the same notice read as an AUTO-reply (Jev left_company 0.97), even with a model that
+    # wrongly says a person wrote it: the all-caps guard keeps it a machine, quiet, the row ignored
+    a2, f2, s2 = make(category_writes=True, **ref_cfg, **sheet_cfg)
+    f2.model_outputs = [extract([info], automated=False)]
+    r2 = a2.handle_reply(daisey_ev("<d-auto@x>", auto=True, reply_class={"type": "left_company",
+                                                                          "confidence": 0.97}))
+    _check("Daisey as an auto-reply (and a model that says 'a person'): the guard keeps it a machine; "
+           "quiet, zero Slack calls, the row 'referral (generic inbox)' / 'ignored', category 7",
+           r2.get("action") == "quiet" and r2.get("referral_ignored") == ["info@mayfairmgt.com", "214.265.7227"]
+           and names(f2) == ["referral_extract"] and slack_calls(f2) == [] and f2.sends() == []
+           and row(f2)[7] == GENERIC_REFERRAL_TYPE and row(f2)[9] == "ignored"
+           and [p["category_id"] for p in f2.category_posts] == [7], failures)
+    other_domain = daisey_ev("<d-od@x>", email="daisey@mayfair-holdings.net",
+                             reply_class={"type": "other_human", "confidence": 0.8})
+    _check("a role mailbox at another domain is worth the referral check whatever Jev read; a personal "
+           "address at another domain still is not",
+           referral_candidate(other_domain, "daisey@mayfair-holdings.net")
+           and not referral_candidate(dict(other_domain, reply_raw="<p>Try sam@othermgmt.com</p>"),
+                                      "daisey@mayfair-holdings.net"), failures)
+    # 2 · "our leasing team at leasing@acme.com": ignored
+    a3, f3, s3 = make(**ref_cfg, **sheet_cfg)
+    team = "Please reach out to our leasing team at leasing@acme.com"
+    f3.history = history(mid="<team@x>", text=team)
+    f3.model_outputs = [extract([{"name": None, "email": "leasing@acme.com", "scope": "leasing",
+                                  "kind": "generic_inbox"}])]
+    r3 = a3.handle_reply(event(email="pat@acme.com", text=team, mid="<team@x>", cid="4102459", positive=False,
+                               needs=False, reply_class={"type": "referral", "confidence": 0.9},
+                               lead_name="Pat Acme", company_name="Acme"))
+    _check("'Please reach out to our leasing team at leasing@acme.com': ignored, no Slack, Notes the address",
+           r3.get("action") == "referral_ignored" and slack_calls(f3) == []
+           and row(f3)[9] == "ignored" and row(f3)[14] == "leasing@acme.com", failures)
+    # 3 · a NAMED person without an address: the 🟢 thread + a draft asking for the intro or the email
+    a4, f4, s4 = make(**ref_cfg, **sheet_cfg)
+    sarah = "Talk to Sarah Lee, she handles leasing"
+    f4.history = history(mid="<sarah@x>", text=sarah)
+    f4.model_outputs = [extract([{"name": "Sarah Lee", "email": None, "scope": "leasing",
+                                  "kind": "human_referral"}]),
+                        {"kind": "other", "reason": "", "timing": False, "why": "names a colleague",
+                         "reply_text": "Thanks Pat, appreciate it. Would you mind introducing me to Sarah, "
+                                       "or sharing her email?"}]
+    r4 = a4.handle_reply(event(email="pat@acme.com", text=sarah, mid="<sarah@x>", cid="4102459", positive=False,
+                               needs=False, reply_class={"type": "referral", "confidence": 0.9},
+                               lead_name="Pat Acme", company_name="Acme"))
+    posts4 = f4.slack("chat.postMessage")
+    _check("'Talk to Sarah Lee, she handles leasing' (no address): the 🟢 Reply thread and a DRAFT asking "
+           "for the intro or her email (the fallback hint), nothing sent",
+           names(f4) == ["referral_extract", "objection"] and "POINTED ELSEWHERE" in prompt(f4)
+           and r4.get("action") == "reply_opened" and r4.get("decision") == "draft" and f4.sends() == []
+           and "\U0001F7E2 *Reply*" in json.dumps(posts4[0]["body"]["blocks"] if posts4 else [],
+                                                  ensure_ascii=False)
+           and "introducing me to Sarah" in json.dumps([p["body"] for p in posts4]), failures)
+    # 4 · a personal address: the referral path as today (a card)
+    a5, f5, s5 = make(**ref_cfg)
+    contact = "Contact sarah.lee@acme.com"
+    f5.not_leads = {"sarah.lee@acme.com"}
+    f5.history = h["original_sent"]
+    f5.model_outputs = [extract([{"name": None, "email": "sarah.lee@acme.com", "scope": None,
+                                  "kind": "human_referral"}]),
+                        h["rewrite_for"]("Sarah", "Pat Acme")]
+    r5 = a5.handle_reply(event(email="pat@acme.com", text=contact, mid="<contact@x>", cid="4102459",
+                               positive=False, needs=False, reply_class={"type": "referral", "confidence": 0.9},
+                               lead_name="Pat Acme", company_name="Acme"))
+    _check("'Contact sarah.lee@acme.com': the referral card as today (extraction, rewrite, a card for "
+           "Sarah Lee), no 🟢 thread, nothing sent",
+           r5.get("action") == "quiet" and r5.get("referrals") == ["sarah.lee@acme.com"]
+           and names(f5) == ["referral_extract", "referral_rewrite"] and f5.sends() == []
+           and any("Referral" in c["body"]["text"] and c["body"].get("thread_ts")
+                   for c in f5.slack("chat.postMessage"))
+           and (s5.data.get(a5.referral_key("sarah.lee@acme.com")) or {}).get("status") == "pending", failures)
+
+    # 5 · Jaazy's exact words, marked auto by ingest (Jev left_company): a person -> thread + DRAFT
+    jaazy, jaazy_text = "jaazy@dwellcommunities.com", ("Good afternoon Luke I do not work at that property "
+                                                        "I think you have me confused")
+    wrong_out = {"intent": "other", "auto_send_ok": False, "reason": "wrong person: ask who handles leasing",
+                 "reply_text": "Thanks for letting me know, Jaazyel, and sorry for the mix-up.\n\nWho handles "
+                               "leasing at Dwell Communities? Their name or email would be a big help.",
+                 "follow_up_date": None, "offer_times": False, "booking": {"kind": "none"}}
+    a6, f6, s6 = make(category_writes=True, **ref_cfg, **sheet_cfg)
+    f6.history = history(mid="<jz@x>", text=jaazy_text)
+    f6.model_outputs = [extract([], automated=False, wrong=True), dict(wrong_out)]
+    r6 = a6.handle_reply(event(email=jaazy, text=jaazy_text, mid="<jz@x>", cid="4102459", positive=False,
+                               needs=False, auto=True, reply_class={"type": "left_company", "confidence": 0.9},
+                               lead_name="Jaazyel Benzant", company_name="Dwell Communities"))
+    posts6 = f6.slack("chat.postMessage")
+    parent6 = posts6[0]["body"] if posts6 else {}
+    st6 = s6.data.get(a6.thread_key(jaazy)) or {}
+    _check("Jaazy ('I do not work at that property ... you have me confused', ingest said auto): one "
+           "extraction (automated false), then the normal thread with a DRAFT; the prompt says WRONG "
+           "PERSON and asks who handles leasing; nothing sent; the parent 🟠; row 'wrong person'; category 7",
+           names(f6) == ["referral_extract", "reply_decision"]
+           and "WRONG PERSON" in prompt(f6) and "who handles leasing there" in prompt(f6)
+           and r6.get("action") == "thread_opened" and r6.get("decision") == "draft"
+           and r6.get("wrong_person") is True and f6.sends() == [] and "thread_ts" not in parent6
+           and f6.reactions.get(str(st6.get("thread_ts"))) == [REACTION_PENDING]
+           and row(f6)[7] == WRONG_PERSON_TYPE and row(f6)[9] == "draft waiting"
+           and "Who handles leasing at Dwell" in str(row(f6)[8])
+           and [p["category_id"] for p in f6.category_posts] == [7], failures)
+    # ...a podcast lane: no leasing question, a better fit only if natural
+    a6b, f6b, _ = make(**ref_cfg)
+    f6b.history = history(mid="<jzp@x>", text=jaazy_text)
+    f6b.model_outputs = [extract([], automated=False, wrong=True), dict(wrong_out)]
+    a6b.handle_reply(event(email=jaazy, text=jaazy_text, mid="<jzp@x>", cid="4102456", positive=False,
+                           needs=False, auto=True, reply_class={"type": "left_company", "confidence": 0.9},
+                           lead_name="Jaazyel Benzant", company_name="Dwell Communities"))
+    _check("...in the podcast lane the hint asks for a better fit only if natural, never 'leasing'",
+           "better fit" in prompt(f6b) and "who handles leasing" not in prompt(f6b), failures)
+    # ...the model says a machine wrote it: it stays quiet (the model decides, the words only guard)
+    a6c, f6c, _ = make(**ref_cfg)
+    f6c.model_outputs = [extract([], automated=True, wrong=False)]
+    r6c = a6c.handle_reply(event(email=jaazy, text=jaazy_text, mid="<jzm@x>", cid="4102459", positive=False,
+                                 needs=False, auto=True, reply_class={"type": "left_company", "confidence": 0.9},
+                                 lead_name="Jaazyel Benzant", company_name="Dwell Communities"))
+    _check("...and when the model reads it as automated, it stays a quiet auto-reply (one call, no Slack)",
+           r6c.get("action") == "quiet" and names(f6c) == ["referral_extract"] and slack_calls(f6c) == [],
+           failures)
+    # ...replayed as a draft (`replay --draft-only`: positive, no Jev answer): the same wrong-person hint
+    a6d, f6d, _ = make()
+    f6d.history = history(mid="<jzr@x>", text=jaazy_text)
+    f6d.model_outputs = [dict(wrong_out)]
+    r6d = a6d.handle_reply(event(email=jaazy, text=jaazy_text, mid="<jzr@x>", cid="4102459", positive=True,
+                                 needs=True, reply_class=None, replay=True, force_draft=True,
+                                 lead_name="Jaazyel Benzant", company_name="Dwell Communities"))
+    _check("...replayed as a draft: the normal turn with the WRONG PERSON hint, a DRAFT, nothing sent",
+           names(f6d) == ["reply_decision"] and "WRONG PERSON" in prompt(f6d)
+           and r6d.get("decision") == "draft" and r6d.get("wrong_person") is True and f6d.sends() == [],
+           failures)
+    # 6 · an automated "no longer with the company as of 2020, contact X": the auto-reply path as before
+    old = ("Thank you for your email. As of September 21, 2020, I am no longer with Mayfair Management "
+           "Group. Please contact Debbie Reed at debbie.reed@mayfairmgt.com.")
+    a7, f7, s7 = make(**ref_cfg, **sheet_cfg)
+    f7.model_outputs = [extract([{"name": "Debbie Reed", "email": "debbie.reed@mayfairmgt.com", "scope": None,
+                                  "kind": "replacement"}], automated=True, left_date="2020-09-21",
+                                original_left=True)]
+    r7 = a7.handle_reply(event(email=daisey, text=old, mid="<old@x>", cid="4102459", positive=False,
+                               needs=False, auto=True, reply_class={"type": "left_company", "confidence": 0.97},
+                               lead_name="Daisey Alvarez", company_name="Mayfair Management Group"))
+    _check("an automated 'no longer with ... as of 2020, contact Debbie Reed': still a quiet auto-reply "
+           "(no re-read), the referral path notes it stale, zero Slack calls",
+           r7.get("action") == "quiet" and names(f7) == ["referral_extract"] and slack_calls(f7) == []
+           and "Referral not pursued: Daisey Alvarez left 2020-09-21" in str(row(f7)[14])
+           and row(f7)[7] != GENERIC_REFERRAL_TYPE, failures)
 
 
 def _selftest_concurrency(failures: list[str], make, event, history, yes_out: dict,
@@ -9534,6 +9958,10 @@ def selftest() -> list[str]:
     _silent_paths_selftest({"make": make, "event": event, "history": history, "obj_event": obj_event,
                             "soft_out": soft_out, "yes_out": yes_out, "question_out": question_out,
                             "ref_cfg": ref_cfg, "sheet_cfg": sheet_cfg}, failures)
+    _generic_and_wrong_person_selftest({"make": make, "event": event, "history": history,
+                                        "ref_cfg": ref_cfg, "sheet_cfg": sheet_cfg,
+                                        "original_sent": original_sent, "rewrite_for": rewrite_for},
+                                       failures)
 
     print("replay --objection and add-followup (2026-10-08)")
     _check("replay --objection (John): soft no -> compact thread + draft (replay + objection reasons), "

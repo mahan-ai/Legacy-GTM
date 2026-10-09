@@ -58,6 +58,24 @@ ROLE_MAILBOXES = frozenset({
     "properties", "property", "pm", "residents", "resident", "tenants", "applications",
     "apply", "inquiries", "inquiry", "enquiries", "general", "mail", "email", "it",
     "legal", "compliance", "operations", "ops", "owners", "ownerrelations",
+    "feedback", "questions", "frontoffice", "concierge", "corporate", "partnerships",
+    "vendors", "notices", "newbusiness",
+})
+
+# Luka, 2026-10-09 (Daisey Alvarez, Mayfair: "KINDLY CONTACT THE NEW POINT OF
+# CONTACT ... CALL 214.265.7227 OR INFO@MAYFAIRMGT.COM"): a referral that
+# points ONLY to a shared or role mailbox, or a phone number, and names no
+# person is ignored. No Slack, no draft; one sheet row.
+PHONE = re.compile(r"(?<![\w.])(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?!\w)")
+_ADDRESS = re.compile(r"[\w.+'-]+@[\w-]+(?:\.[\w-]+)+")
+# Words that make a "name" a team, a role or a phrase, never a person
+# ("the new point of contact", "our leasing team", "the property manager").
+NOT_A_NAME = ROLE_MAILBOXES | frozenset({
+    "the", "a", "an", "our", "my", "your", "their", "of", "for", "at", "and", "or", "to", "with",
+    "any", "all", "new", "current", "main", "primary", "point", "contact", "contacts", "department",
+    "dept", "desk", "inbox", "mailbox", "group", "staff", "person", "someone", "somebody",
+    "representative", "rep", "agent", "associate", "coordinator", "specialist", "line", "number",
+    "phone", "central", "company", "office", "managers", "teams", "representatives",
 })
 
 DEV_SENDER = "luka.e@getnairon.com"
@@ -77,8 +95,45 @@ def same_company(email: str | None, original_email: str | None) -> bool:
 
 
 def is_role_mailbox(email: str | None) -> bool:
-    local = str(email or "").strip().lower().partition("@")[0].split("+", 1)[0]
+    local = str(email or "").strip().lower().partition("@")[0].split("+", 1)[0].rstrip("0123456789")
     return local.replace(".", "").replace("_", "") in ROLE_MAILBOXES or local in ROLE_MAILBOXES
+
+
+def person_name(name: str | None) -> bool:
+    """A person's name, not a team, a role or a phrase: 'Sarah Lee' yes;
+    'new point of contact', 'our leasing team', 'the property manager' no."""
+    words = re.findall(r"[a-z]+", str(name or "").lower())
+    return any(len(w) > 1 and w not in NOT_A_NAME for w in words)
+
+
+def points_to_person(ref: dict) -> bool:
+    """An extracted referral that names a person or gives a personal
+    address (any domain)."""
+    email = str(ref.get("email") or "").strip()
+    return person_name(ref.get("name")) or ("@" in email and not is_role_mailbox(email))
+
+
+def generic_only(refs: list, text: str, *, original_email: str | None) -> list[str]:
+    """The role mailboxes and phone numbers a reply points to when it points
+    ONLY there and names no person (Luka, 2026-10-09): addresses first
+    (lower case), then phone numbers. [] when any referral names a person or
+    a personal address, when their words carry a personal address the
+    extraction did not list (never guess), or when it points nowhere (a
+    phone alone, with nobody extracted, may be their own number). `text` is
+    their words (`reply_agent.their_words`), never the signature."""
+    refs = [r for r in refs or [] if isinstance(r, dict)]
+    if any(points_to_person(r) for r in refs):
+        return []
+    own = str(original_email or "").strip().lower()
+    written = [a.lower() for a in _ADDRESS.findall(text or "") if a.lower() != own]
+    if any(not is_role_mailbox(a) for a in written):
+        return []
+    listed = [str(r.get("email")).strip().lower() for r in refs if "@" in str(r.get("email") or "")]
+    found = list(dict.fromkeys(listed + written))
+    if not refs and not found:
+        return []
+    phones = list(dict.fromkeys(m.group(0).strip() for m in PHONE.finditer(text or "")))
+    return found + phones
 
 
 def name_from_address(email: str | None) -> str:
@@ -179,8 +234,11 @@ EXTRACT_SCHEMA = {
         "original_left": {"type": "boolean"},
         "return_date": {"anyOf": [{"type": "string"}, {"type": "null"}]},
         "left_date": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+        "automated": {"type": "boolean"},
+        "wrong_person_human": {"type": "boolean"},
     },
-    "required": ["referrals", "original_left", "return_date", "left_date"],
+    "required": ["referrals", "original_left", "return_date", "left_date", "automated",
+                 "wrong_person_human"],
 }
 
 EXTRACT_INSTRUCTIONS = """Read one email reply to a cold email and list every person or mailbox it points us to instead of the sender.
@@ -188,10 +246,10 @@ EXTRACT_INSTRUCTIONS = """Read one email reply to a cold email and list every pe
 kind, exactly one per entry:
 - replacement: the sender left or no longer handles this, and this named person now does (e.g. "no longer with PMC... for leasing items contact Alexandra Haughey", "direct all future inquiries to dara.vaziri@...").
 - delegate: an out-of-office stand-in while the sender is away and coming back (e.g. "I'm out until the 14th, for urgent matters contact Tim").
-- generic_inbox: a shared or role mailbox, not a person (info@, processing@, office@, leasing@).
+- generic_inbox: a shared or role mailbox, not a person (info@, processing@, office@, leasing@), or only a phone number or an unnamed "point of contact".
 - human_referral: the sender (a person, not an auto-reply) points us to a colleague ("talk to my colleague Sam, she runs leasing").
 
-For each: name (as written, else null), email (exactly as written, else null), scope (what they handle, e.g. "leasing items", else null). original_left: true when the reply says the sender left the company or the mailbox is no longer monitored. return_date: YYYY-MM-DD when an out-of-office names one, else null. left_date: YYYY-MM-DD, the date the reply says the sender left or stopped (e.g. "As of Monday, September 21, 2020, I am no longer with ..." -> 2020-09-21), only when the reply states it; never guess, else null. Never invent a name or an address. Return only the JSON object."""
+For each: name (a person's name as written, else null; a team, a role or a phrase like "the new point of contact" or "our leasing team" is null), email (exactly as written, else null), scope (what they handle, e.g. "leasing items", else null). original_left: true when the reply says the sender left the company or the mailbox is no longer monitored. return_date: YYYY-MM-DD when an out-of-office names one, else null. left_date: YYYY-MM-DD, the date the reply says the sender left or stopped (e.g. "As of Monday, September 21, 2020, I am no longer with ..." -> 2020-09-21), only when the reply states it; never guess, else null. automated: true when a machine sent it (an auto-reply, an out-of-office, a "no longer with the company" or "this mailbox is not monitored" notice, an all-caps notice, boilerplate only); false when a person wrote it to us (a greeting, a first-person sentence addressed to us). wrong_person_human: true when a person (not an auto-reply) tells us we have the wrong person: they don't work at that property or company, don't handle this, "you have me confused", "I'm not the right person"; else false. Never invent a name or an address. Return only the JSON object."""
 
 REWRITE_SCHEMA = {
     "type": "object", "additionalProperties": False,
@@ -777,6 +835,48 @@ def selftest() -> list[str]:
                   original_email="x@baymgmtgroup.com") == "role mailbox"
           and is_role_mailbox("Leasing@x.com") and is_role_mailbox("front.desk@x.com")
           and not is_role_mailbox("alexandrah@x.com"))
+    # Generic inbox only (Luka, 2026-10-09, Daisey Alvarez at Mayfair): ignored.
+    daisey = ("KINDLY CONTACT THE NEW POINT OF CONTACT WITH ANY QUESTIONS OR FEEDBACK, CALL "
+              "214.265.7227 OR INFO@MAYFAIRMGT.COM.\n\nTHANK YOU. Confidentiality Notice: ...")
+    d_mail = "daisey.alvarez@mayfairmgt.com"
+    check("role mailboxes: info@, office@, leasing@, contact@, hello@, admin@, support@, team@, "
+          "sales@, inquiries@ (any case, any domain, a trailing digit too)",
+          all(is_role_mailbox(f"{w}@acme.com") for w in (
+              "INFO", "office", "leasing", "contact", "hello", "admin", "support", "team", "sales",
+              "inquiries", "info2"))
+          and not is_role_mailbox("sarah.lee@acme.com"))
+    check("person_name: 'Sarah Lee', 'Tim' yes; 'new point of contact', 'our leasing team', "
+          "'the property manager' no",
+          person_name("Sarah Lee") and person_name("Tim") and not person_name("new point of contact")
+          and not person_name("our leasing team") and not person_name("The Property Manager")
+          and not person_name(None))
+    check("Daisey's notice (info@ + a phone, no name) is generic only, however the model labels it",
+          generic_only([{"name": None, "email": "INFO@MAYFAIRMGT.COM", "scope": "questions",
+                         "kind": "generic_inbox"}], daisey, original_email=d_mail)
+          == ["info@mayfairmgt.com", "214.265.7227"]
+          and generic_only([{"name": "new point of contact", "email": "INFO@MAYFAIRMGT.COM",
+                             "scope": None, "kind": "replacement"}], daisey, original_email=d_mail)
+          == ["info@mayfairmgt.com", "214.265.7227"]
+          and generic_only([], daisey, original_email=d_mail) == ["info@mayfairmgt.com", "214.265.7227"])
+    check("'our leasing team at leasing@acme.com' is generic only; a phone with an unnamed contact too",
+          generic_only([{"name": None, "email": "leasing@acme.com", "scope": "leasing",
+                         "kind": "generic_inbox"}], "Please reach out to our leasing team at leasing@acme.com",
+                       original_email="pat@acme.com") == ["leasing@acme.com"]
+          and generic_only([{"name": None, "email": None, "scope": None, "kind": "generic_inbox"}],
+                           "Please call the office at (214) 265-7227.", original_email="pat@acme.com")
+          == ["(214) 265-7227"])
+    check("a named person, a personal address, or nobody at all is never generic only",
+          generic_only([{"name": "Sarah Lee", "email": None, "scope": "leasing", "kind": "human_referral"}],
+                       "Talk to Sarah Lee, she handles leasing", original_email="pat@acme.com") == []
+          and generic_only([{"name": None, "email": "sarah.lee@acme.com", "scope": None,
+                             "kind": "human_referral"}], "Contact sarah.lee@acme.com",
+                           original_email="pat@acme.com") == []
+          and generic_only([{"name": "Sarah Lee", "email": None, "scope": None, "kind": "human_referral"},
+                            {"name": None, "email": "info@acme.com", "scope": None, "kind": "generic_inbox"}],
+                           "Sarah Lee or info@acme.com", original_email="pat@acme.com") == []
+          and generic_only([{"name": None, "email": "info@acme.com", "scope": None, "kind": "generic_inbox"}],
+                           "info@acme.com or sam.reed@acme.com", original_email="pat@acme.com") == []
+          and generic_only([], "Call me at 214-555-1234.", original_email="pat@acme.com") == [])
     check("another company's domain is skipped",
           qualify({"kind": "replacement", "email": "a@other.com"}, original_email=pmc)
           == "different company domain")
