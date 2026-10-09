@@ -429,8 +429,11 @@ def strip_signoff(text: str) -> str:
 
 
 def compose(opening: str, block: str = "") -> str:
-    """The email: the model's opening, the code-rendered block, the sign-off."""
-    parts = [p for p in (strip_signoff(opening), str(block or "").strip()) if p]
+    """The email: the model's opening, the code-rendered block, the sign-off.
+    Every line of the opening is its own paragraph (Luka, 2026-10-09: "add
+    line breaks")."""
+    opening = "\n\n".join(line.strip() for line in strip_signoff(opening).splitlines() if line.strip())
+    parts = [p for p in (opening, str(block or "").strip()) if p]
     return "\n\n".join(parts + [SIGN_OFF])
 
 
