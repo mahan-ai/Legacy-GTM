@@ -2879,7 +2879,10 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
   "model wrote a sign-off" when the model's own lines had one, so that
   auto-send becomes a draft (normal turn, objection / other, chase touch).
   Sample of 11 real Opus 5.5 turns on 2026-10-09: none signed off, even when
-  the lead asked it to.
+  the lead asked it to. Live on dev 2026-10-09 (lukaeric+sh1, campaign 4102456): a yes
+  whose real model text was given "Talk soon,\nLuka Eric" drafted with the one gate
+  reason "model wrote a sign-off"; Send delivered one "Best,\nLuka" (read in
+  the test inbox).
 - The reply sheet (Luka 2026-10-08, "a simple google sheet with all the
   replies and responses from us"): spreadsheet
   `1lmqrTyC8lY5zuK_Le3rF7MsioZdEZ6jtYEtHe_fH8fU`, tab `REPLY_SHEET_TAB`
@@ -2910,7 +2913,8 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
   after their reply)". Smartlead's queue adds ~0-90 s, so it lands 3-4.5
   min after their reply. A second reply inside that window drafts, because
   our first answer is still queued (SENT with `time: null`). The Send
-  button sends now (no `scheduled_time`).
+  button sends now (no `scheduled_time`; Luka 2026-10-09: "when i send
+  send, it sends instantly": never schedule it to the lead's morning).
 - Send: Slack → `tools/web-uploader/api/slack-action.ts` (signature checked
   with `SLACK_SIGNING_SECRET`, 5-minute window) → async invoke
   `{kind: "slack_action"}` → `handle_action`: draft `pending→sending→sent`
@@ -3226,7 +3230,9 @@ reply-email-thread call is built, adds `cc = REPLY_CC` (comma-separated)
 for every path: auto-send, Send, Book it, booking confirmations, objection
 and follow-up drafts, replays. Prod `REPLY_CC` defaults to
 luka@naironai.com in `deploy.sh`; dev uses lukaeric@naironteam.com (a test
-inbox). Referral campaign emails are campaign sends, never cc'd.
+inbox). Referral campaign emails are campaign sends, never cc'd. Luka
+2026-10-09: "dont mention the cc": the CC stays as it is (no BCC, no
+display-name change).
 
 **Attio lead lists (Luka 2026-10-09, `lead_lists.py`).** `replied_leads` = every human reply, `interested_leads` = yes / later / question; one entry per person (by email), 11 entry attributes (`lead_lists schema --apply`, create-only, live since 2026-10-09). Contract: `sync_lead(state, *, email, attio=None, now=None, extra=None)`: values derived from the thread state (lane, campaign, Slack link, last email from us, and the chase view from `chase.plan`, the one cadence: Waiting on Luka / Scheduled + "Follow-up n if no reply" due 2 / 5 / 10 / 20 days after our answer / Booked / Closed / Stopped), `extra` (slug keys) always wins, never raises (`kind=lead_lists_failed`), not in Attio = no entry.
 - Chase status words are mapped at the sync boundary (`lead_lists.attio_status`): Chasing / Waiting for their date -> Scheduled; Waiting on our answer, or any draft pending -> Waiting on Luka; Stopped -> Stopped - unsubscribed (opted out / unsubscribed in Smartlead) or Closed - said no (a second no). Only the 6 existing options are written; code never creates an option.
