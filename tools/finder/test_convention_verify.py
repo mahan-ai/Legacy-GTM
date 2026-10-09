@@ -29,7 +29,7 @@ from ..ingest.ledger import Ledger, LedgerError
 from .budget import Budget
 from .config import load as load_config
 from .convention import (CONTROL_LOCALS, PATTERNS, apply_convention, build,
-                          garbage_locals, learn, probe_catch_all)
+                          garbage_locals, learn, mail_domain, probe_catch_all)
 from .models import Account, ApifyRun, Person
 from .reasons import FLAGS, REASONS
 from .verify import verify
@@ -186,6 +186,20 @@ def test_learn() -> None:
     check('zero matches is None', learn('acme.com', [('X', 'Y', 'nomatch@acme.com')]), None)
 
 
+def test_learn_counts_only_addresses_at_its_domain() -> None:
+    # bug sweep 2026-10-09 #26: chicagoapartmentfinders.com learned `first`
+    # from brandon@cbrealty.com, another company's address.
+    check("#26: another domain's address teaches nothing",
+          learn('chicagoapartmentfinders.com', [('Brandon', 'Lee', 'brandon@cbrealty.com')]), None)
+    check('#26: one example at the domain itself is still enough',
+          learn('acme.com', [('Brandon', 'Lee', 'brandon@acme.com')]), 'first')
+    mixed = [('John', 'Smith', 'jsmith@acme.com'),
+             ('Alice', 'Brown', 'alice.brown@other.com'),
+             ('Tim', 'Ford', 'tim.ford@other.com')]
+    check("#26: off-domain majority never outvotes the domain's own address",
+          learn('acme.com', mixed), 'flast')
+
+
 # ------------------------------------------------------- apply_convention
 
 _ACME_KNOWN = [
@@ -300,6 +314,60 @@ def test_convention_catch_all_flag_and_no_verify_spend() -> None:
 
 
 # ------------------------------------------------------------------- verify
+
+_HREH_KNOWN = [  # humphreymanagement.com's people, mail on hrehllc.com (reach leak 2026-10-09)
+    ('Mark', 'Devastey', 'mdevastey@hrehllc.com'),
+    ('Sean', 'McGowan', 'smcgowan@hrehllc.com'),
+]
+
+
+def test_mail_domain_needs_two_shared_addresses() -> None:
+    check('two at another domain move the guess there',
+          mail_domain(_account('humphreymanagement.com', known_emails=list(_HREH_KNOWN))), 'hrehllc.com')
+    check('one off-domain address never redirects',
+          mail_domain(_account('acme.com', known_emails=[('Brandon', 'Lee', 'brandon@cbrealty.com')])),
+          'acme.com')
+    check('a tie goes to the website domain',
+          mail_domain(_account('acme.com', known_emails=list(_ACME_KNOWN[:2]) + list(_HREH_KNOWN))),
+          'acme.com')
+    check('no known emails is the website domain', mail_domain(_account('acme.com')), 'acme.com')
+
+
+def test_convention_guess_goes_to_the_shared_mail_domain() -> None:
+    # stored pattern (Attio already holds flast), mail on hrehllc.com; the
+    # website domain is catch-all, which must not skip verifying a guess
+    # that now goes to a different, unprobed domain
+    stage = _ledger().stage('convention')
+    account = _account('humphreymanagement.com', email_convention='flast',
+                       known_emails=list(_HREH_KNOWN))
+    person = _person(account, 'LaRetia', 'Thompson')
+    apify = FakeApify(garbage_verdicts={'hrehllc.com': 'valid'})
+    passed, stopped = apply_convention([person], stage, apify=apify, config=_config(),
+                                        budget=_budget(), catch_all={'humphreymanagement.com': 'Yes'})
+    check('mail domain: guess built on hrehllc.com', person.email, 'lthompson@hrehllc.com')
+    check('mail domain: verified, passes', passed, [person])
+    check('mail domain: nobody stopped', stopped, [])
+    check('mail domain: verify asked about the mail-domain address',
+          [c[1].get('emails') for c in apify.calls], [['lthompson@hrehllc.com']])
+    check('mail domain: website catch-all does not apply', stage._flags, [])
+    check('mail domain: balances', balanced(stage), True)
+
+    # learned pattern: texasbmg.com's mail is on baymgmtgroup.com
+    stage = _ledger().stage('convention')
+    account = _account('texasbmg.com', known_emails=[
+        ('Anna', 'Dicamillo', 'adicamillo@baymgmtgroup.com'),
+        ('Ann', 'Fussell', 'afussell@baymgmtgroup.com'),
+        ('Sue', 'Rigney', 'srigney@baymgmtgroup.com')])
+    person = _person(account, 'Walt', 'Sieg')
+    apify = FakeApify(garbage_verdicts={'baymgmtgroup.com': 'valid'})
+    passed, _ = apply_convention([person], stage, apify=apify, config=_config(),
+                                  budget=_budget(), catch_all={})
+    check('learned on the mail domain: guess', person.email, 'wsieg@baymgmtgroup.com')
+    check('learned on the mail domain: flag detail',
+          [(f.reason, f.detail) for f in stage._flags], [('convention:pattern_learned', 'flast')])
+    check('learned on the mail domain: passes', passed, [person])
+    check('learned on the mail domain: balances', balanced(stage), True)
+
 
 def test_verify_verified() -> None:
     stage = _ledger().stage('verify')
@@ -771,6 +839,9 @@ def main() -> int:
     for fn in (
         test_build_all_patterns,
         test_learn,
+        test_learn_counts_only_addresses_at_its_domain,
+        test_mail_domain_needs_two_shared_addresses,
+        test_convention_guess_goes_to_the_shared_mail_domain,
         test_convention_no_pattern,
         test_convention_unbuildable,
         test_convention_not_verified,

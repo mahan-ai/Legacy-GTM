@@ -54,6 +54,7 @@ from __future__ import annotations
 import random
 import string
 import unicodedata
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from .models import Account, ApifyRun, Person, bare_domain
@@ -126,7 +127,12 @@ def learn(domain: str, known: list[tuple[str, str, str]]) -> str | None:
     zero matches (including an empty `known`) — never guessed from one weak
     signal, and never a fall back to "try three common patterns" (bake-off,
     2026-09-10: 46% verified with a learned pattern, 11% blind; blind
-    guessing isn't worth the verifier spend and is out of scope)."""
+    guessing isn't worth the verifier spend and is out of scope).
+    Only addresses AT `domain` count (bug sweep 2026-10-09 #26: patterns
+    were learned from other companies' addresses, e.g. brandon@cbrealty.com
+    teaching `first` to chicagoapartmentfinders.com)."""
+    at = '@' + (bare_domain(domain) or domain)
+    known = [k for k in known or [] if (k[2] or '').strip().lower().endswith(at)]
     if not known:
         return None
     counts: dict[str, int] = {}
@@ -307,6 +313,18 @@ def _safe_mx(mx_probe, domain: str, addresses: list[str]) -> list[str]:
     return answer if len(answer) == len(addresses) else ['unknown'] * len(addresses)
 
 
+def mail_domain(account: Account) -> str:
+    """Where this account's mail lives: the domain at least 2 of its own
+    Verified `known_emails` share (ties go to the website domain), else
+    `account.domain`. Reach leak 2026-10-09: humphreymanagement.com's mail
+    is on hrehllc.com, texasbmg.com's on baymgmtgroup.com — guesses built on
+    the website domain were rejected every time."""
+    hosts = Counter((e or '').strip().lower().rsplit('@', 1)[-1]
+                    for _, _, e in account.known_emails if '@' in (e or ''))
+    top, n = (hosts.most_common(1) or [('', 0)])[0]
+    return top if n >= 2 and hosts[bare_domain(account.domain) or ''] < n else account.domain
+
+
 def apply_convention(people: list[Person], stage, *, apify, config: dict, budget,
                       catch_all: dict[str, str]) -> tuple[list[Person], list[Person]]:
     """`stage.arrive(people)`, then per person, in this order: the run's
@@ -333,6 +351,7 @@ def apply_convention(people: list[Person], stage, *, apify, config: dict, budget
     for person in people:
         account: Account = person.account
         domain = account.domain
+        host = mail_domain(account)  # where the guess is built and verified
 
         if budget.would_exceed('verify', 1):
             stage.stop(person, 'convention:budget_exceeded')
@@ -343,7 +362,7 @@ def apply_convention(people: list[Person], stage, *, apify, config: dict, budget
             if account.email_convention:
                 pattern_by_domain[domain] = account.email_convention
             else:
-                learned = learn(domain, account.known_emails)
+                learned = learn(host, account.known_emails)
                 pattern_by_domain[domain] = learned
                 if learned:
                     learned_this_run.add(domain)
@@ -354,7 +373,7 @@ def apply_convention(people: list[Person], stage, *, apify, config: dict, budget
             stopped.append(person)
             continue
 
-        candidate = build(pattern, person.first_name, person.last_name, domain)
+        candidate = build(pattern, person.first_name, person.last_name, host)
         if candidate is None:
             stage.stop(person, 'convention:unbuildable')
             stopped.append(person)
@@ -367,7 +386,7 @@ def apply_convention(people: list[Person], stage, *, apify, config: dict, budget
         person.email = candidate
         person.email_source = 'convention'
 
-        if catch_all.get(domain) == 'Yes':
+        if catch_all.get(host) == 'Yes':
             stage.flag(person, 'convention:catch_all_domain')
             stage.pass_on(person)
             passed.append(person)
