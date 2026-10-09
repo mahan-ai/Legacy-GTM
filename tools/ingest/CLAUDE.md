@@ -3233,6 +3233,13 @@ reply's message id is claimed before any work: a duplicate is a no-op. The
 role needs `s3:ListBucket` on the prefix so a missing key is 404, not 403
 (a 403 raises; it must never read as "no thread", which would reset the
 cap). The reply-agent Lambda runs with async retries 0 (at most once).
+**Concurrency (2026-10-09).** Writes are conditional (`put_state`): create
+`IfNoneMatch='*'`, update `IfMatch=<etag>`; a 412 re-reads, re-applies ours
+(`merge_state`: counters add, lists union) up to 3 times, then a ⚠️ in the
+thread. A message id claimed elsewhere = duplicate; a thread opened meanwhile =
+our parent deleted, the reply joins theirs. An auto-send claims `sending` first
+(a send or newer reply since our read = draft); a Send click claims the draft.
+Fallback: old botocore sends the headers via a hook; S3 501 = plain writes.
 
 **Env.** Reply agent: `INGEST_BUCKET`, `REPLY_STATE_PREFIX`,
 `SLACK_BOT_TOKEN`, `SLACK_ALERTS_CHANNEL`, `SMARTLEAD_API_KEY`,
