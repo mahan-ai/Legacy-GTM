@@ -27,18 +27,28 @@ yes / later / question (or one already exists). It never raises: a failure
 logs `kind=lead_lists_failed` and returns `{"ok": False}`. A person not in
 Attio gets no entry (`kind=lead_lists_skipped`).
 
-The derived chase view (`chase()`), first match wins:
-- intent unsubscribed -> Stopped - unsubscribed; intent hard no -> Closed - said no
+The derived chase view (`chase()`) is the chase's own `chase.plan` (one
+definition of the cadence: touch n due `chase.OFFSETS[n-1]` = 2 / 5 / 10 /
+20 days after OUR ANSWER to their latest reply, a weekend moved to the
+Friday before), in the lists' words. First match wins:
+- intent unsubscribed or opted out -> Stopped - unsubscribed; intent hard
+  no -> Closed - said no
 - a Cal.com booking on the thread -> Booked (next step the call, due its day)
-- our objection reply sent (soft no / objection), or a second no -> Closed - said no
-- an open draft -> Waiting on Luka, "Send the draft in Slack"
-- a promised date not yet followed up -> Scheduled, "Follow-up on their date"
-- our email after their last reply -> Scheduled, "Follow-up <touch+1> if no
-  reply", due our email + 2 / 5 / 10 / 20 days (`CADENCE_DAYS[touch]`);
-  touch 4 sent -> Closed - no answer after 4
-- otherwise -> Waiting on Luka, "Reply to them"
-`touch` is `extra["touch"]`, else the entry's current touch, else 0 (a reply
-turn always passes 0). "Stopped - unsubscribed" is sticky: a later sync
+- the plan stopped: opted out / unsubscribed in Smartlead -> Stopped -
+  unsubscribed, a second no -> Closed - said no; our objection reply sent
+  -> Closed - said no; touch 4 sent -> Closed - no answer after 4
+- an open draft (an answer or a touch waiting for Send) -> Waiting on Luka,
+  "Send the draft in Slack"
+- their reply unanswered (or an Unsubscribe? card pending) -> Waiting on
+  Luka, "Reply to them"
+- their date not yet followed up -> Scheduled, "Follow-up on their date"
+- otherwise -> Scheduled, "Follow-up <n> if no reply", due the plan's date
+`touch` is the plan's touches sent since their last reply (`extra` wins).
+The chase passes its own status words (`chase.sync_extra`); they are mapped
+here, at the sync boundary (`attio_status`: Chasing / Waiting for their
+date -> Scheduled, Waiting on our answer or a draft pending -> Waiting on
+Luka, Stopped -> Stopped - unsubscribed or Closed - said no). Only options
+that exist are written. "Stopped - unsubscribed" is sticky: a later sync
 keeps it unless `extra` sets `chase_status` itself.
 
     python3 -m tools.ingest.lead_lists schema [--apply]
@@ -59,6 +69,8 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from . import chase as chase_mod
+
 REPLIED_LIST = "aa60b0e1-fba6-4458-afcb-fed5611e58b0"
 INTERESTED_LIST = "52472da9-bbab-4c1c-9403-3b4d3f26073f"
 LISTS = {"replied_leads": REPLIED_LIST, "interested_leads": INTERESTED_LIST}
@@ -73,8 +85,13 @@ CLOSED_QUIET = "Closed - no answer after 4"
 CLOSED_NO = "Closed - said no"
 STOPPED = "Stopped - unsubscribed"
 CHASE_STATUSES = (WAITING, SCHEDULED, BOOKED, CLOSED_QUIET, CLOSED_NO, STOPPED)
-# Luka 2026-10-09: up to 4 follow-ups, 2 / 5 / 10 / 20 days after our last email.
-CADENCE_DAYS = (2, 5, 10, 20)
+# The chase's status words (chase.py) -> the Chase status options above.
+# Stopped is split by why (`attio_status`); a draft pending is Waiting on Luka.
+CHASE_TO_ATTIO = {chase_mod.CHASING: SCHEDULED, chase_mod.WAITING_DATE: SCHEDULED,
+                  chase_mod.WAITING_ANSWER: WAITING, chase_mod.BOOKED: BOOKED,
+                  chase_mod.SAID_NO: CLOSED_NO, chase_mod.NO_ANSWER: CLOSED_QUIET}
+# (The cadence itself is `chase.OFFSETS`, Luka 2026-10-09: touch n is due
+# 2 / 5 / 10 / 20 days after our answer; read through `chase.plan`.)
 PREVIEW_CHARS = 280
 CLEAR = ""
 
@@ -178,6 +195,8 @@ def intent_for(result: dict, ev: dict) -> str | None:
     """The list intent for one reply turn of the agent: the objection kind,
     else the model's intent, else (model failed) Jev for a positive reply."""
     action = (result or {}).get("action")
+    if action in chase_mod.OPTED_OUT_ACTIONS:
+        return "unsubscribed"
     if action == "objection_closed":
         return "hard no"
     if action in ("hard_no", "objection_opened", "reply_opened"):
@@ -202,15 +221,31 @@ def _safe_error(e: Exception) -> str:
 
 # ─────────────────────────────────────────────────────────────── the view
 
+def attio_status(status, state: dict | None) -> str | None:
+    """A chase status in the lists' words, or None (no such option: never
+    written, never created). The chase's words are mapped (`CHASE_TO_ATTIO`);
+    Stopped is "Stopped - unsubscribed" when they opted out or Smartlead
+    unsubscribed them, else "Closed - said no"; Scheduled with a draft
+    waiting for Send is "Waiting on Luka"."""
+    s, text = state or {}, str(status or "")
+    if text == chase_mod.STOPPED:
+        return STOPPED if chase_mod.stop_kind(s) == "unsubscribed" else CLOSED_NO
+    mapped = CHASE_TO_ATTIO.get(text) or (text if text in CHASE_STATUSES else None)
+    if mapped == SCHEDULED and s.get("open_drafts"):
+        return WAITING
+    return mapped
+
+
 def chase(state: dict | None, *, now: datetime, touch: int = 0, intent: str | None = None) -> dict:
     """chase_status, next_step, next_step_due for this thread (rules in the
-    module docstring). "" clears next_step / next_step_due."""
+    module docstring), from `chase.plan`. "" clears next_step /
+    next_step_due. `touch` is unused (the plan counts the touches)."""
     s = state or {}
 
     def view(status: str, step: str = CLEAR, due=None) -> dict:
         return {"chase_status": status, "next_step": step, "next_step_due": (_day(due) or CLEAR) if due else CLEAR}
 
-    if intent == "unsubscribed":
+    if intent == "unsubscribed" or chase_mod.is_opted_out(s):
         return view(STOPPED)
     if intent == "hard no":
         return view(CLOSED_NO)
@@ -218,23 +253,17 @@ def chase(state: dict | None, *, now: datetime, touch: int = 0, intent: str | No
     if bookings:
         last = bookings[-1]
         return view(BOOKED, f"Call {last.get('label') or ''}".strip(), last.get("start"))
-    replied, sent = _parse(s.get("last_reply_at")), _parse(s.get("last_sent_at"))
-    objection = s.get("objection") or {}
-    if s.get("kind") == "objection" and (objection.get("closed_at") or (
-            objection.get("sent_at") and not objection.get("re_engaged_at"))):
-        return view(CLOSED_NO)
+    p = chase_mod.plan(s, now)
+    status = attio_status(p["status"], s)
+    if status in (BOOKED, STOPPED, CLOSED_QUIET) or (status == CLOSED_NO and not s.get("open_drafts")):
+        return view(status)
     if s.get("open_drafts"):
         return view(WAITING, "Send the draft in Slack", _parse(s.get("last_draft_at")) or now)
-    follow = s.get("follow_up") or {}
-    promised = _parse(follow.get("promised_at"))
-    if follow.get("date") and not follow.get("sent_at") and not (replied and promised and replied > promised):
-        return view(SCHEDULED, "Follow-up on their date", follow["date"])
-    if sent and (replied is None or sent >= replied):
-        t = max(0, int(touch or 0))
-        if t >= len(CADENCE_DAYS):
-            return view(CLOSED_QUIET)
-        return view(SCHEDULED, f"Follow-up {t + 1} if no reply", sent + timedelta(days=CADENCE_DAYS[t]))
-    return view(WAITING, "Reply to them", replied or now)
+    if status == WAITING or not p.get("touch"):
+        return view(WAITING, "Reply to them", _parse(s.get("last_reply_at")) or now)
+    if p.get("from_date") and p["touch"] == 1:
+        return view(SCHEDULED, "Follow-up on their date", p["due"])
+    return view(SCHEDULED, f"Follow-up {p['touch']} if no reply", p["due"])
 
 
 def derive(state: dict | None, *, now: datetime, touch: int = 0, intent: str | None = None) -> dict:
@@ -254,6 +283,7 @@ def derive(state: dict | None, *, now: datetime, touch: int = 0, intent: str | N
         out["last_message_at"] = _ts(s["last_reply_at"])
     if _parse(s.get("last_sent_at")):
         out["last_touch_at"] = _ts(s["last_sent_at"])
+    out["touch"] = chase_mod.plan(s, now)["sent"]
     out.update(chase(s, now=now, touch=touch, intent=intent))
     return out
 
@@ -340,6 +370,13 @@ def plan_lead(state: dict | None, *, email: str, attio, now: datetime, extra: di
     except (TypeError, ValueError):
         touch = 0
     intent = explicit.get("intent") or intent_label(current.get("intent"))
+    if "chase_status" in explicit:
+        # The chase's own words, mapped at this boundary (never a new option).
+        mapped = attio_status(explicit["chase_status"], state)
+        if mapped:
+            explicit["chase_status"] = mapped
+        else:
+            explicit.pop("chase_status")
     values = {**derive(state, now=now, touch=touch, intent=intent), **explicit}
     if current.get("chase_status") == STOPPED and "chase_status" not in explicit:
         # Unsubscribed stays unsubscribed unless the caller says otherwise
@@ -896,20 +933,45 @@ def selftest() -> list[str]:
            and rep.get("slack_thread") == "https://naironai.slack.com/archives/C0C3ZNSAL91/p1791468196496499"
            and rep.get("last_message_at") == "2026-10-09T13:00:00.000Z"
            and rep.get("last_touch_at") == "2026-10-09T13:03:30.000Z", failures)
-    _check("chase: Scheduled, follow-up 1 two days after our email",
+    _check("chase (chase.plan): Scheduled, follow-up 1 two days after our answer (Fri Oct 9 -> Sun Oct 11): "
+           "not the same Friday, the Monday after",
            rep.get("chase_status") == SCHEDULED and rep.get("next_step") == "Follow-up 1 if no reply"
-           and rep.get("next_step_due") == "2026-10-11", failures)
+           and rep.get("next_step_due") == "2026-10-12", failures)
     r2 = sync_lead(state, email="dana@x.com", attio=fa, now=now, log=log)
     _check("a second sync updates the same entries (PATCH), never a second entry",
            r2.get("lists") == {"replied_leads": "updated", "interested_leads": "updated"}
            and fa.count(REPLIED_LIST, "p-dana") == 1 and fa.count(INTERESTED_LIST, "p-dana") == 1
            and (fa.entry(REPLIED_LIST, "p-dana") or {}).get("intent") == "yes", failures)
-    _check("a sync without touch keeps the entry's touch: touch 2 sent -> follow-up 3 in 10 days",
-           sync_lead(state, email="dana@x.com", attio=fa, now=now, log=log, extra={"touch": 2}).get("ok")
-           and sync_lead(state, email="dana@x.com", attio=fa, now=now, log=log).get("values", {}).get(
-               "next_step") == "Follow-up 3 if no reply"
+    answer = state["last_sent_at"]
+
+    def touched(n: int) -> dict:
+        sent = [{"touch": i, "draft_id": f"d{i}", "drafted_at": f"2026-10-{12 + i:02d}T13:00:00Z",
+                 "sent_at": f"2026-10-{12 + i:02d}T15:00:00Z", "answer_at": answer} for i in range(1, n + 1)]
+        return {**state, "chase_touches": sent, "last_sent_at": sent[-1]["sent_at"], "chase_answer_at": answer}
+
+    two = sync_lead(touched(2), email="dana@x.com", attio=fa, now=now, log=log)
+    _check("touch 2 sent (the chase's record): touch 2, follow-up 3 due 10 days after OUR ANSWER "
+           "(Mon Oct 19), not 10 days after touch 2",
+           two.get("values", {}).get("next_step") == "Follow-up 3 if no reply"
+           and (fa.entry(REPLIED_LIST, "p-dana") or {}).get("touch") == 2
            and (fa.entry(REPLIED_LIST, "p-dana") or {}).get("next_step_due") == "2026-10-19", failures)
-    sync_lead(state, email="dana@x.com", attio=fa, now=now, log=log, extra={"touch": 4})
+    _check("the chase's own words are mapped at the boundary: Chasing -> Scheduled, Waiting for their date -> "
+           "Scheduled, Waiting on our answer -> Waiting on Luka, a draft pending -> Waiting on Luka, Stopped "
+           "(opted out) -> Stopped - unsubscribed, Stopped (a second no) -> Closed - said no; unknown: dropped",
+           attio_status("Chasing", {}) == SCHEDULED and attio_status("Waiting for their date", {}) == SCHEDULED
+           and attio_status("Waiting on our answer", {}) == WAITING
+           and attio_status("Chasing", {"open_drafts": ["d1"]}) == WAITING
+           and attio_status("Stopped", {"opted_out": {"at": "x"}}) == STOPPED
+           and attio_status("Stopped", {"chase_reason": "unsubscribed in Smartlead"}) == STOPPED
+           and attio_status("Stopped", {"objection": {"closed_at": "x"}}) == CLOSED_NO
+           and attio_status("Booked", {}) == BOOKED and attio_status("Closed - no answer after 4", {}) == CLOSED_QUIET
+           and attio_status("Something new", {}) is None, failures)
+    sync_lead(touched(2), email="dana@x.com", attio=fa, now=now, log=log,
+              extra={"touch": 2, "chase_status": "Chasing", "last_touch_at": "2026-10-14T15:00:00Z"})
+    _check("...the chase's sync (extra chase_status 'Chasing') writes the option 'Scheduled', never a new option",
+           (fa.entry(REPLIED_LIST, "p-dana") or {}).get("chase_status") == SCHEDULED
+           and [o["title"] for o in fa.options[(REPLIED_LIST, "chase_status")]] == list(CHASE_STATUSES), failures)
+    sync_lead(touched(4), email="dana@x.com", attio=fa, now=now, log=log)
     _check("touch 4 sent and no answer: Closed - no answer after 4, next step cleared",
            (fa.entry(REPLIED_LIST, "p-dana") or {}).get("chase_status") == CLOSED_QUIET
            and "next_step" not in (fa.entry(REPLIED_LIST, "p-dana") or {})
@@ -1069,11 +1131,12 @@ def selftest() -> list[str]:
            and by["clint@x.com"]["view"]["chase_status"] == SCHEDULED
            and by["clint@x.com"]["view"]["next_step"] == "Follow-up on their date"
            and by["clint@x.com"]["view"]["next_step_due"] == "2026-10-13", failures)
-    _check("Greg: yes, preview his words (signature cut) from Smartlead, follow-up 1 on Oct 10",
+    _check("Greg: yes, preview his words (signature cut) from Smartlead, follow-up 1 due Sat Oct 10 (2 days "
+           "after our Oct 8 answer), so Fri Oct 9",
            by["greg@x.com"]["view"]["intent"] == "yes"
            and by["greg@x.com"]["view"]["last_message_preview"] == "Sure, sounds interesting."
            and by["greg@x.com"]["view"]["last_message_at"] == "2026-10-07T21:58:00.000Z"
-           and by["greg@x.com"]["view"]["next_step_due"] == "2026-10-10", failures)
+           and by["greg@x.com"]["view"]["next_step_due"] == "2026-10-09", failures)
     _check("John: soft no from the objection thread, Closed - said no",
            by["john@x.com"]["view"]["intent"] == "soft no"
            and by["john@x.com"]["view"]["chase_status"] == CLOSED_NO, failures)

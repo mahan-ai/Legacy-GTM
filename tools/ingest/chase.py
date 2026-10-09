@@ -6,34 +6,46 @@ drafted follow-ups. Decision: `context/process/decisions.md` 2026-10-09
 Code decides WHETHER and WHICH touch; the model only writes the words.
 
 - We answer their reply (fast reply, tab 11), then up to 4 unanswered
-  follow-ups, 2 / 5 / 10 / 20 days after OUR LAST email. Each gap counts
-  from the latest email we sent (touch 2 waits 5 days after touch 1 went
-  out), in US Eastern calendar days.
+  follow-ups (Luka: "2 / 5 / 10 / 20 days, touch 4 lands about 3 weeks
+  after our answer"). Touch n is due a FIXED offset `OFFSETS[n-1]` days
+  after OUR ANSWER to their latest reply (days 2, 5, 10 and 20 after it),
+  not a gap after the previous touch. US Eastern calendar days.
+- A due date on a Saturday or Sunday is drafted on the Friday before (the
+  run is weekdays only; `weekday_due`). Never on the day of our previous
+  email, though: a touch is due the next weekday after it at the earliest
+  (an answer sent on a Friday would otherwise get touch 1, due Sunday, the
+  same Friday; a touch sent late would get the next one the same day).
 - Any human reply from them resets the chase to touch 0 (the normal reply
-  turn answers it); the cadence restarts once our answer is sent.
+  turn answers it); the offsets count again from our answer to it
+  (`answer_at`, kept on the record as `chase_answer_at`).
 - "Contact me later" with a date (the thread's `follow_up`: an auto-sent
   `later`, a sent draft with a follow-up date, or `add-followup`): nothing
-  until that date, then touch 1, then the cadence. The old follow-up run IS
-  touch 1 now (`Agent.followups` runs the chase).
+  until that date, then touch 1 ON their date, touches 2-4 5 / 10 / 20 days
+  after that date. The old follow-up run IS touch 1 now (`Agent.followups`
+  runs the chase).
 - Booked on Cal.com (a booking on the thread, or an accepted Cal.com booking
   for their address, upcoming or in the last 30 days): Booked, it stops.
 - Soft no / objection: Closed - said no (our one reply already ends
-  "Either way, I'll stop emailing."). Hard no, a second no, an opt-out, or
-  unsubscribed in Smartlead: Stopped, never chased.
+  "Either way, I'll stop emailing."). A second no, opted out
+  (`reply_agent.is_opted_out`, the unsubscribe package: the one place that
+  reads stop words), or unsubscribed in Smartlead: Stopped, never chased.
+  An "Unsubscribe?" card still waiting on Luka: nothing is drafted.
 - Touch 4 sent with no reply: Closed - no answer after 4.
 - Every touch is a DRAFT for Luka's Send in the lead's existing Slack thread.
   Each touch brings something new: 1 a short bump + the lane's link
   (`demo_url` sales, `podcast_info_url` podcast, `academy_url` content and
-  mentorship; the lane's booking page while that is empty), 2 a different
-  asset (`tour_video_url` for sales, `faq_url`, `academy_url`, `about_url`:
-  the first one set and not used yet), 3 one question, 4 ends exactly
+  mentorship; never a booking page, no link while that is empty), 2 a
+  different asset the lane may link (`reply_agent.LANE_LINKS`; sales:
+  `tour_video_url`, `faq_url`, `about_url`; the others `academy_url`: the
+  first one set and not used yet), 3 one question, 4 ends exactly
   "Either way, I'll stop emailing." Assets are read with .get; empty ones
   are skipped.
 
 State lives on the S3 thread record (the engine; Attio only mirrors it):
 `touch` (touches SENT since their last reply), `chase_status`,
-`chase_next_due`, `chase_next_step`, `last_touch_at`, `chase_touches`
-[{touch, draft_id, drafted_at, sent_at, asset, asset_key, from_date}].
+`chase_next_due`, `chase_next_step`, `last_touch_at`, `chase_answer_at`
+(our answer the offsets count from), `chase_touches`
+[{touch, draft_id, drafted_at, sent_at, asset, asset_key, from_date, answer_at}].
 Sticky statuses (Booked, Closed - said no, Stopped) are only changed by a
 new reply; the rest is recomputed from the record every time (`plan`).
 
@@ -54,8 +66,12 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import cal as cal_mod
 
-GAPS = (2, 5, 10, 20)            # days after OUR LAST email, touches 1..4
-MAX_TOUCHES = len(GAPS)
+# Luka 2026-10-09: "2 / 5 / 10 / 20 days, touch 4 lands about 3 weeks after
+# our answer". Touch n is due OFFSETS[n-1] days after OUR ANSWER to their
+# latest reply: fixed offsets, NOT gaps between touches. The one definition:
+# lead_lists (the Attio mirror) reads the chase through `plan`.
+OFFSETS = (2, 5, 10, 20)
+MAX_TOUCHES = len(OFFSETS)
 CAL_LOOKBACK_DAYS = 30
 STOP_LINE = "Either way, I'll stop emailing."
 CAL_BOOKINGS_URL = cal_mod.CAL_API + "/bookings"
@@ -74,18 +90,19 @@ NO_ANSWER = "Closed - no answer after 4"
 STOPPED = "Stopped"
 STICKY = frozenset({BOOKED, SAID_NO, STOPPED})
 TERMINAL = frozenset({BOOKED, SAID_NO, NO_ANSWER, STOPPED})
-# Fields another path may set on a thread when the lead opted out.
+# Fields another path may set on a thread when the lead opted out
+# (`opted_out` is the unsubscribe package's, `reply_agent.is_opted_out`).
 OPT_OUT_KEYS = ("unsubscribed", "unsubscribed_at", "opt_out", "opted_out", "do_not_contact")
 # Reply results that are not a human reply to reset the chase on.
 QUIET_ACTIONS = frozenset({"duplicate", "no_email", "state_unreadable", "empty_reply", "quiet",
                            "posted_auto_reply", "hard_no", "crashed"})
-# Only ever used to STOP a chase, never to unsubscribe anyone.
-OPT_OUT = re.compile(r"(?i)^\W*stop\W*$|\bunsubscribe\b|\bremove me\b|\btake me off\b"
-                     r"|\b(do not|don'?t|never) (email|contact|reach out|message)"
-                     r"|\bstop (emailing|contacting|sending|reaching)")
+# Reply results of the unsubscribe package that mean they opted out.
+OPTED_OUT_ACTIONS = frozenset({"unsubscribed", "after_opt_out"})
 
 TOUCH_1_ASSET = {"sales": "demo_url", "podcast": "podcast_info_url",
                  "content": "academy_url", "mentorship": "academy_url"}
+# Touch 2: the first of these the lane may link (`reply_agent.LANE_LINKS`;
+# the tour video is sales-only) that is set and not used yet.
 TOUCH_2_ASSETS = ("tour_video_url", "faq_url", "academy_url", "about_url")
 ASSET_LABELS = {"demo_url": "the demo", "podcast_info_url": "the podcast guest page",
                 "academy_url": "the academy", "faq_url": "the FAQ", "tour_video_url": "the tour video",
@@ -144,17 +161,61 @@ def _latest(*moments) -> datetime | None:
 
 # ──────────────────────────────────────────────────────────────── plan
 
+def is_opted_out(state: dict | None) -> bool:
+    """`reply_agent.is_opted_out` (the unsubscribe package's one test), or
+    any other opt-out field on the record. Imported at call time: reply_agent
+    imports this module."""
+    from .reply_agent import is_opted_out as opted_out
+    state = state or {}
+    return opted_out(state) or any(state.get(key) for key in OPT_OUT_KEYS)
+
+
 def stop_reason(state: dict) -> str:
     """Why this thread is never chased, or "" (opt-out, a second no, a
     stored Stopped)."""
-    for key in OPT_OUT_KEYS:
-        if state.get(key):
-            return "opted out"
+    if is_opted_out(state):
+        return "opted out"
     if state.get("chase_status") == STOPPED:
         return state.get("chase_reason") or "stopped"
     if (state.get("objection") or {}).get("closed_at"):
         return "they said no twice"
     return ""
+
+
+def stop_kind(state: dict | None) -> str:
+    """Why a Stopped thread stopped, for the Attio mirror: "unsubscribed"
+    (opted out, or unsubscribed in Smartlead) or "said no" (a second no)."""
+    state = state or {}
+    if is_opted_out(state) or "unsubscribed" in str(state.get("chase_reason") or "").lower():
+        return "unsubscribed"
+    return "said no"
+
+
+def unsub_pending(state: dict | None) -> bool:
+    """An "Unsubscribe?" card (the unsubscribe package's `unsub_confirm`)
+    still waiting on Luka's click: nothing is drafted until he decides."""
+    return str(((state or {}).get("unsub_confirm") or {}).get("status") or "") in ("pending", "working")
+
+
+def weekday_due(day: date) -> date:
+    """The run is weekdays only: a due date on a Saturday or Sunday is
+    drafted on the Friday before."""
+    return day - timedelta(days=max(0, day.weekday() - 4))
+
+
+def next_weekday(day: date) -> date:
+    """`day`, or the Monday after when it is a Saturday or Sunday."""
+    return day + timedelta(days=(7 - day.weekday()) % 7 if day.weekday() >= 5 else 0)
+
+
+def _due(base: date, days: int, after: datetime | None = None) -> str:
+    """`base` + `days`, a weekend moved to the Friday before, as YYYY-MM-DD;
+    never on or before the day of our previous email (`after`): the next
+    weekday after it at the earliest."""
+    due = weekday_due(base + timedelta(days=days))
+    if after is not None:
+        due = max(due, next_weekday(et_date(after) + timedelta(days=1)))
+    return due.isoformat()
 
 
 def their_last_reply(state: dict) -> datetime | None:
@@ -205,6 +266,30 @@ def is_sent(touch: dict, state: dict) -> bool:
                 and touch.get("draft_id") not in (state.get("open_drafts") or []))
 
 
+def answer_at(state: dict) -> datetime | None:
+    """OUR ANSWER to their latest reply, the moment the offsets count from.
+    Kept on the record as `chase_answer_at` (and on each touch) once seen,
+    because a sent touch moves `last_sent_at` on; until then our last email,
+    when it came after their reply and no touch of this chase went out.
+    None while their reply is unanswered."""
+    last_reply = their_last_reply(state)
+
+    def after_reply(moment):
+        return moment if moment and (not last_reply or moment > last_reply) else None
+
+    stored = after_reply(_t(state.get("chase_answer_at")))
+    if stored:
+        return stored
+    chased = touches(state)
+    for t in chased:
+        moment = after_reply(_t(t.get("answer_at")))
+        if moment:
+            return moment
+    if any(is_sent(t, state) for t in chased):
+        return None
+    return after_reply(our_last_email(state))
+
+
 def plan(state: dict, now: datetime) -> dict:
     """The chase for one thread record: `status`, `sent` (touches sent since
     their last reply), the next `touch` and its `due` date (YYYY-MM-DD, ET),
@@ -212,7 +297,7 @@ def plan(state: dict, now: datetime) -> dict:
     and `why`. Pure: reads the record only."""
     state = state or {}
     out = {"status": CHASING, "sent": 0, "touch": None, "due": None, "pending": None,
-           "from_date": None, "why": "", "last_touch_at": state.get("last_touch_at")}
+           "from_date": None, "why": "", "last_touch_at": state.get("last_touch_at"), "answer_at": None}
     reason = stop_reason(state)
     if reason:
         return {**out, "status": STOPPED, "why": reason}
@@ -222,6 +307,11 @@ def plan(state: dict, now: datetime) -> dict:
     if stored == SAID_NO or (stored is None and state.get("kind") == "objection"
                              and not (state.get("objection") or {}).get("re_engaged_at")):
         return {**out, "status": SAID_NO, "why": "a soft no or an objection: our one reply was the last email"}
+    if unsub_pending(state):
+        return {**out, "status": WAITING_ANSWER, "why": "an Unsubscribe? card is waiting on Luka"}
+    anchor = answer_at(state)
+    if anchor:
+        out["answer_at"] = iso(anchor)
     chased = touches(state)
     sent = [t for t in chased if is_sent(t, state)]
     open_drafts = state.get("open_drafts") or []
@@ -239,17 +329,30 @@ def plan(state: dict, now: datetime) -> dict:
                 "why": f"touch {pending.get('touch')} drafted, waiting for Send"}
     follow = state.get("follow_up") or {}
     if n == 0 and follow_live(state) and not follow.get("drafted_at"):
-        due = str(follow["date"])
+        their = str(follow["date"])
+        due = _due(date.fromisoformat(their[:10]), 0, our_last_email(state))
         return {**out, "status": WAITING_DATE if due > et_date(now).isoformat() else CHASING,
-                "touch": 1, "due": due, "from_date": due, "why": f"they asked us to come back on {due}"}
+                "touch": 1, "due": due, "from_date": their,
+                "why": f"they asked us to come back on {their}" + (f" (drafted Fri {due})" if due != their else "")}
     last_reply, last_sent = their_last_reply(state), our_last_email(state)
     if not last_sent or (last_reply and last_reply > last_sent):
         return {**out, "status": WAITING_ANSWER, "why": "their reply is not answered yet (the reply turn owns it)"}
     if n >= MAX_TOUCHES:
         return {**out, "status": NO_ANSWER, "why": f"{MAX_TOUCHES} touches sent, no reply"}
-    due = et_date(last_sent) + timedelta(days=GAPS[n])
-    return {**out, "touch": n + 1, "due": due.isoformat(),
-            "why": f"{GAPS[n]} days after our last email ({et_date(last_sent).isoformat()})"}
+    their_date = next((str(t["from_date"]) for t in chased if t.get("from_date")), None) if n else None
+    if their_date:
+        # Touch 1 went out on their date: touches 2-4 are 5 / 10 / 20 days after that date.
+        base, since = date.fromisoformat(their_date[:10]), f"their date ({their_date[:10]})"
+    else:
+        # Fixed offsets from our answer (a legacy record with no answer kept: our last email).
+        moment = anchor or last_sent
+        base, since = et_date(moment), f"our answer ({et_date(moment).isoformat()})"
+    due = _due(base, OFFSETS[n], last_sent)
+    target = (base + timedelta(days=OFFSETS[n])).isoformat()
+    return {**out, "touch": n + 1, "due": due,
+            "why": f"{OFFSETS[n]} days after {since}" + (
+                "" if due == target else " (weekend: the Friday before)" if due < target
+                else " (not on the day of our last email: the next weekday)")}
 
 
 def due_touch(state: dict, now: datetime) -> dict | None:
@@ -263,9 +366,12 @@ def due_touch(state: dict, now: datetime) -> dict | None:
 
 # ──────────────────────────────────────────────────────────────── replies
 
-def status_after_reply(result: dict, ev: dict, state: dict, their_text: str = "") -> str:
+def status_after_reply(result: dict, ev: dict, state: dict) -> str:
     """A human reply resets the chase to touch 0; its reading picks the
-    branch (Luka, 2026-10-09). Booked and Stopped stay put."""
+    branch (Luka, 2026-10-09). Booked and Stopped stay put. The chase reads
+    no stop words of its own: the unsubscribe package does (opted out ->
+    Stopped; an "Unsubscribe?" card waits on Luka in `plan`; "Not an
+    opt-out" chases again)."""
     action = str(result.get("action") or "")
     prior = state.get("chase_status")
     jev = ev.get("reply_class") or {}
@@ -273,12 +379,15 @@ def status_after_reply(result: dict, ev: dict, state: dict, their_text: str = ""
         sure = float(jev.get("confidence") or 0) >= 0.6
     except (TypeError, ValueError):
         sure = False
-    if action == "objection_closed":
+    if is_opted_out(state) or action in OPTED_OUT_ACTIONS:
         return STOPPED
-    if OPT_OUT.search(their_text or "") or (sure and jev.get("type") == "unsubscribe"):
+    if action == "objection_closed":
         return STOPPED
     if prior == STOPPED:
         return STOPPED
+    if action == "unsub_card":
+        # Waiting on Luka's click (`plan`: Waiting on our answer); his click decides.
+        return prior if prior == BOOKED else CHASING
     if result.get("booked") or state.get("bookings") or prior == BOOKED:
         return BOOKED
     if action == "objection_opened" or result.get("objection") in ("soft_no", "objection"):
@@ -286,7 +395,10 @@ def status_after_reply(result: dict, ev: dict, state: dict, their_text: str = ""
     intent = result.get("intent")
     if intent == "objection":
         return SAID_NO
-    if sure and jev.get("type") == "not_interested" and intent not in ("yes", "later", "question"):
+    # Jev's "unsubscribe" alone is a no, never an opt-out (only the unsubscribe
+    # package unsubscribes); once Luka said "Not an opt-out" it is not even that.
+    no_types = ("not_interested",) + (() if ev.get("opt_out_cleared") else ("unsubscribe",))
+    if sure and jev.get("type") in no_types and intent not in ("yes", "later", "question"):
         return SAID_NO
     return CHASING
 
@@ -320,13 +432,17 @@ def _asset_url(key: str, lane: str | None, assets: dict) -> str:
 
 def touch_asset(touch: int, lane: str | None, assets: dict, used=()) -> tuple[str | None, str]:
     """`(key, url)` this touch links to, or `(None, "")`: touch 1 the lane's
-    link (its booking page while that is empty), touch 2 the first asset
-    set and not used earlier in this chase, touches 3 and 4 none."""
+    link (`TOUCH_1_ASSET`; never a booking page: no link while it is empty),
+    touch 2 the first asset this lane may link (`reply_agent.LANE_LINKS`,
+    the tour video for sales) that is set and not used earlier in this
+    chase, touches 3 and 4 none."""
+    from .reply_agent import LANE_LINKS
     used = {u for u in used if u}
     if touch == 1:
-        keys = [k for k in (TOUCH_1_ASSET.get(lane or ""), "calendar") if k]
+        keys = [k for k in (TOUCH_1_ASSET.get(lane or ""),) if k]
     elif touch == 2:
-        keys = [k for k in TOUCH_2_ASSETS if k != "tour_video_url" or lane == "sales"]
+        allowed = set(LANE_LINKS.get(lane or "", ())) | ({"tour_video_url"} if lane == "sales" else set())
+        keys = [k for k in TOUCH_2_ASSETS if k in allowed]
     else:
         keys = []
     for key in keys:
@@ -372,15 +488,19 @@ def apply_plan(state: dict, p: dict, brief: str = "") -> bool:
            "chase_next_step": next_step(p, brief)}
     if p.get("last_touch_at"):
         new["last_touch_at"] = p["last_touch_at"]
+    if p.get("answer_at"):
+        new["chase_answer_at"] = p["answer_at"]
     changed = any(state.get(k) != v for k, v in new.items())
     state.update(new)
     return changed
 
 
 def sync_extra(state: dict) -> dict:
-    """The fields the Attio mirror (`lead_lists.sync_lead`) gets."""
-    return {"touch": int(state.get("touch") or 0), "next_step": state.get("chase_next_step"),
-            "next_step_due": state.get("chase_next_due"), "chase_status": state.get("chase_status"),
+    """The fields the Attio mirror (`lead_lists.sync_lead`) gets: the touch,
+    the chase status in the chase's words (mapped to the list's options at
+    the sync boundary, `lead_lists.attio_status`) and the last touch. The
+    next step and its due date come from the same `plan` there."""
+    return {"touch": int(state.get("touch") or 0), "chase_status": state.get("chase_status"),
             "last_touch_at": state.get("last_touch_at")}
 
 
@@ -561,53 +681,69 @@ def _pure_selftest(failures: list[str]) -> None:
     at = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))  # noqa: E731
     greg = {"lead_email": "g@x.com", "opened_at": "2026-10-08T14:03:16.525Z",
             "last_sent_at": "2026-10-08T15:02:59.935Z", "open_drafts": [], "campaign_name": "podcast/x"}
-    print("chase: the cadence math")
-    p = plan(greg, at("2026-10-09T13:00:00Z"))
-    _check("answered on Oct 8, no touch yet: touch 1 due Oct 10 (2 days after our last email); not due Oct 9",
-           p["status"] == CHASING and p["touch"] == 1 and p["due"] == "2026-10-10"
-           and due_touch(greg, at("2026-10-09T13:00:00Z")) is None, failures)
-    _check("due on the Monday run after a Saturday due date",
-           due_touch(greg, at("2026-10-12T13:00:00Z")) == {"touch": 1, "due": "2026-10-10"}, failures)
-    t1 = {**greg, "chase_touches": [{"touch": 1, "draft_id": "d1", "drafted_at": "2026-10-12T13:01:00Z"}],
-          "open_drafts": ["d1"]}
+    print("chase: the cadence math (fixed offsets from OUR ANSWER, Luka 2026-10-09)")
+    answer = "2026-10-08T15:02:59.935Z"
+    p = plan(greg, at("2026-10-08T16:00:00Z"))
+    _check("answered Thu Oct 8: touch 1 is 2 days after our answer (Sat Oct 10), drafted the Friday before "
+           "(Oct 9); our answer kept as the anchor",
+           p["status"] == CHASING and p["touch"] == 1 and p["due"] == "2026-10-09" and p["answer_at"] == answer
+           and due_touch(greg, at("2026-10-08T16:00:00Z")) is None
+           and due_touch(greg, at("2026-10-09T13:00:00Z")) == {"touch": 1, "due": "2026-10-09"}, failures)
+    _check("weekday_due: Sat and Sun move to the Friday before, weekdays stay",
+           weekday_due(date(2026, 10, 10)) == date(2026, 10, 9) and weekday_due(date(2026, 10, 11)) == date(2026, 10, 9)
+           and weekday_due(date(2026, 10, 12)) == date(2026, 10, 12)
+           and weekday_due(date(2026, 10, 16)) == date(2026, 10, 16), failures)
+    fri = {**greg, "opened_at": "2026-10-09T08:00:00Z", "last_sent_at": "2026-10-09T08:30:00Z"}
+    _check("answered at 4:30am ET on a Friday: touch 1 (Sun) is never the same Friday; the Monday run drafts it",
+           plan(fri, at("2026-10-09T13:00:00Z"))["due"] == "2026-10-12"
+           and due_touch(fri, at("2026-10-09T13:00:00Z")) is None
+           and due_touch(fri, at("2026-10-12T13:00:00Z")) == {"touch": 1, "due": "2026-10-12"}, failures)
+    t1 = {**greg, "chase_touches": [{"touch": 1, "draft_id": "d1", "drafted_at": "2026-10-09T13:01:00Z",
+                                     "answer_at": answer}], "open_drafts": ["d1"]}
     _check("touch 1 drafted: pending, not due again (no second draft)",
-           plan(t1, at("2026-10-12T14:00:00Z"))["pending"] and due_touch(t1, at("2026-10-13T13:00:00Z")) is None,
+           plan(t1, at("2026-10-09T14:00:00Z"))["pending"] and due_touch(t1, at("2026-10-12T13:00:00Z")) is None,
            failures)
-    t1s = {**t1, "open_drafts": [], "last_sent_at": "2026-10-12T15:00:00Z",
-           "chase_touches": [{**t1["chase_touches"][0], "sent_at": "2026-10-12T15:00:00Z"}]}
-    p1 = plan(t1s, at("2026-10-12T16:00:00Z"))
-    _check("touch 1 sent Oct 12: touch 2 due Oct 17 (5 days after THAT email)",
-           p1["sent"] == 1 and p1["touch"] == 2 and p1["due"] == "2026-10-17", failures)
-    t3 = {**t1s, "last_sent_at": "2026-10-17T15:00:00Z",
-          "chase_touches": t1s["chase_touches"] + [{"touch": 2, "draft_id": "d2", "drafted_at": "2026-10-17T13:00:00Z",
-                                                     "sent_at": "2026-10-17T15:00:00Z"}]}
-    t4 = {**t3, "last_sent_at": "2026-10-27T15:00:00Z",
-          "chase_touches": t3["chase_touches"] + [{"touch": 3, "draft_id": "d3", "drafted_at": "2026-10-27T13:00:00Z",
-                                                    "sent_at": "2026-10-27T15:00:00Z"}]}
-    _check("touch 3 due 10 days after touch 2; touch 4 due 20 days after touch 3",
-           plan(t3, at("2026-10-18T00:00:00Z"))["due"] == "2026-10-27"
-           and plan(t4, at("2026-10-28T00:00:00Z"))["due"] == "2026-11-16"
-           and plan(t4, at("2026-10-28T00:00:00Z"))["touch"] == 4, failures)
-    t4s = {**t4, "last_sent_at": "2026-11-16T15:00:00Z",
-           "chase_touches": t4["chase_touches"] + [{"touch": 4, "draft_id": "d4", "drafted_at": "2026-11-16T13:00:00Z",
-                                                     "sent_at": "2026-11-16T15:00:00Z"}]}
+    t1s = {**t1, "open_drafts": [], "last_sent_at": "2026-10-09T15:00:00Z",
+           "chase_touches": [{**t1["chase_touches"][0], "sent_at": "2026-10-09T15:00:00Z"}]}
+    p1 = plan(t1s, at("2026-10-09T16:00:00Z"))
+    _check("touch 1 sent Oct 9: touch 2 due Tue Oct 13, 5 days after OUR ANSWER (not 5 after touch 1)",
+           p1["sent"] == 1 and p1["touch"] == 2 and p1["due"] == "2026-10-13" and p1["answer_at"] == answer,
+           failures)
+    _check("...the anchor survives without the touch record too (`chase_answer_at` on the thread)",
+           plan({**t1s, "chase_touches": [{k: v for k, v in t1s["chase_touches"][0].items() if k != "answer_at"}],
+                 "chase_answer_at": answer}, at("2026-10-09T16:00:00Z"))["due"] == "2026-10-13", failures)
+    t3 = {**t1s, "last_sent_at": "2026-10-13T15:00:00Z",
+          "chase_touches": t1s["chase_touches"] + [{"touch": 2, "draft_id": "d2", "drafted_at": "2026-10-13T13:00:00Z",
+                                                     "sent_at": "2026-10-13T15:00:00Z", "answer_at": answer}]}
+    t4 = {**t3, "last_sent_at": "2026-10-16T15:00:00Z",
+          "chase_touches": t3["chase_touches"] + [{"touch": 3, "draft_id": "d3", "drafted_at": "2026-10-16T13:00:00Z",
+                                                    "sent_at": "2026-10-16T15:00:00Z", "answer_at": answer}]}
+    _check("touch 3 due 10 days after our answer (Sun Oct 18 -> Fri Oct 16); touch 4 20 days after it "
+           "(Wed Oct 28): about 3 weeks after our answer",
+           plan(t3, at("2026-10-14T00:00:00Z"))["due"] == "2026-10-16"
+           and plan(t4, at("2026-10-17T00:00:00Z"))["due"] == "2026-10-28"
+           and plan(t4, at("2026-10-17T00:00:00Z"))["touch"] == 4, failures)
+    t4s = {**t4, "last_sent_at": "2026-10-28T15:00:00Z",
+           "chase_touches": t4["chase_touches"] + [{"touch": 4, "draft_id": "d4", "drafted_at": "2026-10-28T13:00:00Z",
+                                                     "sent_at": "2026-10-28T15:00:00Z", "answer_at": answer}]}
     p4 = plan(t4s, at("2026-12-30T00:00:00Z"))
     _check("touch 4 sent, no reply: Closed - no answer after 4, nothing more is due",
            p4["status"] == NO_ANSWER and p4["touch"] is None and due_touch(t4s, at("2026-12-30T00:00:00Z")) is None,
            failures)
     _check("a touch sent without a Send record (gone from the open drafts, a send after it) still counts",
-           plan({**t1, "open_drafts": [], "last_sent_at": "2026-10-12T15:00:00Z"},
-                at("2026-10-12T16:00:00Z"))["sent"] == 1, failures)
+           plan({**t1, "open_drafts": [], "last_sent_at": "2026-10-09T15:00:00Z"},
+                at("2026-10-09T16:00:00Z"))["sent"] == 1, failures)
 
     print("chase: a reply resets it")
-    reset = {**t3, "last_reply_at": "2026-10-20T10:00:00Z"}
+    reset = {**t3, "last_reply_at": "2026-10-20T10:00:00Z", "chase_answer_at": answer}
     pr = plan(reset, at("2026-10-20T11:00:00Z"))
     _check("their reply after touch 2: touch 0, nothing due until our answer goes out",
            pr["sent"] == 0 and pr["status"] == WAITING_ANSWER and pr["touch"] is None, failures)
     answered = {**reset, "last_sent_at": "2026-10-20T12:00:00Z"}
     pa = plan(answered, at("2026-10-20T13:00:00Z"))
-    _check("...our answer sent Oct 20: touch 1 again, due Oct 22",
-           pa["sent"] == 0 and pa["touch"] == 1 and pa["due"] == "2026-10-22", failures)
+    _check("...our answer sent Oct 20: touch 1 again, due Oct 22, counted from THIS answer (the old anchor is void)",
+           pa["sent"] == 0 and pa["touch"] == 1 and pa["due"] == "2026-10-22"
+           and pa["answer_at"] == "2026-10-20T12:00:00.000Z", failures)
     _check("status_after_reply: a yes / question / other resets to Chasing; objection -> said no",
            status_after_reply({"action": "posted_in_thread", "intent": "yes"}, {}, {"chase_status": NO_ANSWER}) == CHASING
            and status_after_reply({"action": "thread_opened", "intent": "question"}, {}, {}) == CHASING
@@ -648,8 +784,17 @@ def _pure_selftest(failures: list[str]) -> None:
                    "follow_up": {**bill["follow_up"], "drafted_at": "2026-11-02T13:00:00Z", "draft_id": "f1",
                                  "sent_at": "2026-11-02T15:00:00Z"}}
     pf = plan(follow_sent, at("2026-11-02T16:00:00Z"))
-    _check("the follow-up draft IS touch 1: once sent, touch 2 is due 5 days later",
-           pf["sent"] == 1 and pf["touch"] == 2 and pf["due"] == "2026-11-07", failures)
+    _check("the follow-up draft IS touch 1: once sent, touch 2 is due 5 days after THEIR DATE (Sat Nov 7 -> "
+           "Fri Nov 6), touch 3 10 days after it",
+           pf["sent"] == 1 and pf["touch"] == 2 and pf["due"] == "2026-11-06"
+           and plan({**follow_sent, "last_sent_at": "2026-11-06T15:00:00Z",
+                     "chase_touches": [{"touch": 2, "draft_id": "f2", "drafted_at": "2026-11-06T13:00:00Z",
+                                        "sent_at": "2026-11-06T15:00:00Z"}]},
+                    at("2026-11-06T16:00:00Z"))["due"] == "2026-11-12", failures)
+    sat = {**clint, "follow_up": {"date": "2026-10-17", "promised_at": "2026-10-08T15:47:16.955Z"}}
+    _check("their date on a Saturday (Oct 17): touch 1 drafted Friday Oct 16",
+           plan(sat, at("2026-10-09T13:00:00Z"))["due"] == "2026-10-16"
+           and due_touch(sat, at("2026-10-16T13:00:00Z")) == {"touch": 1, "due": "2026-10-16"}, failures)
     _check("they wrote after the promise: the date is void, the reply turn owns it",
            plan({**clint, "last_reply_at": "2026-10-10T10:00:00Z"}, at("2026-10-13T13:00:00Z"))["status"]
            == WAITING_ANSWER, failures)
@@ -666,31 +811,63 @@ def _pure_selftest(failures: list[str]) -> None:
            plan({**john, "objection": {"closed_at": "x"}}, at("2026-10-20T13:00:00Z"))["status"] == STOPPED
            and plan({**greg, "unsubscribed": True}, at("2026-10-20T13:00:00Z"))["status"] == STOPPED
            and plan({**greg, "chase_status": STOPPED}, at("2026-10-20T13:00:00Z"))["status"] == STOPPED, failures)
-    _check("a reply asking to stop, Jev unsubscribe, a second no: Stopped; it never comes back on a later yes",
-           status_after_reply({"action": "posted_in_thread", "intent": "other"}, {}, {}, "Stop") == STOPPED
-           and status_after_reply({"action": "posted_in_thread", "intent": "other"}, {}, {},
-                                  "please remove me from your list") == STOPPED
-           and status_after_reply({"action": "posted_in_thread", "intent": "other"},
-                                  {"reply_class": {"type": "unsubscribe", "confidence": 0.9}}, {}) == STOPPED
+    _check("opted out (the unsubscribe package), its reply actions, a second no: Stopped; it never comes back "
+           "on a later yes",
+           status_after_reply({"action": "unsubscribed"}, {}, {}) == STOPPED
+           and status_after_reply({"action": "posted_in_thread", "intent": "yes"}, {},
+                                  {"opted_out": {"at": "x"}}) == STOPPED
+           and status_after_reply({"action": "after_opt_out"}, {}, {}) == STOPPED
            and status_after_reply({"action": "objection_closed"}, {}, {}) == STOPPED
            and status_after_reply({"action": "posted_in_thread", "intent": "yes"}, {},
-                                  {"chase_status": STOPPED}) == STOPPED, failures)
-    _check("'stop by our office' is not an opt-out", not OPT_OUT.search("Feel free to stop by our office"),
+                                  {"chase_status": STOPPED}) == STOPPED
+           and plan({**greg, "opted_out": {"at": "x"}}, at("2026-10-20T13:00:00Z"))["status"] == STOPPED, failures)
+    _check("no stop words of its own: 'Stop' that Luka marked Not an opt-out chases again; Jev's 'unsubscribe' "
+           "alone is a no (Closed - said no), never Stopped",
+           status_after_reply({"action": "posted_in_thread", "intent": "other"}, {"opt_out_cleared": True},
+                              {"chase_status": CHASING}) == CHASING
+           and status_after_reply({"action": "posted_in_thread", "intent": "other"},
+                                  {"reply_class": {"type": "unsubscribe", "confidence": 0.9}}, {}) == SAID_NO,
            failures)
+    pending_card = {**greg, "unsub_confirm": {"kind": "unsub_confirm", "status": "pending"}}
+    _check("an Unsubscribe? card waiting on Luka: Waiting on our answer, nothing due",
+           plan(pending_card, at("2026-10-12T13:00:00Z"))["status"] == WAITING_ANSWER
+           and due_touch(pending_card, at("2026-10-12T13:00:00Z")) is None
+           and plan({**greg, "unsub_confirm": {"status": "not_opt_out"}}, at("2026-10-12T13:00:00Z"))["status"]
+           == CHASING, failures)
+    _check("stop_kind: opted out / unsubscribed in Smartlead -> unsubscribed; a second no -> said no",
+           stop_kind({"opted_out": {"at": "x"}}) == "unsubscribed"
+           and stop_kind({"chase_status": STOPPED, "chase_reason": "unsubscribed in Smartlead"}) == "unsubscribed"
+           and stop_kind({"chase_status": STOPPED, "objection": {"closed_at": "x"}}) == "said no", failures)
 
     print("chase: what each touch brings")
     assets = {"podcast_info_url": "https://naironai.com/podcast/guest", "faq_url": "https://naironai.com/faq",
               "tour_video_url": "https://naironai.com/tour", "academy_url": "",
               "calendars": {"mentorship": {"user": "u", "event": "e", "link": "https://cal.com/u/mentor-call"}}}
-    _check("touch 1: podcast guest page; mentorship with no academy_url: its booking page; touch 2 skips "
-           "what was used and empty assets; tour video only for sales; touches 3-4 no link",
+    _check("touch 1: podcast guest page; mentorship with no academy_url: no link (never its booking page); "
+           "touch 2 only what the lane may link, skipping what was used and empty assets; tour video only for "
+           "sales; touches 3-4 no link",
            touch_asset(1, "podcast", assets) == ("podcast_info_url", "https://naironai.com/podcast/guest")
-           and touch_asset(1, "mentorship", assets) == ("calendar", "https://cal.com/u/mentor-call")
+           and touch_asset(1, "mentorship", assets) == (None, "")
            and touch_asset(2, "sales", assets) == ("tour_video_url", "https://naironai.com/tour")
            and touch_asset(2, "sales", assets, used=["https://naironai.com/tour"]) == ("faq_url", "https://naironai.com/faq")
-           and touch_asset(2, "podcast", assets) == ("faq_url", "https://naironai.com/faq")
+           and touch_asset(2, "podcast", assets) == (None, "")
            and touch_asset(3, "sales", assets) == (None, "") and touch_asset(4, "sales", assets) == (None, ""),
            failures)
+    from .reply_agent import context_dir, load_assets
+    repo = load_assets(context_dir())
+    want = {"sales": ("demo_url", "https://naironai.com/demo"),
+            "podcast": ("podcast_info_url", "https://naironai.com/podcast/guest"),
+            "content": ("academy_url", "https://naironai.com/academy"),
+            "mentorship": ("academy_url", "https://naironai.com/academy")}
+    every = [touch_asset(t, lane, repo, used) for lane in want for t in (1, 2, 3, 4)
+             for used in ((), [want[lane][1]])]
+    _check("the repo assets.json (assets package): touch 1 = demo (sales), podcast guest page, academy (content, "
+           "mentorship); touch 2 sales = the FAQ, podcast = the academy; no touch ever links a booking page",
+           all(touch_asset(1, lane, repo) == want[lane] for lane in want)
+           and touch_asset(2, "sales", repo, [want["sales"][1]]) == ("faq_url", "https://naironai.com/voice-agent#faq")
+           and touch_asset(2, "podcast", repo, [want["podcast"][1]]) == ("academy_url", "https://naironai.com/academy")
+           and touch_asset(2, "mentorship", repo, [want["mentorship"][1]]) == (None, "")
+           and not any("cal.com" in url for _, url in every), failures)
     _check("touch 4 always ends with the stop line (added when the model left it out); touch 1 carries its link",
            finish_text("Hi Greg, last note from me.\n\nBest,\nLuka", 4, "").endswith("\n" + STOP_LINE)
            and finish_text("Last note.\nEither way, I'll stop emailing", 4, "").count("stop emailing") == 1

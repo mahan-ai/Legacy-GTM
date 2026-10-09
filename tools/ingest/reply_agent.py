@@ -727,16 +727,6 @@ def is_empty_reply(ev: dict) -> bool:
     return not _INVISIBLE.sub("", html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
 
 
-def objection_candidate(ev: dict) -> bool:
-    """A human non-positive reply that no other path owns: not positive, not
-    an auto-reply, not empty, not a referral / left-company / out-of-office /
-    bounce (the referral path and the quiet path own those)."""
-    if ev.get("is_positive") or ev.get("is_auto_reply") or is_empty_reply(ev):
-        return False
-    jev = str((ev.get("reply_class") or {}).get("type") or "")
-    return jev not in ("referral", "left_company", "out_of_office", "bounce_or_block")
-
-
 def human_no_thread(ev: dict) -> bool:
     """A human non-positive reply that must not end silent (2026-10-09):
     not positive, not an auto-reply, not empty, not an out-of-office or a
@@ -821,8 +811,11 @@ def status_reaction(state: dict) -> str:
     - answered (a send, a scheduled auto-send, a confirmed booking): cleared;
     - nothing pending and nothing sent: archived.
     An unsubscribed lead is archived; a pending "Unsubscribe?" card is
-    pending, a decided one with no conversation archived (2026-10-09)."""
+    pending, a decided one with no conversation archived (2026-10-09). A
+    chase closed after touch 4 with no answer is archived (tab 13)."""
     if state.get("opted_out"):
+        return REACTION_ARCHIVED
+    if state.get("chase_status") == chase_mod.NO_ANSWER and not state.get("open_drafts"):
         return REACTION_ARCHIVED
     if (state.get(UNSUB_CONFIRM) or {}).get("status") == "pending":
         return REACTION_PENDING
@@ -2557,6 +2550,9 @@ class Agent:
         except Exception as e:
             return {"ok": False, "action": "state_unreadable", "lead": email,
                     "error": f"couldn't read the thread state ({type(e).__name__})"}
+        if is_opted_out(state):
+            return {"ok": False, "action": "refused", "lead": email,
+                    "error": "unsubscribed: nothing is drafted or sent to them again"}
         if state and state.get("kind") == "objection":
             return self.redraft_objection(ev, apply=apply)
         return self.redraft_thread(ev, state, apply=apply)
@@ -2982,6 +2978,8 @@ class Agent:
         if not (email and campaign_id):
             return {"ok": False, "action": "add_followup", "error": "lead and campaign required"}
         state = self.store.get(self.thread_key(email))
+        if is_opted_out(state):
+            return {"ok": False, "action": "add_followup", "error": f"{email} unsubscribed: never followed up"}
         created = state is None
         if created:
             data = self.smartlead._call("GET", "/leads/", params={"email": email})
@@ -3084,6 +3082,11 @@ class Agent:
             return item
 
         p = chase_mod.plan(state, now)
+        if is_opted_out(state):
+            # Opted out (the unsubscribe package): never chased, never checked.
+            if apply and email:
+                p = self._chase_refresh(state, plan=p) or p
+            return done(p, "no chase: opted out")
         if email and p["status"] == chase_mod.WAITING_ANSWER and state.get("campaign_id"):
             # Answered straight from Smartlead (not via Send)? Its SENT starts the cadence.
             sent = self._chase_smartlead_sent(state)
@@ -3200,6 +3203,9 @@ class Agent:
         email = state["lead_email"]
         touch = int(p["touch"])
         self._row = {}
+        if is_opted_out(state) or chase_mod.unsub_pending(state):
+            # Never a touch for a lead who opted out, or while Luka decides (2026-10-09).
+            return {"action": "skip: opted out" if is_opted_out(state) else "skip: Unsubscribe? card pending"}
         if not state.get("thread_ts"):
             try:
                 self._open_followup_parent(state)
@@ -3251,7 +3257,8 @@ class Agent:
             fresh = state
         fresh.setdefault("chase_touches", []).append(
             {"touch": touch, "draft_id": result["draft_id"], "drafted_at": at, "asset": url or None,
-             "asset_key": key, "from_date": p.get("from_date")})
+             "asset_key": key, "from_date": p.get("from_date"),
+             "answer_at": p.get("answer_at") or fresh.get("chase_answer_at")})
         follow = fresh.get("follow_up") or {}
         if p.get("from_date") and follow.get("date"):
             follow.update(drafted_at=at, draft_id=result["draft_id"])
@@ -3270,7 +3277,7 @@ class Agent:
         return {"action": "drafted", "draft_id": result["draft_id"], "touch": touch}
 
     def _chase_refresh(self, state: dict, *, plan: dict | None = None, sent_draft: str | None = None,
-                       sent_at: str | None = None, force: bool = False) -> dict | None:
+                       sent_at: str | None = None, force: bool = False, sync: bool = True) -> dict | None:
         """Recompute one thread's chase and keep it on the record (`touch`,
         `chase_status`, `chase_next_due`, `chase_next_step`, `last_touch_at`)
         and in the Attio mirror when anything changed. After a reply, a
@@ -3289,7 +3296,10 @@ class Agent:
                 brief = chase_mod.touch_brief(p["touch"], key, url, with_url=False)
             if chase_mod.apply_plan(state, p, brief) or marked or force:
                 self.store.put(self.thread_key(email), state)
-                self._chase_sync(state)
+                if p["status"] == chase_mod.NO_ANSWER and state.get("thread_ts"):
+                    self._sync_thread_reaction(state)   # touch 4 unanswered: ⚪ (tab 13)
+                if sync:
+                    self._chase_sync(state)
             return p
         except Exception as e:
             self.log(kind="chase_failed", lead=email, error=type(e).__name__)
@@ -3310,15 +3320,17 @@ class Agent:
         if not state:
             return
         try:
-            text = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
-            status = chase_mod.status_after_reply(result, ev, state, text)
+            status = chase_mod.status_after_reply(result, ev, state)
         except Exception as e:
             self.log(kind="chase_failed", lead=email, error=type(e).__name__)
             return
         state.update(chase_status=status, chase_reset_at=_iso(self.now()))
         if status == chase_mod.STOPPED:
-            state.setdefault("chase_reason", "they asked to stop or said no again")
-        self._chase_refresh(state, force=True)
+            opted = chase_mod.is_opted_out(state) or result.get("action") in chase_mod.OPTED_OUT_ACTIONS
+            state.setdefault("chase_reason", "unsubscribed (opted out)" if opted else "they said no again")
+        # The Attio mirror is written once, by the reply turn's own hook
+        # (`_lead_lists_reply`, right after this), from the same plan.
+        self._chase_refresh(state, force=True, sync=False)
 
     def _chase_sync(self, state: dict) -> None:
         """The Attio mirror (`lead_lists.sync_lead`, another package): touch,
@@ -3326,16 +3338,13 @@ class Agent:
         fixtures (dev has no Attio) and when the module is not there. Never
         raises."""
         sync = getattr(self, "chase_lead_sync", None)   # test seam
-        if sync is None:
-            if self.config.dev_fixtures:
-                return
-            try:
-                from . import lead_lists
-            except ImportError:
-                return
-            sync = lead_lists.sync_lead
         try:
-            sync(state, email=state.get("lead_email"), extra=chase_mod.sync_extra(state))
+            if sync is not None:
+                sync(state, email=state.get("lead_email"), extra=chase_mod.sync_extra(state))
+            else:
+                # The same switch as every other list write (`config.lead_lists`:
+                # an Attio key, no DEV_FIXTURES, LEAD_LISTS not off).
+                self._lead_lists(state, str(state.get("lead_email") or ""), **chase_mod.sync_extra(state))
         except Exception as e:
             self.log(kind="chase_sync_failed", lead=state.get("lead_email"), error=type(e).__name__)
 
@@ -5135,6 +5144,10 @@ class Agent:
                     self._post_in_thread(state, fallback, reply_blocks)
                 self._apply_reaction(channel, ts, REACTION_ARCHIVED, REACTION_PENDING, lead=email)
             self._mark_opted_out(state, said, by=user, results=results, line_ts=ts)
+            # The chase stops (Stopped) and Luka's Attio lists say so (one write).
+            state.update(chase_status=chase_mod.STOPPED, chase_reason=f"unsubscribed (opted out by {user})")
+            self._chase_refresh(state, force=True, sync=False)
+            self._lead_lists(state, email, intent="unsubscribed")
             self._unsub_row(pending, ["unsubscribed", "", "no reply (opt-out)"],
                             "; ".join([f"unsubscribed by {user}"] + problems))
             category = None
@@ -5566,8 +5579,9 @@ class Agent:
             self._supersede_open(thread, keep=None, header=REPLACED_BY_SEND)
             self.store.put(self.thread_key(draft["lead_email"]), thread)
             self._set_status(thread, f"sent by {user} {shown}")
-            # The chase (2026-10-09): a touch went out, or our answer did (the cadence starts).
-            self._chase_refresh(thread, sent_draft=draft_id, sent_at=_iso(when), force=True)
+            # The chase (2026-10-09): a touch went out, or our answer did (the
+            # offsets count from it). Attio is written once, just below.
+            self._chase_refresh(thread, sent_draft=draft_id, sent_at=_iso(when), force=True, sync=False)
         category = None
         if booked and self.config.category_writes:
             # Book it booked it: the lead is now a Meeting Request.
@@ -5583,8 +5597,9 @@ class Agent:
                 sheet_updated = False
                 self.log(kind="sheet_failed", lead=draft.get("lead_email"),
                          error=str(e) if isinstance(e, SheetError) else type(e).__name__)
-        # Send / Book it: last email, chase, Booked; a promised-date follow-up is touch 1.
-        self._lead_lists(thread, draft["lead_email"], **({"touch": 1} if followup else {}))
+        # Send / Book it: last email, chase, Booked (the touch count from the
+        # chase's plan: a promised-date follow-up is touch 1).
+        self._lead_lists(thread, draft["lead_email"])
         result = {"ok": True, "action": "sent", "sheet_updated": sheet_updated, "speed_to_lead_s": speed}
         if category:
             result["category"] = category
@@ -9757,9 +9772,14 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
         writes3 = (len(un3), len(at3.merges), len(at3.requests))
         card3_ts = (st3.get(UNSUB_CONFIRM) or {}).get("ts")
         on3_before = list(f3.reactions.get(str(card3_ts)) or [])
+        # the morning digest x the card (integration, 2026-10-09): listed while pending
+        dig3 = a3.digest_items()
+        digest3 = a3.digest(apply=True)
+        digest3_post = (top_posts(f3) or [{}])[-1]
         r4 = click(a3, UNSUB_ACTION_ID, "card@keener.com")
         r4b = click(a3, UNSUB_ACTION_ID + "__2", "card@keener.com")
         st4 = s3.data.get(a3.thread_key("card@keener.com")) or {}
+        dig4 = a3.digest_items()
         upd4 = [c["body"] for c in f3.slack("chat.update") if c["body"].get("ts") == card3_ts]
         # U5 "unsubscribe" + model no -> card -> Not an opt-out: the normal objection flow, a draft
         a5, f5, s5, at5, un5 = setup("notout@keener.com")
@@ -9939,6 +9959,14 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
            failures)
     _check("the pending card carries the referral card's shape for the digest's links",
            (pend3.get("card") or {}).get("ts") == card3_ts, failures)
+    card_link = slack_thread_link(pend3.get("channel"), card3_ts)
+    _check("the morning digest lists the real pending card (state['unsub_confirm'], kind unsub_confirm, status "
+           "pending, card {channel, ts}) once, as 'unsubscribe?', linking to the card; one ☀️ Morning post",
+           [(i["type"], i["name"], i["link"]) for i in dig3] == [("unsubscribe?", "Alison Sowers", card_link)]
+           and digest3.get("posted") and digest3.get("count") == 1
+           and str(digest3_post.get("text", "")).startswith("☀️ Morning: 1 draft waiting")
+           and "unsubscribe?" in json.dumps(digest3_post.get("blocks")), failures)
+    _check("...and drops it once Luka clicked Unsubscribe", dig4 == [], failures)
     _check("the Slack route's ids parse: fastreply_unsub / fastreply_unsub_no (and a __2 suffix)",
            parse_action({"type": "block_actions", "user": {"name": "luka"},
                          "actions": [{"action_id": "fastreply_unsub__2", "value": "a@b.c"}]}) == ("unsub", "a@b.c", "luka")
@@ -10056,6 +10084,24 @@ def _lead_lists_selftest() -> list[str]:
                        "email_body": ""}, "created_at": "2026-10-08T07:00:00.000Z"})
         sent7 = a7.handle_action({"action": "send", "draft_id": "fu1", "user_name": "luka"})
         rep7 = at7.entry(lead_lists.REPLIED_LIST, "p-dana") or {}
+        # the unsubscribe package x the lists (integration, 2026-10-09)
+        def opt_model(opt_out: bool) -> dict:
+            return {"kind": "hard_no", "reason": "", "timing": False, "reply_text": "", "why": "stop",
+                    "opt_out": opt_out}
+        a8, f8, s8, at8 = make()
+        f8.history = history("<ll8@x>", "Stop")
+        f8.model_outputs = [opt_model(True)]
+        r8 = a8.handle_reply(event("h@x.com", "<ll8@x>", "Stop", positive=False, jev="unsubscribe"))
+        rep8 = at8.entry(lead_lists.REPLIED_LIST, "p-h") or {}
+        a9, f9, s9, at9 = make()
+        f9.history = history("<ll9@x>", "Please remove me.")
+        f9.model_outputs = [opt_model(False)]
+        r9 = a9.handle_reply(event("h@x.com", "<ll9@x>", "Please remove me.", positive=False, jev="unsubscribe"))
+        rep9a = dict(at9.entry(lead_lists.REPLIED_LIST, "p-h") or {})
+        r9b = a9.handle_action({"type": "block_actions", "user": {"name": "luka"},
+                                "actions": [{"action_id": UNSUB_ACTION_ID, "value": "h@x.com"}]})
+        rep9 = at9.entry(lead_lists.REPLIED_LIST, "p-h") or {}
+        st9 = s9.get(a9.thread_key("h@x.com")) or {}
 
     print("Attio lead lists (lead_lists.py, 2026-10-09)")
     _check("a yes auto-sent: replied + interested entries, intent yes, touch 0, their words, Slack link",
@@ -10064,9 +10110,10 @@ def _lead_lists_selftest() -> list[str]:
            and rep1.get("last_message_at") == _iso(reply_at)
            and str(rep1.get("slack_thread", "")).startswith(f"{SLACK_WORKSPACE}/archives/C-TEST/p")
            and rep1.get("lane") == "podcast", failures)
-    _check("...chase Scheduled: follow-up 1 two days after our auto-send, last email from us set",
+    _check("...chase Scheduled: follow-up 1 two days after our auto-send (Thu Oct 8 -> Sat Oct 10 -> drafted "
+           "Fri Oct 9), last email from us set",
            rep1.get("chase_status") == lead_lists.SCHEDULED and rep1.get("next_step") == "Follow-up 1 if no reply"
-           and rep1.get("next_step_due") == "2026-10-10" and rep1.get("last_touch_at"), failures)
+           and rep1.get("next_step_due") == "2026-10-09" and rep1.get("last_touch_at"), failures)
     _check("a question drafted: interested (question), Waiting on Luka, send the draft",
            r2.get("decision") == "draft" and rep2.get("intent") == "question"
            and rep2.get("chase_status") == lead_lists.WAITING and rep2.get("next_step") == "Send the draft in Slack"
@@ -10096,6 +10143,17 @@ def _lead_lists_selftest() -> list[str]:
            and Config.from_env({"ATTIO_API_KEY": "k", "DEV_FIXTURES": "1"}).lead_lists is False
            and Config.from_env({"ATTIO_API_KEY": "k", "LEAD_LISTS": "off"}).lead_lists is False
            and Config().lead_lists is False, failures)
+    _check("an auto opt-out ('Stop' + the model agrees): replied_leads says intent unsubscribed, "
+           "Stopped - unsubscribed, no next step",
+           r8.get("action") == "unsubscribed" and rep8.get("intent") == "unsubscribed"
+           and rep8.get("chase_status") == lead_lists.STOPPED and not rep8.get("next_step")
+           and at8.entry(lead_lists.INTERESTED_LIST, "p-h") is None, failures)
+    _check("an Unsubscribe? card: Waiting on Luka while he decides; his Unsubscribe click: intent "
+           "unsubscribed, Stopped - unsubscribed, the chase Stopped",
+           r9.get("action") == "unsub_card" and rep9a.get("chase_status") == lead_lists.WAITING
+           and r9b.get("action") == "unsubscribed" and rep9.get("intent") == "unsubscribed"
+           and rep9.get("chase_status") == lead_lists.STOPPED and st9.get("chase_status") == chase_mod.STOPPED,
+           failures)
     _check("every lead-lists log line is one fastreply JSON line",
            all(line.startswith("fastreply {") for line in logs), failures)
     return failures
@@ -10111,6 +10169,7 @@ def chase_selftest() -> list[str]:
     email = "lukaeric@naironapp.com"
     guest = "https://naironai.com/podcast/guest"
     faq = "https://naironai.com/faq"
+    academy = "https://naironai.com/academy"
     logs: list[str] = []
     synced: list[dict] = []
     t0 = datetime(2026, 10, 9, 13, 0, tzinfo=timezone.utc)
@@ -10118,7 +10177,7 @@ def chase_selftest() -> list[str]:
     def make(*, bookings=None, unsubscribed=False, cal_key="cal-SECRET-key", store=None):
         cfg = Config(bucket="b", prefix="dev/", channel="C-TEST", slack_token="xoxb-chase-SECRET",
                      smartlead_key="sl-chase-SECRET", openrouter_key="or-chase-SECRET", autosend=True,
-                     assets={"podcast_info_url": guest, "faq_url": faq, "academy_url": "", "calendars": {
+                     assets={"podcast_info_url": guest, "faq_url": faq, "academy_url": academy, "calendars": {
                          "podcast": {"user": "luka-eric-vuqogn", "event": "podcast-guest-call",
                                      "link": "https://cal.com/luka-eric-vuqogn/podcast-guest-call"}}},
                      dev_fixtures=True, context_dir=context_dir(), cal_api_key=cal_key)
@@ -10156,12 +10215,13 @@ def chase_selftest() -> list[str]:
     key = f"dev/reply-threads/{urllib.parse.quote(email, safe='')}.json"
     out = io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-        # not due (Oct 9), then due on the Monday run (Oct 12)
+        # answered Thu Oct 8: not due that day; touch 1 (Sat Oct 10) is drafted Fri Oct 9
         a, f, s, cal_gets = make()
         f.history = list(hist)
         s.put(key, greg())
+        a.now = lambda: datetime(2026, 10, 8, 16, 0, tzinfo=timezone.utc)
         r_early = a.chase(apply=True)
-        a.now = lambda: datetime(2026, 10, 12, 13, 0, tzinfo=timezone.utc)
+        a.now = lambda: t0
         f.model_outputs = [bump]
         r_due = a.chase(apply=True)
         st_due = s.get(key) or {}
@@ -10173,11 +10233,11 @@ def chase_selftest() -> list[str]:
         synced_due = list(synced)
         r_again = a.chase(apply=True)
         models_after_again = len(f.model_calls())
-        # Luka taps Send: touch 1 counted, touch 2 due 5 days later
+        # Luka taps Send: touch 1 counted, touch 2 due 5 days after OUR ANSWER (Oct 13)
         click = a.handle_action({"action": "send", "draft_id": draft_id, "user_name": "luka"})
         st_sent = s.get(key) or {}
-        # dry, Oct 17: touch 2 would bring the FAQ; nothing written, no model call
-        a.now = lambda: datetime(2026, 10, 17, 13, 0, tzinfo=timezone.utc)
+        # dry, Oct 13: touch 2 would bring the academy (podcast may link it); nothing written, no model call
+        a.now = lambda: datetime(2026, 10, 13, 13, 0, tzinfo=timezone.utc)
         before = json.dumps(s.data, sort_keys=True)
         r_dry2 = a.chase(apply=False)
         dry_untouched = before == json.dumps(s.data, sort_keys=True)
@@ -10245,11 +10305,25 @@ def chase_selftest() -> list[str]:
                            "message_id": "<s7@x>", "email_body": "<p>Tuesday works</p>"})
         w.now = lambda: datetime(2026, 10, 16, 13, 0, tzinfo=timezone.utc)
         r_smartlead_answer = w.chase(apply=False)
-        # the reply hook on a soft no, a "Stop" and a plain answer
+        # the reply hook: an opt-out (the unsubscribe package's action), a "Stop"
+        # Luka marked Not an opt-out, a pending card, a soft no and an auto-reply
         h, fh, sh, _ = make()
         sh.put(key, {**greg(), "chase_status": chase_mod.CHASING})
-        h._chase_on_reply({"reply_text": "Stop"}, email, {"action": "posted_in_thread", "intent": "other"})
+        h._chase_on_reply({"reply_text": "Stop"}, email, {"action": "unsubscribed"})
         st_stop = sh.get(key) or {}
+        sh.put(key, {**greg(), "chase_status": chase_mod.CHASING})
+        h._chase_on_reply({"reply_text": "Stop", "opt_out_cleared": True}, email,
+                          {"action": "posted_in_thread", "intent": "other"})
+        st_cleared = sh.get(key) or {}
+        sh.put(key, {**greg(), "last_reply_at": "2026-10-09T12:00:00Z",
+                     "unsub_confirm": {"kind": "unsub_confirm", "status": "pending"}})
+        h._chase_on_reply({"reply_text": "remove me"}, email, {"action": "unsub_card"})
+        st_card = sh.get(key) or {}
+        sh.put(key, {**greg(), "opted_out": {"at": "2026-10-09T12:00:00Z"}})
+        h.now = lambda: datetime(2026, 10, 12, 13, 0, tzinfo=timezone.utc)
+        r_opted = h.chase(apply=True)
+        add_opted = h.add_followup(email, "4102456", "2026-10-20", apply=True)
+        turn_opted = h._chase_turn(sh.get(key) or {}, {"touch": 1})
         sh.put(key, greg())
         h._chase_on_reply({"reply_text": "Not now."}, email, {"action": "objection_opened"})
         st_soft = sh.get(key) or {}
@@ -10281,12 +10355,13 @@ def chase_selftest() -> list[str]:
 
     print("chase on the agent (2026-10-09)")
     item_early = (r_early["threads"] or [{}])[0]
-    _check("Greg on Oct 9: touch 1 due Oct 10, not drafted (no model call, nothing posted)",
-           item_early.get("action") == "skip: not due" and item_early.get("due") == "2026-10-10"
+    _check("Greg on Oct 8 (answered that day): touch 1 due Sat Oct 10, so Fri Oct 9; not drafted yet",
+           item_early.get("action") == "skip: not due" and item_early.get("due") == "2026-10-09"
            and item_early.get("touch") == 1 and "podcast guest page" in item_early.get("would", ""),
            failures)
     item_due = (r_due["threads"] or [{}])[0]
-    _check("Oct 12 (the Monday run): touch 1 drafted in the lead's thread, one model call, nothing sent",
+    _check("Fri Oct 9 (the weekday before the Saturday due date): touch 1 drafted in the lead's thread, one "
+           "model call, nothing sent",
            item_due.get("action") == "drafted" and models_due == 1 and sends_due == 0
            and len(posts_due) == 1 and posts_due[0]["body"].get("thread_ts") == "1700000000.000100",
            failures)
@@ -10308,22 +10383,27 @@ def chase_selftest() -> list[str]:
            cal_gets and "attendeeEmail=lukaeric%40naironapp.com" in cal_gets[0]["url"]
            and cal_gets[0]["headers"].get("authorization") == "Bearer cal-SECRET-key"
            and cal_gets[0]["headers"].get("cal-api-version") == "2024-08-13", failures)
-    _check("...the record: touch 0 sent, Chasing, next step 'Luka: Send touch 1', the touch kept; Attio synced",
+    _check("...the record: touch 0 sent, Chasing, next step 'Luka: Send touch 1', the touch kept with our "
+           "answer; Attio synced (touch, chase status, last touch)",
            st_due.get("touch") == 0 and st_due.get("chase_status") == chase_mod.CHASING
            and st_due.get("chase_next_step") == "Luka: Send touch 1 (draft in Slack)"
-           and [t.get("touch") for t in st_due.get("chase_touches") or []] == [1]
+           and st_due.get("chase_answer_at") == "2026-10-08T15:02:59.935Z"
+           and [(t.get("touch"), t.get("answer_at")) for t in st_due.get("chase_touches") or []]
+           == [(1, "2026-10-08T15:02:59.935Z")]
            and synced_due and synced_due[-1].get("email") == email
-           and set(synced_due[-1]) == {"email", "touch", "next_step", "next_step_due", "chase_status",
-                                       "last_touch_at"}, failures)
+           and set(synced_due[-1]) == {"email", "touch", "chase_status", "last_touch_at"}, failures)
     _check("a second run the same day: 'skip: already drafted', no second draft",
            (r_again["threads"] or [{}])[0].get("action") == "skip: already drafted" and models_after_again == 1,
            failures)
-    _check("Send: touch 1 counted (touch 1, last_touch_at), touch 2 due Oct 17 (5 days after it went out)",
+    _check("Send: touch 1 counted (touch 1, last_touch_at), touch 2 due Tue Oct 13 (5 days after OUR ANSWER, "
+           "not after touch 1)",
            click.get("action") == "sent" and st_sent.get("touch") == 1 and st_sent.get("last_touch_at")
-           and st_sent.get("chase_next_due") == "2026-10-17", failures)
+           and st_sent.get("chase_next_due") == "2026-10-13", failures)
     item_dry2 = (r_dry2["threads"] or [{}])[0]
-    _check("dry run on Oct 17: 'would draft' touch 2 with the FAQ (a new asset); no model call, nothing written",
-           item_dry2.get("action") == "would draft" and item_dry2.get("touch") == 2 and faq in item_dry2.get("would", "")
+    _check("dry run on Oct 13: 'would draft' touch 2 with the academy (podcast's own link, never the sales FAQ); "
+           "no model call, nothing written",
+           item_dry2.get("action") == "would draft" and item_dry2.get("touch") == 2
+           and academy in item_dry2.get("would", "") and faq not in item_dry2.get("would", "")
            and dry_untouched and models_after_dry == models_after_again, failures)
     _check("a reply resets it: touch 0, Waiting on our answer (the reply turn drafted the answer)",
            r_reply.get("decision") == "draft" and st_reply.get("touch") == 0
@@ -10341,17 +10421,28 @@ def chase_selftest() -> list[str]:
            d4.get("reply_text", "").endswith(chase_mod.STOP_LINE + "\n\nBest,\nLuka")
            and "http" not in d4.get("reply_text", "")
            and "Cal.com not checked (no CAL_API_KEY)" in d4.get("gate", []), failures)
-    _check("touch 4 sent, no reply: Closed - no answer after 4, nothing more due",
+    _check("touch 4 sent, no reply: Closed - no answer after 4, nothing more due, the parent ⚪ (tab 13)",
            st_t4.get("chase_status") == chase_mod.NO_ANSWER and st_t4.get("touch") == 4
-           and st_t4.get("chase_next_due") is None, failures)
+           and st_t4.get("chase_next_due") is None and status_reaction(st_t4) == REACTION_ARCHIVED
+           and st_t4.get("reaction") == REACTION_ARCHIVED, failures)
     _check("their reply unanswered: Waiting on our answer; answered from Smartlead on Oct 14: touch 1 due Oct 16",
            (r_wait["threads"] or [{}])[0].get("status") == chase_mod.WAITING_ANSWER
            and (r_wait["threads"] or [{}])[0].get("action") == "skip: they wrote since"
            and (r_smartlead_answer["threads"] or [{}])[0].get("action") == "would draft"
            and (r_smartlead_answer["threads"] or [{}])[0].get("due") == "2026-10-16", failures)
-    _check("the reply hook: 'Stop' -> Stopped; a soft no -> Closed - said no; an auto-reply changes nothing",
-           st_stop.get("chase_status") == chase_mod.STOPPED and st_soft.get("chase_status") == chase_mod.SAID_NO
-           and "chase_status" not in st_auto, failures)
+    _check("the reply hook: opted out -> Stopped (why: unsubscribed); a soft no -> Closed - said no; an "
+           "auto-reply changes nothing",
+           st_stop.get("chase_status") == chase_mod.STOPPED and "unsubscribed" in st_stop.get("chase_reason", "")
+           and st_soft.get("chase_status") == chase_mod.SAID_NO and "chase_status" not in st_auto, failures)
+    _check("...'Stop' that Luka marked Not an opt-out chases again; a pending Unsubscribe? card: Waiting on "
+           "our answer, nothing due",
+           st_cleared.get("chase_status") == chase_mod.CHASING
+           and st_card.get("chase_status") == chase_mod.WAITING_ANSWER and not st_card.get("chase_next_due"),
+           failures)
+    _check("opted out (reply_agent.is_opted_out): the run never checks or drafts, add-followup refuses, a "
+           "direct touch refuses",
+           (r_opted["threads"] or [{}])[0].get("action") == "no chase: opted out" and fh.model_calls() == []
+           and add_opted.get("ok") is False and turn_opted.get("action") == "skip: opted out", failures)
     ro_item = (r_ro["threads"] or [{}])[0]
     _check("the dry CLI store (aws CLI): reads threads, 'would draft', refuses any write",
            ro_item.get("action") == "would draft" and ro_put_refused and ro.get("dev/missing.json") is None,
