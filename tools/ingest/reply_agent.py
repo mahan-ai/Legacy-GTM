@@ -308,6 +308,9 @@ class Config:
     max_auto_sends: int = 2
     assets: dict = field(default_factory=dict)
     dev_fixtures: bool = False
+    # Attio replied/interested lists (lead_lists.py, 2026-10-09). from_env:
+    # on with ATTIO_API_KEY and no DEV_FIXTURES, unless LEAD_LISTS=off.
+    lead_lists: bool = False
     context_dir: str = ""
     sheet_id: str = ""
     sheet_tab: str = ""
@@ -359,6 +362,9 @@ class Config:
             max_auto_sends=as_int("REPLY_MAX_AUTO_SENDS", 2),
             assets=load_assets(directory, env.get("REPLY_ASSETS_JSON", "")),
             dev_fixtures=str(env.get("DEV_FIXTURES", "")).strip() == "1",
+            lead_lists=(str(env.get("LEAD_LISTS", "on")).strip().lower() != "off"
+                        and bool(env.get("ATTIO_API_KEY"))
+                        and str(env.get("DEV_FIXTURES", "")).strip() != "1"),
             context_dir=directory,
             sheet_id=env.get("REPLY_SHEET_ID", ""),
             sheet_tab=env.get("REPLY_SHEET_TAB", ""),
@@ -2132,6 +2138,7 @@ class Agent:
             result["sheet_row"] = self._log_row(ev, email, result)
             self._remember_row(email, result)
             self._link_referral_rows(result.get("sheet_row"))
+        self._lead_lists_reply(ev, email, result)
         self.log(kind="reply", lead=email, person=ev.get("person_id"),
                  campaign=ev.get("campaign_id"), positive=ev.get("is_positive"),
                  auto_reply=ev.get("is_auto_reply"),
@@ -2336,6 +2343,43 @@ class Agent:
             changed = True
         if changed:
             self.store.put(self.thread_key(email), state)
+
+    # Attio lead lists (lead_lists.py, Luka 2026-10-09) ---------------------
+
+    def _lead_lists(self, state: dict | None, email: str, **extra) -> dict | None:
+        """`lead_lists.sync_lead` for this lead when `config.lead_lists` is
+        on. Never raises, never blocks a reply or a send."""
+        if not (self.config.lead_lists and email and state):
+            return None
+        from . import lead_lists
+        return lead_lists.sync_lead(state, email=email, attio=getattr(self, "lead_lists_attio", None),
+                                    now=self.now(), extra=extra, log=self.log)
+
+    def _lead_lists_reply(self, ev: dict, email: str, result: dict) -> None:
+        """A human reply's turn has decided (intent, draft or auto-send, a
+        booking): replied_leads, and interested_leads for yes / later /
+        question; their words and time; touch back to 0."""
+        if (not self.config.lead_lists or ev.get("is_auto_reply") or is_empty_reply(ev)
+                or result.get("action") in ("duplicate", "no_email", "state_unreadable", "empty_reply")):
+            return
+        from . import lead_lists
+        try:
+            state = self.store.get(self.thread_key(email))
+        except Exception:
+            state = None
+        state = state or {"lead_email": email, "lead_name": ev.get("lead_name"),
+                          "campaign_id": ev.get("campaign_id")}
+        if not state.get("campaign_name"):
+            # The hand-off may lack it; the turn read it from Smartlead.
+            state = {**state, "campaign_name": self._row.get("campaign") or ev.get("campaign_name")}
+        moment = self._row.get("reply_moment") or _parse_time(ev.get("reply_time")) or self.now()
+        their = their_words(ev, self._row.get("reply_text")
+                            or html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
+        extra = {"last_message_at": _iso(moment), "last_message_preview": their, "touch": 0}
+        intent = lead_lists.intent_for(result, ev)
+        if intent:
+            extra["intent"] = intent
+        self._lead_lists(state, email, **extra)
 
     # objections (Luka, 2026-10-08) ----------------------------------------
 
@@ -5239,6 +5283,8 @@ class Agent:
                 sheet_updated = False
                 self.log(kind="sheet_failed", lead=draft.get("lead_email"),
                          error=str(e) if isinstance(e, SheetError) else type(e).__name__)
+        # Send / Book it: last email, chase, Booked; a promised-date follow-up is touch 1.
+        self._lead_lists(thread, draft["lead_email"], **({"touch": 1} if followup else {}))
         result = {"ok": True, "action": "sent", "sheet_updated": sheet_updated, "speed_to_lead_s": speed}
         if category:
             result["category"] = category
@@ -9598,6 +9644,159 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
                                                          "Ok, sorry about that", "remove me from")), failures)
 
 
+def _lead_lists_selftest() -> list[str]:
+    """The Attio lead-list hooks (lead_lists.py, 2026-10-09), fakes only:
+    a reply turn and a Send each sync the lead's list entries."""
+    import contextlib
+    import io
+
+    from . import lead_lists
+
+    failures: list[str] = []
+    now = datetime(2026, 10, 8, 7, 40, 0, tzinfo=timezone.utc)
+    reply_at = now - timedelta(seconds=40)
+    booking = "https://cal.com/nairon-dev-test/25min"
+    logs: list[str] = []
+    words = "Sure, sounds interesting."
+
+    def make(lists: bool = True) -> tuple:
+        cfg = Config(bucket="b", prefix="dev/", channel="C-TEST", slack_token="xoxb-ll", smartlead_key="sl-ll",
+                     openrouter_key="or-ll", autosend=True, send_delay_seconds=180, max_auto_sends=2,
+                     assets={"calendars": {"podcast": {"user": "luka-eric-vuqogn", "event": "podcast-guest-call",
+                                                       "link": booking}}},
+                     dev_fixtures=True, context_dir=context_dir(), reply_cc="luka-cc@naironai.com",
+                     lead_lists=lists)
+        fakes, store = _Fakes(), MemoryStore()
+        agent = Agent(cfg, store, opener=fakes.opener, now=lambda: now, sleep=lambda s: None, log=logs.append)
+        attio = lead_lists._FakeAttio({"dana@x.com": "p-dana", "h@x.com": "p-h"})
+        lead_lists.ensure_schema(attio, apply=True)
+        attio.calls.clear()
+        agent.lead_lists_attio = attio
+        return agent, fakes, store, attio
+
+    def event(email: str, mid: str, text: str = words, positive: bool = True, jev: str = "interested",
+              auto: bool = False) -> dict:
+        return {"lead_email": email, "lead_name": "Dana Podcast", "campaign_id": "4102456",
+                "company_name": "Dev Test Realty", "reply_text": text, "reply_raw": f"<p>{text}</p>",
+                "reply_time": _iso(reply_at), "reply_class": {"type": jev, "confidence": 0.9},
+                "smartlead": {"stats_id": "st-1", "message_id": mid, "lead_id": "4713616226",
+                              "app_url": "https://app.smartlead.ai/app/master-inbox?x=1"},
+                "is_positive": positive, "is_auto_reply": auto, "needs_reply": positive}
+
+    def history(mid: str, text: str = words) -> list[dict]:
+        return [{"type": "SENT", "time": "2026-10-08T07:33:36.027Z", "stats_id": "st-1",
+                 "message_id": "<s1@naironscale.com>", "subject": "guest on my podcast?",
+                 "email_body": "<p>Hi Dana, it's a new show...</p>"},
+                {"type": "REPLY", "time": _iso(reply_at), "stats_id": "st-1", "message_id": mid,
+                 "subject": "Re: guest on my podcast?", "email_body": f"<div>{text}</div>"}]
+
+    yes_out = {"intent": "yes", "auto_send_ok": True, "reason": "clear yes",
+               "reply_text": f"Amazing, thanks Dana.\n\nGrab any time here: {booking}", "follow_up_date": None,
+               "offer_times": False, "booking": {"kind": "none"}}
+    question_out = {**yes_out, "intent": "question", "auto_send_ok": False, "reason": "asks about format",
+                    "reply_text": "Good question, Luka will come back on that."}
+
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        a1, f1, s1, at1 = make()
+        f1.history = history("<ll1@x>")
+        f1.model_outputs = [yes_out]
+        r1 = a1.handle_reply(event("dana@x.com", "<ll1@x>"))
+        rep1 = at1.entry(lead_lists.REPLIED_LIST, "p-dana") or {}
+        int1 = at1.entry(lead_lists.INTERESTED_LIST, "p-dana") or {}
+        # a question drafts, then Send
+        a2, f2, s2, at2 = make()
+        f2.history = history("<ll2@x>", "What is the format?")
+        f2.model_outputs = [question_out]
+        r2 = a2.handle_reply(event("dana@x.com", "<ll2@x>", "What is the format?"))
+        rep2 = dict(at2.entry(lead_lists.REPLIED_LIST, "p-dana") or {})
+        sent2 = a2.handle_action({"action": "send", "draft_id": r2.get("draft_id"), "user_name": "luka"})
+        rep2b = at2.entry(lead_lists.REPLIED_LIST, "p-dana") or {}
+        # a hard no: no thread, replied_leads only
+        a3, f3, s3, at3 = make()
+        # (a hostile no, not "remove me": that is an opt-out since the unsubscribe package)
+        f3.history = history("<ll3@x>", "Not interested. This is spam.")
+        f3.model_outputs = [{"kind": "hard_no", "reason": "", "timing": False, "reply_text": "",
+                             "why": "asked to be removed"}]
+        r3 = a3.handle_reply(event("h@x.com", "<ll3@x>", "Not interested. This is spam.", positive=False,
+                                   jev="not_interested"))
+        rep3 = at3.entry(lead_lists.REPLIED_LIST, "p-h") or {}
+        # an auto-reply, and the switch off: no Attio call at all
+        a4, f4, s4, at4 = make()
+        a4.handle_reply(event("dana@x.com", "<ll4@x>", "I am out of the office until Monday.", positive=False,
+                              jev="out_of_office", auto=True))
+        a5, f5, s5, at5 = make(lists=False)
+        f5.history = history("<ll5@x>")
+        f5.model_outputs = [yes_out]
+        r5 = a5.handle_reply(event("dana@x.com", "<ll5@x>"))
+        # Attio down: the reply still goes out
+        a6, f6, s6, at6 = make()
+        at6.fail = "down"
+        f6.history = history("<ll6@x>")
+        f6.model_outputs = [yes_out]
+        logs_before6 = len(logs)
+        r6 = a6.handle_reply(event("dana@x.com", "<ll6@x>"))
+        logs6 = logs[logs_before6:]
+        # a promised-date follow-up sent with Send: touch 1, follow-up 2 five days on
+        a7, f7, s7, at7 = make()
+        s7.put(a7.thread_key("dana@x.com"), {
+            "channel": "C-TEST", "thread_ts": "1.5", "lead_email": "dana@x.com",
+            "campaign_name": "dev-fastreply/podcast/guest-invite", "last_reply_at": "2026-10-01T10:00:00.000Z",
+            "follow_up": {"date": "2026-10-08", "promised_at": "2026-10-01T11:00:00.000Z", "draft_id": "fu1"},
+            "open_drafts": ["fu1"], "last_draft_at": "2026-10-08T07:00:00.000Z"})
+        s7.put(a7.draft_key("fu1"), {
+            "id": "fu1", "status": "pending", "lead_email": "dana@x.com", "lead_name": "Dana Podcast",
+            "campaign_id": "4102456", "channel": "C-TEST", "thread_ts": "1.5", "intent": "later",
+            "reply_text": "Dana, you said to try back this week.", "followup": True,
+            "target": {"stats_id": "st-1", "message_id": "<r@x>", "time": "2026-10-01T10:00:00.000Z",
+                       "email_body": ""}, "created_at": "2026-10-08T07:00:00.000Z"})
+        sent7 = a7.handle_action({"action": "send", "draft_id": "fu1", "user_name": "luka"})
+        rep7 = at7.entry(lead_lists.REPLIED_LIST, "p-dana") or {}
+
+    print("Attio lead lists (lead_lists.py, 2026-10-09)")
+    _check("a yes auto-sent: replied + interested entries, intent yes, touch 0, their words, Slack link",
+           r1.get("decision") == "auto_sent" and rep1 and rep1 == int1 and rep1.get("intent") == "yes"
+           and rep1.get("touch") == 0 and rep1.get("last_message_preview") == words
+           and rep1.get("last_message_at") == _iso(reply_at)
+           and str(rep1.get("slack_thread", "")).startswith(f"{SLACK_WORKSPACE}/archives/C-TEST/p")
+           and rep1.get("lane") == "podcast", failures)
+    _check("...chase Scheduled: follow-up 1 two days after our auto-send, last email from us set",
+           rep1.get("chase_status") == lead_lists.SCHEDULED and rep1.get("next_step") == "Follow-up 1 if no reply"
+           and rep1.get("next_step_due") == "2026-10-10" and rep1.get("last_touch_at"), failures)
+    _check("a question drafted: interested (question), Waiting on Luka, send the draft",
+           r2.get("decision") == "draft" and rep2.get("intent") == "question"
+           and rep2.get("chase_status") == lead_lists.WAITING and rep2.get("next_step") == "Send the draft in Slack"
+           and at2.entry(lead_lists.INTERESTED_LIST, "p-dana"), failures)
+    _check("Send: the same entries updated (last email from us, Scheduled), intent kept",
+           sent2.get("action") == "sent" and rep2b.get("chase_status") == lead_lists.SCHEDULED
+           and rep2b.get("last_touch_at") and rep2b.get("intent") == "question"
+           and at2.count(lead_lists.REPLIED_LIST, "p-dana") == 1
+           and any(c[0] == "PATCH" for c in at2.calls), failures)
+    _check("a hard no (no thread): replied_leads only, intent hard no, Closed - said no",
+           r3.get("action") == "hard_no" and rep3.get("intent") == "hard no"
+           and rep3.get("chase_status") == lead_lists.CLOSED_NO
+           and at3.entry(lead_lists.INTERESTED_LIST, "p-h") is None, failures)
+    _check("a promised-date follow-up sent: touch 1, Scheduled, follow-up 2 five days after it",
+           sent7.get("action") == "sent" and rep7.get("touch") == 1
+           and rep7.get("chase_status") == lead_lists.SCHEDULED
+           and rep7.get("next_step") == "Follow-up 2 if no reply" and rep7.get("next_step_due") == "2026-10-13",
+           failures)
+    _check("an auto-reply never reaches the lists; LEAD_LISTS off: no Attio call at all",
+           not at4.calls and not at5.calls and r5.get("decision") == "auto_sent", failures)
+    _check("Attio down: the reply still auto-sends, one lead_lists_failed log line, no reply text logged",
+           r6.get("decision") == "auto_sent" and any('"lead_lists_failed"' in line for line in logs6)
+           and not any(words in line for line in logs), failures)
+    _check("Config.from_env: lists on only with ATTIO_API_KEY, no DEV_FIXTURES, LEAD_LISTS not off",
+           Config.from_env({"ATTIO_API_KEY": "k"}).lead_lists is True
+           and Config.from_env({}).lead_lists is False
+           and Config.from_env({"ATTIO_API_KEY": "k", "DEV_FIXTURES": "1"}).lead_lists is False
+           and Config.from_env({"ATTIO_API_KEY": "k", "LEAD_LISTS": "off"}).lead_lists is False
+           and Config().lead_lists is False, failures)
+    _check("every lead-lists log line is one fastreply JSON line",
+           all(line.startswith("fastreply {") for line in logs), failures)
+    return failures
+
+
 # The first 8 prod replies (the "Replies" tab, Oct 6-7) and the category
 # Luka gave each (2026-10-08): (email, the campaign on the tab, category id).
 CATEGORY_BACKFILL = (
@@ -9896,7 +10095,7 @@ def main(argv: list[str] | None = None) -> int:
     dg.add_argument("--apply", action="store_true")
     args = parser.parse_args(argv)
     if args.selftest:
-        return 0 if not selftest() else 1
+        return 0 if not (selftest() + _lead_lists_selftest()) else 1
     if args.cmd == "objection-stats":
         return cmd_objection_stats(args)
     if args.cmd == "health":
