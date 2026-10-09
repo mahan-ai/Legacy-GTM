@@ -437,18 +437,66 @@ def test_cli_round_trip() -> None:
 # ----------------------------------------------------------------- OPN-10
 
 def test_vocabulary() -> None:
-    for code in ('bad_input', 'duplicate', 'held', 'not_sales', 'no_listing', 'no_response',
-                 'bad_shape', 'em_dash', 'too_long', 'missing_listing', 'invented_number',
-                 'discovery_verb', 'question', 'level_detail'):
+    for code in ('bad_input', 'duplicate', 'held', 'held_by_writer', 'not_sales', 'no_listing',
+                 'no_response', 'bad_shape', 'em_dash', 'too_long', 'missing_listing',
+                 'invented_number', 'discovery_verb', 'question', 'level_detail'):
         check(f'OPN-10 stop code openers:{code}', f'openers:{code}' in REASONS['openers'], True)
     for code in ('openers:same_shape', 'openers:no_copy'):
         check(f'OPN-10 flag {code}', code in FLAGS['openers'], True)
         check(f'OPN-10 {code} is not a stop', code in REASONS['openers'], False)
 
 
+# ----------------------------------------------------------------- OPN-13
+
+def test_writer_hold() -> None:
+    """Bug sweep 2026-10-09, bug 2: a writer's hold is a field, not free text
+    in notes. A held row stops before every check and is never stamped."""
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        res = prep(tmp)
+        with open(res['prompts'][0]) as f:
+            text = f.read()
+        check('OPN-13 schema carries hold', '"hold": ""' in text, True)
+        check('OPN-13 prompt says when to hold',
+              'set "hold" to the reason and leave "opener" empty' in text
+              and 'left the firm or is deceased' in text
+              and 'commercial or up 70+ days' in text and 'outside the ICP' in text, True)
+
+        rows = good_rows()
+        by = {r['record_id']: r for r in rows}
+        by['p-tx'].update(opener='', hold='listing is office space, not residential')
+        by['p-blair'].update(opener='8014 Cote Ct — 74 days.', hold='person retired in 2025')
+        by['p-hill']['hold'] = ''  # empty hold = not held
+        out = openers.ingest(res['run'], [respond(tmp, res['run'], rows)])
+        rep = out['report']
+        check('OPN-13 balanced', balanced(rep), True)
+        st = stops(rep)
+        check('OPN-13 held rows stop held_by_writer',
+              (st.get('p-tx'), st.get('p-blair')),
+              ('openers:held_by_writer', 'openers:held_by_writer'))
+        detail = {s['id']: s['detail'] for s in stage_of(rep)['stopped']}
+        check('OPN-13 the reason is the stop detail', detail['p-tx'],
+              'listing is office space, not residential')
+        check('OPN-13 empty hold passes', 'p-hill' in st, False)
+        check('OPN-13 held rows are not in the openers file',
+              sorted(r['record_id'] for r in out['openers']), ['p-atl', 'p-hill'])
+        dry = openers.stamp(res['run'], apply=False, attio=_Boom())
+        check('OPN-13 held rows are never stamped',
+              sorted(w['record_id'] for w in dry['writes']), ['p-atl', 'p-hill'])
+
+        rows = good_rows()
+        rows[0]['hold'] = True
+        out = openers.ingest(res['run'], [respond(tmp, res['run'], rows)])
+        detail = {s['id']: s['detail'] for s in stage_of(out['report'])['stopped']}
+        check('OPN-13 hold true without a reason still holds',
+              stops(out['report']).get(rows[0]['record_id']), 'openers:held_by_writer')
+        check('OPN-13 no reason given is said', detail[rows[0]['record_id']],
+              'hold True, no reason given')
+
+
 TESTS = [test_load_people, test_prepare, test_prompt_rules, test_ingest_fixture, test_stop_codes,
          test_discovery_verbs, test_good_openers_pass, test_same_shape, test_stamp,
-         test_empty_and_bad_input, test_cli_round_trip, test_vocabulary, test_question_and_level_gates]
+         test_empty_and_bad_input, test_cli_round_trip, test_vocabulary, test_question_and_level_gates,
+         test_writer_hold]
 
 
 def main() -> int:
@@ -462,7 +510,7 @@ def main() -> int:
         for f in FAILURES:
             print(f'  - {f}')
         return 1
-    print(f'all openers tests passed (OPN-1..12, {len(TESTS)} test functions)')
+    print(f'all openers tests passed (OPN-1..13, {len(TESTS)} test functions)')
     return 0
 
 

@@ -785,7 +785,8 @@ def test_vocabulary_shape() -> None:
         'write': {'write:no_angle', 'write:refused', 'write:unparseable_response',
                   'write:not_in_response'},
         'judge': {'judge:rewrite_failed', 'judge:unparseable_response',
-                  'judge:not_in_response'},
+                  'judge:not_in_response',
+                  'judge:hold'},  # bug sweep 2026-10-09, bug 2: the judge's hold verdict
         'stamp': {'stamp:no_person_record', 'stamp:hook_missing', 'stamp:write_failed'},
     }
     for stage_name, codes in expected_reasons.items():

@@ -13,7 +13,8 @@ or the network. Three steps:
         responses/openers-NN.json. A Claude Code subagent writes that file.
     python3 -m tools.research openers ingest RESPONSES... --run RUN_ID
         validates each opener, writes runs/<run_id>-openers.json (passed rows
-        only) and the run report.
+        only) and the run report. A row the writer held ("hold": "<reason>")
+        stops openers:held_by_writer, so it is never stamped.
     python3 -m tools.research openers stamp --run RUN_ID [--apply]
         outreach_hook = the opener exactly as written, hook_status = draft.
         Dry by default; Attio is only touched under --apply.
@@ -176,7 +177,8 @@ def allowed_numbers(rows: dict[str, dict]) -> list[str]:
 # ----------------------------------------------------------------- prompt
 
 _SCHEMA = ('{"batch": __BATCH__, "people": [{"record_id": "", "opener": "", '
-           '"facts_used": ["listing_name", "listing_days"], "evidence": "fact · url"}]}')
+           '"facts_used": ["listing_name", "listing_days"], "evidence": "fact · url", '
+           '"hold": ""}]}')
 
 _TASK = """Write ONE opener per person below: the single personalized line of a sales email.
 
@@ -191,7 +193,8 @@ _TASK = """Write ONE opener per person below: the single personalized line of a 
 - A day count is true on the research date and grows every day after. Prefer the listed month ("listed since mid July") when the facts give the date, or give the count as is; never add days.
 - Never narrate how you found it (no saw / read / noticed / came across / caught / stumbled on / checked out).
 - Vary the sentence shape across the batch: no two openers start with the same three words.
-- Keep the case you would type it in: the opener is its own paragraph, sent exactly as written."""
+- Keep the case you would type it in: the opener is its own paragraph, sent exactly as written.
+- Hold instead of writing when this person must get no email: set "hold" to the reason and leave "opener" empty. Use hold when the person left the firm or is deceased, the listing is gone, not theirs, commercial or up 70+ days, or the firm is outside the ICP. Otherwise leave "hold" empty."""
 
 
 def _fact_line(name: str, fact: dict) -> str:
@@ -551,6 +554,11 @@ def ingest(run, responses: list[str], *, root: str | None = None) -> dict:
                     continue
                 if len(distinct) > 1:
                     stage.stop(rid, 'openers:bad_shape', f'{len(distinct)} conflicting answers')
+                    continue
+                hold = rows[0].get('hold') if isinstance(rows[0], dict) else None
+                if hold:  # the writer says no email: stop before any check or stamp
+                    stage.stop(rid, 'openers:held_by_writer',
+                               _text(hold) or f'hold {hold!r}, no reason given')
                     continue
                 err = _row_error(rows[0])
                 if err:

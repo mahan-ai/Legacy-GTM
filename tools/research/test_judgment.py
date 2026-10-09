@@ -848,6 +848,70 @@ def test_judge_ingest() -> None:
         s21 = judge.ingest(run, state21, r21, stage21)
         check("JUD-21: lane fallback treats it as mentorship", s21['passed'], 1)
 
+        # JUD-22 (bug sweep 2026-10-09, bug 2): verdict 'hold' stops the
+        # person judge:hold with the judge's reasons as detail, before any
+        # regex, so the stamp step never sees them. A pass beside it is
+        # untouched.
+        held_hook = f"was reading about your work {EM_DASH} would love you on my podcast."
+        state22 = _state({
+            'jud22a@x.com': _entry(status='written', tier='podcast', hook=held_hook,
+                                    company='Acme Co', domain='acme.com'),
+            'jud22b@x.com': _entry(status='written', tier='podcast', hook=clean_hook,
+                                    company='Acme Co', domain='acme.com'),
+        })
+        state22['people']['jud22a@x.com']['person']['record_id'] = 'rec-a'
+        state22['people']['jud22b@x.com']['person']['record_id'] = 'rec-b'
+        paths22 = judge.prepare(run, state22, batch_size=10)
+        text22 = _prompt_text(paths22[0])
+        check("JUD-22 prepare: schema offers hold", '"verdict":"pass|rewrite|hold"' in text22, True)
+        check("JUD-22 prepare: prompt says when to hold",
+              "Return 'hold' (reasons say why) when the person must get no email" in text22
+              and 'left or is deceased' in text22 and 'outside the ICP' in text22, True)
+        stage22 = new_ledger().stage('judge')
+        r22 = [{'people': [
+            {'key': 'jud22a@x.com', 'verdict': 'hold',
+             'reasons': ['retired; the firm is now owned by Associa'], 'hook': ''},
+            {'key': 'jud22b@x.com', 'verdict': 'pass', 'reasons': [], 'hook': ''}]}]
+        s22 = judge.ingest(run, state22, r22, stage22)
+        stage22.balance()
+        d22 = stage22.to_dict()
+        check("JUD-22: held stops judge:hold with the reason",
+              [(x['id'], x['reason'], x['detail']) for x in d22['stopped']],
+              [('jud22a@x.com', 'judge:hold', 'retired; the firm is now owned by Associa')])
+        check("JUD-22: held row gets no regex flags",
+              [f for f in d22['flags'] if f['id'] == 'jud22a@x.com'], [])
+        check("JUD-22: held status stopped at judge",
+              (state22['people']['jud22a@x.com']['status'],
+               state22['people']['jud22a@x.com']['stop']['reason']), ('stopped', 'judge:hold'))
+        check("JUD-22: the pass beside it still passes", s22['passed'], 1)
+        check("JUD-22: summary counts the hold", (s22['stopped'], s22['held']), (1, 1))
+
+        from . import stamp as stamp_mod
+
+        class _FakeAttio:
+            def __init__(self):
+                self.calls = []
+
+            def merge(self, obj, rid, values):
+                self.calls.append(rid)
+                return {'data': {}}
+
+        fake = _FakeAttio()
+        st22 = new_ledger().stage('stamp')
+        stamp_mod.stamp(run, state22, fake, st22, apply=True)
+        check("JUD-22: stamp writes only the passed person", fake.calls, ['rec-b'])
+
+        # No reasons given: still held, detail says so.
+        state22b = _state({'jud22c@x.com': _entry(status='written', hook=clean_hook,
+                                                   company='Acme', domain='acme.com')})
+        judge.prepare(run, state22b, batch_size=10)
+        stage22b = new_ledger().stage('judge')
+        judge.ingest(run, state22b, [{'people': [{'key': 'jud22c@x.com', 'verdict': 'hold',
+                                                   'reasons': [], 'hook': ''}]}], stage22b)
+        check("JUD-22: hold without reasons still holds",
+              [(x['reason'], x['detail']) for x in stage22b.to_dict()['stopped']],
+              [('judge:hold', 'no reason given')])
+
 
 TESTS = (test_angles, test_identify, test_tier, test_write,
          test_judge_regex, test_judge_ingest)
@@ -868,7 +932,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all judgment tests passed "
-          "(ANG-1..2, IDE-1..8, TIE-1..3, WRI-1..6, JUD-1..21)")
+          "(ANG-1..2, IDE-1..8, TIE-1..3, WRI-1..6, JUD-1..22)")
     return 0
 
 

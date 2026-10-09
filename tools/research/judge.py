@@ -39,10 +39,13 @@ _TASK = (
     "Judge specificity, voice and diversity across these ten hooks. Return "
     "'pass' when a hook is good as written, or 'rewrite' with a corrected "
     "hook that fixes every listed required fix. Never name the company. No "
-    "em dashes. Lowercase the first word."
+    "em dashes. Lowercase the first word. Return 'hold' (reasons say why) "
+    "when the person must get no email: the person left or is deceased, the "
+    "listing is gone, not theirs, commercial or over 70 days, or the firm is "
+    "outside the ICP."
 )
 
-_SCHEMA = ('{"stage":"judge","batch":__BATCH__,"people":[{"key":"","verdict":"pass|rewrite",'
+_SCHEMA = ('{"stage":"judge","batch":__BATCH__,"people":[{"key":"","verdict":"pass|rewrite|hold",'
            '"reasons":[""],"hook":""}]}')
 
 
@@ -308,6 +311,10 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
     order, so the result is order-deterministic and the first hook with a
     given opener wins regardless of which prompt batch it came from.
 
+    Verdict 'hold' -> stop judge:hold (reasons in `detail`) and `stop_row`
+    (status 'stopped'), before any regex: stamp only takes 'judged', so a
+    held person is never stamped.
+
     Zero findings -> pass, status 'judged'. Findings remain -> stop
     judge:rewrite_failed (codes joined in `detail`), drop the person's tier
     to mentorship and clear their angle (so the next write pass reassigns
@@ -333,7 +340,7 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
     batches = state.get('batches', {}).get(STAGE, [])
     summary = {
         'passed': 0, 'stopped': 0, 'extra_keys': 0,
-        'rewritten': 0, 'model_reject': 0, 'dropped_to_mentorship': 0,
+        'rewritten': 0, 'model_reject': 0, 'dropped_to_mentorship': 0, 'held': 0,
     }
 
     all_keys = [k for batch in batches for k in batch]
@@ -378,6 +385,15 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
         person = people[key]
         original_hook = person.get('hook', '')
         verdict = row.get('verdict')
+        if verdict == 'hold':
+            why = row.get('reasons')
+            why = [str(r) for r in why if r] if isinstance(why, list) else [str(why or '')]
+            detail = '; '.join(r for r in why if r.strip()) or 'no reason given'
+            stage.stop(key, 'judge:hold', detail=detail)
+            stop_row(state, key, STAGE, 'judge:hold', detail)
+            summary['stopped'] += 1
+            summary['held'] += 1
+            continue
         rewritten_hook = (row.get('hook') or '').strip()
         final_hook = rewritten_hook if verdict == 'rewrite' and rewritten_hook else original_hook
 

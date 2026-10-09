@@ -6,7 +6,10 @@ the second-source run for Blair, Pioneer and Oak Ranch), converted to the
 response shape, plus one malformed account and one missing account. All five
 with_days fixtures are 74-158 days, so the 70-day rule makes them none in
 LST-4; LST-6 and LST-11 use copies re-aged under 70 days (aged()) to keep
-the days-signal and downgrade coverage.
+the days-signal and downgrade coverage. Every fixture listing is a home or
+apartment community, so each carries "residential": true; LST-13 covers a
+commercial listing and an undated listing not confirmed live (bug sweep
+2026-10-09, bug 8).
 
     python3 -m tools.research.test_listings
 
@@ -145,7 +148,11 @@ def test_prepare_csv() -> None:
                        # the 70-day rule, numbers tied to the constants decide() enforces
                        f'UNDER {listings.MAX_DAYS} days', 'abandoned or unleasable',
                        'not even by name', f'{listings.MIN_DAYS} to {listings.MAX_DAYS - 1} days',
-                       f'under {listings.MAX_DAYS} days, and how many days'):
+                       f'under {listings.MAX_DAYS} days, and how many days',
+                       # bug 8: residential is asked for, undated listings need a confirmed live
+                       '"residential": true', '`residential`: required, true or false',
+                       'office, retail, medical, industrial',
+                       'An address listing with no `listed_date` is only used when this is true'):
             check(f'LST-2 prompt 1 contains {needle!r}', needle in text, True)
         check('LST-2 step 6 no longer says pick the oldest, full stop',
               '**Pick the oldest attributable live listing**' in text, False)
@@ -547,7 +554,8 @@ def test_cli_round_trip() -> None:
 def test_vocabulary() -> None:
     for code in ('listings:no_response', 'listings:bad_shape', 'listings:not_needed'):
         check(f'LST-10 stop code {code}', code in REASONS['listings'], True)
-    for code in ('listings:unsupported_days', 'listings:unattributed', 'listings:too_old'):
+    for code in ('listings:unsupported_days', 'listings:unattributed', 'listings:too_old',
+                 'listings:not_residential', 'listings:live_unknown'):
         check(f'LST-10 flag code {code}', code in FLAGS['listings'], True)
         check(f'LST-10 {code} is not a stop', code in REASONS['listings'], False)
 
@@ -655,9 +663,94 @@ def test_age_window() -> None:
           (out['category'], _flags(out)), ('none', []))
 
 
+# ----------------------------------------------------------------- LST-13
+
+def test_residential_and_live() -> None:
+    """Bug sweep 2026-10-09, bug 8: a commercial listing, or an undated
+    address listing nobody saw on the feed today, never reaches a sales
+    email. Both end as none (content); a residential dated live one passes."""
+    base = aged(response_obj('listings-01.json', TX), 44)  # per-address, dated, live, residential
+
+    out = _decide(copy.deepcopy(base))
+    check('LST-13 residential dated live listing -> with_days',
+          (out['category'], _flags(out)), ('with_days', []))
+
+    o = copy.deepcopy(base)
+    o['listing']['residential'] = False
+    out = _decide(o)
+    check('LST-13 commercial listing -> none', (out['category'], _flags(out)),
+          ('none', ['listings:not_residential']))
+    check('LST-13 commercial writes category only', [f['name'] for f in out['facts']],
+          ['listing_category'])
+    check('LST-13 commercial noted in evidence',
+          'listing is commercial, not residential' in out['facts'][0]['evidence'], True)
+    o['category'] = 'no_days'
+    check('LST-13 commercial no_days claim -> none', _decide(o)['category'], 'none')
+
+    for label, value in (('missing', None), ('a string', 'yes')):
+        o = copy.deepcopy(base)
+        if value is None:
+            del o['listing']['residential']
+        else:
+            o['listing']['residential'] = value
+        out = _decide(o)
+        check(f'LST-13 residential {label} -> none', (out['category'], _flags(out)),
+              ('none', ['listings:not_residential']))
+
+    # Undated address listing, live unknown: Pioneer (Zumper count, no date)
+    # and a no_days claim with no date at all.
+    o = aged(response_obj('listings-01.json', PIONEER), 50)
+    o['listing']['still_live_on_feed'] = None
+    out = _decide(o)
+    check('LST-13 undated with_days, live null -> none', (out['category'], _flags(out)),
+          ('none', ['listings:live_unknown']))
+    check('LST-13 live_unknown writes category only', [f['name'] for f in out['facts']],
+          ['listing_category'])
+    o = copy.deepcopy(base)
+    o['category'] = 'no_days'
+    o['listing'].update(days=None, days_signal=None, listed_date=None, still_live_on_feed=None)
+    out = _decide(o)
+    check('LST-13 undated no_days, live null -> none', (out['category'], _flags(out)),
+          ('none', ['listings:live_unknown']))
+    o['listing'].pop('still_live_on_feed')
+    check('LST-13 undated no_days, live missing -> none', _decide(o)['category'], 'none')
+    o['listing']['still_live_on_feed'] = True
+    check('LST-13 undated no_days, live true -> no_days',
+          (_decide(o)['category'], _flags(_decide(o))), ('no_days', []))
+
+    # Unchanged on purpose: a dated listing (age is bounded) and an apartment
+    # community (units live on the community site) keep the old live rule.
+    o = aged(response_obj('listings-01.json', BLAIR), 45)  # dated, live null in the research
+    check('LST-13 dated listing, live null -> still with_days',
+          (_decide(o)['category'], _flags(_decide(o))), ('with_days', []))
+    o = response_obj('listings-01.json', AHF)  # apartment-community, undated, live null
+    check('LST-13 apartment community, undated live null -> still no_days',
+          (_decide(o)['category'], _flags(_decide(o))), ('no_days', []))
+
+    # End to end: both bad answers land in the facts file as none.
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        prep = listings.prepare(fixture('accounts.csv'), 'b8', TODAY, root=tmp)
+        tx = copy.deepcopy(base)
+        tx['listing']['residential'] = False
+        pioneer = aged(response_obj('listings-01.json', PIONEER), 50)
+        pioneer['listing']['still_live_on_feed'] = None
+        blair = aged(response_obj('listings-01.json', BLAIR), 45)
+        path = os.path.join(tmp, 'listings-01.json')
+        json.dump({'batch': 1, 'accounts': [tx, pioneer, blair]}, open(path, 'w'))
+        res = listings.ingest(prep['run'], [path], root=tmp)
+        cats = {f['account_id']: f['value'] for f in res['facts'] if f['name'] == 'listing_category'}
+        check('LST-13 ingest: commercial and undated-unknown are none, residential live passes',
+              cats, {TX: 'none', PIONEER: 'none', BLAIR: 'with_days'})
+        check('LST-13 ingest: flags carried to the report',
+              sorted((f['id'], f['reason']) for f in stage_of(res['report'])['flags']),
+              sorted([(TX, 'listings:not_residential'), (PIONEER, 'listings:live_unknown')]))
+        check('LST-13 ingest balanced', res['report']['balanced'], True)
+
+
 TESTS = [test_load_accounts, test_prepare_csv, test_prepare_facts_needed, test_ingest_fixtures,
          test_bad_files, test_downgrades, test_facts_for, test_load_facts_rejects,
-         test_cli_round_trip, test_vocabulary, test_days_signals, test_age_window]
+         test_cli_round_trip, test_vocabulary, test_days_signals, test_age_window,
+         test_residential_and_live]
 
 
 def main() -> int:
@@ -671,7 +764,7 @@ def main() -> int:
         for f in FAILURES:
             print(f'  - {f}')
         return 1
-    print('all listings tests passed (LST-1..12)')
+    print('all listings tests passed (LST-1..13)')
     return 0
 
 

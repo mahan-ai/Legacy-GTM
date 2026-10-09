@@ -58,6 +58,7 @@ REASONS: dict[str, frozenset[str]] = {
         'judge:rewrite_failed',
         'judge:unparseable_response',
         'judge:not_in_response',
+        'judge:hold',               # verdict hold: the person must get no email (reason in detail)
     }),
     'stamp': frozenset({
         'stamp:no_person_record',
@@ -78,6 +79,7 @@ REASONS: dict[str, frozenset[str]] = {
         'openers:bad_input',        # people row with no record_id or no account_id
         'openers:duplicate',        # same record_id twice in the people file (first one kept)
         'openers:held',             # plan pick with hold true (queued true is the normal case)
+        'openers:held_by_writer',   # response row carries "hold": "<reason>": never stamped
         'openers:not_sales',        # pick in another lane: never overwrite a podcast/mentorship hook
         'openers:no_listing',       # no live listing_category with_days/no_days: route to content
         'openers:no_response',      # person missing from every response file
@@ -125,6 +127,8 @@ FLAGS: dict[str, frozenset[str]] = {
         'listings:too_old',           # listing up 70+ days (may be abandoned) -> none, whatever was claimed
         'listings:unattributed',      # listing not tied to the firm -> no_days (none without a name)
         'listings:not_live',          # listing no longer on the firm's feed -> none
+        'listings:live_unknown',      # undated address listing not confirmed on the feed today -> none
+        'listings:not_residential',   # residential not true (commercial, or not answered) -> none
         'listings:no_name',           # with_days/no_days but no listing name -> none
         'listings:no_source',         # listing name with no source URL at all -> none
         'listings:days_recomputed',   # model's days disagreed with today - listed_date; the date won

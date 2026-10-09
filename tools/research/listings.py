@@ -114,6 +114,7 @@ _SCHEMA = """{
         "days_signal": "zillow_listed_for_rent | mls_list_date | zumper_days_on_market | hotpads_listed_date | other",
         "listed_date": "YYYY-MM-DD or null",
         "source_url": "https://...",
+        "residential": true,
         "still_live_on_feed": true,
         "attribution": "how you know this is the firm's listing"
       },
@@ -140,7 +141,7 @@ _METHOD = """## Rules
 6. **Pick the oldest attributable live listing that has been up UNDER 70 days** and confirm it is still on the firm's own feed today. A listing up 70+ days may be abandoned or unleasable: never pick it, not even by name. Then the category:
    - `with_days`: that listing has an explicit days signal from step 3 or 4 of 30 to 69 days, with the source URL that shows it.
    - `no_days`: a live listing of their own but no explicit days number (an undated live listing is fine), OR the firm is an apartment-community operator (no per-unit days exist there).
-   - `none`: nothing live of their own (subsidized waitlists, home builders, a feed of other brokers' listings, nothing found), OR every live listing you could date is 70+ days and no other listing of theirs is live.
+   - `none`: nothing live of their own (subsidized waitlists, home builders, a feed of other brokers' listings, only office/retail/commercial space, nothing found), OR every live listing you could date is 70+ days and no other listing of theirs is live.
 
 ## How to write `listing.name`
 
@@ -154,7 +155,8 @@ It goes into an email as written: "<name> is still on the market." The most spec
 - `days_signal`: where the days came from, one of the five values; null when there are no days.
 - `listed_date`: YYYY-MM-DD of the latest listed date, or null (Zumper gives only a count).
 - `source_url`: the page that shows the days (with_days) or the listing (no_days).
-- `still_live_on_feed`: true if you saw it on the firm's feed today, false if it is gone, null if you could not check.
+- `residential`: required, true or false. True only for a home or apartment people rent to live in; false for office, retail, medical, industrial or any other commercial space. A listing that is not residential is never used: pick a residential one, else `none`.
+- `still_live_on_feed`: true if you saw it on the firm's feed today, false if it is gone, null if you could not check. An address listing with no `listed_date` is only used when this is true.
 - `attribution`: how you know it is the firm's listing. Leave it empty if you could not attribute it.
 - `category` `none`: `listing` may be null."""
 
@@ -392,10 +394,11 @@ def _days(listing: dict, today: date, model) -> tuple[int | None, list[str], str
 def decide(obj: dict, *, today: str, account_id: str, domain: str) -> dict:
     """One valid account object -> {category, claimed, flags, facts}. Pure.
 
-    Order: age (MAX_DAYS+ -> none, any claim) -> days check (with_days only)
-    -> attribution -> still live -> a name -> a source for the name. Each
-    failure lowers the category and leaves a flag; nothing here stops the
-    account."""
+    Order: age (MAX_DAYS+ -> none, any claim) -> residential (not true ->
+    none) -> days check (with_days only) -> attribution -> still live (false
+    -> none; an address listing with no listed_date needs true) -> a name ->
+    a source for the name. Each failure lowers the category and leaves a
+    flag; nothing here stops the account."""
     day = parse_date(today, 'today')
     claimed = obj['category']
     cat = claimed
@@ -414,6 +417,14 @@ def decide(obj: dict, *, today: str, account_id: str, domain: str) -> dict:
         flags.append(('listings:too_old',
                       f'{age} days is {MAX_DAYS} or more: may be abandoned, never used'))
         cat = 'none'
+    # A commercial listing (office, retail) never goes in a leasing email;
+    # one the researcher did not say is residential counts the same.
+    residential = lst.get('residential')
+    if cat != 'none' and residential is not True:
+        flags.append(('listings:not_residential',
+                      'listing is commercial, not residential' if residential is False
+                      else f'residential is {residential!r}, not true'))
+        cat = 'none'
     if cat == 'with_days':
         days, why, note = _days(lst, day, model)
         if why:
@@ -424,6 +435,13 @@ def decide(obj: dict, *, today: str, account_id: str, domain: str) -> dict:
         flags.append(('listings:unattributed', f'no attribution; now {cat}'))
     if cat != 'none' and lst.get('still_live_on_feed') is False:
         flags.append(('listings:not_live', 'listing no longer on the firm feed'))
+        cat = 'none'
+    elif (cat != 'none' and model != 'apartment-community'
+          and _leading_date(lst.get('listed_date')) is None
+          and lst.get('still_live_on_feed') is not True):
+        # No date to bound its age: only a listing seen on the feed today is used.
+        flags.append(('listings:live_unknown',
+                      'undated address listing not confirmed on the firm feed today'))
         cat = 'none'
     if cat != 'none' and not name:
         flags.append(('listings:no_name', 'no listing.name'))
