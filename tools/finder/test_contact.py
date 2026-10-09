@@ -1223,6 +1223,26 @@ def test_vendor_error_is_never_stamped():
         check('vendor error: the detail names the vendor',
               'prospeo http_500' in row['detail'], True)
 
+    # Prospeo's invalid_datapoints is a standing answer ("cannot try this
+    # record"), not an outage: the others' misses still stamp, or the pick
+    # would come back every run
+    def transport_idp(url, headers, body):
+        if 'prospeo.io' in url:
+            ids = [r['identifier'] for r in body.get('data') or []]
+            return Response(status=200, body={'error': False, 'matched': [], 'not_matched': [],
+                                              'invalid_datapoints': ids}, text='')
+        return transport(url, headers, body)
+
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(attio, vendors, dry_run=True)
+        fakes['transport'] = transport_idp
+        code, report = run_contact(picks=[{'record_id': 'p-e', 'campaign_ids': ['1']}],
+                                   apply=False, label='t', today=TODAY, runs_directory=d, **fakes)
+        row = _rows(report)['p-e']
+        check('invalid_datapoints: a miss elsewhere still stamps',
+              (row['outcome'], row['reason'], row['writes']),
+              ('not_found', 'contact:not_found', CHECKED))
+
 
 def test_short_and_whole_names():
     """Bug sweep 2026-10-09 #18, #19. "Krystyna M": no paid lookup, no

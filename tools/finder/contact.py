@@ -1402,7 +1402,9 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
     # ---- 5. outcome
     errored: dict[str, str] = {}
     for call in vendor_calls:
-        if call['verdict'] == 'error':
+        # Prospeo's `invalid_datapoints` is an answer ("this record cannot
+        # be tried"), the same on every run: never a reason to skip the stamp
+        if call['verdict'] == 'error' and 'invalid_datapoints' not in str(call['detail']):
             errored.setdefault(call['person_id'], f"{call['vendor']} {call['detail']}"[:160])
     found = _outcome_stage(passed, ledger.stage('outcome'), ledger=ledger,
                            verified=list(verified) + list(rechecked_ok) + list(reverified),
