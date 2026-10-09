@@ -3,7 +3,10 @@ Tests for the listing researcher (listings.py, R5) and the facts file
 (facts.py, R1). Fixtures in fixtures/listings/ are real research from the
 50-account test on 2026-10-05 (context/research/data/listing-dom-50-raw/ and
 the second-source run for Blair, Pioneer and Oak Ranch), converted to the
-response shape, plus one malformed account and one missing account.
+response shape, plus one malformed account and one missing account. All five
+with_days fixtures are 74-158 days, so the 70-day rule makes them none in
+LST-4; LST-6 and LST-11 use copies re-aged under 70 days (aged()) to keep
+the days-signal and downgrade coverage.
 
     python3 -m tools.research.test_listings
 
@@ -19,6 +22,7 @@ import socket
 import sys
 import tempfile
 from contextlib import contextmanager
+from datetime import date, timedelta
 
 from . import facts as facts_mod
 from . import listings
@@ -76,6 +80,19 @@ def response_obj(batch_file: str, account_id: str) -> dict:
     return copy.deepcopy(next(a for a in data['accounts'] if a['account_id'] == account_id))
 
 
+def days_ago(n: int) -> str:
+    return (date.fromisoformat(TODAY) - timedelta(days=n)).isoformat()
+
+
+def aged(obj: dict, days: int) -> dict:
+    """obj with its listing moved to `days` old, listed_date kept consistent
+    (a fixture without a date, like Zumper's count, stays without one)."""
+    obj['listing']['days'] = days
+    if obj['listing'].get('listed_date'):
+        obj['listing']['listed_date'] = days_ago(days)
+    return obj
+
+
 def stage_of(report: dict) -> dict:
     return next(s for s in report['stages'] if s['name'] == listings.STAGE)
 
@@ -124,8 +141,14 @@ def test_prepare_csv() -> None:
                        'exactly 5 entries', 'Listed for rent', 'ZIP', 'never'.upper(),
                        'Zumper', 'HotPads', 'select:mcp__claude_ai_Exa__web_fetch_exa',
                        'mcp__exa__', 'name collisions', '25 Exa calls', '"batch": 1',
-                       'the 2-bed at Hillcrest Apartments', f'Today is {TODAY}'):
+                       'the 2-bed at Hillcrest Apartments', f'Today is {TODAY}',
+                       # the 70-day rule, numbers tied to the constants decide() enforces
+                       f'UNDER {listings.MAX_DAYS} days', 'abandoned or unleasable',
+                       'not even by name', f'{listings.MIN_DAYS} to {listings.MAX_DAYS - 1} days',
+                       f'under {listings.MAX_DAYS} days, and how many days'):
             check(f'LST-2 prompt 1 contains {needle!r}', needle in text, True)
+        check('LST-2 step 6 no longer says pick the oldest, full stop',
+              '**Pick the oldest attributable live listing**' in text, False)
         text2 = open(res['prompts'][1]).read()
         check('LST-2 prompt 2 names its own response path',
               run.response_path('listings', 2) in text2, True)
@@ -187,38 +210,39 @@ def test_ingest_fixtures() -> None:
         check('LST-4 arrived = passed + stopped',
               stg['arrived'], stg['passed'] + len(stg['stopped']))
         check('LST-4 balanced', res['report']['balanced'], True)
-        check('LST-4 no flags on clean fixtures', stg['flags'], [])
+        old = [TX, BLAIR, PIONEER, OAK, APEX]  # the five with_days fixtures, 74-158 days
+        check('LST-4 flags: the five 70+ day listings are too_old',
+              sorted((f['id'], f['reason']) for f in stg['flags']),
+              sorted((a, 'listings:too_old') for a in old))
         check('LST-4 facts path', os.path.basename(res['facts_path']),
               f"{prep['run'].run_id}-facts.json")
 
         facts = facts_mod.load_facts(res['facts_path'])
-        check('LST-4 facts count (5 with_days x3, 1 no_days x2, 1 none x1)', len(facts), 18)
+        check('LST-4 facts count (6 none x1, 1 no_days x2)', len(facts), 8)
         cats = {f['account_id']: f['value'] for f in facts if f['name'] == 'listing_category'}
-        check('LST-4 categories', cats, {TX: 'with_days', BLAIR: 'with_days',
-                                         PIONEER: 'with_days', OAK: 'with_days',
-                                         APEX: 'with_days', AHF: 'no_days', JHL: 'none'})
+        check('LST-4 categories', cats, {TX: 'none', BLAIR: 'none', PIONEER: 'none',
+                                         OAK: 'none', APEX: 'none', AHF: 'no_days',
+                                         JHL: 'none'})
+        for aid in old:
+            check(f'LST-4 too_old {aid[:8]}: category only, no name or days',
+                  sorted(by_name(facts, aid)), ['listing_category'])
         tx = by_name(facts, TX)
-        check('LST-4 zillow days', tx['listing_days']['value'], '75')
-        check('LST-4 zillow name', tx['listing_name']['value'], '221 Lime St')
-        check('LST-4 days source is the zillow page', tx['listing_days']['source_url'],
-              'https://www.zillow.com/homes/221-Lime-Street-Buda-TX-78610_rb/')
-        check('LST-4 found_at', tx['listing_days']['found_at'], TODAY)
-        check('LST-4 expires 2 days later', tx['listing_days']['expires_at'], '2026-10-07')
+        check('LST-4 too_old noted in category evidence',
+              '[researcher said with_days; 75 days is 70 or more: may be abandoned, never used]'
+              in tx['listing_category']['evidence'], True)
         check('LST-4 category is derived (no url)', tx['listing_category']['source_url'], '')
-        check('LST-4 domain carried', tx['listing_name']['domain'], 'texasbmg.com')
-        check('LST-4 MLS days', by_name(facts, BLAIR)['listing_days']['value'], '74')
-        check('LST-4 MLS signal in evidence',
-              by_name(facts, BLAIR)['listing_days']['evidence'].startswith('mls_list_date'), True)
-        check('LST-4 zumper days (no date, count kept)',
-              by_name(facts, PIONEER)['listing_days']['value'], '125')
-        check('LST-4 hotpads days', by_name(facts, OAK)['listing_days']['value'], '158')
+        check('LST-4 domain carried from the accounts file',
+              tx['listing_category']['domain'], 'texasbmg.com')
         ahf = by_name(facts, AHF)
         check('LST-4 community: name only', sorted(ahf), ['listing_category', 'listing_name'])
         check('LST-4 community name', ahf['listing_name']['value'], 'Tall Timbers Apartments')
         check('LST-4 none: category only', sorted(by_name(facts, JHL)), ['listing_category'])
         rep = res['report']['report']
         check('LST-4 report by_category', rep['by_category'],
-              {'with_days': 5, 'no_days': 1, 'none': 1})
+              {'with_days': 0, 'no_days': 1, 'none': 6})
+        check('LST-4 report rows keep the claim',
+              {r['account_id']: (r['claimed'], r['flags']) for r in rep['accounts']}[OAK],
+              ('with_days', ['listings:too_old']))
         check('LST-4 stopped rows keep detail',
               all(s['detail'] for s in stage_of(res['report'])['stopped']), True)
         check('LST-4 report name', os.path.basename(res['report_path']).endswith(
@@ -275,7 +299,9 @@ def _flags(out: dict) -> list[str]:
 
 
 def test_downgrades() -> None:
-    base = response_obj('listings-01.json', TX)
+    # TX is 75 days as researched; re-aged to 44 so each case below tests its
+    # own downgrade, not the 70-day rule (LST-12).
+    base = aged(response_obj('listings-01.json', TX), 44)
 
     o = copy.deepcopy(base)
     o['listing']['days_signal'] = None
@@ -307,7 +333,7 @@ def test_downgrades() -> None:
     check('LST-6 apartment-community with_days -> no_days',
           (out['category'], _flags(out)), ('no_days', ['listings:unsupported_days']))
 
-    o = response_obj('listings-01.json', BLAIR)
+    o = aged(response_obj('listings-01.json', BLAIR), 45)
     o['listing']['attribution'] = ''
     out = _decide(o)
     check('LST-6 unattributed with a name -> no_days',
@@ -340,9 +366,9 @@ def test_downgrades() -> None:
           ('none', ['listings:no_source']))
 
     o = copy.deepcopy(base)
-    o['listing']['days'] = 70
+    o['listing']['days'] = 50
     out = _decide(o)
-    check('LST-6 days recomputed from listed_date', out['facts'][2]['value'], '75')
+    check('LST-6 days recomputed from listed_date', out['facts'][2]['value'], '44')
     check('LST-6 days_recomputed flag', _flags(out), ['listings:days_recomputed'])
 
     o = copy.deepcopy(base)
@@ -358,7 +384,8 @@ def test_downgrades() -> None:
     o['category'] = 'none'
     check('LST-6 none without listing is fine', listings.shape_error(o), None)
 
-    for out in (_decide(response_obj('listings-01.json', a)) for a in (TX, AHF, JHL)):
+    for out in map(_decide, (base, response_obj('listings-01.json', AHF),
+                             response_obj('listings-01.json', JHL))):
         for i, f in enumerate(out['facts']):
             facts_mod.validate_fact(f, f'LST-6 fact {i}')  # raises on a bad fact
 
@@ -507,6 +534,8 @@ def test_cli_round_trip() -> None:
             check('LST-9 ingest exit 0', rc, 0)
             check('LST-9 ingest prints ledger',
                   'listings  arrived 9  passed 7  stopped 2  BALANCED' in out, True)
+            check('LST-9 ingest prints the too_old downgrades',
+                  'listings:too_old  (5)' in out, True)
             check('LST-9 facts file under the runs dir',
                   os.path.exists(os.path.join(tmp, f'{run_id}-facts.json')), True)
         finally:
@@ -518,14 +547,117 @@ def test_cli_round_trip() -> None:
 def test_vocabulary() -> None:
     for code in ('listings:no_response', 'listings:bad_shape', 'listings:not_needed'):
         check(f'LST-10 stop code {code}', code in REASONS['listings'], True)
-    for code in ('listings:unsupported_days', 'listings:unattributed'):
+    for code in ('listings:unsupported_days', 'listings:unattributed', 'listings:too_old'):
         check(f'LST-10 flag code {code}', code in FLAGS['listings'], True)
         check(f'LST-10 {code} is not a stop', code in REASONS['listings'], False)
 
 
+# ----------------------------------------------------------------- LST-11
+
+def test_days_signals() -> None:
+    """The days-signal coverage LST-4 gave before the 70-day rule: the real
+    fixtures re-aged under 70 days, through decide()."""
+    outs = {aid: _decide(aged(response_obj(f, aid), d)) for f, aid, d in (
+        ('listings-01.json', TX, 44), ('listings-01.json', BLAIR, 45),
+        ('listings-01.json', PIONEER, 50), ('listings-02.json', OAK, 60),
+        ('listings-02.json', APEX, 35))}
+    for aid, out in outs.items():
+        check(f'LST-11 {aid[:8]} re-aged -> with_days, no flags',
+              (out['category'], _flags(out)), ('with_days', []))
+        check(f'LST-11 {aid[:8]} writes category, name, days',
+              sorted(f['name'] for f in out['facts']),
+              ['listing_category', 'listing_days', 'listing_name'])
+        for i, f in enumerate(out['facts']):
+            facts_mod.validate_fact(f, f'LST-11 {aid[:8]} fact {i}')  # raises on a bad fact
+    tx = by_name(outs[TX]['facts'], TX)
+    check('LST-11 zillow days from listed_date', tx['listing_days']['value'], '44')
+    check('LST-11 zillow evidence', tx['listing_days']['evidence'],
+          f'zillow_listed_for_rent; {TODAY} minus listed {days_ago(44)}')
+    check('LST-11 zillow name', tx['listing_name']['value'], '221 Lime St')
+    check('LST-11 days source is the zillow page', tx['listing_days']['source_url'],
+          'https://www.zillow.com/homes/221-Lime-Street-Buda-TX-78610_rb/')
+    check('LST-11 found_at', tx['listing_days']['found_at'], TODAY)
+    check('LST-11 expires 2 days later', tx['listing_days']['expires_at'], '2026-10-07')
+    check('LST-11 category is derived (no url)', tx['listing_category']['source_url'], '')
+    check('LST-11 domain carried', tx['listing_name']['domain'], 'texasbmg.com')
+    blair = by_name(outs[BLAIR]['facts'], BLAIR)
+    check('LST-11 MLS days', blair['listing_days']['value'], '45')
+    check('LST-11 MLS signal in evidence',
+          blair['listing_days']['evidence'].startswith('mls_list_date'), True)
+    pioneer = by_name(outs[PIONEER]['facts'], PIONEER)
+    check('LST-11 zumper days (no date, count kept)', pioneer['listing_days']['value'], '50')
+    check('LST-11 zumper evidence says the count was read off the page',
+          pioneer['listing_days']['evidence'],
+          'zumper_days_on_market; day count read off the page')
+    oak = by_name(outs[OAK]['facts'], OAK)
+    check('LST-11 hotpads days', oak['listing_days']['value'], '60')
+    check('LST-11 hotpads signal in evidence',
+          oak['listing_days']['evidence'].startswith('hotpads_listed_date'), True)
+
+
+# ----------------------------------------------------------------- LST-12
+
+def test_age_window() -> None:
+    base = response_obj('listings-01.json', TX)  # per-address, zillow, live, attributed
+
+    def at(age: int, **listing) -> dict:
+        o = aged(copy.deepcopy(base), age)
+        o['listing'].update(listing)
+        return _decide(o)
+
+    out = at(70)
+    check('LST-12 exactly 70 days -> none + too_old',
+          (out['category'], _flags(out)), ('none', ['listings:too_old']))
+    check('LST-12 too_old detail', out['flags'][0][1],
+          '70 days is 70 or more: may be abandoned, never used')
+    check('LST-12 too_old writes category only', [f['name'] for f in out['facts']],
+          ['listing_category'])
+    check('LST-12 too_old noted in evidence',
+          'researcher said with_days; 70 days is 70 or more' in out['facts'][0]['evidence'], True)
+    out = at(69)
+    check('LST-12 69 days -> with_days', (out['category'], _flags(out)), ('with_days', []))
+    check('LST-12 69 days written', out['facts'][2]['value'], '69')
+    out = at(30)
+    check('LST-12 30 days -> with_days', (out['category'], _flags(out)), ('with_days', []))
+    out = at(29)
+    check('LST-12 under 30 still -> no_days', (out['category'], _flags(out)),
+          ('no_days', ['listings:unsupported_days']))
+
+    o = copy.deepcopy(base)
+    o['category'] = 'no_days'
+    o['listing'].update(days=None, days_signal=None, listed_date=days_ago(80))
+    out = _decide(o)
+    check('LST-12 no_days claim listed 80 days back -> none + too_old',
+          (out['category'], _flags(out)), ('none', ['listings:too_old']))
+    check('LST-12 no_days too_old writes no name', [f['name'] for f in out['facts']],
+          ['listing_category'])
+    o['listing'].update(days=90, listed_date=None)
+    out = _decide(o)
+    check('LST-12 no_days claim, undated 90-day count -> none + too_old',
+          (out['category'], _flags(out)), ('none', ['listings:too_old']))
+    o['listing'].update(days=None, listed_date=None)
+    out = _decide(o)
+    check('LST-12 undated no_days listing -> still no_days',
+          (out['category'], _flags(out)), ('no_days', []))
+    check('LST-12 undated no_days keeps its name',
+          sorted(f['name'] for f in out['facts']), ['listing_category', 'listing_name'])
+
+    out = at(80, days=44)
+    check('LST-12 listed_date wins over the model days for age',
+          (out['category'], _flags(out)), ('none', ['listings:too_old']))
+    out = at(10, listed_date=days_ago(-5), days=75)
+    check('LST-12 listed_date after today: age falls back to days',
+          (out['category'], _flags(out)), ('none', ['listings:too_old']))
+    o = aged(copy.deepcopy(base), 75)
+    o['category'] = 'none'
+    out = _decide(o)
+    check('LST-12 a none claim is never flagged too_old',
+          (out['category'], _flags(out)), ('none', []))
+
+
 TESTS = [test_load_accounts, test_prepare_csv, test_prepare_facts_needed, test_ingest_fixtures,
          test_bad_files, test_downgrades, test_facts_for, test_load_facts_rejects,
-         test_cli_round_trip, test_vocabulary]
+         test_cli_round_trip, test_vocabulary, test_days_signals, test_age_window]
 
 
 def main() -> int:
@@ -539,7 +671,7 @@ def main() -> int:
         for f in FAILURES:
             print(f'  - {f}')
         return 1
-    print('all listings tests passed (LST-1..10)')
+    print('all listings tests passed (LST-1..12)')
     return 0
 
 

@@ -49,6 +49,9 @@ LISTING_MODELS = ('per-address', 'apartment-community', 'mixed', 'none-found')
 DAYS_SIGNALS = ('zillow_listed_for_rent', 'mls_list_date', 'zumper_days_on_market',
                 'hotpads_listed_date', 'other')
 MIN_DAYS = 30
+# A listing up this long may be abandoned or unleasable: never used, not even
+# by name (Luka, 2026-10-06). decide() drops any claim this old to none.
+MAX_DAYS = 70
 DEFAULT_BATCH_SIZE = 5
 
 
@@ -134,10 +137,10 @@ _METHOD = """## Rules
 3. **Per-address (and the per-address part of mixed): days on market.** Check up to 12 of the oldest-looking listings (earliest available date, price drops, move-in specials) on Zillow: `https://www.zillow.com/homes/<street>-<city>,-<ST>-<zip>_rb/` via Exa fetch, batches of 6-8 URLs, maxCharacters ~6000. ALWAYS put the ZIP in the URL and check the page's city matches (Zillow often resolves to the wrong city). Days = today minus the LATEST "Listed for rent" row in Price history. NEVER use the "days on Zillow" counter (it resets on relists). Max 2 URL attempts per address (second try: change the APT/Unit part, St vs Street, spelling).
 4. **No Zillow rental page:** try, in order, MLS mirrors (Coldwell Banker, eXp, Windermere, Redfin, Realtor.com: "List Date"), Zumper ("Days on market: N"), HotPads ("Listed <date>": it prints no year, say so in evidence). Cached pages carry stale counters: prefer a dated list date and compute the days yourself.
 5. **Attribution.** The listing names the firm, or matches its feed (address, rent, description template). If not, exclude it.
-6. **Pick the oldest attributable live listing** and confirm it is still on the firm's own feed today. Then the category:
-   - `with_days`: that listing has an explicit days signal from step 3 or 4, 30+ days, with the source URL that shows it.
-   - `no_days`: a live listing of their own but no explicit days number, OR the firm is an apartment-community operator (no per-unit days exist there).
-   - `none`: nothing live of their own (subsidized waitlists, home builders, a feed of other brokers' listings, nothing found).
+6. **Pick the oldest attributable live listing that has been up UNDER 70 days** and confirm it is still on the firm's own feed today. A listing up 70+ days may be abandoned or unleasable: never pick it, not even by name. Then the category:
+   - `with_days`: that listing has an explicit days signal from step 3 or 4 of 30 to 69 days, with the source URL that shows it.
+   - `no_days`: a live listing of their own but no explicit days number (an undated live listing is fine), OR the firm is an apartment-community operator (no per-unit days exist there).
+   - `none`: nothing live of their own (subsidized waitlists, home builders, a feed of other brokers' listings, nothing found), OR every live listing you could date is 70+ days and no other listing of theirs is live.
 
 ## How to write `listing.name`
 
@@ -168,7 +171,7 @@ def build_prompt(run: RunDir, n: int, total: int, batch: list[dict], today: str)
         "",
         f"Today is {today}. Research the {len(batch)} property-management firm(s) below "
         "and write ONE JSON file. For each firm: find its oldest live listing of its own "
-        "and how many days it has been listed.",
+        f"that has been up under {MAX_DAYS} days, and how many days it has been listed.",
         "",
         _METHOD,
         "",
@@ -348,6 +351,15 @@ def shape_error(obj) -> str | None:
     return None
 
 
+def _age(listing: dict, today: date) -> int | None:
+    """How long the listing has been up: today minus listed_date when that is
+    a date not after today, else the model's days number, else None."""
+    listed = _leading_date(listing.get('listed_date'))
+    if listed is not None and listed <= today:
+        return (today - listed).days
+    return _int_like(listing.get('days'))
+
+
 def _days(listing: dict, today: date, model) -> tuple[int | None, list[str], str]:
     """(days, why with_days is unsupported, recompute note)."""
     why: list[str] = []
@@ -380,9 +392,10 @@ def _days(listing: dict, today: date, model) -> tuple[int | None, list[str], str
 def decide(obj: dict, *, today: str, account_id: str, domain: str) -> dict:
     """One valid account object -> {category, claimed, flags, facts}. Pure.
 
-    Order: days check (with_days only) -> attribution -> still live -> a name
-    -> a source for the name. Each failure lowers the category and leaves a
-    flag; nothing here stops the account."""
+    Order: age (MAX_DAYS+ -> none, any claim) -> days check (with_days only)
+    -> attribution -> still live -> a name -> a source for the name. Each
+    failure lowers the category and leaves a flag; nothing here stops the
+    account."""
     day = parse_date(today, 'today')
     claimed = obj['category']
     cat = claimed
@@ -394,6 +407,13 @@ def decide(obj: dict, *, today: str, account_id: str, domain: str) -> dict:
     name_url = listing_url or _url(obj.get('feed_url'))
     days, signal, note = None, lst.get('days_signal'), ''
 
+    # The researcher can ignore the prompt's window: a listing this old is
+    # never used, with days or by name.
+    age = _age(lst, day)
+    if cat != 'none' and age is not None and age >= MAX_DAYS:
+        flags.append(('listings:too_old',
+                      f'{age} days is {MAX_DAYS} or more: may be abandoned, never used'))
+        cat = 'none'
     if cat == 'with_days':
         days, why, note = _days(lst, day, model)
         if why:

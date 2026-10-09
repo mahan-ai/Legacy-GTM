@@ -1,0 +1,41 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-06-openers-acc-openers-ingest",
+ "label": "openers-acc-openers-ingest",
+ "started": "2026-10-06T15:14:22Z",
+ "ended": "2026-10-06T15:14:22Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "test-bokari",
+     "reason": "openers:no_listing",
+     "detail": "row 6 (bokariam.com): listing_category none (carried from prepare)"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-06-openers-acc",
+  "today": "2026-10-06",
+  "openers_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-06-openers-acc-openers.json",
+  "openers_written": 5,
+  "file_errors": [],
+  "unknown_record_ids": []
+ }
+}

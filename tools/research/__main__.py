@@ -17,6 +17,9 @@ Research CLI.
     python3 -m tools.research acceptance --run 2026-09-14-batch-4 --against context/strategy/data-hook-drafts-batch-4.json
     python3 -m tools.research listings prepare --accounts FILE --label L    # listing researcher, listings.py
     python3 -m tools.research listings ingest RESPONSES... --run RUN_ID
+    python3 -m tools.research openers prepare --facts FACTS.json --people FILE --label L [--copy FILE]
+    python3 -m tools.research openers ingest RESPONSES... --run RUN_ID         # sales openers, openers.py
+    python3 -m tools.research openers stamp --run RUN_ID [--apply]
 
 `prepare` is the only command that can start a fresh run (`--from`, no
 `--run`): it runs intake then discover over the source file, then calls the
@@ -451,6 +454,24 @@ def cmd_listings(args) -> int:
     return code
 
 
+def cmd_openers(args) -> int:
+    """`openers prepare` / `ingest` / `stamp` (openers.py). The module writes
+    its own run dir, report and openers file; this only prints."""
+    from . import openers
+
+    apply = bool(getattr(args, 'apply', False))
+    if args.action == 'prepare':
+        result = openers.prepare(args.facts, args.people, args.label, args.today,
+                                 copy_path=args.copy, batch_size=args.batch_size)
+    elif args.action == 'ingest':
+        result = openers.ingest(args.run, args.responses)
+    else:
+        result = openers.stamp(args.run, apply=apply)
+    text, code = openers.render(result, args.action, apply=apply)
+    print(text)
+    return code
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog='python3 -m tools.research')
     sub = p.add_subparsers(dest='command', required=True)
@@ -503,6 +524,26 @@ def build_parser() -> argparse.ArgumentParser:
     li.add_argument('responses', nargs='+')
     li.add_argument('--run', required=True)
     pl.set_defaults(func=cmd_listings)
+
+    po = sub.add_parser('openers')
+    osub = po.add_subparsers(dest='action', required=True)
+    op = osub.add_parser('prepare')
+    op.add_argument('--facts', required=True, action='append',
+                    help='R1 facts file (listings ingest); repeat for several')
+    op.add_argument('--people', required=True,
+                    help='planner plan JSON ("picks") or CSV (record_id, account_id, first_name, ...)')
+    op.add_argument('--label', default=None)
+    op.add_argument('--today', default=None, help='YYYY-MM-DD, default today (rehearsals only)')
+    op.add_argument('--batch-size', type=int, default=10)
+    op.add_argument('--copy', default=None,
+                    help='JSON {use_case or campaign id: fixed Step 1 body after the opener}')
+    oi = osub.add_parser('ingest')
+    oi.add_argument('responses', nargs='+')
+    oi.add_argument('--run', required=True)
+    ost = osub.add_parser('stamp')
+    ost.add_argument('--run', required=True)
+    ost.add_argument('--apply', action='store_true')
+    po.set_defaults(func=cmd_openers)
 
     return p
 

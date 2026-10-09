@@ -1,0 +1,319 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-06-openers-acc",
+ "label": "openers-acc",
+ "started": "2026-10-06T15:13:43Z",
+ "today": "2026-10-06",
+ "source": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/openers-acc/people.csv",
+ "facts_paths": [
+  "tools/research/runs/2026-10-06-openers-acc-facts.json"
+ ],
+ "copy": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/openers-acc/copy.json",
+ "people": {
+  "test-texasbmg": {
+   "record_id": "test-texasbmg",
+   "account_id": "texasbmg.com",
+   "first_name": "Jane",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "",
+   "company_domain": "texasbmg.com",
+   "use_case": "",
+   "campaign_ids": [
+    "sales-c-suite"
+   ],
+   "lane": "",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "221 Lime St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "texasbmg.com",
+     "domain": "texasbmg.com",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "listing_model per-address; AppFolio feed baymanagementgroupaustin.appfolio.com/listings, 57 live; 12 of 12 Zillow checks matched"
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "texasbmg.com",
+     "domain": "texasbmg.com",
+     "name": "listing_name",
+     "value": "221 Lime St",
+     "source_url": "https://www.zillow.com/homes/221-Lime-Street-Buda-TX-78610_rb/",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "221 Lime St, Buda, TX. Zillow description names Bay Management Group Austin, LLC as landlord rep; 'Available Now' on the firm AppFolio feed. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "texasbmg.com",
+     "domain": "texasbmg.com",
+     "name": "listing_days",
+     "value": "75",
+     "source_url": "https://www.zillow.com/homes/221-Lime-Street-Buda-TX-78610_rb/",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "zillow listed for rent 2026-07-22; Zillow counter 75 as of 2026-10-05 (raw research date)"
+    }
+   },
+   "allowed_numbers": [
+    "05",
+    "07",
+    "10",
+    "12",
+    "22",
+    "57",
+    "75",
+    "221",
+    "2026"
+   ],
+   "body": "Close to half of rental inquiries come in after the office closes. By Monday, the renter has moved on. How many of the calls on that listing came in after 6pm? We're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup. Want to try it on that listing?"
+  },
+  "test-ccl": {
+   "record_id": "test-ccl",
+   "account_id": "cclmanagement.com",
+   "first_name": "Tom",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "",
+   "company_domain": "cclmanagement.com",
+   "use_case": "",
+   "campaign_ids": [
+    "sales-c-suite"
+   ],
+   "lane": "",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "301 Harbour Town Dr #209",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cclmanagement.com",
+     "domain": "cclmanagement.com",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "listing_model per-address; own feed cclmanagement.com/rental-properties/, 25 live; 12 of 12 Zillow checks matched"
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cclmanagement.com",
+     "domain": "cclmanagement.com",
+     "name": "listing_name",
+     "value": "301 Harbour Town Dr #209",
+     "source_url": "https://www.zillow.com/homes/301-Harbour-Town-Dr-209-Madison,-WI-53717_rb/",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "301 Harbour Town Dr #209, Madison, WI. Rent matches the CCL site listing exactly; same CCL listing template. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "cclmanagement.com",
+     "domain": "cclmanagement.com",
+     "name": "listing_days",
+     "value": "172",
+     "source_url": "https://www.zillow.com/homes/301-Harbour-Town-Dr-209-Madison,-WI-53717_rb/",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "zillow listed for rent 2026-04-15 (current relist cycle); Zillow counter 172 as of 2026-10-05 (raw research date)"
+    }
+   },
+   "allowed_numbers": [
+    "04",
+    "05",
+    "10",
+    "12",
+    "15",
+    "25",
+    "172",
+    "209",
+    "301",
+    "2026"
+   ],
+   "body": "Close to half of rental inquiries come in after the office closes. By Monday, the renter has moved on. How many of the calls on that listing came in after 6pm? We're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup. Want to try it on that listing?"
+  },
+  "test-chesapeake": {
+   "record_id": "test-chesapeake",
+   "account_id": "chesapeakepropertymanagement.com",
+   "first_name": "Maria",
+   "job_title": "COO",
+   "persona": "C-suite",
+   "level": "",
+   "company_domain": "chesapeakepropertymanagement.com",
+   "use_case": "",
+   "campaign_ids": [
+    "sales-c-suite"
+   ],
+   "lane": "",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "4 Putman Court",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "chesapeakepropertymanagement.com",
+     "domain": "chesapeakepropertymanagement.com",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "listing_model per-address; AppFolio feed chesapeake.appfolio.com/listings, 15 real live; 15 of 15 Zillow checks matched"
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "chesapeakepropertymanagement.com",
+     "domain": "chesapeakepropertymanagement.com",
+     "name": "listing_name",
+     "value": "4 Putman Court",
+     "source_url": "https://www.zillow.com/homes/4-Putman-Court-Reisterstown,-MD-21136_rb/",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "4 Putman Court, Reisterstown, MD. Exact match on rent, address, beds/baths and 'Available now' between the firm AppFolio feed and Zillow. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "chesapeakepropertymanagement.com",
+     "domain": "chesapeakepropertymanagement.com",
+     "name": "listing_days",
+     "value": "146",
+     "source_url": "https://www.zillow.com/homes/4-Putman-Court-Reisterstown,-MD-21136_rb/",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "zillow listed for rent 2026-05-12; 146 days as of 2026-10-05 (raw research date)"
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "05",
+    "10",
+    "12",
+    "15",
+    "146",
+    "2026"
+   ],
+   "body": "Close to half of rental inquiries come in after the office closes. By Monday, the renter has moved on. How many of the calls on that listing came in after 6pm? We're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup. Want to try it on that listing?"
+  },
+  "test-gran": {
+   "record_id": "test-gran",
+   "account_id": "graninc.com",
+   "first_name": "Dave",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "",
+   "company_domain": "graninc.com",
+   "use_case": "",
+   "campaign_ids": [
+    "sales-c-suite"
+   ],
+   "lane": "",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "unit SPH-75 at Spanish Hills",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "graninc.com",
+     "domain": "graninc.com",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "listing_model apartment-community; 25 communities, no per-unit listed date on the firm sites or apartments.com"
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "graninc.com",
+     "domain": "graninc.com",
+     "name": "listing_name",
+     "value": "unit SPH-75 at Spanish Hills",
+     "source_url": "https://www.apartments.com/spanish-hills-tacoma-wa/etsjtlp/",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "Spanish Hills, Tacoma, WA (Gran community, spanishhills.graninc.com). Apartments.com floor plan table lists unit SPH-75 with availability 'Now'; first of the open units it names."
+    }
+   },
+   "allowed_numbers": [
+    "25",
+    "75"
+   ],
+   "body": "Close to half of rental inquiries come in after the office closes. By Monday, the renter has moved on. How many of the calls on that listing came in after 6pm? We're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup. Want to try it on that listing?"
+  },
+  "test-alliance": {
+   "record_id": "test-alliance",
+   "account_id": "allianceapts.com",
+   "first_name": "Lisa",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "",
+   "company_domain": "allianceapts.com",
+   "use_case": "",
+   "campaign_ids": [
+    "sales-c-suite"
+   ],
+   "lane": "",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "unit 13 at 1264 Lear Lane",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "allianceapts.com",
+     "domain": "allianceapts.com",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "listing_model apartment-community; AppFolio feed, 281 live units; zero Zillow attributions, only third-party aggregator day counters"
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "allianceapts.com",
+     "domain": "allianceapts.com",
+     "name": "listing_name",
+     "value": "unit 13 at 1264 Lear Lane",
+     "source_url": "https://alliancemanagement.appfolio.com/listings",
+     "found_at": "2026-10-06",
+     "expires_at": "2026-10-08",
+     "evidence": "1264 Lear Lane unit 13, Arvada Apartments, De Pere, WI. On the firm AppFolio feed (Alliance Management brand) and on Rentler (https://www.rentler.com/places-for-rent/wi/de-pere/1265-lear-lane/13465009, which files it under 1265 Lear Lane). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "13",
+    "281",
+    "1264",
+    "1265",
+    "13465009"
+   ],
+   "body": "Close to half of rental inquiries come in after the office closes. By Monday, the renter has moved on. How many of the calls on that listing came in after 6pm? We're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup. Want to try it on that listing?"
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "test-texasbmg",
+    "test-ccl",
+    "test-chesapeake",
+    "test-gran",
+    "test-alliance"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "test-bokari",
+   "reason": "openers:no_listing",
+   "detail": "row 6 (bokariam.com): listing_category none"
+  }
+ ],
+ "ingested_at": "2026-10-06T15:14:22Z"
+}

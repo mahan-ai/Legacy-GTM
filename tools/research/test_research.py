@@ -406,7 +406,7 @@ def main() -> int:
     failures: list[str] = []
     exit_code = 0
 
-    for name in ('test_spine', 'test_judgment', 'test_listings'):
+    for name in ('test_spine', 'test_judgment', 'test_listings', 'test_openers'):
         try:
             mod = _load_sibling(name)
             rc = mod.main()
@@ -440,7 +440,7 @@ def main() -> int:
             print(f'  - {f}')
     else:
         print('tools.research.test_research: all green '
-              '(test_spine, test_judgment, test_listings, STA-1..6, ACC-1..4)')
+              '(test_spine, test_judgment, test_listings, test_openers, STA-1..6, ACC-1..4)')
     return exit_code
 
 

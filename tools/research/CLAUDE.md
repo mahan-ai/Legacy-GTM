@@ -121,11 +121,52 @@ python3 -m tools.research listings ingest tools/research/runs/RUN_ID/responses/l
   `no_response`, `bad_shape`. Weak evidence never stops an account, it
   lowers the category with a flag: `unsupported_days` (no signal, under 30
   days, no source URL, or an apartment-community operator) and
-  `unattributed` -> no_days; `not_live`, `no_name`, `no_source` -> none.
+  `unattributed` -> no_days; `too_old`, `not_live`, `no_name`, `no_source`
+  -> none.
+- The days window is 30 to 69 (`MIN_DAYS`, `MAX_DAYS`). The researcher picks
+  the oldest live listing up UNDER 70 days, never an older one, not even by
+  name: a listing up 70+ days may be abandoned or unleasable (Luka,
+  2026-10-06). `decide()` enforces it on every claim, with_days or no_days:
+  age = today minus `listed_date`, else `days`; 70+ -> none with `too_old`.
+  An undated listing is still `no_days`.
 - When the response gives `listed_date`, Python recomputes the days from it
   and ignores the model's arithmetic (`days_recomputed` flag if off by >1).
 - Facts expire `found_at + 2 days` (the run's today). Run listings inside
   the same loop run as dispatch.
+
+## Sales openers (one personalized line per sales email)
+
+Luka, 2026-10-06; rules in the outreach-hooks section "The opener variable".
+Reads the listings facts file, same model tail, its own runs.
+
+```bash
+python3 -m tools.research openers prepare --facts FACTS.json --people PLAN.json --label L [--copy COPY.json] [--today D]
+python3 -m tools.research openers ingest tools/research/runs/RUN_ID/responses/openers-*.json --run RUN_ID
+python3 -m tools.research openers stamp --run RUN_ID            # dry: prints what would be written
+```
+
+- `--people`: plan JSON (`picks`) or CSV (record_id, account_id, first_name,
+  job_title, persona, company_domain, campaign). `--facts` repeats; values
+  come from `facts.facts_for_files` (expiry and the one-listing-set rule
+  are never re-implemented here). `--copy`: `{use_case or campaign id: body}`,
+  looked up by use_case, then each campaign id.
+- Stops at prepare (carried into ingest): `bad_input`, `duplicate`, `held`
+  (a pick with `hold` true; `queued` true is the normal case: in the Campaign queue), `not_sales` (another lane: a sales opener must never
+  overwrite a podcast/mentorship hook), `no_listing` (category none,
+  missing or expired: the person goes to content). At ingest: `no_response`,
+  `bad_shape`, `em_dash`, `too_long` (>2 sentences or >45 words),
+  `discovery_verb` (human-copy's full list incl. read and "caught my
+  attention/eye"), `missing_listing`, `invented_number` (a digit run in no
+  fact value or evidence for the account; street numbers and "2-bed" count),
+  `question` (any "?": the body asks the one question), `level_detail` (an
+  L2/L1 opener with a digit outside the listing name, or how-long words:
+  since, days, weeks, months, a month name, price cut/drop; Luka 2026-10-06,
+  leasing managers and agents get the light fact only).
+  Flags: `same_shape` (first 3 words shared in a batch), `no_copy`.
+- `ingest` writes `runs/<run_id>-openers.json` (passed rows only).
+- `stamp` writes `outreach_hook` = the opener EXACTLY as written (never
+  `stamp.lowercase_first`: a sales opener is its own paragraph) and
+  `hook_status = draft`. Dry builds no Attio client; only `--apply` calls Attio.
 
 ## Module map
 
@@ -144,6 +185,7 @@ python3 -m tools.research listings ingest tools/research/runs/RUN_ID/responses/l
 | `acceptance.py` | — | **this unit** | quality gate (balance + judge pass + openers + no company) against a run, batch-4 overlap reported only, + `acceptance.md` |
 | `facts.py` | — | listings | R1 facts file: schema, `load_facts` / `facts_for` / `write_facts`, `ACCOUNT_FACT_NAMES` |
 | `listings.py` | listings | listings | R5 listing researcher: accounts in, prompts out, responses in, facts out |
+| `openers.py` | openers, stamp | openers | sales openers: facts + picks in, prompts out, responses in, checks, openers file, Attio stamp |
 | `reasons.py` | all | shared | the closed reason vocabulary, `reasons.ledger()` |
 | `__main__.py` | — | Unit A | the CLI wiring above |
 | `test_research.py` | — | **this unit** | the one aggregator the wave gate runs |
