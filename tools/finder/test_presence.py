@@ -104,6 +104,138 @@ def test_judge_profile() -> None:
         {'currentPosition': at, 'connectionsCount': 1234}, need)[1], False)
 
 
+CASED = 'https://www.linkedin.com/in/ACwAAAjK4lMBMvlmGNm9V_2PFLQmGXYJFaR21uA'
+LOWER = 'https://www.linkedin.com/in/acwaaajk4lmbmvlmgnm9v_2pflqmgxyjfar21ub'
+# The error item the live scraper returned 94 times on 2026-10-09, keys as read.
+ERROR_ITEM = {'status': 400, 'error': 'You need to provide at least one valid argument: '
+                                      'url, publicIdentifier, or profileId',
+              'originalQuery': {'profileId': 'acwaaajk4lmbmvlmgnm9v_2pflqmgxyjfar21ub'},
+              'free': True, 'element': None, 'entityId': None, 'liUrl': None,
+              'requestId': 'r-1', 'retries': 0}
+
+
+def test_scraper_error_item() -> None:
+    """THE BUG (2026-10-09): the scraper answers an id it cannot read with
+    an error item, and `judge_profile` read it as a profile with no current
+    position. 94 of 114 people graded weak that way, silently."""
+    need = {'company_name': 'Acme', 'company_linkedin': '',
+            'linkedin': 'https://www.linkedin.com/in/jane-doe'}
+    check('an error item is the profile missing, never no current position',
+          presence.judge_profile(ERROR_ITEM, need),
+          ('weak', 'profile not returned by the scraper', 'presence:profile_missing'))
+    check('an item with none of the profile fields is missing too',
+          presence.judge_profile({'originalQuery': {'url': need['linkedin']}}, need)[::2],
+          ('weak', 'presence:profile_missing'))
+    check('a real profile with an empty position list is not an error item',
+          presence.scraper_error({'currentPosition': []}), False)
+    verdict, why, flag = presence.judge_profile(ERROR_ITEM, dict(need, linkedin=LOWER))
+    check('a lowercased member id: weak, its own flag', (verdict, flag),
+          ('weak', 'presence:bad_linkedin_id'))
+    check('...and the why names the cause', 'lowercase' in why and 'case-sensitive' in why, True)
+    check('acoaa ids too, and no item at all', presence.judge_profile(
+        None, dict(need, linkedin='https://www.linkedin.com/in/acoaabcdef'))[2],
+        'presence:bad_linkedin_id')
+    check('a member id with its case is a plain missing profile',
+          presence.judge_profile(ERROR_ITEM, dict(need, linkedin=CASED))[2],
+          'presence:profile_missing')
+    check('lowercased_member_id', [presence.lowercased_member_id(u) for u in
+                                   (LOWER, CASED, 'https://www.linkedin.com/in/jane-doe', None)],
+          [True, False, False, False])
+
+
+def test_experience_fallback() -> None:
+    """The scraper leaves `currentPosition: []` when the current role has
+    no dates (8 of 20 live profiles, 2026-10-09); the role is in
+    `experience` with no endDate."""
+    need = {'company_name': 'Acme', 'company_linkedin': 'https://www.linkedin.com/company/acme-pm'}
+
+    def role(company, end, universal=''):
+        return {'companyName': company, 'companyUniversalName': universal,
+                'companyLinkedinUrl': '', 'position': 'Owner', 'startDate': None, 'endDate': end}
+
+    ended = {'month': 'Jan', 'year': 2016, 'text': 'Jan 2016'}
+    check('undated role at the account, 500+: strong', presence.judge_profile(
+        {'currentPosition': [], 'experience': [role('Acme', None)], 'connectionsCount': 900},
+        need)[0], 'strong')
+    check('matched by the company universal name too', presence.judge_profile(
+        {'currentPosition': [], 'experience': [role('x', None, 'acme-pm')], 'connectionsCount': 900},
+        need)[0], 'strong')
+    check('undated role at the account, under 500: read the activity', presence.judge_profile(
+        {'currentPosition': [], 'experience': [role('Acme', None)], 'connectionsCount': 40},
+        need)[0], None)
+    check('an endDate of "Present" counts as current', presence.judge_profile(
+        {'currentPosition': [], 'experience': [role('Acme', {'text': 'Present'})],
+         'connectionsCount': 900}, need)[0], 'strong')
+    check('only ended roles: no current position', presence.judge_profile(
+        {'currentPosition': [], 'experience': [role('Acme', ended)], 'connectionsCount': 900},
+        need)[::2], ('weak', 'presence:no_current_position'))
+    check('an undated role elsewhere only: left', presence.judge_profile(
+        {'currentPosition': [], 'experience': [role('Other Co', None), role('Acme', ended)],
+         'connectionsCount': 900}, need)[0], 'left')
+    check('currentPosition wins when it has entries', presence.judge_profile(
+        {'currentPosition': [{'companyName': 'Acme'}], 'experience': [role('Other Co', None)],
+         'connectionsCount': 900}, need)[0], 'strong')
+
+
+class _CaseSensitiveScraper:
+    """The live profile scraper as read on 2026-10-09: a member id is read
+    only in its own case; a lowercased one gets a free error item."""
+
+    def __init__(self, cfg) -> None:
+        self._cfg = cfg['presence']
+        self.calls: list = []
+
+    def run_actor(self, actor, input, *, timeout_s=None):
+        self.calls.append((actor, json.loads(json.dumps(input))))
+        items = []
+        if actor == self._cfg['profile_actor']:
+            for pid in input.get('profileIds') or []:
+                if pid == pid.lower():
+                    items.append({**ERROR_ITEM, 'originalQuery': {'profileId': pid}})
+                else:
+                    items.append({'id': pid, 'publicIdentifier': 'ann-cased', 'connectionsCount': 900,
+                                  'currentPosition': [{'companyName': 'Acme'}],
+                                  'originalQuery': {'profileId': pid}})
+            for url in input.get('urls') or []:
+                items.append({'publicIdentifier': 'jane-doe', 'linkedinUrl': url,
+                              'connectionsCount': 900, 'currentPosition': [],
+                              'experience': [{'companyName': 'Acme', 'endDate': None}],
+                              'originalQuery': {'url': url}})
+        return ApifyRun(actor=actor, status='SUCCEEDED', items=items, usd=0.0)
+
+
+def test_case_kept_end_to_end() -> None:
+    """The URL goes to the actor exactly as stored: a member id keeps its
+    case, a lowercased one comes back as an error item and grades
+    `presence:bad_linkedin_id`, and error items are never charged."""
+    cfg = load_config()
+    base = {'account_id': 'acct-1', 'level': 'L4', 'company_name': 'Acme',
+            'company_linkedin': '', 'company_domain': 'acme.com'}
+    needed = [dict(base, record_id='p-cased', linkedin=CASED),
+              dict(base, record_id='p-lower', linkedin=LOWER),
+              dict(base, record_id='p-slug', linkedin='https://www.linkedin.com/in/Jane-Doe')]
+    fx = _CaseSensitiveScraper(cfg)
+    tmp = tempfile.mkdtemp()
+    try:
+        code, rep = presence.run_presence(needed=needed, label='case', apify=fx, today=TODAY,
+                                          cache_dir=tmp, runs_directory=tmp, config=cfg)
+    finally:
+        shutil.rmtree(tmp)
+    check('case run: exit 0, balanced', (code, rep['balanced']), (0, True))
+    ids = [i['profileIds'] for _a, i in fx.calls if 'profileIds' in i]
+    urls = [i['urls'] for _a, i in fx.calls if 'urls' in i]
+    check('member ids sent with their case, as stored',
+          ids, [[CASED.rsplit('/', 1)[1], LOWER.rsplit('/', 1)[1]]])
+    check('a slug URL sent as given', urls, [['https://www.linkedin.com/in/Jane-Doe']])
+    check('verdicts', _verdicts(rep), {'p-cased': 'strong', 'p-lower': 'weak', 'p-slug': 'strong'})
+    flags = {(f['id'], f['reason']) for f in rep['stages'][0]['flags']}
+    check('the lowercased id is flagged bad_linkedin_id', flags,
+          {('p-lower', 'presence:bad_linkedin_id')})
+    check('the error item is not charged: 2 profile reads, no activity read',
+          round((rep.get('cost') or {}).get('total_usd', -1), 6),
+          round(2 * cfg['unit_cost_usd']['presence_profile'], 6))
+
+
 def test_activity_window() -> None:
     from datetime import date
     since = date(2026, 7, 10)
@@ -246,6 +378,7 @@ def test_cli() -> None:
 
 
 TESTS = (test_vocabulary, test_urls_and_urns, test_same_company, test_judge_profile,
+         test_scraper_error_item, test_experience_fallback, test_case_kept_end_to_end,
          test_activity_window, test_fixture_run, test_budget, test_actor_failures, test_cli)
 
 

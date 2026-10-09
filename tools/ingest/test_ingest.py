@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from .enrich import classify
 from .normalize import (
     Row, clean_domain, clean_email, clean_linkedin, clean_person_name,
-    company_match_key, linkedin_variants, normalize,
+    company_match_key, linkedin_match_key, linkedin_variants, normalize,
 )
 # One-way import: test_ledger.py never imports this module, so this isn't a
 # cycle. Its TESTS are run from this file's main() too, so the single
@@ -85,6 +85,40 @@ def test_linkedin() -> None:
     check("variants include canonical first",
           linkedin_variants("https://www.linkedin.com/in/foo")[0],
           "https://www.linkedin.com/in/foo")
+
+    # THE BUG (2026-10-09): a member id is case-sensitive. Lowercased, LinkedIn,
+    # Apify and Unipile all reject it, and 94 of 114 no-email L4/L3 people came
+    # back from the presence read unreadable. The id keeps its case; the rest
+    # of the canonical form (https, www., no query, no trailing slash) holds.
+    member = "https://www.linkedin.com/in/ACwAAAjK4lMBMvlmGNm9V_2PFLQmGXYJFaR21uA"
+    check("member id keeps its case", clean_linkedin(member), member)
+    check("member id: query and trailing slash still go",
+          clean_linkedin(member + "/?miniProfileUrn=urn%3Ali%3Afs"), member)
+    check("member id: scheme, host and country folded, id kept",
+          clean_linkedin("HTTP://UK.LinkedIn.com/IN/ACoAABcdEfGh/"),
+          "https://www.linkedin.com/in/ACoAABcdEfGh")
+    check("member id recognised case-insensitively (kept as given)",
+          clean_linkedin("linkedin.com/in/acwaaxyz"), "https://www.linkedin.com/in/acwaaxyz")
+    check("a public slug still lowercases",
+          clean_linkedin("https://www.linkedin.com/in/Jane-Doe-ACwAA1"),
+          "https://www.linkedin.com/in/jane-doe-acwaa1")
+    check("a company page still lowercases",
+          clean_linkedin("https://www.linkedin.com/company/ACwAA-Homes/"),
+          "https://www.linkedin.com/company/acwaa-homes")
+    check("variants keep the member id's case",
+          linkedin_variants(member)[1], "http://www.linkedin.com/in/ACwAAAjK4lMBMvlmGNm9V_2PFLQmGXYJFaR21uA")
+    check("match key ignores case", linkedin_match_key(member), member.lower())
+    check("match key of nothing", linkedin_match_key("  "), None)
+
+    # One person twice in a file, once with the id's case and once without:
+    # still one row (the in-batch dedupe compares case-insensitively).
+    kept, dropped = normalize([
+        {"name": "Ann Low", "linkedin": member, "company": "Acme", "domain": "acme.com"},
+        {"name": "Ann Low", "linkedin": member.lower(), "company": "Acme", "domain": "acme.com"},
+    ], _FakeMapping())
+    check("member id in two cases: one row kept", [r.linkedin for r in kept], [member])
+    check("member id in two cases: the other is an in-batch duplicate",
+          [d.reason for d in dropped], ["in_batch_duplicate"])
 
 
 # ------------------------------------------------------------------- email
@@ -2445,6 +2479,69 @@ def test_resolver_live_paths() -> None:
     pre._person_by_linkedin(url)
     pre._person_by_linkedin(url, try_variants=True)
     check("variants: preloaded issues no calls", pre.attio.lookups, [])
+
+
+def test_resolver_linkedin_case() -> None:
+    """A member id now keeps its case (`clean_linkedin`), but Attio still
+    holds the lowercased spellings written before 2026-10-09. The same
+    person in either case must resolve to the one record, preloaded and
+    live, or every re-ingest of those people creates a duplicate."""
+    from .resolve import COMPANIES, PEOPLE, Resolver
+
+    cased = "https://www.linkedin.com/in/ACwAAAjK4lMBMvlmGNm9V_2PFLQmGXYJFaR21uA"
+    lower = cased.lower()
+
+    def person(rid, url):
+        return {"id": {"record_id": rid}, "values": {"linkedin": [{"value": url}]}}
+
+    class FakeAttio:
+        """Attio's `linkedin` filter ignores case (checked live 2026-10-09:
+        shorthand, `$eq` and `$contains` all matched an uppercased id)."""
+        def __init__(self, people):
+            self.people = people
+            self.lookups: list = []
+
+        def query(self, obj, filter=None, limit=500):
+            return list(self.people) if obj == PEOPLE else []
+
+        def resolve_by(self, obj, attribute, value):
+            self.lookups.append(value)
+            return next((p for p in self.people
+                         if Attio.value(p, attribute).lower() == value.lower()), None)
+
+    from .attio import Attio
+
+    # Preloaded: stored lowercase, incoming with its case, and the reverse.
+    for stored, incoming, label in ((lower, cased, "stored lowercase, incoming cased"),
+                                    (cased, lower, "stored cased, incoming lowercase")):
+        a = FakeAttio([person("p-1", stored)])
+        r = Resolver(a)
+        r.preload()
+        got = r.person(linkedin=incoming)
+        check(f"preloaded, {label}: same person, by linkedin",
+              (Attio.record_id(got.record) if got.record else None, got.matched_by),
+              ("p-1", "linkedin"))
+        check(f"preloaded, {label}: canonical key, no variant walk",
+              (r.stats.get("matched_linkedin"), r.stats.get("matched_linkedin_variant")), (1, None))
+        check(f"preloaded, {label}: no live call", a.lookups, [])
+
+    # Live: one query with the id as given, Attio matches it case-insensitively.
+    a = FakeAttio([person("p-1", lower)])
+    r = Resolver(a)
+    got = r.person(linkedin=cased)
+    check("live, stored lowercase, incoming cased: same person",
+          (got.record and Attio.record_id(got.record), got.matched_by), ("p-1", "linkedin"))
+    check("live: the id goes to Attio with its case, once", a.lookups, [cased])
+    r.person(linkedin=lower)
+    check("live: the other spelling is a cache hit", a.lookups, [cased])
+
+    # A record created this run is remembered under the case-free key too.
+    a = FakeAttio([])
+    r = Resolver(a)
+    r.remember_person(cased, None, person("p-new", cased))
+    check("remembered person found by the lowercase spelling",
+          (r.person(linkedin=lower).record or {}).get("id"), {"record_id": "p-new"})
+    check("remembered: no live call", a.lookups, [])
 
 
 def test_resolver_company_of() -> None:
@@ -5432,7 +5529,8 @@ def main() -> int:
                    test_events, test_icp_gate, test_preflight_campaign, test_preflight_leads,
                    test_instantly_client, test_attio_batches, test_dispatch_gate,
                    test_planner_writeback, test_dispatch_lead_cap_integration,
-                   test_preload_threshold, test_resolver_live_paths, test_resolver_company_of,
+                   test_preload_threshold, test_resolver_live_paths,
+                   test_resolver_linkedin_case, test_resolver_company_of,
                    test_writer_names, test_preflight_cli,
                    test_ledger_ingest_stations, test_ledger_dispatch_stations,
                    test_dispatch_batch_allowlist,

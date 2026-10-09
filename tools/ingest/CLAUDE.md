@@ -2315,6 +2315,13 @@ gotchas, not specific to either sending provider.)*
 - **LinkedIn URLs must keep `www.`** — all 277 sampled Attio records store
   `https://www.linkedin.com/...`. Canonicalising to a bare host makes every
   LinkedIn lookup miss, silently degrading the cascade to email-only.
+- **A LinkedIn member id keeps its case** (`/in/ACwAA...`, `/in/ACoAA...`).
+  It is case-sensitive: lowercased, LinkedIn, Apify and Unipile all reject
+  it. `clean_linkedin` lowercased whole URLs until 2026-10-09, and 94 of 114
+  no-email L4/L3 people then failed the presence read. Public slugs still
+  lowercase. Attio holds both spellings now, so every LinkedIn match or
+  index goes through `linkedin_match_key` (lowercase), never the raw
+  string; Attio's own `linkedin` filter already ignores case (checked live).
 - **Cache misses, not just hits.** `dict.get(k) is None` re-queries every
   unmatched key forever.
 - **Screening must not block on enrollment row status.** 10,118 rows sit at

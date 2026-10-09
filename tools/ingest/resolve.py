@@ -45,7 +45,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .attio import Attio
-from .normalize import company_match_key, linkedin_variants
+from .normalize import company_match_key, linkedin_match_key, linkedin_variants
 
 PEOPLE = "people"
 COMPANIES = "companies"
@@ -132,9 +132,9 @@ class Resolver:
         if progress:
             progress("indexing people")
         for record in self.attio.query(PEOPLE):
-            url = Attio.value(record, "linkedin")
+            url = linkedin_match_key(Attio.value(record, "linkedin"))
             if url:
-                self._by_linkedin.setdefault(url.strip().lower(), record)
+                self._by_linkedin.setdefault(url, record)
             for entry in (record.get("values") or {}).get("email_addresses") or []:
                 email = entry.get("email_address")
                 if email:
@@ -305,7 +305,7 @@ class Resolver:
         if not record:
             return
         if linkedin:
-            self._by_linkedin[linkedin] = record
+            self._by_linkedin[linkedin_match_key(linkedin)] = record
         if email:
             self._by_email[email] = record
 
@@ -318,13 +318,22 @@ class Resolver:
         and if email is also absent we create a duplicate. So the variant probe
         exists, but it is opt-in (see `person()`) because it costs extra round
         trips on every row that uses it.
+
+        **Case-insensitive** on both paths, because Attio holds both spellings
+        of a member id (`ACwAA...` as LinkedIn gives it, and `acwaa...` from
+        before `clean_linkedin` kept its case). The index and the cache are
+        keyed by `linkedin_match_key`; the live query sends the URL as given,
+        and Attio's `linkedin` filter already ignores case (shorthand, `$eq`
+        and `$contains` all matched an all-uppercase spelling of a stored
+        id, checked live 2026-10-09).
         """
+        key = linkedin_match_key(url)
         _MISS = object()
-        cached = self._by_linkedin.get(url, _MISS)
+        cached = self._by_linkedin.get(key, _MISS)
         # A cached *miss* still counts as cached — `.get(url) is None` would
         # re-query every unmatched URL forever. Only re-look when we're being
         # asked to widen the search and haven't already done so.
-        if cached is not _MISS and not (try_variants and url not in self._variants_tried):
+        if cached is not _MISS and not (try_variants and key not in self._variants_tried):
             return cached
         # A preloaded index is complete: a key that isn't in it doesn't exist.
         if self.preloaded and not try_variants:
@@ -335,23 +344,23 @@ class Resolver:
             # dict walk, not an API call. Querying Attio here cost 4-6 live
             # round trips per unmatched row — on an all-new file that was every
             # row, and rate-limit backoff made it ~6s each (2026-09-02).
-            self._variants_tried.add(url)
+            self._variants_tried.add(key)
             found = None
             for variant in linkedin_variants(url):
-                found = self._by_linkedin.get(variant.strip().lower())
+                found = self._by_linkedin.get(linkedin_match_key(variant))
                 if found:
                     self._tick("matched_linkedin_variant")
                     break
-            self._by_linkedin[url] = found
+            self._by_linkedin[key] = found
             return found
 
         candidates = [url]
         if try_variants:
-            self._variants_tried.add(url)
+            self._variants_tried.add(key)
             # The canonical spelling was already asked for on the first pass
             # (that miss is what brought us here), so don't ask it again.
             candidates = [v for v in linkedin_variants(url)
-                          if not (v == url and url in self._by_linkedin)]
+                          if not (v == url and key in self._by_linkedin)]
 
         found = None
         for variant in candidates:
@@ -360,7 +369,7 @@ class Resolver:
                 if variant != url:
                     self._tick("matched_linkedin_variant")
                 break
-        self._by_linkedin[url] = found
+        self._by_linkedin[key] = found
         return found
 
     def _person_by_email(self, email: str) -> dict | None:

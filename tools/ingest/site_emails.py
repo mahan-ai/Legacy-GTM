@@ -31,7 +31,7 @@ import json
 import os
 from datetime import date, timedelta
 
-from .normalize import clean_domain, clean_linkedin, clean_person_name
+from .normalize import clean_domain, clean_linkedin, clean_person_name, linkedin_match_key
 
 FACT_NAME = 'site_email'
 VALID_DAYS = 30
@@ -101,15 +101,16 @@ class SiteEmails:
             email = str(fact['value']).strip().lower()
             linkedin = clean_linkedin(fact.get('linkedin') or None)
             if linkedin:
-                self.by_linkedin[linkedin] = email
+                self.by_linkedin[linkedin_match_key(linkedin)] = email
             name = clean_person_name(fact.get('full_name') or None)[0]
             domain = clean_domain(fact.get('domain') or None)
             if name and domain:
                 self.by_name[(_name_key(name), domain)] = email
 
     def email_for(self, row) -> str | None:
-        if getattr(row, 'linkedin', None) and row.linkedin in self.by_linkedin:
-            return self.by_linkedin[row.linkedin]
+        key = linkedin_match_key(getattr(row, 'linkedin', None))
+        if key and key in self.by_linkedin:
+            return self.by_linkedin[key]
         return self.by_name.get((_name_key(getattr(row, 'name', None)),
                                  getattr(row, 'company_domain', None) or ''))
 

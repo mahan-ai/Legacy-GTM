@@ -17,8 +17,13 @@ Unipile seats (a seat read is a profile view the prospect sees, and it
 spends the seat's daily view budget):
 
   1. `harvestapi~linkedin-profile-scraper`, one read per person
-     (~$0.004): `currentPosition` (still at the account?) and
-     `connectionsCount`.
+     (~$0.004): `currentPosition` (still at the account? when it is empty,
+     the `experience` entries with no end date) and `connectionsCount`.
+     A URL goes to the actor exactly as stored: a member id
+     (`/in/ACwAA...`) is case-sensitive. The scraper answers an id it
+     cannot read with an error item, which grades weak as
+     `presence:profile_missing` (or `presence:bad_linkedin_id` when the
+     stored id was lowercased), never as "no current position".
   2. Only for people still there with under 500 connections:
      `harvestapi~linkedin-profile-posts` (newest post since 90 days ago,
      reposts included, ~$0.002 a post returned), then
@@ -177,13 +182,64 @@ def same_company(position: dict, need: dict) -> bool:
     return len(short) >= NAME_PREFIX_MIN and long_.startswith(short)
 
 
+# Fields only a real profile item carries. The scraper answers an id it
+# cannot read with an error item in the profile's place (2026-10-09, 94 of
+# them: `{"status": 400, "error": "You need to provide at least one valid
+# argument...", "originalQuery": {...}, "free": true, ...}`), which has none.
+_PROFILE_FIELDS = ('currentPosition', 'experience', 'connectionsCount', 'publicIdentifier',
+                   'linkedinUrl', 'firstName', 'lastName', 'headline')
+
+
+def scraper_error(item) -> bool:
+    """Is this not a profile? No item, an `error` / `status` item, or one
+    with none of the profile fields."""
+    if not isinstance(item, dict) or not item:
+        return True
+    if 'error' in item or 'status' in item:
+        return True
+    return not any(k in item for k in _PROFILE_FIELDS)
+
+
+def lowercased_member_id(url: str | None) -> bool:
+    """A member-id URL (`/in/acwaa...`, `/in/acoaa...`) with no uppercase
+    left in the id: it was lowercased somewhere upstream, and LinkedIn ids
+    are case-sensitive, so no scraper can read it."""
+    kind, value = profile_key(url)
+    return kind == 'id' and value == value.lower()
+
+
+def _undated_end(end) -> bool:
+    """An `experience` endDate that means "still there": none at all, or
+    the scraper's `{"text": "Present"}` (no year)."""
+    if not end:
+        return True
+    return (isinstance(end, dict) and not end.get('year')
+            and str(end.get('text') or '').strip().lower() in ('', 'present'))
+
+
+def current_positions(item: dict) -> list[dict]:
+    """`currentPosition`, else the `experience` entries with no end date.
+    The scraper leaves `currentPosition: []` when the current role has no
+    dates at all (2026-10-09: 8 of 20 profiles, each with an `experience`
+    entry whose start and end dates are both null)."""
+    positions = [p for p in (item.get('currentPosition') or []) if isinstance(p, dict)]
+    if positions:
+        return positions
+    return [e for e in (item.get('experience') or [])
+            if isinstance(e, dict) and _undated_end(e.get('endDate'))]
+
+
 def judge_profile(item: dict | None, need: dict) -> tuple[str | None, str, str]:
     """`(verdict, why, flag)` from one profile item; verdict None means
     "still there, under 500 connections: read their activity". `flag` is
-    a presence flag code or ''."""
-    if not item:
+    a presence flag code or ''. A scraper error item is never read as a
+    profile: it is the profile missing, not a profile with no position."""
+    if scraper_error(item):
+        if lowercased_member_id(need.get('linkedin')):
+            return (WEAK, 'LinkedIn member id is stored lowercase; the id is case-sensitive, '
+                          'so the scraper cannot read it', 'presence:bad_linkedin_id')
         return WEAK, 'profile not returned by the scraper', 'presence:profile_missing'
-    positions = [p for p in (item.get('currentPosition') or []) if isinstance(p, dict)]
+    positions = current_positions(item)
     if not positions:
         return WEAK, 'no current position on the profile', 'presence:no_current_position'
     if not any(same_company(p, need) for p in positions):
@@ -355,10 +411,15 @@ def run_presence(*, needed, label: str, cap_usd: float | None = None, apify=None
     for kind, values in (('urls', urls), ('profileIds', ids)):
         if not values:
             continue
+        # The values go as given: a member id is case-sensitive, and the
+        # lowercased ones are exactly what the scraper cannot read.
         run = apify.run_actor(pcfg['profile_actor'],
                               {kind: values, 'profileScraperMode': pcfg['profile_mode']})
-        budget.charge('presence_profile', n=len(run.items),
-                      usd=max(run.usd, budget.estimate('presence_profile', len(run.items))))
+        # An error item is free (`"free": true`): only profiles are charged,
+        # so a batch of unreadable ids does not eat the activity reads' budget.
+        read = sum(1 for item in run.items if not scraper_error(item))
+        budget.charge('presence_profile', n=read,
+                      usd=max(run.usd, budget.estimate('presence_profile', read)))
         if run.status != 'SUCCEEDED':
             failed_profile = True
             for v in values:
@@ -374,7 +435,8 @@ def run_presence(*, needed, label: str, cap_usd: float | None = None, apify=None
                 slug = (item.get('publicIdentifier') or '').lower()
                 rid = next((r for k, r in by_query.items() if slug and k.endswith(f'/in/{slug}')),
                            None)
-            if rid is not None and rid not in profiles:
+            # A real profile beats an error item for the same person.
+            if rid is not None and (rid not in profiles or scraper_error(profiles[rid])):
                 profiles[rid] = item
 
     # ---- 3. verdict from the profile, or read the activity

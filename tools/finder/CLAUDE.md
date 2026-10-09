@@ -54,9 +54,18 @@ python3 -m tools.finder.test_presence
 - **Still at the account** = any current position whose company page
   (slug or universal name), name (`rank._company_key`), or name prefix
   (6+ characters) matches the account: one piece of evidence is enough,
-  because a false `left` also stops the person's email. No current
-  position, or no profile returned = `weak` (flags
-  `presence:no_current_position` / `presence:profile_missing`).
+  because a false `left` also stops the person's email. "Current" is
+  `currentPosition`, else the `experience` entries with no end date (the
+  scraper leaves `currentPosition: []` when the role has no dates: 8 of 20
+  live profiles, 2026-10-09). No current position, or no profile returned
+  = `weak` (flags `presence:no_current_position` /
+  `presence:profile_missing`). The scraper answers an id it cannot read
+  with an error item (`status` 400, `error`, `free: true`, no profile
+  fields): that is the profile missing, never "no current position", and
+  is not charged. When the stored member id is all lowercase
+  (`/in/acwaa...`) the flag is `presence:bad_linkedin_id`: the id is
+  case-sensitive and needs its original case back in Attio. URLs go to
+  the actor exactly as stored.
 - **Only the verdict is stored** (PRD 12 §9.6): counts and dates decide,
   then are dropped; the reason is words ("connections 500+").
 - **The 30-day cache** is the facts files themselves: every unexpired

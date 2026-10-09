@@ -158,26 +158,35 @@ def clean_email(raw: str | None) -> str | None:
 
 def clean_linkedin(raw: str | None) -> str | None:
     """Canonical form: `https://www.linkedin.com/in/slug` — lowercase, no query
-    string, no trailing slash.
+    string, no trailing slash. One exception to the lowercase: a member id.
 
     The `www.` is kept deliberately. Every one of the 277 LinkedIn URLs sampled
-    from Attio is stored `https://www.`, and the resolver matches on exact
-    string. Canonicalising to a bare host would mean no scraped row ever matches
-    an existing person by LinkedIn — the cascade silently degrades to email-only,
-    which is precisely the single-key fragility that duplicated Victor
-    Valenzuela. Match the data that exists; don't impose a tidier format on it.
+    from Attio is stored `https://www.`, and the resolver matches on the
+    string (case-insensitively, see `linkedin_match_key`). Canonicalising to a
+    bare host would mean no scraped row ever matches an existing person by
+    LinkedIn — the cascade silently degrades to email-only, which is precisely
+    the single-key fragility that duplicated Victor Valenzuela. Match the data
+    that exists; don't impose a tidier format on it.
+
+    **A member id keeps its case** (`/in/ACwAAAjK4lMB...`, `/in/ACoAA...`).
+    It is case-sensitive: lowercased, LinkedIn, Apify and Unipile all reject
+    it. Lowercasing it here put unreadable ids on Attio people, and on
+    2026-10-09 94 of 114 no-email L4/L3 people came back from the presence
+    read as scraper errors, which cut LinkedIn supply to nearly zero. A public
+    slug (`/in/jane-doe`) is case-insensitive and stays lowercase.
     """
     if not raw:
         return None
-    u = raw.strip().lower()
+    u = raw.strip()
     if not u:
         return None
-    if u.startswith("//"):
+    low = u.lower()
+    if low.startswith("//"):
         u = "https:" + u
-    elif not u.startswith(("http://", "https://")):
+    elif not low.startswith(("http://", "https://")):
         u = "https://" + u
     parts = urlsplit(u)
-    host = parts.netloc
+    host = parts.netloc.lower()
     if not host.replace("www.", "").endswith("linkedin.com"):
         return None
     path = parts.path.rstrip("/")
@@ -185,7 +194,34 @@ def clean_linkedin(raw: str | None) -> str | None:
         return None
     # Country subdomains (uk.linkedin.com, de.linkedin.com) address the same
     # profile; fold them so one person isn't two records.
-    return f"https://www.linkedin.com{path}"
+    return f"https://www.linkedin.com{_linkedin_path(path)}"
+
+
+# A LinkedIn member id (the URN form Sales Navigator and the finder's Short
+# mode return) starts `ACwAA` or `ACoAA`. Matched case-insensitively, so an
+# id that was already lowercased is still recognised as one.
+_MEMBER_ID = re.compile(r"^ac[wo]aa", re.IGNORECASE)
+
+
+def _linkedin_path(path: str) -> str:
+    """The path lowercased, except a member id after `/in/`, kept as given."""
+    low = path.lower()
+    if low.startswith("/in/"):
+        segment = path[4:].split("/", 1)[0]
+        if _MEMBER_ID.match(segment):
+            return "/in/" + segment + low[4 + len(segment):]
+    return low
+
+
+def linkedin_match_key(url: str | None) -> str | None:
+    """The key two LinkedIn URLs are compared or indexed on: trimmed and
+    lowercased. Never what gets stored or sent (a member id must keep its
+    case there, see `clean_linkedin`). Attio stores both spellings of a
+    member id today, the lowercased ones from before 2026-10-09, so any
+    match on the stored value has to ignore case."""
+    if not url:
+        return None
+    return url.strip().lower() or None
 
 
 def linkedin_variants(url: str | None) -> list[str]:
@@ -493,8 +529,8 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
         dupe_of = None
         if row.email and row.email in seen_email:
             dupe_of = seen_email[row.email]
-        elif row.linkedin and row.linkedin in seen_linkedin:
-            dupe_of = seen_linkedin[row.linkedin]
+        elif row.linkedin and linkedin_match_key(row.linkedin) in seen_linkedin:
+            dupe_of = seen_linkedin[linkedin_match_key(row.linkedin)]
         if dupe_of is not None:
             dropped.append(Dropped(i, "in_batch_duplicate", f"row {dupe_of}"))
             continue
@@ -510,7 +546,8 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
             key = (" ".join(row.name.lower().split()), row.company_domain)
             earlier = seen_name.get(key)
             if earlier is not None and not (
-                    (row.linkedin and earlier.linkedin and row.linkedin != earlier.linkedin)
+                    (row.linkedin and earlier.linkedin
+                     and linkedin_match_key(row.linkedin) != linkedin_match_key(earlier.linkedin))
                     or (row.email and earlier.email)):
                 keep, drop = (row, earlier) if row.email else (earlier, row)
                 if drop.linkedin and not keep.linkedin:
@@ -520,7 +557,7 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
                                        f"row {keep.source_index}"))
                 if drop is row:
                     if keep.linkedin:
-                        seen_linkedin[keep.linkedin] = keep.source_index
+                        seen_linkedin[linkedin_match_key(keep.linkedin)] = keep.source_index
                     continue
                 # The email row replaces the earlier one in the batch.
                 kept.remove(earlier)
@@ -530,7 +567,7 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
         if row.email:
             seen_email[row.email] = i
         if row.linkedin:
-            seen_linkedin[row.linkedin] = i
+            seen_linkedin[linkedin_match_key(row.linkedin)] = i
 
         kept.append(row)
 

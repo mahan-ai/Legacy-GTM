@@ -517,9 +517,16 @@ PRESENCE_FLAGS: dict[str, frozenset[str]] = {
         # spend); detail = the run's found_at.
         'presence:cached',
         # Apify returned no profile for the URL (private, deleted, or
-        # unreadable): verdict weak until it is re-checked in 30 days.
+        # unreadable), or an error item in its place (`error` / `status`,
+        # no profile fields): verdict weak until it is re-checked in 30 days.
         'presence:profile_missing',
-        # the profile lists no current position: still at the account cannot
+        # the profile was not returned and the URL's member id is all
+        # lowercase (`/in/acwaa...`): a member id is case-sensitive, so the
+        # scraper cannot read it; the stored id needs its original case back.
+        # Verdict weak. 94 of 114 people on 2026-10-09.
+        'presence:bad_linkedin_id',
+        # the profile lists no current position (neither `currentPosition`
+        # nor an undated `experience` entry): still at the account cannot
         # be confirmed, verdict weak.
         'presence:no_current_position',
     }),
