@@ -385,7 +385,7 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
         person = people[key]
         original_hook = person.get('hook', '')
         verdict = row.get('verdict')
-        if verdict == 'hold':
+        if isinstance(verdict, str) and verdict.strip().lower() == 'hold':  # 'HOLD' too
             why = row.get('reasons')
             why = [str(r) for r in why if r] if isinstance(why, list) else [str(why or '')]
             detail = '; '.join(r for r in why if r.strip()) or 'no reason given'

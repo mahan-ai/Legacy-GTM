@@ -912,6 +912,18 @@ def test_judge_ingest() -> None:
               [(x['reason'], x['detail']) for x in stage22b.to_dict()['stopped']],
               [('judge:hold', 'no reason given')])
 
+        # A model that shouts the verdict ('HOLD') still holds: a hold that
+        # fell through as a pass would send the email.
+        state22c = _state({'jud22d@x.com': _entry(status='written', hook=clean_hook,
+                                                   company='Acme', domain='acme.com')})
+        judge.prepare(run, state22c, batch_size=10)
+        stage22c = new_ledger().stage('judge')
+        judge.ingest(run, state22c, [{'people': [{'key': 'jud22d@x.com', 'verdict': ' HOLD ',
+                                                   'reasons': ['deceased'], 'hook': ''}]}], stage22c)
+        check("JUD-22: an upper-case HOLD still holds",
+              (state22c['people']['jud22d@x.com']['status'],
+               [x['reason'] for x in stage22c.to_dict()['stopped']]), ('stopped', ['judge:hold']))
+
 
 TESTS = (test_angles, test_identify, test_tier, test_write,
          test_judge_regex, test_judge_ingest)
