@@ -57,8 +57,9 @@ def hookable(entries: list[dict]) -> list[dict]:
 
 
 def research_list(routed: list[models.Routed], stage) -> tuple[list[dict], list[dict]]:
-    """(person_list, stamps). ONLY podcast and mentorship picks arrive at
-    `stage` — a sales or content pick is not a row of this stage at all.
+    """(person_list, stamps). Podcast and mentorship picks, and LinkedIn
+    picks of any lane, arrive at `stage` — an email sales or content pick is
+    not a row of this stage at all.
 
       hook_status 'approved' -> stage.pass_on + stage.flag('research:already_approved')
       hook_status 'rejected' -> stage.stop('research:hook_rejected')
@@ -79,7 +80,11 @@ def research_list(routed: list[models.Routed], stage) -> tuple[list[dict], list[
 
     for r in routed:
         pick = r.pick
-        if pick.lane not in RESEARCH_LANES:
+        # A LinkedIn pick's message 1 is its hook in every lane (sales
+        # included: the LinkedIn copy opens on {{outreach_hook}}), so it is
+        # researched whatever its lane (2026-10-09: li1's 4 LinkedIn sales
+        # picks reached the engine path with no hook).
+        if pick.lane not in RESEARCH_LANES and pick.channel != models.LINKEDIN:
             continue
         stage.arrive(pick)
 

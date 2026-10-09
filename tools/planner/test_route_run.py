@@ -738,6 +738,14 @@ def test_research_list() -> None:
     check('stamps: exactly one (blank hook_status)', len(stamps), 1)
     check('stamps: the blank one', stamps[0]['record_id'], 'res-blank')
 
+    # 2026-10-09: a LinkedIn pick's message 1 is its hook in every lane, so a
+    # LinkedIn SALES pick is researched; an email sales pick still is not.
+    li_sales = _pick('res-li-sales', lane='sales', channel='LinkedIn', person=_person('res-li-sales'))
+    stage2 = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('research')
+    pl2, _ = research.research_list([_routed(li_sales), _routed(not_research)], stage2)
+    check('research: LinkedIn sales pick arrives, email sales does not', stage2.to_dict()['arrived'], 1)
+    check('research: LinkedIn sales pick is in person_list', [e['record_id'] for e in pl2], ['res-li-sales'])
+
     # Lane is Title Case for intake._ALLOWED_LANES, not the lowercase
     # Campaigns-tab vocabulary PersonPick.lane speaks.
     blank_entry = next(e for e in person_list if e['record_id'] == 'res-blank')
