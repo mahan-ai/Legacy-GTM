@@ -331,6 +331,10 @@ def test_mail_domain_needs_two_shared_addresses() -> None:
           mail_domain(_account('acme.com', known_emails=list(_ACME_KNOWN[:2]) + list(_HREH_KNOWN))),
           'acme.com')
     check('no known emails is the website domain', mail_domain(_account('acme.com')), 'acme.com')
+    check('staff on personal gmail never move the guess to gmail.com',
+          mail_domain(_account('acme.com', known_emails=[('Ann', 'Lee', 'annlee@gmail.com'),
+                                                         ('Bo', 'Ray', 'boray@Gmail.com')])),
+          'acme.com')
 
 
 def test_convention_guess_goes_to_the_shared_mail_domain() -> None:

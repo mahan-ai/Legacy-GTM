@@ -57,6 +57,7 @@ import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
+from ..ingest.normalize import FREE_EMAIL_DOMAINS
 from .models import Account, ApifyRun, Person, bare_domain
 
 PATTERNS: tuple[str, ...] = (
@@ -318,9 +319,13 @@ def mail_domain(account: Account) -> str:
     Verified `known_emails` share (ties go to the website domain), else
     `account.domain`. Reach leak 2026-10-09: humphreymanagement.com's mail
     is on hrehllc.com, texasbmg.com's on baymgmtgroup.com — guesses built on
-    the website domain were rejected every time."""
+    the website domain were rejected every time. A free-mail host
+    (gmail.com, ...) never counts: staff on personal gmail would otherwise
+    send guesses to strangers' mailboxes."""
     hosts = Counter((e or '').strip().lower().rsplit('@', 1)[-1]
                     for _, _, e in account.known_emails if '@' in (e or ''))
+    for free in FREE_EMAIL_DOMAINS & set(hosts):
+        del hosts[free]
     top, n = (hosts.most_common(1) or [('', 0)])[0]
     return top if n >= 2 and hosts[bare_domain(account.domain) or ''] < n else account.domain
 
