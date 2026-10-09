@@ -116,6 +116,11 @@ FLAGS: dict[str, frozenset[str]] = {
         # from judge:no_invite (no ask at all): this one DID ask, just for
         # the wrong thing.
         'judge:wrong_lane_invite',
+        # sales tier (LinkedIn sales picks, 2026-10-09): the hook asks
+        # something (the message after it carries the one ask), or it
+        # pitches (AI, tours, the offer).
+        'judge:sales_ask',
+        'judge:sales_pitch',
         'judge:model_reject',
         'judge:rewritten',
         'judge:dropped_to_mentorship',

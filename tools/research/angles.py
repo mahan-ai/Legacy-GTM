@@ -53,14 +53,20 @@ ANGLE_FITS: dict[str, frozenset[str]] = {
 }
 
 
-def _free_fits(kind: str, used: set[str]) -> list[str]:
-    """Angles that fit `kind` and are not already `used`, in canonical
-    `ANGLES` order (so the choice among ties is deterministic)."""
-    return [a for a in ANGLES if a not in used and kind in ANGLE_FITS[a]]
+# A sales hook (LinkedIn sales pick, 2026-10-09) never mentions AI or the
+# podcast, so it never opens on a chatgpt search or a podcast-guest search.
+SALES_AVOID: frozenset[str] = frozenset({'chatgpt', 'looking for guests'})
+
+
+def _free_fits(kind: str, used: set[str], avoid: frozenset[str] = frozenset()) -> list[str]:
+    """Angles that fit `kind` and are not already `used` (or in `avoid`), in
+    canonical `ANGLES` order (so the choice among ties is deterministic)."""
+    return [a for a in ANGLES if a not in used and a not in avoid and kind in ANGLE_FITS[a]]
 
 
 def assign_angles(people: list[tuple[str, str]], *,
-                   taken: frozenset[str] = frozenset()) -> dict[str, str]:
+                   taken: frozenset[str] = frozenset(),
+                   avoid: dict[str, frozenset[str]] | None = None) -> dict[str, str]:
     """One distinct angle per person in `people` (`[(key, artifact_kind)]`),
     excluding `taken` (angles already used elsewhere in the same run).
 
@@ -70,16 +76,21 @@ def assign_angles(people: list[tuple[str, str]], *,
     an earlier pick can consume the one angle a later person needed. A
     person left with no free fitting angle maps to `''`; the caller
     (`write.ingest`) is the one that turns that into `write:no_angle`.
+    `avoid` maps a key to angles that person may never take (`SALES_AVOID`).
     """
+    avoid = avoid or {}
     kind_by_key = dict(people)
     unassigned = set(kind_by_key)
     used = set(taken)
     result: dict[str, str] = {}
 
+    def fits_of(k: str) -> list[str]:
+        return _free_fits(kind_by_key[k], used, avoid.get(k, frozenset()))
+
     while unassigned:
-        ordered = sorted(unassigned, key=lambda k: (len(_free_fits(kind_by_key[k], used)), k))
+        ordered = sorted(unassigned, key=lambda k: (len(fits_of(k)), k))
         key = ordered[0]
-        fits = _free_fits(kind_by_key[key], used)
+        fits = fits_of(key)
         if fits:
             angle = fits[0]
             result[key] = angle

@@ -25,7 +25,10 @@ _STRONG_KINDS = frozenset({'podcast', 'interview', 'news', 'award'})
 # values keeps it, full stop; the artifact-strength rule below is only the
 # fallback for someone nobody has assigned a lane to yet ('' or
 # 'Not assigned', `intake._ALLOWED_LANES`'s other two values).
-_FIXED_LANE_TIER: dict[str, str] = {'Podcast': 'podcast', 'Mentorship': 'mentorship'}
+# 'Sales' (2026-10-09, intake.SALES_LANE): a LinkedIn sales pick gets a
+# sales hook, never moved by `balance_lanes`.
+_FIXED_LANE_TIER: dict[str, str] = {'Podcast': 'podcast', 'Mentorship': 'mentorship',
+                                    'Sales': 'sales'}
 
 
 def _fixed_tier(entry: dict) -> str | None:

@@ -35,7 +35,12 @@ STAGE = 'stamp'
 # "Advisor" for the same lane (01-crm-schema.md, open issue). This tool
 # writes "Mentorship" and never "Advisor" until Luka rules — see
 # tools/research/CLAUDE.md, "things that will bite you again".
-TRACK_BY_TIER = {'podcast': 'Podcast', 'mentorship': 'Mentorship'}
+#
+# 'sales' (LinkedIn sales picks, 2026-10-09) -> 'Direct Sale': an existing
+# outreach_track option (01-crm-schema.md), the one schema.py and enrich.py
+# already map to the 'sales' approach, so the track on the record matches the
+# hook just written. No new option is created.
+TRACK_BY_TIER = {'podcast': 'Podcast', 'mentorship': 'Mentorship', 'sales': 'Direct Sale'}
 
 
 class SnapshotError(Exception):
@@ -71,7 +76,8 @@ def lowercase_first(hook: str) -> str:
 
 def stamp_values(entry: dict) -> dict:
     """The four fields a stamped person gets, and nothing else. `tier`
-    selects the track ('podcast' -> 'Podcast', 'mentorship' -> 'Mentorship');
+    selects the track ('podcast' -> 'Podcast', 'mentorship' -> 'Mentorship',
+    'sales' -> 'Direct Sale');
     any other tier is a programming error upstream (identify/tier should
     never hand stamp a row with no tier), so this raises rather than
     guessing a track."""

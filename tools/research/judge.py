@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING
 
 from ..ingest.ledger import LedgerError, Stage  # noqa: F401  (LedgerError: caller's contract)
 from .state import stop_row
+from .write import SALES_RULES
 
 if TYPE_CHECKING:
     from .state import RunDir
@@ -76,6 +77,18 @@ _MENTORSHIP_INVITE_PHRASES: tuple[str, ...] = (
     # Luka's approved mentorship endings (outreach-hooks "opener variable",
     # 2026-10-06): the hook ends on an advice lead-in and the body asks.
     'learn from', 'in my corner',
+)
+
+# Sales tier (2026-10-09): the hook carries NO ask (the LinkedIn message
+# after it asks), so any invite phrase, or a question mark, is a finding.
+_SALES_ASK_PHRASES: tuple[str, ...] = _MENTORSHIP_INVITE_PHRASES + (
+    'would love', "i'd love", 'id love', 'love to hear', 'would you',
+)
+# ...and it never pitches: no AI, tours or the offer (30 days, free).
+_SALES_PITCH_RE = re.compile(
+    r'\b(ai|a\.i|artificial intelligence|chatgpt|tours?|touring|free|trial|'
+    r'30[- ]days?|thirty days|assistant|voice agent)\b',
+    re.IGNORECASE,
 )
 
 GENERIC_TOKENS: frozenset[str] = frozenset({
@@ -140,7 +153,11 @@ def regex_judge(hook: str, *, company: str, domain: str = '', tier: str = '',
     and instead accepts an invite phrase drawn from the approved advisor copy
     (`_MENTORSHIP_INVITE_PHRASES`) or a question mark / "would love to" ask
     form; a mentorship hook that only describes and never asks is still
-    `judge:no_invite`. Every other tier value (including '' — a person
+    `judge:no_invite`. `tier == 'sales'` (a LinkedIn sales pick) wants NO
+    invite at all: a podcast mention is `judge:wrong_lane_invite`, any ask
+    (a question mark or an invite phrase) is `judge:sales_ask`, and a
+    mention of AI, tours or the offer is `judge:sales_pitch`. Every other
+    tier value (including '' — a person
     tier.py or the upstream lane hasn't labeled yet) keeps today's rule: a
     literal "podcast" mention is required."""
     text = hook or ''
@@ -169,7 +186,19 @@ def regex_judge(hook: str, *, company: str, domain: str = '', tier: str = '',
         findings.append(Finding('judge:discovery_verb', text[:40]))
 
     mentions_podcast = bool(re.search(r'\bpodcast\b', text, re.IGNORECASE))
-    if tier == 'mentorship':
+    if tier == 'sales':
+        if mentions_podcast:
+            findings.append(Finding('judge:wrong_lane_invite', 'sales hook names the podcast'))
+        asks = [p for p in _SALES_ASK_PHRASES
+                if re.search(rf'\b{re.escape(p)}\b', text, re.IGNORECASE)]
+        if '?' in text:
+            asks.insert(0, '?')
+        if asks:
+            findings.append(Finding('judge:sales_ask', ', '.join(asks)))
+        pitch = sorted({m.group(0).lower() for m in _SALES_PITCH_RE.finditer(text)})
+        if pitch:
+            findings.append(Finding('judge:sales_pitch', ', '.join(pitch)))
+    elif tier == 'mentorship':
         if mentions_podcast:
             findings.append(Finding('judge:wrong_lane_invite',
                                      'mentorship hook names the podcast'))
@@ -197,7 +226,8 @@ def regex_judge(hook: str, *, company: str, domain: str = '', tier: str = '',
 # decision layer before tier.py ever runs) mapped to the lowercase tier
 # vocabulary regex_judge's invite check reads. Mirrors tier.py's own
 # _FIXED_LANE_TIER so the two never drift.
-_LANE_TIER: dict[str, str] = {'Podcast': 'podcast', 'Mentorship': 'mentorship'}
+_LANE_TIER: dict[str, str] = {'Podcast': 'podcast', 'Mentorship': 'mentorship',
+                              'Sales': 'sales'}
 
 
 def _effective_tier(entry: dict, who: dict) -> str:
@@ -283,6 +313,8 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
                 batch_openers.append(opener)
 
         parts = [SKILLS_INSTRUCTION, "", _TASK, ""]
+        if any(_effective_tier(people[key], _who(people[key])) == 'sales' for key in keys):
+            parts.extend([SALES_RULES, ""])
         parts.extend(blocks)
         parts.append(
             f"This batch has {len(keys)} people; your people array must have "
@@ -319,7 +351,8 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
     judge:rewrite_failed (codes joined in `detail`), drop the person's tier
     to mentorship and clear their angle (so the next write pass reassigns
     one instead of it self-blocking via `taken`), and flag
-    judge:dropped_to_mentorship. Every regex finding is recorded as a flag
+    judge:dropped_to_mentorship. A sales-tier person keeps sales and is
+    requeued unflagged. Every regex finding is recorded as a flag
     regardless of whether the row ends up stopped.
 
     `judge:unparseable_response` and `judge:not_in_response` also call
@@ -410,11 +443,16 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
             codes = ','.join(f.code for f in findings)
             stage.stop(key, 'judge:rewrite_failed', detail=codes)
             summary['stopped'] += 1
-            person['tier'] = 'mentorship'
-            person['status'] = 'tiered'  # picked up a tier down next run
+            person['status'] = 'tiered'  # requeued for the next write pass
             person['angle'] = ''
-            stage.flag(key, 'judge:dropped_to_mentorship')
-            summary['dropped_to_mentorship'] += 1
+            # A sales pick stays sales: a mentorship hook would open a
+            # LinkedIn sales message with an advice ask.
+            if _effective_tier(person, who) == 'sales':
+                person['tier'] = 'sales'
+            else:
+                person['tier'] = 'mentorship'  # picked up a tier down next run
+                stage.flag(key, 'judge:dropped_to_mentorship')
+                summary['dropped_to_mentorship'] += 1
             continue
 
         opener = opener_key(final_hook)

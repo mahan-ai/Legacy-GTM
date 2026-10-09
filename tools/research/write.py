@@ -16,7 +16,7 @@ import os
 from typing import TYPE_CHECKING
 
 from ..ingest.ledger import LedgerError, Stage  # noqa: F401  (LedgerError: caller's contract)
-from .angles import assign_angles
+from .angles import SALES_AVOID, assign_angles
 from .state import stop_row
 
 if TYPE_CHECKING:
@@ -40,6 +40,31 @@ _TASK = (
     "\"{{firstName}}, {{outreach_hook}}\"). No em dashes. Never name the "
     "company. End on the invite. Mentorship-tier people get the casual "
     "company-level phrasing, not a fabricated artifact."
+)
+
+# Sales tier (2026-10-09): LinkedIn sales picks. The approved LinkedIn copy
+# (context/strategy/linkedin-copy-2026-10.md, `li/sales/...`) puts the hook
+# alone between "{{first_name}}," and the fixed proof + ask, so the hook
+# itself carries no invite and no pitch. Added to a write or judge prompt
+# only when that batch has a sales-tier person; judge.py imports this same
+# text so both stages hold the hook to one set of rules.
+SALES_RULES = (
+    "Sales-tier people (tier: sales) are LinkedIn sales picks. Their hook is "
+    "one personal line of 30 to 45 words, [provenance] + [the thing, one light "
+    "phrase], and it ends on the thing: NO invite and NO ask, never a question, "
+    "never a pitch, never a mention of AI, tours, the offer or the podcast. It "
+    "sits alone between \"{{first_name}},\" and the fixed message, which "
+    "carries the proof and the ask (\"Carroll, the Atlanta apartment operator, "
+    "booked 40% of its tours with an ai assistant that answered every call. "
+    "... Want me to send a short video of it booking a tour?\"). With no real "
+    "artifact (artifact kind none), use the no-artifact linkedin form, e.g. "
+    "\"i was looking for property management operators in <city> and found you "
+    "on linkedin.\" (it may be shorter than 30 words), worded differently for "
+    "each person. Sender voice comes from the pick's campaign id: '-mahan-' "
+    "sends from Mahan's LinkedIn, so the hook speaks as Mahan and never tells "
+    "Luka's own story; '-luka-' speaks as Luka. Same voice rules as every "
+    "hook: first word lowercase, no em or en dashes, never name their company, "
+    "never a discovery verb."
 )
 
 # a one-line gloss of what each angle means, for prompt clarity only — not
@@ -130,9 +155,17 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
     batches: list[list[str]] = []
     no_angle: list[str] = []
     for chunk in chunks:
-        candidates = [(key, (people[key].get('artifact') or {}).get('kind') or 'none')
-                      for key in chunk]
-        assigned = assign_angles(candidates, taken=frozenset())
+        candidates = []
+        avoid: dict[str, frozenset[str]] = {}
+        for key in chunk:
+            kind = (people[key].get('artifact') or {}).get('kind') or 'none'
+            if people[key].get('tier') == 'sales':
+                # Every sales pick here is a LinkedIn pick, so with no
+                # artifact it was found on linkedin (SALES_RULES' form).
+                kind = 'linkedin' if kind == 'none' else kind
+                avoid[key] = SALES_AVOID
+            candidates.append((key, kind))
+        assigned = assign_angles(candidates, taken=frozenset(), avoid=avoid)
 
         batch_keys: list[str] = []
         for key in chunk:
@@ -151,6 +184,8 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
     paths: list[str] = []
     for n, keys in enumerate(batches, start=1):
         parts = [SKILLS_INSTRUCTION, "", _TASK, ""]
+        if any(people[key].get('tier') == 'sales' for key in keys):
+            parts.extend([SALES_RULES, ""])
         for key in keys:
             parts.append(_person_block(key, people[key]))
         parts.append(

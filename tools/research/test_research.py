@@ -7,7 +7,7 @@ Owns nothing about intake, discover, identify, tier, write or judge itself —
 those are `test_spine.py` (Unit A) and `test_judgment.py` (Unit B), each
 exposing `main() -> int`; the listing researcher and facts file are
 `test_listings.py`, same contract. This module runs both, adds its own fixtures for
-the write tail (`stamp.py`, cases STA-1..6) and the acceptance comparison
+the write tail (`stamp.py`, cases STA-1..7) and the acceptance comparison
 (`acceptance.py`, cases ACC-1..4), and is the one command that decides
 whether the whole package is green.
 
@@ -171,6 +171,43 @@ def _run_stamp_fixtures() -> list[str]:
             failures.append('STA-5: snapshot overwrote an existing file')
         except stamp_mod.SnapshotError:
             pass
+
+        # STA-7 (2026-10-09): a sales-tier person (LinkedIn sales pick) is
+        # stamped like the other tiers: the hook lowercase-first, the
+        # evidence, hook_status draft, and outreach_track 'Direct Sale' (the
+        # existing option schema.py maps to the sales approach, never a new
+        # one). A fake client records the exact merge payload.
+        class _RecordingAttio:
+            def __init__(self):
+                self.calls = []
+
+            def merge(self, obj, record_id, values):
+                self.calls.append((obj, record_id, values))
+                return {'data': {}}
+
+        sales_hook = ('I was looking for property management operators in denver '
+                      'and found you on linkedin.')
+        state7 = {'people': {'p7': _judged_entry(
+            email='p7@example.com', record_id='rec_7', tier='sales', hook=sales_hook,
+            evidence='linkedin profile · linkedin.com/in/p7')}}
+        rec = _RecordingAttio()
+        stage7 = new_ledger().stage(stamp_mod.STAGE)
+        stamp_mod.stamp(_FakeRunDir(td), state7, rec, stage7, apply=True)
+        want7 = ('people', 'rec_7', {
+            'outreach_track': 'Direct Sale',
+            'outreach_hook': 'i was looking for property management operators in denver '
+                             'and found you on linkedin.',
+            'outreach_evidence': 'linkedin profile · linkedin.com/in/p7',
+            'hook_status': 'draft',
+        })
+        if rec.calls != [want7]:
+            failures.append(f'STA-7: sales stamp wrote {rec.calls}, want {[want7]}')
+        if state7['people']['p7'].get('status') != 'stamped':
+            failures.append('STA-7: sales person did not become stamped')
+        try:
+            stage7.balance()
+        except LedgerError as e:
+            failures.append(f'STA-7: stage did not balance: {e}')
 
     # STA-6: the CLI's dry run is a preview and never persists 'stamped'
     # (2026-10-06: a dry stamp before --apply left the apply run nobody to
@@ -440,7 +477,7 @@ def main() -> int:
             print(f'  - {f}')
     else:
         print('tools.research.test_research: all green '
-              '(test_spine, test_judgment, test_listings, test_openers, STA-1..6, ACC-1..4)')
+              '(test_spine, test_judgment, test_listings, test_openers, STA-1..7, ACC-1..4)')
     return exit_code
 
 

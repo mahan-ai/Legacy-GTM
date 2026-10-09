@@ -925,8 +925,105 @@ def test_judge_ingest() -> None:
                [x['reason'] for x in stage22c.to_dict()['stopped']]), ('stopped', ['judge:hold']))
 
 
+# ================================================================ SALES TIER
+
+def test_sales_tier() -> None:
+    """2026-10-09: LinkedIn sales picks get a sales hook: provenance + the
+    thing, NO invite and NO ask, never AI, tours, the offer or the podcast
+    (the LinkedIn message after the hook carries the proof and the ask)."""
+    good = ("i was looking for property management operators in denver and found "
+            "you on linkedin, the post about taking over the leasing side of the "
+            "family business right as the market turned.")
+
+    with tempfile.TemporaryDirectory() as td:
+        run = _FakeRunDir(td)
+
+        # WRS-1: the write prompt carries the sales rules, and two no-artifact
+        # sales picks in one batch both get an angle (a LinkedIn pick was
+        # found on linkedin), never chatgpt or a podcast-guest search.
+        state = _state({
+            'ws-a': _entry(status='tiered', tier='sales', artifact={'kind': 'none'}),
+            'ws-b': _entry(status='tiered', tier='sales', artifact={'kind': 'none'}),
+            'ws-c': _entry(status='tiered', tier='podcast', artifact={'kind': 'news'}),
+        })
+        paths = write.prepare(run, state, batch_size=10)
+        text = _prompt_text(paths[0])
+        check("WRS-1: the sales rules are in the write prompt", write.SALES_RULES in text, True)
+        check("WRS-1: the prompt says no invite and no ask",
+              'NO invite and NO ask' in text and 'never a question' in text, True)
+        check("WRS-1: the prompt says never AI, tours or the offer",
+              'never a mention of AI, tours, the offer or the podcast' in text, True)
+        check("WRS-1: the prompt carries the no-artifact linkedin form",
+              'found you on linkedin' in text, True)
+        check("WRS-1: the prompt carries the sender voice",
+              "'-mahan-'" in text and "never tells Luka's own story" in text, True)
+        check("WRS-1: nobody stopped for want of an angle", state.get(write.NO_ANGLE_FIELD), [])
+        sales_angles = {state['people'][k]['angle'] for k in ('ws-a', 'ws-b')}
+        check("WRS-1: two distinct angles for the two sales picks", len(sales_angles), 2)
+        check("WRS-1: no chatgpt or guest-search angle on a sales pick",
+              sales_angles & {'chatgpt', 'looking for guests'}, set())
+
+        podcast_only = _state({'wp': _entry(status='tiered', tier='podcast',
+                                             artifact={'kind': 'news'})})
+        p2 = write.prepare(run, podcast_only, batch_size=10)
+        check("WRS-2: a batch with no sales pick carries no sales rules",
+              write.SALES_RULES in _prompt_text(p2[0]), False)
+
+        # JUS-1: the regex judge accepts a clean sales hook and catches an
+        # ask, a pitch and a podcast mention.
+        check("JUS-1: a clean sales hook has no findings",
+              regex_judge(good, company='Acme Co', domain='acme.com', tier='sales'), [])
+        asks = regex_judge(good + " would love to show you.", company='Acme Co',
+                           domain='acme.com', tier='sales')
+        check("JUS-1: an invite is judge:sales_ask", [f.code for f in asks], ['judge:sales_ask'])
+        q = regex_judge("i was looking for operators in denver and found you on linkedin, open to it?",
+                        company='Acme Co', domain='acme.com', tier='sales')
+        check("JUS-1: a question is judge:sales_ask", [f.code for f in q], ['judge:sales_ask'])
+        pitch = regex_judge("i was looking for operators in denver who use ai to book tours "
+                            "and found you on linkedin.", company='Acme Co',
+                            domain='acme.com', tier='sales')
+        check("JUS-1: AI and tours are judge:sales_pitch",
+              [(f.code, f.detail) for f in pitch], [('judge:sales_pitch', 'ai, tours')])
+        pod = regex_judge("i was looking for podcast guests in denver and found you on linkedin.",
+                          company='Acme Co', domain='acme.com', tier='sales')
+        check("JUS-1: a podcast mention is the wrong lane",
+              [f.code for f in pod], ['judge:wrong_lane_invite'])
+
+        # JUS-2: full prepare + ingest: the judge prompt carries the same
+        # sales rules, and a pass verdict on a clean sales hook passes. The
+        # tier is blank here, so the upstream lane 'Sales' decides it.
+        st = _state({'js': _entry(status='written', tier='', hook=good,
+                                  company='Acme Co', domain='acme.com')})
+        st['people']['js']['person']['lane'] = 'Sales'
+        jp = judge.prepare(run, st, batch_size=10)
+        check("JUS-2: the judge prompt carries the sales rules",
+              write.SALES_RULES in _prompt_text(jp[0]), True)
+        stage = new_ledger().stage('judge')
+        s = judge.ingest(run, st, [{'people': [{'key': 'js', 'verdict': 'pass',
+                                                 'reasons': [], 'hook': ''}]}], stage)
+        stage.balance()
+        check("JUS-2: the judge accepts a sales hook", s['passed'], 1)
+        check("JUS-2: status judged", st['people']['js']['status'], 'judged')
+
+        # JUS-3: a sales hook that still fails after the rewrite is requeued
+        # at sales, never dropped to mentorship.
+        st3 = _state({'js3': _entry(status='written', tier='sales', hook=good,
+                                    company='Acme Co', domain='acme.com')})
+        judge.prepare(run, st3, batch_size=10)
+        stage3 = new_ledger().stage('judge')
+        judge.ingest(run, st3, [{'people': [{
+            'key': 'js3', 'verdict': 'rewrite', 'reasons': ['x'],
+            'hook': good + ' want a short video?'}]}], stage3)
+        p3 = st3['people']['js3']
+        check("JUS-3: rewrite_failed requeues the sales pick at sales",
+              (p3['tier'], p3['status'], p3['angle']), ('sales', 'tiered', ''))
+        check("JUS-3: no dropped_to_mentorship flag",
+              [f['reason'] for f in stage3.to_dict()['flags']
+               if f['reason'] == 'judge:dropped_to_mentorship'], [])
+
+
 TESTS = (test_angles, test_identify, test_tier, test_write,
-         test_judge_regex, test_judge_ingest)
+         test_judge_regex, test_judge_ingest, test_sales_tier)
 
 
 def main() -> int:
@@ -944,7 +1041,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all judgment tests passed "
-          "(ANG-1..2, IDE-1..8, TIE-1..3, WRI-1..6, JUD-1..22)")
+          "(ANG-1..2, IDE-1..8, TIE-1..3, WRI-1..6, JUD-1..22, WRS-1..2, JUS-1..3)")
     return 0
 
 

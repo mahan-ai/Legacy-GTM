@@ -21,7 +21,17 @@ SOURCE_SHAPES = ('hook_snapshot', 'person_list', 'id_list')
 # advice, Advisor, ...) is another lane's person and stops here
 # (decisions.md, "the L3/L4 pool is split 50/50 between podcast and
 # mentorship"; cross-lane exclusion is enforced upstream of this tool too).
-_ALLOWED_LANES = ('', 'Not assigned', 'Podcast', 'Mentorship')
+#
+# 'Sales' (2026-10-09): the planner sends LinkedIn picks of every lane here,
+# because LinkedIn message 1 opens on {{outreach_hook}} in the sales lane too
+# (tools/planner/research.py). It writes the lane as the Campaigns-tab word,
+# lowercase 'sales', so both spellings are accepted and stored as 'Sales'.
+# Attio's 'Direct Sale' alone still stops: it does not say the person is a
+# LinkedIn pick, and an email sales pick gets an opener (openers.py), never a
+# hook.
+SALES_LANE = 'Sales'
+_LANE_ALIASES = {'sales': SALES_LANE}
+_ALLOWED_LANES = ('', 'Not assigned', 'Podcast', 'Mentorship', SALES_LANE)
 _ALLOWED_LEVELS = ('L3', 'L4')
 
 
@@ -117,7 +127,8 @@ def parse_source(raw, shape: str | None = None) -> list[Person]:
 def enrich_from_attio(people: list[Person], attio) -> list[Person]:
     """READ-ONLY. Resolves each person against Attio (`Attio(dry_run=True)`)
     to backfill record_id, company, city, title, target_level, `lane`
-    (from `outreach_track`) and `hook_status`. `attio=None` skips entirely —
+    (from `outreach_track`, only when the source gave none) and
+    `hook_status`. `attio=None` skips entirely —
     every person keeps a blank record_id, which `intake` flags rather than
     stops."""
     if attio is None:
@@ -159,8 +170,12 @@ def enrich_from_attio(people: list[Person], attio) -> list[Person]:
         target_level = Attio.value(record, 'target_level')
         if target_level:
             p.target_level = target_level
+        # A lane the source already set (the planner's pick) wins: Attio's
+        # outreach_track is the old lane tag (tools/planner/fill.py), and
+        # letting it override would write e.g. a podcast hook for a pick
+        # the planner put in a LinkedIn sales campaign.
         lane = Attio.value(record, 'outreach_track')
-        if lane:
+        if lane and not p.lane:
             p.lane = lane
         hook_status = Attio.value(record, 'hook_status')
         if hook_status:
@@ -228,6 +243,7 @@ def intake(people: list[Person], stage: Stage, state: dict) -> list[Person]:
             stage.stop(p, 'intake:hook_approved')
             continue
 
+        p.lane = _LANE_ALIASES.get(p.lane, p.lane)
         if p.lane not in _ALLOWED_LANES:
             stage.stop(p, 'intake:other_lane', detail=p.lane)
             continue

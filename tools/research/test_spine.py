@@ -802,6 +802,7 @@ def test_vocabulary_shape() -> None:
         'judge': {'judge:em_dash', 'judge:company_named', 'judge:capitalised_opener',
                   'judge:too_long', 'judge:banned_tell', 'judge:discovery_verb',
                   'judge:duplicate_opener', 'judge:no_invite', 'judge:wrong_lane_invite',
+                  'judge:sales_ask', 'judge:sales_pitch',
                   'judge:model_reject', 'judge:rewritten', 'judge:dropped_to_mentorship'},
         'stamp': {'stamp:dry_run'},
     }
@@ -1068,9 +1069,64 @@ def test_identify_ingest_wires_tier_into_write_prepare() -> None:
             report_mod.RUNS_DIR = original_runs_dir
 
 
+def test_sales_lane_intake_and_tier() -> None:
+    """2026-10-09: the planner sends LinkedIn SALES picks here with lane
+    'sales' (tools/planner/research.py). They pass intake, store 'Sales',
+    and tier to 'sales'; an Attio outreach_track never overrides the lane
+    the planner chose."""
+    from . import tier as tier_mod
+
+    class _LaneAttio:
+        """by_ids() only; every record carries outreach_track 'Podcast'."""
+
+        def by_ids(self, obj, ids):
+            return {rid: {'id': {'record_id': rid},
+                          'values': {'outreach_track': [{'option': {'title': 'Podcast'}}]}}
+                    for rid in ids}
+
+    # The exact entry shape tools.planner.research._person_list_entry writes.
+    planner_entry = {
+        'record_id': 'rec-sales', 'name': 'Sam Seller', 'email': '',
+        'company': 'Acme LLC', 'domain': 'acme.com', 'title': 'CEO',
+        'city': 'Denver', 'lane': 'sales', 'hook_status': '', 'target_level': 'L4',
+        'channel': 'LinkedIn', 'linkedin': 'https://www.linkedin.com/in/sam',
+    }
+    people = enrich_from_attio(parse_source([planner_entry]), _LaneAttio())
+    check('SAL-1 the planner lane wins over Attio outreach_track', people[0].lane, 'sales')
+
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    passed = intake(people, stage, state)
+    check('SAL-1 a LinkedIn sales pick passes intake', [p.key for p in passed], ['rec-sales'])
+    check('SAL-1 no stops', stage._stopped, [])
+    check('SAL-1 the lane is stored as Sales',
+          state['people']['rec-sales']['person']['lane'], 'Sales')
+
+    entry = state['people']['rec-sales']
+    entry['status'] = 'identified'
+    entry['identity'] = 'confirmed'
+    entry['artifact']['kind'] = 'none'
+    check('SAL-2 tier_for maps the Sales lane to sales', tier_mod.tier_for(entry), 'sales')
+    tier_stage = Stage('tier', REASONS['tier'], FLAGS['tier'])
+    tiers = tier_mod.tier(state, tier_stage)
+    check('SAL-2 the tier stage keeps sales', tiers, {'rec-sales': 'sales'})
+    check('SAL-2 never moved to mentorship', tier_stage._flags, [])
+
+    # Title case passes too; Attio's own 'Direct Sale' still stops (INT-4).
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    passed = intake([_mk_person('sal-3', lane='Sales')], stage, _fresh_state())
+    check('SAL-3 "Sales" passes intake', len(passed), 1)
+
+    # No lane in the source: Attio's outreach_track still fills it.
+    blank = parse_source([dict(planner_entry, lane='')])
+    check('SAL-4 a blank source lane is filled from Attio',
+          enrich_from_attio(blank, _LaneAttio())[0].lane, 'Podcast')
+
+
 TESTS = (
     test_parse_source_shapes,
     test_intake_fixtures,
+    test_sales_lane_intake_and_tier,
     test_exa_credits_classification,
     test_discover_helpers,
     test_discover_stage_fixtures,
@@ -1090,7 +1146,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all research spine tests passed "
-          "(INT-1..10, EXA-1..3, DIS-1..16, VOC-1..3, REP-1..2, answer-key, CLI-1..4)")
+          "(INT-1..10, SAL-1..4, EXA-1..3, DIS-1..16, VOC-1..3, REP-1..2, answer-key, CLI-1..4)")
     return 0
 
 
