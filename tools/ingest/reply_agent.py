@@ -6267,9 +6267,21 @@ def _selftest_named_links(pack_dir: str, failures: list[str]) -> None:
             "voice_agent_url": "https://naironai.com/voice-agent"}
     guest = "https://naironai.com/podcast/guest"
     assets = load_assets(pack_dir)
-    _check("repo assets.json: every named link, podcast_info_url kept, tour video still empty, note dropped",
+    _check("repo assets.json: every named link, podcast_info_url kept, the tour video set (Luka, 2026-10-09: "
+           "naironai.com/voice-agent#video), note dropped",
            all(assets.get(k) == v for k, v in want.items()) and assets.get("podcast_info_url") == guest
-           and assets.get("tour_video_url") == "" and "_links_doc" not in assets, failures)
+           and assets.get("tour_video_url") == "https://naironai.com/voice-agent#video"
+           and "_links_doc" not in assets, failures)
+    _check("the guards allow the tour video for sales only",
+           "https://naironai.com/voice-agent#video" in lane_allowed_links("sales", assets)
+           and not any("#video" in link for lane in LANES if lane != "sales"
+                       for link in lane_allowed_links(lane, assets))
+           and not text_guards("Here it is: https://naironai.com/voice-agent#video.", intent="yes",
+                               asset_value="https://naironai.com/voice-agent#video",
+                               allowed_links=lane_allowed_links("sales", assets))
+           and text_guards("Here it is: https://naironai.com/voice-agent#video", intent="yes",
+                           asset_value=lane_info_link("podcast", assets),
+                           allowed_links=lane_allowed_links("podcast", assets)), failures)
     when = datetime(2026, 10, 9, 14, 0, tzinfo=timezone.utc)
 
     def prompt(lane):
@@ -6973,6 +6985,12 @@ def selftest() -> list[str]:
         f30v.history = history()
         f30v.model_outputs = [yes(f"Here's the short video of it booking a tour: {video}")]
         r30v = a30v.handle_reply(event(email="luka.eric@naironapp.com", cid="4102459"))
+        # ...the same with the REPO assets.json (the live video, Luka 2026-10-09): configured, so it auto-sends
+        repo_video = str(load_assets(pack_dir).get("tour_video_url") or "")
+        a30r, f30r, _ = make(assets=load_assets(pack_dir))
+        f30r.history = history()
+        f30r.model_outputs = [yes(f"Here's the short video of it booking a tour: {repo_video}")]
+        r30r = a30r.handle_reply(event(email="luka.eric@naironapp.com", cid="4102459"))
 
         # ---- booking (REPLY_AUTOBOOK on; fakes only, the live contract is the orchestrator's)
         def booking_out(kind, start=None, tz=None, day=None):
@@ -8295,6 +8313,11 @@ def selftest() -> list[str]:
            and video in ((f30v.sends() or [{}])[0].get("body") or {}).get("email_body", "")
            and "Would any of these" not in ((f30v.sends() or [{}])[0].get("body") or {})
            .get("email_body", ""), failures)
+    _check("the repo assets.json: a sales lead who wants the video gets naironai.com/voice-agent#video, "
+           "auto-sent (the asset is configured, the guards allow it)",
+           repo_video == "https://naironai.com/voice-agent#video" and r30r.get("lane") == "sales"
+           and r30r.get("decision") == "auto_sent" and not r30r.get("gate")
+           and repo_video in ((f30r.sends() or [{}])[0].get("body") or {}).get("email_body", ""), failures)
     _check("lane_asset: the lane's calendar link; sales without a call is the video; none for no lane",
            lane_asset("podcast", a25.config.assets) == ("calendar", booking)
            and lane_asset("sales", a25.config.assets, offer_times=False) == ("tour_video_url", video)
@@ -9343,7 +9366,7 @@ def selftest() -> list[str]:
            merged == {"booking_link": booking, "tour_video_url": ""}, failures)
     repo_assets = load_assets(pack_dir)
     repo_cals = repo_assets.get("calendars") or {}
-    _check("repo assets.json: one Cal.com event per lane (team for sales), video empty",
+    _check("repo assets.json: one Cal.com event per lane (team for sales), the tour video set",
            set(repo_cals) == set(LANES)
            and repo_cals["sales"].get("team") == "nairon-ai"
            and repo_cals["sales"].get("link") == "https://cal.com/team/nairon-ai/nairon-demo-call"
@@ -9351,7 +9374,7 @@ def selftest() -> list[str]:
            and repo_cals["mentorship"].get("event") == "mentor-call"
            and repo_cals["content"].get("event") == "content-advice-call"
            and all(c.get("user") == "luka-eric-vuqogn" for k, c in repo_cals.items() if k != "sales")
-           and repo_assets.get("tour_video_url") == "", failures)
+           and repo_assets.get("tour_video_url") == "https://naironai.com/voice-agent#video", failures)
     _check("lane assets: the old booking_link keys still work as a fallback",
            lane_asset("podcast", {"booking_link": booking}) == ("calendar", booking)
            and lane_asset("content", {}) == ("calendar", "")

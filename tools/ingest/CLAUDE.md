@@ -3047,7 +3047,7 @@ Not seen: a draft Luka answered by hand in Smartlead (it stays pending, so it is
 
 **The chase (2026-10-09, `chase.py`; tab 13).** The weekday run above IS the chase now (a promised date is touch 1): up to 4 DRAFTED touches. Cadence (Luka: "2 / 5 / 10 / 20 days, touch 4 lands about 3 weeks after our answer"): touch n is due a FIXED `chase.OFFSETS[n-1]` = 2 / 5 / 10 / 20 days after OUR ANSWER to their latest reply (`chase.answer_at`, kept as `chase_answer_at` and on each touch), NOT gaps between touches; ET days. "Later with a date": touch 1 ON their date, touches 2-4 5 / 10 / 20 days after that date. A Saturday / Sunday due date is drafted the Friday before (`weekday_due`), but never on the day of our previous email (then the next weekday). `chase.OFFSETS` is the one definition: `lead_lists` reads the chase through `chase.plan`.
 Any human reply resets to touch 0 (`_chase_on_reply`); Booked / soft no (Closed - said no) / a second no and opted out (Stopped) never chased; touch 4 sent = Closed - no answer after 4. The chase reads no stop words of its own: `reply_agent.is_opted_out(state)` (the unsubscribe package) is checked on every chase / follow-up draft path (`chase` run, `_chase_turn`, `add-followup`) and Send refuses; a pending "Unsubscribe?" card = Waiting on our answer (nothing drafted); "Not an opt-out" chases again.
-Before a draft: Smartlead (`is_unsubscribed`, a REPLY newer than our last email the agent never handled, a queued SENT) + Cal.com (`GET /v2/bookings?attendeeEmail`, Bearer `CAL_API_KEY`, accepted, upcoming or last 30 days); an unreadable check drafts nothing. Touch 1 = bump + `demo_url` (sales) / `podcast_info_url` (podcast) / `academy_url` (content, mentorship), never a booking page (no link while empty); 2 = an unused asset the lane may link (`LANE_LINKS`; tour video sales-only); 3 = one question; 4 = ends "Either way, I'll stop emailing." (code adds the link / stop line when the model leaves it out).
+Before a draft: Smartlead (`is_unsubscribed`, a REPLY newer than our last email the agent never handled, a queued SENT) + Cal.com (`GET /v2/bookings?attendeeEmail`, Bearer `CAL_API_KEY`, accepted, upcoming or last 30 days); an unreadable check drafts nothing. Touch 1 = bump + `demo_url` (sales) / `podcast_info_url` (podcast) / `academy_url` (content, mentorship), never a booking page (no link while empty); 2 = an unused asset the lane may link (`LANE_LINKS`; tour video sales-only and first when set, else the FAQ); 3 = one question; 4 = ends "Either way, I'll stop emailing." (code adds the link / stop line when the model leaves it out).
 State on the thread: `touch` (sent since their last reply), `chase_status`, `chase_next_due`, `chase_next_step`, `last_touch_at`, `chase_answer_at`, `chase_touches`; mirrored via `lead_lists.sync_lead` (same switch as the lists, `config.lead_lists`), one Attio write per reply / Send (the lists' own hook). A Send marks the touch sent (`_handle_action` hook).
 `python3 -m tools.ingest.reply_agent chase --env prod|dev [--as-of YYYY-MM-DD]` is a LOCAL read-only dry run (aws CLI store refuses writes; no model, no Slack); `--apply` invokes the Lambda (kind `chase`). Dry 2026-10-09: Greg touch 1 due 10-10 (drafted Mon 10-12), Clint 10-13, Bill 11-02, John closed, Alison stopped.
 
@@ -3297,7 +3297,7 @@ Lambda: `REPLY_AGENT_FUNCTION`, `WEBHOOK_SEEN_PREFIX` (default
 | Ingress | `https://gtm-ingest-dev.vercel.app/api/webhook?source=smartlead&k=<WEBHOOK_SECRET_DEV>` | unchanged |
 | CRM | `DEV_FIXTURES=1`: `fixtures/dev_reply_leads.json`, no Attio key shipped | Attio, read-only in the agent |
 | Slack | the bot's DM with Luka `D0C49NXN9UL` (#test C09TG5V2GKV is archived) | `#alerts` (`SLACK_ALERTS_CHANNEL` from .env) |
-| Auto-send | `on`, 180 s delay, the real per-lane calendars, placeholder tour video | `on` (switch `REPLY_AUTOSEND`); the tour video needs a real value |
+| Auto-send | `on`, 180 s delay, the real per-lane calendars, placeholder tour video | `on` (switch `REPLY_AUTOSEND`); tour video `https://naironai.com/voice-agent#video` (Luka, 2026-10-09) |
 | Booking | `REPLY_AUTOBOOK=on`: real bookings on Luka's Cal.com for test leads | `off` until Luka says |
 | Categories | `SMARTLEAD_CATEGORY_WRITES=on` (dev campaigns only) | `on` |
 | Referrals | `REFERRAL_LANES=sales`, dev-referral/L1..L4 (4103561/5/6/7) | `sales`; off until `REFERRAL_CAMPAIGNS_JSON` is in .env |
@@ -3497,8 +3497,10 @@ gtm-ingest loses `REPLY_AGENT_FUNCTION`, so positive replies alert in
 and drafts but sends nothing on its own.
 
 **Left for Luka:** the signing secret (step 1), the Slack URL (step 4),
-the go; the tour video URL in `context/reply-agent/assets.json` (empty, so
-a sales lead who asks for the video gets a draft until it is set); whether
+the go; the tour video URL in `context/reply-agent/assets.json` (set
+2026-10-09 to `https://naironai.com/voice-agent#video`, approved by Luka:
+a sales lead who asks for the video can auto-send, and it is sales touch
+2 of the chase, the FAQ once it was used); whether
 prod books on its own (`REPLY_AUTOBOOK=on` in .env; default off); after
 the go, the categories backfill for the first 8 replies (`python3 -m
 tools.ingest.reply_agent backfill-categories --apply`). Not changed by this rollout, but worth

@@ -864,10 +864,13 @@ def _pure_selftest(failures: list[str]) -> None:
             "mentorship": ("academy_url", "https://naironai.com/academy")}
     every = [touch_asset(t, lane, repo, used) for lane in want for t in (1, 2, 3, 4)
              for used in ((), [want[lane][1]])]
+    video = "https://naironai.com/voice-agent#video"
     _check("the repo assets.json (assets package): touch 1 = demo (sales), podcast guest page, academy (content, "
-           "mentorship); touch 2 sales = the FAQ, podcast = the academy; no touch ever links a booking page",
+           "mentorship); touch 2 sales = the tour video (set 2026-10-09), the FAQ once the video was used; "
+           "podcast = the academy; no touch ever links a booking page",
            all(touch_asset(1, lane, repo) == want[lane] for lane in want)
-           and touch_asset(2, "sales", repo, [want["sales"][1]]) == ("faq_url", "https://naironai.com/voice-agent#faq")
+           and touch_asset(2, "sales", repo, [want["sales"][1]]) == ("tour_video_url", video)
+           and touch_asset(2, "sales", repo, [want["sales"][1], video]) == ("faq_url", "https://naironai.com/voice-agent#faq")
            and touch_asset(2, "podcast", repo, [want["podcast"][1]]) == ("academy_url", "https://naironai.com/academy")
            and touch_asset(2, "mentorship", repo, [want["mentorship"][1]]) == (None, "")
            and not any("cal.com" in url for _, url in every), failures)
