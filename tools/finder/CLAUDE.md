@@ -170,7 +170,7 @@ spine of this path.
 | `identity` | `identity:unverified` (binned: no pulls, no spend; Luka 2026-10-05 "just bin them") · `identity:homepage_unread` (2026-10-08: no pulls, not binned, left out of the accounts CSV so it is searched again; detail ends `(try N of 3)`) · `identity:homepage_unread_cap` (the third day the homepage was not read: binned like `unverified`, detail names the days) | `identity:name_fix` (old -> new) · `identity:linkedin_from_homepage` |
 | `icp` (the `identity` command only; `reasons.ICP_REASONS` / `ICP_FLAGS`, kept out of `FIND_STAGES`) | `icp:out_commercial` · `icp:out_hoa` · `icp:out_str` · `icp:out_not_pm` (detail = the page phrase quoted) | `icp:in_icp` · `icp:unclear` · `icp:status_set` · `icp:no_text` · `icp:not_checked` |
 | `linkedin` | `linkedin:no_company_linkedin` · `linkedin:budget_exceeded` · `linkedin:actor_failed` · `linkedin:empty` | `linkedin:capped` · `linkedin:duplicate_profile` · `linkedin:repaired` (old -> new) · `linkedin:repair_none`, both on the account's `pull:<domain>:E` row |
-| `website` | `website:model_unavailable` · `website:exa_failed` · `website:budget_exceeded` · `website:no_team_page` · `website:model_error` · `website:no_people` | `website:redirected` · `website:fetch_errors` · `website:exa_used` · `website:truncated` |
+| `website` | `website:model_unavailable` · `website:exa_failed` · `website:budget_exceeded` · `website:no_team_page` · `website:unreadable` (not one page fetch answered and Exa had nothing: a failure, bug 14) · `website:model_error` · `website:no_people` | `website:redirected` · `website:fetch_errors` · `website:exa_used` · `website:truncated` |
 | `extract` | `extract:no_title` · `extract:name_not_on_page` · `extract:title_not_on_page` · `extract:title_not_near_name` · `extract:incomplete_name` · `extract:duplicate` | `extract:site_email` (the person's own address, printed next to them; detail = the address) |
 | `label` | `label:no_name` · `label:no_title` · `label:not_current` · `label:title_noise` · `label:franchise_owner` · `label:board_or_advisor` · `label:different_company` · `label:side_business` · `label:not_target` · `label:unclassified` · `label:unchecked` | `label:model` · `label:model_disagreed` · `label:company_mismatch` |
 | `merge` | `merge:duplicate` | `merge:persona_conflict` · `merge:same_name_two_profiles` · `merge:name_variant` · `merge:linkedin_from_bank` |
@@ -182,7 +182,7 @@ the account is marked searched (zero people included).
 `linkedin:no_company_linkedin` is neither (the pull cannot apply). A source
 that could not run (`linkedin:actor_failed`, `linkedin:budget_exceeded`,
 `website:model_unavailable`, `website:model_error`, `website:exa_failed`,
-`website:budget_exceeded`; `find._FAILED_PULL`, `find._FAILED_SITE`) means
+`website:budget_exceeded`, `website:unreadable`; `find._FAILED_PULL`, `find._FAILED_SITE`) means
 the account was NOT searched (2026-10-08): it stops `result:source_failed`
 with every failed source in the detail, stays out of the accounts CSV, so
 ingest never stamps `people_found_at`, and the planner lists it for find

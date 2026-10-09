@@ -1242,6 +1242,20 @@ def test_site_builder_account_is_stamped() -> None:
                                  account_domain='nodot', clients=_fixture_clients(attio=attio))
         check('bad text: no accounts CSV row', _rows(report['report']['accounts_csv'])[1], [])
 
+    # The same company also listed by a real domain (searched, or failed and
+    # left out to be retried): its own outcome decides, never a 0 row here.
+    real = Account(record_id=_UENI_ID, name='SRG PM', domain='srg-pm.com', linkedin=None,
+                   employee_range=None, sub_niche=[], sweep_state=None, catch_all=None,
+                   email_convention=None)
+    pairs = [({'domain': None, 'record_id': _UENI_ID, 'raw': _UENI}, None),
+             ({'domain': 'srg-pm.com', 'record_id': None}, real)]
+    check('ueniweb: a company also listed by its real domain gets no 0 row',
+          find_mod._site_builder_rows(find_fixtures.FixtureFindAttio([ueni]), pairs), [])
+    pairs = [({'domain': None, 'record_id': _UENI_ID, 'raw': _UENI}, None),
+             ({'domain': None, 'record_id': _UENI_ID, 'raw': f'https://{_UENI}/'}, None)]
+    check('ueniweb: one row per company',
+          len(find_mod._site_builder_rows(find_fixtures.FixtureFindAttio([ueni]), pairs)), 1)
+
 
 TESTS = (
     test_read_accounts_file, test_load_for_find, test_merge_people, test_fixture_batch,

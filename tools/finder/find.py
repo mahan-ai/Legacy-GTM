@@ -177,8 +177,11 @@ def _site_builder_rows(attio, pairs: list[tuple[dict, Account | None]]) -> list[
     company is known (the file's record id, else the company Attio stores
     that host on, a read), it goes to the accounts CSV with people_found 0:
     the bank stamps it and the planner's accounts:nobody_found gate skips it.
-    Any other text with no domain is a bad input line, never stamped."""
+    Any other text with no domain is a bad input line, never stamped. A
+    company the batch also lists by a real domain is never written here:
+    its own row (or its absence, when a source failed) decides the stamp."""
     rows: list[dict] = []
+    taken = {account.record_id for _, account in pairs if account is not None}
     for ref, _account in pairs:
         if ref.get('domain'):
             continue
@@ -190,7 +193,8 @@ def _site_builder_rows(attio, pairs: list[tuple[dict, Account | None]]) -> list[
         if not record_id:
             record = attio.resolve_by(accounts_mod.COMPANIES, 'domains', host)
             record_id = Attio.record_id(record) if record else None
-        if record_id:
+        if record_id and record_id not in taken:
+            taken.add(record_id)
             rows.append({'record_id': record_id, 'company_domain': host})
     return rows
 
