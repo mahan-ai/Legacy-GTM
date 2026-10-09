@@ -1144,6 +1144,30 @@ def send_uncertain(error: Exception | str) -> bool:
     return "unreachable" in text or bool(re.search(r"-> 5\d\d\b", text))
 
 
+def touch_target(history: list[dict]) -> tuple[dict | None, str]:
+    """(the reply-email-thread target for a chase touch or a date-based
+    follow-up, why there is none). A bump sits on top of OUR latest SENT, so
+    the quote under it is what we sent last (2026-10-09, Greg Paielli: touch
+    1 answered his "Sure, sounds interesting." and quoted the cold email, not
+    our answer with the times). Its message id, time, body and stats id, the
+    same shape `_gather` builds for their REPLY. None when our latest SENT is
+    still queued (`time: null`) or has no message id: the caller falls back
+    to their REPLY. Verified live on dev 2026-10-09: Smartlead takes our own
+    SENT as the target (200), same Gmail thread, our email quoted."""
+    sent = [h for h in history or [] if str(h.get("type") or "").upper() == "SENT"]
+    if not sent:
+        return None, "no SENT of ours in Smartlead's history"
+    # Queued (no time) is the newest: it sorts last, like `_gather`'s order.
+    latest = max(sent, key=lambda h: (_parse_time(h.get("time")) is None,
+                                      _parse_time(h.get("time")) or datetime.min.replace(tzinfo=timezone.utc)))
+    if not latest.get("time"):
+        return None, "our latest SENT is still queued (time null)"
+    if not (latest.get("message_id") and latest.get("stats_id")):
+        return None, "our latest SENT has no message id"
+    return ({"stats_id": latest["stats_id"], "message_id": latest["message_id"],
+             "time": latest["time"], "email_body": latest.get("email_body") or ""}, "")
+
+
 def replaced_blocks(header: str, text: str) -> tuple[str, list]:
     """A superseded draft: no buttons, the header says so, the text stays
     visible in grey."""
@@ -5720,6 +5744,30 @@ class Agent:
                 return True, ""
         return False, ""
 
+    def _touch_send_target(self, draft: dict, thread: dict) -> dict | None:
+        """Where a chase touch / follow-up goes, read fresh from Smartlead
+        at send time (a draft can be sent hours later): OUR latest SENT
+        (`touch_target`). A queued SENT with no message id, or an unreadable
+        history, falls back to the draft's own target (their REPLY, the
+        behaviour before 2026-10-09) and logs `kind=touch_target_fallback`.
+        Never raises."""
+        reason = ""
+        try:
+            lead_id = thread.get("lead_id") or self.smartlead.lead_id(draft["lead_email"])
+            if not lead_id:
+                raise ReplyAgentError("Smartlead has no lead for this address")
+            history = self.smartlead.history(str(draft["campaign_id"]), str(lead_id))
+        except Exception as e:
+            reason = "history unreadable: " + (str(e)[:120] if isinstance(e, ReplyAgentError)
+                                               else type(e).__name__)
+        else:
+            found, reason = touch_target(history)
+            if found:
+                return found
+        self.log(kind="touch_target_fallback", lead=draft.get("lead_email"), draft=draft.get("id"),
+                 touch=draft.get("chase_touch"), reason=reason)
+        return draft.get("target")
+
     def _handle_action(self, draft_id: str, user: str) -> dict:
         try:
             draft = self.store.get(self.draft_key(draft_id))
@@ -5784,9 +5832,14 @@ class Agent:
                 draft["status"] = "pending"
                 self.store.put(self.draft_key(draft_id), draft)
                 return {"ok": False, "action": "book_failed"}
+        # A chase touch or a date-based follow-up is a bump on OUR last email,
+        # never an answer to their reply (Greg Paielli, 2026-10-09): its target
+        # is read fresh now. Every other draft answers their message.
+        target = self._touch_send_target(draft, thread) if (followup or draft.get("chase_touch")) \
+            else draft.get("target")
         attempt_at = _iso(self.now())
         try:
-            when, _ = self._send({"target": draft.get("target"),
+            when, _ = self._send({"target": target,
                                   "campaign_id": draft["campaign_id"],
                                   "cc_extra": draft.get("cc_extra")},
                                  draft["reply_text"], schedule=False)
@@ -10930,6 +10983,7 @@ def chase_selftest() -> list[str]:
         models_after_again = len(f.model_calls())
         # Luka taps Send: touch 1 counted, touch 2 due 5 days after OUR ANSWER (Oct 13)
         click = a.handle_action({"action": "send", "draft_id": draft_id, "user_name": "luka"})
+        touch_send = (f.sends() or [{}])[-1].get("body") or {}
         st_sent = s.get(key) or {}
         # dry, Oct 13: touch 2 would bring the academy (podcast may link it); nothing written, no model call
         a.now = lambda: datetime(2026, 10, 13, 13, 0, tzinfo=timezone.utc)
@@ -10954,6 +11008,37 @@ def chase_selftest() -> list[str]:
             "reply_class": {"type": "question", "confidence": 0.9}, "is_positive": True, "is_question": True,
             "needs_reply": True, "is_auto_reply": False})
         st_reply = s.get(key) or {}
+        # Luka sends that answer: it answers THEIR reply (r9), not our latest SENT (s3)
+        sends_before_answer = len(f.sends())
+        click_answer = a.handle_action({"action": "send", "draft_id": r_reply.get("draft_id"),
+                                        "user_name": "luka"})
+        answer_send = (f.sends()[sends_before_answer:] or [{}])[-1].get("body") or {}
+        # Touch target fallback (2026-10-09): our latest SENT unusable or the
+        # history unreadable at send time -> the draft's own target (their
+        # REPLY), logged `touch_target_fallback`. REPLY_CC still first.
+        fallback_cases = {}
+        for case, history_rows, status in (
+                ("no message id", list(hist[:2]) + [{**hist[2], "message_id": None}], 200),
+                ("unreadable", list(hist), 500)):
+            c, fc, sc, _ = make()
+            c.config.reply_cc = "luka-cc@naironai.com"
+            fc.history, fc.history_status = history_rows, status
+            created = "2026-10-09T13:00:00Z"
+            sc.put(key, {**greg(), "open_drafts": ["d-fb"], "last_draft_at": created})
+            sc.put(c.draft_key("d-fb"), {
+                "id": "d-fb", "status": "pending", "lead_email": email, "lead_name": "Dana Podcast",
+                "campaign_id": "4102456", "channel": "C-TEST", "thread_ts": greg()["thread_ts"],
+                "reply_text": "Hi Dana, floating this back up.", "intent": "chase touch 1",
+                "target": {"stats_id": "st-1", "message_id": "<r1@mail.com>",
+                           "time": "2026-10-07T21:58:34.000Z", "email_body": "<p>Sure, sounds interesting.</p>"},
+                "cc_extra": ["bob@devco.com"], "followup": True, "chase_touch": 1, "created_at": created})
+            c.now = lambda: datetime(2026, 10, 9, 15, 0, tzinfo=timezone.utc)
+            logs_before = len(logs)
+            res = c.handle_action({"action": "send", "draft_id": "d-fb", "user_name": "luka"})
+            fallback_cases[case] = (res, (fc.sends() or [{}])[-1].get("body") or {},
+                                    [l for l in logs[logs_before:] if '"touch_target_fallback"' in l])
+        queued_target = touch_target(list(hist) + [{"type": "SENT", "time": None, "stats_id": "st-1",
+                                                     "message_id": None, "email_body": "<p>queued</p>"}])
         # Booked on Cal.com: no draft, Booked
         b, fb, sb, _ = make(bookings=[{"status": "accepted", "uid": "bk1", "start": "2026-10-14T13:00:00.000Z",
                                        "attendees": [{"email": email}]}])
@@ -11119,6 +11204,29 @@ def chase_selftest() -> list[str]:
            "not after touch 1)",
            click.get("action") == "sent" and st_sent.get("touch") == 1 and st_sent.get("last_touch_at")
            and st_sent.get("chase_next_due") == "2026-10-13", failures)
+    _check("...touch 1 goes on top of OUR latest SENT (Greg, 2026-10-09), read fresh at Send: its message id, "
+           "time, body and stats id, not their REPLY the draft stored",
+           touch_send.get("email_stats_id") == "st-1" and touch_send.get("reply_message_id") == "<s2@x>"
+           and touch_send.get("reply_email_time") == "2026-10-08T15:18:51.497+00:00"
+           and touch_send.get("reply_email_body") == "<p>Amazing, any of these times?</p>"
+           and (draft.get("target") or {}).get("message_id") == "<r1@mail.com>", failures)
+    _check("an answer to their reply still targets THEIR REPLY (r9), not our latest SENT (s3)",
+           click_answer.get("action") == "sent" and answer_send.get("reply_message_id") == "<r9@mail.com>"
+           and answer_send.get("reply_email_time") == "2026-10-14T12:59:00Z"
+           and answer_send.get("reply_email_body") == "<p>What's the format?</p>", failures)
+    for case, (res, body, fallback_logs) in fallback_cases.items():
+        _check(f"touch target fallback ({case}): sent on the draft's own target (their REPLY), "
+               "kind=touch_target_fallback logged, REPLY_CC first then the colleague",
+               res.get("action") == "sent" and body.get("reply_message_id") == "<r1@mail.com>"
+               and body.get("reply_email_time") == "2026-10-07T21:58:34.000Z"
+               and body.get("email_stats_id") == "st-1"
+               and body.get("cc") == "luka-cc@naironai.com,bob@devco.com" and len(fallback_logs) == 1,
+               failures)
+    _check("touch_target: our latest SENT queued (time null) -> no target, the reason says queued",
+           queued_target[0] is None and "queued" in queued_target[1]
+           and touch_target([])[0] is None and touch_target(hist)[0] == {
+               "stats_id": "st-1", "message_id": "<s2@x>", "time": "2026-10-08T15:18:51.497+00:00",
+               "email_body": "<p>Amazing, any of these times?</p>"}, failures)
     item_dry2 = (r_dry2["threads"] or [{}])[0]
     _check("dry run on Oct 13: 'would draft' touch 2 with the academy (podcast's own link, never the sales FAQ); "
            "no model call, nothing written",
