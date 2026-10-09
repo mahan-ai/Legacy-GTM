@@ -19,6 +19,8 @@ link and an offer to use their calendar link right after your lines.
   them in one line; code books it or drafts it.
 - later: thank them, set follow_up_date if they gave a date. Draft.
 - question: answer from luka.md in one or two lines. Draft.
+- who are you / what is this: one line from luka.md + academy_url (the free
+  lessons; no hour count next to it, the page says 42 lessons). Draft.
 - objection or other: short and gracious. Draft.
 
 Never pitch the leasing assistant or the podcast here unless they ask.

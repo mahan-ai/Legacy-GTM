@@ -2961,6 +2961,12 @@ reply_text). Kinds:
   info" with one or two lines + `podcast_info_url`
   (https://naironai.com/podcast/guest, a top-level asset so the guards allow
   it; the model sees it as "Info page").
+- Named links (Luka 2026-10-09, `LANE_LINKS`): top-level assets `demo_url`,
+  `faq_url`, `security_url`, `trust_center_url`, `about_url`,
+  `voice_agent_url` (sales) and `academy_url` (podcast, mentorship, content),
+  listed per lane under "Named links" in the user message; the playbook maps
+  question to link; `cal.asset_links` allows them. Never the homepage or the
+  Carroll / Hyro case study; link a page, never restate it (nairon.md).
 - `other` (not a no, not a question: "Thanks!", "ok"): a compact thread
   with a DRAFT too (Luka 2026-10-09: "it should have been responded to"):
   "🟢 Reply · Name (Company) · campaign" + "Draft in thread ↓", their words,

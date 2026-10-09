@@ -194,7 +194,7 @@ INSTRUCTIONS = """You answer replies to Luka's cold emails, as Luka. A lead repl
 Rules
 - Write ONLY the opening: 1 to 3 short lines in Luka's voice (voice.md). Never an em dash. No sign-off: code adds "Best,\\nLuka".
 - Never write a clock time, a date range or a calendar link. When offer_times is true, code appends Luka's availability block right after your lines: the open times, the booking link and an offer to use their calendar link. It is shown in the user message as AVAILABILITY_BLOCK. Lead into it naturally and never repeat or summarize it.
-- The only links you may write: the sales tour video, only when a sales lead asked for it, and this lane's info page, only when they ask who Luka is, what this is, or for more info. Both are given in the user message; never any other link.
+- The only links you may write: the sales tour video, only when a sales lead asked for it; this lane's info page, only when they ask who Luka is, what this is, or for more info; and the named links, each only for the question this lane's playbook pairs it with. All are given in the user message; copy them exactly and never write any other link (never the homepage). A linked page may say more than this pack confirms: link it, never restate it.
 - Only promise what this context pack says. Never invent a time, date, price, number, integration, feature, result, person or link. If they ask for something the pack does not answer, say Luka will check and come back (or ask one short question), and set auto_send_ok to false.
 - Follow this lane's playbook. Read the whole thread. Answer what they actually wrote. Never repeat our earlier emails and never re-pitch.
 - Never mention AI drafting or that you are an assistant.
@@ -435,6 +435,30 @@ def lane_info_link(lane: str | None, assets: dict) -> str:
     `cal.asset_links` (the guards' allow-list) already allows it."""
     value = (assets or {}).get(f"{lane}_info_url") if lane else None
     return value.strip() if isinstance(value, str) and value.strip().startswith("http") else ""
+
+
+# Named page links (Luka, 2026-10-09): top-level keys in assets.json, so
+# `cal.asset_links` (the guards' allow-list) already allows every one. Each
+# lane is shown only its own in the user message; its playbook says which
+# lead question gets which link. about_url is sales only.
+LANE_LINKS = {
+    "sales": ("demo_url", "faq_url", "security_url", "trust_center_url", "about_url",
+              "voice_agent_url"),
+    "podcast": ("academy_url",),
+    "mentorship": ("academy_url",),
+    "content": ("academy_url",),
+}
+
+
+def lane_links(lane: str | None, assets: dict) -> list[tuple[str, str]]:
+    """`[(key, url)]` of the named page links this lane may write, in
+    `LANE_LINKS` order; a key that is missing or not a link is left out."""
+    out = []
+    for key in LANE_LINKS.get(lane or "", ()):
+        value = (assets or {}).get(key)
+        if isinstance(value, str) and value.strip().startswith("http"):
+            out.append((key, value.strip()))
+    return out
 
 
 def strip_signoff(text: str) -> str:
@@ -1489,6 +1513,9 @@ def build_messages(*, pack: list[tuple[str, str]], assets: dict, lane: str | Non
         f"Tour video (sales only, only when they asked for it): {tour_video or 'none'}",
         f"Info page (only when they ask who Luka is, what this is, or for more info): "
         f"{lane_info_link(lane, assets) or 'none'}",
+        "Named links (each only for the lead question this lane's playbook pairs it with, "
+        "copied exactly):",
+        *([f"- {k}: {v}" for k, v in lane_links(lane, assets)] or ["(none)"]),
         "",
         "## The lead (CRM record)",
         "```json", json.dumps(lead or {}, indent=2, default=str)[:12000], "```",
@@ -4147,6 +4174,65 @@ class _Fakes:
         return [c for c in self.calls if c["url"].startswith(GOOGLE_TOKEN_URL)]
 
 
+def _selftest_named_links(pack_dir: str, failures: list[str]) -> None:
+    """Named page links (Luka, 2026-10-09): the repo assets.json carries
+    them, each lane's prompt names its own, the guards allow every one, and
+    a link that is not an asset is still blocked."""
+    print("named page links (2026-10-09)")
+    want = {"demo_url": "https://naironai.com/demo", "about_url": "https://naironai.com/about",
+            "faq_url": "https://naironai.com/voice-agent#faq",
+            "security_url": "https://naironai.com/security",
+            "trust_center_url": "https://naironai.com/trust-center",
+            "academy_url": "https://naironai.com/academy",
+            "voice_agent_url": "https://naironai.com/voice-agent"}
+    guest = "https://naironai.com/podcast/guest"
+    assets = load_assets(pack_dir)
+    _check("repo assets.json: every named link, podcast_info_url kept, tour video still empty, note dropped",
+           all(assets.get(k) == v for k, v in want.items()) and assets.get("podcast_info_url") == guest
+           and assets.get("tour_video_url") == "" and "_links_doc" not in assets, failures)
+    when = datetime(2026, 10, 9, 14, 0, tzinfo=timezone.utc)
+
+    def prompt(lane):
+        msgs = build_messages(pack=load_pack(pack_dir, lane) if lane else [], assets=assets, lane=lane,
+                              asset=lane_asset(lane, assets), campaign_name=f"{lane}/Leasing/L4/x",
+                              lead={}, thread=[], reply_text="Who are you?", reply_class=None, now=when)
+        return msgs[0]["content"], msgs[1]["content"]
+
+    system_s, user_s = prompt("sales")
+    _check("sales prompt names demo, faq, security, trust center, about and voice-agent links; no academy; "
+           "the instructions allow named links and never the homepage",
+           all(f"- {k}: {want[k]}" in user_s for k in LANE_LINKS["sales"]) and "academy_url" not in user_s
+           and "the named links" in system_s and "never the homepage" in system_s
+           and "this lane's info page" in system_s, failures)
+    others = {lane: prompt(lane)[1] for lane in ("podcast", "mentorship", "content")}
+    _check("podcast, mentorship, content prompts name academy_url only (about_url is sales only); "
+           "podcast keeps the guest page as its Info page",
+           all(f"- academy_url: {want['academy_url']}" in u and "about_url" not in u and "demo_url" not in u
+               for u in others.values())
+           and f"for more info): {guest}" in others["podcast"], failures)
+    _check("no lane: 'Named links' reads (none); a missing or non-link value is left out",
+           "copied exactly):\n(none)" in prompt(None)[1]
+           and lane_links("sales", {"demo_url": "", "faq_url": "naironai.com/x",
+                                    "about_url": want["about_url"]}) == [("about_url", want["about_url"])],
+           failures)
+    playbooks = {lane: dict(load_pack(pack_dir, lane))[f"playbooks/{lane}.md"] for lane in LANE_LINKS}
+    nairon = dict(load_pack(pack_dir, None))["nairon.md"]
+    _check("every lane's playbook names each of its links; nairon.md: link, never restate the site's claims",
+           all(k in playbooks[lane] for lane, keys in LANE_LINKS.items() for k in keys)
+           and "podcast_info_url" in playbooks["podcast"]
+           and "12 follow-ups" in nairon and "never the homepage" in nairon and "Hyro" in nairon, failures)
+    allowed = cal_mod.asset_links(assets)
+    _check("text_guards allow each named link and the guest page (end of sentence or mid-line)",
+           all(text_guards(f"Here's the page: {url}. And {url} again", intent="question", asset_value="",
+                           allowed_links=allowed) == []
+               for url in [*want.values(), guest]), failures)
+    blocked = ("https://naironai.com", "https://naironai.com/", "https://naironai.com/demo/x",
+               "https://naironai.com/case-studies/carroll", "https://www.hyro.ai/case-studies/carroll")
+    _check("an unknown link is still blocked (homepage, a deeper path, the Carroll / Hyro case study)",
+           all(text_guards(f"See {url}", intent="question", asset_value="", allowed_links=allowed)
+               == ["contains a link that is not a configured asset"] for url in blocked), failures)
+
+
 def selftest() -> list[str]:
     import contextlib
     import io
@@ -6644,6 +6730,7 @@ def selftest() -> list[str]:
            lane_asset("podcast", {"booking_link": booking}) == ("calendar", booking)
            and lane_asset("content", {}) == ("calendar", "")
            and lane_asset("x", {"booking_link": booking}) == (None, ""), failures)
+    _selftest_named_links(pack_dir, failures)
     _check("Config.from_env: kill switch defaults off, delay 180, cap 2",
            (lambda c: (c.autosend, c.send_delay_seconds, c.max_auto_sends, c.model))(
                Config.from_env({})) == (False, 180, 2, DEFAULT_MODEL), failures)

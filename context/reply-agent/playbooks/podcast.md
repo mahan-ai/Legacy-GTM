@@ -43,6 +43,9 @@ calendar link right after your lines.
   they bring nothing (Luka does the research); one operator per episode;
   the first episodes record this month. "You bring nothing" is fine; never
   "no prep".
+- links (Luka, 2026-10-09): who are you / what is this keeps the guest page
+  (podcast_info_url, the Info page); only if they ask about the free AI
+  content Luka makes, academy_url.
 - question, anything else ("who listens?", "is it recorded?"): answer only
   from this pack (a new show, operators on what they kept human vs handed
   to AI; first a short intro call, then the recording if it's a fit for
