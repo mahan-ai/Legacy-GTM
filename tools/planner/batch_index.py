@@ -250,7 +250,10 @@ def _contact_block(docs: list[tuple[str, dict]]) -> dict | None:
     spend = 0.0
     for _, d in sorted(docs, key=lambda pd: (str(pd[1].get('started') or ''), pd[0])):
         for row in ((d.get('report') or {}).get('rows')) or []:
-            if isinstance(row, dict) and row.get('record_id') and row.get('outcome'):
+            # `contact:on_file` is no lookup (bug 4 sends fresh on-file
+            # emails through contact only to be queued): never a find.
+            if isinstance(row, dict) and row.get('record_id') and row.get('outcome') \
+                    and row.get('reason') != 'contact:on_file':
                 last[row['record_id']] = row['outcome']
         spend += _num((d.get('cost') or {}).get('total_usd'))
     outcomes = Counter(last.values())
@@ -546,7 +549,9 @@ def selftest() -> list[str]:
                                            'invalid': 0, 'catch_all_cap': 0, 'api_error': 1},
                        'rows': [{'record_id': 'p3', 'outcome': 'not_found'},
                                 {'record_id': 'p4', 'outcome': 'not_found'},
-                                {'record_id': 'p5', 'outcome': 'api_error'}]},
+                                {'record_id': 'p5', 'outcome': 'api_error'},
+                                {'record_id': 'p6', 'outcome': 'found_verified',
+                                 'reason': 'contact:on_file'}]},
         })
         _write(os.path.join(root, 'tools/research/runs', f'{today}-{batch}-openers-openers-prepare.json'), {
             'started': f'{today}T13:00:00Z', 'ended': f'{today}T13:00:01Z', 'stages': [],
