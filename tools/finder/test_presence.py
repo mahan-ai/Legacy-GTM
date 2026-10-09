@@ -84,6 +84,18 @@ def test_same_company() -> None:
     check('a short prefix never matches', presence.same_company(
         {'companyName': 'Bay'}, {'company_name': 'Baymont Partners'}), False)
     check('blank names never match', presence.same_company({'companyName': ''}, need), False)
+    # 2026-10-09: the same firm under another name is not a leaver.
+    for li, attio in (('The Hamilton Companies', 'The Hamilton Company'),
+                      ('Bay Management, LLC', 'Bay Property Management Group Austin'),
+                      ('SF Trinity Enterprises, LLC', 'Trinity Sf'),
+                      ('domino realty managment', 'Domino Realty Management Company'),
+                      ('RST and Associates LLC', 'RST & Associates'),
+                      ('Professional Real Estate Appraisal Services', 'Preas Inc.')):
+        check(f'{li} is {attio}', presence.same_company({'companyName': li}, {'company_name': attio}), True)
+    for li, attio in (("Caleb's Heart Ministries", 'Real Property Management Colorado'),
+                      ('Swiss Life Immopulse', 'MW Real Estate'),
+                      ('Manna Capital', 'Crescent Heights')):
+        check(f'{li} is not {attio}', presence.same_company({'companyName': li}, {'company_name': attio}), False)
 
 
 def test_judge_profile() -> None:

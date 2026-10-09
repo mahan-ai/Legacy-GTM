@@ -59,6 +59,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 
 from ..ingest import report as report_mod
@@ -161,6 +162,33 @@ def _expiry(text) -> datetime | None:
 # --------------------------------------------------------------- verdicts
 
 
+
+# Words that say nothing about WHICH firm it is; what is left is the name.
+_GENERIC_WORDS = frozenset("""
+the a an of and at on in by for
+property properties management managment mgmt mgt pm group company companies co corp
+corporation inc llc ltd lp llp pllc real estate realty realtors residential rental rentals
+home homes apartment apartments enterprise enterprises partners associates services
+holdings investments investment capital development developers living communities
+""".split())
+
+
+def _words(name: str | None) -> list[str]:
+    s = unicodedata.normalize('NFKD', name or '')
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r'[^a-z0-9 ]', ' ', s.casefold()).split()
+
+
+def _distinct_words(name: str | None) -> set[str]:
+    return {w for w in _words(name) if w not in _GENERIC_WORDS and len(w) >= 3}
+
+
+def _initials(name: str | None) -> str:
+    """"Professional Real Estate Appraisal Services" -> "preas"."""
+    words = [w for w in _words(name) if w not in ('the', 'of', 'and', 'llc', 'inc')]
+    return ''.join(w[0] for w in words) if len(words) >= 3 else ''
+
+
 def same_company(position: dict, need: dict) -> bool:
     """Is this current position at the account? Any one piece of evidence
     is enough (a false `left` would also stop the person's email): the
@@ -179,7 +207,18 @@ def same_company(position: dict, need: dict) -> bool:
     if have == want:
         return True
     short, long_ = sorted((have, want), key=len)
-    return len(short) >= NAME_PREFIX_MIN and long_.startswith(short)
+    if len(short) >= NAME_PREFIX_MIN and long_.startswith(short):
+        return True
+    # The same firm under another trading name (2026-10-09: half of 30
+    # `left` verdicts were "The Hamilton Companies" for The Hamilton
+    # Company, "Bay Management" for Bay Property Management Group Austin,
+    # "domino realty managment", "Professional Real Estate Appraisal
+    # Services" for Preas Inc.): one shared distinctive word, or one name
+    # is the other's initials.
+    a, b = _distinct_words(position.get('companyName')), _distinct_words(need.get('company_name'))
+    if a & b:
+        return True
+    return have in (_initials(need.get('company_name')),) or want == _initials(position.get('companyName'))
 
 
 # Fields only a real profile item carries. The scraper answers an id it
