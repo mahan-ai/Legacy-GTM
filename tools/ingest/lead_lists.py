@@ -342,9 +342,12 @@ def plan_lead(state: dict | None, *, email: str, attio, now: datetime, extra: di
     intent = explicit.get("intent") or intent_label(current.get("intent"))
     values = {**derive(state, now=now, touch=touch, intent=intent), **explicit}
     if current.get("chase_status") == STOPPED and "chase_status" not in explicit:
-        # Unsubscribed stays unsubscribed unless the caller says otherwise.
+        # Unsubscribed stays unsubscribed unless the caller says otherwise
+        # (the reply turn's own "hard no" lands after the unsubscribe's sync).
         for slug in ("chase_status", "next_step", "next_step_due"):
             values.pop(slug, None)
+        if intent_label(current.get("intent")) == "unsubscribed":
+            values.pop("intent", None)
     actions: dict[str, str] = {}
     for name, list_id in LISTS.items():
         if entries.get(list_id):
@@ -971,9 +974,10 @@ def selftest() -> list[str]:
               email="al@x.com", attio=fa, now=now, log=log,
               extra={"intent": "unsubscribed", "chase_status": STOPPED, "next_step": "", "next_step_due": ""})
     sync_lead({"lead_email": "al@x.com", "last_sent_at": "2026-10-09T14:00:00Z"}, email="al@x.com",
-              attio=fa, now=now, log=log)
-    _check("Stopped - unsubscribed is sticky against a derived sync",
+              attio=fa, now=now, log=log, extra={"intent": "hard no", "touch": 0})
+    _check("Stopped - unsubscribed is sticky against a derived sync (status and intent kept)",
            (fa.entry(REPLIED_LIST, "p-al") or {}).get("chase_status") == STOPPED
+           and (fa.entry(REPLIED_LIST, "p-al") or {}).get("intent") == "unsubscribed"
            and "next_step" not in (fa.entry(REPLIED_LIST, "p-al") or {}), failures)
     sync_lead({"lead_email": "al@x.com"}, email="al@x.com", attio=fa, now=now, log=log,
               extra={"chase_status": WAITING})
