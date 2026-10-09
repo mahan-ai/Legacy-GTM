@@ -1164,8 +1164,37 @@ def touch_target(history: list[dict]) -> tuple[dict | None, str]:
         return None, "our latest SENT is still queued (time null)"
     if not (latest.get("message_id") and latest.get("stats_id")):
         return None, "our latest SENT has no message id"
+    # `ours`: `_send` quotes it itself (`our_quote`), never through
+    # Smartlead's reply_email_body (that header names the LEAD).
     return ({"stats_id": latest["stats_id"], "message_id": latest["message_id"],
-             "time": latest["time"], "email_body": latest.get("email_body") or ""}, "")
+             "time": latest["time"], "email_body": latest.get("email_body") or "", "ours": True,
+             "from": str(latest.get("from") or "").strip(),
+             "from_name": str(latest.get("from_name") or "").strip()}, "")
+
+
+# Every Smartlead mailbox's from_name (143 of 143, checked 2026-10-09); the
+# SENT history item carries no from_name of its own.
+SENDER_NAME = "Luka Eric"
+GMAIL_QUOTE_STYLE = "margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"
+
+
+def our_quote(target: dict) -> str:
+    """Our previous email, quoted the way Gmail quotes it, for the end of a
+    chase touch / follow-up body (2026-10-09). Smartlead heads its own quote
+    with the LEAD ("On <time> Greg Paielli <greg@...> wrote:") even when the
+    quoted text is ours, so a bump on our SENT carries no reply_email_body
+    and this instead: "On Thu, Oct 8, 2026 at 11:18 AM EDT Luka Eric
+    <l.eric@...> wrote:" (US Eastern, labelled), then our stored email_body
+    in a gmail_quote blockquote, any quote nested inside it kept as is."""
+    moment = _parse_time(target.get("time"))
+    when = f"On {_et(moment).strftime('%a, %b %-d, %Y at %-I:%M %p %Z')} " if moment else "On "
+    name = html_mod.escape(target.get("from_name") or SENDER_NAME)
+    address = html_mod.escape(target.get("from") or "")
+    who = f'{name} &lt;<a href="mailto:{address}">{address}</a>&gt;' if address else name
+    return ('<br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">'
+            f'{when}{who} wrote:<br></div>'
+            f'<blockquote class="gmail_quote" style="{GMAIL_QUOTE_STYLE}">'
+            f'{target.get("email_body") or ""}</blockquote></div>')
 
 
 def replaced_blocks(header: str, text: str) -> tuple[str, list]:
@@ -4858,8 +4887,14 @@ class Agent:
         body = {"email_stats_id": target["stats_id"], "email_body": text_to_html(reply_text),
                 "add_signature": False}
         if target.get("message_id"):
-            body.update(reply_message_id=target["message_id"], reply_email_time=target["time"],
-                        reply_email_body=target["email_body"])
+            body.update(reply_message_id=target["message_id"], reply_email_time=target["time"])
+            if target.get("ours"):
+                # A bump on OUR SENT (`touch_target`): no reply_email_body,
+                # so Smartlead appends no quote headed with the lead's name;
+                # we quote our own email, attributed to us (2026-10-09).
+                body["email_body"] += our_quote(target)
+            else:
+                body["reply_email_body"] = target["email_body"]
         cc = cc_join(self.config.reply_cc, ctx.get("cc_extra"))
         if cc:
             # The one place a reply is sent: every path (auto, Send, Book it,
@@ -10958,7 +10993,8 @@ def chase_selftest() -> list[str]:
             {"type": "REPLY", "time": "2026-10-07T21:58:34.000Z", "stats_id": "st-1",
              "message_id": "<r1@mail.com>", "email_body": "<p>Sure, sounds interesting.</p>"},
             {"type": "SENT", "time": "2026-10-08T15:18:51.497+00:00", "stats_id": "st-1",
-             "message_id": "<s2@x>", "email_body": "<p>Amazing, any of these times?</p>"}]
+             "message_id": "<s2@x>", "email_body": "<p>Amazing, any of these times?</p>",
+             "from": "l.eric@naironsystems.com", "to": email}]
     bump = {"reply_text": "Hi Dana, floating this back up in case it got buried.", "why": "a bump + guest page"}
     key = f"dev/reply-threads/{urllib.parse.quote(email, safe='')}.json"
     out = io.StringIO()
@@ -11205,20 +11241,35 @@ def chase_selftest() -> list[str]:
            click.get("action") == "sent" and st_sent.get("touch") == 1 and st_sent.get("last_touch_at")
            and st_sent.get("chase_next_due") == "2026-10-13", failures)
     _check("...touch 1 goes on top of OUR latest SENT (Greg, 2026-10-09), read fresh at Send: its message id, "
-           "time, body and stats id, not their REPLY the draft stored",
+           "time and stats id, not their REPLY the draft stored",
            touch_send.get("email_stats_id") == "st-1" and touch_send.get("reply_message_id") == "<s2@x>"
            and touch_send.get("reply_email_time") == "2026-10-08T15:18:51.497+00:00"
-           and touch_send.get("reply_email_body") == "<p>Amazing, any of these times?</p>"
            and (draft.get("target") or {}).get("message_id") == "<r1@mail.com>", failures)
-    _check("an answer to their reply still targets THEIR REPLY (r9), not our latest SENT (s3)",
+    touch_html = str(touch_send.get("email_body") or "")
+    _check("...no reply_email_body (Smartlead would head its quote with the LEAD's name above our words); "
+           "the body is the touch, then OUR quote: 'On Thu, Oct 8, 2026 at 11:18 AM EDT Luka Eric "
+           "<l.eric@...> wrote:' over our previous email, exactly one quote, no lead header",
+           "reply_email_body" not in touch_send
+           and touch_html == text_to_html(draft.get("reply_text") or "") + (
+               '<br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Thu, Oct 8, 2026 at 11:18 AM '
+               'EDT Luka Eric &lt;<a href="mailto:l.eric@naironsystems.com">l.eric@naironsystems.com</a>&gt; '
+               f'wrote:<br></div><blockquote class="gmail_quote" style="{GMAIL_QUOTE_STYLE}">'
+               '<p>Amazing, any of these times?</p></blockquote></div>')
+           and touch_html.count('class="gmail_quote"><div') == 1 and touch_html.count(" wrote:") == 1
+           and "Dana" not in touch_html.split("<blockquote")[0].split("<br><div")[-1], failures)
+    _check("an answer to their reply still targets THEIR REPLY (r9), not our latest SENT (s3); Smartlead quotes "
+           "it (reply_email_body), our body carries no quote of its own",
            click_answer.get("action") == "sent" and answer_send.get("reply_message_id") == "<r9@mail.com>"
            and answer_send.get("reply_email_time") == "2026-10-14T12:59:00Z"
-           and answer_send.get("reply_email_body") == "<p>What's the format?</p>", failures)
+           and answer_send.get("reply_email_body") == "<p>What's the format?</p>"
+           and "gmail_quote" not in str(answer_send.get("email_body")), failures)
     for case, (res, body, fallback_logs) in fallback_cases.items():
-        _check(f"touch target fallback ({case}): sent on the draft's own target (their REPLY), "
-               "kind=touch_target_fallback logged, REPLY_CC first then the colleague",
+        _check(f"touch target fallback ({case}): sent on the draft's own target (their REPLY, quoted by "
+               "Smartlead as before), kind=touch_target_fallback logged, REPLY_CC first then the colleague",
                res.get("action") == "sent" and body.get("reply_message_id") == "<r1@mail.com>"
                and body.get("reply_email_time") == "2026-10-07T21:58:34.000Z"
+               and body.get("reply_email_body") == "<p>Sure, sounds interesting.</p>"
+               and "gmail_quote" not in str(body.get("email_body"))
                and body.get("email_stats_id") == "st-1"
                and body.get("cc") == "luka-cc@naironai.com,bob@devco.com" and len(fallback_logs) == 1,
                failures)
@@ -11226,7 +11277,19 @@ def chase_selftest() -> list[str]:
            queued_target[0] is None and "queued" in queued_target[1]
            and touch_target([])[0] is None and touch_target(hist)[0] == {
                "stats_id": "st-1", "message_id": "<s2@x>", "time": "2026-10-08T15:18:51.497+00:00",
-               "email_body": "<p>Amazing, any of these times?</p>"}, failures)
+               "email_body": "<p>Amazing, any of these times?</p>", "ours": True,
+               "from": "l.eric@naironsystems.com", "from_name": ""}, failures)
+    nested = ('<p>Bumping this.</p><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Thu, Oct 8, '
+              '2026 at 11:18 AM EDT Luka Eric wrote:<br></div><blockquote class="gmail_quote">'
+              '<p>Amazing</p></blockquote></div>')
+    winter = our_quote({"time": "2026-12-01T19:05:00Z", "email_body": nested, "from": "a@x.com",
+                        "from_name": "Luka E"})
+    _check("our_quote: a quote nested in our previous email is kept as is (touch 2 over touch 1); the SENT's "
+           "from_name wins over 'Luka Eric'; EST in winter; no address -> 'Luka Eric wrote:'",
+           winter.endswith(f'style="{GMAIL_QUOTE_STYLE}">{nested}</blockquote></div>')
+           and "On Tue, Dec 1, 2026 at 2:05 PM EST Luka E &lt;" in winter
+           and 'Luka Eric wrote:<br></div><blockquote class="gmail_quote" style'
+           in our_quote({"time": "2026-10-08T15:18:51Z", "email_body": "<p>x</p>"}), failures)
     item_dry2 = (r_dry2["threads"] or [{}])[0]
     _check("dry run on Oct 13: 'would draft' touch 2 with the academy (podcast's own link, never the sales FAQ); "
            "no model call, nothing written",
