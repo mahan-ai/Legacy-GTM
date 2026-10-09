@@ -252,6 +252,11 @@ keys = ["INGEST_BUCKET", "ATTIO_API_KEY", "SMARTLEAD_API_KEY", "OPENROUTER_API_K
         "REFERRAL_ATTIO_WRITES", "REFERRAL_LANES", "EXA_API_KEY", "REPLY_AUTOBOOK",
         "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN", "REPLY_CC"]
 env = {k: os.environ.get(k, "") for k in keys}
+# Booking fixes (2026-10-09): before any auto-booking the agent reads the
+# Cal.com bookings of the lead (read-only GET /v2/bookings) with CAL_API_KEY.
+env["CAL_API_KEY"] = os.environ.get("CAL_API_KEY", "")
+if env["REPLY_AUTOBOOK"] == "on" and not env["CAL_API_KEY"]:
+    print("NOTE: no CAL_API_KEY in .env: every booking turn drafts for Luka", file=sys.stderr)
 try:
     client = json.load(open(os.environ["GSHEETS_CLIENT_FILE"]))
     client = client.get("installed") or client.get("web") or {}

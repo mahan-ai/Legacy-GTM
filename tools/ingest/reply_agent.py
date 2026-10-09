@@ -128,6 +128,8 @@ BOOKING_KINDS = ("none", "offered_range_time", "offered_day_no_time", "new_time_
 SIGN_OFF = "Best,\nLuka"
 AUTOBOOK_KINDS = frozenset({"offered_range_time", "offered_day_no_time", "new_time_with_tz",
                             "new_time_no_tz"})
+# The kinds that name a specific time (a Book it draft can book them).
+TIMED_BOOKING_KINDS = frozenset({"offered_range_time", "new_time_with_tz", "new_time_no_tz"})
 USER_AGENT = "gtm-hub-reply-agent/1.0"
 # `reply_agent replay --draft-only`: a past reply answered as a draft only.
 REPLAY_DRAFT_REASON = "replay: draft only"
@@ -321,6 +323,9 @@ class Config:
     # replies!" Every reply-email-thread call carries it (comma-separated).
     reply_cc: str = ""
     autobook: bool = False
+    # CAL_API_KEY: read-only GET /v2/bookings before any auto-booking
+    # (2026-10-09). Without it every booking turn is a draft.
+    cal_key: str = ""
     # Luka, 2026-10-08: podcast, mentorship and content are personal asks;
     # a referral there is noted on the sheet, never followed up.
     referral_lanes: tuple = ("sales",)
@@ -365,6 +370,7 @@ class Config:
             apify_token=env.get("APIFY_TOKEN", ""),
             reply_cc=",".join(a.strip() for a in str(env.get("REPLY_CC", "")).split(",") if a.strip()),
             autobook=str(env.get("REPLY_AUTOBOOK", "off")).strip().lower() == "on",
+            cal_key=env.get("CAL_API_KEY", ""),
             referral_lanes=_lanes(env.get("REFERRAL_LANES", "sales")),
             category_writes=str(env.get("SMARTLEAD_CATEGORY_WRITES", "off")).strip().lower() == "on",
         )
@@ -701,6 +707,17 @@ def is_question_only(ev: dict) -> bool:
     if "is_question" in ev:
         return bool(ev.get("is_question"))
     return bool(needs_reply(ev) and not ev.get("is_positive"))
+
+
+def draft_only_reason(ev: dict) -> str | None:
+    """Why this turn may not auto-send (or auto-book), else None: a
+    question, or any reply that is not positive. The same gate reasons the
+    normal turn uses (2026-10-09: booking used to run before this rule)."""
+    if is_question_only(ev):
+        return "question: needs your call"
+    if not ev.get("is_positive"):
+        return "not a positive reply: needs your call"
+    return None
 
 
 def parent_title(ev: dict) -> str:
@@ -1375,6 +1392,15 @@ _WEEKDAY_NUMBER = re.compile(
 def names_a_time(text: str) -> bool:
     """Deterministic backstop for 'they proposed or accepted a time'."""
     return bool(_CLOCK.search(text or "") or _WEEKDAY_NUMBER.search(text or ""))
+
+
+def booking_label(start: datetime, tz: str) -> str:
+    """'Mon Oct 12, 9:30am ET', plus their own zone when they named one:
+    'Mon Oct 12, 9:30am ET (8:30am CT)'."""
+    label = cal_mod.when_label(start)
+    if tz != cal_mod.TZ and tz in cal_mod.ZONE_LABELS:
+        label += f" ({cal_mod.when_label(start, tz).split(', ', 1)[1]})"
+    return label
 
 
 def category_for(intent: str | None, booking_kind: str | None, booked: bool,
@@ -3057,7 +3083,9 @@ class Agent:
                 "booking_kind": kind}
         if (self.config.autobook and avail["cal"] and kind in AUTOBOOK_KINDS
                 and not ev.get("force_draft")):
-            return self._booking_turn(ev, state, ctx, out, avail, base, first, name)
+            turn = self._autobook_route(ev, state, ctx, out, avail, base, first, name)
+            if turn is not None:
+                return turn
 
         offer = out["offer_times"] and bool(avail["link"])
         text = compose(out["reply_text"], avail["block"] if offer else "")
@@ -3099,6 +3127,98 @@ class Agent:
         return reasons + text_guards(text, intent="later", asset_value="",
                                      allowed_links=cal_mod.asset_links(self.config.assets))
 
+    def _autobook_route(self, ev: dict, state: dict, ctx: dict, out: dict, avail: dict, base: dict,
+                        first: str, name: str) -> dict | None:
+        """Who may book on their own (2026-10-09). A question or a
+        non-positive reply never auto-books or auto-sends: a named time
+        becomes a Book it draft (None = the normal draft, for a day with no
+        time). A positive one first asks Cal.com whether they already booked
+        through the link: found, a draft and nothing booked; the check
+        failing holds it exactly like a question."""
+        hold = draft_only_reason(ev)
+        if not hold:
+            found, error = self._existing_bookings(state["lead_email"])
+            if found:
+                return self._already_booked_turn(ev, state, ctx, out, base, first, name, found[0])
+            if error:
+                hold = f"couldn't check their Cal.com bookings ({error})"
+        if not hold:
+            return self._booking_turn(ev, state, ctx, out, avail, base, first, name)
+        if out["booking"]["kind"] in TIMED_BOOKING_KINDS:
+            return self._book_it_draft(ev, state, ctx, out, avail, base, first, name, hold)
+        return None
+
+    def _existing_bookings(self, email: str) -> tuple[list[dict], str]:
+        """(their upcoming live Cal.com bookings, error). Read-only, needs
+        CAL_API_KEY; a failed check is an error, never "none found"."""
+        try:
+            rows = cal_mod.Cal(self.http, key=self.config.cal_key).bookings_for(email)
+        except Exception as e:
+            error = str(e)[:120] if isinstance(e, cal_mod.CalError) else type(e).__name__
+            self.log(kind="calendar", lead=email, ok=False, check="bookings", error=error)
+            return [], error
+        return cal_mod.upcoming(rows, self.now()), ""
+
+    def _already_booked_turn(self, ev, state, ctx, out, base, first, name, booking: dict) -> dict:
+        """They already booked through the link: nothing booked, a draft
+        (asking to move it when they named another time)."""
+        start = _parse_time(booking.get("start"))
+        label = cal_mod.when_label(start) if start else "a call"
+        why = f"already booked {label} through Cal.com"
+        b = out["booking"]
+        named = cal_mod.to_utc(b.get("start_local"), b.get("tz") or cal_mod.TZ)
+        if named and start and abs((named - start).total_seconds()) >= 60:
+            text = compose(f"Thanks {first}, I see you're already booked in for {label}.\n"
+                           f"Would you like me to move it to {booking_label(named, b.get('tz') or cal_mod.TZ)}?")
+        else:
+            text = compose(f"Thanks {first}, I see you already booked {label} on my calendar, "
+                           "so we're all set.")
+        return self._deliver(ev, state, ctx, text=text, intent=out["intent"], reason=why,
+                             reasons=[f"{why}: nothing booked, needs Luka"],
+                             base={**base, "already_booked": label, "existing_uid": booking.get("uid")},
+                             first=first, name=name, row_notes=why)
+
+    def _book_it_draft(self, ev, state, ctx, out, avail, base, first, name, hold: str) -> dict | None:
+        """A named time on a turn that may not book on its own: a draft with
+        Book it (books first, then sends their answer + the confirmation).
+        None when the time can't be read (the normal draft)."""
+        b = out["booking"]
+        tz = b.get("tz") or cal_mod.TZ
+        start = cal_mod.to_utc(b.get("start_local"), tz)
+        if start is None:
+            return None
+        label = booking_label(start, tz)
+        zone_note = ", no time zone given, read as ET" if b["kind"] == "new_time_no_tz" else ""
+        text = compose(f"{strip_signoff(out['reply_text'])}\n"
+                       f"Booked, the invite is on its way for {label}.")
+        book = {"start": _iso(start), "tz": tz, "label": label, "cal": avail["cal"]}
+        return self._deliver(ev, state, ctx, text=text, intent=out["intent"],
+                             reason=f"{hold.split(':')[0]}, with a time: book {label}?{zone_note}",
+                             reasons=[hold, f"they named {label}: tap Book it"],
+                             base={**base, "held": hold}, first=first, name=name, book=book)
+
+    def _other_times_draft(self, ev, state, ctx, out, avail, base, first, name, *, day: date,
+                           ranges: list, why: str, opening: str = "") -> dict:
+        """A time or day we can't match (2026-10-09): never an auto-sent
+        "That time just got taken". A DRAFT for Luka with that day's open
+        ranges, or the next days' block when the day has none."""
+        spans = cal_mod.day_spans(ranges, day, after=self.now() + timedelta(hours=1))
+        spans = spans[:cal_mod.MAX_RANGES_PER_DAY]
+        link = avail["link"]
+        if spans:
+            free = " or ".join(cal_mod.range_label(s_, e_) for s_, e_ in spans)
+            text = compose(f"{opening}\nI'm free {free} {cal_mod.TZ_LABEL} that day, would any of those "
+                           "work?", f"If it's easier, grab a time here: {link}" if link else "")
+            offered = cal_mod.offered_record([{"date": day.isoformat(), "ranges": spans}], avail["cal"],
+                                             link, lane=ctx["lane"], at=self.now())
+        else:
+            text = compose(f"Sorry, I'm not free on {day.strftime('%a %b')} {day.day}.", avail["block"])
+            offered = avail["offered"]
+        return self._deliver(ev, state, ctx, text=text, intent=out["intent"],
+                             reason=f"{why}: other times for you to check",
+                             reasons=[f"{why}: needs Luka"], base={**base, "not_open": why},
+                             first=first, name=name, offered=offered, row_notes=why)
+
     def _booking_turn(self, ev: dict, state: dict, ctx: dict, out: dict, avail: dict, base: dict,
                       first: str, name: str) -> dict:
         b = out["booking"]
@@ -3111,9 +3231,7 @@ class Agent:
             return self._deliver(ev, state, ctx, text=text, intent=out["intent"], reason=out["reason"],
                                  reasons=["couldn't read the time they named: needs Luka"], base=base,
                                  first=first, name=name, offered=avail["offered"])
-        label = cal_mod.when_label(start)
-        if tz != cal_mod.TZ and tz in cal_mod.ZONE_LABELS:
-            label += f" ({cal_mod.when_label(start, tz).split(', ', 1)[1]})"
+        label = booking_label(start, tz)
         confirmation = compose(f"Thanks {first}.\n\nBooked, the invite is on its way for {label}.")
         if b["kind"] == "new_time_no_tz":
             book = {"start": _iso(start), "tz": cal_mod.TZ, "label": label, "cal": avail["cal"]}
@@ -3123,12 +3241,18 @@ class Agent:
                                  base=base, first=first, name=name, book=book)
         client = cal_mod.Cal(self.http)
         try:
-            free = client.is_free(avail["cal"], start)
+            ranges = client.day_ranges(avail["cal"], start)
         except Exception as e:
             return self._booking_problem(ev, state, ctx, out, avail, base, first, name,
                                          f"couldn't check the calendar for {label} ({e})")
-        if not free:
-            return self._taken_turn(ev, state, ctx, out, base, first, name, f"{label} was not free")
+        if not cal_mod.inside(ranges, start):
+            # 2026-10-09: free = inside an open range at any minute. A time
+            # outside every range (a weekend, 4pm after a 3pm close) is never
+            # an auto-sent "That time just got taken": a draft for Luka.
+            return self._other_times_draft(ev, state, ctx, out, avail, base, first, name,
+                                           day=cal_mod.to_local(start).date(), ranges=ranges,
+                                           why=f"{label} is not in the open times",
+                                           opening=f"Sorry, {label} doesn't work for me.")
         body = cal_mod.booking_body(avail["cal"], start, name=name, email=state["lead_email"], tz=tz,
                                     metadata={"source": "fast-reply", "lead": state["lead_email"],
                                               "campaign": ctx.get("campaign_name") or ""})
@@ -3187,7 +3311,11 @@ class Agent:
             return self._booking_problem(ev, state, ctx, out, avail, base, first, name,
                                          f"couldn't read that day's times ({e})")
         if not spans:
-            return self._taken_turn(ev, state, ctx, out, base, first, name, f"{day} has no times left")
+            # 2026-10-09: a day with no times left (a Saturday) drafts the
+            # next days for Luka; it never auto-sends "just got taken".
+            return self._other_times_draft(ev, state, ctx, out, avail, base, first, name, day=day,
+                                           ranges=[],
+                                           why=f"no open times on {day.strftime('%a %b')} {day.day}")
         spans = spans[:cal_mod.MAX_RANGES_PER_DAY]
         free = " or ".join(cal_mod.range_label(s_, e_) for s_, e_ in spans)
         day_label = f"{spans[0][0].strftime('%a %b')} {spans[0][0].day}"
@@ -3565,6 +3693,16 @@ class Agent:
         posted in the thread and nothing is sent)."""
         book = draft["book"]
         state = {"channel": draft["channel"], "thread_ts": draft["thread_ts"]}
+        # Never double-book (2026-10-09): a booking they already made through
+        # the link stops the click. A failed check does not: Luka tapped.
+        found, _ = self._existing_bookings(draft["lead_email"])
+        if found:
+            when = _parse_time(found[0].get("start"))
+            note = (f"⚠️ {events_mod._mrkdwn(draft.get('lead_name') or draft['lead_email'])} "
+                    f"already booked {events_mod._mrkdwn(cal_mod.when_label(when) if when else 'a call')} "
+                    "through Cal.com. Nothing booked, nothing sent; reply in Smartlead.")
+            self._post_in_thread(state, note, [_section(note)])
+            return None
         try:
             start = datetime.fromisoformat(str(book["start"]).replace("Z", "+00:00"))
             body = cal_mod.booking_body(book["cal"], start, name=draft.get("lead_name") or "",
@@ -3792,6 +3930,10 @@ class _Fakes:
         self.cal_queries: list[dict] = []
         self.bookings: list[dict] = []
         self.cancels: list[str] = []
+        # GET /v2/bookings?attendeeEmail= (2026-10-09): bookings they made
+        # themselves, matched case-sensitively like Cal.com; every lookup.
+        self.cal_existing: list[dict] = []
+        self.booking_lookups: list[dict] = []
         self.book_response: object = (201, {"status": "success", "data": {
             "id": 26590713, "uid": "uid-1", "status": "accepted",
             "meetingUrl": "https://app.cal.com/video/uid-1"}})
@@ -3861,6 +4003,14 @@ class _Fakes:
             if self.cal_status != 200:
                 return self.cal_status, b'{"status": "error"}'
             return 200, json.dumps({"status": "success", "data": self.cal_ranges}).encode()
+        if url.startswith(cal_mod.CAL_API + "/bookings?") and request.get_method() == "GET":
+            asked = dict(urllib.parse.parse_qsl(parsed.query)).get("attendeeEmail", "")
+            headers = dict(request.header_items())
+            self.booking_lookups.append({"email": asked, "auth": headers.get("Authorization"),
+                                         "_version": headers.get("Cal-api-version")})
+            rows = [b for b in self.cal_existing
+                    if any(a.get("email") == asked for a in b.get("attendees") or [])]
+            return 200, json.dumps({"status": "success", "data": rows}).encode()
         if url.startswith(cal_mod.CAL_API + "/bookings"):
             if url.endswith("/cancel"):
                 self.cancels.append(parsed.path.split("/")[-2])
@@ -3969,6 +4119,7 @@ def selftest() -> list[str]:
                          "content": {"user": "luka-eric-vuqogn", "event": "content-advice-call",
                                      "link": "https://cal.com/luka-eric-vuqogn/content-advice-call"}}},
                      dev_fixtures=True, context_dir=pack_dir, reply_cc="luka-cc@naironai.com")
+        cfg.cal_key = "cal-selftest-SECRET"   # the bookings check before any auto-booking
         for k, v in overrides.items():
             setattr(cfg, k, v)
         fakes, store = _Fakes(), MemoryStore()
@@ -4229,8 +4380,10 @@ def selftest() -> list[str]:
         bodyB1 = (fB1.bookings or [{}])[0]
         sendB1 = (fB1.sends() or [{}])[0].get("body") or {}
         stateB1 = sB1.data.get(aB1.thread_key("lukaeric@naironapp.com")) or {}
-        aB2, fB2, _, rB2 = book_run(booking_out("offered_range_time", "2026-10-12T16:00",
-                                                "America/New_York"))
+        # genuinely inside an open range (12:15, off the slot grid) but Cal.com refuses: "taken"
+        aB2, fB2, _, rB2 = book_run(booking_out("offered_range_time", "2026-10-12T12:15",
+                                                "America/New_York"),
+                                    response=(409, {"status": "error", "error": {"message": "taken"}}))
         sendB2 = (fB2.sends() or [{}])[0].get("body") or {}
         aB3, fB3, _, rB3 = book_run(booking_out("offered_range_time", "2026-10-12T09:00",
                                                 "America/New_York"),
@@ -4269,6 +4422,82 @@ def selftest() -> list[str]:
                                        mail="luka.eric@naironapp.com", cid="4102459")
         fB13 = _Fakes()
         cancelled = cal_mod.Cal(Http(fB13.opener)).cancel("uid-1", "selftest")
+
+        # ---- booking fixes (2026-10-09)
+        def fix_run(out, text, *, cfg=None, existing=None, **extra):
+            a_, f_, s_ = make(autobook=True, **(cfg or {}))
+            f_.cal_existing = list(existing or [])
+            f_.history = history(text=text)
+            f_.model_outputs = [out]
+            r_ = a_.handle_reply(event(text=text, **extra))
+            return a_, f_, s_, r_
+
+        def draft_of(store, agent, result) -> dict:
+            return store.data.get(agent.draft_key(result.get("draft_id") or "x")) or {}
+
+        def buttons(fakes) -> list:
+            return [e.get("action_id") for p_ in fakes.slack("chat.postMessage")
+                    for b in p_["body"].get("blocks") or [] if b.get("type") == "actions"
+                    for e in b["elements"]]
+
+        def theirs(start, status="accepted", email="lukaeric@naironapp.com", uid="link-1"):
+            end = (_parse_time(start) + timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+            return {"uid": uid, "status": status, "start": start, "end": end,
+                    "attendees": [{"name": "Dana", "email": email}]}
+
+        # 1 · a question with a time never books or sends: a Book it draft
+        question_time = dict(booking_out("new_time_with_tz", "2026-10-13T14:00", "America/New_York"),
+                             intent="question", auto_send_ok=False,
+                             reply_text="I'm Luka, I run Nairon. We answer every rental lead in seconds.")
+        aF1, fF1, sF1, rF1 = fix_run(question_time, "Who are you? Tue 2pm ET works", is_question=True)
+        draftF1 = draft_of(sF1, aF1, rF1)
+        booked_before_F1, sends_before_F1 = len(fF1.bookings), len(fF1.sends())
+        lookups_before_F1 = len(fF1.booking_lookups)
+        clickF1 = aF1.handle_action({"type": "block_actions", "user": {"name": "luka"},
+                                     "actions": [{"action_id": BOOK_ACTION_ID, "value": rF1.get("draft_id")}]})
+        sendF1 = (fF1.sends() or [{}])[0].get("body") or {}
+        # 2 · a non-positive reply in a thread names a time: a Book it draft too
+        aF2, fF2, sF2 = make(autobook=True)
+        fF2.history = history()
+        fF2.model_outputs = [yes_out]
+        aF2.handle_reply(event())                                          # thread + auto-send
+        fF2.history = history(mid="<rf2@mail.com>", text="Not sure yet. Maybe Mon 9am ET?")
+        fF2.model_outputs = [booking_out("offered_range_time", "2026-10-12T09:00", "America/New_York")]
+        rF2 = aF2.handle_reply(event(mid="<rf2@mail.com>", text="Not sure yet. Maybe Mon 9am ET?",
+                                     positive=False, needs=False,
+                                     reply_class={"type": "other_human", "confidence": 0.7}))
+        # 3 · 12:15 inside 12:00-12:30 is free: booked at 12:15 (was a false "taken")
+        aF3, fF3, sF3, rF3 = fix_run(booking_out("offered_range_time", "2026-10-12T12:15",
+                                                 "America/New_York"), "Monday 12:15 works.")
+        # 4 · 4pm, after Monday's 3pm close: a draft with that day's ranges, never "taken"
+        aF4, fF4, sF4, rF4 = fix_run(booking_out("offered_range_time", "2026-10-12T16:00",
+                                                 "America/New_York"), "Monday 4pm works.")
+        # 5 · a Saturday time (no slots that day): a draft with the next days
+        aF5, fF5, sF5, rF5 = fix_run(booking_out("new_time_with_tz", "2026-10-10T10:00",
+                                                 "America/New_York"), "Saturday 10am ET?")
+        # 6 · "Saturday works" (a day, no time, no slots): a draft, not "taken"
+        aF6, fF6, sF6, rF6 = fix_run(booking_out("offered_day_no_time", day="2026-10-10"),
+                                     "Saturday works.")
+        # 7 · they already booked through the link: nothing booked, a draft
+        aF7, fF7, sF7, rF7 = fix_run(
+            booking_out("offered_range_time", "2026-10-12T09:00", "America/New_York"),
+            "Monday 9am works.", existing=[theirs("2026-10-05T14:00:00.000Z", uid="p"),    # past
+                                           theirs("2026-10-12T15:00:00.000Z", "cancelled", uid="c"),
+                                           theirs("2026-10-13T14:00:00.000Z", uid="link-1")])
+        # 8 · no CAL_API_KEY: the check can't run, so nothing auto-books (Book it draft)
+        aF8, fF8, sF8, rF8 = fix_run(booking_out("offered_range_time", "2026-10-12T09:00",
+                                                 "America/New_York"), "Monday 9am works.",
+                                     cfg={"cal_key": ""})
+        # 9 · Book it after they booked through the link: refused, nothing sent
+        aF9, fF9, sF9, rF9 = fix_run(booking_out("new_time_no_tz", "2026-10-12T09:30"),
+                                     "Monday 9:30 works.")
+        fF9.cal_existing = [theirs("2026-10-12T13:30:00.000Z")]
+        clickF9 = aF9.handle_action({"action": "send", "draft_id": rF9.get("draft_id"), "user_name": "luka"})
+        draftF9 = draft_of(sF9, aF9, rF9)
+        # 10 · they booked the same time they name: "all set", still nothing booked
+        aF10, fF10, sF10, rF10 = fix_run(
+            booking_out("offered_range_time", "2026-10-12T09:00", "America/New_York"),
+            "Booked Monday 9am!", existing=[theirs("2026-10-12T13:00:00.000Z")])
         # the reply sheet: one row per reply, Status never written, Send fills I-L
         sheet_cfg = dict(sheet_id="SHEET-1", sheet_tab="Dev tests", gsheets_client_id="cid-1",
                          gsheets_client_secret="gs-SECRET-xyz", gsheets_refresh_token="rt-SECRET-abc")
@@ -5246,11 +5475,12 @@ def selftest() -> list[str]:
         cats66_before = [p_["category_id"] for p_ in f66.category_posts]
         click66 = a66.handle_action({"action": "send", "draft_id": r66.get("draft_id"), "user_name": "luka"})
         a67, f67, _ = make(category_writes=True, autobook=True)
-        f67.history = history(text="Monday 4pm works.")
+        f67.book_response = (409, {"status": "error"})     # free on /slots, refused by the POST
+        f67.history = history(text="Monday 9am works.")
         f67.model_outputs = [dict(yes_out, reply_text="Perfect.", booking={
-            "kind": "offered_range_time", "start_local": "2026-10-12T16:00", "tz": "America/New_York",
+            "kind": "offered_range_time", "start_local": "2026-10-12T09:00", "tz": "America/New_York",
             "day": None})]
-        r67 = a67.handle_reply(event(text="Monday 4pm works."))
+        r67 = a67.handle_reply(event(text="Monday 9am works."))
         a64, f64, _ = make(category_writes=True)
         f64.category_status = 500
         f64.history = history()
@@ -5474,8 +5704,9 @@ def selftest() -> list[str]:
            and [b.get("uid") for b in stateB1.get("bookings", [])] == ["uid-1"]
            and any("Booked Mon Oct 12, 9am ET" in c["body"]["text"] for c in fB1.slack("chat.postMessage")),
            failures)
-    _check("a time that is not free: nothing booked, fresh times auto-sent",
-           rB2.get("decision") == "auto_sent" and fB2.bookings == [] and "taken" in rB2
+    _check("inside an open range (12:15) but Cal.com refuses: 'just got taken', fresh times auto-sent",
+           rB2.get("decision") == "auto_sent" and len(fB2.bookings) == 1 and "taken" in rB2
+           and "booked" not in rB2
            and "That time just got taken" in sendB2.get("email_body", "")
            and "Fri Oct 9, 8:30-10am ET" in sendB2.get("email_body", ""), failures)
     _check("Cal.com answers 409: a warning in the thread, fresh times, never a confirmation",
@@ -5520,6 +5751,72 @@ def selftest() -> list[str]:
            and (fB12.bookings or [{}])[0].get("eventTypeSlug") == "nairon-demo-call", failures)
     _check("cancel helper: POST /bookings/{uid}/cancel", cancelled and fB13.cancels == ["uid-1"],
            failures)
+    print("booking fixes (2026-10-09)")
+    _check("a question with a time ('Who are you? Tue 2pm ET works'): nothing booked or sent, "
+           "a Book it draft (their answer + the confirmation), gate 'question: needs your call'",
+           rF1.get("decision") == "draft" and booked_before_F1 == 0 and sends_before_F1 == 0
+           and BOOK_ACTION_ID in buttons(fF1) and SEND_ACTION_ID not in buttons(fF1)
+           and "question: needs your call" in rF1.get("gate", [])
+           and (draftF1.get("book") or {}).get("start") == "2026-10-13T18:00:00.000Z"
+           and "I'm Luka, I run Nairon." in draftF1.get("reply_text", "")
+           and "Booked, the invite is on its way for Tue Oct 13, 2pm ET." in draftF1.get("reply_text", "")
+           and lookups_before_F1 == 0, failures)
+    _check("...Book it then books (checking their bookings first) and sends that text",
+           clickF1.get("action") == "sent" and len(fF1.bookings) == 1 and len(fF1.booking_lookups) == 1
+           and "I run Nairon." in sendF1.get("email_body", "")
+           and "Booked, the invite is on its way" in sendF1.get("email_body", ""), failures)
+    _check("a non-positive reply naming a time: a Book it draft, nothing booked, no second send",
+           rF2.get("decision") == "draft" and fF2.bookings == [] and len(fF2.sends()) == 1
+           and "not a positive reply: needs your call" in rF2.get("gate", [])
+           and BOOK_ACTION_ID in buttons(fF2), failures)
+    _check("12:15, inside 12:00-12:30 (off the slot grid): free, booked at 12:15, auto-sent",
+           rF3.get("decision") == "auto_sent" and rF3.get("booked") == "Mon Oct 12, 12:15pm ET"
+           and (fF3.bookings or [{}])[0].get("start") == "2026-10-12T16:15:00Z" and "taken" not in rF3,
+           failures)
+    _check("...after one read-only bookings check (attendeeEmail, Bearer CAL_API_KEY, 2024-08-13)",
+           fF3.booking_lookups == [{"email": "lukaeric@naironapp.com", "auth": "Bearer cal-selftest-SECRET",
+                                    "_version": cal_mod.BOOKINGS_VERSION}], failures)
+    textF4 = draft_of(sF4, aF4, rF4).get("reply_text", "")
+    _check("4pm after a 3pm close: no POST, no 'taken', a draft with that day's ranges",
+           rF4.get("decision") == "draft" and fF4.bookings == [] and fF4.sends() == []
+           and "taken" not in rF4 and "That time just got taken" not in textF4
+           and "Sorry, Mon Oct 12, 4pm ET doesn't work for me." in textF4
+           and "I'm free 8:30-10am or 11:30am-3pm ET that day" in textF4
+           and any("not in the open times: needs Luka" in g for g in rF4.get("gate", [])), failures)
+    textF5 = draft_of(sF5, aF5, rF5).get("reply_text", "")
+    _check("a Saturday time with no slots: a draft with the next days, never 'taken'",
+           rF5.get("decision") == "draft" and fF5.bookings == [] and fF5.sends() == []
+           and "taken" not in rF5 and "Sorry, I'm not free on Sat Oct 10." in textF5
+           and "Fri Oct 9, 8:30-10am ET" in textF5, failures)
+    textF6 = draft_of(sF6, aF6, rF6).get("reply_text", "")
+    _check("'Saturday works' (a day, no time, no slots): a draft with the next days, never 'taken'",
+           rF6.get("decision") == "draft" and fF6.sends() == [] and "taken" not in rF6
+           and "That time just got taken" not in textF6 and "Fri Oct 9, 8:30-10am ET" in textF6,
+           failures)
+    _check("they already booked through the link (past and cancelled ignored): no POST, a draft",
+           rF7.get("decision") == "draft" and fF7.bookings == [] and fF7.sends() == []
+           and rF7.get("already_booked") == "Tue Oct 13, 10am ET"
+           and "already booked Tue Oct 13, 10am ET through Cal.com: nothing booked, needs Luka"
+           in rF7.get("gate", [])
+           and "Would you like me to move it to Mon Oct 12, 9am ET?"
+           in draft_of(sF7, aF7, rF7).get("reply_text", ""), failures)
+    _check("...the same time they named: 'so we're all set', nothing booked or sent",
+           rF10.get("decision") == "draft" and fF10.bookings == [] and fF10.sends() == []
+           and "I see you already booked Mon Oct 12, 9am ET on my calendar, so we're all set."
+           in draft_of(sF10, aF10, rF10).get("reply_text", ""), failures)
+    _check("no CAL_API_KEY: the check can't run, nothing auto-books, a Book it draft",
+           rF8.get("decision") == "draft" and fF8.bookings == [] and fF8.sends() == []
+           and any("couldn't check their Cal.com bookings (no CAL_API_KEY)" in g
+                   for g in rF8.get("gate", []))
+           and BOOK_ACTION_ID in buttons(fF8), failures)
+    _check("Book it after they booked through the link: nothing booked or sent, a warning",
+           clickF9.get("action") == "book_failed" and fF9.bookings == [] and fF9.sends() == []
+           and draftF9.get("status") == "pending"
+           and any("already booked" in p_["body"]["text"] for p_ in fF9.slack("chat.postMessage")),
+           failures)
+    _check("CAL_API_KEY: read from the env, never in a log line",
+           Config.from_env({"CAL_API_KEY": "k-1"}).cal_key == "k-1"
+           and "cal-selftest-SECRET" not in out.getvalue() + "\n".join(logs), failures)
     print("the reply sheet (Luka, 2026-10-08)")
     first = rows30[0] if rows30 else [None] * 15
     _check("one row per reply (auto, quiet, auto-reply, draft), none for a duplicate",

@@ -32,6 +32,13 @@ to 3 days, at most 2 merged ranges a day.
 keep showing a just-booked slot for about a minute, so the POST's own
 conflict check is what decides.
 
+**Is a named time free?** (2026-10-09) When it falls inside any open range,
+at any minute ("12:15" inside 12:00-12:30 is free; matching slot starts only
+read it as taken). **Their bookings** (`Cal.bookings_for`, read-only):
+`GET /v2/bookings?attendeeEmail=` with `CAL_API_KEY` (Bearer), the team and
+Luka's own events alike (verified live 2026-10-09). The filter is
+case-sensitive, so the address is asked as given and lower-cased.
+
 Time zones: zoneinfo when the runtime has tzdata, else the US rule for the
 mainland zones (`US_ZONES`); an unknown zone is never guessed.
 
@@ -57,6 +64,8 @@ TZ_LABEL = "ET"
 ASK_LINE = "Would any of these times work for you?"
 HOSPITABLE_LINE = ("Or if you'd rather send me your calendar link, I'm happy to book whenever "
                    "works best for you.")
+# Booking statuses that no longer hold a time (GET /v2/bookings).
+DEAD_STATUSES = frozenset({"cancelled", "canceled", "rejected"})
 
 # Standard offset (hours) and whether the zone keeps US daylight saving.
 US_ZONES = {"America/New_York": (-5, True), "America/Detroit": (-5, True),
@@ -242,6 +251,39 @@ def offered_record(days: list[dict], cal: dict | None, link: str, *, lane: str |
                      for d in days]}
 
 
+def inside(ranges: list[tuple[datetime, datetime]], moment: datetime) -> bool:
+    """True when `moment` falls inside an open range, at any minute
+    (2026-10-09). A range with no end matches its exact start only."""
+    for start, end in ranges or []:
+        if (start <= moment < end) if end else abs((start - moment).total_seconds()) < 1:
+            return True
+    return False
+
+
+def day_spans(ranges: list[tuple[datetime, datetime]], day: date, *, after: datetime | None = None,
+              tz: str = TZ) -> list[tuple[datetime, datetime]]:
+    """The merged open ranges on one local day (in `tz`), each starting
+    after `after` when given."""
+    local = [(to_local(s, tz), to_local(e, tz)) for s, e in ranges or [] if e is not None]
+    return merge([(s, e) for s, e in local if s.date() == day and (after is None or s > after)])
+
+
+def upcoming(bookings: list[dict], now: datetime) -> list[dict]:
+    """Their bookings still ahead (end after `now`) and live (not cancelled
+    or rejected), soonest first."""
+    out = []
+    for b in bookings or []:
+        if not isinstance(b, dict) or str(b.get("status") or "").lower() in DEAD_STATUSES:
+            continue
+        try:
+            end = datetime.fromisoformat(str(b.get("end") or b.get("start") or "").replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if end.tzinfo is not None and end > now:
+            out.append(b)
+    return sorted(out, key=lambda b: str(b.get("start") or ""))
+
+
 def within_offered(offered: dict | None, start_utc: datetime) -> bool:
     for day in (offered or {}).get("days") or []:
         for s, e in day.get("ranges") or []:
@@ -277,10 +319,12 @@ class CalError(RuntimeError):
 
 
 class Cal:
-    """The three calls, on the reply agent's Http seam."""
+    """The calls, on the reply agent's Http seam. Slots, booking and cancel
+    need no key; `bookings_for` needs `key` (CAL_API_KEY)."""
 
-    def __init__(self, http) -> None:
+    def __init__(self, http, key: str = "") -> None:
         self.http = http
+        self.key = key or ""
 
     def ranges(self, cal: dict, start: date, end: date, tz: str = TZ) -> list[tuple[datetime, datetime]]:
         query = urllib.parse.urlencode({**calendar_params(cal), "start": start.isoformat(),
@@ -298,10 +342,42 @@ class Cal:
         today = to_local(now, tz).date()
         return pick_days(self.ranges(cal, today, today + timedelta(days=DAYS_AHEAD), tz), now, tz=tz)
 
-    def is_free(self, cal: dict, start_utc: datetime, tz: str = TZ) -> bool:
+    def day_ranges(self, cal: dict, start_utc: datetime, tz: str = TZ) -> list[tuple[datetime, datetime]]:
+        """The open ranges of the local day `start_utc` falls on (and the next)."""
         day = to_local(start_utc, tz).date()
-        return any(abs((s - start_utc).total_seconds()) < 1
-                   for s, _ in self.ranges(cal, day, day + timedelta(days=1), tz))
+        return self.ranges(cal, day, day + timedelta(days=1), tz)
+
+    def is_free(self, cal: dict, start_utc: datetime, tz: str = TZ) -> bool:
+        """Inside an open range, at any minute (2026-10-09)."""
+        return inside(self.day_ranges(cal, start_utc, tz), start_utc)
+
+    def bookings_for(self, email: str) -> list[dict]:
+        """Every Cal.com booking with this attendee, any status, past ones
+        included (filter with `upcoming`). Read-only. Raises CalError with no
+        key or on a transport/HTTP failure: "couldn't check" is never "none".
+        Up to 100 per address (no paging)."""
+        if not self.key:
+            raise CalError("no CAL_API_KEY")
+        email = str(email or "").strip()
+        seen: set = set()
+        out: list[dict] = []
+        for variant in dict.fromkeys(v for v in (email, email.lower()) if v):
+            query = urllib.parse.urlencode({"attendeeEmail": variant, "take": 100})
+            try:
+                status, data = self.http.call(
+                    "GET", f"{CAL_API}/bookings?{query}", timeout=15,
+                    headers={"Authorization": f"Bearer {self.key}", "cal-api-version": BOOKINGS_VERSION})
+            except Exception as e:
+                raise CalError(f"bookings list unreachable ({type(e).__name__})") from None
+            rows = data.get("data") if isinstance(data, dict) else None
+            if not 200 <= status < 300 or not isinstance(rows, list):
+                raise CalError(f"bookings list http {status}")
+            for b in rows:
+                uid = (b.get("uid") or b.get("id")) if isinstance(b, dict) else None
+                if uid is not None and uid not in seen:
+                    seen.add(uid)
+                    out.append(b)
+        return out
 
     def book(self, body: dict) -> tuple[bool, dict, int]:
         """(accepted, data, http status). Accepted = 2xx and status
@@ -399,6 +475,73 @@ def selftest() -> list[str]:
     check("team booking body uses teamSlug",
           booking_body({"team": "nairon-ai", "event": "nairon-demo-call"}, start, name="a",
                        email="a@b.c", tz=TZ, metadata={}).get("teamSlug") == "nairon-ai")
+
+    # 2026-10-09 booking fixes: free at any minute inside a range; their bookings.
+    class FakeHttp:
+        def __init__(self, answers):
+            self.answers, self.calls = list(answers), []
+
+        def call(self, method, url, *, body=None, headers=None, timeout=30):
+            self.calls.append({"method": method, "url": url, "headers": headers or {}})
+            answer = self.answers.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+    monday = parse_ranges({"2026-10-12": team["2026-10-12"]})
+    check("inside: 12:15 ET inside 12:00-12:30 is free; 15:30 and the 15:00 end are not",
+          inside(monday, to_utc("2026-10-12T12:15", TZ)) and inside(monday, to_utc("2026-10-12T09:45", TZ))
+          and not inside(monday, to_utc("2026-10-12T15:00", TZ))
+          and not inside(monday, to_utc("2026-10-12T15:30", TZ))
+          and inside([(start, None)], start) and not inside([(start, None)], start + timedelta(minutes=5)))
+    slots_http = FakeHttp([(200, {"status": "success", "data": {"2026-10-12": team["2026-10-12"]}})] * 2)
+    check("Cal.is_free at an off-grid minute (12:15) is True, 3:30pm is False",
+          Cal(slots_http).is_free({"team": "nairon-ai", "event": "nairon-demo-call"},
+                                  to_utc("2026-10-12T12:15", TZ))
+          and not Cal(slots_http).is_free({"team": "nairon-ai", "event": "nairon-demo-call"},
+                                          to_utc("2026-10-12T15:30", TZ)))
+    spans = day_spans(monday, date(2026, 10, 12), after=to_local(to_utc("2026-10-12T10:00", TZ)))
+    check("day_spans: that local day's merged ranges after a moment",
+          [range_label(s, e) for s, e in spans] == ["11:30am-3pm", "4-4:30pm"]
+          and day_spans(monday, date(2026, 10, 10)) == [])
+    rows = [{"uid": "past", "status": "accepted", "start": "2026-10-01T13:00:00.000Z",
+             "end": "2026-10-01T13:30:00.000Z"},
+            {"uid": "gone", "status": "cancelled", "start": "2026-10-13T13:00:00.000Z",
+             "end": "2026-10-13T13:30:00.000Z"},
+            {"uid": "later", "status": "accepted", "start": "2026-10-14T14:00:00.000Z",
+             "end": "2026-10-14T14:30:00.000Z"},
+            {"uid": "soon", "status": "accepted", "start": "2026-10-12T13:00:00.000Z",
+             "end": "2026-10-12T13:30:00.000Z"}]
+    check("upcoming: past and cancelled dropped, soonest first",
+          [b["uid"] for b in upcoming(rows, now)] == ["soon", "later"])
+    try:
+        Cal(FakeHttp([])).bookings_for("a@b.c")
+        no_key = False
+    except CalError as e:
+        no_key = "CAL_API_KEY" in str(e)
+    check("bookings_for without CAL_API_KEY raises (never reads as 'no bookings')", no_key)
+    book_http = FakeHttp([(200, {"status": "success", "data": rows[2:]}),
+                          (200, {"status": "success", "data": rows[1:3]})])
+    found = Cal(book_http, key="cal-SECRET").bookings_for("Dana.P@Example.com")
+    asked = [urllib.parse.parse_qs(urllib.parse.urlparse(c["url"]).query) for c in book_http.calls]
+    check("bookings_for: GET /v2/bookings?attendeeEmail= as given + lower-cased (the filter is "
+          "case-sensitive), Bearer key, 2024-08-13, deduped by uid",
+          [c["method"] for c in book_http.calls] == ["GET", "GET"]
+          and [a.get("attendeeEmail") for a in asked] == [["Dana.P@Example.com"], ["dana.p@example.com"]]
+          and all(c["headers"].get("Authorization") == "Bearer cal-SECRET"
+                  and c["headers"].get("cal-api-version") == BOOKINGS_VERSION for c in book_http.calls)
+          and [b["uid"] for b in found] == ["later", "soon", "gone"])
+    one_http = FakeHttp([(200, {"status": "success", "data": []})])
+    check("a lower-case address is asked once",
+          Cal(one_http, key="k").bookings_for("dana@example.com") == [] and len(one_http.calls) == 1)
+    for answer, label in (((401, {"status": "error"}), "http 401"), (TimeoutError("slow"), "unreachable")):
+        try:
+            Cal(FakeHttp([answer]), key="cal-SECRET-xyz").bookings_for("dana@example.com")
+            raised = ""
+        except CalError as e:
+            raised = str(e)
+        check(f"bookings_for: {label} raises CalError (no key in the message)",
+              label in raised and "SECRET" not in raised)
     print(f"\n{len(failures)} failing check(s)" if failures else "\nall cal checks passed")
     return failures
 

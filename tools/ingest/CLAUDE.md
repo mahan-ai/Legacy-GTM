@@ -2839,9 +2839,15 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
     `teamSlug` for the team one; attendee in their zone). Success is a 2xx
     AND `data.status == "accepted"`, then "📅 Booked …" in the thread, the
     uid kept on the thread, and the confirmation ("Booked, the invite is on
-    its way for Mon Oct 12, 9am ET") auto-sends. Not free, or not accepted
-    (409, pending): fresh times, auto-sent ("That time just got taken").
+    its way for Mon Oct 12, 9am ET") auto-sends. Inside an open range but not
+    accepted (409, pending): fresh times, auto-sent ("That time just got taken").
     A transport error: a draft and a warning, never a confirmation.
+  - **Fixes (2026-10-09).** Only a positive, non-question reply books on its
+    own; a question or non-positive reply naming a time is a Book it draft.
+    Free = inside any `/v2/slots` range at any minute (12:15 books); outside
+    them, or a day with no slots, drafts that day's ranges (else the next days).
+    First `cal.Cal.bookings_for(email)` (read-only, `CAL_API_KEY`; the filter is case-sensitive,
+    so as given + lower-cased): an upcoming booking drafts, a failed check holds; Book it re-checks.
   - `offered_day_no_time`: asks which time, with that day's ranges.
   - `new_time_no_tz`: a draft with a **Book it** button (`fastreply_book`,
     read as ET); the click books first and sends only when accepted.
@@ -3216,7 +3222,7 @@ cap). The reply-agent Lambda runs with async retries 0 (at most once).
 `REPLY_SHEET_TAB`, `GSHEETS_CLIENT_ID`, `GSHEETS_CLIENT_SECRET`,
 `GSHEETS_REFRESH_TOKEN` (deploy-dev.sh reads the last three from
 `~/.config/gsheets-oauth.json` and `~/.config/gcp/crm-bot-token.json`),
-`REPLY_AUTOBOOK` (`on`/`off`, default off), `SMARTLEAD_CATEGORY_WRITES`
+`REPLY_AUTOBOOK` (`on`/`off`, default off; `CAL_API_KEY` for its bookings check), `SMARTLEAD_CATEGORY_WRITES`
 (`on`/`off`, default off), `REFERRAL_CAMPAIGNS_JSON` (`{"L1": id, ...}`;
 empty = referrals off), `REFERRAL_LANES` (default `sales`),
 `REFERRAL_FIELD_FORMAT` (`html`), `REFERRAL_ATTIO_WRITES` (default off),
