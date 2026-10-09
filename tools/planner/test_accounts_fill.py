@@ -1351,6 +1351,26 @@ def test_spec_blank_title_falls_back_to_level_role() -> None:
           resolve_persona(blank_l4, None), ('C-suite', 'level_role', ''))
 
 
+def test_unknown_title_falls_back_to_level_role() -> None:
+    """Reach leak 2026-10-09: a title the rules cannot place ('unknown')
+    falls to target_level + role_type like a blank one, so an
+    'Associate Director, Leasing' at L3 Leasing is a Head of leasing, not
+    `fill:no_persona title:unknown`. A title the rules read and reject
+    ('not_target') still stays rejected."""
+    assoc = _person('p-assoc', 'a', title='Associate Director, Leasing', level='L3', role='Leasing')
+    check('unknown title, L3 Leasing -> level_role',
+          resolve_persona(assoc, spec_persona_fn), ('Head of leasing', 'level_role', ''))
+    coord = _person('p-coord', 'a', title='Leasing Coordinator', level='L1', role='Leasing')
+    check('unknown title, L1 Leasing -> level_role',
+          resolve_persona(coord, spec_persona_fn), ('Leasing agent', 'level_role', ''))
+    bare = _person('p-bare', 'a', title='Associate Director, Leasing')
+    check('unknown title, no level or role -> still no persona',
+          resolve_persona(bare, spec_persona_fn), (None, 'none', 'level_role:None/None'))
+    rejected = _person('p-hopm', 'a', title='Head of Property Management', level='L3', role='Leasing')
+    check('a not_target title stays rejected whatever the level',
+          resolve_persona(rejected, spec_persona_fn), (None, 'none', 'title:not_target'))
+
+
 def test_spec_max_per_level_two_at_a1() -> None:
     """Rules value 2: p-ceo and p-founder both get an L4 slot at A1. The
     two-person C-suite group splits R2 / R6 by quota, so p-founder is held
@@ -1445,6 +1465,7 @@ TESTS = [
     test_spec_a6_alone_catch_all,
     test_spec_a2_alone_persona_fn_none,
     test_spec_blank_title_falls_back_to_level_role,
+    test_unknown_title_falls_back_to_level_role,
     test_spec_max_per_level_two_at_a1,
     test_spec_email_on_file_breaks_the_tie,
     test_spec_in_sequence_direct,

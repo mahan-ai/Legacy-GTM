@@ -552,6 +552,38 @@ def test_plan_artifacts_carry_the_channel() -> None:
     check('report: no LinkedIn row below L3', report['report']['campaign_rows_linkedin_level'], [])
 
 
+def test_unqueued_email_pick_goes_to_contact() -> None:
+    """Bug 4 (2026-10-09): a pick with a fresh verified email skips the
+    lookup, but the contact step is the only one that queues, so a pick
+    that is not in the Campaign queue goes to contact.json anyway (contact
+    stops it `contact:on_file` for free and queues it). A LinkedIn pick
+    never does: it needs no email and no email queue."""
+    saved = run.accounts_mod.flag_unqueued
+    run.accounts_mod.flag_unqueued = lambda attio, picks, stage: (
+        [], {p.record_id for p in picks})
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            facts_path = os.path.join(tmp, 'presence-facts.json')
+            with open(facts_path, 'w') as f:
+                json.dump({'facts': [{'scope': 'person', 'record_id': 'p-hol',
+                                      'name': PRESENCE_FACT, 'value': 'strong',
+                                      'found_at': '2026-10-05', 'expires_at': '2026-11-04'}]}, f)
+            report, docs = _plan_with_linkedin(tmp, [facts_path])
+    finally:
+        run.accounts_mod.flag_unqueued = saved
+    check('balanced', report['balanced'], True)
+    picks = {p['record_id']: p for p in docs['plan']['picks']}
+    check('p-ceo: Email, email on file, not queued',
+          (picks['p-ceo']['channel'], picks['p-ceo']['needs_contact'], picks['p-ceo']['queued']),
+          ('Email', False, False))
+    contact_ids = [c['record_id'] for c in docs['contact']]
+    check('the unqueued Email pick with an email on file is in contact.json',
+          'p-ceo' in contact_ids, True)
+    check('the unqueued LinkedIn pick is not', 'p-hol' in contact_ids, False)
+    check('contact.json = every routed Email pick (all unqueued here)', sorted(contact_ids),
+          sorted(rid for rid, p in picks.items() if p['channel'] == 'Email' and p['campaign_ids']))
+
+
 def test_hookable_cli() -> None:
     entries = [{'record_id': 'a', 'email': 'a@x.com', 'channel': 'Email'},
                {'record_id': 'b', 'email': '', 'channel': 'Email'},
@@ -739,6 +771,7 @@ TESTS = [
     test_plan_passes_linkedin_on,
     test_one_channel_at_a_time,
     test_plan_artifacts_carry_the_channel,
+    test_unqueued_email_pick_goes_to_contact,
     test_hookable_cli,
     test_note_test_tab_rows_parse,
     test_note_test_split_50_50_one_request_each,

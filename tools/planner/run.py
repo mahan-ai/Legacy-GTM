@@ -117,8 +117,14 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
          report_dir: str | None = None, out_dir: str | None = None,
          cohort_path: str | None = None, what_if_live: bool = False,
          facts_paths: list[str] | None = None, facts_now: datetime | None = None,
-         progress=None) -> dict:
+         progress=None, file_date: date | None = None) -> dict:
     """Nodes 1-6, in order, on one `Ledger('planner', REASONS, FLAGS)`.
+
+    `today` is the planner's day for every rule, the daily totals and the
+    sheet's day column; `file_date` (default `today`, the CLI's `--date`)
+    only names the artifacts and is the plan doc's `date`, so a batch can
+    keep one plan date for its files while reading the real day's totals
+    (`--today`, bug 32, 2026-10-09).
 
     Volume comes from the month tab's daily total per channel (`Total`,
     `LinkedIn total`; C5, 2026-10-05), not from lane P: when every channel's
@@ -336,7 +342,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     # ---------------------------------------------------------- artifacts
     out_directory = out_dir or runs_dir()
     os.makedirs(out_directory, exist_ok=True)
-    date_str = today.isoformat()
+    date_str = (file_date or today).isoformat()
     # A what-if run never takes the day's real names: dispatch and its
     # write-back read `<date>-plan.json` / `<date>-routing.json`.
     stem = f'{date_str}-whatif-{_slugify(label)}' if what_if_live else date_str
@@ -366,8 +372,15 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         d['queued'] = p.record_id not in not_queued_ids
         pick_dicts.append(d)
     # C3: the contact step's input — routed picks with no sendable email yet
-    # (held-for-research picks included: their email is needed either way).
-    contact_dicts = [d for d in pick_dicts if d.get('needs_contact') and d['campaign_ids']]
+    # (held-for-research picks included: their email is needed either way),
+    # plus Email picks with a fresh email that are not in the Campaign queue:
+    # the contact step is the only step that queues, and it stops them
+    # `contact:on_file` with no lookup and queues them (bug 4, 2026-10-09:
+    # five approved emails were never sent because nothing queued them).
+    contact_dicts = [d for d in pick_dicts
+                     if (d.get('needs_contact')
+                         or (not d.get('queued', True) and d.get('channel') != models.LINKEDIN))
+                     and d['campaign_ids']]
 
     demand_entries = [
         {'lane': d.lane, 'label': d.label, 'planned': d.planned, 'executed': d.executed}

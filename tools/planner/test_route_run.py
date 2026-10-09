@@ -1059,6 +1059,38 @@ def test_plan_what_if_live_refuses_apply():
     check('--what-if-live parses on plan', args.what_if_live, True)
 
 
+def test_plan_today_separate_from_file_date():
+    """Bug 32 (2026-10-09): a batch keeps one plan date for its file names
+    (`--date`, `file_date`) while the planner reads the real day (`--today`,
+    `today`): the rules, the daily totals and the sheet's day column. The
+    fixture tab has a day column for 10-05 only, so files named 10-06 with
+    the 10-05 totals prove which date drove what."""
+    report, plan_doc, contact, _refill = _run_alloc(file_date=date(2026, 10, 6))
+    check('balanced', report.get('balanced'), True)
+    check('artifacts are named by file_date',
+          sorted(os.path.basename(report['artifacts'][k]) for k in ('plan', 'routing', 'contact')),
+          ['2026-10-06-alloc-contact.json', '2026-10-06-plan.json', '2026-10-06-routing.json'])
+    check('the plan doc date is the file date', plan_doc['date'], '2026-10-06')
+    check('daily totals come from today\'s (10-05) column',
+          plan_doc['daily_totals']['Email']['remaining'], 440)
+    check_true('picks were made off today\'s totals', len(plan_doc['picks']) > 0, plan_doc['picks'])
+
+    calls = []
+    saved = run.plan
+    run.plan = lambda **kw: calls.append(kw) or {}
+    try:
+        for argv in (['--date', '2026-10-06', '--today', '2026-10-09'], ['--date', '2026-10-06']):
+            try:
+                cli.main(['plan', '--fixtures', _ALLOC, '--no-report'] + argv)
+            except SystemExit:
+                pass
+    finally:
+        run.plan = saved
+    check('CLI --today is the planner\'s today, --date names the files',
+          [(c['today'], c['file_date']) for c in calls],
+          [(date(2026, 10, 9), date(2026, 10, 6)), (date(2026, 10, 6), date(2026, 10, 6))])
+
+
 def _alloc_rows() -> list[models.CampaignRow]:
     return sheet.read_campaigns(sheet.FixtureSheet(_alloc_ranges()), provider='smartlead')
 

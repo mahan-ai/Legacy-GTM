@@ -234,18 +234,30 @@ def _contact_docs(root, batch) -> list[tuple[str, dict]]:
     return out
 
 
+_FOUND = ('found_verified', 'found_catch_all')
+_FAILED = ('not_found', 'invalid', 'catch_all_cap')
+
+
 def _contact_block(docs: list[tuple[str, dict]]) -> dict | None:
+    """People, not lookup rows (bug 34, 2026-10-09): a person tried in three
+    rounds is one person, counted by their LAST round's outcome, so b1's 43
+    "failed" rows read as the 17 people they were. `vendor_errors` (last
+    outcome `api_error`: a vendor error or a budget stop, the lookup never
+    answered) is its own count, never a failed lookup."""
     if not docs:
         return None
-    found = failed = 0
+    last: dict = {}
     spend = 0.0
-    for _, d in docs:
-        oc = ((d.get('report') or {}).get('outcome_counts')) or {}
-        found += _num(oc.get('found_verified')) + _num(oc.get('found_catch_all'))
-        failed += (_num(oc.get('not_found')) + _num(oc.get('invalid'))
-                   + _num(oc.get('catch_all_cap')) + _num(oc.get('api_error')))
+    for _, d in sorted(docs, key=lambda pd: (str(pd[1].get('started') or ''), pd[0])):
+        for row in ((d.get('report') or {}).get('rows')) or []:
+            if isinstance(row, dict) and row.get('record_id') and row.get('outcome'):
+                last[row['record_id']] = row['outcome']
         spend += _num((d.get('cost') or {}).get('total_usd'))
-    return {'rounds': len(docs), 'emails_found': found, 'emails_failed': failed,
+    outcomes = Counter(last.values())
+    return {'rounds': len(docs),
+            'emails_found': sum(outcomes[o] for o in _FOUND),
+            'emails_failed': sum(outcomes[o] for o in _FAILED),
+            'vendor_errors': outcomes['api_error'],
             'spend_usd': round(spend, 4)}
 
 
@@ -319,6 +331,10 @@ def _review_docs(root, batch) -> list[tuple[str, dict]]:
 
 
 def _review_block(docs: list[tuple[str, dict]]) -> dict | None:
+    """`rendered` is the review count: every email the last review run
+    rendered is in Attio review. `changed_last_render` is only what that
+    run changed (a re-render leaves the unchanged ones out), so b1 read 3
+    in review instead of 21 when it was read as the count (bug 34)."""
     _, d = _preferred(docs)
     if d is None:
         return None
@@ -326,7 +342,8 @@ def _review_block(docs: list[tuple[str, dict]]) -> dict | None:
     written = rev.get('written')
     if written is None:
         written = rev.get('would_write')
-    return {'rendered': rev.get('rendered'), 'written': written, 'by_reason': rev.get('by_reason') or {}}
+    return {'rendered': rev.get('rendered'), 'changed_last_render': written,
+            'by_reason': rev.get('by_reason') or {}}
 
 
 # ------------------------------------------------------------------- build
@@ -512,7 +529,24 @@ def selftest() -> list[str]:
             'stages': [], 'cost': {'total_usd': 0.05}, 'timings': {}, 'balanced': True,
             'unbalanced': [],
             'report': {'outcome_counts': {'found_verified': 2, 'found_catch_all': 0, 'not_found': 1,
-                                           'invalid': 0, 'catch_all_cap': 0, 'api_error': 0}},
+                                           'invalid': 0, 'catch_all_cap': 0, 'api_error': 1},
+                       'rows': [{'record_id': 'p1', 'outcome': 'found_verified'},
+                                {'record_id': 'p2', 'outcome': 'found_verified'},
+                                {'record_id': 'p3', 'outcome': 'api_error'},
+                                {'record_id': 'p4', 'outcome': 'not_found'}]},
+        })
+        # Round 2 re-tries p3 (vendor error in round 1) and p4: each is one
+        # person, counted by their last outcome (bug 34).
+        _write(os.path.join(root, 'tools/finder/runs', f'{today}-{batch}-c2-contact.json'), {
+            'tool': 'finder', 'run_id': 'fx', 'label': 'fx',
+            'started': f'{today}T12:01:00Z', 'ended': f'{today}T12:02:00Z', 'applied': True,
+            'stages': [], 'cost': {'total_usd': 0.0}, 'timings': {}, 'balanced': True,
+            'unbalanced': [],
+            'report': {'outcome_counts': {'found_verified': 0, 'found_catch_all': 0, 'not_found': 2,
+                                           'invalid': 0, 'catch_all_cap': 0, 'api_error': 1},
+                       'rows': [{'record_id': 'p3', 'outcome': 'not_found'},
+                                {'record_id': 'p4', 'outcome': 'not_found'},
+                                {'record_id': 'p5', 'outcome': 'api_error'}]},
         })
         _write(os.path.join(root, 'tools/research/runs', f'{today}-{batch}-openers-openers-prepare.json'), {
             'started': f'{today}T13:00:00Z', 'ended': f'{today}T13:00:01Z', 'stages': [],
@@ -542,7 +576,7 @@ def selftest() -> list[str]:
             'tool': 'ingest', 'run_id': 'fx', 'label': 'fx',
             'started': f'{today}T15:00:00Z', 'ended': f'{today}T15:00:30Z', 'applied': True,
             'stages': [], 'cost': {},
-            'report': {'review': {'picks': 2, 'rendered': 2, 'written': 2, 'unchanged': 0,
+            'report': {'review': {'picks': 2, 'rendered': 2, 'written': 1, 'unchanged': 1,
                                    'approval_kept': 0, 'reset_to_draft': 0, 'by_reason': {}}},
         })
 
@@ -571,16 +605,17 @@ def selftest() -> list[str]:
                    'assigned': 1}, failures)
         _check('share_check: walk recorded verbatim', row['share_check']['walk']['landed'][0]['count'] == 1,
                failures)
-        _check('contact: rounds/found/failed/spend',
-               row['contact'] == {'rounds': 1, 'emails_found': 2, 'emails_failed': 1, 'spend_usd': 0.05},
+        _check('contact: unique people by last outcome, vendor errors apart (bug 34)',
+               row['contact'] == {'rounds': 2, 'emails_found': 2, 'emails_failed': 2,
+                                  'vendor_errors': 1, 'spend_usd': 0.05},
                failures)
         _check('research.openers: prompts/passed/stopped from ingest+stamp',
                row['research']['openers'] == {'prompts': 2, 'passed': 2, 'stopped': 0}, failures)
         _check('research.hooks: people by final status + exa cost',
                row['research']['hooks'] == {'people_by_status': {'tiered': 1, 'done': 1}, 'exa_usd': 0.03},
                failures)
-        _check('review: rendered/written/by_reason',
-               row['review'] == {'rendered': 2, 'written': 2, 'by_reason': {}}, failures)
+        _check('review: rendered is the count in review, apart from the last render\'s changes (bug 34)',
+               row['review'] == {'rendered': 2, 'changed_last_render': 1, 'by_reason': {}}, failures)
         _check('spend_usd rolls up finder + contact + hooks_exa',
                row['spend_usd'] == {'finder': 0.1, 'contact': 0.05, 'hooks_exa': 0.03, 'total': 0.18},
                failures)

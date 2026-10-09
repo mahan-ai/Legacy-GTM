@@ -1,7 +1,7 @@
 """
 CLI for tools/planner.
 
-    python3 -m tools.planner plan [--accounts 25] [--apply] [--date YYYY-MM-DD]
+    python3 -m tools.planner plan [--accounts 25] [--apply] [--date YYYY-MM-DD] [--today YYYY-MM-DD]
             [--label planner] [--fixtures DIR] [--no-report] [--cohort PATH]
             [--what-if-live] [--facts PATH ...]
     python3 -m tools.planner writeback <dispatch-report.json> [--plan PATH] [--apply]
@@ -194,7 +194,10 @@ def _print_summary(attio, apply: bool) -> None:
 def cmd_plan(args) -> int:
     attio = _build_attio(args)
     gsheet = _build_sheet(args)
-    today = _parse_date(args.date)
+    # --date names the files; --today (default --date) is the planner's day
+    # for the rules, the daily totals and the sheet's day column (bug 32).
+    file_date = _parse_date(args.date)
+    today = _parse_date(args.today) if args.today else file_date
 
     if args.what_if_live:
         print('WHAT-IF: Planning rows read as Live in memory (placeholder ids); '
@@ -203,7 +206,7 @@ def cmd_plan(args) -> int:
         attio=attio, sheet=gsheet, today=today, accounts=args.accounts,
         apply=args.apply, label=args.label, write_run_report=not args.no_report,
         cohort_path=args.cohort, what_if_live=args.what_if_live,
-        facts_paths=args.facts,
+        facts_paths=args.facts, file_date=file_date,
     )
 
     print(report.get('ledger_rendered', ''))
@@ -298,6 +301,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_plan.add_argument('--accounts', type=int, default=25)
     p_plan.add_argument('--apply', action='store_true')
     p_plan.add_argument('--date', default=None)
+    # The real run day when --date is a fixed plan date kept for file names.
+    p_plan.add_argument('--today', default=None)
     p_plan.add_argument('--label', default='planner')
     p_plan.add_argument('--fixtures', default=None)
     p_plan.add_argument('--no-report', action='store_true')

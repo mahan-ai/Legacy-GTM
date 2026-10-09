@@ -136,9 +136,11 @@ def title_rank(job_title: str | None, persona: str, rank_fn: RankFn | None) -> i
 
 def resolve_persona(person: dict, persona_fn) -> tuple[str | None, str, str]:
     """(persona, source, detail). The record wins; then the title rules; a
-    blank title or a crash in the title rules falls back to level + role
-    (the rules had nothing to read), but a title the rules read and reject
-    stays rejected (a guess would mis-route)."""
+    blank title, a title the rules cannot place ('unknown') or a crash in
+    the title rules falls back to level + role (the rules had nothing
+    decisive to read; 'Associate Director, Leasing' at L3 Leasing is a
+    Head of leasing), but a title the rules read and reject stays rejected
+    (a guess would mis-route)."""
     on_record = Attio.value(person, 'persona')
     if on_record in PERSONAS:
         return on_record, 'record', ''
@@ -152,7 +154,9 @@ def resolve_persona(person: dict, persona_fn) -> tuple[str | None, str, str]:
                 return got, 'title', why
             if got is not None:
                 return None, 'none', f'title:unknown_persona:{got}'
-            if why != 'no_title':   # a blank title gives the rules nothing to read
+            # A blank title gives the rules nothing to read, and an 'unknown'
+            # one nothing they can place: both fall to level + role.
+            if why not in ('no_title', 'unknown'):
                 return None, 'none', f'title:{why}'
     level = Attio.value(person, 'target_level')
     role_type = Attio.value(person, 'role_type')
