@@ -16,6 +16,7 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "followups", "apply": bool}       EventBridge (weekdays 13:00 UTC) / `reply_agent followups`
     {"kind": "objection_stats"}                from `reply_agent objection-stats`
     {"kind": "rebuild_parents", "apply", "days"}  from `reply_agent rebuild-parents`
+    {"kind": "reactions", "apply": bool}       from `reply_agent reactions` (status reactions backfill)
     {"kind": "add_followup", "lead", "campaign_id", "date", "apply"}  from `reply_agent add-followup`
 
 Both arrive as async invokes. Deploy it with retries off (deploy-dev.sh sets
@@ -101,6 +102,9 @@ def handler(event: dict, context) -> dict:
                                   apply=bool(event.get("apply")))
     if kind == "rebuild_parents":
         return agent.rebuild_parents(apply=bool(event.get("apply")), days=int(event.get("days") or 7))
+    if kind == "reactions":
+        # `reply_agent reactions [--apply]`: ✅/🟠/⚪ on every thread and referral parent.
+        return agent.backfill_reactions(apply=bool(event.get("apply")))
     if kind == "objection_stats":
         # `reply_agent objection-stats`: drafted / sent / re-engaged / rate.
         return agent.objection_stats()

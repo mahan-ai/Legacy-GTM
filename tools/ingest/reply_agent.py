@@ -731,6 +731,50 @@ def _with_status(blocks: list, status: str, campaign: str | None) -> list:
     return list(blocks) + [_context(footer)]
 
 
+# One status reaction on every parent in #alerts (Luka, 2026-10-09: "a
+# reaction of green checkmark on the original image when its cleared. if
+# still pending then orange circle. if archieved skipped or something gray
+# circle."). Slack has no grey circle; white_circle renders light grey.
+REACTION_CLEARED = "white_check_mark"
+REACTION_PENDING = "large_orange_circle"
+REACTION_ARCHIVED = "white_circle"
+STATUS_REACTIONS = (REACTION_CLEARED, REACTION_PENDING, REACTION_ARCHIVED)
+REACTION_EMOJI = {REACTION_CLEARED: "✅", REACTION_PENDING: "\U0001F7E0", REACTION_ARCHIVED: "⚪"}
+
+
+def status_reaction(state: dict) -> str:
+    """The reaction a thread's parent carries, from its state alone:
+    - closed after a second no: archived;
+    - an open draft newer than our last send (a follow-up draft and a
+      pending Book it included), or a reply of theirs we have not answered
+      (a failed draft, no Smartlead ids): pending;
+    - answered (a send, a scheduled auto-send, a confirmed booking): cleared;
+    - nothing pending and nothing sent: archived."""
+    if (state.get("objection") or {}).get("closed_at"):
+        return REACTION_ARCHIVED
+    last_sent = str(state.get("last_sent_at") or "")
+    booked = max((str(b.get("at") or "") for b in state.get("bookings") or [] if isinstance(b, dict)),
+                 default="")
+    answered = max(last_sent, booked)
+    if state.get("open_drafts") and str(state.get("last_draft_at") or "") >= last_sent:
+        return REACTION_PENDING
+    if str(state.get("last_reply_at") or "") > answered:
+        return REACTION_PENDING
+    return REACTION_CLEARED if answered else REACTION_ARCHIVED
+
+
+def referral_reaction(rec: dict) -> str:
+    """A referral card's parent: approved and queued = cleared; waiting on a
+    click (or a queue in flight) = pending; skipped, stale, anything else =
+    archived."""
+    status = rec.get("status")
+    if status == "queued":
+        return REACTION_CLEARED
+    if status in ("pending", "queuing"):
+        return REACTION_PENDING
+    return REACTION_ARCHIVED
+
+
 def their_reply_blocks(name: str, text: str, reply_class: dict | None,
                        auto: bool) -> tuple[str, list]:
     head = f"*{events_mod._mrkdwn(name)} replied:*"
@@ -1074,6 +1118,22 @@ class Slack:
     def delete(self, channel: str, ts: str) -> None:
         """The bot's own message (chat:write covers it)."""
         self._api("chat.delete", {"channel": channel, "ts": ts})
+
+    def react(self, channel: str, ts: str, name: str) -> None:
+        """reactions.add (needs reactions:write); already there is done."""
+        try:
+            self._api("reactions.add", {"channel": channel, "timestamp": ts, "name": name})
+        except ReplyAgentError as e:
+            if "(already_reacted)" not in str(e):
+                raise
+
+    def unreact(self, channel: str, ts: str, name: str) -> None:
+        """reactions.remove of the bot's own reaction; already gone is done."""
+        try:
+            self._api("reactions.remove", {"channel": channel, "timestamp": ts, "name": name})
+        except ReplyAgentError as e:
+            if "(no_reaction)" not in str(e):
+                raise
 
 
 class Smartlead:
@@ -2773,6 +2833,7 @@ class Agent:
             raise
         rec["card"] = {"channel": channel, "ts": ts, "parent_ts": parent_ts}
         self.store.put(self.referral_key(y_email), rec)
+        self._sync_referral_reaction(rec)
         return rec
 
     def _link_referral_rows(self, row_number: int | None) -> None:
@@ -2822,6 +2883,7 @@ class Agent:
             rec.update(status="skipped", skipped_by=user, skipped_at=_iso(self.now()))
             self.store.put(key, rec)
             self._update_card(rec, f"Skipped by {events_mod._mrkdwn(user)} at {shown}")
+            self._sync_referral_reaction(rec)
             self._referral_sheet_note(rec, f"skipped by {user}")
             return {"ok": True, "action": "skipped"}
         level = picked_level or rec.get("level")
@@ -2882,6 +2944,7 @@ class Agent:
         line = (f"\u2705 Queued by {events_mod._mrkdwn(user)} · {events_mod._mrkdwn(rec['campaign_name'])}"
                 + (f" · {events_mod._mrkdwn('; '.join(notes))}" if notes else ""))
         self._update_card(rec, line)
+        self._sync_referral_reaction(rec)
         self._referral_sheet_note(rec, f"queued by {user} ({level})")
         return {"ok": True, "action": "queued", "campaign_id": cid, "level": level}
 
@@ -3510,20 +3573,150 @@ class Agent:
         # Kept on the state (saved by the caller's next put) so the parent
         # can be redrawn later with its footer (`rebuild_parents`).
         state["status"] = status
-        if not state.get("parent_blocks"):
-            return
-        if state.get("kind") in COMPACT_KINDS:
-            # The compact parent: its second line is the status.
-            line = OBJECTION_HINT if status.startswith("draft waiting") else status
-            blocks = list(state["parent_blocks"]) + [_context(line)]
-        else:
-            blocks = _with_status(state["parent_blocks"], status, state.get("campaign_name"))
+        if state.get("parent_blocks"):
+            if state.get("kind") in COMPACT_KINDS:
+                # The compact parent: its second line is the status.
+                line = OBJECTION_HINT if status.startswith("draft waiting") else status
+                blocks = list(state["parent_blocks"]) + [_context(line)]
+            else:
+                blocks = _with_status(state["parent_blocks"], status, state.get("campaign_name"))
+            try:
+                self.slack.update(state["channel"], state["thread_ts"],
+                                  state.get("title")
+                                  or f"{POSITIVE_TITLE} from {state.get('lead_name')}", blocks)
+            except ReplyAgentError as e:
+                self.log(kind="slack_error", lead=state.get("lead_email"), error=str(e))
+        if not status.startswith("drafting"):
+            # The parent's status reaction follows every settled state; never
+            # mid-turn, so an auto-sent yes goes straight to ✅ (2026-10-09).
+            self._sync_thread_reaction(state)
+
+    # status reactions on the parents (Luka, 2026-10-09) --------------------
+
+    def _apply_reaction(self, channel: str | None, ts: str | None, want: str, have: str | None,
+                        *, clean: bool = False, lead: str | None = None) -> str:
+        """Add `want` to one parent, then take off the one the bot added before
+        (`have`; with `clean`, every other status reaction). "" when `want` is
+        on, else the error. Never raises and never blocks a reply: a refusal
+        (`missing_scope` while the bot lacks reactions:write) is one
+        `reaction_failed` log line."""
+        if not (channel and ts):
+            return "no parent message"
         try:
-            self.slack.update(state["channel"], state["thread_ts"],
-                              state.get("title")
-                              or f"{POSITIVE_TITLE} from {state.get('lead_name')}", blocks)
-        except ReplyAgentError as e:
-            self.log(kind="slack_error", lead=state.get("lead_email"), error=str(e))
+            self.slack.react(channel, ts, want)
+        except Exception as e:
+            error = str(e)[:160] if isinstance(e, ReplyAgentError) else type(e).__name__
+            self.log(kind="reaction_failed", lead=lead, ts=ts, reaction=want, error=error)
+            return error
+        for old in (STATUS_REACTIONS if clean else (have,)):
+            if old and old != want:
+                try:
+                    self.slack.unreact(channel, ts, old)
+                except Exception as e:
+                    self.log(kind="reaction_failed", lead=lead, ts=ts, reaction=old, step="remove",
+                             error=str(e)[:160] if isinstance(e, ReplyAgentError) else type(e).__name__)
+        return ""
+
+    def _sync_thread_reaction(self, state: dict, *, clean: bool = False, reread: bool = False) -> str:
+        """The thread parent's reaction in line with `state` (`status_reaction`);
+        the name is kept on the state, so the same reaction twice is a no-op,
+        and a change is saved with the state. `reread` (the backfill) saves
+        the reaction onto a fresh read of the state. "" when the parent
+        carries it, else the error."""
+        want = status_reaction(state)
+        if state.get("reaction") == want and not clean:
+            return ""
+        error = self._apply_reaction(state.get("channel"), state.get("thread_ts"), want,
+                                     state.get("reaction"), clean=clean, lead=state.get("lead_email"))
+        if error or not state.get("lead_email"):
+            return error
+        state["reaction"] = want
+        key = self.thread_key(state["lead_email"])
+        try:
+            target = (self.store.get(key) or state) if reread else state
+            target["reaction"] = want
+            self.store.put(key, target)
+        except Exception as e:
+            self.log(kind="reaction_failed", lead=state.get("lead_email"),
+                     error=f"state save {type(e).__name__}")
+        return ""
+
+    def _sync_referral_reaction(self, rec: dict, *, clean: bool = False, reread: bool = False) -> str:
+        """The referral card parent's reaction (`referral_reaction`): the
+        2-line parent (`card.parent_ts`) or an old single-message card
+        (`card.ts`). Same rules as `_sync_thread_reaction`."""
+        card = rec.get("card") or {}
+        want = referral_reaction(rec)
+        if rec.get("reaction") == want and not clean:
+            return ""
+        error = self._apply_reaction(card.get("channel"), card.get("parent_ts") or card.get("ts"), want,
+                                     rec.get("reaction"), clean=clean, lead=rec.get("y_email"))
+        if error or not rec.get("y_email"):
+            return error
+        rec["reaction"] = want
+        key = self.referral_key(rec["y_email"])
+        try:
+            target = (self.store.get(key) or rec) if reread else rec
+            target["reaction"] = want
+            self.store.put(key, target)
+        except Exception as e:
+            self.log(kind="reaction_failed", lead=rec.get("y_email"), error=f"state save {type(e).__name__}")
+        return ""
+
+    def backfill_reactions(self, apply: bool = False) -> dict:
+        """`reply_agent reactions`: the right status reaction on every existing
+        thread parent (`reply-threads/`) and referral card parent
+        (`referrals/`). Dry unless `apply`; idempotent (a parent whose stored
+        reaction already matches is left alone). An apply also takes off the
+        other two status reactions, so each parent ends with exactly one."""
+        targets = []
+        for key in self.store.list(f"{self.config.prefix}reply-threads/"):
+            try:
+                state = self.store.get(key) or {}
+            except Exception as e:
+                targets.append({"kind": "thread", "lead": key, "action": f"skip: unreadable ({type(e).__name__})"})
+                continue
+            item = {"kind": "thread", "lead": state.get("lead_email") or key,
+                    "thread_kind": state.get("kind") or "alert", "channel": state.get("channel"),
+                    "ts": state.get("thread_ts"), "reaction": status_reaction(state),
+                    "had": state.get("reaction")}
+            if not (state.get("channel") and state.get("thread_ts")):
+                item.update(action="skip: no parent message", reaction=None)
+            elif state.get("reaction") == item["reaction"]:
+                item["action"] = "unchanged"
+            elif not apply:
+                item["action"] = "would set"
+            else:
+                error = self._sync_thread_reaction(state, clean=True, reread=True)
+                item["action"] = f"failed: {error}" if error else "set"
+            targets.append(item)
+        for key in self.store.list(f"{self.config.prefix}referrals/"):
+            try:
+                rec = self.store.get(key) or {}
+            except Exception as e:
+                targets.append({"kind": "referral", "lead": key, "action": f"skip: unreadable ({type(e).__name__})"})
+                continue
+            card = rec.get("card") or {}
+            item = {"kind": "referral", "lead": rec.get("y_email") or key, "status": rec.get("status"),
+                    "channel": card.get("channel"), "ts": card.get("parent_ts") or card.get("ts"),
+                    "reaction": referral_reaction(rec), "had": rec.get("reaction")}
+            if not (item["channel"] and item["ts"]):
+                item.update(action="skip: no card", reaction=None)
+            elif rec.get("reaction") == item["reaction"]:
+                item["action"] = "unchanged"
+            elif not apply:
+                item["action"] = "would set"
+            else:
+                error = self._sync_referral_reaction(rec, clean=True, reread=True)
+                item["action"] = f"failed: {error}" if error else "set"
+            targets.append(item)
+        result = {"ok": True, "action": "reactions", "apply": apply, "targets": targets,
+                  "set": sum(1 for t in targets if t["action"] == "set"),
+                  "would_set": sum(1 for t in targets if t["action"] == "would set"),
+                  "failed": sum(1 for t in targets if t["action"].startswith("failed"))}
+        self.log(kind="reactions", apply=apply, scanned=len(targets), set=result["set"],
+                 would_set=result["would_set"], failed=result["failed"])
+        return result
 
     def _fail(self, state: dict, reason: str) -> dict:
         fallback, blocks = failure_blocks(reason)
@@ -3800,6 +3993,8 @@ class _Fakes:
         self.slack_fail_hard = False    # ...text-only posts too
         self.slack_invalid_thread = False  # ...thread replies only
         self.delete_fails = False
+        self.reaction_error: str | None = None   # every reactions.* call -> this error
+        self.reactions: dict[str, list] = {}     # message ts -> the bot's reactions on it
         self.not_leads: set[str] = set()      # addresses Smartlead has no lead for
         self.exa_results: dict[str, list] = {}
         self.exa_queries: list[str] = []
@@ -3837,6 +4032,19 @@ class _Fakes:
                 return 200, json.dumps({"ok": True, "ts": f"1760000000.{self.ts:06d}"}).encode()
             if url.endswith("chat.delete") and self.delete_fails:
                 return 200, b'{"ok": false, "error": "cant_delete_message"}'
+            if url.endswith(("reactions.add", "reactions.remove")):
+                if self.reaction_error:
+                    return 200, json.dumps({"ok": False, "error": self.reaction_error}).encode()
+                on = self.reactions.setdefault(str((body or {}).get("timestamp")), [])
+                name = (body or {}).get("name")
+                if url.endswith("reactions.add"):
+                    if name in on:
+                        return 200, b'{"ok": false, "error": "already_reacted"}'
+                    on.append(name)
+                elif name not in on:
+                    return 200, b'{"ok": false, "error": "no_reaction"}'
+                else:
+                    on.remove(name)
             return 200, b'{"ok": true}'
         if url.startswith(GOOGLE_TOKEN_URL):
             if self.token_error:
@@ -6456,6 +6664,182 @@ def selftest() -> list[str]:
     _check("referral campaign pushes carry no cc (campaign emails, not replies)",
            not any("cc" in json.dumps(push) for push in f40.lead_pushes), failures)
 
+    print("status reactions on the parents (Luka, 2026-10-09: ✅ cleared / 🟠 pending / ⚪ archived)")
+    C_, P_, A_ = REACTION_CLEARED, REACTION_PENDING, REACTION_ARCHIVED
+
+    def at(minutes):
+        return _iso(now + timedelta(minutes=minutes))
+
+    thread_cases = [
+        ("nothing pending, nothing sent", {}, A_),
+        ("an open draft", {"last_reply_at": at(0), "open_drafts": ["d1"], "last_draft_at": at(1)}, P_),
+        ("a pending Book it (an open draft)", {"last_reply_at": at(0), "open_drafts": ["b1"],
+                                              "last_draft_at": at(1), "bookings": []}, P_),
+        ("their reply unanswered (a failed draft, no Smartlead ids)", {"last_reply_at": at(0)}, P_),
+        ("sent or auto-sent (scheduled counts)", {"last_reply_at": at(0), "last_sent_at": at(1),
+                                                  "open_drafts": []}, C_),
+        ("a confirmed booking", {"last_reply_at": at(0), "bookings": [{"at": at(1)}]}, C_),
+        ("a follow-up draft on its date after a send", {"last_reply_at": at(0), "last_sent_at": at(1),
+                                                        "open_drafts": ["fu"], "last_draft_at": at(600)}, P_),
+        ("a new reply in a cleared thread", {"last_reply_at": at(5), "last_sent_at": at(1)}, P_),
+        ("closed after a second no", {"kind": "objection", "last_reply_at": at(5), "last_sent_at": at(1),
+                                      "objection": {"closed_at": at(5), "sent_at": at(1)}}, A_),
+        ("an older thread with no last_reply_at, sent (Greg, prod)", {"last_sent_at": at(1),
+                                                                     "open_drafts": []}, C_),
+    ]
+    bad = [label for label, st, want in thread_cases if status_reaction(st) != want]
+    _check("status_reaction: " + "; ".join(f"{label} -> {REACTION_EMOJI[w]}" for label, _, w in thread_cases)
+           + (f" [wrong: {bad}]" if bad else ""), not bad, failures)
+    _check("referral_reaction: pending/queuing 🟠, queued ✅, skipped/stale/unknown ⚪",
+           [referral_reaction({"status": s_}) for s_ in ("pending", "queuing", "queued", "skipped", "stale", None)]
+           == [P_, P_, C_, A_, A_, A_], failures)
+
+    def rx_calls(fakes, ts=None):
+        return [(c["url"].rsplit(".", 1)[-1], c["body"]["name"]) for c in fakes.calls
+                if c["url"] in (SLACK_API + "reactions.add", SLACK_API + "reactions.remove")
+                and (ts is None or c["body"].get("timestamp") == ts)]
+
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        # draft -> Send -> a new reply -> draft, on a clock that moves
+        aR, fR, sR = make()
+        clock = [now]
+        aR.now = lambda: clock[0]
+        fR.history = history()
+        fR.model_outputs = [question_out]
+        rR1 = aR.handle_reply(event())
+        keyR = aR.thread_key("lukaeric@naironapp.com")
+        tsR = (sR.data.get(keyR) or {}).get("thread_ts")
+        onR1, stR1 = list(fR.reactions.get(tsR) or []), dict(sR.data.get(keyR) or {})
+        clock[0] = now + timedelta(minutes=1)
+        rR2 = aR.handle_action({"action": "send", "draft_id": rR1.get("draft_id"), "user_name": "luka"})
+        onR2, stR2 = list(fR.reactions.get(tsR) or []), dict(sR.data.get(keyR) or {})
+        clock[0] = now + timedelta(minutes=5)
+        fR.history = history() + [{"type": "REPLY", "time": _iso(clock[0]), "stats_id": "st-1",
+                                   "message_id": "<r2@mail.com>", "email_body": "<p>One more thing?</p>"}]
+        fR.model_outputs = [question_out]
+        rR3 = aR.handle_reply(event(mid="<r2@mail.com>", text="One more thing?"))
+        onR3, stR3 = list(fR.reactions.get(tsR) or []), dict(sR.data.get(keyR) or {})
+        callsR = rx_calls(fR, tsR)
+        before_again = len(rx_calls(fR))
+        aR._sync_thread_reaction(sR.get(keyR))
+        aR._set_status(sR.get(keyR), "draft waiting for Send")
+        again_calls = len(rx_calls(fR)) - before_again
+        # a clear yes auto-sends: straight to ✅, never 🟠 first
+        aY, fY, sY = make()
+        fY.history = history()
+        fY.model_outputs = [yes_out]
+        rY = aY.handle_reply(event())
+        tsY = (sY.data.get(aY.thread_key("lukaeric@naironapp.com")) or {}).get("thread_ts")
+        # an objection thread closed by a second no -> ⚪
+        aZ, fZ, sZ = make()
+        sZ.put(aZ.thread_key("lukaeric@naironapp.com"),
+               {"channel": "C-TEST", "thread_ts": "7.7", "kind": "objection", "lead_email": "lukaeric@naironapp.com",
+                "lead_name": "Dana Podcast", "auto_sends": 0, "manual_sends": 1, "processed_message_ids": [],
+                "parent_blocks": [_section("x")], "last_reply_at": at(-60), "last_sent_at": at(-30),
+                "objection": {"type": "soft_no", "sent_at": at(-30)}, "reaction": C_})
+        fZ.reactions["7.7"] = [C_]
+        rZ = aZ.handle_reply(event(positive=False, needs=False, mid="<no2@x>", text="No thanks.",
+                                   reply_class={"type": "not_interested", "confidence": 0.9}))
+        # missing_scope (the bot before reactions:write): logged, never blocks
+        aM, fM, sM = make()
+        fM.reaction_error = "missing_scope"
+        fM.history = history()
+        fM.model_outputs = [yes_out]
+        logs_m = len(logs)
+        rM = aM.handle_reply(event())
+        failed_m = [l for l in logs[logs_m:] if '"kind": "reaction_failed"' in l]
+        stM = sM.data.get(aM.thread_key("lukaeric@naironapp.com")) or {}
+        aM2, fM2, _ = make()
+        fM2.reaction_error = "missing_scope"
+        fM2.history = history()
+        fM2.model_outputs = [question_out]
+        rM2a = aM2.handle_reply(event())
+        rM2b = aM2.handle_action({"action": "send", "draft_id": rM2a.get("draft_id"), "user_name": "luka"})
+        # the backfill: every thread and referral parent, dry first
+        aB, fB, sB = make()
+        th = lambda e: aB.thread_key(e)
+        sB.put(th("sent@x.com"), {"channel": "C-TEST", "thread_ts": "1.1", "lead_email": "sent@x.com",
+                                  "last_reply_at": at(0), "last_sent_at": at(1), "open_drafts": []})
+        sB.put(th("draft@x.com"), {"channel": "C-TEST", "thread_ts": "1.2", "lead_email": "draft@x.com",
+                                   "kind": "objection", "objection": {"draft_id": "d"}, "last_reply_at": at(0),
+                                   "open_drafts": ["d"], "last_draft_at": at(1)})
+        sB.put(th("closed@x.com"), {"channel": "C-TEST", "thread_ts": "1.3", "lead_email": "closed@x.com",
+                                    "kind": "objection", "objection": {"closed_at": at(2)},
+                                    "last_reply_at": at(2), "last_sent_at": at(1)})
+        sB.put(th("stub@x.com"), {"channel": "C-TEST", "thread_ts": None, "lead_email": "stub@x.com",
+                                  "kind": "followup", "follow_up": {"date": "2026-10-13"}})
+        sB.put(aB.referral_key("q@x.com"), {"y_email": "q@x.com", "status": "queued",
+                                            "card": {"channel": "C-TEST", "ts": "2.2", "parent_ts": "2.1"}})
+        sB.put(aB.referral_key("old@x.com"), {"y_email": "old@x.com", "status": "skipped",
+                                              "card": {"channel": "C-TEST", "ts": "3.1"}})
+        sB.put(aB.referral_key("stale@x.com"), {"y_email": "stale@x.com", "status": "stale"})
+        fB.reactions["1.1"] = [P_]          # a reaction the bot added before its state was saved
+        fB.reactions["1.2"] = [P_]          # already right on Slack: already_reacted is not an error
+        snapshot = json.dumps(sB.data, sort_keys=True)
+        logs_b = len(logs)
+        dryB = aB.backfill_reactions(apply=False)
+        dry_calls, dry_same = len(rx_calls(fB)), json.dumps(sB.data, sort_keys=True) == snapshot
+        appB = aB.backfill_reactions(apply=True)
+        failed_b = [l for l in logs[logs_b:] if '"kind": "reaction_failed"' in l]
+        calls_b = len(rx_calls(fB))
+        app2 = aB.backfill_reactions(apply=True)
+        calls_b2 = len(rx_calls(fB)) - calls_b
+
+    _check("draft posted -> 🟠 on the parent, kept on the thread state",
+           rR1.get("decision") == "draft" and onR1 == [P_] and stR1.get("reaction") == P_, failures)
+    _check("Send -> ✅, the 🟠 removed (exactly one reaction)",
+           rR2.get("action") == "sent" and onR2 == [C_] and stR2.get("reaction") == C_, failures)
+    _check("a new reply in the cleared thread gets a draft -> 🟠 again, ✅ removed",
+           rR3.get("decision") == "draft" and onR3 == [P_] and stR3.get("reaction") == P_, failures)
+    _check("the calls: add 🟠 | add ✅, remove 🟠 | add 🟠, remove ✅ (add first, then remove)",
+           callsR == [("add", P_), ("add", C_), ("remove", P_), ("add", P_), ("remove", C_)], failures)
+    _check("idempotent: the same reaction again (sync, or a second draft status) makes no Slack call",
+           again_calls == 0, failures)
+    _check("a clear yes auto-sends (scheduled) -> ✅ straight away, never 🟠 first",
+           rY.get("decision") == "auto_sent" and rx_calls(fY, tsY) == [("add", C_)], failures)
+    _check("a second no closes the objection thread -> ⚪, ✅ removed",
+           rZ.get("action") == "objection_closed" and fZ.reactions.get("7.7") == [A_]
+           and (sZ.data.get(aZ.thread_key("lukaeric@naironapp.com")) or {}).get("reaction") == A_, failures)
+    parent40_on = f40.reactions.get(str(parent40_ts)) or []
+    _check("referral card posted -> 🟠, Approve & queue -> ✅ (on the 2-line parent, not the card)",
+           rx_calls(f40, str(parent40_ts)) == [("add", P_), ("add", C_), ("remove", P_)]
+           and parent40_on == [C_] and rx_calls(f40, str((rec40.get("card") or {}).get("ts"))) == []
+           and (s40.data.get(a40.referral_key("alexandrah@pmcpropertygroup.com")) or {}).get("reaction") == C_,
+           failures)
+    p50 = str((rec51.get("card") or {}).get("parent_ts"))
+    _check("referral Skip -> ⚪, 🟠 removed",
+           r51.get("action") == "skipped" and f50.reactions.get(p50) == [A_]
+           and rx_calls(f50, p50) == [("add", P_), ("add", A_), ("remove", P_)] and rec51.get("reaction") == A_,
+           failures)
+    _check("missing_scope never blocks: the auto-send went out, one reaction_failed line with the error, "
+           "no reaction stored (a later backfill retries)",
+           rM.get("decision") == "auto_sent" and len(fM.sends()) == 1 and len(failed_m) == 1
+           and "missing_scope" in failed_m[0] and "reaction" not in stM, failures)
+    _check("missing_scope never blocks the Send button either",
+           rM2a.get("decision") == "draft" and rM2b.get("action") == "sent" and len(fM2.sends()) == 1, failures)
+    by_lead = {t["lead"]: t for t in appB.get("targets") or []}
+    dry_by = {t["lead"]: t for t in dryB.get("targets") or []}
+    _check("backfill dry: each target and its reaction printed, no Slack call, nothing saved",
+           dry_calls == 0 and dry_same
+           and {k: (t["reaction"], t["action"]) for k, t in dry_by.items()} == {
+               "sent@x.com": (C_, "would set"), "draft@x.com": (P_, "would set"),
+               "closed@x.com": (A_, "would set"), "stub@x.com": (None, "skip: no parent message"),
+               "q@x.com": (C_, "would set"), "old@x.com": (A_, "would set"),
+               "stale@x.com": (None, "skip: no card")}, failures)
+    _check("backfill apply: one reaction per parent (old card on card.ts, 2-line card on parent_ts), "
+           "stale 🟠 taken off, already_reacted is no error",
+           appB.get("set") == 5 and appB.get("failed") == 0 and not failed_b
+           and fB.reactions.get("1.1") == [C_] and fB.reactions.get("1.2") == [P_]
+           and fB.reactions.get("1.3") == [A_] and fB.reactions.get("2.1") == [C_]
+           and fB.reactions.get("3.1") == [A_] and "2.2" not in fB.reactions
+           and by_lead["sent@x.com"]["action"] == "set"
+           and (sB.data.get(th("draft@x.com")) or {}).get("reaction") == P_
+           and (sB.data.get(aB.referral_key("old@x.com")) or {}).get("reaction") == A_, failures)
+    _check("backfill again: idempotent, every target unchanged or skipped, no Slack call",
+           calls_b2 == 0 and app2.get("set") == 0
+           and all(t["action"] in ("unchanged", "skip: no parent message", "skip: no card")
+                   for t in app2.get("targets") or []), failures)
+
     print("nothing private in logs or output")
     printed = out.getvalue() + "\n".join(logs)
     _check("no key in any log line (Slack, Smartlead, OpenRouter, Google, Exa)",
@@ -6655,6 +7039,19 @@ def cmd_rebuild_parents(args) -> int:
     return 0 if r.get("ok") else 1
 
 
+def cmd_reactions(args) -> int:
+    """The status reaction on every thread and referral parent (backfill)."""
+    r = _invoke(_agent_function(args.env), {"kind": "reactions", "apply": bool(args.apply)})
+    for t in r.get("targets") or []:
+        shown = REACTION_EMOJI.get(t.get("reaction"), "-")
+        print(f"{t.get('kind')} {t.get('lead')}: {shown} {t.get('reaction') or ''} -> {t.get('action')}"
+              + (f" (ts {t['ts']})" if t.get("ts") else ""))
+    print(f"{_agent_function(args.env)}: "
+          + (f"{r.get('set')} set, {r.get('failed')} failed" if args.apply
+             else f"{r.get('would_set')} would be set (dry run, nothing changed)"))
+    return 0 if r.get("ok") and not r.get("failed") else 1
+
+
 def cmd_objection_stats(args) -> int:
     r = _invoke(_agent_function(args.env), {"kind": "objection_stats"})
     rate = r.get("rate")
@@ -6711,6 +7108,10 @@ def main(argv: list[str] | None = None) -> int:
     rp.add_argument("--env", choices=("dev", "prod"), required=True)
     rp.add_argument("--days", type=int, default=7)
     rp.add_argument("--apply", action="store_true")
+    rx = sub.add_parser("reactions", help="status reactions on every parent: done / pending / archived "
+                                          "(dry unless --apply)")
+    rx.add_argument("--env", choices=("dev", "prod"), required=True)
+    rx.add_argument("--apply", action="store_true")
     o = sub.add_parser("objection-stats", help="objection replies: drafted / sent / re-engaged / rate")
     o.add_argument("--env", choices=("dev", "prod"), required=True)
     af = sub.add_parser("add-followup", help="register a follow-up promise (dry unless --apply)")
@@ -6729,6 +7130,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_objection_stats(args)
     if args.cmd == "rebuild-parents":
         return cmd_rebuild_parents(args)
+    if args.cmd == "reactions":
+        return cmd_reactions(args)
     if args.cmd == "followups":
         return cmd_followups(args)
     if args.cmd == "add-followup":

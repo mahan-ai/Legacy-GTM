@@ -2895,6 +2895,10 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
   send appends `{at, seconds, by}` to the thread state's `speed_to_lead`;
   the sheet's L is `round(seconds / 60)` of the same number
   (`speed_seconds`); a Send keeps the sent message's ts as `sent_message_ts`.
+- Status reactions (Luka 2026-10-09): one bot reaction per parent (alert, compact, referral `card.parent_ts` or old `card.ts`): ✅ answered / queued, 🟠 open draft, unanswered reply or card awaiting a click, ⚪ closed after a second no, nothing pending or sent, skipped / stale.
+  Pure mappings `status_reaction(state)` / `referral_reaction(rec)`, synced from `_set_status` (not mid-turn) and referral post / Approve / Skip: add new, remove old, name kept as `reaction` (same = no call).
+  Needs `reactions:write` (granted 2026-10-09); any refusal logs `kind=reaction_failed`, never blocks a reply.
+  Backfill: `python3 -m tools.ingest.reply_agent reactions --env prod|dev [--apply]` (Lambda kind `reactions`, dry by default, idempotent; run dev 16 / prod 7, 2026-10-09).
 
 **Smartlead lead categories (Luka 2026-10-08: an out-of-office is not a
 reply; he wants unique POSITIVE replies).** Smartlead's raw reply count
