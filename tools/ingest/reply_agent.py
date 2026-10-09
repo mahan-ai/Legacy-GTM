@@ -1511,22 +1511,190 @@ def fixture_crm(ev: dict) -> dict:
 
 
 # ──────────────────────────────────────────────────────────────── stores
+#
+# Concurrency (2026-10-09). Two replies a minute apart run as two Lambda
+# invocations on the same thread state. Every write is conditional: a key
+# this store read as missing is created only if still missing (S3
+# IfNoneMatch='*'), a key it read is replaced only if unchanged since
+# (IfMatch=<etag>). A lost write re-reads, re-applies our change
+# (`merge_state`) and tries again (`put_state`, the one write path).
 
-class MemoryStore:
-    """In-memory `get`/`put`, for the selftest and local runs."""
+STATE_RETRIES = 3          # re-read + re-apply after a lost conditional write
+SEND_CLAIM_TTL_S = 600     # a `sending` claim older than this is a crashed turn's
+CLAIM_LISTS = ("processed_message_ids",)   # an id we add that is already there = a duplicate
+
+
+class StateConflict(RuntimeError):
+    """A conditional write lost to another invocation and was not re-applied:
+    `STATE_RETRIES` re-tries all lost, or a create whose key another
+    invocation created first (the caller joins theirs)."""
+
+    def __init__(self, key: str, value=None, reason: str = "") -> None:
+        super().__init__(f"{reason or 'conflict'} ({key})")
+        self.key, self.value, self.reason = key, value, reason
+
+
+class ClaimTaken(StateConflict):
+    """Another invocation claimed it first: the same message id, a draft's
+    Send, or the thread's next auto-send."""
+
+
+def _json_copy(value):
+    return json.loads(json.dumps(value, default=str))
+
+
+def _etag(value) -> str:
+    return '"' + hashlib.md5(json.dumps(value, sort_keys=True, default=str).encode()).hexdigest() + '"'
+
+
+def merge_state(base, ours, theirs):
+    """Our change (`base` -> `ours`) re-applied on top of `theirs`, what
+    another invocation wrote meanwhile. Dicts merge per key (one we did not
+    touch keeps theirs, one we deleted goes); lists keep theirs plus what
+    we added, minus what we removed; integers add our delta (two sends are
+    two sends); any other value we changed is ours. An id we add to a
+    `CLAIM_LISTS` list that theirs already has raises `ClaimTaken`."""
+    if ours == base:
+        return theirs
+    if isinstance(ours, dict) and isinstance(theirs, dict):
+        base = base if isinstance(base, dict) else {}
+        out = {k: v for k, v in theirs.items() if not (k in base and k not in ours)}
+        for k, v in ours.items():
+            if k in base and base[k] == v:
+                continue
+            if k in CLAIM_LISTS and isinstance(v, list) and isinstance(theirs.get(k), list):
+                old = base.get(k) if isinstance(base.get(k), list) else []
+                taken = [x for x in v if x not in old and x in theirs[k]]
+                if taken:
+                    raise ClaimTaken(k, None, f"{taken[0]} already claimed")
+            out[k] = merge_state(base.get(k), v, theirs[k]) if k in theirs else v
+        return out
+    if isinstance(ours, list) and isinstance(theirs, list):
+        old = base if isinstance(base, list) else []
+        removed = [x for x in old if x not in ours]
+        return [x for x in theirs if x not in removed] + \
+            [x for x in ours if x not in old and x not in theirs]
+    if all(isinstance(x, int) and not isinstance(x, bool) for x in (base, ours, theirs)):
+        return theirs + (ours - base)
+    return ours
+
+
+def _assign_in_place(target: dict, source: dict) -> None:
+    """`target` becomes `source`, keeping its nested dicts and lists (the
+    caller may hold one, e.g. `objection = state["objection"]`)."""
+    for k in [k for k in target if k not in source]:
+        del target[k]
+    for k, v in source.items():
+        cur = target.get(k)
+        if isinstance(cur, dict) and isinstance(v, dict):
+            _assign_in_place(cur, v)
+        elif isinstance(cur, list) and isinstance(v, list):
+            cur[:] = v
+        else:
+            target[k] = v
+
+
+def put_state(store, key: str, value: dict, check=None) -> None:
+    """The one write path (every `store.put` comes here). A key the store
+    never read (a new draft id) is written plainly. Otherwise the write is
+    conditional; when it loses: a create raises `StateConflict` at once
+    (their document is not ours to merge into); an update re-reads, asks
+    `check(base, theirs)` (claims: a reason refuses with `ClaimTaken`),
+    re-applies our change with `merge_state` and tries again, at most
+    `STATE_RETRIES` times, then raises `StateConflict`. On success `value`
+    is updated in place to what was written. A store without `_write` (a
+    plain fake) or with conditional writes off just writes."""
+    if not hasattr(store, "_write"):
+        store.put(key, value)
+        return
+    seen = store._seen.get(key)
+    if seen is None or not store.conditional:
+        etag = store._write(key, value)
+        store._seen[key] = (_json_copy(value), etag)
+        return
+    base, etag = seen
+    ours = _json_copy(value)
+    attempt = ours
+    for tries in range(STATE_RETRIES + 1):
+        try:
+            new_etag = store._write(key, attempt, if_match=etag, if_none_match=etag is None)
+        except StateConflict:
+            if tries == STATE_RETRIES:
+                raise StateConflict(key, value, f"lost {STATE_RETRIES + 1} writes in a row") from None
+            theirs, etag = store._read(key)
+            if theirs is not None and base is None:
+                raise StateConflict(key, value, "created by another invocation") from None
+            reason = check(base, theirs or {}) if check else None
+            if reason:
+                raise ClaimTaken(key, value, reason) from None
+            try:
+                attempt = ours if theirs is None else merge_state(base, ours, theirs)
+            except ClaimTaken as e:
+                raise ClaimTaken(key, value, e.reason) from None
+            if attempt == theirs:
+                # Our change is already there (or there was none): nothing to write.
+                store._seen[key] = (_json_copy(theirs), etag)
+                _assign_in_place(value, _json_copy(theirs))
+                return
+            continue
+        store._seen[key] = (_json_copy(attempt), new_etag)
+        if attempt is not ours:
+            _assign_in_place(value, _json_copy(attempt))
+        return
+
+
+class ConditionalStore:
+    """`get`/`put`/`list` of small JSON documents with conditional writes.
+    A subclass gives `_read(key) -> (value, etag)` ((None, None) when
+    missing), `_write(key, value, if_match=, if_none_match=) -> etag`
+    (raises `StateConflict` when the condition fails) and `list(prefix)`.
+    `_seen` is what this store last read or wrote per key: one store per
+    invocation (`reply_handler` builds one per call)."""
+
+    conditional = True
 
     def __init__(self) -> None:
-        self.data: dict[str, dict] = {}
-        self.fail_reads = False
+        self._seen: dict[str, tuple] = {}
 
     def get(self, key: str) -> dict | None:
+        value, etag = self._read(key)
+        self._seen[key] = (_json_copy(value), etag) if value is not None else (None, None)
+        return value
+
+    def put(self, key: str, value: dict) -> None:
+        put_state(self, key, value)
+
+
+class MemoryStore(ConditionalStore):
+    """In-memory store with S3's conditional-write rules (an ETag per
+    version), for the selftest and local runs. `races[key]` lists writes
+    "another invocation" lands just before one of ours to that key: the
+    first `fn(data, ours)` edits `data` directly and is used up, unless it
+    returns False (not this write, wait for a later one)."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.data: dict[str, dict] = {}
+        self.fail_reads = False
+        self.races: dict[str, list] = {}
+
+    def _read(self, key: str) -> tuple:
         if self.fail_reads:
             raise RuntimeError("store unreachable")
         value = self.data.get(key)
-        return json.loads(json.dumps(value)) if value is not None else None
+        return (_json_copy(value), _etag(value)) if value is not None else (None, None)
 
-    def put(self, key: str, value: dict) -> None:
-        self.data[key] = json.loads(json.dumps(value, default=str))
+    def _write(self, key: str, value: dict, *, if_match: str | None = None,
+               if_none_match: bool = False) -> str:
+        hooks = self.races.get(key)
+        if hooks and hooks[0](self.data, value) is not False:
+            hooks.pop(0)
+        current = self.data.get(key)
+        if (if_none_match and current is not None) or (
+                if_match and (current is None or _etag(current) != if_match)):
+            raise StateConflict(key, value, "precondition failed")
+        self.data[key] = _json_copy(value)
+        return _etag(self.data[key])
 
     def list(self, prefix: str) -> list[str]:
         return sorted(k for k in self.data if k.startswith(prefix))
@@ -1579,6 +1747,12 @@ class Agent:
         self._row = {}
         try:
             result = self._handle_reply(ev, email)
+        except ClaimTaken:
+            # Another invocation claimed this message id first (2026-10-09).
+            result = {"ok": True, "action": "duplicate"}
+        except StateConflict as e:
+            result = {"ok": False, "action": "state_conflict", "error": e.reason}
+            self._conflict_warning(e, ev)
         except Exception as e:
             result = {"ok": False, "action": "crashed", "error": type(e).__name__}
             self._orphan_failure(ev, f"unexpected {type(e).__name__}")
@@ -1658,7 +1832,10 @@ class Agent:
                      "auto_sends": 0, "manual_sends": 0,
                      "processed_message_ids": [key], "parent_blocks": blocks,
                      "opened_at": _iso(self.now()), "last_reply_at": _iso(self.now())}
-            self.store.put(self.thread_key(email), state)
+            try:
+                self.store.put(self.thread_key(email), state)
+            except StateConflict:
+                return self._join_thread(ev, email, state)
             self._row["thread"] = slack_thread_link(state["channel"], ts)
             action = "thread_opened"
         else:
@@ -1825,7 +2002,10 @@ class Agent:
         if no:
             state["objection"] = {"type": kind, "reason": reason_text, "timing": bool(out.get("timing")),
                                   "opened_at": now}
-        self.store.put(self.thread_key(email), state)
+        try:
+            self.store.put(self.thread_key(email), state)
+        except StateConflict:
+            return self._join_thread(ev, email, state)
         self._row["thread"] = slack_thread_link(state["channel"], ts)
         their = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
         fallback, blocks = their_reply_blocks(name, their, ev.get("reply_class"), False)
@@ -3216,11 +3396,15 @@ class Agent:
             if forced not in reasons:
                 reasons = list(reasons) + [forced]
         if not reasons:
+            reasons = self._claim_send(state, ev)
+        if not reasons:
             try:
                 when, scheduled = self._send(ctx, text, schedule=True)
             except ReplyAgentError as e:
                 reasons = [f"auto-send failed: {e}"]
+                state.pop("sending", None)
             else:
+                state.pop("sending", None)
                 state["auto_sends"] = int(state.get("auto_sends") or 0) + 1
                 state["last_sent_at"] = _iso(self.now())
                 if follow_up:
@@ -3463,7 +3647,8 @@ class Agent:
             return
         first_time = draft.get("status") == "pending"
         draft.update(status="superseded", superseded_at=draft.get("superseded_at") or _iso(self.now()))
-        self.store.put(self.draft_key(draft_id), draft)
+        if self._claim(self.draft_key(draft_id), draft, "status") is not None:
+            return  # a Send click got it first: it is being sent, not replaced
         if draft.get("message_ts") and not draft.get("deleted"):
             deleted = False
             if header != ALREADY_REPLACED:
@@ -3542,6 +3727,87 @@ class Agent:
         except ReplyAgentError as e:
             self.log(kind="slack_error", lead=ev.get("lead_email"), error=str(e))
 
+    # concurrency (2026-10-09) -----------------------------------------------
+
+    def _join_thread(self, ev: dict, email: str, ours: dict) -> dict:
+        """Another invocation opened this lead's thread while we posted ours
+        (two replies at once): delete our parent, then handle the reply
+        again against their thread, where a duplicate message id stops."""
+        try:
+            self.slack.delete(ours["channel"], ours["thread_ts"])
+        except ReplyAgentError as e:
+            self.log(kind="slack_error", lead=email, error=str(e))
+        self.log(kind="thread_race", lead=email, dropped_ts=ours.get("thread_ts"))
+        if ev.get("joined_thread"):
+            raise StateConflict(self.thread_key(email), ours, "thread opened twice at once")
+        self._row = {}
+        return self._handle_reply({**ev, "joined_thread": True}, email)
+
+    def _claim(self, key: str, value: dict, field: str, check=None,
+               taken: str = "another invocation got there first") -> str | None:
+        """Save `value`, whose `field` we just moved (a draft's status, the
+        thread's `sending`), unless another invocation moved it since we read
+        it (`taken`) or `check(base, theirs)` gives a reason. None = ours;
+        else the reason, and `value[field]` is put back."""
+        def refuse(base, theirs):
+            base = base or {}
+            if theirs.get(field) != base.get(field):
+                return taken
+            return check(base, theirs) if check else None
+        try:
+            put_state(self.store, key, value, check=refuse)
+            return None
+        except ClaimTaken as e:
+            base = (getattr(self.store, "_seen", {}).get(key) or (None, None))[0] or {}
+            if field in base:
+                value[field] = base[field]
+            else:
+                value.pop(field, None)
+            self.log(kind="claim_taken", key=key.rsplit("/", 1)[-1], field=field, reason=e.reason)
+            return e.reason or taken
+
+    def _claim_send(self, state: dict, ev: dict) -> list[str]:
+        """Before an auto-send, mark the thread `sending` (conditional
+        write). Another turn sending now, a send of ours since we read the
+        thread, or a newer reply from them turns this into a draft: two
+        replies a minute apart never get two answers. [] = send."""
+        me = message_key(ev)
+        other = state.get("sending") or {}
+        at = _parse_time(other.get("at"))
+        if other.get("by") not in (None, me) and at and \
+                (self.now() - at).total_seconds() < SEND_CLAIM_TTL_S:
+            return ["another answer is going out in this thread right now: needs your call"]
+
+        def raced(base: dict, theirs: dict) -> str | None:
+            if any(int(theirs.get(f) or 0) > int(base.get(f) or 0) for f in ("auto_sends", "manual_sends")) \
+                    or theirs.get("last_sent_at") != base.get("last_sent_at"):
+                return "an answer of ours just went out in this thread"
+            if set(theirs.get("processed_message_ids") or []) - set(base.get("processed_message_ids") or []):
+                return "they replied again while this was drafted"
+            return None
+
+        state["sending"] = {"by": me, "at": _iso(self.now())}
+        why = self._claim(self.thread_key(state["lead_email"]), state, "sending", check=raced,
+                          taken="another answer is going out in this thread right now")
+        return [] if why is None else [f"{why}: needs your call"]
+
+    def _conflict_warning(self, e: StateConflict, ev: dict) -> None:
+        """Retries exhausted: a short ⚠️ in the lead's thread (top level when
+        there is none). Nothing is retried after it."""
+        self.log(kind="state_conflict", key=e.key.rsplit("/", 1)[-1], error=e.reason)
+        where = e.value if isinstance(e.value, dict) else {}
+        if "/reply-threads/" in e.key:
+            try:
+                where = self.store.get(e.key) or where
+            except Exception:
+                pass
+        text = ("⚠️ Two updates hit this thread at the same moment and one couldn't be saved. "
+                "Check the thread before sending anything.")
+        if where.get("channel") and where.get("thread_ts"):
+            self._post_in_thread(where, text, [_section(text)])
+        else:
+            self._orphan_failure(ev, "two updates at the same moment, one couldn't be saved")
+
     # the Send button -------------------------------------------------------
 
     def handle_action(self, payload: dict) -> dict:
@@ -3554,6 +3820,9 @@ class Agent:
                 result = self._handle_referral_action(kind, value, user)
             else:
                 result = {"ok": True, "action": "ignored"}
+        except StateConflict as e:
+            result = {"ok": False, "action": "state_conflict", "error": e.reason}
+            self._conflict_warning(e, {})
         except Exception as e:
             result = {"ok": False, "action": "crashed", "error": type(e).__name__}
         self.log(kind="action", action_kind=kind, target=value, user=user,
@@ -3616,7 +3885,9 @@ class Agent:
         followup = bool(draft.get("followup")
                         or (thread.get("follow_up") or {}).get("draft_id") == draft_id)
         draft["status"] = "sending"
-        self.store.put(self.draft_key(draft_id), draft)
+        if self._claim(self.draft_key(draft_id), draft, "status") is not None:
+            # Two clicks at once (2026-10-09): the other one is sending it.
+            return {"ok": True, "action": "noop", "status": "claimed"}
         state = {"channel": draft["channel"], "thread_ts": draft["thread_ts"],
                  "lead_email": draft["lead_email"]}
         booked = None
@@ -3937,6 +4208,220 @@ class _Fakes:
 
     def token_calls(self) -> list[dict]:
         return [c for c in self.calls if c["url"].startswith(GOOGLE_TOKEN_URL)]
+
+
+def _selftest_concurrency(failures: list[str], make, event, history, yes_out: dict,
+                          question_out: dict, now: datetime, out) -> None:
+    """Two invocations on one thread (2026-10-09): conditional writes, the
+    re-apply, the message-id claim, the send claim, the Send-button claim."""
+    import contextlib
+
+    email = "lukaeric@naironapp.com"
+
+    # merge_state: our change re-applied on top of theirs.
+    base = {"auto_sends": 1, "status": "a", "open_drafts": ["d1"], "processed_message_ids": ["m1"],
+            "gone": 1, "nested": {"x": 1}}
+    ours = {k: v for k, v in base.items() if k != "gone"}
+    ours.update(status="b", open_drafts=["d2"], processed_message_ids=["m1", "m2"], auto_sends=2,
+                nested={"x": 1, "y": 2})
+    theirs = dict(base, auto_sends=2, last_sent_at="t1", processed_message_ids=["m1", "m3"],
+                  nested={"x": 5})
+    merged = merge_state(base, ours, theirs)
+    try:
+        merge_state(base, dict(ours, processed_message_ids=["m1", "m3"]), theirs)
+        dup_raised = False
+    except ClaimTaken:
+        dup_raised = True
+
+    # put_state on MemoryStore: a write lands between our read and ours.
+    s = MemoryStore()
+    s.put("k", {"n": 0, "a": 1, "kept": {"z": 1}})
+    v = s.get("k")
+    held = v["kept"]
+    s.races["k"] = [lambda d, o: d["k"].update(n=1, b=2)]
+    v["a"], v["n"] = 9, v["n"] + 1
+    held["z"] = 3
+    s.put("k", v)
+    reapplied = _json_copy(s.data["k"])
+    s.races["k"] = [lambda d, o: d["k"].update(n=d["k"]["n"] + 1)] * 3
+    v2 = s.get("k")
+    v2["c"] = 1
+    s.put("k", v2)
+    three_ok = s.data["k"].get("c") == 1 and s.data["k"]["n"] == 5
+    s.races["k"] = [lambda d, o: d["k"].update(n=d["k"]["n"] + 1)] * 4
+    v3 = s.get("k")
+    v3["c"] = 2
+    try:
+        s.put("k", v3)
+        exhausted = False
+    except StateConflict as e:
+        exhausted = "lost 4 writes" in e.reason and s.data["k"].get("c") == 1
+    s_create = MemoryStore()
+    s_create.get("new")
+    s_create.races["new"] = [lambda d, o: d.__setitem__("new", {"theirs": 1})]
+    try:
+        s_create.put("new", {"ours": 1})
+        create_raised = False
+    except StateConflict as e:
+        create_raised = not isinstance(e, ClaimTaken) and s_create.data["new"] == {"theirs": 1}
+    s_off = MemoryStore()
+    s_off.conditional = False
+    s_off.put("k", {"a": 1})
+    w = s_off.get("k")
+    s_off.races["k"] = [lambda d, o: d["k"].update(b=2)]
+    w["a"] = 2
+    s_off.put("k", w)
+
+    def their_thread(processed: list, **extra) -> dict:
+        return {"channel": "C-TEST", "thread_ts": "1759999999.000001", "lead_email": email,
+                "lead_name": "Dana Podcast", "campaign_id": "4102456", "auto_sends": 0,
+                "manual_sends": 0, "processed_message_ids": processed, "title": "theirs", **extra}
+
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        # c1 · no thread yet, another reply opened it while we posted ours
+        a1, f1, s1 = make()
+        key = a1.thread_key(email)
+        f1.history = history(mid="<c1@mail.com>")
+        f1.model_outputs = [yes_out]
+        s1.races[key] = [lambda d, o: d.__setitem__(key, their_thread(["mid:other@mail.com"]))]
+        r1 = a1.handle_reply(event(mid="<c1@mail.com>"))
+        st1 = s1.data.get(key) or {}
+        ours_ts = [c["body"]["ts"] for c in f1.slack("chat.delete")]
+        parents1 = [c for c in f1.slack("chat.postMessage") if not c["body"].get("thread_ts")]
+        in_theirs1 = [c for c in f1.slack("chat.postMessage")
+                      if c["body"].get("thread_ts") == "1759999999.000001"]
+        # c2 · the SAME message twice at once, no thread yet: the second is a duplicate
+        a2, f2, s2 = make()
+        f2.history = history(mid="<c2@mail.com>")
+        f2.model_outputs = [yes_out]
+        s2.races[key] = [lambda d, o: d.__setitem__(key, their_thread(["mid:c2@mail.com"]))]
+        r2 = a2.handle_reply(event(mid="<c2@mail.com>"))
+        # c3 · the SAME message twice at once, thread exists: claimed first by the other one
+        a3, f3, s3 = make()
+        s3.put(key, their_thread(["mid:r1@mail.com"]))
+        f3.history = history(mid="<c3@mail.com>")
+        f3.model_outputs = [yes_out]
+        s3.races[key] = [lambda d, o: d[key]["processed_message_ids"].append("mid:c3@mail.com")]
+        r3 = a3.handle_reply(event(mid="<c3@mail.com>"))
+        # c4 · two replies a minute apart: the other turn sent while we drafted
+        a4, f4, s4 = make()
+        s4.put(key, their_thread(["mid:r1@mail.com"]))
+        f4.history = history(mid="<c4@mail.com>")
+        f4.model_outputs = [yes_out]
+        s4.races[key] = [lambda d, o: False if "sending" not in o else d[key].update(
+            auto_sends=1, last_sent_at=_iso(now))]
+        r4 = a4.handle_reply(event(mid="<c4@mail.com>"))
+        st4 = s4.data.get(key) or {}
+        # c5 · ...or a newer reply of theirs was claimed while we drafted
+        a5, f5, s5 = make()
+        s5.put(key, their_thread(["mid:r1@mail.com"]))
+        f5.history = history(mid="<c5@mail.com>")
+        f5.model_outputs = [yes_out]
+        s5.races[key] = [lambda d, o: False if "sending" not in o else d[key][
+            "processed_message_ids"].append("mid:c5b@mail.com")]
+        r5 = a5.handle_reply(event(mid="<c5@mail.com>"))
+        # c6 · another turn holds a fresh `sending` claim; an old one is ignored
+        a6, f6, s6 = make()
+        s6.put(key, their_thread(["mid:r1@mail.com"], sending={
+            "by": "mid:other@mail.com", "at": _iso(now - timedelta(seconds=60))}))
+        f6.history = history(mid="<c6@mail.com>")
+        f6.model_outputs = [yes_out]
+        r6 = a6.handle_reply(event(mid="<c6@mail.com>"))
+        a6b, f6b, s6b = make()
+        s6b.put(key, their_thread(["mid:r1@mail.com"], sending={
+            "by": "mid:other@mail.com", "at": _iso(now - timedelta(minutes=11))}))
+        f6b.history = history(mid="<c6b@mail.com>")
+        f6b.model_outputs = [yes_out]
+        r6b = a6b.handle_reply(event(mid="<c6b@mail.com>"))
+        st6b = s6b.data.get(key) or {}
+        # c7 · retries exhausted on the claim: a ⚠️ in the thread, no model call
+        a7, f7, s7 = make()
+        s7.put(key, their_thread(["mid:r1@mail.com"]))
+        f7.history = history(mid="<c7@mail.com>")
+        f7.model_outputs = [yes_out]
+        s7.races[key] = [lambda d, o: d[key].update(n=d[key].get("n", 0) + 1)] * 4
+        r7 = a7.handle_reply(event(mid="<c7@mail.com>"))
+        warn7 = [c for c in f7.slack("chat.postMessage")
+                 if c["body"].get("thread_ts") == "1759999999.000001"
+                 and "Two updates hit this thread" in json.dumps(c["body"])]
+        # c8 · two Send clicks at once: the second is a no-op
+        a8, f8, s8 = make()
+        f8.history = history(mid="<c8@mail.com>")
+        f8.model_outputs = [question_out]
+        r8 = a8.handle_reply(event(mid="<c8@mail.com>"))
+        dk = a8.draft_key(r8.get("draft_id") or "x")
+        s8.races[dk] = [lambda d, o: False if o.get("status") != "sending"
+                        else d[dk].update(status="sending")]
+        sends8 = len(f8.sends())
+        r8b = a8.handle_action({"action": "send", "draft_id": r8.get("draft_id"), "user_name": "luka"})
+        sends8b = len(f8.sends()) - sends8
+        # c9 · a newer draft supersedes one a Send click just claimed: left alone
+        a9, f9, s9 = make()
+        f9.history = history(mid="<c9@mail.com>")
+        f9.model_outputs = [question_out]
+        r9 = a9.handle_reply(event(mid="<c9@mail.com>"))
+        dk9 = a9.draft_key(r9.get("draft_id") or "x")
+        s9.races[dk9] = [lambda d, o: d[dk9].update(status="sending")]
+        deletes9 = len(f9.slack("chat.delete"))
+        a9._mark_superseded(r9.get("draft_id"), REPLACED_BY_DRAFT)
+        deletes9b = len(f9.slack("chat.delete")) - deletes9
+
+    print("concurrency: conditional writes (2026-10-09)")
+    _check("merge_state: counters add, lists keep both sides, untouched keys keep theirs, "
+           "deleted keys go, nested dicts merge",
+           merged == {"auto_sends": 3, "status": "b", "open_drafts": ["d2"],
+                      "processed_message_ids": ["m1", "m3", "m2"], "last_sent_at": "t1",
+                      "nested": {"x": 5, "y": 2}}, failures)
+    _check("merge_state: a message id the other side already claimed raises ClaimTaken", dup_raised,
+           failures)
+    _check("put_state: a lost write re-reads, re-applies ours and keeps theirs; the caller's dict "
+           "(and a nested dict it holds) is updated in place",
+           reapplied == {"n": 2, "a": 9, "b": 2, "kept": {"z": 3}} and v == reapplied
+           and held is v["kept"], failures)
+    _check("put_state: 3 lost writes are retried; a 4th raises StateConflict, theirs kept", three_ok
+           and exhausted, failures)
+    _check("put_state: a create that loses (IfNoneMatch) raises at once, theirs untouched",
+           create_raised, failures)
+    _check("conditional writes off (fallback): last writer wins, as before",
+           s_off.data["k"] == {"a": 2}, failures)
+    _check("thread opened by another reply meanwhile: our parent deleted, the reply joins their "
+           "thread and is answered once",
+           r1.get("action") == "posted_in_thread" and r1.get("decision") == "auto_sent"
+           and len(parents1) == 1 and ours_ts == ["1760000000.000001"]
+           and st1.get("thread_ts") == "1759999999.000001"
+           and st1.get("processed_message_ids") == ["mid:other@mail.com", "mid:c1@mail.com"]
+           and len(in_theirs1) >= 2 and len(f1.sends()) == 1 and "sending" not in st1
+           and st1.get("auto_sends") == 1, failures)
+    _check("same message twice at once, no thread: the loser is a duplicate (parent deleted, no "
+           "model call, no send)",
+           r2.get("action") == "duplicate" and len(f2.slack("chat.delete")) == 1
+           and not f2.model_calls() and not f2.sends(), failures)
+    _check("same message twice at once, thread exists: the message-id claim dedupes (nothing "
+           "posted, no model call)",
+           r3.get("action") == "duplicate" and not f3.slack("chat.postMessage")
+           and not f3.model_calls() and not f3.sends(), failures)
+    _check("two replies a minute apart: the other turn sent while we drafted -> a draft, never a "
+           "second send; their count kept",
+           r4.get("decision") == "draft" and not f4.sends()
+           and any("just went out" in g for g in r4.get("gate") or [])
+           and st4.get("auto_sends") == 1 and "sending" not in st4
+           and st4.get("open_drafts") == [r4.get("draft_id")], failures)
+    _check("a newer reply claimed while we drafted -> a draft (\"they replied again\")",
+           r5.get("decision") == "draft" and not f5.sends()
+           and any("replied again" in g for g in r5.get("gate") or []), failures)
+    _check("another turn's fresh `sending` claim -> a draft; one older than 10 min is ignored",
+           r6.get("decision") == "draft" and not f6.sends()
+           and any("going out in this thread right now" in g for g in r6.get("gate") or [])
+           and r6b.get("decision") == "auto_sent" and len(f6b.sends()) == 1
+           and "sending" not in st6b, failures)
+    _check("retries exhausted: state_conflict, a short ⚠️ in the lead's thread, no model call",
+           r7.get("action") == "state_conflict" and len(warn7) == 1 and not f7.model_calls(),
+           failures)
+    _check("two Send clicks at once: the second is a no-op (claimed), nothing sent",
+           r8.get("decision") == "draft" and r8b.get("action") == "noop"
+           and r8b.get("status") == "claimed" and sends8b == 0, failures)
+    _check("superseding a draft a Send click just claimed leaves it alone (not deleted)",
+           (s9.data.get(dk9) or {}).get("status") == "sending" and deletes9b == 0, failures)
 
 
 def selftest() -> list[str]:
@@ -6439,6 +6924,7 @@ def selftest() -> list[str]:
     _check("Config.from_env: kill switch defaults off, delay 180, cap 2",
            (lambda c: (c.autosend, c.send_delay_seconds, c.max_auto_sends, c.model))(
                Config.from_env({})) == (False, 180, 2, DEFAULT_MODEL), failures)
+    _selftest_concurrency(failures, make, event, history, yes_out, question_out, now, out)
 
     print("every reply CCs Luka (2026-10-08: \"ALL replies!\")")
     _check("every reply-email-thread call in this run (auto, Send, Book it, booking confirmations, "

@@ -39,32 +39,77 @@ BUCKET = os.environ.get("INGEST_BUCKET", "")
 s3 = boto3.client("s3")
 
 
-class S3Store:
+class S3Store(reply_agent.ConditionalStore):
     """`get`/`put` of small JSON documents. A missing key is None; any other
     error raises, so the agent never mistakes an outage for "no thread yet"
     (which would reopen threads and reset the auto-send cap). The role
     needs `s3:ListBucket` on its prefix for S3 to answer a missing key with
-    404 rather than 403."""
+    404 rather than 403.
+
+    Writes are conditional (concurrency, 2026-10-09; `reply_agent.put_state`
+    re-reads and re-applies on a 412): `IfNoneMatch='*'` on a create,
+    `IfMatch=<etag>` on an update. botocore without those parameters
+    (before ~1.35.70) sends the same two headers through a `before-call`
+    hook. If S3 refuses the condition itself (501), writes go plain, last
+    writer wins as before, logged once as `kind=state_unconditional`."""
 
     def __init__(self, bucket: str, client=None) -> None:
+        super().__init__()
         self.bucket = bucket
         self.client = client or s3
+        members = self.client.meta.service_model.operation_model("PutObject").input_shape.members
+        self.native = "IfMatch" in members and "IfNoneMatch" in members
 
-    def get(self, key: str) -> dict | None:
+    def _read(self, key: str) -> tuple:
         try:
             obj = self.client.get_object(Bucket=self.bucket, Key=key)
         except ClientError as e:
             code = e.response.get("Error", {}).get("Code")
             status = e.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
             if code in ("NoSuchKey", "404") or status == 404:
-                return None
+                return None, None
             raise
-        return json.loads(obj["Body"].read() or b"null")
+        return json.loads(obj["Body"].read() or b"null"), obj.get("ETag")
 
-    def put(self, key: str, value: dict) -> None:
-        self.client.put_object(Bucket=self.bucket, Key=key,
-                               Body=json.dumps(value, default=str).encode(),
-                               ContentType="application/json")
+    def _write(self, key: str, value: dict, *, if_match: str | None = None,
+               if_none_match: bool = False) -> str | None:
+        put = {"Bucket": self.bucket, "Key": key, "Body": json.dumps(value, default=str).encode(),
+               "ContentType": "application/json"}
+        cond = {}
+        if self.conditional and if_match:
+            cond = {"IfMatch": if_match}
+        elif self.conditional and if_none_match:
+            cond = {"IfNoneMatch": "*"}
+        try:
+            out = self._put(put, cond)
+        except ClientError as e:
+            code = e.response.get("Error", {}).get("Code")
+            status = e.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+            if cond and (code in ("PreconditionFailed", "ConditionalRequestConflict")
+                         or status in (409, 412) or ("IfMatch" in cond and status == 404)):
+                raise reply_agent.StateConflict(key, value, code or str(status)) from None
+            if not cond or not (code == "NotImplemented" or status == 501):
+                raise
+            self.conditional = False
+            print("fastreply " + json.dumps({"kind": "state_unconditional", "error": code}), flush=True)
+            out = self._put(put, {})
+        return out.get("ETag")
+
+    def _put(self, put: dict, cond: dict) -> dict:
+        if not cond or self.native:
+            return self.client.put_object(**put, **cond)
+        header = {"IfMatch": "If-Match", "IfNoneMatch": "If-None-Match"}
+        headers = {header[k]: v for k, v in cond.items()}
+
+        def add(params, **_):
+            params["headers"].update(headers)
+
+        events = self.client.meta.events
+        events.register("before-call.s3.PutObject", add, unique_id="reply-state-condition")
+        try:
+            return self.client.put_object(**put)
+        finally:
+            events.unregister("before-call.s3.PutObject", unique_id="reply-state-condition")
 
     def list(self, prefix: str) -> list[str]:
         keys, token = [], None
