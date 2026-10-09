@@ -135,6 +135,9 @@ cp tools/ingest/deploy/lambda_handler.py tools/ingest/deploy/reply_handler.py "$
 # lookup), as a top-level `finder` package beside `ingest`: code + config only.
 mkdir -p "$BUILD/finder" && cp tools/finder/__init__.py tools/finder/apify.py tools/finder/budget.py \
   tools/finder/models.py tools/finder/pulls.py tools/finder/config.json "$BUILD/finder/"
+# The state -> time zone table, as a top-level `linkedin` package (cal.lead_zone:
+# never a time before 8am in the lead's zone). Without it every lead reads ET.
+mkdir -p "$BUILD/linkedin" && cp tools/linkedin/__init__.py tools/linkedin/timezones.py "$BUILD/linkedin/"
 # Fast reply's static context pack, read by reply_agent.context_dir().
 mkdir -p "$BUILD/reply_context" && cp -R context/reply-agent/. "$BUILD/reply_context/"
 # runs/ (committed run reports) and fleet_credentials.csv (mailbox

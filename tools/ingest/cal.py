@@ -23,11 +23,15 @@ end"):
 
 `GET /v2/slots?...&format=range` gives per-day 20- or 30-minute ranges; they
 are merged where they touch, nothing earlier than now + 20 h is offered, up
-to 3 days, at most 2 merged ranges a day.
+to 3 days, at most 2 merged ranges a day. Shown ranges (`tidy`, 2026-10-09)
+start on :00 or :30 and never before 8am in the lead's zone (`lead_zone`,
+their CRM state, else ET); the labels stay ET.
 
 **Bookings** (verified live by the orchestrator 2026-10-08): `POST
 /v2/bookings`, header `cal-api-version: 2024-08-13`, no auth; success is a
-2xx AND `data.status == "accepted"`, anything else reads as "slot taken".
+2xx AND `data.status == "accepted"`. Only a 409 or Cal.com's own "already
+has booking at this time" reads as "slot taken" (`is_taken`, 2026-10-09);
+any other refusal is a draft for Luka.
 `POST /v2/bookings/{uid}/cancel` cancels (ops and tests only). /v2/slots can
 keep showing a just-booked slot for about a minute, so the POST's own
 conflict check is what decides.
@@ -48,6 +52,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import urllib.parse
 from datetime import date, datetime, time as dtime, timedelta, timezone
@@ -59,6 +64,10 @@ DAYS_AHEAD = 10
 MIN_LEAD_HOURS = 20
 MAX_DAYS = 3
 MAX_RANGES_PER_DAY = 2
+# Display rules (2026-10-09, Greg in Arizona got "8:40-10am ET" = 5:40am his
+# time): a range starts on :00 or :30, never before 8am in the lead's zone.
+ROUND_MINUTES = 30
+EARLIEST_LOCAL_HOUR = 8
 TZ = "America/New_York"
 TZ_LABEL = "ET"
 ASK_LINE = "Would any of these times work for you?"
@@ -66,6 +75,10 @@ HOSPITABLE_LINE = ("Or if you'd rather send me your calendar link, I'm happy to 
                    "works best for you.")
 # Booking statuses that no longer hold a time (GET /v2/bookings).
 DEAD_STATUSES = frozenset({"cancelled", "canceled", "rejected"})
+# Cal.com's own "that slot is gone" refusal (POST /v2/bookings answers 400:
+# "User either already has booking at this time or is not available", or for
+# a team event "One of the hosts either already has booking at this time ...").
+TAKEN_ERROR = re.compile(r"(?i)already has (a )?booking|already booked")
 
 # Standard offset (hours) and whether the zone keeps US daylight saving.
 US_ZONES = {"America/New_York": (-5, True), "America/Detroit": (-5, True),
@@ -127,6 +140,49 @@ def to_utc(start_local: str | None, tz: str | None) -> datetime | None:
         hours = std + (1 if keeps_dst and _us_dst(guess) else 0)
         return (naive - timedelta(hours=hours)).replace(tzinfo=timezone.utc)
     return naive.replace(tzinfo=z).astimezone(timezone.utc)
+
+
+def _state_table():
+    """`tools/linkedin/timezones.py`, the repo's one state -> IANA zone table
+    (split states pinned to their westernmost zone): `tools.linkedin`
+    locally, the top-level `linkedin` package the deploy zips ship beside
+    `ingest`. None when neither is there (every lead then reads ET)."""
+    try:
+        from ..linkedin import timezones
+    except (ImportError, ValueError):
+        try:
+            import linkedin.timezones as timezones  # type: ignore[no-redef]
+        except ImportError:
+            return None
+    return timezones
+
+
+def lead_zone(lead: dict | None) -> str:
+    """The lead's IANA zone from their CRM location (2026-10-09): the
+    person's `primary_location` first, then the company's (`location` in the
+    dev fixtures); the state is read right to left ("Tucson, AZ, US",
+    "Columbus, OH", "Arizona, US"). A non-US country, no state or no table:
+    ET (`TZ`)."""
+    table = _state_table()
+    if table is None:
+        return TZ
+    lead = lead if isinstance(lead, dict) else {}
+    for record in (lead.get("person"), lead, lead.get("company")):
+        record = record if isinstance(record, dict) else {}
+        for key in ("primary_location", "location"):
+            values = record.get(key)
+            for value in values if isinstance(values, list) else [values]:
+                parts = [p.strip() for p in str(value or "").split(",") if p.strip()]
+                if len(parts) >= 3:
+                    # Attio's own shape: locality, region, country code.
+                    if parts[-1].upper() not in ("US", "USA", "UNITED STATES"):
+                        return TZ
+                    parts = parts[:-1]
+                for part in reversed(parts):
+                    code = table.normalize_state(part)
+                    if code:
+                        return table.STATE_TO_IANA[code]
+    return TZ
 
 
 # ──────────────────────────────────────────────────────────────── calendars
@@ -193,9 +249,43 @@ def merge(ranges: list[tuple[datetime, datetime]]) -> list[tuple[datetime, datet
     return [(s, e) for s, e in merged]
 
 
-def pick_days(ranges: list[tuple[datetime, datetime]], now: datetime, *, tz: str = TZ) -> list[dict]:
+def tidy(ranges: list[tuple[datetime, datetime]], *, lead_tz: str = TZ) -> list[tuple[datetime, datetime]]:
+    """Ranges as we show them (2026-10-09): a start before 8am in the lead's
+    zone moves to 8am theirs, every start is rounded up to :00 or :30
+    ("8:40-10am" reads "9-10am"), and a range left empty is dropped. Only
+    ever shrinks a range, so every time shown is still open."""
+    lead_tz = lead_tz if zone(lead_tz) is not None else TZ
+    out = []
+    for start, end in ranges or []:
+        if end is None:
+            continue
+        theirs = to_local(start, lead_tz)
+        if theirs.hour < EARLIEST_LOCAL_HOUR:
+            floor = theirs.replace(hour=EARLIEST_LOCAL_HOUR, minute=0, second=0, microsecond=0)
+            start = floor.astimezone(start.tzinfo)
+        start = start.replace(second=0, microsecond=0)
+        start += timedelta(minutes=(-start.minute) % ROUND_MINUTES)
+        if start < end:
+            out.append((start, end))
+    return out
+
+
+def without(ranges: list[tuple[datetime, datetime]], moment: datetime) -> list[tuple[datetime, datetime]]:
+    """The raw slots minus every one a meeting at `moment` would overlap (its
+    length read off the slot it starts in): a time Cal.com just refused is
+    never offered again, though /v2/slots may still list it for a minute."""
+    hit = next(((s, e) for s, e in ranges or [] if e is not None and s <= moment < e), None)
+    if hit is None:
+        return list(ranges or [])
+    end = moment + (hit[1] - hit[0])
+    return [(s, e) for s, e in ranges if e is None or not (s < end and moment < e)]
+
+
+def pick_days(ranges: list[tuple[datetime, datetime]], now: datetime, *, tz: str = TZ,
+              lead_tz: str = TZ) -> list[dict]:
     """Up to `MAX_DAYS` days, each with up to `MAX_RANGES_PER_DAY` merged
-    ranges, nothing starting before now + 20 h. Local-date grouping in `tz`."""
+    ranges, nothing starting before now + 20 h. Local-date grouping in `tz`;
+    `tidy` for the lead's zone, a day it empties is skipped."""
     cutoff = now + timedelta(hours=MIN_LEAD_HOURS)
     by_day: dict[date, list] = {}
     for start, end in ranges:
@@ -204,8 +294,12 @@ def pick_days(ranges: list[tuple[datetime, datetime]], now: datetime, *, tz: str
         local_start, local_end = to_local(start, tz), to_local(end, tz)
         by_day.setdefault(local_start.date(), []).append((local_start, local_end))
     days = []
-    for day in sorted(by_day)[:MAX_DAYS]:
-        days.append({"date": day.isoformat(), "ranges": merge(by_day[day])[:MAX_RANGES_PER_DAY]})
+    for day in sorted(by_day):
+        spans = tidy(merge(by_day[day]), lead_tz=lead_tz)[:MAX_RANGES_PER_DAY]
+        if spans:
+            days.append({"date": day.isoformat(), "ranges": spans})
+        if len(days) == MAX_DAYS:
+            break
     return days
 
 
@@ -231,10 +325,16 @@ def day_label(day: dict, tz_label: str = TZ_LABEL) -> str:
 
 def block(days: list[dict], link: str, tz_label: str = TZ_LABEL) -> str:
     """The availability block, exactly as Luka asked for it."""
-    if not days:
+    return block_text([day_label(d, tz_label) for d in days], link)
+
+
+def block_text(labels: list[str], link: str) -> str:
+    """The block from its day lines: `block`'s one renderer, and how Send
+    finds the block a draft carries (`offered` keeps each day's label)."""
+    if not labels:
         lead = f"Grab any time that works here: {link}" if link else ""
         return "\n\n".join(p for p in (lead, HOSPITABLE_LINE) if p)
-    lines = [ASK_LINE] + [day_label(d, tz_label) for d in days]
+    lines = [ASK_LINE] + list(labels)
     parts = ["\n".join(lines)]
     if link:
         parts.append(f"If not, grab any time here: {link}")
@@ -243,12 +343,26 @@ def block(days: list[dict], link: str, tz_label: str = TZ_LABEL) -> str:
 
 
 def offered_record(days: list[dict], cal: dict | None, link: str, *, lane: str | None,
-                   at: datetime) -> dict:
-    """What we offered, kept in the thread state for booking."""
-    return {"lane": lane, "calendar": cal, "link": link, "tz": TZ, "at": at.isoformat(),
+                   at: datetime, lead_tz: str = TZ) -> dict:
+    """What we offered, kept in the thread state for booking; `lead_tz` so
+    Send can re-render the same way."""
+    return {"lane": lane, "calendar": cal, "link": link, "tz": TZ, "lead_tz": lead_tz,
+            "at": at.isoformat(),
             "days": [{"date": d["date"], "label": day_label(d),
                       "ranges": [[s.isoformat(), e.isoformat()] for s, e in d["ranges"]]}
                      for d in days]}
+
+
+def first_offered_start(offered: dict | None) -> datetime | None:
+    """The earliest range start an `offered` record holds, or None."""
+    starts = []
+    for day in (offered or {}).get("days") or []:
+        for pair in day.get("ranges") or []:
+            try:
+                starts.append(datetime.fromisoformat(str(pair[0])))
+            except (ValueError, IndexError, TypeError):
+                continue
+    return min(starts) if starts else None
 
 
 def inside(ranges: list[tuple[datetime, datetime]], moment: datetime) -> bool:
@@ -261,11 +375,12 @@ def inside(ranges: list[tuple[datetime, datetime]], moment: datetime) -> bool:
 
 
 def day_spans(ranges: list[tuple[datetime, datetime]], day: date, *, after: datetime | None = None,
-              tz: str = TZ) -> list[tuple[datetime, datetime]]:
+              tz: str = TZ, lead_tz: str = TZ) -> list[tuple[datetime, datetime]]:
     """The merged open ranges on one local day (in `tz`), each starting
-    after `after` when given."""
+    after `after` when given, `tidy` for the lead's zone."""
     local = [(to_local(s, tz), to_local(e, tz)) for s, e in ranges or [] if e is not None]
-    return merge([(s, e) for s, e in local if s.date() == day and (after is None or s > after)])
+    return tidy(merge([(s, e) for s, e in local if s.date() == day and (after is None or s > after)]),
+                lead_tz=lead_tz)
 
 
 def upcoming(bookings: list[dict], now: datetime) -> list[dict]:
@@ -302,14 +417,25 @@ def when_label(start_utc: datetime, tz: str = TZ) -> str:
 
 
 def booking_body(cal: dict, start_utc: datetime, *, name: str, email: str, tz: str,
-                 metadata: dict) -> dict:
+                 metadata: dict, guests: list[str] | None = None) -> dict:
     """POST /v2/bookings: `username` for Luka's own events, `teamSlug` for
-    the team event."""
+    the team event. `guests` (2024-08-13 body, a list of emails): a
+    colleague booked as the attendee keeps the lead on the invite."""
     owner = {"teamSlug": cal["team"]} if cal.get("team") else {"username": cal["user"]}
-    return {"start": start_utc.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    body = {"start": start_utc.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "eventTypeSlug": cal["event"], **owner,
             "attendee": {"name": name or email, "email": email, "timeZone": tz or TZ},
             "metadata": {k: str(v)[:200] for k, v in (metadata or {}).items()}}
+    if guests:
+        body["guests"] = [g for g in guests if g and g != email]
+    return body
+
+
+def is_taken(status, payload: dict | None) -> bool:
+    """A refusal that means the slot is gone (2026-10-09): a 409, or Cal.com's
+    explicit "already has booking at this time". Anything else (out of
+    bounds, pending, a bad field) is not "taken"."""
+    return status == 409 or bool(TAKEN_ERROR.search(str((payload or {}).get("error") or "")))
 
 
 # ──────────────────────────────────────────────────────────────── client
@@ -338,9 +464,14 @@ class Cal:
             raise CalError(f"slots http {status}")
         return parse_ranges(data.get("data") or {})
 
-    def days(self, cal: dict, now: datetime, tz: str = TZ) -> list[dict]:
+    def days(self, cal: dict, now: datetime, tz: str = TZ, *, lead_tz: str = TZ,
+             exclude: datetime | None = None) -> list[dict]:
+        """`exclude`: a time Cal.com just refused, cut out (`without`)."""
         today = to_local(now, tz).date()
-        return pick_days(self.ranges(cal, today, today + timedelta(days=DAYS_AHEAD), tz), now, tz=tz)
+        raw = self.ranges(cal, today, today + timedelta(days=DAYS_AHEAD), tz)
+        if exclude is not None:
+            raw = without(raw, exclude)
+        return pick_days(raw, now, tz=tz, lead_tz=lead_tz)
 
     def day_ranges(self, cal: dict, start_utc: datetime, tz: str = TZ) -> list[tuple[datetime, datetime]]:
         """The open ranges of the local day `start_utc` falls on (and the next)."""
@@ -381,7 +512,8 @@ class Cal:
 
     def book(self, body: dict) -> tuple[bool, dict, int]:
         """(accepted, data, http status). Accepted = 2xx and status
-        'accepted'; any other answer is a refusal, not an error."""
+        'accepted'; any other answer is a refusal, not an error. A non-2xx
+        carries Cal.com's own message as `data["error"]` (`is_taken`)."""
         try:
             status, data = self.http.call("POST", f"{CAL_API}/bookings", body=body, timeout=30,
                                           headers={"cal-api-version": BOOKINGS_VERSION})
@@ -389,6 +521,11 @@ class Cal:
             raise CalError(f"bookings unreachable ({type(e).__name__})") from None
         payload = (data or {}).get("data") if isinstance(data, dict) else None
         payload = payload if isinstance(payload, dict) else {}
+        if not 200 <= status < 300 and isinstance(data, dict):
+            error = data.get("error")
+            message = error.get("message") if isinstance(error, dict) else (error or data.get("message"))
+            if message:
+                payload = {**payload, "error": str(message)[:300]}
         return 200 <= status < 300 and payload.get("status") == "accepted", payload, status
 
     def cancel(self, uid: str, reason: str) -> bool:
@@ -429,8 +566,8 @@ def selftest() -> list[str]:
                      "Tue Oct 13, 10-10:30am ET"])
     podcast = {"2026-10-09": [r("2026-10-09", s, e) for s, e in (("08:40", "09:00"), ("09:00", "09:20"),
                                                                   ("09:20", "09:40"), ("09:40", "10:00"))]}
-    check("20-min ranges merge too: 08:40-10:00 -> '8:40-10am'",
-          [day_label(d) for d in pick_days(parse_ranges(podcast), now)] == ["Fri Oct 9, 8:40-10am ET"])
+    check("20-min ranges merge too, the start rounded up to :00/:30: 08:40-10:00 -> '9-10am'",
+          [day_label(d) for d in pick_days(parse_ranges(podcast), now)] == ["Fri Oct 9, 9-10am ET"])
     check("labels: noon and pm-only spans",
           range_label(datetime(2026, 1, 1, 11, 30), datetime(2026, 1, 1, 12, 30)) == "11:30am-12:30pm"
           and range_label(datetime(2026, 1, 1, 13), datetime(2026, 1, 1, 15)) == "1-3pm"
@@ -542,8 +679,93 @@ def selftest() -> list[str]:
             raised = str(e)
         check(f"bookings_for: {label} raises CalError (no key in the message)",
               label in raised and "SECRET" not in raised)
+    _booking_sends_checks(check, r, team, now)
     print(f"\n{len(failures)} failing check(s)" if failures else "\nall cal checks passed")
     return failures
+
+
+def _booking_sends_checks(check, r, team: dict, now: datetime) -> None:
+    """2026-10-09 booking-sends: rounded starts, nothing before 8am in the
+    lead's zone, the lead's zone from the CRM, a refused slot cut out, what
+    reads as "taken", guests, the block from its labels."""
+    def labels(ranges, lead_tz=TZ):
+        return [day_label(d) for d in pick_days(parse_ranges(ranges), now, lead_tz=lead_tz)]
+
+    podcast = {"2026-10-12": [r("2026-10-12", s, e) for s, e in (
+        ("08:40", "09:00"), ("09:00", "09:20"), ("11:40", "12:00"), ("12:00", "12:20"),
+        ("12:20", "12:40"), ("12:40", "13:00"))]}
+    check("rounding: 8:40 -> 9, 11:40am -> 12pm (20-min slots), labels on :00/:30 only",
+          labels(podcast) == ["Mon Oct 12, 9-9:20am or 12-1pm ET"])
+    team_az = {**team, "2026-10-15": [r("2026-10-15", "13:00", "13:30")]}
+    check("an Arizona lead (UTC-7, ET-3 in October): Fri 8:30-10am ET (5:30-7am theirs), Tue and Wed "
+          "10-10:30am ET dropped, Mon loses 8:30-10am only; a later day fills in for the emptied ones",
+          labels(team_az, "America/Phoenix") == ["Mon Oct 12, 11:30am-3pm or 4-4:30pm ET",
+                                                 "Thu Oct 15, 1-1:30pm ET"])
+    wide = {"2026-10-12": [r("2026-10-12", "08:30", "15:00")]}
+    check("a window that starts before 8am theirs starts at 8am theirs: 8:30am-3pm ET -> 11am-3pm ET (AZ "
+          "and PT: 8am theirs is 11am ET), 9am-3pm ET (CT), unchanged for ET",
+          labels(wide, "America/Phoenix") == ["Mon Oct 12, 11am-3pm ET"]
+          and labels(wide, "America/Los_Angeles") == ["Mon Oct 12, 11am-3pm ET"]
+          and labels(wide) == ["Mon Oct 12, 8:30am-3pm ET"]
+          and labels(wide, "America/Chicago") == ["Mon Oct 12, 9am-3pm ET"])
+    check("an unknown zone never drops anything (read as ET)", labels(wide, "Mars/Olympus") == labels(wide))
+    check("lead_zone: the dev fixture's company location, Attio's person-first shape, full state names, "
+          "a non-US country and nothing at all read ET",
+          lead_zone({"company": {"location": "Phoenix, AZ"}}) == "America/Phoenix"
+          and lead_zone({"person": {"primary_location": "Tucson, Arizona, US"},
+                         "company": {"primary_location": "Columbus, OH, US"}}) == "America/Phoenix"
+          and lead_zone({"company": {"primary_location": "Austin, TX, US"}}) == "America/Denver"
+          and lead_zone({"company": {"primary_location": "Atlanta, GA, US"}}) == "America/New_York"
+          and lead_zone({"company": {"primary_location": "Toronto, ON, CA"}}) == TZ
+          and lead_zone({"company": {"location": "Washington, DC"}}) == "America/New_York"
+          and lead_zone({}) == TZ and lead_zone(None) == TZ)
+    monday = parse_ranges({"2026-10-12": team["2026-10-12"]})
+    refused = to_utc("2026-10-12T09:00", TZ)
+    check("a refused 9:00 (30-min slots) is cut out of the fresh ranges: 8:30-9am or 9:30-10am",
+          [range_label(s, e) for s, e in day_spans(without(monday, refused), date(2026, 10, 12))][:2]
+          == ["8:30-9am", "9:30-10am"])
+    off_grid = to_utc("2026-10-12T12:15", TZ)
+    check("a refused 12:15 drops both slots it would overlap (12:00-12:30 and 12:30-1pm)",
+          [range_label(s, e) for s, e in day_spans(without(monday, off_grid), date(2026, 10, 12))]
+          == ["8:30-10am", "11:30am-12pm", "1-3pm", "4-4:30pm"]
+          and without(monday, to_utc("2026-10-12T15:30", TZ)) == monday)
+    check("taken = a 409, or Cal.com's 'already has booking' (user or team); out of bounds, pending, "
+          "a bad field are not",
+          is_taken(409, {}) and is_taken(400, {"error": "User either already has booking at this time or "
+                                                         "is not available"})
+          and is_taken(400, {"error": "One of the hosts either already has booking at this time or is not "
+                                      "available"})
+          and not is_taken(400, {"error": "The event type can't be booked at the \"start\" time provided."})
+          and not is_taken(201, {"status": "pending"}) and not is_taken(400, {}))
+
+    class OneAnswer:
+        def __init__(self, answer):
+            self.answer = answer
+
+        def call(self, method, url, *, body=None, headers=None, timeout=30):
+            return self.answer
+
+    refusal = Cal(OneAnswer((400, {"status": "error", "error": {
+        "code": "BadRequestException",
+        "message": "User either already has booking at this time or is not available"}}))).book({})
+    check("Cal.book carries Cal.com's error message on a refusal",
+          refusal[0] is False and refusal[2] == 400 and is_taken(refusal[2], refusal[1]))
+    body = booking_body({"user": "luka-eric-vuqogn", "event": "podcast-guest-call"}, refused,
+                        name="Bob Smith", email="bob@acme.com", tz=TZ, metadata={},
+                        guests=["dana@acme.com", "bob@acme.com"])
+    check("booking body: a colleague is the attendee, the lead a guest (never the attendee twice)",
+          body["attendee"]["email"] == "bob@acme.com" and body["guests"] == ["dana@acme.com"]
+          and "guests" not in booking_body({"user": "x", "event": "y"}, refused, name="a", email="a@b.c",
+                                           tz=TZ, metadata={}))
+    days = pick_days(parse_ranges(team), now)
+    link = "https://cal.com/x"
+    offered = offered_record(days, {"user": "x", "event": "y"}, link, lane="podcast", at=now,
+                             lead_tz="America/Phoenix")
+    check("block_text from the stored labels is the block exactly; offered keeps lead_tz; first start",
+          block_text([d["label"] for d in offered["days"]], link) == block(days, link)
+          and offered["lead_tz"] == "America/Phoenix"
+          and first_offered_start(offered) == to_utc("2026-10-09T08:30", TZ)
+          and first_offered_start({}) is None)
 
 
 def main(argv: list[str] | None = None) -> int:
