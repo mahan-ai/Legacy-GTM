@@ -2851,8 +2851,9 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
     `teamSlug` for the team one; attendee in their zone). Success is a 2xx
     AND `data.status == "accepted"`, then "📅 Booked …" in the thread, the
     uid kept on the thread, and the confirmation ("Booked, the invite is on
-    its way for Mon Oct 12, 9am ET") auto-sends. Inside an open range but not
-    accepted (409, pending): fresh times, auto-sent ("That time just got taken").
+    its way for Mon Oct 12, 9am ET") auto-sends. Inside an open range but
+    taken (409, "already has booking"): fresh times, auto-sent ("That time just got
+    taken"); any other refusal drafts (below).
     A transport error: a draft and a warning, never a confirmation.
   - **Fixes (2026-10-09).** Only a positive, non-question reply books on its
     own; a question or non-positive reply naming a time is a Book it draft.
@@ -2860,6 +2861,25 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
     them, or a day with no slots, drafts that day's ranges (else the next days).
     First `cal.Cal.bookings_for(email)` (read-only, `CAL_API_KEY`; the filter is case-sensitive,
     so as given + lower-cased): an upcoming booking drafts, a failed check holds; Book it re-checks.
+  - **Booking-sends (2026-10-09, audit).** Send stays instant (Luka).
+    - The model's read decides too: intent not `yes`, `auto_send_ok` false, or a clock time in its
+      lines = a Book it draft, never an auto-booking. The confirmation is its lines + "Booked, the
+      invite is on its way for …" (`Thanks Dana.` only when it wrote none), like a Book it draft.
+    - A colleague names the time: Book it books THEM as the attendee, the lead in Cal.com `guests`
+      (2024-08-13 body); both addresses are checked for an existing booking first.
+    - "That time just got taken" only on a 409 or Cal.com's "already has booking at this time"
+      (`cal.is_taken`; Cal.com answers 400 with that message). Anything else (out of bounds,
+      pending) is a draft + ⚠️. The fresh times leave out the refused slot (`cal.without`).
+    - Stale times at Send (`stale_times`): a draft's first offered range (or its Book it time)
+      starting before now + 2 h. Send re-fetches `/v2/slots` and replaces ONLY the code-built
+      block (found by `cal.block_text` of the stored labels; the model's lines never change);
+      the "Sent" message shows the exact text + "🔄 … fresh times at Send". A Book it time, ranges
+      written into a sentence, or a failed/empty fetch: refused "⚠️ Times went stale, redraft",
+      the draft stays pending. The morning digest marks such drafts "⚠️ times went stale".
+    - Shown ranges (`cal.tidy`): starts rounded up to :00/:30 ("8:40-10am" → "9-10am"), and
+      nothing before 8am in the lead's zone (`cal.lead_zone`: person `primary_location`, else
+      company, state → `tools/linkedin/timezones.py`; else ET). Labels stay ET. Both deploy zips
+      ship `linkedin/timezones.py`; without it every lead reads ET.
   - `offered_day_no_time`: asks which time, with that day's ranges.
   - `new_time_no_tz`: a draft with a **Book it** button (`fastreply_book`,
     read as ET); the click books first and sends only when accepted.

@@ -127,6 +127,8 @@ cp tools/ingest/deploy/lambda_handler.py tools/ingest/deploy/reply_handler.py "$
 # The people finder's Apify client + LinkedIn source (the referral title lookup).
 mkdir -p "$BUILD/finder" && cp tools/finder/__init__.py tools/finder/apify.py tools/finder/budget.py \
   tools/finder/models.py tools/finder/pulls.py tools/finder/config.json "$BUILD/finder/"
+# The state -> time zone table (cal.lead_zone: no time before 8am theirs).
+mkdir -p "$BUILD/linkedin" && cp tools/linkedin/__init__.py tools/linkedin/timezones.py "$BUILD/linkedin/"
 cp -R context/reply-agent/. "$BUILD/reply_context/"
 # runs/ is 40+ MB of reports and fleet_credentials.csv holds mailbox
 # passwords: neither belongs in a dev Lambda.
