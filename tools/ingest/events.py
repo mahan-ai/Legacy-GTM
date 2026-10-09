@@ -1329,6 +1329,11 @@ def reply_handoff_event(sink: EventSink, payload: dict, *, person: dict,
             "inbox_link": _dig(payload, "ui_master_inbox_link"),
             "sender_mailbox": _dig(payload, "sl_senders_mailbox", "from_email"),
         },
+        # Who actually wrote it and who they cc'd (2026-10-09: a colleague or
+        # a CC'd person may answer for the lead; the agent greets the writer
+        # and keeps them all in cc).
+        "reply_from": _reply_from(payload),
+        "reply_cc": _reply_cc(payload),
         "reply_class": reply_class,
         "is_positive": positive,
         "is_question": question,
@@ -1342,6 +1347,34 @@ def reply_handoff_event(sink: EventSink, payload: dict, *, person: dict,
         # agent side (`is_question`).
         "needs_reply": positive or (not auto and _jev_question(reply_class)),
     }
+
+
+_ADDRESS = re.compile(r"[\w.+'-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+def _reply_from(payload: dict) -> dict:
+    """The reply's real sender: `leadCorrespondence.replyReceivedFrom`, else
+    `to_email` (Smartlead's address the reply came from; the Kathleen Tandy
+    case, 2026-10-07), with Smartlead's `to_name`. Not the lead when a
+    colleague answered."""
+    found = _ADDRESS.findall(str(_dig(payload, "leadCorrespondence.replyReceivedFrom", "to_email") or ""))
+    name = str(_dig(payload, "to_name") or "").strip()
+    return {"email": found[0].lower() if found else None, "name": name or None}
+
+
+def _reply_cc(payload: dict) -> list[str]:
+    """Everyone the reply was cc'd to (`cc_emails`: a list, a dict list or a
+    comma string), lower-cased, in order, no repeats."""
+    raw = _dig(payload, "cc_emails", "reply_message.cc", "cc")
+    items = raw if isinstance(raw, list) else [raw]
+    out: list[str] = []
+    for item in items:
+        if isinstance(item, dict):
+            item = item.get("address") or item.get("email")
+        for found in _ADDRESS.findall(str(item or "")):
+            if found.lower() not in out:
+                out.append(found.lower())
+    return out
 
 
 def _norm_mid(value) -> str:
@@ -3152,6 +3185,18 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
         _check("the event carries Jev's answer and the verdicts",
                (ev.get("reply_class") or {}).get("type") == "interested"
                and ev.get("is_positive") is True and ev.get("is_auto_reply") is False, failures)
+        # 2026-10-09: a colleague / CC'd person answers for the lead.
+        r_col = h_run("h-col", "Dana asked me to reply: yes please.", jev_answer("interested", 0.9),
+                      leadCorrespondence={"replyReceivedFrom": "Sam.Reed@x.com"}, to_name="Sam Reed",
+                      cc_emails=["Bob <Bob@x.com>", "bob@x.com", "luka@naironai.com"])
+        ev_col = (r_col["_handed"] or [{}])[0]
+        _check("the event carries who wrote (replyReceivedFrom, else to_email, + to_name) and their cc "
+               "list, lower-cased, no repeats; the lead stays Dana",
+               ev_col.get("reply_from") == {"email": "sam.reed@x.com", "name": "Sam Reed"}
+               and ev_col.get("reply_cc") == ["bob@x.com", "luka@naironai.com"]
+               and ev_col.get("lead_email") == "dana@x.com"
+               and ev.get("reply_from") == {"email": "dana@x.com", "name": None} and ev.get("reply_cc") == []
+               and _reply_cc({"cc_emails": "a@x.com; B@y.com"}) == ["a@x.com", "b@y.com"], failures)
 
         r_ooo = h_run("h-ooo", "Out of office until Monday.", jev_answer("out_of_office", 0.95))
         ev_ooo = (r_ooo["_handed"] or [{}])[0]

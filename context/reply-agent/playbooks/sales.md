@@ -29,7 +29,7 @@ open times and the booking link after your lines).
   it can cover only the calls nobody gets to and their team keeps every
   tour, then a soft ask. Draft.
 - other (refers someone, asks to stop): thank them; for a referral ask for
-  the intro. Draft.
+  the intro or that person's email. Draft.
 
 Proof is Carroll only (Atlanta apartment operator, 40% of tours through an
 AI assistant). It is not our customer.
