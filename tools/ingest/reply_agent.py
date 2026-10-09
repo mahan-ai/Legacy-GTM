@@ -576,6 +576,44 @@ def _sheet_time(moment: datetime | None) -> str:
     return _et(moment).strftime("%Y-%m-%d %H:%M") if moment else ""
 
 
+# Speed to lead (Luka 2026-10-09: "i want to know how fast we responded each
+# time, either human or automatic reply agent").
+SPEED_AUTO = "auto-reply"
+
+
+def speed_seconds(reply_at: datetime | None, sent_at: datetime | None) -> int | None:
+    """Seconds from the lead's reply we answer to our send; None when there
+    is no reply being answered. The sheet's Minutes to reply (L) is this
+    number / 60, so the line and the sheet always agree."""
+    if not (reply_at and sent_at):
+        return None
+    return max(0, round((sent_at - reply_at).total_seconds()))
+
+
+def minutes_to_reply(reply_at: datetime | None, sent_at: datetime | None):
+    """The sheet's column L: whole minutes, "" when unknown."""
+    seconds = speed_seconds(reply_at, sent_at)
+    return "" if seconds is None else round(seconds / 60)
+
+
+def format_speed(seconds: int) -> str:
+    """'3m 05s' under an hour, '19h 20m' under 48 h, '3d 4h' above."""
+    s = max(0, int(seconds))
+    if s < 3600:
+        return f"{s // 60}m {s % 60:02d}s"
+    if s < 48 * 3600:
+        return f"{s // 3600}h {s % 3600 // 60:02d}m"
+    return f"{s // 86400}d {s % 86400 // 3600}h"
+
+
+def speed_line(seconds: int, by: str, *, approx: bool = False) -> str:
+    """'⏱ Speed to lead: ~3m 05s · auto-reply' (auto-send: the scheduled
+    time, Smartlead's queue adds 0-90 s) or '⏱ Speed to lead: 19h 20m ·
+    sent by luka' (a human tapped Send)."""
+    who = SPEED_AUTO if by == SPEED_AUTO else f"sent by {by}"
+    return f"⏱ Speed to lead: {'~' if approx else ''}{format_speed(seconds)} · {who}"
+
+
 def slack_thread_link(channel: str | None, ts: str | None) -> str:
     return f"{SLACK_WORKSPACE}/archives/{channel}/p{str(ts).replace('.', '')}" \
         if channel and ts else ""
@@ -733,6 +771,15 @@ def scheduled_blocks(first: str, when: str, minutes_after: int | None, intent: s
     if note:
         blocks.append(_context(events_mod._mrkdwn(note)))
     return f"Scheduled to {first}, goes out ~{when}", blocks
+
+
+def with_speed(blocks: list, seconds: int | None, by: str, *, approx: bool = False) -> list:
+    """The message showing our sent reply, plus one context line with the
+    speed to lead. Unchanged when no lead reply is being answered (a
+    follow-up on a promised date)."""
+    if seconds is None:
+        return list(blocks)
+    return list(blocks) + [_context(events_mod._mrkdwn(speed_line(seconds, by, approx=approx)))]
 
 
 def draft_blocks(intent: str, reason: str, text: str, draft_id: str | None,
@@ -1684,7 +1731,7 @@ class Agent:
         kind = r.get("type") or r.get("intent") or JEV_TYPE_LABELS.get(
             str((ev.get("reply_class") or {}).get("type")), "other")
         sent_at = r.get("sent_at")
-        minutes = round((sent_at - moment).total_seconds() / 60) if sent_at and moment else ""
+        minutes = minutes_to_reply(moment, sent_at)
         notes = [n for n in (r.get("notes"), f"follow up {r['follow_up']}"
                              if r.get("follow_up") else "", r.get("notes_extra")) if n] \
             + list(r.get("referral_notes") or [])
@@ -2934,6 +2981,13 @@ class Agent:
                     state["follow_up"] = {"date": follow_up, "promised_at": _iso(self.now())}
                 if offered and offered.get("days"):
                     state["offered"] = offered
+                # Speed to lead (2026-10-09): their reply -> the time we gave
+                # Smartlead (its queue adds 0-90 s, hence "~"). The same
+                # moment the sheet's Minutes to reply uses. A follow-up on a
+                # promised date answers no reply: no line.
+                speed = None if ev.get("followup") else speed_seconds(
+                    ctx.get("reply_moment") or _parse_time(ev.get("reply_time")), when)
+                self._record_speed(state, when, speed, SPEED_AUTO)
                 self._supersede_open(state, keep=None, header=REPLACED_BY_SEND)
                 self.store.put(self.thread_key(state["lead_email"]), state)
                 note = f"follow up {follow_up}" if follow_up else ""
@@ -2946,12 +3000,13 @@ class Agent:
                 else:
                     fallback, blocks = sent_blocks(first, shown, "auto", intent, text, note)
                     self._set_status(state, f"auto-sent {shown}")
-                self._post_in_thread(state, fallback, blocks)
+                self._post_in_thread(state, fallback, with_speed(blocks, speed, SPEED_AUTO, approx=True))
                 self._row.update(ours=text, sent_at=when,
                                  how="auto (scheduled)" if scheduled else "auto (sent)")
                 if row_notes:
                     self._row["notes"] = row_notes
-                return {**base, "decision": "auto_sent", "send_at": _iso(when), "scheduled": scheduled}
+                return {**base, "decision": "auto_sent", "send_at": _iso(when), "scheduled": scheduled,
+                        "speed_to_lead_s": speed}
 
         draft_id = uuid.uuid4().hex[:16] if ctx["target"] else None
         shown_reason = reason if ctx["target"] else \
@@ -2970,6 +3025,9 @@ class Agent:
                      "reply_text": text, "intent": intent, "reason": shown_reason,
                      "gate": reasons, "target": ctx["target"], "app_url": ctx["app_url"],
                      "follow_up_date": follow_up, "offered": offered, "book": book,
+                     # A follow-up on a promised date answers no reply of
+                     # theirs: its send carries no speed-to-lead line.
+                     "followup": bool(ev.get("followup")),
                      "created_at": _iso(self.now())}
             self.store.put(self.draft_key(draft_id), draft)
         ts = self._post_in_thread(state, fallback, blocks)
@@ -3130,6 +3188,9 @@ class Agent:
                           now + timedelta(seconds=SCHEDULE_FLOOR_S))
             body["scheduled_time"] = _iso(send_at)
         self.smartlead.reply(ctx["campaign_id"], body)
+        if not scheduled:
+            # Sent now: the moment the call succeeded (speed to lead, sheet L).
+            send_at = self.now()
         return send_at, scheduled
 
     # slack helpers --------------------------------------------------------
@@ -3181,6 +3242,14 @@ class Agent:
             except Exception as e:
                 self.log(kind="sheet_failed", lead=draft.get("lead_email"),
                          error=str(e) if isinstance(e, SheetError) else type(e).__name__)
+
+    @staticmethod
+    def _record_speed(state: dict, sent_at: datetime, seconds: int | None, by: str) -> None:
+        """`speed_to_lead` on the thread state, one `{at, seconds, by}` per
+        send that answered a reply (for averages later); the caller saves."""
+        if seconds is not None:
+            state.setdefault("speed_to_lead", []).append(
+                {"at": _iso(sent_at), "seconds": seconds, "by": by})
 
     def _post_in_thread(self, state: dict, text: str, blocks: list) -> str | None:
         try:
@@ -3292,6 +3361,9 @@ class Agent:
         if stale:
             self._mark_superseded(draft_id, ALREADY_REPLACED, draft=draft)
             return {"ok": True, "action": "noop", "status": "superseded"}
+        # A follow-up on a promised date answers no reply: no speed line.
+        followup = bool(draft.get("followup")
+                        or (thread.get("follow_up") or {}).get("draft_id") == draft_id)
         draft["status"] = "sending"
         self.store.put(self.draft_key(draft_id), draft)
         state = {"channel": draft["channel"], "thread_ts": draft["thread_ts"],
@@ -3325,15 +3397,21 @@ class Agent:
                 self.slack.update(draft["channel"], draft["message_ts"], line, [_section(line)])
             except ReplyAgentError as e:
                 self.log(kind="slack_error", lead=draft.get("lead_email"), error=str(e))
+        # Speed to lead (2026-10-09): their reply -> the moment Send succeeded.
+        speed = None if followup else speed_seconds(_parse_time(draft.get("reply_time")), when)
         fallback, blocks = sent_blocks(_first_name(draft.get("lead_name")), shown,
                                        f"by {events_mod._mrkdwn(user)}",
                                        str(draft.get("intent")), draft["reply_text"])
-        self._post_in_thread(state, fallback, blocks)
+        sent_ts = self._post_in_thread(state, fallback, with_speed(blocks, speed, user))
+        if sent_ts:
+            draft["sent_message_ts"] = sent_ts
+            self.store.put(self.draft_key(draft_id), draft)
         try:
             thread = self.store.get(self.thread_key(draft["lead_email"])) or {}
         except Exception:
             thread = {}
         if thread:
+            self._record_speed(thread, when, speed, user)
             thread["manual_sends"] = int(thread.get("manual_sends") or 0) + 1
             thread["last_sent_at"] = _iso(self.now())
             if (draft.get("offered") or {}).get("days"):
@@ -3358,8 +3436,7 @@ class Agent:
             category = self.apply_category(draft["lead_email"], str(draft["campaign_id"]), 2)
         sheet_updated = None
         if self.sheet.enabled and draft.get("sheet_row"):
-            moment = _parse_time(draft.get("reply_time"))
-            minutes = round((when - moment).total_seconds() / 60) if moment else ""
+            minutes = minutes_to_reply(_parse_time(draft.get("reply_time")), when)
             try:
                 self.sheet.update_sent(draft["sheet_row"], [
                     draft["reply_text"], f"sent by {user} via Slack", _sheet_time(when), minutes])
@@ -3368,7 +3445,7 @@ class Agent:
                 sheet_updated = False
                 self.log(kind="sheet_failed", lead=draft.get("lead_email"),
                          error=str(e) if isinstance(e, SheetError) else type(e).__name__)
-        result = {"ok": True, "action": "sent", "sheet_updated": sheet_updated}
+        result = {"ok": True, "action": "sent", "sheet_updated": sheet_updated, "speed_to_lead_s": speed}
         if category:
             result["category"] = category
         return result
@@ -4779,6 +4856,26 @@ def selftest() -> list[str]:
                                   "user_name": "luka"})
         draft19 = s19.data.get(a19.draft_key(r19.get("draft_id") or "x")) or {}
 
+        # speed to lead (Luka, 2026-10-09): a follow-up on a promised date
+        # answers no reply, so its Send carries no line
+        a_sp, f_sp, s_sp = make()
+        f_sp.history = history(text="Busy this week, try me next week.")
+        f_sp.model_outputs = [later_out]
+        r_sp = a_sp.handle_reply(event(text="Busy this week, try me next week."))
+        a_sp.now = lambda: datetime(2026, 10, 12, 13, 0, tzinfo=timezone.utc)
+        f_sp.history = history(text="Busy this week, try me next week.") + [
+            {"type": "SENT", "time": "2026-10-08T07:43:40.000Z", "stats_id": "st-1",
+             "message_id": "<s3@naironscale.com>", "email_body": "<p>I'll reach back out.</p>"}]
+        f_sp.model_outputs = [dict(yes_out, reply_text="Hi Dana, you said to try back this week. "
+                                   "Still up for the podcast?", offer_times=True)]
+        a_sp.followups(apply=True)
+        sp_key = a_sp.thread_key("lukaeric@naironapp.com")
+        sp_draft = ((s_sp.data.get(sp_key) or {}).get("follow_up") or {}).get("draft_id")
+        sp_posts_before = len(f_sp.slack("chat.postMessage"))
+        r_sp_send = a_sp.handle_action({"action": "send", "draft_id": sp_draft, "user_name": "luka"})
+        sp_posts = f_sp.slack("chat.postMessage")[sp_posts_before:]
+        state_sp = s_sp.data.get(sp_key) or {}
+
     print("first positive reply: thread opened + auto-send")
     _check("thread opened (top-level parent, no thread_ts)",
            r1.get("action") == "thread_opened" and posts1
@@ -5702,6 +5799,59 @@ def selftest() -> list[str]:
            r19b.get("action") == "send_failed" and draft19.get("status") == "pending"
            and any("Send failed" in p["body"]["text"] for p in f19.slack("chat.postMessage")),
            failures)
+
+    print("speed to lead (Luka, 2026-10-09)")
+
+    def speed_lines(posts: list) -> list[str]:
+        return [e.get("text", "") for p_ in posts for b in p_["body"].get("blocks") or []
+                if b.get("type") == "context" for e in b.get("elements") or []
+                if "Speed to lead" in e.get("text", "")]
+
+    def sent_posts(fakes) -> list:
+        return [p_ for p_ in fakes.slack("chat.postMessage")
+                if p_["body"].get("text", "").startswith(("Sent to", "Scheduled to"))]
+
+    auto_last = (posts1[1]["body"]["blocks"][-1] if len(posts1) > 1 else {})
+    _check("auto-send: '~3m 00s · auto-reply' as the last context line of the scheduled message",
+           auto_last.get("type") == "context"
+           and auto_last["elements"][0]["text"] == "⏱ Speed to lead: ~3m 00s · auto-reply"
+           and r1.get("speed_to_lead_s") == 180, failures)
+    _check("auto-send: thread state speed_to_lead = [{at: scheduled time, seconds 180, by auto-reply}]",
+           st1.get("speed_to_lead") == [{"at": _iso(reply_at + timedelta(seconds=180)),
+                                         "seconds": 180, "by": SPEED_AUTO}], failures)
+    _check("booking confirmation and 'That time just got taken' auto-sends carry '~… · auto-reply'",
+           rB1.get("decision") == "auto_sent" and rB2.get("decision") == "auto_sent"
+           and [l.endswith("· auto-reply") and "~" in l for l in speed_lines(sent_posts(fB1))] == [True]
+           and [l.endswith("· auto-reply") and "~" in l for l in speed_lines(sent_posts(fB2))] == [True],
+           failures)
+    sent2 = sent_posts(f2)
+    state2 = s2.data.get(a2.thread_key("lukaeric@naironapp.com")) or {}
+    _check("Send: '0m 40s · sent by luka' on the message showing the sent text (no '~')",
+           len(sent2) == 1 and speed_lines(sent2) == ["⏱ Speed to lead: 0m 40s · sent by luka"]
+           and sent2[0]["body"]["blocks"][-1]["type"] == "context"
+           and r11.get("speed_to_lead_s") == 40, failures)
+    _check("Send: thread state gets {at: now, seconds 40, by luka}; the message ts kept on the draft",
+           (state2.get("speed_to_lead") or [None])[-1] == {"at": _iso(now), "seconds": 40, "by": "luka"}
+           and draft_after.get("sent_message_ts"), failures)
+    _check("an objection draft sent by Send gets the line (it answers their no)",
+           any(l.endswith("· sent by luka") for l in speed_lines(sent_posts(f87))), failures)
+    _check("a follow-up on a promised date, sent by Send: sent, but no line and no record",
+           r_sp.get("decision") == "auto_sent" and r_sp_send.get("action") == "sent"
+           and any(p_["body"]["text"].startswith("Sent to") for p_ in sp_posts)
+           and speed_lines(sp_posts) == [] and r_sp_send.get("speed_to_lead_s") is None
+           and [e.get("by") for e in state_sp.get("speed_to_lead") or []] == [SPEED_AUTO], failures)
+    _check("the sheet's Minutes to reply (L) is the same number: round(seconds / 60)",
+           rows30 and r30.get("speed_to_lead_s") is not None
+           and rows30[0][11] == round(r30["speed_to_lead_s"] / 60) == 3, failures)
+    _check("format: 3m 05s, 59m 59s | 1h 00m at 1 h, 47h 59m | 2d 0h at 48 h, 3d 4h",
+           [format_speed(s_) for s_ in (185, 3599, 3600, 48 * 3600 - 1, 48 * 3600, 3 * 86400 + 4 * 3600 + 59)]
+           == ["3m 05s", "59m 59s", "1h 00m", "47h 59m", "2d 0h", "3d 4h"], failures)
+    john_s = speed_seconds(_parse_time("2026-10-08T14:32:15Z"), _parse_time("2026-10-09T09:52:43Z"))
+    _check("John (2026-10-08 14:32:15Z -> 10-09 09:52:43Z): '19h 20m · sent by luka', sheet 1160 min",
+           speed_line(john_s, "luka") == "⏱ Speed to lead: 19h 20m · sent by luka"
+           and minutes_to_reply(_parse_time("2026-10-08T14:32:15Z"), _parse_time("2026-10-09T09:52:43Z"))
+           == 1160 and speed_seconds(None, _parse_time("2026-10-09T09:52:43Z")) is None
+           and with_speed([{"type": "section"}], None, "luka") == [{"type": "section"}], failures)
 
     print("the model call")
     req = f1.model_calls()[0] if f1.model_calls() else {"body": {}, "headers": {}}

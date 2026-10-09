@@ -2859,6 +2859,16 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
   `{kind: "slack_action"}` → `handle_action`: draft `pending→sending→sent`
   (a double tap is a no-op), send now, draft message updated to "Sent by
   <user> at <time>", the sent text posted in the thread.
+- Speed to lead (Luka 2026-10-09): the message showing our sent text gets a
+  context line, "⏱ Speed to lead: ~3m 05s · auto-reply" (their reply → the
+  `scheduled_time`, "~" for Smartlead's 0-90 s queue; booking confirmations
+  and "That time just got taken" included) or "19h 20m · sent by luka"
+  (their reply → the moment Send succeeded). `<1 h Xm YYs`, `<48 h Xh YYm`,
+  else `Xd Yh`. No line for a follow-up on a promised date (draft `followup`
+  or the thread's `follow_up.draft_id`) or referral campaign sends. Each
+  send appends `{at, seconds, by}` to the thread state's `speed_to_lead`;
+  the sheet's L is `round(seconds / 60)` of the same number
+  (`speed_seconds`); a Send keeps the sent message's ts as `sent_message_ts`.
 
 **Smartlead lead categories (Luka 2026-10-08: an out-of-office is not a
 reply; he wants unique POSITIVE replies).** Smartlead's raw reply count
@@ -3233,7 +3243,8 @@ sheet: row shape, Status never
 written, Send updating only I-L, token caching, invalid_grant and a sheet
 outage never blocking a reply, one open draft per thread: delete on a new
 draft and on a send, the grey-out fallback, clicks on a stale draft
-sending nothing) and `python3 -m
+sending nothing, the speed-to-lead line: auto, Send, none on a follow-up,
+the 1 h / 48 h formats) and `python3 -m
 tools.ingest.events --selftest` ("fast reply hand-off" block, including a
 category echo recorded quietly), `python3 -m tools.ingest.cal --selftest`
 and `python3 -m tools.ingest.referrals --selftest`. Live: add a
