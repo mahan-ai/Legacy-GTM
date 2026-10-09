@@ -60,7 +60,7 @@ from .budget import Budget
 from .config import load as load_config
 from .http import Page
 from .identity import Identity
-from .models import Account, FoundPerson, SourceRecord, bare_domain
+from .models import Account, FoundPerson, SourceRecord, bare_domain, site_builder_host
 from .reasons import FIND_FLAGS, FIND_REASONS, FIND_STAGES, ICP_FLAGS, ICP_REASONS
 
 FIND_CSV_COLUMNS = ('first_name', 'last_name', 'full_name', 'job_title', 'linkedin',
@@ -90,9 +90,11 @@ BATCH_CAP = 25  # accounts per batch, the hard rule of 2026-09-15 (decisions.md)
 # good. A `linkedin:empty` or `website:no_people` is an answer: the source
 # ran and found nobody. A pull that cannot apply
 # (`linkedin:no_company_linkedin`) is neither an answer nor a failure.
+# A site where no page answered at all (`website:unreadable`, bug 14,
+# 2026-10-09) is a failure too, not "no team page".
 _FAILED_PULL = ('linkedin:actor_failed', 'linkedin:budget_exceeded')
 _FAILED_SITE = ('website:budget_exceeded', 'website:model_unavailable',
-                'website:model_error', 'website:exa_failed')
+                'website:model_error', 'website:exa_failed', 'website:unreadable')
 _NOT_APPLICABLE = ('linkedin:no_company_linkedin',)
 
 
@@ -166,6 +168,31 @@ def _account_station(stage, pairs: list[tuple[dict, Account | None]],
         stage.pass_on(row)
         searched.append(account)
     return searched
+
+
+def _site_builder_rows(attio, pairs: list[tuple[dict, Account | None]]) -> list[dict]:
+    """Bug 22 (2026-10-09): an account whose only domain is a site-builder
+    page (`*.ueniweb.com`) stops `account:no_domain` and is never searched,
+    but nothing marked it, so the planner kept picking it. When its Attio
+    company is known (the file's record id, else the company Attio stores
+    that host on, a read), it goes to the accounts CSV with people_found 0:
+    the bank stamps it and the planner's accounts:nobody_found gate skips it.
+    Any other text with no domain is a bad input line, never stamped."""
+    rows: list[dict] = []
+    for ref, _account in pairs:
+        if ref.get('domain'):
+            continue
+        host = next((h for h in map(site_builder_host, re.split(r'[\t,]', ref.get('raw') or ''))
+                     if h), None)
+        if host is None:
+            continue
+        record_id = ref.get('record_id')
+        if not record_id:
+            record = attio.resolve_by(accounts_mod.COMPANIES, 'domains', host)
+            record_id = Attio.record_id(record) if record else None
+        if record_id:
+            rows.append({'record_id': record_id, 'company_domain': host})
+    return rows
 
 
 def unread_history(directory: str) -> dict[str, set[str]]:
@@ -259,15 +286,23 @@ def _identity_station(stage, searched: list[Account], *, fetch, config: dict,
 _REPAIR_ON = ('linkedin:empty', 'linkedin:no_company_linkedin')
 
 
-def _needs_repair(status: dict[str, str]) -> bool:
-    """All four pulls answered empty, or none could run for want of a page."""
+def _needs_repair(status: dict[str, str], records: list[SourceRecord] = ()) -> bool:
+    """All four pulls answered empty, or none could run for want of a page.
+    Bug 21 (2026-10-09): pulls that answered only with people whose current
+    job is at another company (`company_match` False, the rows labelling
+    then stops `label:different_company`) count as empty: a wrong company
+    page answers with strangers, and the account read "nobody found"."""
     codes = {status.get(key) for key in pulls_mod.PULL_KEYS}
+    if records and all(r.company_match is False for r in records) \
+            and codes <= {'passed', 'linkedin:empty'}:
+        return True
     return len(codes) == 1 and codes.pop() in _REPAIR_ON
 
 
 def _repair_step(stage, searched: list[Account], identities: dict[str, Identity],
                  homes: dict[str, tuple[Page, int]], pull_status: dict, *, clients: dict,
-                 config: dict, budget: Budget) -> list[SourceRecord]:
+                 config: dict, budget: Budget,
+                 records: list[SourceRecord] = ()) -> list[SourceRecord]:
     """Repair on empty (C9): at most one repair per account per run, in the
     main thread, in input order. The homepage link first (free), else one
     Exa company search ($0.007, gated: no room in the budget = no search).
@@ -277,7 +312,8 @@ def _repair_step(stage, searched: list[Account], identities: dict[str, Identity]
     the second set's records."""
     repaired: list[Account] = []
     for account in searched:
-        if not _needs_repair(pull_status.get(account.domain, {})):
+        if not _needs_repair(pull_status.get(account.domain, {}),
+                             [r for r in records if r.account.domain == account.domain]):
             continue
         before = identities[account.domain]
         key = clients.get('exa_key')
@@ -431,9 +467,11 @@ def _identity_row(account: Account, ident: Identity | None, columns: tuple) -> d
 
 
 def _write_accounts_csv(path: str, complete: list[Account], counts: dict[str, int],
-                        identities: dict[str, Identity], binned: list[Account]) -> None:
+                        identities: dict[str, Identity], binned: list[Account],
+                        site_builder: list[dict] = ()) -> None:
     """Every searched account, plus the binned ones with people_found blank
-    (never searched for people) so the ingest stamp marks them."""
+    (never searched for people) so the ingest stamp marks them, plus the
+    site-builder accounts with people_found 0 (`_site_builder_rows`)."""
     with open(path, 'w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=ACCOUNTS_CSV_COLUMNS)
         writer.writeheader()
@@ -445,6 +483,9 @@ def _write_accounts_csv(path: str, complete: list[Account], counts: dict[str, in
             row = _identity_row(account, identities.get(account.domain), ACCOUNTS_CSV_COLUMNS)
             row['people_found'] = ''
             writer.writerow(row)
+        for extra in site_builder:
+            writer.writerow({c: {**extra, 'people_found': 0}.get(c, '')
+                             for c in ACCOUNTS_CSV_COLUMNS})
 
 
 def _count(values) -> dict[str, int]:
@@ -589,6 +630,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
     identities: dict[str, Identity] = {}
     complete: list[Account] = []
     binned: list[Account] = []
+    site_builder: list[dict] = []
     incomplete: list[dict] = []
     partial: list[dict] = []
     ledger_errors: list[LedgerError] = []
@@ -596,6 +638,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         pairs = accounts_mod.load_for_find(c['attio'], refs)
         bank, bank_error = _load_bank(c['attio'], [a for _, a in pairs if a is not None])
         searched = _account_station(ledger.stage('account'), pairs, bank_error)
+        site_builder = _site_builder_rows(c['attio'], pairs)
         identities, homes, binned, retry = _identity_station(
             ledger.stage('identity'), searched, fetch=c['fetch'], config=cfg,
             unread_before=unread_history(directory), today=date)
@@ -603,7 +646,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         li, pull_status = pulls_mod.run_pulls(
             searched, ledger.stage('linkedin'), apify=c.get('apify'), config=cfg, budget=budget)
         li += _repair_step(ledger.stage('linkedin'), searched, identities, homes, pull_status,
-                           clients=c, config=cfg, budget=budget)
+                           clients=c, config=cfg, budget=budget, records=li)
         web, site_status = teampage_mod.read_team_pages(
             searched, ledger.stage('website'), ledger.stage('extract'),
             fetch=c['fetch'], exa_transport=c['exa_transport'], model=model, config=cfg,
@@ -631,7 +674,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
     if not ledger_errors:
         os.makedirs(directory, exist_ok=True)
         _write_people_csv(people_path, people, source_list)
-        _write_accounts_csv(accounts_path, complete, counts, identities, binned)
+        _write_accounts_csv(accounts_path, complete, counts, identities, binned, site_builder)
         site_facts = site_emails_mod.facts_for(people, run_id=f'{run_id}-site-email', found_at=date)
         if site_facts['facts']:
             site_emails_mod.write(site_emails_mod.facts_path(people_path), site_facts)

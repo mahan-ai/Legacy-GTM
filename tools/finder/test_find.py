@@ -37,7 +37,8 @@ from .accounts import load_for_find, read_accounts_file  # noqa: E402
 from .budget import Budget  # noqa: E402
 from .config import load as load_config  # noqa: E402
 from .model import FixtureModel, ModelError  # noqa: E402
-from .models import Account, SourceRecord  # noqa: E402
+from .http import Page  # noqa: E402
+from .models import Account, ApifyRun, SourceRecord  # noqa: E402
 from .pulls import PULL_KEYS, pull_input, run_pulls  # noqa: E402
 from ..ingest.ledger import Ledger  # noqa: E402
 from .reasons import FIND_FLAGS, FIND_REASONS  # noqa: E402
@@ -1103,6 +1104,145 @@ def test_answers_of_nobody_still_count_as_searched() -> None:
               set())
 
 
+# ------------------------------------------------- bug sweep 2026-10-09
+
+
+def test_unreadable_site_is_not_searched() -> None:
+    """Bug 14: delta's site answers nothing at all (dower.com, preasinc.com:
+    15 of 15 fetches failed) and Exa finds nothing. It stops
+    website:unreadable, a source that could not run: delta stops
+    result:source_failed and stays out of the accounts CSV (searched again),
+    where it used to read website:no_team_page and be stamped for good."""
+    clients = _fixture_clients()
+    base = clients['fetch']
+    clients['fetch'] = lambda url: (Page(status=0, url=url, text='')
+                                    if 'delta-realty.com' in url else base(url))
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report, _ = _batch(tmp, label='unreadable', clients=clients)
+        check('unreadable: balanced exit 0', (code, report.get('balanced')), (0, True))
+        check('delta website: unreadable',
+              _stops(report, 'website').get('site:delta-realty.com'), 'website:unreadable')
+        check('delta stops result:source_failed naming it',
+              [a['detail'] for a in report['report']['incomplete_accounts']
+               if a['domain'] == 'delta-realty.com'], ['website:unreadable'])
+        _, accts = _rows(report['report']['accounts_csv'])
+        check('delta out of the accounts CSV',
+              [r['company_domain'] for r in accts], ['alpha-pm.com', 'beta-homes.com'])
+
+
+class _AnswersApify:
+    """Wraps the fixture Apify client; a (company page, pull key) in
+    `answers` returns those items instead."""
+
+    def __init__(self, inner, answers: dict[tuple[str, str], list[dict]]) -> None:
+        self.inner, self.answers = inner, answers
+        self.calls = inner.calls
+
+    def run_actor(self, actor: str, input: dict, *, timeout_s: int | None = None):
+        company = (input.get('companies') or [None])[0]
+        key = find_fixtures.pull_key_for_input(input, load_config())
+        if (company, key) in self.answers:
+            self.calls.append((actor, input))
+            return ApifyRun(actor=actor, status='SUCCEEDED', items=self.answers[(company, key)],
+                            usd=0.01)
+        return self.inner.run_actor(actor, input, timeout_s=timeout_s)
+
+
+def _stranger(first: str, title: str, company: str = 'Vision Realty Kauai') -> dict:
+    return {'firstName': first, 'lastName': 'Stranger',
+            'linkedinUrl': f'https://www.linkedin.com/in/ACwAAST{first}',
+            'currentPositions': [{'title': title, 'companyName': company,
+                                  'companyLinkedinUrl': 'https://www.linkedin.com/company/vision-realty'}]}
+
+
+def test_wrong_company_page_repairs() -> None:
+    """Bug 21: delta's company page is the wrong firm's (elpasotxrentalmanager
+    pointed at ep-vision-realty: 11 rows label:different_company, 0 people,
+    stamped). Every LinkedIn row is at another company, so the pulls count
+    as empty and the repair runs: the homepage names the right page and the
+    four pulls run once more on it. One row at the account is enough to
+    keep the page (no repair)."""
+    delta_page = 'https://www.linkedin.com/company/delta-realty'
+    right_page = 'https://www.linkedin.com/company/delta-realty-group'
+    home = (f'<html><head><title>Delta Realty</title></head><body>'
+            f'<a href="{right_page}">LinkedIn</a></body></html>')
+    for label, items, repaired in (
+            ('strangers only', [_stranger('Olga', 'Owner'), _stranger('Lenny', 'Leasing Manager')],
+             True),
+            ('one at delta', [_stranger('Olga', 'Owner'),
+                              _stranger('Dee', 'Owner', company='Delta Realty')], False)):
+        clients = _fixture_clients()
+        clients['apify'] = _AnswersApify(clients['apify'], {(delta_page, 'E'): items})
+        base = clients['fetch']
+        clients['fetch'] = lambda url: (Page(status=200, url=url, text=home)
+                                        if url == 'https://delta-realty.com/' else base(url))
+        with tempfile.TemporaryDirectory() as tmp:
+            code, report, _ = _batch(tmp, label=f'wrongpage-{repaired}', clients=clients)
+            check(f'{label}: balanced exit 0', (code, report.get('balanced')), (0, True))
+            check(f'{label}: repaired flag',
+                  ('pull:delta-realty.com:E', 'linkedin:repaired') in _flags(report, 'linkedin'),
+                  repaired)
+            check(f'{label}: second pulls on the right page',
+                  sorted(k for k in _stops(report, 'linkedin')
+                         if k.startswith('pull:delta-realty.com:') and k.endswith(':r')),
+                  sorted(f'pull:delta-realty.com:{k}:r' for k in PULL_KEYS) if repaired else [])
+
+    check('pulls all empty: still repairs', find_mod._needs_repair(
+        {k: 'linkedin:empty' for k in PULL_KEYS}), True)
+    rows = [SourceRecord(account=_acct('d.com'), source='linkedin', first_name='A',
+                         last_name='B', job_title='Owner', company_match=False)]
+    some = {**{k: 'linkedin:empty' for k in PULL_KEYS}, 'E': 'passed'}
+    check('strangers only: repairs', find_mod._needs_repair(some, rows), True)
+    check('a pull that could not run: no repair',
+          find_mod._needs_repair({**some, 'X': 'linkedin:budget_exceeded'}, rows), False)
+    check('a row of unknown company: no repair', find_mod._needs_repair(
+        some, rows + [SourceRecord(account=_acct('d.com'), source='linkedin', first_name='C',
+                                   last_name='D', job_title='CEO', company_match=None)]), False)
+
+
+_UENI = 'srgpromgmt-com.ueniweb.com'
+_UENI_ID = '55555555-eeee-4eee-8eee-000000000005'
+
+
+def test_site_builder_account_is_stamped() -> None:
+    """Bug 22: an account whose only domain is a ueniweb.com page stops
+    account:no_domain and is never searched; it now goes to the accounts CSV
+    with people_found 0 (its Attio record found by the host), so the bank
+    stamps it and the planner's accounts:nobody_found gate skips it. Other
+    text with no domain is never stamped."""
+    records = find_fixtures._load(_FIX, 'accounts.json', [])
+    ueni = {'id': {'record_id': _UENI_ID},
+            'values': {'domains': [{'domain': _UENI}], 'name': [{'value': 'SRG PM'}]}}
+    with tempfile.TemporaryDirectory() as tmp:
+        attio = find_fixtures.FixtureFindAttio(records + [ueni])
+        code, report, _ = _batch(tmp, label='ueni', accounts_file=None,
+                                 account_domain=f'https://{_UENI}/',
+                                 clients=_fixture_clients(attio=attio))
+        check('ueniweb: balanced, still stopped no_domain', (code, _stops(report, 'account')),
+              (0, {f'acct:https://{_UENI}/': 'account:no_domain'}))
+        check('ueniweb: nothing searched, nothing spent',
+              (report['cost']['accounts_searched'], report['report']['budget']['spent_usd']),
+              (0, 0.0))
+        _, accts = _rows(report['report']['accounts_csv'])
+        check('ueniweb: one accounts CSV row, people_found 0',
+              [(r['record_id'], r['company_domain'], r['people_found'], r['name_action'])
+               for r in accts], [(_UENI_ID, _UENI, '0', '')])
+
+        lines = os.path.join(tmp, 'cohort.txt')
+        with open(lines, 'w') as f:
+            f.write(f'{_UENI_ID}\t{_UENI}\nother-site.ueniweb.com\nnot a domain\n')
+        code, report, _ = _batch(tmp, label='ueni-file', accounts_file=lines,
+                                 clients=_fixture_clients(attio=attio))
+        _, accts = _rows(report['report']['accounts_csv'])
+        check('cohort file: the file record id is used; unknown host and bad text not written',
+              [(r['record_id'], r['company_domain'], r['people_found']) for r in accts],
+              [(_UENI_ID, _UENI, '0')])
+
+        code, report, _ = _batch(tmp, label='ueni-nodot', accounts_file=None,
+                                 account_domain='nodot', clients=_fixture_clients(attio=attio))
+        check('bad text: no accounts CSV row', _rows(report['report']['accounts_csv'])[1], [])
+
+
 TESTS = (
     test_read_accounts_file, test_load_for_find, test_merge_people, test_fixture_batch,
     test_cli_and_guards, test_no_model_path, test_source_failures, test_no_email_modules,
@@ -1110,7 +1250,8 @@ TESTS = (
     test_merge_bank_links, test_bank_read_failure_stops_before_spend,
     test_unanswered_label_flags_account, test_one_source_failing_keeps_the_people,
     test_every_source_failing_drops_the_account, test_budget_stop_is_not_searched,
-    test_answers_of_nobody_still_count_as_searched,
+    test_answers_of_nobody_still_count_as_searched, test_unreadable_site_is_not_searched,
+    test_wrong_company_page_repairs, test_site_builder_account_is_stamped,
 )
 
 

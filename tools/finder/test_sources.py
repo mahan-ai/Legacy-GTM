@@ -156,7 +156,8 @@ def test_vocabulary_shape() -> None:
         'linkedin:empty'}))
     check("website stops", FIND_REASONS['website'], frozenset({
         'website:model_unavailable', 'website:exa_failed', 'website:budget_exceeded',
-        'website:no_team_page', 'website:model_error', 'website:no_people'}))
+        'website:no_team_page', 'website:model_error', 'website:no_people',
+        'website:unreadable'}))
     check("extract stops", FIND_REASONS['extract'], frozenset({
         'extract:no_title', 'extract:name_not_on_page', 'extract:title_not_on_page',
         'extract:title_not_near_name', 'extract:incomplete_name', 'extract:duplicate'}))
@@ -598,7 +599,8 @@ def test_gather_pages_redirect() -> None:
         'https://betaliving.com/team': (403, 'https://betaliving.com/team', ''),
     })
     pages, info = gather_pages(beta, fetch=fetch, config=CONFIG)
-    check("redirect info", info, {'final_host': 'betaliving.com', 'redirected': True, 'errors': 1})
+    check("redirect info", info, {'final_host': 'betaliving.com', 'redirected': True, 'errors': 1,
+                                  'unreadable': False})
     check("paths fetched on the final host",
           [u for u in fetch.calls[1:] if not u.startswith('https://betaliving.com/')], [])
     check("old host /about never fetched", 'https://beta-homes.com/about' in fetch.calls, False)
@@ -815,8 +817,9 @@ def test_read_team_pages_stops() -> None:
         fetch=fetch, exa_transport=exa, model=FixtureModel(extract={'alpha-pm.com': []}),
         config=CONFIG, budget=tight, exa_key='k')
     led.balance()
-    check("budget gates Exa and the second extraction", status, {
-        'alpha-pm.com': 'website:no_people', 'beta-homes.com': 'website:budget_exceeded',
+    # reach leak 2026-10-09: the cap gates Exa, never the ~$0.003 extraction
+    check("budget gates Exa, never the extraction", status, {
+        'alpha-pm.com': 'website:no_people', 'beta-homes.com': 'website:no_people',
         'gamma-rentals.com': 'website:budget_exceeded'})
 
     led = ledger()

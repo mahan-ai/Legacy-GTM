@@ -275,15 +275,21 @@ def test_exa_failed() -> None:
 
 def test_budget_exceeded() -> None:
     rec = Recorder()
-    ledger, records, status = run(rec, budget=Budget(0.0, CONFIG['unit_cost_usd']))
+    budget = Budget(0.0, CONFIG['unit_cost_usd'])
+    ledger, records, status = run(rec, budget=budget)
     got = stops(ledger, 'website')
     check('zero cap: Exa refused before the call',
           (got['site:gamma-rentals.com'], got['site:delta-realty.com']),
           (('website:budget_exceeded', 'exa_search'), ('website:budget_exceeded', 'exa_search')))
-    check('zero cap: extraction refused before the call',
-          (got['site:alpha-pm.com'], got['site:beta-homes.com']),
-          (('website:budget_exceeded', 'llm_extract'), ('website:budget_exceeded', 'llm_extract')))
-    check('zero cap: no paid call made', (rec.exa, rec.clients['model'].calls), ([], []))
+    check('zero cap: no Exa call made', rec.exa, [])
+    # reach leak 2026-10-09: the ~$0.003 extraction is never refused by the
+    # cap, so a big account whose pulls spent it still has its pages read
+    check('zero cap: extraction still runs on the pages already fetched',
+          (status['alpha-pm.com'], status['beta-homes.com']), ('passed', 'passed'))
+    check('zero cap: one extraction call each', [c[0] for c in rec.clients['model'].calls],
+          ['extract_people'] * 2)
+    check('zero cap: the extraction is still charged',
+          round(budget.by_kind.get('llm_extract', 0.0), 6), 0.002)
     check('zero cap: free fetches still happen', bool(rec.fetched), True)
     balanced('budget', ledger)
 
@@ -335,6 +341,90 @@ def test_homepage_reused_and_site_name_query() -> None:
           [('gamma-rentals.com', 'Gamma Living Co leadership team'),
            ('delta-realty.com', 'Delta Realty leadership team')])
     balanced('homes', ledger)
+
+
+# ------------------------------------------- reach leaks + bug 14 (2026-10-09)
+
+_LINK_HOME = ('<html><body><nav>'
+              '<a href="/about-us/meet-team">Meet the team</a> '
+              '<a href="https://www.alpha-pm.com/property-management?x=1#top">Services</a> '
+              '<a href="/team/">Team</a> '                           # a usual path
+              '<a href="https://other-pm.com/our-team">Elsewhere</a> '  # another host
+              '<a href="/files/team.pdf">Team PDF</a> '
+              '<a href="/agents">Agents</a> <a href="/staff-directory">Staff</a> '
+              '<a href="/about-us/meet-team">Meet us</a> <a href="/contact">Contact</a>'
+              '</nav><p>Homes for rent.</p></body></html>')
+
+
+def _link_fetch(rec: Recorder):
+    pages = {
+        'https://alpha-pm.com/': _LINK_HOME,
+        'https://alpha-pm.com/about-us/meet-team': '<h1>Meet the team</h1><h3>Ann Able</h3><p>CEO</p>',
+        'https://alpha-pm.com/agents': '<h3>Lee Lead</h3><p>Director of Leasing</p>',
+        'https://alpha-pm.com/staff-directory': '<p>Our staff are here to help.</p>',
+    }
+
+    def fetch(url: str) -> Page:
+        rec.fetched.append(url)
+        if url in pages:
+            return Page(status=200, url=url, text=pages[url], content_type='text/html')
+        return rec._fetch(url)
+    return fetch
+
+
+def test_home_links() -> None:
+    """Reach leak 2026-10-09: the homepage's own team links outside the
+    usual paths are read (at most 3, same host, a people word in the path,
+    "management" last), through the same keyword filter and extraction."""
+    rec = Recorder()
+    rec.fetch = _link_fetch(rec)
+    alpha = accounts()[0]
+    pages, info = gather_pages(alpha, fetch=rec.fetch, config=CONFIG)
+    usual = [f'https://alpha-pm.com{p}' for p in CONFIG['team_pages']['paths']]
+    check('home links fetched after the usual paths, strongest word first, 3 at most',
+          rec.fetched, ['https://alpha-pm.com/'] + usual + [
+              'https://alpha-pm.com/about-us/meet-team', 'https://alpha-pm.com/staff-directory',
+              'https://alpha-pm.com/agents'])
+    check('linked pages with people words kept, keyword filter still applies',
+          [p.url for p in pages],
+          ['https://alpha-pm.com/team', 'https://alpha-pm.com/about-us/meet-team',
+           'https://alpha-pm.com/agents'])
+    check('a 404 is an answer: not unreadable', (info['errors'], info['unreadable']), (0, False))
+
+    rec = Recorder(model=FixtureModel(extract={'alpha-pm.com': [
+        {'name': 'Ann Able', 'title': 'CEO'}, {'name': 'Lee Lead', 'title': 'Director of Leasing'}]}))
+    rec.fetch = _link_fetch(rec)
+    ledger, records, status = run(rec)
+    check('the linked pages reach extraction',
+          [(r.full_name, r.job_title) for r in records if r.account.domain == 'alpha-pm.com'],
+          [('Ann Able', 'CEO'), ('Lee Lead', 'Director of Leasing')])
+    check('no Exa where a linked page qualified', [b['includeDomains'] for b in rec.exa],
+          [['gamma-rentals.com'], ['delta-realty.com']])
+    balanced('home links', ledger)
+
+
+def test_unreadable_site() -> None:
+    """Bug 14: every fetch on a site got no answer (or was blocked), and Exa
+    found nothing: website:unreadable (a failure, searched again), never
+    website:no_team_page. Delta's 404s are answers and stay no_team_page."""
+    for label, code in (('no answer', 0), ('blocked', 403), ('server error', 503)):
+        rec = Recorder()
+        base = rec.fetch
+
+        def dead(url: str, code=code, base=base) -> Page:
+            if 'alpha-pm.com' in url:
+                rec.fetched.append(url)
+                return Page(status=code, url=url, text='', content_type='text/html')
+            return base(url)
+        rec.fetch = dead
+        ledger, records, status = run(rec)
+        reason, detail = stops(ledger, 'website')['site:alpha-pm.com']
+        check(f'{label}: unreadable, detail counts the failed fetches', (reason, int(detail) > 0),
+              ('website:unreadable', True))
+        check(f'{label}: Exa still asked first', rec.exa[0]['includeDomains'], ['alpha-pm.com'])
+        check(f'{label}: a 404-only site is still no_team_page', status['delta-realty.com'],
+              'website:no_team_page')
+        balanced(label, ledger)
 
 
 # ------------------------------------------------- printed emails (2026-10-08)
@@ -401,7 +491,7 @@ TESTS = (
     test_fixture_rows, test_alpha_pages, test_homepage_reused_and_site_name_query, test_model_unavailable_before_any_spend,
     test_model_error, test_no_people, test_exa_failed, test_budget_exceeded,
     test_flags_fetch_errors_and_truncated, test_site_email_rules,
-    test_read_team_pages_keeps_site_email,
+    test_read_team_pages_keeps_site_email, test_home_links, test_unreadable_site,
 )
 
 

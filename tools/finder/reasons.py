@@ -309,10 +309,15 @@ FIND_REASONS: dict[str, frozenset[str]] = {
         # no usual page had people words and the Exa fallback could not run
         # (no key, credits, error); detail says which.
         'website:exa_failed',
-        # the Exa search or the extraction call was refused by the budget gate.
+        # the Exa search was refused by the budget gate (the extraction call
+        # is never refused, reach leak 2026-10-09).
         'website:budget_exceeded',
         # neither a fetched page nor an Exa result had people words.
         'website:no_team_page',
+        # bug 14 (2026-10-09): not one page fetch got an answer (no answer,
+        # blocked, server error) and Exa had nothing: a source that could
+        # not run, so the account is not marked searched. detail = errors.
+        'website:unreadable',
         # the extraction call failed or its reply was not {"people": [...]}.
         'website:model_error',
         # the model read the pages and returned an empty list.

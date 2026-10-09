@@ -594,13 +594,17 @@ def test_find_batch() -> None:
         check('no page anywhere: repair_none after one Exa search',
               [flags.get((f'pull:{d}:E', 'linkedin:repair_none')) for d in no_page],
               ['repair: exa has no company page on the domain'] * 3)
-        check('irt: its pulls found someone, no repair',
-              [k for k in flags if k[0].startswith('pull:irtliving.com')], [])
+        # bug 21 (2026-10-09): irt's one LinkedIn row is at another company
+        # page (irt-living), so its pulls count as empty and it gets the one
+        # repair; its homepage names the page already tried and Exa none.
+        check('irt: its only row is at another company page, one repair finds nothing new',
+              [k for k in flags if k[0].startswith('pull:irtliving.com')],
+              [('pull:irtliving.com:E', 'linkedin:repair_none')])
 
         company = sorted(b['query'] for b in exa_asked if b.get('category') == 'company')
-        check('one Exa company search per repaired-on-empty account, none for oneshot or irt',
+        check('one Exa company search per repaired-on-empty account, none for oneshot',
               company, sorted(['artisanproperties.com', 'cclmanagement.com',
-                               'chicagoapartmentfinders.com', *no_page]))
+                               'chicagoapartmentfinders.com', 'irtliving.com', *no_page]))
         site_queries = {b['includeDomains'][0]: b['query'] for b in exa_asked
                         if b.get('includeDomains')}
         check('team-page Exa query: the site name when the name is being fixed, else Attio',
@@ -609,10 +613,10 @@ def test_find_batch() -> None:
               ('IRT Living leadership team', 'Archway Communities leadership team',
                'Artisan Properties leadership team',
                'Middleton Street Property Management LLC leadership team'))
-        check('repair spend: two reported + four estimates (the binned account never reaches '
+        check('repair spend: two reported + five estimates (the binned account never reaches '
               'repair), charged as exa_company',
               report['report']['budget']['by_kind'].get('exa_company'),
-              round(6 * CONFIG['unit_cost_usd']['exa_company'], 4))
+              round(7 * CONFIG['unit_cost_usd']['exa_company'], 4))
 
         calls: dict[str, int] = {}
         for _actor, payload in clients['apify'].calls:

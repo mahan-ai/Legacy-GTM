@@ -28,12 +28,7 @@ _NAME_ALLOWED = re.compile(r"[^A-Za-z\-' ]")
 _SLUG_STRIP = re.compile(r'[^a-z0-9]+')
 
 
-def bare_domain(value: str | None) -> str | None:
-    """Strip scheme, strip a leading `www.`, lowercase, strip any trailing
-    path/query/slash. `None` for blank input, for a `*.ueniweb.com`
-    site-builder subdomain (bake-off 2026-09-10: two "domains" in the 50-
-    account sample were exactly this and return nothing anywhere), and for
-    anything with no dot (not a domain at all)."""
+def _host(value: str | None) -> str | None:
     if not value:
         return None
     v = value.strip().lower()
@@ -46,9 +41,28 @@ def bare_domain(value: str | None) -> str | None:
     v = v.rstrip('.')
     if not v or '.' not in v:
         return None
-    if v.endswith('.ueniweb.com'):
+    return v
+
+
+def bare_domain(value: str | None) -> str | None:
+    """Strip scheme, strip a leading `www.`, lowercase, strip any trailing
+    path/query/slash. `None` for blank input, for a `*.ueniweb.com`
+    site-builder subdomain (bake-off 2026-09-10: two "domains" in the 50-
+    account sample were exactly this and return nothing anywhere), and for
+    anything with no dot (not a domain at all)."""
+    v = _host(value)
+    if v is None or site_builder_host(v):
         return None
     return v
+
+
+def site_builder_host(value: str | None) -> str | None:
+    """The host of a `*.ueniweb.com` site-builder subdomain (the one host
+    `bare_domain` refuses although Attio stores it as the domain), else
+    None. find names the Attio company by it so the account can still be
+    marked searched (bug 22, 2026-10-09)."""
+    v = _host(value)
+    return v if v and v.endswith('.ueniweb.com') else None
 
 
 def split_name(first: str | None, last: str | None) -> tuple[str, str]:

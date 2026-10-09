@@ -8,7 +8,8 @@ Three steps per account, ledger unit `site:<domain>` (stage website):
 1. Take the homepage the identity station already fetched (`fetch_home`,
    one fetch per account per run) and fetch the usual paths
    (`team_pages.paths`) on the host the homepage ends up on (a firm that
-   moved domains redirects; the old host's /team usually 404s). Free. Keep
+   moved domains redirects; the old host's /team usually 404s), plus up to
+   3 team links the homepage itself carries (`home_links`). Free. Keep
    pages whose text holds people words (`team_pages.keywords`).
 2. Only when no page qualifies: one Exa search restricted to the firm's
    domain (about $0.01, budgeted), for the firm's own site name when the
@@ -29,8 +30,9 @@ import hashlib
 import re
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
+from html import unescape
 from html.parser import HTMLParser
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urldefrag, urljoin, urlparse
 
 from .budget import Budget
 from .http import Page, PageFetcher, Transport
@@ -195,17 +197,54 @@ def fetch_home(account: Account, *, fetch: PageFetcher) -> tuple[Page, int]:
     return home, errors
 
 
+# Reach leak 2026-10-09: 15 of 90 readable sites linked their team page from
+# the homepage at a path outside `team_pages.paths` (/about-us/meet-team,
+# /management-team, /agents, /About-us/Management). Words in path order of
+# trust: a link naming only "management" is often a services page, so it
+# gets a slot only when fewer than HOME_LINKS links name a stronger word.
+LINK_WORDS = ('team', 'staff', 'leadership', 'agents', 'people', 'meet', 'professionals',
+              'management')
+HOME_LINKS = 3
+_HREF = re.compile(r'''<a\b[^>]*?\bhref\s*=\s*["']?([^"'\s>]+)''', re.IGNORECASE)
+_FILE = re.compile(r'\.(pdf|jpe?g|png|gif|webp|svg|mp4|docx?)$', re.IGNORECASE)
+
+
+def home_links(home: Page, final_host: str, paths: list[str]) -> list[str]:
+    """Up to HOME_LINKS links on the homepage to a page on its own host
+    whose path names people (LINK_WORDS), never one of the usual `paths`."""
+    if home.status != 200 or not home.text:
+        return []
+    skip = {p.rstrip('/').lower() for p in paths} | {''}
+    ranked: list[tuple[int, str]] = []
+    for href in _HREF.findall(home.text):
+        url = urldefrag(urljoin(home.url, unescape(href)))[0]
+        parts = urlparse(url)
+        path = parts.path.rstrip('/').lower()
+        if parts.scheme not in ('http', 'https') or path in skip or _FILE.search(path) \
+                or bare_domain(parts.hostname or '') != final_host \
+                or any(seen == url for _, seen in ranked):
+            continue
+        rank = next((i for i, word in enumerate(LINK_WORDS) if word in path), None)
+        if rank is not None:
+            ranked.append((rank, url))
+    return [url for _, url in sorted(ranked, key=lambda pair: pair[0])[:HOME_LINKS]]
+
+
 def gather_pages(account: Account, *, fetch: PageFetcher, config: dict,
                  home: tuple[Page, int] | None = None) -> tuple[list[Page], dict]:
     """Free fetches only. `home` is `fetch_home`'s answer when the identity
-    station already has it (never fetched twice). Returns the people pages
-    (text already converted) and {final_host, redirected, errors}."""
+    station already has it (never fetched twice). Fetches the usual paths
+    plus the homepage's own team links (`home_links`). Returns the people
+    pages (text already converted) and {final_host, redirected, errors,
+    unreadable}; unreadable = not one fetch got an answer (bug 14)."""
     tp = config['team_pages']
     home, errors = home if home is not None else fetch_home(account, fetch=fetch)
     final_host = bare_domain(urlparse(home.url).hostname or '') or account.domain
     scheme = 'http' if home.status and home.url.startswith('http://') else 'https'
-    candidates = [home] + [fetch(f'{scheme}://{final_host}{path}') for path in tp['paths']]
+    candidates = [home] + [fetch(f'{scheme}://{final_host}{path}') for path in tp['paths']] \
+        + [fetch(url) for url in home_links(home, final_host, tp['paths'])]
     errors += sum(1 for page in candidates[1:] if _is_error(page.status))
+    unreadable = all(_is_error(page.status) for page in candidates)
 
     pages: list[Page] = []
     seen_urls: set[str] = set()
@@ -220,7 +259,8 @@ def gather_pages(account: Account, *, fetch: PageFetcher, config: dict,
         seen_urls.add(page.url)
         seen_text.add(digest)
         pages.append(Page(status=200, url=page.url, text=text, content_type=page.content_type))
-    info = {'final_host': final_host, 'redirected': final_host != account.domain, 'errors': errors}
+    info = {'final_host': final_host, 'redirected': final_host != account.domain, 'errors': errors,
+            'unreadable': unreadable}
     return pages, info
 
 
@@ -495,19 +535,20 @@ def read_team_pages(accounts: list[Account], website_stage, extract_stage, *,
             budget.charge('exa_search', usd=usd if usd is not None else budget.estimate('exa_search'))
             website_stage.flag(row, 'website:exa_used')
             if not pages:
-                stop(account, 'website:no_team_page')
+                # bug 14: a site that answered nothing was never looked at
+                stop(account, 'website:unreadable' if info['unreadable'] else 'website:no_team_page',
+                     str(info['errors']) if info['unreadable'] else '')
                 continue
         ready.append((account, pages))
 
-    # Phase C: gate in the main thread, extract concurrently, settle in order.
+    # Phase C: extract concurrently, settle in order. The extraction call is
+    # never refused by the cap (reach leak 2026-10-09): it costs about $0.003
+    # an account, and at a $0.20 cap the LinkedIn pulls of a big account
+    # used it all, so the pages were never read and the account came back
+    # on every retry. It is still charged.
     jobs: list[tuple[Account, list[Page], str, bool]] = []
-    reserved = 0.0
     est = budget.estimate('llm_extract')
     for account, pages in ready:
-        if budget.spent_usd + reserved + est > budget.cap_usd:
-            stop(account, 'website:budget_exceeded', 'llm_extract')
-            continue
-        reserved += est
         message, truncated = build_extract_message(account, pages, tp['max_chars'])
         jobs.append((account, pages, message, truncated))
 
