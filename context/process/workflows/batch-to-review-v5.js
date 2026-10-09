@@ -114,7 +114,7 @@ if (ct.uncovered_accounts > 0) {
     if (ing2 && ing2.facts_path) facts = facts.concat([ing2.facts_path])
     const ct2 = await agent(contactPrompt(facts, true, contactSpend), { label: 'final-replan', phase: 'Contact', schema: S_CONTACT, model: 'sonnet', effort: 'low' })
     if (ct2) {
-      contactSpend += ct2.contact_spend_usd || 0; emailsFound += ct2.emails_found || 0; budgetExceeded += ct2.budget_exceeded || 0
+      contactSpend = Math.round((contactSpend + (ct2.contact_spend_usd || 0)) * 10000) / 10000; emailsFound += ct2.emails_found || 0; budgetExceeded += ct2.budget_exceeded || 0
       ct = { ...ct2, rounds: (ct.rounds || 0) + (ct2.rounds || 0), contact_spend_usd: contactSpend, emails_found: emailsFound, emails_failed: (ct.emails_failed || 0) + (ct2.emails_failed || 0), budget_exceeded: budgetExceeded }
     }
   } else log('listings2: no prompts or unreadable prep result; those picks stay as planned')
