@@ -393,8 +393,9 @@ load-bearing facts for anyone editing this module:
   re-raised afterwards. A campaign this method paused must never be left
   paused silently just because the edit failed.
 - **`unsubscribe_lead` is IRREVERSIBLE** on Smartlead and is never called
-  from any path except the one the design names for it. `--smoke` never
-  calls it; nothing in WP11 calls it.
+  from any path except the one the design names for it and fast reply's
+  systematic opt-out (2026-10-09, "Unsubscribe is systematic" below).
+  `--smoke` never calls it; nothing in WP11 calls it.
 - **`add_lead` promotes `website`, `location`, `linkedin_profile` and
   `phone_number` OUT of `custom_fields` into Smartlead's own first-class
   lead fields.** Consequence WP12 must honour: copy referencing
@@ -2945,8 +2946,9 @@ referral / left-company / out-of-office / bounce, not a "talk to my
 colleague <address>") gets one model call with the context pack and
 `OBJECTION_INSTRUCTIONS` / `OBJECTION_SCHEMA` (kind, reason, timing,
 reply_text). Kinds:
-- `hard_no` (remove me, stop, hostile): quiet, never answered; sheet Type
-  "hard no", Notes "consider DNC" (no DNC is automated); category 3.
+- `hard_no` (hostile, rude, a flat no): quiet, never answered; sheet Type
+  "hard no", Notes "consider DNC"; category 3. An explicit stop request is
+  an opt-out instead (below): DNC is automated for that only.
 - `soft_no` / `objection`: a compact thread in #alerts, no siren: a 2-line
   parent ("🟡 Soft no · Name (Company) · campaign" or "🟡 Objection:
   <reason> · …" + "Draft in thread ↓"), their reply, and a DRAFT with Send
@@ -2980,6 +2982,12 @@ reply_text). Kinds:
   4086413, "No thanks, not interested right now.") reads soft_no, timing,
   draft "John, totally get it… When would be a better time for me to check
   back? Either way, I won't keep emailing.", guards clean, $0.03.
+
+**Unsubscribe is systematic (Luka 2026-10-09; replaces "never automate DNC" for explicit opt-outs only).**
+Before any other path, a human reply's words (`their_words`) go through `opt_out_words` (stop on its own line, unsubscribe, remove me, take me off, do not / don't contact or email, no more emails, opt out; never "stop by"); a hit asks the objection model too (`opt_out` in `OBJECTION_SCHEMA`; the objection path's own call can raise it alone).
+- Both agree: `SmartleadProvider.unsubscribe_lead` (global, IRREVERSIBLE, over the agent's transport), Attio `do_not_contact = true` (person by email, merged by record id), every `campaign_queue` entry deleted (`GET /objects/people/records/{id}/entries`), the thread state gets `opted_out` (follow-up dropped, open drafts deleted, Send refused, ⚪), one top-level line "⛔ Unsubscribed · Name (Company) · said: …", sheet Type "unsubscribed" / How "no reply (opt-out)", category 3. Never an email; a later reply is posted, never answered. Dev skips Attio.
+- Only one agrees: a compact "Unsubscribe? · Name (Company) · …" card (🟠) with Unsubscribe (`fastreply_unsub`) / Not an opt-out (`fastreply_unsub_no`), value = the address; pending on the thread state as `unsub_confirm` (no thread: a stub state, kind `unsubscribe`, whose parent is the card). Unsubscribe = the above by the clicker; Not an opt-out = the reply re-run through the normal flow as a draft (`opt_out_cleared`), its original sheet row updated (H-J).
+- `is_opted_out(state)` is the check every send/chase path must honour. events: `LEAD_UNSUBSCRIBED` sets do_not_contact unless already set.
 
 **Follow-up dates (2026-10-08).** A reply that promises "I'll reach back out
 around X" (an auto-sent `later`, or a draft with a follow-up date sent by
