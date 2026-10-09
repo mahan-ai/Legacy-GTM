@@ -45,7 +45,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .attio import Attio
-from .normalize import company_match_key, linkedin_match_key, linkedin_variants
+from .normalize import _MEMBER_ID, company_match_key, linkedin_match_key, linkedin_variants
 
 PEOPLE = "people"
 COMPANIES = "companies"
@@ -211,6 +211,7 @@ class Resolver:
         name: str | None = None,
         company_domain: str | None = None,
         name_match: bool = False,
+        title: str | None = None,
     ) -> Resolution:
         # Canonical spelling first. Every LinkedIn URL sampled from Attio uses
         # it, so this is one call on the overwhelming majority of rows.
@@ -258,7 +259,7 @@ class Resolver:
         # first one's is a second real person: it goes to review, or pass 2
         # would write both people onto one record.
         if name_match and not email and name and company_domain:
-            at_company, _fallback = self._name_domain_candidates(name, company_domain)
+            at_company, fallback = self._name_domain_candidates(name, company_domain)
             if len(at_company) == 1 and self._linkedin_compatible(at_company[0], linkedin):
                 rid = Attio.record_id(at_company[0])
                 earlier = self._name_claims.get(rid)
@@ -281,6 +282,14 @@ class Resolver:
                     matched_by="name_domain",
                     reason=f"{len(at_company)} people named {name} at {company_domain}",
                 )
+            # Nobody of the name at this company; the one person of the name
+            # is elsewhere in the CRM. A different (or blank) job title says a
+            # stranger who shares the name: create the row's person. The same
+            # title keeps the review below (often the same person filed under
+            # a duplicate company record). Bug sweep 2026-10-09 #5.
+            if not at_company and fallback and not self._same_title(fallback, title):
+                self._tick("person_new")
+                return Resolution()
 
         # Fuzzy tier. A name plus a company domain is suggestive, not conclusive
         # — two people at one company can share a name. Surfaced for review,
@@ -428,11 +437,25 @@ class Resolver:
     @classmethod
     def _linkedin_compatible(cls, record: dict, linkedin: str | None) -> bool:
         """A name match is safe unless both sides carry a LinkedIn URL and they
-        name different profiles."""
+        name different profiles. A member id (`/in/ACwAA...`) against a public
+        slug can't be told apart from the strings: compatible."""
         stored = Attio.value(record, "linkedin")
         if not linkedin or not stored:
             return True
+        if cls._is_member_id(stored) != cls._is_member_id(linkedin):
+            return True
         return cls._same_profile(stored, linkedin)
+
+    @staticmethod
+    def _is_member_id(url: str) -> bool:
+        return bool(_MEMBER_ID.match(url.lower().partition("/in/")[2]))
+
+    @staticmethod
+    def _same_title(record: dict, title: str | None) -> bool:
+        """Same job title, ignoring case and spacing. Blank never matches."""
+        stored = " ".join(str(Attio.value(record, "job_title") or "").lower().split())
+        wanted = " ".join(str(title or "").lower().split())
+        return bool(wanted) and stored == wanted
 
     @staticmethod
     def _name_key(name: str | None) -> str | None:
@@ -456,6 +479,7 @@ def resolve_row(resolver: Resolver, row) -> tuple[Resolution, Resolution]:
         name=row.name,
         company_domain=row.company_domain,
         name_match=getattr(row, "name_match", False),
+        title=row.job_title,
     )
     row.person_record = person.record
     if person.needs_review:

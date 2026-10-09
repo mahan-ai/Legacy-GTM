@@ -298,9 +298,10 @@ def cmd_run(args) -> int:
     failed_domains: set[str] = set()
     for row in batch:
         # Screened before writing, so a suppressed person is still written and
-        # enriched — they just aren't queued. `row` is deliberately not passed
-        # here — same call as always, not the dry-run fallback run_pipeline uses.
-        verdict = screener.screen(row.person_record, row.company_record)
+        # enriched — they just aren't queued. `row` is passed exactly as
+        # run_pipeline passes it, so the slice check and the row's own target
+        # level count here too (bug sweep 2026-10-09 #33).
+        verdict = screener.screen(row.person_record, row.company_record, row)
         company, person = writer.write_row(row)                       # Station 5
         write_error = writer.last_error
         if write_error and row.company_domain:

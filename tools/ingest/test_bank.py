@@ -117,7 +117,8 @@ def _crm() -> tuple[list[dict], list[dict]]:
         # r4: two Ed Hale at bravo
         _person("p-ed-1", "Ed", "Hale", company=CO_BRAVO, linkedin=LI + "wpb-ed-hale-1"),
         _person("p-ed-2", "Ed", "Hale", company=CO_BRAVO, linkedin=LI + "wpb-ed-hale-2"),
-        # r5: the one Flo Grant in Attio, at another company
+        # r5: the one Flo Grant in Attio, at another company, no stored title
+        # (the row says Owner): a namesake, so the row's person is created
         _person("p-flo", "Flo", "Grant", company=CO_OTHER, linkedin=LI + "wpb-flo-grant"),
         # r11: already banked; a stored bench False becomes True
         _person("p-ivy", "Ivy", "Moe", company=CO_ALPHA, linkedin=LI + "wpb-ivy-moe",
@@ -448,10 +449,20 @@ def test_resolver_name_tier() -> None:
           (two.needs_review, two.reason),
           (True, "2 people named Ed Hale at bravo-pm.example.com"))
     res.company("charlie-pm.example.com")
+    # Bug sweep 2026-10-09 #5: the one Flo Grant is at another company with
+    # no stored title, the row says Owner. A namesake: the row's person is
+    # created instead of parked in a review nobody works.
     fallback = res.person(name="Flo Grant", company_domain="charlie-pm.example.com",
+                          name_match=True, title="Owner")
+    check("r5: only at another company, title differs: a namesake, created",
+          (fallback.matched, fallback.needs_review, fallback.record), (False, False, None))
+    untitled = res.person(name="Flo Grant", company_domain="charlie-pm.example.com",
                           name_match=True)
-    check("r5: only at another company: review, exactly as today",
-          (fallback.needs_review, Attio.record_id(fallback.record)), (True, "p-flo"))
+    check("a blank row title counts as different: created",
+          (untitled.needs_review, untitled.record), (False, None))
+    legacy_flo = res.person(name="Flo Grant", company_domain="charlie-pm.example.com")
+    check("without name_match the namesake still goes to review (unchanged)",
+          (legacy_flo.needs_review, Attio.record_id(legacy_flo.record)), (True, "p-flo"))
     check("_person_by_name_domain unchanged: first at-company candidate",
           Attio.record_id(res._person_by_name_domain("Ed Hale", "bravo-pm.example.com")),
           "p-ed-1")
@@ -481,6 +492,41 @@ def test_resolver_name_tier() -> None:
           (second.needs_review, second.reason),
           (True, f"p-di already name-matched in this batch to {LI}di-one"))
     check("a claimant with no LinkedIn still matches", bare.matched_by, "name_company")
+
+    # The same title elsewhere keeps the review: often the same person filed
+    # under a duplicate company record. Compared ignoring case and spacing.
+    people, companies = _crm()
+    for p in people:
+        if Attio.record_id(p) == "p-flo":
+            p["values"]["job_title"] = [{"value": "Owner"}]
+    res = Resolver(FakeAttio(people, companies))
+    res.company("charlie-pm.example.com")
+    same = res.person(name="Flo Grant", company_domain="charlie-pm.example.com",
+                      name_match=True, title="  owner ")
+    check("same title at another company: review, exactly as before",
+          (same.needs_review, same.record and Attio.record_id(same.record)), (True, "p-flo"))
+    other = res.person(name="Flo Grant", company_domain="charlie-pm.example.com",
+                       name_match=True, title="Leasing Agent")
+    check("another title at another company: created",
+          (other.needs_review, other.record), (False, None))
+
+    # A member-id URL (the finder's Short mode) against a stored public slug
+    # can't be told apart: compatible, so the one Ann Lee at alpha matches.
+    people, companies = _crm()
+    res = Resolver(FakeAttio(people, companies))
+    res.company("alpha-pm.example.com")
+    member = res.person(name="Ann Lee", company_domain="alpha-pm.example.com",
+                        linkedin=LI + "ACwAAAjK4lMBann", name_match=True)
+    check("member id vs stored public slug: a name match",
+          (member.matched_by, member.needs_review, Attio.record_id(member.record)),
+          ("name_company", False, "p-ann"))
+    stored_member = _person("p-m", "Mo", "Lin", linkedin=LI + "ACwAAAjK4lMBmo")
+    check("two different member ids still never match",
+          Resolver._linkedin_compatible(stored_member, LI + "ACoAAB9zzOther"), False)
+    check("a public slug against a stored member id, and the same id lowercased: compatible",
+          (Resolver._linkedin_compatible(stored_member, LI + "mo-lin"),
+           Resolver._linkedin_compatible(stored_member, "https://linkedin.com/in/acwaaajk4lmbmo")),
+          (True, True))
 
 
 def test_bench_decision_bank() -> None:
@@ -520,7 +566,7 @@ EXPECTED_ROWS = {
     "row:2": "queue:bench_no_verified_email",     # Cy Park: created, no email
     "row:3": "PASS",                              # Di Moss: name_company, Catch-all
     "row:4": "write:conflicting_identity",        # Ed Hale: two at bravo
-    "row:5": "write:conflicting_identity",        # Flo Grant: only at another company
+    "row:5": "queue:bench_no_verified_email",     # Flo Grant: namesake elsewhere, created
     "row:6": "clean:no_identifiers",              # Gus Ray: no domain
     "row:7": "clean:missing_name",                # nameless
     "row:8": "clean:in_batch_duplicate",          # Cy Park again
@@ -565,18 +611,17 @@ def test_pipeline_dry() -> None:
           {"row:8": "row 2", "row:9": "row 2"})
     flags = {s["name"]: {(x["id"], x["reason"]) for x in s.get("flags", [])}
              for s in result["ledger"]}
-    check("match: the two review rows flagged needs_review",
-          sorted(i for i, r in flags["match"] if r == "match:needs_review"), ["row:4", "row:5"])
+    check("match: the one review row flagged needs_review",
+          sorted(i for i, r in flags["match"] if r == "match:needs_review"), ["row:4"])
     check("screen: r12 flagged do_not_contact",
           ("row:12", "screen:do_not_contact") in flags["screen"], True)
-    check("write stops: only the two review rows",
-          stops["write"], {"row:4": "write:conflicting_identity",
-                           "row:5": "write:conflicting_identity"})
+    check("write stops: only the review row",
+          stops["write"], {"row:4": "write:conflicting_identity"})
     check("queue stops", stops["queue"], {
         "row:1": "queue:bench_no_verified_email",
         "row:2": "queue:bench_no_verified_email",
         "row:4": "queue:no_person_record",          # review, never written
-        "row:5": "queue:no_person_record",
+        "row:5": "queue:bench_no_verified_email",   # created, no email
         "row:10": "queue:bench_no_verified_email",
         "row:11": "queue:bench_no_verified_email",
         "row:12": "screen:do_not_contact",
@@ -701,8 +746,10 @@ def test_pipeline_apply_writes() -> None:
     created_people = [v for obj, v in fake.creates if obj == "people"]
     by_name = {v["name"][0]["full_name"]: v for v in created_people}
     check("created: the new bank rows only, review rows never",
-          sorted(by_name), ["Bo Diaz", "Cy Park", "Hal Ito"])
-    check("created exactly once each", len(created_people), 3)
+          sorted(by_name), ["Bo Diaz", "Cy Park", "Flo Grant", "Hal Ito"])
+    check("created exactly once each", len(created_people), 4)
+    check("r5: Flo Grant created at charlie, not merged onto the namesake",
+          by_name["Flo Grant"]["company"][0]["target_record_id"], CO_CHARLIE)
     cy = by_name["Cy Park"]
     check("r2 create carries r9's LinkedIn and merged found_via",
           (cy.get("linkedin"), cy.get("found_via")), (LI + "wpb-cy-park", "linkedin, website"))
@@ -962,7 +1009,19 @@ def test_cli() -> None:
                  for s in on_disk["stages"]}
     check("cli: no sendable-less row reaches the queue",
           sorted(i for i, r in cli_stops["queue"].items() if r == "queue:bench_no_verified_email"),
-          ["row:1", "row:10", "row:11", "row:2"])
+          ["row:1", "row:10", "row:11", "row:2", "row:5"])
+    # Bug sweep 2026-10-09 #33: the CLI passes the row to the screen exactly
+    # like run_pipeline, so a row that carries its target level is never
+    # flagged level-unknown and the screen flags match the pipeline's.
+    cli_flags = sorted((x["id"], x["reason"]) for s in on_disk["stages"] if s["name"] == "screen"
+                       for x in s.get("flags", []))
+    check("cli: no gate:target_level_unknown (every fixture row carries a level)",
+          [i for i, r in cli_flags if r == "gate:target_level_unknown"], [])
+    with tempfile.TemporaryDirectory() as tmp:
+        piped = _run(FakeAttio(people, companies, dry_run=True), tmp)
+    check("cli: screen flags are the pipeline's",
+          cli_flags, sorted((x["id"], x["reason"]) for s in piped["ledger"]
+                            if s["name"] == "screen" for x in s.get("flags", [])))
 
     fake = FakeAttio(people, companies)
     with tempfile.TemporaryDirectory() as tmp, _swap(report, RUNS_DIR=tmp), \
