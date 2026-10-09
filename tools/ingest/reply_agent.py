@@ -249,7 +249,7 @@ reply_text: for soft_no and objection only ("" for hard_no and other). 2 to 4 sh
 - Follow the lane playbook's Objections section exactly: line one accepts the no with thanks, then the ask its list gives for their kind of no (one small ask; a timing no gets its own questions), then an easy out. At most 60 words. Never argue.
 - Never a meeting ask, a calendar link or a time. Never repeat our first email's hook (their listing) or proof. No link; offering to send the video is an ask, not a link.
 - Other lanes: no ask beyond one curious question.
-- Always end with an easy out, e.g. "Either way, I'll leave it here." or "No worries if not."
+- Always end with an easy out, "Either way, I'll stop emailing." (it must read as our last email)
 - Never an em dash, never a clock time, never a number or fact the pack does not give.
 why: one short line on the kind you picked.
 
@@ -261,6 +261,7 @@ FOLLOWUP_INSTRUCTIONS_EXTRA = (
     "Set offer_times true when the next step is a call.")
 _OFF_RAMP = re.compile(r"(?i)won.?t (keep )?(email|bother|follow|reach)|no more emails|last (email|note)"
                        r"|leave (you|it) (be|there|here|alone)|no worries (if not|either way)|not (going to|gonna) keep"
+                       r"|stop (emailing|reaching out|writing)"
                        r"|close (this|it) out")
 
 

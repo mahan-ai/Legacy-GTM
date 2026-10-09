@@ -63,8 +63,8 @@ By what they said:
   curious question about their results. E.g. "I'd be a lousy salesman if I
   didn't ask though: what does the next six months look like on your end?
   Would Q1 be a better time to look at this? And honestly, are you happy
-  with how many of your inquiries turn into booked tours?" Then "No worries
-  either way." No offer, no trial, no video here. These questions replace
+  with how many of your inquiries turn into booked tours?" Then "Either
+  way, I'll stop emailing." No offer, no trial, no video here. These questions replace
   the one-ask rule for a timing no.
 - No reason ("not interested", "no thanks"): (a).
 - We're good, we don't miss calls, our team answers everything: one
@@ -72,16 +72,16 @@ By what they said:
   someone pick up or does it go to voicemail?" Easy out.
 - Already have an answering service, a call center, or AppFolio's AI: agree,
   then one question: "Does it book tours straight onto your calendar after
-  hours? If so, I'll close this out." That line is the easy out; don't add
-  a second one. Never compare, never knock it.
+  hours?" Then the last-email line. Never compare, never knock it.
 - Send me info: yes, (c), plus one question: nights and weekends, or
   daytime overflow?
 - Too small: (b). Budget or price: free for 30 days, no contract; what
   happens after day 30 is for Luka (no price, ever). Easy out.
 - Anything else: thank them for the reason, (a) or (d). Easy out.
 
-Easy outs: "Either way, I'll leave it here." / "No worries if not." /
-"...or would you rather I leave it alone?"
+Easy outs (Luka, 2026-10-09: they should feel this is the last email from
+him): "Either way, I'll stop emailing." / "Either way, this is my last
+email." Always end on one of these.
 
 Never: "you're losing leases", missed-call stats, "most firms", ROI,
 urgency, "just checking in", "why?", "what would it take?".
