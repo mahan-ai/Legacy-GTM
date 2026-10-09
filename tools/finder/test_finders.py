@@ -1299,7 +1299,99 @@ def test_waterfall_no_config_order_falls_back_to_vendor_list() -> None:
     check('waterfall (no config order) balances', balanced(stage), True)
 
 
+def test_server_error_is_retried_once() -> None:
+    """Bug sweep 2026-10-09 #15: two Prospeo INTERNAL_ERROR batches left 100
+    people untried. A 5xx or INTERNAL_ERROR is asked once more; any other
+    error (a 401) is not, and a second failure stays an error."""
+    people = [make_person('u1'), make_person('u2')]
+    transport = FixtureTransport({PR_URL: ['prospeo_internal_error', 'prospeo_bulk']})
+    results = Prospeo('key', transport=transport).find(people, lambda f: None)
+    check('INTERNAL_ERROR: the batch is sent twice', len(transport.calls), 2)
+    check('INTERNAL_ERROR then an answer: the answer is read',
+          [r.verdict for r in results], ['found', 'found'])
+
+    transport = FixtureTransport({FM_URL: ['findymail_server_error', 'findymail_found']})
+    results = Findymail('key', transport=transport).find([make_person('u1')], lambda f: None)
+    check('500 then found: asked twice, found', (len(transport.calls), results[0].verdict),
+          (2, 'found'))
+
+    transport = FixtureTransport({FM_URL: ['findymail_server_error']})
+    results = Findymail('key', transport=transport).find([make_person('u1')], lambda f: None)
+    check('500 twice: asked twice, still an error', (len(transport.calls), results[0].verdict),
+          (2, 'error'))
+
+    transport = FixtureTransport({FM_URL: ['findymail_unauthenticated', 'findymail_found']})
+    results = Findymail('key', transport=transport).find([make_person('u1')], lambda f: None)
+    check('401: not retried', (len(transport.calls), results[0].verdict), (1, 'error'))
+
+
+def test_not_personal() -> None:
+    """Bug sweep 2026-10-09 #17: a shared inbox, or an address with no trace
+    of the name, is not the person's own."""
+    from .finders import not_personal
+    cases = [
+        ('Marci', 'Patton', 'whisperhollow@bannerapartments.com', 'no trace'),
+        ('Bob', 'Schmitz', 'info@bobschmitzproperties.com', 'shared inbox'),
+        ('Leah', 'Smith', 'leasing@x.com', 'shared inbox'),
+        ('Jane', 'Doe', 'Front.Desk1@x.com', 'shared inbox'),
+        ('Jane', 'Doe', 'jane.doe@x.com', None),
+        ('Jane', 'Doe', 'jdoe@x.com', None),
+        ('Jane', 'Doe', 'jd@x.com', None),
+        ('Lou', 'Nash', 'lou@x.com', None),
+        ('Christopher', 'Lee', 'chris@x.com', None),
+        ('Bo', 'Li', 'bli@x.com', None),
+        ('Nancy', 'Ortiz', 'nancy@specialized247.com', None),
+        ('Robert', 'Smith', 'bob@x.com', 'no trace'),
+    ]
+    for first, last, email, want in cases:
+        got = not_personal(first, last, email)
+        check(f'not_personal({first} {last}, {email})',
+              None if got is None else ('shared inbox' if got.startswith('shared inbox')
+                                        else 'no trace' if got.startswith('no trace') else got),
+              want)
+
+
+def test_waterfall_screen_rejects_and_continues() -> None:
+    """A screened-out find is that vendor's miss: flagged, still charged
+    (the vendor billed it), and the next vendor is asked."""
+    from .finders import not_personal
+    fm = FixtureTransport({FM_URL: ['findymail_found']})          # jane.doe@
+    am = FixtureTransport({AM_URL: ['anymailfinder_found']})      # mark.evans@
+    p = make_person('u1', 'Mark', 'Evans')
+    stage = new_stage()
+    budget = no_cap_budget()
+    calls: list[dict] = []
+    found, not_found = run_waterfall(
+        [p], stage, vendors=[Findymail('key', transport=fm), Anymailfinder('key', transport=am)],
+        on_found=lambda f: None, budget=budget,
+        config={'finder_order': ['findymail', 'anymailfinder']}, calls=calls,
+        screen=lambda person, email: not_personal(person.first_name, person.last_name, email))
+    check('screen: the next vendor was asked', len(am.calls), 1)
+    check('screen: found there', (found, p.email, p.email_source),
+          ([p], 'mark.evans@example.com', 'anymailfinder'))
+    check('screen: the rejected find is flagged',
+          [(f['reason'], f['detail'].split(':')[0]) for f in stage.to_dict()['flags']],
+          [('finder:rejected_find', 'findymail jane.doe@example.com')])
+    check('screen: both finds charged (the vendor billed the rejected one)',
+          set(budget.by_kind), {'findymail_find', 'anymailfinder_find'})
+    check('screen: balances', balanced(stage), True)
+
+    # only rejected finds: a vendor did answer, so it is a miss (not_found)
+    stage = new_stage()
+    p = make_person('u2', 'Marci', 'Patton')
+    found, not_found = run_waterfall(
+        [p], stage, vendors=[Findymail('key', transport=FixtureTransport({FM_URL: ['findymail_found']}))],
+        on_found=lambda f: None, budget=no_cap_budget(), config={'finder_order': ['findymail']},
+        screen=lambda person, email: not_personal(person.first_name, person.last_name, email))
+    check('screen only: not_found', ([s['reason'] for s in stage.to_dict()['stopped']], not_found),
+          (['finder:not_found'], [p]))
+    check('screen only: no email kept', p.email, None)
+
+
 TESTS = [
+    test_server_error_is_retried_once,
+    test_not_personal,
+    test_waterfall_screen_rejects_and_continues,
     test_prospeo_no_match_400_is_a_miss,
     test_credit_statuses,
     test_bare_403_is_an_error_not_a_credit_refusal,

@@ -156,6 +156,14 @@ REASONS: dict[str, frozenset[str]] = {
         # folded into a Verified stamp just because the probe map came back
         # empty for this domain; see `convention.probe_catch_all`.
         'verify:catch_all_probe_failed',
+        # vulnv said 'invalid' on an address a VENDOR found, at a domain
+        # whose control said accept-all ('Yes') or could not settle
+        # ('Unknown'): there vulnv's 'invalid' is a guess (it called 28 of
+        # 28 garbage addresses at accept-all domains invalid, 2026-10-08),
+        # so it never overrules the vendor. Graded 'Unknown', never
+        # 'Invalid', and the contact step writes no lockout for it
+        # (bug sweep 2026-10-09 #10).
+        'verify:invalid_on_catch_all',
     }),
 }
 
@@ -212,6 +220,14 @@ FLAGS: dict[str, frozenset[str]] = {
         # to the next configured rung — see `finder:vendor_error` in
         # REASONS for the terminal case (no rung ever answered it).
         'finder:vendor_error',
+        # a vendor's find was screened out before verify (only when the
+        # caller passes `screen` to `run_waterfall`; the contact step does):
+        # a shared inbox (info@, leasing@...), an address with no trace of
+        # the person's name, or the address vulnv just rejected for this
+        # person. It counts as that vendor's miss and the row continues to
+        # the next rung. detail = `<vendor> <address>: <why>`.
+        # (bug sweep 2026-10-09 #10, #17)
+        'finder:rejected_find',
     }),
     'verify': frozenset({
         # this person's domain never got a definite catch-all answer: the

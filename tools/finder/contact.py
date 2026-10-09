@@ -37,7 +37,13 @@ and `verify.py` run in `run.py`'s order on a `PickPerson`, whose ledger id
 is the Attio person record id, so one id names the row across every stage
 of this run (and joins Prospeo's identifier back). The stages:
 
-    pick -> recheck -> convention -> finders -> verify -> outcome -> write -> queue
+    pick -> recheck -> convention -> finders -> verify -> refind -> reverify
+         -> outcome -> write -> queue
+
+`refind` / `reverify` (2026-10-09): a fresh find vulnv rejected gets one
+more pass through the vendors after the one that found it (all of them for
+a pattern guess), and the new address is verified again under the same
+budget. `Invalid` is written only when that also fails.
 
 Every pick ends in exactly one outcome (`OUTCOMES`); the report lists the
 failed ones under `replace` so the planner can pick the next-best person at
@@ -69,15 +75,15 @@ from .budget import Budget
 from .config import load as load_config
 from .handoff import FindSink
 from .http import Response, urllib_transport
-from .models import Account, ApifyRun, Person, bare_domain, split_name
+from .models import Account, ApifyRun, Find, Person, bare_domain, split_name
 from .reasons import FLAGS as FINDER_FLAGS, REASONS as FINDER_REASONS
 
 # ------------------------------------------------------------- vocabulary
 
 OUTCOMES = ('found_verified', 'found_catch_all', 'not_found', 'invalid',
             'catch_all_cap', 'api_error')
-CONTACT_STAGES = ('pick', 'recheck', 'convention', 'finders', 'verify', 'outcome', 'write',
-                  'queue')
+CONTACT_STAGES = ('pick', 'recheck', 'convention', 'finders', 'verify', 'refind', 'reverify',
+                  'outcome', 'write', 'queue')
 
 # Same window as the planner's C6 skip: a lookup that failed inside it is
 # not paid for again.
@@ -95,7 +101,13 @@ REASONS: dict[str, frozenset[str]] = {
         'contact:no_person',         # the record id is not a person in Attio
         'contact:no_domain',         # no company, or the company has no usable domain
         'contact:no_name',           # first or last name blank: nothing to look up
-        'contact:checked_recently',  # contact_checked_at within RECHECK_DAYS
+        # a one-letter last name ("Krystyna M", LinkedIn's shortening): no
+        # vendor can match it, so no paid lookup and no lockout stamp
+        'contact:short_last_name',
+        # contact_checked_at within RECHECK_DAYS; with --retry-failed, also a
+        # person whose lookup in that window found an address another Attio
+        # person holds (a duplicate record: the detail names the pair)
+        'contact:checked_recently',
         'contact:on_file',           # Verified/Catch-all email verified within STALE_DAYS
         'contact:catch_all_taken',   # the account's one catch-all slot is used this cycle
     }),
@@ -104,10 +116,17 @@ REASONS: dict[str, frozenset[str]] = {
     'convention': FINDER_REASONS['convention'],
     'finders': FINDER_REASONS['finders'],
     'verify': FINDER_REASONS['verify'],
+    # one more pass for a fresh find vulnv rejected: the vendors after the
+    # one that found it (all of them for a pattern guess), then vulnv again
+    'refind': FINDER_REASONS['finders'],
+    'reverify': FINDER_REASONS['verify'],
     'outcome': frozenset({
         'contact:not_found',         # every finder rung missed
         'contact:unverifiable',      # vulnv had nothing definite to say
-        'contact:invalid',           # vulnv rejected the address
+        'contact:invalid',           # vulnv rejected the address, and no later vendor had another
+        # vulnv rejected a vendor's find at an accept-all (or unsettled)
+        # domain, where its 'invalid' is a guess: graded Unknown, no lockout
+        'contact:unconfirmed',
         'contact:catch_all_cap',     # a second catch-all address at one account
         'contact:email_taken',       # the address belongs to another Attio person
         'contact:api_error',         # a vendor or Attio call failed; retry next run
@@ -135,6 +154,8 @@ FLAGS: dict[str, frozenset[str]] = {
     'convention': FINDER_FLAGS['convention'],
     'finders': FINDER_FLAGS['finders'],
     'verify': FINDER_FLAGS['verify'],
+    'refind': FINDER_FLAGS['finders'],
+    'reverify': FINDER_FLAGS['verify'],
     'outcome': frozenset(),
     # the grade Attio already held was cleared and written again, so its
     # value entry (and `active_from`) is today's (`_same_grade`)
@@ -152,9 +173,11 @@ REASON_TO_OUTCOME: dict[str, str] = {
     'contact:no_person': 'not_found',
     'contact:no_domain': 'not_found',
     'contact:no_name': 'not_found',
+    'contact:short_last_name': 'not_found',
     'contact:checked_recently': 'not_found',
     'contact:not_found': 'not_found',
     'contact:unverifiable': 'not_found',
+    'contact:unconfirmed': 'not_found',
     'contact:email_taken': 'not_found',
     'contact:invalid': 'invalid',
     'contact:catch_all_cap': 'catch_all_cap',
@@ -168,6 +191,13 @@ REASON_TO_OUTCOME: dict[str, str] = {
 _CHECKED_ONLY = frozenset({'contact:not_found', 'contact:unverifiable', 'contact:email_taken',
                            'contact:no_domain', 'contact:no_name'})
 
+# A failed lookup that would be stamped, but not when any vendor in the
+# person's waterfall errored (it never answered, so the lookup is not
+# complete): then it is `contact:api_error`, nothing is stamped, and the next
+# run tries again (bug sweep 2026-10-09 #15: a Prospeo outage locked 100
+# people out as "not found").
+_LOOKUP_FAILED = frozenset({'contact:not_found', 'contact:unverifiable', 'contact:invalid'})
+
 # Station stop -> outcome code. A convention stop is never final (the row
 # continues to finders), so only finders and verify stops decide a result.
 _FINDER_TO_CONTACT = {
@@ -178,6 +208,7 @@ _FINDER_TO_CONTACT = {
 }
 _VERIFY_TO_CONTACT = {
     'verify:invalid': 'contact:invalid',
+    'verify:invalid_on_catch_all': 'contact:unconfirmed',
     'verify:unknown': 'contact:unverifiable',
     'verify:error': 'contact:api_error',
     'verify:catch_all_probe_failed': 'contact:api_error',
@@ -319,6 +350,10 @@ def _name(record: dict) -> tuple[str, str]:
     if not first and not last and entry.get('full_name'):
         parts = entry['full_name'].split()
         first, last = (parts[0], ' '.join(parts[1:])) if len(parts) > 1 else (parts[0], '')
+    if not (last or '').strip() and ' ' in (first or '').strip():
+        # the whole name stored in first_name ("Jim Miller"): split on the
+        # last space (bug sweep 2026-10-09 #19)
+        first, last = first.strip().rsplit(' ', 1)
     return split_name(first, last)
 
 
@@ -506,7 +541,9 @@ class FixtureContactApify:
 def fixture_transport(vendors: dict):
     """The three finder vendors, answered from `vendors.json['finds']`
     keyed on '<first> <last>@<domain>' lowercased; a domain in
-    `vendor_errors` reads as a transport failure."""
+    `vendor_errors` reads as a transport failure (in a Prospeo batch, only
+    that record fails, as `invalid_datapoints`: the batch's other picks
+    still get their answer)."""
     finds = {vendor: {k.lower(): v for k, v in (table or {}).items()}
              for vendor, table in (vendors.get('finds') or {}).items()}
     errors = {d.lower() for d in vendors.get('vendor_errors') or []}
@@ -527,10 +564,15 @@ def fixture_transport(vendors: dict):
             return ok({'contact': {'email': email}} if email else {})
         if host == 'api.prospeo.io':
             records = body.get('data') or []
-            if any(str(r.get('company_website') or '').lower() in errors for r in records):
+            if records and all(str(r.get('company_website') or '').lower() in errors
+                               for r in records):
                 return failed()
-            matched, not_matched = [], []
+            matched, not_matched, untried = [], [], []
             for r in records:
+                if str(r.get('company_website') or '').lower() in errors:
+                    # one batch answers every pick: only this record fails
+                    untried.append(r['identifier'])
+                    continue
                 key = f"{r.get('first_name', '')} {r.get('last_name', '')}@{r.get('company_website', '')}"
                 email = finds.get('prospeo', {}).get(key.lower())
                 if email:
@@ -538,7 +580,8 @@ def fixture_transport(vendors: dict):
                         'status': 'VERIFIED', 'revealed': True, 'email': email}}})
                 else:
                     not_matched.append(r['identifier'])
-            return ok({'error': False, 'matched': matched, 'not_matched': not_matched})
+            return ok({'error': False, 'matched': matched, 'not_matched': not_matched,
+                       'invalid_datapoints': untried})
         if host == 'api.anymailfinder.com':
             domain = str(body.get('domain') or '').lower()
             if domain in errors:
@@ -607,6 +650,76 @@ class _LazySink:
             self._sink.close()
 
 
+def _saved_finds(path: str) -> dict[tuple[str, str], dict]:
+    """(person id, vendor) -> a find this label already paid for today, read
+    back from its finds log. Empty when there is none."""
+    saved: dict[tuple[str, str], dict] = {}
+    try:
+        with open(path) as f:
+            lines = f.readlines()
+    except OSError:
+        return saved
+    for line in lines:
+        try:
+            item = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(item, dict) and item.get('verdict') == 'found' and item.get('email') \
+                and item.get('person_id') and item.get('vendor'):
+            saved[(item['person_id'], item['vendor'])] = item
+    return saved
+
+
+class _SavedFinds:
+    """A finder vendor that answers from today's finds log first: a find
+    this label already paid for is reused (`credits` 0, so the waterfall
+    does not charge it, and it is not logged twice), and only the rest are
+    sent. A killed run that is run again paid for every find twice (bug
+    sweep 2026-10-09 #25: the same 15 Findymail finds in b5-c1's log)."""
+
+    def __init__(self, vendor, saved: dict[tuple[str, str], dict]) -> None:
+        self.vendor, self.saved, self.name = vendor, saved, vendor.name
+
+    def find(self, people, on_found):
+        reused, ask = [], []
+        for person in people:
+            item = self.saved.get((person.ledger_id, self.name))
+            if item is None:
+                ask.append(person)
+                continue
+            reused.append(Find(person_id=person.ledger_id, vendor=self.name, verdict='found',
+                               email=item['email'], off_domain=bool(item.get('off_domain')),
+                               credits=0, http_status=item.get('http_status'),
+                               detail='reused: paid earlier today (finds log)'))
+        return reused + (self.vendor.find(ask, on_found) if ask else [])
+
+
+def _email_taken_before(directory: str, today: date) -> dict[str, str]:
+    """Record id -> detail, for every person a contact report in the last
+    RECHECK_DAYS stopped `contact:email_taken` (the address found belongs to
+    another Attio person: a duplicate record). `--retry-failed` skips them:
+    a retry only pays again for the same address (bug sweep 2026-10-09 #23:
+    Findymail was paid three times for one twin's address)."""
+    taken: dict[str, str] = {}
+    try:
+        names = sorted(n for n in os.listdir(directory) if n.endswith('-contact.json'))
+    except OSError:
+        return taken
+    for name in names:
+        day = _date(name[:10])
+        if day is None or not 0 <= (today - day).days < RECHECK_DAYS:
+            continue
+        try:
+            doc = _load_json(os.path.join(directory, name))
+        except (OSError, ValueError):
+            continue
+        for row in ((doc.get('report') or {}).get('rows') or []) if isinstance(doc, dict) else []:
+            if isinstance(row, dict) and row.get('reason') == 'contact:email_taken' \
+                    and row.get('record_id'):
+                taken[row['record_id']] = row.get('detail') or ''
+    return taken
+
+
 # ---------------------------------------------------------------- stages
 
 
@@ -631,7 +744,8 @@ def _stop(stage, row: dict, code: str, detail: str = '') -> None:
 
 def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: date,
                 rows, recheck_days: int = RECHECK_DAYS,
-                pending_ids: set[str] | None = None) -> list[PickPerson]:
+                pending_ids: set[str] | None = None,
+                taken_before: dict[str, str] | None = None) -> list[PickPerson]:
     """First match wins, in the order the contract lists. Returns the picks
     that go on, in file order: a lookup (no email yet) or a re-check (a
     stale sendable address, preset on the person, for the `recheck` stage's
@@ -685,9 +799,21 @@ def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: da
             if not first or not last:
                 _stop(stage, row, 'contact:no_name', f'first {first!r} last {last!r}')
                 continue
+            if len(last) == 1:
+                _stop(stage, row, 'contact:short_last_name',
+                      f'last name {last!r}: no vendor can match it; not looked up, not stamped')
+                continue
             checked = _date(Attio.value(record, 'contact_checked_at'))
             if checked is not None and (today - checked).days < recheck_days:
                 _stop(stage, row, 'contact:checked_recently', checked.isoformat())
+                continue
+            if checked is not None and (today - checked).days < RECHECK_DAYS \
+                    and rid in (taken_before or {}):
+                # --retry-failed: a retry would only pay again for an
+                # address another Attio person holds (bug sweep #23)
+                _stop(stage, row, 'contact:checked_recently',
+                      f'{checked.isoformat()}; not retried: email_taken '
+                      f'({taken_before[rid]}), merge the pair')
                 continue
             claims = account.catch_all == 'Yes'
             pending = _pending_on_file(email, verification, account)
@@ -755,20 +881,35 @@ def _lookup_result(rid: str, *, finder_stops: dict, verify_stops: dict,
 
 
 def _outcome_stage(passed, stage, *, ledger, verified, station_error, attio, holders, rows,
-                   fallthrough: frozenset[str] = frozenset()):
+                   fallthrough: frozenset[str] = frozenset(),
+                   errored: dict[str, str] | None = None):
     """Grade every lookup, in pick order: the first catch-all address at an
     account wins its slot, and an address another Attio person already owns
     is never written (Attio email addresses are unique).
 
     A re-check is graded by the `recheck` stage, unless it fell through
     (`fallthrough`): then its lookup's own convention/finders/verify result
-    decides, exactly as for any other lookup. `verified` holds both the
-    re-checks the recheck stage passed and the main verify's passes."""
+    decides, exactly as for any other lookup. `verified` holds the
+    re-checks the recheck stage passed, the main verify's passes and the
+    second pass's (`reverify`). A pick on the second pass is graded by it:
+    its `reverify` result, or its `refind` stop (a miss there leaves the
+    first address's `verify:invalid` standing). `errored` (person id -> a
+    vendor error) turns a failed lookup into `contact:api_error`."""
     stage.arrive([p.record_id for p in passed])
     finder_stops = {s['id']: s for s in ledger.stage('finders').to_dict()['stopped']}
     verify_stops = {s['id']: s for s in ledger.stage('recheck').to_dict()['stopped']
                     if s['id'] not in fallthrough}
     verify_stops.update({s['id']: s for s in ledger.stage('verify').to_dict()['stopped']})
+    for stop in ledger.stage('refind').to_dict()['stopped']:
+        rid = stop['id']
+        if stop['reason'] == 'finder:not_found' and rid in verify_stops:
+            first = verify_stops[rid]
+            verify_stops[rid] = {**first, 'detail': f"{first['detail']} and no later vendor "
+                                                    f"had another".strip()}
+        else:  # not tried to the end (budget, refusals, errors): retry next run
+            verify_stops.pop(rid, None)
+            finder_stops[rid] = stop
+    verify_stops.update({s['id']: s for s in ledger.stage('reverify').to_dict()['stopped']})
     verify_passed = {p.record_id for p in verified}
     claimed: dict[str, str] = {}
     found: list[PickPerson] = []
@@ -778,6 +919,9 @@ def _outcome_stage(passed, stage, *, ledger, verified, station_error, attio, hol
                    email_verification=person.email_verification)
         code, detail = _lookup_result(rid, finder_stops=finder_stops, verify_stops=verify_stops,
                                       verify_passed=verify_passed, station_error=station_error)
+        if code in _LOOKUP_FAILED and rid in (errored or {}):
+            detail = f'{code} ({detail}) after a vendor error: {errored[rid]}'[:300]
+            code = 'contact:api_error'
         if code:
             _stop(stage, row, code, detail)
             continue
@@ -807,10 +951,27 @@ def _outcome_stage(passed, stage, *, ledger, verified, station_error, attio, hol
     return found
 
 
-def _company_facts(attio, passed, found, probed: dict, *, apply: bool) -> tuple[list, dict]:
+def _mx_backed(verdict: str | None, evidence: dict | None) -> str | None:
+    """The probed catch-all, only when the domain's own MX backs it: 'Yes'
+    when it accepted all three garbage addresses, 'No' when it rejected at
+    least one. vulnv alone can only ever say 'No' (it resolves accept-all
+    servers itself), and a stored value is trusted over every later probe,
+    so a vulnv-only verdict is used in this run and never written (bug
+    sweep 2026-10-09 #29: 221 companies written No, 0 Yes)."""
+    mx = (evidence or {}).get('mx') or []
+    if verdict == 'Yes' and convention.mx_accepts_all(mx):
+        return 'Yes'
+    if verdict == 'No' and 'reject' in mx:
+        return 'No'
+    return None
+
+
+def _company_facts(attio, passed, found, probed: dict, *, apply: bool,
+                   control: dict | None = None) -> tuple[list, dict]:
     """As run.py: a convention learned from this run's Verified finds for an
-    account without one, and the probed catch-all (never 'Error', which
-    Attio's field cannot hold). Dry run records the fields as skipped."""
+    account without one, and the probed catch-all when the MX probe backs
+    it (`_mx_backed`; `control` is the probe's evidence). Dry run records
+    the fields as skipped."""
     pairs: dict[str, list[tuple[str, str, str]]] = {}
     for p in found:
         if p.email_verification == 'Verified':
@@ -824,8 +985,7 @@ def _company_facts(attio, passed, found, probed: dict, *, apply: bool) -> tuple[
         seen.add(account.record_id)
         known = pairs.get(account.domain)
         pattern = convention.learn(account.domain, known) if known and not account.email_convention else None
-        catch_all = probed.get(account.domain)
-        catch_all = None if catch_all == 'Error' else catch_all
+        catch_all = _mx_backed(probed.get(account.domain), (control or {}).get(account.domain))
         if not (pattern or catch_all):
             continue
         if pattern:
@@ -946,11 +1106,14 @@ def _outcome_of(row: dict) -> str:
 
 
 def _attribute_costs(passed, *, ledger, with_email, found, rechecks, probed, unit: dict,
-                     rows) -> None:
+                     rows, sources: dict[str, str] | None = None,
+                     refound: dict[str, str] | None = None) -> None:
     """Each pick's share of the spend, at unit cost: its convention verify,
-    the finder rung that paid, its final verify (a re-check's only one), and
-    a domain's three control checks charged to the first pick at that
-    domain."""
+    the finder rung that paid, its final verify (a re-check's only one), the
+    second pass's find and verify, and a domain's three control checks
+    charged to the first pick at that domain. `sources` is the first
+    pass's paying vendor per pick (read before the second pass), `refound`
+    the second pass's."""
     conv = ledger.stage('convention').to_dict()
     skipped_verify = {f['id'] for f in conv['flags'] if f['reason'] == 'convention:catch_all_domain'}
     conv_verified = {p.record_id for p in with_email if p.record_id not in skipped_verify}
@@ -961,7 +1124,10 @@ def _attribute_costs(passed, *, ledger, with_email, found, rechecks, probed, uni
     recheck_unpaid = {s['id'] for s in ledger.stage('recheck').to_dict()['stopped']
                       if s['reason'] == 'verify:budget_exceeded'}
     rechecked = {p.record_id for p in rechecks} - recheck_unpaid
-    payer = {p.record_id: p.email_source for p in found}
+    payer = sources if sources is not None else {p.record_id: p.email_source for p in found}
+    refound = refound or {}
+    reverify_unpaid = {s['id'] for s in ledger.stage('reverify').to_dict()['stopped']
+                       if s['reason'] == 'verify:budget_exceeded'}
     controlled: set[str] = set()
     for person in passed:
         rid, cost = person.record_id, 0.0
@@ -969,6 +1135,10 @@ def _attribute_costs(passed, *, ledger, with_email, found, rechecks, probed, uni
             cost += unit.get('verify', 0.0)
         if payer.get(rid):
             cost += unit.get(f'{payer[rid]}_find', 0.0)
+        if refound.get(rid):
+            cost += unit.get(f'{refound[rid]}_find', 0.0)
+            if rid not in reverify_unpaid:
+                cost += unit.get('verify', 0.0)
         if rid in final:
             cost += unit.get('verify', 0.0)
         if rid in rechecked:
@@ -978,6 +1148,66 @@ def _attribute_costs(passed, *, ledger, with_email, found, rechecks, probed, uni
             controlled.add(domain)
             cost += convention.CONTROL_LOCALS * unit.get('catch_all_probe', 0.0)
         rows[rid]['cost_usd_est'] = round(cost, 6)
+
+
+def _not_personal(person, email: str) -> str | None:
+    """`finders.not_personal` on a pick: a shared inbox or an address with
+    no trace of the name is screened out before verify, and the waterfall
+    goes on to the next vendor (bug sweep 2026-10-09 #17)."""
+    return finders.not_personal(person.first_name, person.last_name, email)
+
+
+def _second_pass(people, *, ledger, vendors, cfg: dict, budget, apify, catch_all: dict,
+                 on_found, calls: list) -> tuple[list, list]:
+    """One more lookup for a fresh find vulnv rejected (bug sweep 2026-10-09
+    #10: the waterfall stops at the first find, so 1-3 paid vendors were
+    never asked and the person was locked out 30 days as Invalid).
+
+    A vendor's find goes to the vendors after the one that found it, a
+    pattern guess to every vendor, in `finder_order` and only those built.
+    The dead address is screened out if a later vendor answers it again.
+    New finds are verified on `reverify` under the same budget. Returns
+    `(refound, reverified)`. A pick nobody found again gets its rejected
+    address back, graded Invalid: the outcome then writes Invalid as before.
+    """
+    rejected = {s['id'] for s in ledger.stage('verify').to_dict()['stopped']
+                if s['reason'] == 'verify:invalid'}
+    built = {v.name for v in vendors}
+    order = [n for n in (cfg.get('finder_order') or [v.name for v in vendors]) if n in built]
+    groups: dict[tuple[str, ...], list] = {}
+    dead: dict[str, tuple[str, str]] = {}
+    for person in people:
+        if person.record_id not in rejected or not person.email:
+            continue
+        source = person.email_source
+        rest = order if source == 'convention' else \
+            order[order.index(source) + 1:] if source in order else []
+        if not rest:
+            continue
+        dead[person.record_id] = (person.email, source)
+        groups.setdefault(tuple(rest), []).append(person)
+        person.email = person.email_source = person.email_verification = None
+        person.bench = False
+
+    def screen(person, email: str) -> str | None:
+        if email.strip().lower() == dead[person.record_id][0].strip().lower():
+            return 'the address vulnv just rejected'
+        return _not_personal(person, email)
+
+    refound: list = []
+    for rest, group in groups.items():
+        got, _ = finders.run_waterfall(
+            group, ledger.stage('refind'), vendors=vendors, on_found=on_found, budget=budget,
+            config={**cfg, 'finder_order': list(rest)}, calls=calls, screen=screen)
+        refound += got
+    reverified = verify_mod.verify(refound, ledger.stage('reverify'), apify=apify, config=cfg,
+                                   budget=budget, catch_all=catch_all)
+    again = {p.record_id for p in refound}
+    for person in people:
+        if person.record_id in dead and person.record_id not in again:
+            person.email, person.email_source = dead[person.record_id]
+            person.email_verification = 'Invalid'
+    return refound, reverified
 
 
 # ------------------------------------------------------------------- run
@@ -1073,7 +1303,10 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
                              accounts=accounts, holders=holders,
                              today=date.fromisoformat(today_s), rows=rows,
                              recheck_days=0 if retry_failed else RECHECK_DAYS,
-                             pending_ids=pending_ids)
+                             pending_ids=pending_ids,
+                             taken_before=(_email_taken_before(directory,
+                                                               date.fromisoformat(today_s))
+                                           if retry_failed else None))
 
     # A re-check is re-verified on its own stage first; it reaches the
     # convention and the finders only when vulnv rejects its address. A
@@ -1094,6 +1327,9 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
     with_email: list = []
     found_by_finders: list = []
     verified: list = []
+    first_sources: dict[str, str] = {}
+    refound: list = []
+    reverified: list = []
     station_error = None
     vendor_calls: list[dict] = []
 
@@ -1140,14 +1376,23 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         with_email, no_email = convention.apply_convention(
             lookups, ledger.stage('convention'), apify=apify, config=cfg, budget=budget,
             catch_all=catch_all_map)
-        vendors = finders.build_vendors(cfg, vendor_env or {}, transport=transport or urllib_transport)
+        # finds this label already paid for today are read back, not bought again
+        saved = _saved_finds(sink.path)
+        vendors = [_SavedFinds(v, saved) for v in
+                   finders.build_vendors(cfg, vendor_env or {},
+                                         transport=transport or urllib_transport)]
         found_by_finders, _ = finders.run_waterfall(
             no_email, ledger.stage('finders'), vendors=vendors, on_found=sink.append,
-            budget=budget, config=cfg, calls=vendor_calls)
+            budget=budget, config=cfg, calls=vendor_calls, screen=_not_personal)
+        first_sources = {p.record_id: p.email_source for p in found_by_finders}
         verified = verify_mod.verify(with_email + found_by_finders,
                                      ledger.stage('verify'),
                                      apify=apify, config=cfg, budget=budget,
                                      catch_all=catch_all_map)
+        refound, reverified = _second_pass(
+            with_email + found_by_finders, ledger=ledger, vendors=vendors, cfg=cfg,
+            budget=budget, apify=apify, catch_all=catch_all_map, on_found=sink.append,
+            calls=vendor_calls)
     except Exception as error:  # a vendor client raising mid-station: keep the evidence
         station_error = f'{type(error).__name__}: {str(error)[:200]}'
         traceback.print_exc(file=sys.stderr)
@@ -1155,13 +1400,18 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         sink.close()
 
     # ---- 5. outcome
+    errored: dict[str, str] = {}
+    for call in vendor_calls:
+        if call['verdict'] == 'error':
+            errored.setdefault(call['person_id'], f"{call['vendor']} {call['detail']}"[:160])
     found = _outcome_stage(passed, ledger.stage('outcome'), ledger=ledger,
-                           verified=list(verified) + list(rechecked_ok),
+                           verified=list(verified) + list(rechecked_ok) + list(reverified),
                            station_error=station_error, attio=attio, holders=holders, rows=rows,
-                           fallthrough=frozenset(fallthrough))
+                           fallthrough=frozenset(fallthrough), errored=errored)
 
     # ---- 6. company facts
-    attio_writes, learned = _company_facts(attio, passed, found, probed, apply=apply)
+    attio_writes, learned = _company_facts(attio, passed, found, probed, apply=apply,
+                                           control=control)
 
     # ---- 7. write
     written_ok = _write_stage(pick_list, ledger.stage('write'), attio=attio, people=people,
@@ -1172,7 +1422,9 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
 
     # ---- 9. report
     _attribute_costs(passed, ledger=ledger, with_email=with_email, found=found_by_finders,
-                     rechecks=rechecks, probed=probed, unit=budget.unit_cost, rows=rows)
+                     rechecks=rechecks, probed=probed, unit=budget.unit_cost, rows=rows,
+                     sources=first_sources,
+                     refound={p.record_id: p.email_source for p in refound})
     for call in vendor_calls:
         if call['person_id'] in rows:
             rows[call['person_id']]['vendor_calls'].append(
@@ -1220,6 +1472,14 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         'attio_writes': attio_writes,
         'conventions': conventions,
         'vendor_http_status': vendor_http_status(vendor_calls),
+        # a fresh find vulnv rejected, sent once more through the later
+        # vendors: how many, and how many came back with a sendable address
+        'second_pass': {'picks': ledger.stage('refind').to_dict()['arrived'],
+                        'found': sum(1 for p in refound
+                                     if rows[p.record_id]['reason'] == 'found')},
+        # finds read back from today's finds log instead of paid for again
+        'reused_finds': sum(1 for c in vendor_calls
+                            if str(c.get('detail') or '').startswith('reused')),
     }
     if setup_error:
         extra['setup_error'] = setup_error

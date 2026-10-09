@@ -690,6 +690,29 @@ def test_control_unknown_keeps_vulnvs_verdict_with_a_flag() -> None:
     check('balances', balanced(stage2), True)
 
 
+def test_vendor_find_invalid_on_catch_all_is_unknown() -> None:
+    """Bug sweep 2026-10-09 #10: vulnv called 28 of 28 garbage addresses at
+    accept-all domains invalid, so on a domain whose control said Yes (or
+    could not settle) its 'invalid' on a VENDOR's find is a guess: Unknown,
+    never Invalid. Our own pattern guess, and any domain the control
+    settled No, stay Invalid."""
+    for state, source, want_grade, want_reason in (
+            ('Yes', 'prospeo', 'Unknown', 'verify:invalid_on_catch_all'),
+            ('Unknown', 'anymailfinder', 'Unknown', 'verify:invalid_on_catch_all'),
+            ('No', 'prospeo', 'Invalid', 'verify:invalid'),
+            ('Yes', 'convention', 'Invalid', 'verify:invalid')):
+        stage = _ledger().stage('verify')
+        person = _person(_account('acme.com'), 'Jane', 'Doe', email='jdoe@acme.com')
+        person.email_source = source
+        passed = verify([person], stage, apify=FakeApify(), config=_config(), budget=_budget(),
+                         catch_all={'acme.com': state})
+        label = f'invalid, control {state}, found by {source}'
+        check(f'{label}: grade', person.email_verification, want_grade)
+        check(f'{label}: stop', [s.reason for s in stage._stopped], [want_reason])
+        check(f'{label}: never passes, never benched', (passed, person.bench), ([], False))
+        check(f'{label}: balances', balanced(stage), True)
+
+
 def test_catch_all_then_verify_end_to_end() -> None:
     """The one path the unit instructions call out explicitly: a catch-all
     domain's candidate is built and passed on at station 3 with NO verify
@@ -775,6 +798,7 @@ def main() -> int:
         test_control_rejects_garbage_so_the_person_is_verified,
         test_control_accepts_garbage_so_the_person_is_catch_all,
         test_control_unknown_keeps_vulnvs_verdict_with_a_flag,
+        test_vendor_find_invalid_on_catch_all_is_unknown,
         test_catch_all_then_verify_end_to_end,
         test_waterfall_contract,
     ):

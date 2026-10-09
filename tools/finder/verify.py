@@ -36,6 +36,11 @@ from __future__ import annotations
 
 from .models import ApifyRun, Person, bare_domain
 
+# Where an address comes from when no vendor found it: our own pattern
+# guess, or the address already on the Attio record. Anything else is a
+# finder vendor's name.
+_OWN_SOURCES = (None, 'convention', 'on_file')
+
 
 def _domain_of(email: str | None) -> str | None:
     """The bare host after the `@`, or `None` — unlike `bare_domain`, which
@@ -80,9 +85,12 @@ def verify(people: list[Person], stage, *, apify, config: dict, budget,
       `verify:unknown` below so a report can tell "vulnv had nothing to
       say" apart from "the catch-all control crashed".
     - `status == 'invalid'` -> `'Invalid'`, `bench=False`,
-      `verify:invalid` — including on a catch-all domain: an explicit
-      rejection is information, and it is the one thing a true accept-all
-      server can never produce.
+      `verify:invalid`, except on an address a finder VENDOR found at a
+      domain whose control said `'Yes'` or `'Unknown'`: there it is
+      `'Unknown'`, `verify:invalid_on_catch_all` (2026-10-09: vulnv called
+      28 of 28 garbage addresses at accept-all domains invalid, so its
+      'invalid' there is a guess and never overrules the vendor). Our own
+      pattern guess and an address on file stay `Invalid`.
     - `checked is False`, an `error`, or a missing result row -> `'Unknown'`,
       `bench=False`, `verify:unknown`.
 
@@ -139,7 +147,16 @@ def verify(people: list[Person], stage, *, apify, config: dict, budget,
         catch_all_state = catch_all.get(domain)
         is_catch_all = catch_all_state == 'Yes'
 
-        if verdict == 'invalid':
+        if verdict == 'invalid' and catch_all_state in ('Yes', 'Unknown') \
+                and person.email_source not in _OWN_SOURCES:
+            # a vendor found it; on a server that accepts anything (or one
+            # whose control could not settle) vulnv's 'invalid' is a guess
+            # (bug sweep 2026-10-09 #10): Unknown, never Invalid
+            person.email_verification = 'Unknown'
+            person.bench = False
+            stage.stop(person, 'verify:invalid_on_catch_all',
+                       detail=f'{person.email_source} found it; catch_all {catch_all_state}')
+        elif verdict == 'invalid':
             person.email_verification = 'Invalid'
             person.bench = False
             stage.stop(person, 'verify:invalid')

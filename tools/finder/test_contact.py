@@ -318,7 +318,8 @@ def test_fixture_cli_dry_run():
         check('stage counts',
               {s['name']: (s['arrived'], s['passed']) for s in report['stages']},
               {'pick': (19, 11), 'recheck': (1, 1), 'convention': (10, 3), 'finders': (7, 5),
-               'verify': (8, 4), 'outcome': (11, 6), 'write': (12, 12), 'queue': (8, 7)})
+               'verify': (8, 4), 'refind': (0, 0), 'reverify': (0, 0), 'outcome': (11, 6),
+               'write': (12, 12), 'queue': (8, 7)})
         stops = {s['name']: {x['id']: x['reason'] for x in s['stopped']} for s in report['stages']}
         check('P2: convention candidate not verified', stops['convention'].get('p02-convention-miss'),
               'convention:not_verified')
@@ -524,18 +525,29 @@ def test_probe_ok_run():
         check('probe ok: the control reads No', report['report']['catch_all'],
               {'probeok.example.com': 'No'})
         check('probe ok: found_verified', (row['outcome'], row['reason']), ('found_verified', 'found'))
-        writes = report['report']['attio_writes']
-        check("probe ok: catch_all 'No' write-back recorded (dry: skipped)",
-              [(w['domain'], w['catch_all'], 'catch_all' in w['skipped']) for w in writes],
-              [('probeok.example.com', 'No', True)])
+        # bug sweep 2026-10-09 #29: vulnv alone can only ever say No, so its
+        # verdict is used in the run and never stored as a fact
+        check("probe ok: a vulnv-only 'No' is never written back",
+              [(w['domain'], w['catch_all'], 'catch_all' in w['skipped'])
+               for w in report['report']['attio_writes']],
+              [('probeok.example.com', None, False)])
         check('probe ok: the control evidence is in the report',
               list(report['report']['catch_all_control']), ['probeok.example.com'])
     with tempfile.TemporaryDirectory() as d:
         fakes, _ = _fakes(attio, vendors, dry_run=False)
         run_contact(picks=picks, apply=True, label='t', today=TODAY, runs_directory=d, **fakes)
         companies = {rid: v for obj, rid, v in fakes['attio'].merge_calls if obj == 'companies'}
-        check("probe ok under apply: catch_all 'No' written to the company",
-              companies.get('c-probe', {}).get('catch_all'), 'No')
+        check("probe ok under apply, no MX answer: no catch_all written to the company",
+              companies.get('c-probe', {}).get('catch_all'), None)
+    for mx, want in ((['reject', 'unknown', 'unknown'], 'No'), (['unknown'] * 3, None)):
+        with tempfile.TemporaryDirectory() as d:
+            fakes, _ = _fakes(attio, vendors, dry_run=False)
+            run_contact(picks=picks, apply=True, label='t', today=TODAY, runs_directory=d,
+                        mx_probe=lambda domain, addresses, mx=mx: list(mx), **fakes)
+            companies = {rid: v for obj, rid, v in fakes['attio'].merge_calls
+                         if obj == 'companies'}
+            check(f"probe ok under apply, MX {mx}: catch_all written {want}",
+                  companies.get('c-probe', {}).get('catch_all'), want)
 
 
 def test_vendor_errors_never_lock_a_pick_out():
@@ -1083,7 +1095,227 @@ def test_setup_failure():
         check('setup failure: pick stage balances', report['balanced'], True)
 
 
+def test_invalid_find_gets_the_later_vendors():
+    """Bug sweep 2026-10-09 #10. A fresh find vulnv rejects goes once more
+    through the vendors after the one that found it (all of them for a
+    pattern guess); Invalid and the lockout are written only when that
+    fails too. A vendor's find vulnv rejects at an accept-all domain is
+    Unknown, with no lockout."""
+    attio = {'companies': [_company('c-ref', 'refind.example.com', catch_all='No'),
+                           _company('c-rep', 'repeat.example.com', catch_all='No'),
+                           _company('c-cay', 'cay.example.com', catch_all='Yes',
+                                    convention='first.last'),
+                           _company('c-cay2', 'cay2.example.com', catch_all='Yes')],
+             'people': [_person('p-later', 'Pam', 'Reed', 'c-ref'),
+                        _person('p-repeat', 'Ray', 'Dunn', 'c-rep'),
+                        _person('p-guess', 'Sam', 'Cole', 'c-cay'),
+                        _person('p-ca', 'Tia', 'Ross', 'c-cay2')], 'queue': []}
+    vendors = {'verify': {'pam@refind.example.com': 'invalid',
+                          'pam.reed@refind.example.com': 'valid',
+                          'ray@repeat.example.com': 'invalid',
+                          'sam.cole@cay.example.com': 'invalid',
+                          'scole@cay.example.com': 'valid',
+                          'tia.ross@cay2.example.com': 'invalid'},
+               'garbage': {}, 'vendor_errors': [],
+               'finds': {'findymail': {'pam reed@refind.example.com': 'pam@refind.example.com',
+                                       'ray dunn@repeat.example.com': 'ray@repeat.example.com',
+                                       'sam cole@cay.example.com': 'scole@cay.example.com',
+                                       'tia ross@cay2.example.com': 'tia.ross@cay2.example.com'},
+                         'anymailfinder': {
+                             'pam reed@refind.example.com': 'pam.reed@refind.example.com',
+                             'ray dunn@repeat.example.com': 'ray@repeat.example.com'}}}
+    picks = [{'record_id': r, 'campaign_ids': ['1']}
+             for r in ('p-later', 'p-repeat', 'p-guess', 'p-ca')]
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(attio, vendors, dry_run=True)
+        code, report = run_contact(picks=picks, apply=False, label='t', today=TODAY,
+                                   runs_directory=d, **fakes)
+        _balanced('second pass', report)
+        check('second pass: exit 0', code, 0)
+        rows = _rows(report)
+        check('second pass: outcomes',
+              {r: (rows[r]['outcome'], rows[r]['reason'], rows[r]['email']) for r in rows},
+              {'p-later': ('found_verified', 'found', 'pam.reed@refind.example.com'),
+               'p-repeat': ('invalid', 'contact:invalid', 'ray@repeat.example.com'),
+               'p-guess': ('found_catch_all', 'found', 'scole@cay.example.com'),
+               'p-ca': ('not_found', 'contact:unconfirmed', 'tia.ross@cay2.example.com')})
+        check('second pass: writes',
+              {r: rows[r]['writes'] for r in rows},
+              {'p-later': {'email_addresses': ['pam.reed@refind.example.com'],
+                           'email_verification': 'Verified', 'contact_checked_at': TODAY},
+               'p-repeat': {'contact_checked_at': TODAY, 'email_verification': 'Invalid'},
+               'p-guess': {'email_addresses': ['scole@cay.example.com'],
+                           'email_verification': 'Catch-all', 'contact_checked_at': TODAY},
+               'p-ca': None})
+        check('second pass: p-later asked only the vendors after findymail',
+              [c['vendor'] for c in rows['p-later']['vendor_calls']],
+              ['findymail', 'prospeo', 'anymailfinder'])
+        check('second pass: a pattern guess starts at the first vendor',
+              [c['vendor'] for c in rows['p-guess']['vendor_calls']], ['findymail'])
+        check('second pass: the dead address answered again is screened out',
+              [(f['id'], f['detail']) for f in _stage(report, 'refind')['flags']
+               if f['reason'] == 'finder:rejected_find'],
+              [('p-repeat', 'anymailfinder ray@repeat.example.com: '
+                            'the address vulnv just rejected')])
+        check('second pass: stage counts',
+              {n: (_stage(report, n)['arrived'], _stage(report, n)['passed'])
+               for n in ('refind', 'reverify')},
+              {'refind': (3, 2), 'reverify': (2, 1)})
+        check('second pass: report block', report['report']['second_pass'],
+              {'picks': 3, 'found': 2})
+
+
+def test_shared_inbox_is_not_a_find():
+    """Bug sweep 2026-10-09 #17: Findymail returned whisperhollow@ for Marci
+    Patton and it was queued. A vendor's address with no trace of the name
+    (or a role word) is screened out before verify; the next vendor is
+    asked."""
+    attio = {'companies': [_company('c-s', 's.example.com', catch_all='No')],
+             'people': [_person('p-s', 'Marci', 'Patton', 'c-s')], 'queue': []}
+    vendors = {'verify': {'whisperhollow@s.example.com': 'valid',
+                          'marci.patton@s.example.com': 'valid'},
+               'garbage': {}, 'vendor_errors': [],
+               'finds': {'findymail': {'marci patton@s.example.com': 'whisperhollow@s.example.com'},
+                         'anymailfinder': {'marci patton@s.example.com':
+                                           'marci.patton@s.example.com'}}}
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(attio, vendors, dry_run=True)
+        code, report = run_contact(picks=[{'record_id': 'p-s', 'campaign_ids': ['1']}],
+                                   apply=False, label='t', today=TODAY, runs_directory=d, **fakes)
+        _balanced('shared inbox', report)
+        row = _rows(report)['p-s']
+        check('shared inbox: the next vendor found her own address',
+              (row['outcome'], row['email'], row['email_source']),
+              ('found_verified', 'marci.patton@s.example.com', 'anymailfinder'))
+        check('shared inbox: flagged on the finders stage',
+              [f['reason'] for f in _stage(report, 'finders')['flags']], ['finder:rejected_find'])
+
+
+def test_vendor_error_is_never_stamped():
+    """Bug sweep 2026-10-09 #15: Prospeo answered a server error twice (the
+    batch is retried once); the other vendors missed. Prospeo never tried
+    the person, so no contact_checked_at: api_error, retried next run."""
+    attio = {'companies': [_company('c-e', 'e.example.com', catch_all='No')],
+             'people': [_person('p-e', 'Eva', 'Lund', 'c-e')], 'queue': []}
+    vendors = {'verify': {}, 'garbage': {}, 'finds': {}, 'vendor_errors': []}
+    from .http import Response
+    asked: list[str] = []
+
+    def transport(url, headers, body):
+        asked.append(url)
+        if 'prospeo.io' in url:
+            return Response(status=500, body={'message': 'Server Error'}, text='')
+        if 'findymail' in url:
+            return Response(status=200, body={'contact': None}, text='')
+        return Response(status=200, body={'email': None, 'email_status': 'not_found'}, text='')
+
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(attio, vendors, dry_run=True)
+        fakes['transport'] = transport
+        code, report = run_contact(picks=[{'record_id': 'p-e', 'campaign_ids': ['1']}],
+                                   apply=False, label='t', today=TODAY, runs_directory=d, **fakes)
+        _balanced('vendor error', report)
+        row = _rows(report)['p-e']
+        check('vendor error: prospeo asked twice', sum('prospeo.io' in u for u in asked), 2)
+        check('vendor error: api_error, not not_found', (row['outcome'], row['reason']),
+              ('api_error', 'contact:api_error'))
+        check('vendor error: nothing written (no lockout)', row['writes'], None)
+        check('vendor error: the detail names the vendor',
+              'prospeo http_500' in row['detail'], True)
+
+
+def test_short_and_whole_names():
+    """Bug sweep 2026-10-09 #18, #19. "Krystyna M": no paid lookup, no
+    stamp. "Jim Miller" stored whole in first_name: split and looked up."""
+    attio = {'companies': [_company('c-n', 'n.example.com', catch_all='No')],
+             'people': [_person('p-short', 'Krystyna', 'M.', 'c-n'),
+                        _person('p-whole', 'Jim Miller', '', 'c-n')], 'queue': []}
+    vendors = {'verify': {'jim.miller@n.example.com': 'valid'}, 'garbage': {},
+               'vendor_errors': [],
+               'finds': {'findymail': {'jim miller@n.example.com': 'jim.miller@n.example.com',
+                                       'krystyna m@n.example.com': 'km@n.example.com'}}}
+    picks = [{'record_id': r, 'campaign_ids': ['1']} for r in ('p-short', 'p-whole')]
+    with tempfile.TemporaryDirectory() as d:
+        fakes, sent = _fakes(attio, vendors, dry_run=True)
+        code, report = run_contact(picks=picks, apply=False, label='t', today=TODAY,
+                                   runs_directory=d, **fakes)
+        _balanced('names', report)
+        rows = _rows(report)
+        check('short last name: stopped at pick, not stamped',
+              (rows['p-short']['outcome'], rows['p-short']['reason'], rows['p-short']['writes']),
+              ('not_found', 'contact:short_last_name', None))
+        check('short last name: no vendor asked', 'krystyna' in _vendor_text(fakes, sent), False)
+        check('whole name in first_name: split and found',
+              (rows['p-whole']['outcome'], rows['p-whole']['email']),
+              ('found_verified', 'jim.miller@n.example.com'))
+
+
+def test_retry_failed_skips_email_taken():
+    """Bug sweep 2026-10-09 #23: --retry-failed never looks up again a
+    person whose lookup this window found another person's address (a
+    duplicate record); the detail names the pair. Others are retried."""
+    attio = {'companies': [_company('c-t', 't.example.com', catch_all='No')],
+             'people': [_person('p-twin', 'Tia', 'Wade', 'c-t', checked='2026-10-04'),
+                        _person('p-retry', 'Rob', 'Tate', 'c-t', checked='2026-10-04')],
+             'queue': []}
+    vendors = {'verify': {}, 'garbage': {}, 'finds': {}, 'vendor_errors': []}
+    picks = [{'record_id': r, 'campaign_ids': ['1']} for r in ('p-twin', 'p-retry')]
+    with tempfile.TemporaryDirectory() as d:
+        with open(os.path.join(d, '2026-10-04-old-contact.json'), 'w') as f:
+            json.dump({'report': {'rows': [
+                {'record_id': 'p-twin', 'reason': 'contact:email_taken',
+                 'detail': 'tia@t.example.com is on p-owner'},
+                {'record_id': 'p-retry', 'reason': 'contact:not_found', 'detail': ''}]}}, f)
+        fakes, sent = _fakes(attio, vendors, dry_run=True)
+        code, report = run_contact(picks=picks, apply=False, label='t', today=TODAY,
+                                   runs_directory=d, retry_failed=True, **fakes)
+        _balanced('retry email_taken', report)
+        rows = _rows(report)
+        check('retry: the twin is not looked up again',
+              (rows['p-twin']['reason'], 'p-owner' in rows['p-twin']['detail'],
+               rows['p-twin']['writes']),
+              ('contact:checked_recently', True, None))
+        asked = _vendor_text(fakes, sent)
+        check('retry: no vendor asked about the twin, the other retried',
+              ('wade' in asked, 'tate' in asked), (False, True))
+
+
+def test_rerun_reuses_saved_finds():
+    """Bug sweep 2026-10-09 #25: a second run of the same label on the same
+    day reads its finds log back and never pays a vendor twice."""
+    attio = {'companies': [_company('c-r', 'r.example.com', catch_all='No')],
+             'people': [_person('p-r', 'Ada', 'Ames', 'c-r')], 'queue': []}
+    vendors = {'verify': {'ada@r.example.com': 'valid'}, 'garbage': {}, 'vendor_errors': [],
+               'finds': {'findymail': {'ada ames@r.example.com': 'ada@r.example.com'}}}
+    picks = [{'record_id': 'p-r', 'campaign_ids': ['1']}]
+    with tempfile.TemporaryDirectory() as d:
+        fakes, sent = _fakes(attio, vendors, dry_run=True)
+        run_contact(picks=picks, apply=False, label='t', today=TODAY, runs_directory=d, **fakes)
+        check('first run: findymail asked', sum('findymail' in u for u, _ in sent), 1)
+        fakes, sent = _fakes(attio, vendors, dry_run=True)
+        code, report = run_contact(picks=picks, apply=False, label='t', today=TODAY,
+                                   runs_directory=d, **fakes)
+        _balanced('rerun', report)
+        row = _rows(report)['p-r']
+        check('rerun: findymail never asked again', sum('findymail' in u for u, _ in sent), 0)
+        check('rerun: found from the saved find', (row['outcome'], row['email']),
+              ('found_verified', 'ada@r.example.com'))
+        check('rerun: counted as reused, not charged',
+              (report['report']['reused_finds'],
+               report['cost']['by_kind'].get('findymail_find', 0)),
+              (1, 0))
+        logs = [n for n in os.listdir(d) if n.endswith('-contact-finds.jsonl')]
+        with open(os.path.join(d, logs[0])) as f:
+            check('rerun: the find is logged once', len(f.readlines()), 1)
+
+
 TESTS = [
+    test_invalid_find_gets_the_later_vendors,
+    test_shared_inbox_is_not_a_find,
+    test_vendor_error_is_never_stamped,
+    test_short_and_whole_names,
+    test_retry_failed_skips_email_taken,
+    test_rerun_reuses_saved_finds,
     test_vocabulary_shape,
     test_pick_person_ledger_id,
     test_fixture_files,

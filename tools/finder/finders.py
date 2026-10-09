@@ -186,6 +186,14 @@ class Finder:
             batch = people[index:index + self.batch_size]
             try:
                 response = self._send(batch)
+                kind, detail = self._classify(response)
+                if kind == 'error' and self._retryable(response):
+                    # a server error is asked once more before the batch
+                    # (up to 50 people at Prospeo) is given up on (bug
+                    # sweep 2026-10-09 #15: two INTERNAL_ERROR batches
+                    # left 100 people untried)
+                    response = self._send(batch)
+                    kind, detail = self._classify(response)
             except Exception as error:  # an adapter's own bug never crashes the run
                 for person in batch:
                     results.append(Find(person_id=person.ledger_id, vendor=self.name,
@@ -194,7 +202,6 @@ class Finder:
                 index += len(batch)
                 continue
 
-            kind, detail = self._classify(response)
             if kind is not None and self._says_no_match(response):
                 # The vendor's documented "no match" answer, sent as an error
                 # status: a real miss, not a failure to answer.
@@ -244,6 +251,13 @@ class Finder:
 
     def _classify(self, response: Response) -> tuple[str | None, str]:
         return classify(response)
+
+    def _retryable(self, response: Response) -> bool:
+        """An error worth one more try: a 5xx, or Prospeo's documented
+        `INTERNAL_ERROR` (sent as HTTP 400)."""
+        body = response.body if isinstance(response.body, dict) else {}
+        return response.status >= 500 or \
+            str(body.get('error_code') or '').upper() == 'INTERNAL_ERROR'
 
     def _send(self, batch: list[Person]) -> Response:
         raise NotImplementedError
@@ -428,6 +442,11 @@ class PollingFinder(Finder):
 
     def _state(self, response: Response) -> str:
         raise NotImplementedError
+
+    def _retryable(self, response: Response) -> bool:
+        # never: a second `_send` starts a second search, and the first may
+        # already have been debited
+        return False
 
     def _send(self, batch: list[Person]) -> Response:
         started = self._start(batch[0])
@@ -644,9 +663,48 @@ def build_vendors(config: dict, env: Mapping[str, str], *,
     return vendors
 
 
+# Shared inboxes a vendor can hand back as a person's own address (bug sweep
+# 2026-10-09 #17: info@bobschmitzproperties.com was re-verified as Bob's).
+ROLE_WORDS = frozenset({'info', 'office', 'leasing', 'rent', 'admin', 'contact', 'hello',
+                        'sales', 'support', 'management', 'frontdesk', 'team'})
+
+
+def not_personal(first: str | None, last: str | None, email: str | None) -> str | None:
+    """Why a vendor's find is not this person's own address, or None.
+
+    Its local part (letters only) is a role word (`ROLE_WORDS`), or it holds
+    no trace of the name: no name part of 3+ letters, no 2-letter part at
+    its start or end, it does not start with the first name's first three
+    letters (chris@ for Christopher), and it is not the initials (jd@).
+    whisperhollow@bannerapartments.com came back for Marci Patton,
+    Leasing Manager, and was queued (bug sweep 2026-10-09 #17)."""
+    local = (email or '').split('@', 1)[0].lower()
+    letters = re.sub(r'[^a-z]', '', local)
+    if not letters:
+        return f'no letters in {local}@'
+    if letters in ROLE_WORDS:
+        return f'shared inbox {local}@'
+    first_parts = re.findall(r'[a-z]+', (first or '').lower())
+    parts = first_parts + re.findall(r'[a-z]+', (last or '').lower())
+    if not parts:
+        return None  # no name to compare with: nothing to judge on
+    if any(len(p) >= 3 and p in letters for p in parts):
+        return None
+    if any(len(p) == 2 and (letters.startswith(p) or letters.endswith(p)) for p in parts):
+        return None
+    if first_parts and len(first_parts[0]) >= 3 and letters.startswith(first_parts[0][:3]):
+        return None
+    initials = ''.join(p[0] for p in parts)
+    if letters in (initials, initials[::-1]):
+        return None
+    return f'no trace of the name in {local}@'
+
+
 def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
                    on_found: Callable[[Find], None], budget,
-                   config: dict, calls: list | None = None) -> tuple[list[Person], list[Person]]:
+                   config: dict, calls: list | None = None,
+                   screen: Callable[[Person, str], str | None] | None = None,
+                   ) -> tuple[list[Person], list[Person]]:
     """`stage.arrive(people)` once, then walks `config['finder_order']` in
     order, passing only the still-unfound people to each next vendor.
 
@@ -699,6 +757,13 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
     `calls`, when given, gets one entry per vendor answer per person:
     `{person_id, vendor, http_status, verdict, detail}`, so a report can
     show what every vendor actually answered.
+
+    `screen`, when given, reads every find before it is taken: a reason
+    (`not_personal`'s, or the contact step's "vulnv just rejected this
+    address") flags `finder:rejected_find` and the find counts as that
+    vendor's miss, so the row goes on to the next rung (2026-10-09). The
+    vendor still charged for it. A find with `credits` 0 (one read back
+    from today's finds log, never paid again) is not charged to `budget`.
     """
     stage.arrive(people)
 
@@ -749,16 +814,26 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
                 # answered, so it is an error, never a miss
                 find = Find(person_id=person.ledger_id, vendor=vendor.name, verdict='error',
                             detail='no verdict from the adapter')
+            rejected = (screen(person, find.email or '')
+                        if find.verdict == 'found' and screen is not None else None)
             if calls is not None:
                 calls.append({'person_id': person.ledger_id, 'vendor': vendor.name,
                               'http_status': find.http_status, 'verdict': find.verdict,
-                              'detail': find.detail})
-            if find.verdict == 'found':
+                              'detail': (f'rejected {find.email}: {rejected}' if rejected
+                                         else find.detail)})
+            if find.verdict == 'found' and find.credits:
+                paid += 1
+            if rejected:
+                # not this person's own address: a miss at this rung
+                stage.flag(person, 'finder:rejected_find',
+                           detail=f'{vendor.name} {find.email}: {rejected}'[:200])
+                attempted_ids.add(person.ledger_id)
+                still_pending.append(person)
+            elif find.verdict == 'found':
                 person.email = find.email
                 person.email_source = vendor.name
                 if find.off_domain:
                     stage.flag(person, 'finder:off_domain')
-                paid += 1
                 found.append(person)
             elif find.verdict == 'refused':
                 # NOT a stop: this rung is out of credits for this row, but
