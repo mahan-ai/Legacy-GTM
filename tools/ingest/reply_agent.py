@@ -2684,6 +2684,93 @@ class Agent:
         self.log(kind="objection_stats", **{k: v for k, v in result.items() if k != "ok"})
         return result
 
+    # morning digest (Luka, 2026-10-09) --------------------------------------
+
+    def digest_items(self) -> list[dict]:
+        """Everything waiting on Luka, oldest first: each thread's open draft
+        (status `pending` and not older than the thread's last send or newest
+        draft: the rule Send applies), every pending referral card, and every
+        pending "Unsubscribe?" card (`is_pending_unsub`: on the thread state,
+        a dict on it, its open draft, or a referrals/ record)."""
+        now, items, seen = self.now(), [], set()
+
+        def add(kind: str, name, company, since, link: str, lead, ref: str) -> None:
+            if ref in seen:
+                return
+            seen.add(ref)
+            moment = _parse_time(since)
+            items.append({"type": kind, "name": str(name or "someone"), "company": str(company or ""),
+                          "since": _iso(moment) if moment else None,
+                          "waiting": waiting_text((now - moment).total_seconds() if moment else None),
+                          "link": link, "lead": lead or "", "ref": ref})
+
+        for key in self.store.list(f"{self.config.prefix}reply-threads/"):
+            try:
+                state = self.store.get(key) or {}
+            except Exception as e:
+                self.log(kind="digest_skip", key=key, error=type(e).__name__)
+                continue
+            lead = state.get("lead_email") or ""
+            name, company = state.get("lead_name") or lead, digest_company(state)
+            channel, thread_ts = state.get("channel"), state.get("thread_ts")
+            for draft_id in state.get("open_drafts") or []:
+                try:
+                    draft = self.store.get(self.draft_key(draft_id)) or {}
+                except Exception as e:
+                    self.log(kind="digest_skip", draft=draft_id, error=type(e).__name__)
+                    continue
+                created = str(draft.get("created_at") or "")
+                if draft.get("status") != "pending" or str(state.get("last_sent_at") or "") > created \
+                        or str(state.get("last_draft_at") or "") > created:
+                    continue
+                add(digest_type(draft, state, draft_id), draft.get("lead_name") or name, company,
+                    created, record_link(draft, channel, thread_ts), lead, f"draft:{draft_id}")
+            for field_name, rec in [("", state)] + [(k, v) for k, v in state.items() if isinstance(v, dict)]:
+                if is_pending_unsub(rec):
+                    since = next((rec.get(k) for k in ("created_at", "asked_at", "at") if rec.get(k)),
+                                 state.get("last_reply_at") or state.get("opened_at"))
+                    add("unsubscribe?", name, company, since, record_link(rec, channel, thread_ts), lead,
+                        f"unsub:{key}:{field_name}")
+        for key in self.store.list(f"{self.config.prefix}referrals/"):
+            try:
+                rec = self.store.get(key) or {}
+            except Exception as e:
+                self.log(kind="digest_skip", key=key, error=type(e).__name__)
+                continue
+            if rec.get("status") != "pending":
+                continue
+            unsub = str(rec.get("kind") or "").startswith("unsub")
+            add("unsubscribe?" if unsub else "referral",
+                rec.get("y_name") or rec.get("lead_name") or rec.get("y_email") or rec.get("lead_email"),
+                rec.get("company") or rec.get("company_name"), rec.get("created_at"),
+                record_link(rec, self.config.channel), rec.get("y_email") or rec.get("lead_email"),
+                f"referral:{key}")
+        items.sort(key=lambda i: (i["since"] is None, i["since"] or ""))
+        return items
+
+    def digest(self, apply: bool = False) -> dict:
+        """`reply_agent digest` / EventBridge 07:00 UTC daily: ONE top-level
+        message in #alerts, "☀️ Morning: N drafts waiting", one line per
+        item (`digest_items`) linking to its thread; nothing at all when
+        nothing waits. Dry unless `apply`. The drafts stay in their threads."""
+        items = self.digest_items()
+        text, blocks = digest_message(items)
+        result = {"ok": True, "action": "digest", "apply": apply, "count": len(items),
+                  "header": text if items else "", "items": items, "posted": False}
+        if items and apply:
+            try:
+                ts = self.slack.post(self.config.channel, text, blocks)
+            except ReplyAgentError as e:
+                result.update(ok=False, error=str(e))
+            else:
+                result.update(posted=True, link=slack_thread_link(self.config.channel, ts))
+        by_type: dict[str, int] = {}
+        for item in items:
+            by_type[item["type"]] = by_type.get(item["type"], 0) + 1
+        self.log(kind="digest", apply=apply, count=len(items), posted=result["posted"], by_type=by_type,
+                 **({"error": result["error"]} if result.get("error") else {}))
+        return result
+
     # follow-up dates (2026-10-08) -----------------------------------------
 
     def followups(self, apply: bool = False) -> dict:
@@ -8118,6 +8205,8 @@ def selftest() -> list[str]:
            and "Dev Test Realty" in user and "Luka -> them" in user and "them -> Luka" in user
            and "On Wed Luka wrote" not in user and reply_words in user, failures)
 
+    _digest_selftest(make, now, failures)
+
     print("helpers")
     _check("lane_of reads prod and dev campaign names",
            lane_of("podcast/Leasing/L4/C-suite/11-250/guest-invite") == "podcast"
@@ -8506,6 +8595,219 @@ def selftest() -> list[str]:
     return failures
 
 
+# ─────────────────────────────────────────────────────────── morning digest
+# Luka, 2026-10-09: "morning digest of all drafts. and they can be in the
+# threads". `Agent.digest` posts ONE top-level #alerts message listing every
+# item waiting on him, oldest first, each line linking to its thread.
+
+DIGEST_TYPES = ("reply draft", "follow-up", "objection", "referral", "unsubscribe?")
+
+
+def digest_header(count: int) -> str:
+    return f"☀️ Morning: {count} draft{'' if count == 1 else 's'} waiting"
+
+
+def is_pending_unsub(record) -> bool:
+    """An "Unsubscribe?" card still waiting on Luka: any record whose `kind`
+    starts with "unsub" (e.g. `unsub_confirm`) and whose `status` is
+    "pending"."""
+    return (isinstance(record, dict) and str(record.get("kind") or "").startswith("unsub")
+            and record.get("status") == "pending")
+
+
+def digest_type(draft: dict, state: dict, draft_id: str) -> str:
+    """reply draft / follow-up / objection / unsubscribe? for an open draft."""
+    gate = draft.get("gate") or []
+    if str(draft.get("kind") or "").startswith("unsub"):
+        return "unsubscribe?"
+    if draft.get("followup") or FOLLOWUP_DRAFT_REASON in gate \
+            or (state.get("follow_up") or {}).get("draft_id") == draft_id:
+        return "follow-up"
+    if OBJECTION_DRAFT_REASON in gate or (state.get("objection") or {}).get("draft_id") == draft_id:
+        return "objection"
+    return "reply draft"
+
+
+def waiting_text(seconds) -> str:
+    """'40m' under an hour, '14h' under 48 h, '3d 4h' above, '?' unknown."""
+    if seconds is None:
+        return "?"
+    s = max(0, int(seconds))
+    if s < 3600:
+        return f"{s // 60}m"
+    if s < 48 * 3600:
+        return f"{s // 3600}h"
+    return f"{s // 86400}d {s % 86400 // 3600}h"
+
+
+def _unmrkdwn(text: str) -> str:
+    return text.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+
+
+def digest_company(state: dict) -> str:
+    """The lead's company: the state's own field (follow-up states carry
+    it), else the alert parent's Company field, else the compact parent's
+    "Name (Company)"."""
+    if state.get("company_name"):
+        return str(state["company_name"])
+    name = events_mod._mrkdwn(str(state.get("lead_name") or ""))
+    for block in state.get("parent_blocks") or []:
+        for f in block.get("fields") or []:
+            text = str((f or {}).get("text") or "")
+            if text.startswith("*Company*\n"):
+                value = _unmrkdwn(text.split("\n", 1)[1]).strip()
+                return "" if value == "not on file" else value
+        text = str(((block.get("text") or {}).get("text")) or "")
+        found = re.search(re.escape(name) + r" \((.+?)\)(?: · |$)", text) if name else None
+        if found:
+            return _unmrkdwn(found.group(1))
+    return ""
+
+
+def record_link(record: dict, channel: str | None = None, thread_ts: str | None = None) -> str:
+    """The thread a draft or card lives in (`slack_thread_link`): a card's
+    parent, else the record's thread, else the given thread."""
+    card = record.get("card") if isinstance(record.get("card"), dict) else {}
+    ts = (card.get("parent_ts") or card.get("ts") or record.get("thread_ts") or record.get("parent_ts")
+          or thread_ts or record.get("ts"))
+    return slack_thread_link(card.get("channel") or record.get("channel") or channel, ts)
+
+
+def digest_line(item: dict) -> str:
+    """'• Name (Company) · reply draft · waiting 14h · <link|open thread>'."""
+    m = events_mod._mrkdwn
+    who = m(item.get("name") or "someone") + (f" ({m(item['company'])})" if item.get("company") else "")
+    link = f" · <{item['link']}|open thread>" if item.get("link") else ""
+    return f"• {who} · {item.get('type')} · waiting {item.get('waiting')}{link}"
+
+
+def digest_message(items: list[dict]) -> tuple[str, list]:
+    """The header + the lines, packed into sections under Slack's limits."""
+    header = digest_header(len(items))
+    blocks: list = [{"type": "header", "text": {"type": "plain_text", "text": header, "emoji": True}}]
+    chunk = ""
+    for line in (digest_line(i) for i in items):
+        if chunk and len(chunk) + 1 + len(line) > 2900:
+            blocks.append(_section(chunk))
+            chunk = ""
+        chunk = f"{chunk}\n{line}" if chunk else line
+    if chunk:
+        blocks.append(_section(chunk))
+    if len(blocks) > 50:
+        blocks = blocks[:49] + [_context("…and more, oldest shown first")]
+    return header, blocks
+
+
+def _digest_selftest(make, now: datetime, failures: list[str]) -> None:
+    print("morning digest (Luka, 2026-10-09)")
+    a0, f0, _ = make()
+    r0 = a0.digest(apply=True)
+    _check("nothing waiting: no post, no header, count 0",
+           r0.get("ok") and r0.get("count") == 0 and not r0.get("posted") and r0.get("header") == ""
+           and not f0.slack("chat.postMessage"), failures)
+
+    a, f, s = make()
+    p = a.config.prefix
+
+    def ago(hours: float) -> str:
+        return _iso(now - timedelta(hours=hours))
+
+    def thread(email: str, ts: str, **extra) -> None:
+        s.data[a.thread_key(email)] = {"channel": "C-TEST", "thread_ts": ts, "lead_email": email, **extra}
+
+    def draft(draft_id: str, email: str, ts: str, hours: float, status="pending", **extra) -> None:
+        s.data[a.draft_key(draft_id)] = {"id": draft_id, "status": status, "lead_email": email,
+                                        "channel": "C-TEST", "thread_ts": ts, "created_at": ago(hours),
+                                        **extra}
+
+    alert_parent = [{"type": "header", "text": {"type": "plain_text", "text": POSITIVE_TITLE}},
+                    {"type": "section", "fields": [{"type": "mrkdwn", "text": "*Person*\nDana Podcast"},
+                                                   {"type": "mrkdwn", "text": "*Company*\nDev &amp; Test Realty"}]}]
+    thread("dana@x.com", "1760000000.000100", lead_name="Dana Podcast", parent_blocks=alert_parent,
+           open_drafts=["d-reply"], last_draft_at=ago(3))
+    draft("d-reply", "dana@x.com", "1760000000.000100", 3, lead_name="Dana Podcast", gate=["question: needs your call"])
+    thread("john@x.com", "1760000000.000200", kind="objection", lead_name="John Mcgeown",
+           parent_blocks=[_section("\U0001F7E1 *Soft no* · John Mcgeown (High Fidelity Realty) · sales/x")],
+           objection={"type": "soft_no", "draft_id": "d-obj"}, open_drafts=["d-obj"], last_draft_at=ago(20))
+    draft("d-obj", "john@x.com", "1760000000.000200", 20, lead_name="John Mcgeown",
+          gate=[OBJECTION_DRAFT_REASON])
+    thread("clint@x.com", "1760000000.000300", kind="followup", lead_name="Clint Thomas", company_name="Portico",
+           follow_up={"date": "2026-10-08", "draft_id": "d-fu"}, open_drafts=["d-fu"], last_draft_at=ago(1))
+    draft("d-fu", "clint@x.com", "1760000000.000300", 1, lead_name="Clint Thomas", followup=True,
+          gate=[FOLLOWUP_DRAFT_REASON])
+    # Not waiting: a sent draft, a superseded one not open, a draft older than the thread's last send.
+    thread("greg@x.com", "1760000000.000400", lead_name="Greg", open_drafts=["d-sent"], last_sent_at=ago(2))
+    draft("d-sent", "greg@x.com", "1760000000.000400", 5, status="sent")
+    draft("d-old", "greg@x.com", "1760000000.000400", 6, status="superseded")
+    thread("bill@x.com", "1760000000.000500", lead_name="Bill", open_drafts=["d-stale"], last_sent_at=ago(1))
+    draft("d-stale", "bill@x.com", "1760000000.000500", 4)
+    # Unsubscribe? cards: one nested on a thread, one as the thread's open draft; a done one is skipped.
+    thread("alison@x.com", "1760000000.000600", lead_name="Alison Sowers", company_name="Keener Management",
+           unsub={"kind": "unsub_confirm", "status": "pending", "created_at": ago(30)})
+    thread("pat@x.com", "1760000000.000700", lead_name="Pat", open_drafts=["d-unsub"], last_draft_at=ago(8))
+    draft("d-unsub", "pat@x.com", "1760000000.000700", 8, kind="unsub_confirm", lead_name="Pat")
+    thread("old@x.com", "1760000000.000800", lead_name="Old", unsub={"kind": "unsub_confirm", "status": "done"})
+    s.data[f"{p}referrals/alex%40x.com.json"] = {
+        "status": "pending", "kind": "replacement", "y_name": "Alexandra Haughey", "y_email": "alex@x.com",
+        "company": "PMC Property Group", "created_at": ago(50),
+        "card": {"channel": "C-TEST", "ts": "1760000000.000910", "parent_ts": "1760000000.000900"}}
+    for status in ("queued", "skipped", "stale"):
+        s.data[f"{p}referrals/{status}%40x.com.json"] = {"status": status, "y_name": status,
+                                                          "created_at": ago(60), "card": {}}
+    dry = a.digest(apply=False)
+    _check("dry run: lists, posts nothing",
+           dry.get("count") == 6 and not dry.get("posted") and not f.slack("chat.postMessage"), failures)
+    r = a.digest(apply=True)
+    got = [(i["name"], i["company"], i["type"], i["waiting"]) for i in r.get("items") or []]
+    _check("mixed: oldest first; types reply draft / follow-up / objection / referral / unsubscribe?",
+           got == [("Alexandra Haughey", "PMC Property Group", "referral", "2d 2h"),
+                   ("Alison Sowers", "Keener Management", "unsubscribe?", "30h"),
+                   ("John Mcgeown", "High Fidelity Realty", "objection", "20h"),
+                   ("Pat", "", "unsubscribe?", "8h"),
+                   ("Dana Podcast", "Dev & Test Realty", "reply draft", "3h"),
+                   ("Clint Thomas", "Portico", "follow-up", "1h")], failures)
+    _check("skipped: sent, superseded, older than the last send, done unsub, queued/skipped/stale referrals",
+           not any(i["ref"] in ("draft:d-sent", "draft:d-old", "draft:d-stale") or i["name"] in
+                   ("Old", "queued", "skipped", "stale") for i in r.get("items") or []), failures)
+    links = {i["name"]: i["link"] for i in r.get("items") or []}
+    _check("links: slack_thread_link of the lead's thread; a referral links to its card's parent",
+           links.get("Dana Podcast") == slack_thread_link("C-TEST", "1760000000.000100")
+           == "https://naironai.slack.com/archives/C-TEST/p1760000000000100"
+           and links.get("Alexandra Haughey") == "https://naironai.slack.com/archives/C-TEST/p1760000000000900"
+           and links.get("Alison Sowers") == "https://naironai.slack.com/archives/C-TEST/p1760000000000600"
+           and links.get("Pat") == "https://naironai.slack.com/archives/C-TEST/p1760000000000700", failures)
+    posts = f.slack("chat.postMessage")
+    body = posts[0]["body"] if posts else {}
+    shown = "\n".join(str((b.get("text") or {}).get("text") or "") for b in body.get("blocks") or [])
+    _check("ONE top-level post in #alerts headed '☀️ Morning: 6 drafts waiting'",
+           len(posts) == 1 and body.get("channel") == "C-TEST" and "thread_ts" not in body
+           and body.get("text") == "☀️ Morning: 6 drafts waiting"
+           and (body.get("blocks") or [{}])[0].get("type") == "header"
+           and r.get("posted") and r.get("link", "").startswith(f"{SLACK_WORKSPACE}/archives/C-TEST/p"),
+           failures)
+    _check("each line: name (company) · type · waiting Xh · <thread link|open thread>, in order",
+           "• Dana Podcast (Dev &amp; Test Realty) · reply draft · waiting 3h · "
+           "<https://naironai.slack.com/archives/C-TEST/p1760000000000100|open thread>" in shown
+           and shown.index("Alexandra Haughey") < shown.index("Alison Sowers") < shown.index("John Mcgeown")
+           < shown.index("Dana Podcast") < shown.index("Clint Thomas"), failures)
+    _check("helpers: 1 draft (singular), waiting 59m / 47h / 2d 0h / ?, unsub kinds",
+           digest_header(1) == "☀️ Morning: 1 draft waiting"
+           and [waiting_text(x) for x in (3599, 48 * 3600 - 1, 48 * 3600, None)] == ["59m", "47h", "2d 0h", "?"]
+           and is_pending_unsub({"kind": "unsubscribe", "status": "pending"})
+           and not is_pending_unsub({"kind": "unsub_confirm", "status": "unsubscribed"})
+           and not is_pending_unsub({"kind": "reply", "status": "pending"}), failures)
+    many = [{"name": f"Lead {n}", "type": "reply draft", "waiting": "1h",
+             "link": slack_thread_link("C", f"1.{n}")} for n in range(400)]
+    _, many_blocks = digest_message(many)
+    _check("400 items: under Slack's limits (≤ 50 blocks, sections ≤ 3000 chars)",
+           len(many_blocks) <= 50 and all(len(str((b.get("text") or {}).get("text") or "")) <= 3000
+                                          for b in many_blocks), failures)
+    f.slack_fail_hard, f.slack_invalid = True, 5
+    failed = a.digest(apply=True)
+    _check("a Slack failure is reported (ok false), never raised",
+           failed.get("ok") is False and failed.get("error") and not failed.get("posted"), failures)
+
+
 # The first 8 prod replies (the "Replies" tab, Oct 6-7) and the category
 # Luka gave each (2026-10-08): (email, the campaign on the tab, category id).
 CATEGORY_BACKFILL = (
@@ -8740,6 +9042,22 @@ def cmd_followups(args) -> int:
     return 0 if r.get("ok") else 1
 
 
+def cmd_digest(args) -> int:
+    """The morning digest now (EventBridge runs it daily 07:00 UTC)."""
+    r = _invoke(_agent_function(args.env), {"kind": "digest", "apply": bool(args.apply)})
+    for i in r.get("items") or []:
+        print(f"{i.get('name')}" + (f" ({i['company']})" if i.get("company") else "")
+              + f" · {i.get('type')} · waiting {i.get('waiting')}" + (f" · {i['link']}" if i.get("link") else ""))
+    if not r.get("ok"):
+        print(f"failed: {r.get('error') or r}")
+        return 1
+    print(f"{_agent_function(args.env)}: " + (
+        "nothing waiting, nothing posted" if not r.get("count")
+        else f"posted '{r.get('header')}' {r.get('link') or ''}" if r.get("posted")
+        else f"'{r.get('header')}' (dry run, nothing posted)"))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -8783,6 +9101,9 @@ def main(argv: list[str] | None = None) -> int:
     fu = sub.add_parser("followups", help="draft due follow-ups now (dry unless --apply)")
     fu.add_argument("--env", choices=("dev", "prod"), required=True)
     fu.add_argument("--apply", action="store_true")
+    dg = sub.add_parser("digest", help="the morning digest of drafts waiting on Luka (dry unless --apply)")
+    dg.add_argument("--env", choices=("dev", "prod"), required=True)
+    dg.add_argument("--apply", action="store_true")
     args = parser.parse_args(argv)
     if args.selftest:
         return 0 if not selftest() else 1
@@ -8796,6 +9117,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_reactions(args)
     if args.cmd == "followups":
         return cmd_followups(args)
+    if args.cmd == "digest":
+        return cmd_digest(args)
     if args.cmd == "add-followup":
         return cmd_add_followup(args)
     if args.cmd == "backfill-categories":

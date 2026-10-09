@@ -36,6 +36,8 @@
 #   REFERRAL_LANES      lanes whose referrals are followed up. Default "sales".
 #   REPLY_CC            every reply the agent sends CCs this (Luka, 2026-10-08:
 #                       "ALL replies!"). Default luka@naironai.com.
+#   DIGEST=off          disable the daily 07:00 UTC morning digest rule
+#                       (gtm-reply-agent-digest). Default on.
 # Referral follow-up rides the same agent and is off until .env carries
 # REFERRAL_CAMPAIGNS_JSON (the four referral/Leasing/L1..L4 ids, from
 # `referrals campaigns --env prod --apply` with REFERRAL_PROD_GO=1);
@@ -323,8 +325,33 @@ json.dump([{"Id": "reply-agent", "Arn": os.environ["AGENT_ARN"],
   aws events put-targets --rule "$FOLLOWUP_RULE" --region "$REGION" \
     --targets "file://$TARGETS_FILE" >/dev/null
   rm -f "$TARGETS_FILE"
+  # Morning digest (Luka 2026-10-09): every day 07:00 UTC (8am UK in summer
+  # time, 7am after the clocks go back) EventBridge invokes the agent with
+  # {"kind": "digest", "apply": true}: ONE #alerts message listing every
+  # draft / card waiting on Luka, nothing when none. DIGEST=off disables the
+  # rule (it stays, idle). Idempotent: put-rule / put-targets replace,
+  # add-permission once.
+  DIGEST="${DIGEST:-on}"
+  DIGEST_RULE="gtm-reply-agent-digest"
+  aws events put-rule --name "$DIGEST_RULE" --region "$REGION" \
+    --state "$([ "$DIGEST" = on ] && echo ENABLED || echo DISABLED)" \
+    --schedule-expression "cron(0 7 * * ? *)" >/dev/null
+  DIGEST_RULE_ARN=$(aws events describe-rule --name "$DIGEST_RULE" --region "$REGION" --query Arn --output text)
+  aws lambda add-permission --function-name "$REPLY_FUNCTION" --region "$REGION" \
+    --statement-id digest-schedule --action lambda:InvokeFunction \
+    --principal events.amazonaws.com --source-arn "$DIGEST_RULE_ARN" >/dev/null 2>&1 || true
+  DIGEST_TARGETS=$(mktemp -t gtm-digest-targets)
+  AGENT_ARN="$AGENT_ARN" python3 -c '
+import json, os, sys
+json.dump([{"Id": "reply-agent", "Arn": os.environ["AGENT_ARN"],
+            "Input": json.dumps({"kind": "digest", "apply": True})}], sys.stdout)
+' > "$DIGEST_TARGETS"
+  aws events put-targets --rule "$DIGEST_RULE" --region "$REGION" \
+    --targets "file://$DIGEST_TARGETS" >/dev/null
+  rm -f "$DIGEST_TARGETS"
   echo "fast reply: $REPLY_FUNCTION ready (autosend $REPLY_AUTOSEND), gtm-ingest hands replies to it"
   echo "follow-ups: $FOLLOWUP_RULE weekdays 13:00 UTC"
+  echo "digest: $DIGEST_RULE daily 07:00 UTC ($DIGEST)"
 else
   echo "fast reply: OFF (FAST_REPLY=off), gtm-ingest alerts as before"
 fi

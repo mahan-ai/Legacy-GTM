@@ -14,6 +14,7 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "rebuild_cards", "apply": bool}   from `referrals rebuild-cards`
     {"kind": "refresh_cards", "apply": bool}   from `referrals refresh-cards`
     {"kind": "followups", "apply": bool}       EventBridge (weekdays 13:00 UTC) / `reply_agent followups`
+    {"kind": "digest", "apply": bool}          EventBridge (daily 07:00 UTC) / `reply_agent digest`
     {"kind": "objection_stats"}                from `reply_agent objection-stats`
     {"kind": "rebuild_parents", "apply", "days"}  from `reply_agent rebuild-parents`
     {"kind": "reactions", "apply": bool}       from `reply_agent reactions` (status reactions backfill)
@@ -147,6 +148,9 @@ def _handle(event: dict, context) -> dict:
     if kind == "followups":
         # EventBridge weekdays 13:00 UTC ({"apply": true}), or `reply_agent followups`.
         return agent.followups(apply=bool(event.get("apply")))
+    if kind == "digest":
+        # EventBridge daily 07:00 UTC ({"apply": true}), or `reply_agent digest`.
+        return agent.digest(apply=bool(event.get("apply")))
     if kind == "add_followup":
         # `reply_agent add-followup`: a promise made outside the agent.
         return agent.add_followup(event.get("lead"), event.get("campaign_id"), event.get("date"),
