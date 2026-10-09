@@ -1178,23 +1178,40 @@ SENDER_NAME = "Luka Eric"
 GMAIL_QUOTE_STYLE = "margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"
 
 
-def our_quote(target: dict) -> str:
+def our_quote(target: dict, *, default_name: str = SENDER_NAME) -> str:
     """Our previous email, quoted the way Gmail quotes it, for the end of a
     chase touch / follow-up body (2026-10-09). Smartlead heads its own quote
     with the LEAD ("On <time> Greg Paielli <greg@...> wrote:") even when the
     quoted text is ours, so a bump on our SENT carries no reply_email_body
     and this instead: "On Thu, Oct 8, 2026 at 11:18 AM EDT Luka Eric
     <l.eric@...> wrote:" (US Eastern, labelled), then our stored email_body
-    in a gmail_quote blockquote, any quote nested inside it kept as is."""
+    in a gmail_quote blockquote, any quote nested inside it kept as is.
+    Also THEIR message under an inbox-check answer (`their_quote_source`,
+    `default_name=""`: no name known -> "On <time> <address> wrote:")."""
     moment = _parse_time(target.get("time"))
     when = f"On {_et(moment).strftime('%a, %b %-d, %Y at %-I:%M %p %Z')} " if moment else "On "
-    name = html_mod.escape(target.get("from_name") or SENDER_NAME)
+    name = html_mod.escape(target.get("from_name") or default_name)
     address = html_mod.escape(target.get("from") or "")
-    who = f'{name} &lt;<a href="mailto:{address}">{address}</a>&gt;' if address else name
+    link = f'&lt;<a href="mailto:{address}">{address}</a>&gt;'
+    who = (f"{name} {link}" if name else link) if address else name
     return ('<br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">'
             f'{when}{who} wrote:<br></div>'
             f'<blockquote class="gmail_quote" style="{GMAIL_QUOTE_STYLE}">'
             f'{target.get("email_body") or ""}</blockquote></div>')
+
+
+def their_quote_source(ev: dict, state: dict) -> dict:
+    """What `our_quote` quotes under an inbox-check answer (audit
+    2026-10-09: those went out with no quote at all): their message's time,
+    their name and address (the hand-off's `reply_from`, else the lead) and
+    the body InboxKit gave (`reply_raw`; plain text made HTML)."""
+    given = ev.get("reply_from") or {}
+    address = str(given.get("email") or ev.get("lead_email") or state.get("lead_email") or "").strip()
+    name = str(given.get("name") or ev.get("lead_name") or state.get("lead_name") or "").strip()
+    raw = str(ev.get("reply_raw") or ev.get("reply_text") or "")
+    body = raw if re.search(r"<(p|div|br|span|table|html|body)\b", raw, re.I) else text_to_html(raw)
+    return {"time": ev.get("reply_time"), "email_body": body, "from": address,
+            "from_name": "" if "@" in name else name}
 
 
 def replaced_blocks(header: str, text: str) -> tuple[str, list]:
@@ -3296,7 +3313,7 @@ class Agent:
         item = {"lead": email, "name": state.get("lead_name"), "lane": lane}
 
         def done(p: dict, action: str, **extra) -> dict:
-            used = [t.get("asset") for t in chase_mod.touches(state)]
+            used = chase_mod.used_links(state)
             key, url = chase_mod.touch_asset(p["touch"], lane, self.config.assets, used) \
                 if p["touch"] and not p.get("pending") else (None, "")
             item.update(status=p["status"], touches_sent=p["sent"], touch=p["touch"], due=p["due"],
@@ -3317,6 +3334,13 @@ class Agent:
             if sent and sent > (chase_mod.our_last_email(state) or sent - timedelta(seconds=1)):
                 state["smartlead_last_sent_at"] = _iso(sent)
                 p = chase_mod.plan(state, now)
+        if email and p["touch"] in (1, 2) and not p.get("pending") and state.get("campaign_id"):
+            # The links our emails already carried (Bill Sisson, 2026-10-09: the
+            # guest page was in our answer): the listing and Attio's next step
+            # never name one again; `_chase_turn` reads them fresh too.
+            urls = self._chase_sent_urls(state)
+            if urls is not None:
+                state["sent_urls"] = urls
         if not email or chase_mod.due_touch(state, now) is None:
             if apply and email:
                 p = self._chase_refresh(state, plan=p) or p
@@ -3407,6 +3431,20 @@ class Agent:
             return None
         return chase_mod.history_facts(history)["last_sent"]
 
+    def _chase_sent_urls(self, state: dict) -> list[str] | None:
+        """Every link in our SENT bodies in Smartlead's history for this
+        thread (`chase.sent_urls`), or None when it can't be read (the
+        record's last `sent_urls` stand)."""
+        try:
+            lead_id = state.get("lead_id") or self.smartlead.lead_id(state["lead_email"])
+            if not lead_id:
+                return None
+            history = self.smartlead.history(str(state["campaign_id"]), str(lead_id))
+        except Exception as e:
+            self.log(kind="chase_history", lead=state.get("lead_email"), error=type(e).__name__)
+            return None
+        return chase_mod.sent_urls(history)
+
     def _chase_booked(self, email: str, as_given: str | None = None) -> tuple[dict | None, str]:
         """(the booking that stops the chase or None, "checked" / "not
         checked (...)"). `cal.Cal.bookings_for` with CAL_API_KEY (it asks
@@ -3451,8 +3489,10 @@ class Agent:
         try:
             ctx = self._gather(ev, state)
             lane = ctx["lane"]
+            # Never a link an email of ours already carried (Bill Sisson,
+            # 2026-10-09): this chase's touches + every link in our SENT bodies.
             key, url = chase_mod.touch_asset(touch, lane, self.config.assets,
-                                             [t.get("asset") for t in chase_mod.touches(state)])
+                                             chase_mod.used_links(state, ctx.get("sent_urls")))
             last = chase_mod.our_last_email(state)
             messages = build_messages(
                 pack=load_pack(self.config.context_dir, lane), assets=self.config.assets, lane=lane,
@@ -3491,6 +3531,8 @@ class Agent:
             {"touch": touch, "draft_id": result["draft_id"], "drafted_at": at, "asset": url or None,
              "asset_key": key, "from_date": p.get("from_date"),
              "answer_at": p.get("answer_at") or fresh.get("chase_answer_at")})
+        if ctx.get("sent_urls") is not None:
+            fresh["sent_urls"] = ctx["sent_urls"]
         follow = fresh.get("follow_up") or {}
         if p.get("from_date") and follow.get("date"):
             follow.update(drafted_at=at, draft_id=result["draft_id"])
@@ -3523,7 +3565,7 @@ class Agent:
             p = plan if plan is not None and not marked else chase_mod.plan(state, self.now())
             brief = ""
             if p["touch"] and not p.get("pending"):
-                used = [t.get("asset") for t in chase_mod.touches(state)]
+                used = chase_mod.used_links(state)
                 key, url = chase_mod.touch_asset(p["touch"], lane_of(state.get("campaign_name")),
                                                  self.config.assets, used)
                 brief = chase_mod.touch_brief(p["touch"], key, url, with_url=False)
@@ -4802,7 +4844,7 @@ class Agent:
             # our SENT's stats_id alone (verified live 2026-10-08: same
             # thread, no reply_message_id needed).
             target = {"stats_id": sl.get("stats_id"), "message_id": None, "time": None,
-                      "email_body": ""}
+                      "email_body": "", "quote": their_quote_source(ev, state)}
             reply_text = html_to_text(ev.get("reply_raw") or ev.get("reply_text"))
             reply_moment = _parse_time(ev.get("reply_time"))
             thread.append({"who": "them", "time": ev.get("reply_time"), "subject": None,
@@ -4825,7 +4867,8 @@ class Agent:
         return {"campaign_id": campaign_id, "campaign_name": campaign_name, "lead_id": lead_id,
                 "lane": lane_of(campaign_name), "thread": thread, "reply_text": reply_text,
                 "reply_moment": reply_moment, "target": target, "guard_notes": notes,
-                "app_url": sl.get("app_url") or sl.get("inbox_link"), **who}
+                "app_url": sl.get("app_url") or sl.get("inbox_link"),
+                "sent_urls": chase_mod.sent_urls(history), **who}
 
     def _correspondents(self, ev: dict, state: dict, raw: dict | None) -> dict:
         """Who wrote this reply and who else is on it (2026-10-09: a colleague
@@ -4895,6 +4938,11 @@ class Agent:
                 body["email_body"] += our_quote(target)
             else:
                 body["reply_email_body"] = target["email_body"]
+        elif target.get("quote"):
+            # An inbox-check answer (a Microsoft sender's reply found before
+            # Smartlead saw it): no message id, so Smartlead quotes nothing;
+            # we quote THEIR message ourselves, Gmail's format (audit 2026-10-09).
+            body["email_body"] += our_quote(target["quote"], default_name="")
         cc = cc_join(self.config.reply_cc, ctx.get("cc_extra"))
         if cc:
             # The one place a reply is sent: every path (auto, Send, Book it,
@@ -9247,6 +9295,24 @@ def selftest() -> list[str]:
            and send100.get("cc") == "luka-cc@naironai.com"
            and not any("not in Smartlead" in g for g in r100.get("gate", [])), failures)
     _check("...and the model still sees their reply in the thread", reply_words in user100, failures)
+    html100 = str(send100.get("email_body") or "")
+    head100, _, quoted100 = html100.partition('<br><div class="gmail_quote">')
+    _check("...our answer ends with OUR quote of THEIR message (audit 2026-10-09: it went out with none), Gmail's "
+           "format: 'On Thu, Oct 8, 2026 at 3:39 AM EDT Dana Podcast <lukaeric@naironapp.com> wrote:' over "
+           "their body; no reply_email_body, exactly one quote",
+           "reply_email_body" not in send100 and head100 and reply_words not in head100
+           and 'On Thu, Oct 8, 2026 at 3:39 AM EDT Dana Podcast &lt;<a href="mailto:lukaeric@naironapp.com">'
+               'lukaeric@naironapp.com</a>&gt; wrote:' in quoted100
+           and f"<p>{reply_words}</p></blockquote></div>" in quoted100
+           and html100.count(" wrote:") == 1 and "Luka Eric" not in quoted100, failures)
+    plain = their_quote_source({"reply_raw": "Yes please.\nThu works\n\nSam", "reply_time": "2026-10-08T15:00:00Z",
+                                "reply_from": {"email": "sam@x.com", "name": None}}, {"lead_name": "sam@x.com"})
+    _check("their_quote_source: InboxKit's plain text becomes HTML (escaped, line breaks kept); no name known -> "
+           "'On ... <sam@x.com> wrote:', never 'Luka Eric'",
+           plain == {"time": "2026-10-08T15:00:00Z", "email_body": "<p>Yes please.<br>Thu works</p><p>Sam</p>",
+                     "from": "sam@x.com", "from_name": ""}
+           and 'EDT &lt;<a href="mailto:sam@x.com">sam@x.com</a>&gt; wrote:' in our_quote(plain, default_name="")
+           and "Luka Eric" not in our_quote(plain, default_name=""), failures)
 
     print("Smartlead categories (Luka, 2026-10-08)")
     jev_ = lambda t, c=0.9: {"type": t, "confidence": c}
@@ -10896,9 +10962,9 @@ def _lead_lists_selftest() -> list[str]:
            and str(rep1.get("slack_thread", "")).startswith(f"{SLACK_WORKSPACE}/archives/C-TEST/p")
            and rep1.get("lane") == "podcast", failures)
     _check("...chase Scheduled: follow-up 1 two days after our auto-send (Thu Oct 8 -> Sat Oct 10 -> drafted "
-           "Fri Oct 9), last email from us set",
+           "Mon Oct 12, never the Friday before), last email from us set",
            rep1.get("chase_status") == lead_lists.SCHEDULED and rep1.get("next_step") == "Follow-up 1 if no reply"
-           and rep1.get("next_step_due") == "2026-10-09" and rep1.get("last_touch_at"), failures)
+           and rep1.get("next_step_due") == "2026-10-12" and rep1.get("last_touch_at"), failures)
     _check("a question drafted: interested (question), Waiting on Luka, send the draft",
            r2.get("decision") == "draft" and rep2.get("intent") == "question"
            and rep2.get("chase_status") == lead_lists.WAITING and rep2.get("next_step") == "Send the draft in Slack"
@@ -10999,13 +11065,15 @@ def chase_selftest() -> list[str]:
     key = f"dev/reply-threads/{urllib.parse.quote(email, safe='')}.json"
     out = io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-        # answered Thu Oct 8: not due that day; touch 1 (Sat Oct 10) is drafted Fri Oct 9
+        # answered Thu Oct 8: not due that day nor Fri Oct 9; touch 1 (Sat Oct 10) is drafted Mon Oct 12
         a, f, s, cal_gets = make()
         f.history = list(hist)
         s.put(key, greg())
         a.now = lambda: datetime(2026, 10, 8, 16, 0, tzinfo=timezone.utc)
         r_early = a.chase(apply=True)
         a.now = lambda: t0
+        r_fri = a.chase(apply=True)
+        a.now = lambda: datetime(2026, 10, 12, 13, 0, tzinfo=timezone.utc)
         f.model_outputs = [bump]
         r_due = a.chase(apply=True)
         st_due = s.get(key) or {}
@@ -11017,7 +11085,7 @@ def chase_selftest() -> list[str]:
         synced_due = list(synced)
         r_again = a.chase(apply=True)
         models_after_again = len(f.model_calls())
-        # Luka taps Send: touch 1 counted, touch 2 due 5 days after OUR ANSWER (Oct 13)
+        # Luka taps Send on Mon Oct 12: touch 1 counted, touch 2 due 5 days after OUR ANSWER (Oct 13)
         click = a.handle_action({"action": "send", "draft_id": draft_id, "user_name": "luka"})
         touch_send = (f.sends() or [{}])[-1].get("body") or {}
         st_sent = s.get(key) or {}
@@ -11075,6 +11143,24 @@ def chase_selftest() -> list[str]:
                                     [l for l in logs[logs_before:] if '"touch_target_fallback"' in l])
         queued_target = touch_target(list(hist) + [{"type": "SENT", "time": None, "stats_id": "st-1",
                                                      "message_id": None, "email_body": "<p>queued</p>"}])
+        # Bill Sisson (audit 2026-10-09): our ANSWER (not a chase touch) already
+        # carried the podcast guest page; touch 1 on his date never sends it again
+        bl, fbl, sbl, _ = make()
+        fbl.history = list(hist[:2]) + [{**hist[2], "email_body":
+                                         f'<p>Here it is: <a href="{guest}">{guest}</a></p>'}]
+        sbl.put(key, {**greg(), "follow_up": {"date": "2026-11-02", "promised_at": "2026-10-08T15:02:59.935Z"}})
+        bl.now = lambda: t0
+        r_bill_dry = bl.chase(apply=False)
+        r_bill_wait = bl.chase(apply=True)
+        st_bill_wait = sbl.get(key) or {}
+        bl.now = lambda: datetime(2026, 11, 2, 14, 0, tzinfo=timezone.utc)
+        fbl.model_outputs = [{"reply_text": "Hi Dana, you said to try back this week, so here I am.",
+                              "why": "their date"}]
+        r_bill = bl.chase(apply=True)
+        bill_draft = sbl.get(bl.draft_key((r_bill["threads"] or [{}])[0].get("draft_id") or "x")) or {}
+        bill_user = (((fbl.model_calls() or [{}])[0].get("body") or {}).get("messages") or [{}, {}])[1] \
+            .get("content", "")
+        st_bill = sbl.get(key) or {}
         # Booked on Cal.com: no draft, Booked
         b, fb, sb, _ = make(bookings=[{"status": "accepted", "uid": "bk1", "start": "2026-10-14T13:00:00.000Z",
                                        "attendees": [{"email": email}]}])
@@ -11196,12 +11282,13 @@ def chase_selftest() -> list[str]:
 
     print("chase on the agent (2026-10-09)")
     item_early = (r_early["threads"] or [{}])[0]
-    _check("Greg on Oct 8 (answered that day): touch 1 due Sat Oct 10, so Fri Oct 9; not drafted yet",
-           item_early.get("action") == "skip: not due" and item_early.get("due") == "2026-10-09"
-           and item_early.get("touch") == 1 and "podcast guest page" in item_early.get("would", ""),
-           failures)
+    _check("Greg on Oct 8 (answered that day): touch 1 due Sat Oct 10, so Mon Oct 12 (never the Friday before, "
+           "audit 2026-10-09); not drafted on Oct 8 nor on Fri Oct 9",
+           item_early.get("action") == "skip: not due" and item_early.get("due") == "2026-10-12"
+           and item_early.get("touch") == 1 and "podcast guest page" in item_early.get("would", "")
+           and (r_fri["threads"] or [{}])[0].get("action") == "skip: not due", failures)
     item_due = (r_due["threads"] or [{}])[0]
-    _check("Fri Oct 9 (the weekday before the Saturday due date): touch 1 drafted in the lead's thread, one "
+    _check("Mon Oct 12 (the workday after the Saturday due date): touch 1 drafted in the lead's thread, one "
            "model call, nothing sent",
            item_due.get("action") == "drafted" and models_due == 1 and sends_due == 0
            and len(posts_due) == 1 and posts_due[0]["body"].get("thread_ts") == "1700000000.000100",
@@ -11236,8 +11323,8 @@ def chase_selftest() -> list[str]:
     _check("a second run the same day: 'skip: already drafted', no second draft",
            (r_again["threads"] or [{}])[0].get("action") == "skip: already drafted" and models_after_again == 1,
            failures)
-    _check("Send: touch 1 counted (touch 1, last_touch_at), touch 2 due Tue Oct 13 (5 days after OUR ANSWER, "
-           "not after touch 1)",
+    _check("Send on Mon Oct 12: touch 1 counted (touch 1, last_touch_at), touch 2 due Tue Oct 13 (5 days after "
+           "OUR ANSWER, not after touch 1)",
            click.get("action") == "sent" and st_sent.get("touch") == 1 and st_sent.get("last_touch_at")
            and st_sent.get("chase_next_due") == "2026-10-13", failures)
     _check("...touch 1 goes on top of OUR latest SENT (Greg, 2026-10-09), read fresh at Send: its message id, "
@@ -11273,6 +11360,22 @@ def chase_selftest() -> list[str]:
                and body.get("email_stats_id") == "st-1"
                and body.get("cc") == "luka-cc@naironai.com,bob@devco.com" and len(fallback_logs) == 1,
                failures)
+    item_bill = (r_bill_dry["threads"] or [{}])[0]
+    _check("Bill (our answer already carried the podcast guest page): the dry listing on Oct 9 plans touch 1 on "
+           "Nov 2 with the academy, never the guest page; the run keeps the links on the record and Attio's next "
+           "step names the academy",
+           item_bill.get("due") == "2026-11-02" and academy in item_bill.get("would", "")
+           and guest not in item_bill.get("would", "")
+           and (r_bill_wait["threads"] or [{}])[0].get("action") == "skip: not due"
+           and st_bill_wait.get("sent_urls") == [guest]
+           and st_bill_wait.get("chase_next_step") == "touch 1: a short bump + the academy", failures)
+    _check("...Nov 2: touch 1 drafted with the academy (code adds it, the CHASE TOUCH section gives only it); the "
+           "guest page is nowhere in the draft or the touch's record",
+           (r_bill["threads"] or [{}])[0].get("action") == "drafted"
+           and academy in bill_draft.get("reply_text", "") and guest not in bill_draft.get("reply_text", "")
+           and f"this link written exactly once: {academy}" in bill_user
+           and [(t.get("touch"), t.get("asset_key"), t.get("asset")) for t in st_bill.get("chase_touches") or []]
+           == [(1, "academy_url", academy)] and st_bill.get("sent_urls") == [guest], failures)
     _check("touch_target: our latest SENT queued (time null) -> no target, the reason says queued",
            queued_target[0] is None and "queued" in queued_target[1]
            and touch_target([])[0] is None and touch_target(hist)[0] == {

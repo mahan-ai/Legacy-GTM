@@ -10,11 +10,12 @@ Code decides WHETHER and WHICH touch; the model only writes the words.
   after our answer"). Touch n is due a FIXED offset `OFFSETS[n-1]` days
   after OUR ANSWER to their latest reply (days 2, 5, 10 and 20 after it),
   not a gap after the previous touch. US Eastern calendar days.
-- A due date on a Saturday or Sunday is drafted on the Friday before (the
-  run is weekdays only; `weekday_due`). Never on the day of our previous
-  email, though: a touch is due the next weekday after it at the earliest
-  (an answer sent on a Friday would otherwise get touch 1, due Sunday, the
-  same Friday; a touch sent late would get the next one the same day).
+- A due date on a Saturday, a Sunday or a US holiday (`US_HOLIDAYS`) moves
+  FORWARD to the next workday (`next_workday`), never back: a touch never
+  comes before its offset (audit 2026-10-09: a Thursday answer got touch 1
+  the next day, Friday; now it gets it on Monday). Never on the day of our
+  previous email either: a touch is due the next workday after it at the
+  earliest (a touch sent late would get the next one the same day).
 - Any human reply from them resets the chase to touch 0 (the normal reply
   turn answers it); the offsets count again from our answer to it
   (`answer_at`, kept on the record as `chase_answer_at`).
@@ -34,12 +35,17 @@ Code decides WHETHER and WHICH touch; the model only writes the words.
 - Every touch is a DRAFT for Luka's Send in the lead's existing Slack thread.
   Each touch brings something new: 1 a short bump + the lane's link
   (`demo_url` sales, `podcast_info_url` podcast, `academy_url` content and
-  mentorship; never a booking page, no link while that is empty), 2 a
+  mentorship; never a booking page, no link while that is empty; when an
+  email of ours already carried it, the next unused asset of touch 2's list,
+  else no link), 2 a
   different asset the lane may link (`reply_agent.LANE_LINKS`; sales:
   `tour_video_url`, `faq_url`, `about_url`; the others `academy_url`: the
   first one set and not used yet), 3 one question, 4 ends exactly
   "Either way, I'll stop emailing." Assets are read with .get; empty ones
-  are skipped.
+  are skipped. "Used" = this chase's touch assets plus every link in OUR
+  SENT bodies in Smartlead's thread (`sent_urls`; audit 2026-10-09: Bill
+  Sisson got the podcast guest page in our answer, and touch 1 would have
+  sent it again).
 
 State lives on the S3 thread record (the engine; Attio only mirrors it):
 `touch` (touches SENT since their last reply), `chase_status`,
@@ -57,6 +63,7 @@ This module is pure scheduling + the touch prompt (stdlib only);
 from __future__ import annotations
 
 import argparse
+import html as html_mod
 import json
 import re
 import subprocess
@@ -200,24 +207,34 @@ def unsub_pending(state: dict | None) -> bool:
     return str(((state or {}).get("unsub_confirm") or {}).get("status") or "") in ("pending", "working")
 
 
-def weekday_due(day: date) -> date:
-    """The run is weekdays only: a due date on a Saturday or Sunday is
-    drafted on the Friday before."""
-    return day - timedelta(days=max(0, day.weekday() - 4))
+# US federal holidays, observed dates (a Saturday one is observed the Friday
+# before, a Sunday one the Monday after), 2026-2027: New Year's Day, MLK
+# Day, Presidents' Day, Memorial Day, Juneteenth, Independence Day, Labor
+# Day, Thanksgiving, Christmas. Columbus Day and Veterans Day are left out:
+# property management offices stay open (audit 2026-10-09). Extend before 2028.
+US_HOLIDAYS = frozenset(date.fromisoformat(d) for d in (
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07",
+    "2026-11-26", "2026-12-25",
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06",
+    "2027-11-25", "2027-12-24", "2027-12-31"))
 
 
-def next_weekday(day: date) -> date:
-    """`day`, or the Monday after when it is a Saturday or Sunday."""
-    return day + timedelta(days=(7 - day.weekday()) % 7 if day.weekday() >= 5 else 0)
+def next_workday(day: date) -> date:
+    """`day`, or the first day after it that is not a Saturday, a Sunday or
+    a US holiday (`US_HOLIDAYS`)."""
+    while day.weekday() >= 5 or day in US_HOLIDAYS:
+        day += timedelta(days=1)
+    return day
 
 
 def _due(base: date, days: int, after: datetime | None = None) -> str:
-    """`base` + `days`, a weekend moved to the Friday before, as YYYY-MM-DD;
-    never on or before the day of our previous email (`after`): the next
-    weekday after it at the earliest."""
-    due = weekday_due(base + timedelta(days=days))
+    """`base` + `days` as YYYY-MM-DD, a weekend or a US holiday moved FORWARD
+    to the next workday (never earlier than the offset); never on or before
+    the day of our previous email (`after`): the next workday after it at
+    the earliest."""
+    due = next_workday(base + timedelta(days=days))
     if after is not None:
-        due = max(due, next_weekday(et_date(after) + timedelta(days=1)))
+        due = max(due, next_workday(et_date(after) + timedelta(days=1)))
     return due.isoformat()
 
 
@@ -336,7 +353,8 @@ def plan(state: dict, now: datetime) -> dict:
         due = _due(date.fromisoformat(their[:10]), 0, our_last_email(state))
         return {**out, "status": WAITING_DATE if due > et_date(now).isoformat() else CHASING,
                 "touch": 1, "due": due, "from_date": their,
-                "why": f"they asked us to come back on {their}" + (f" (drafted Fri {due})" if due != their else "")}
+                "why": f"they asked us to come back on {their}" + (f" (drafted {due}, the next workday)"
+                                                                     if due != their else "")}
     last_reply, last_sent = their_last_reply(state), our_last_email(state)
     if not last_sent or (last_reply and last_reply > last_sent):
         return {**out, "status": WAITING_ANSWER, "why": "their reply is not answered yet (the reply turn owns it)"}
@@ -351,11 +369,12 @@ def plan(state: dict, now: datetime) -> dict:
         moment = anchor or last_sent
         base, since = et_date(moment), f"our answer ({et_date(moment).isoformat()})"
     due = _due(base, OFFSETS[n], last_sent)
-    target = (base + timedelta(days=OFFSETS[n])).isoformat()
+    target = base + timedelta(days=OFFSETS[n])
     return {**out, "touch": n + 1, "due": due,
             "why": f"{OFFSETS[n]} days after {since}" + (
-                "" if due == target else " (weekend: the Friday before)" if due < target
-                else " (not on the day of our last email: the next weekday)")}
+                "" if due == target.isoformat()
+                else " (a weekend or US holiday: the next workday)" if due == next_workday(target).isoformat()
+                else " (not on the day of our last email: the next workday)")}
 
 
 def due_touch(state: dict, now: datetime) -> dict | None:
@@ -433,24 +452,63 @@ def _asset_url(key: str, lane: str | None, assets: dict) -> str:
     return value.strip() if isinstance(value, str) and value.strip().startswith("http") else ""
 
 
+_URL_IN_BODY = re.compile(r"https?://[^\s\"'<>]+")
+
+
+def _norm_url(url) -> str:
+    """A link as compared for "already sent": no ?query, no trailing
+    punctuation or slash, lower case (the #fragment is kept: the tour video
+    and the FAQ are two anchors of one page)."""
+    base, _, fragment = str(url or "").strip().rstrip(".,;:!?)]}").partition("#")
+    return (base.split("?")[0].rstrip("/") + (f"#{fragment}" if fragment else "")).lower()
+
+
+def sent_urls(history) -> list[str]:
+    """Every link in OUR SENT bodies of Smartlead's message history (an href
+    or plain text, html entities read), in order, no repeats (audit
+    2026-10-09: Bill Sisson's answer carried the podcast guest page)."""
+    out: list[str] = []
+    for item in history or []:
+        if not isinstance(item, dict) or str(item.get("type") or "").upper() != "SENT":
+            continue
+        for url in _URL_IN_BODY.findall(html_mod.unescape(str(item.get("email_body") or ""))):
+            url = url.rstrip(".,;:!?)]}")
+            if url not in out:
+                out.append(url)
+    return out
+
+
+def used_links(state: dict, sent=None) -> list[str]:
+    """The links this lead already got from us: this chase's touch assets
+    plus every link in our SENT bodies (`sent`, read from Smartlead now;
+    else the record's `sent_urls` from the last run)."""
+    return [t.get("asset") for t in touches(state)] + list(
+        (state.get("sent_urls") if sent is None else sent) or [])
+
+
 def touch_asset(touch: int, lane: str | None, assets: dict, used=()) -> tuple[str | None, str]:
     """`(key, url)` this touch links to, or `(None, "")`: touch 1 the lane's
-    link (`TOUCH_1_ASSET`; never a booking page: no link while it is empty),
-    touch 2 the first asset this lane may link (`reply_agent.LANE_LINKS`,
-    the tour video for sales) that is set and not used earlier in this
-    chase, touches 3 and 4 none."""
+    link (`TOUCH_1_ASSET`; never a booking page: no link while it is empty;
+    already sent (`used`, e.g. in our answer): the next unused asset of
+    touch 2's list, else none), touch 2 the first asset this lane may link
+    (`reply_agent.LANE_LINKS`, the tour video for sales) that is set and not
+    used yet, touches 3 and 4 none."""
     from .reply_agent import LANE_LINKS
-    used = {u for u in used if u}
+    used = {_norm_url(u) for u in used if u}
+    allowed = set(LANE_LINKS.get(lane or "", ())) | ({"tour_video_url"} if lane == "sales" else set())
+    lane_assets = [k for k in TOUCH_2_ASSETS if k in allowed]
     if touch == 1:
-        keys = [k for k in (TOUCH_1_ASSET.get(lane or ""),) if k]
+        first = TOUCH_1_ASSET.get(lane or "")
+        if not (first and _asset_url(first, lane, assets)):
+            return None, ""
+        keys = [first] + [k for k in lane_assets if k != first]
     elif touch == 2:
-        allowed = set(LANE_LINKS.get(lane or "", ())) | ({"tour_video_url"} if lane == "sales" else set())
-        keys = [k for k in TOUCH_2_ASSETS if k in allowed]
+        keys = lane_assets
     else:
         keys = []
     for key in keys:
         url = _asset_url(key, lane, assets)
-        if url and url not in used:
+        if url and _norm_url(url) not in used:
             return key, url
     return None, ""
 
@@ -687,15 +745,35 @@ def _pure_selftest(failures: list[str]) -> None:
     print("chase: the cadence math (fixed offsets from OUR ANSWER, Luka 2026-10-09)")
     answer = "2026-10-08T15:02:59.935Z"
     p = plan(greg, at("2026-10-08T16:00:00Z"))
-    _check("answered Thu Oct 8: touch 1 is 2 days after our answer (Sat Oct 10), drafted the Friday before "
-           "(Oct 9); our answer kept as the anchor",
-           p["status"] == CHASING and p["touch"] == 1 and p["due"] == "2026-10-09" and p["answer_at"] == answer
+    _check("answered Thu Oct 8: touch 1 is 2 days after our answer (Sat Oct 10), moved FORWARD to Mon Oct 12 "
+           "(audit 2026-10-09: never the Friday before, Greg got it the next day); our answer kept as the anchor",
+           p["status"] == CHASING and p["touch"] == 1 and p["due"] == "2026-10-12" and p["answer_at"] == answer
+           and "(a weekend or US holiday: the next workday)" in p["why"]
            and due_touch(greg, at("2026-10-08T16:00:00Z")) is None
-           and due_touch(greg, at("2026-10-09T13:00:00Z")) == {"touch": 1, "due": "2026-10-09"}, failures)
-    _check("weekday_due: Sat and Sun move to the Friday before, weekdays stay",
-           weekday_due(date(2026, 10, 10)) == date(2026, 10, 9) and weekday_due(date(2026, 10, 11)) == date(2026, 10, 9)
-           and weekday_due(date(2026, 10, 12)) == date(2026, 10, 12)
-           and weekday_due(date(2026, 10, 16)) == date(2026, 10, 16), failures)
+           and due_touch(greg, at("2026-10-09T13:00:00Z")) is None
+           and due_touch(greg, at("2026-10-12T13:00:00Z")) == {"touch": 1, "due": "2026-10-12"}, failures)
+    _check("next_workday: Sat and Sun move to the Monday after, weekdays stay; US holidays skip forward "
+           "(Thanksgiving Thu Nov 26 -> Fri Nov 27, Christmas Fri Dec 25 -> Mon Dec 28, New Year Fri Jan 1 "
+           "-> Mon Jan 4); Columbus Day stays a workday",
+           next_workday(date(2026, 10, 10)) == date(2026, 10, 12) and next_workday(date(2026, 10, 11)) == date(2026, 10, 12)
+           and next_workday(date(2026, 10, 12)) == date(2026, 10, 12)
+           and next_workday(date(2026, 10, 16)) == date(2026, 10, 16)
+           and next_workday(date(2026, 11, 26)) == date(2026, 11, 27)
+           and next_workday(date(2026, 12, 25)) == date(2026, 12, 28)
+           and next_workday(date(2027, 1, 1)) == date(2027, 1, 4)
+           and next_workday(date(2027, 12, 24)) == date(2027, 12, 27), failures)
+    _check("US_HOLIDAYS: 19 observed dates for 2026-2027, every one a weekday (a Saturday holiday is the Friday "
+           "before, a Sunday one the Monday after)",
+           len(US_HOLIDAYS) == 19 and all(d.weekday() < 5 for d in US_HOLIDAYS)
+           and {d.year for d in US_HOLIDAYS} == {2026, 2027}
+           and {date(2026, 7, 3), date(2027, 6, 18), date(2027, 7, 5), date(2027, 12, 31)} <= US_HOLIDAYS, failures)
+    tues = {**greg, "opened_at": "2026-11-24T14:00:00Z", "last_sent_at": "2026-11-24T15:00:00Z"}
+    xmas = {**greg, "opened_at": "2026-12-23T14:00:00Z", "last_sent_at": "2026-12-23T15:00:00Z"}
+    _check("answered Tue Nov 24: touch 1 (Thanksgiving Thu Nov 26) is drafted Fri Nov 27; answered Wed Dec 23: "
+           "touch 1 (Christmas Fri Dec 25) on Mon Dec 28",
+           plan(tues, at("2026-11-24T16:00:00Z"))["due"] == "2026-11-27"
+           and due_touch(tues, at("2026-11-26T13:00:00Z")) is None
+           and plan(xmas, at("2026-12-23T16:00:00Z"))["due"] == "2026-12-28", failures)
     fri = {**greg, "opened_at": "2026-10-09T08:00:00Z", "last_sent_at": "2026-10-09T08:30:00Z"}
     _check("answered at 4:30am ET on a Friday: touch 1 (Sun) is never the same Friday; the Monday run drafts it",
            plan(fri, at("2026-10-09T13:00:00Z"))["due"] == "2026-10-12"
@@ -718,14 +796,14 @@ def _pure_selftest(failures: list[str]) -> None:
     t3 = {**t1s, "last_sent_at": "2026-10-13T15:00:00Z",
           "chase_touches": t1s["chase_touches"] + [{"touch": 2, "draft_id": "d2", "drafted_at": "2026-10-13T13:00:00Z",
                                                      "sent_at": "2026-10-13T15:00:00Z", "answer_at": answer}]}
-    t4 = {**t3, "last_sent_at": "2026-10-16T15:00:00Z",
-          "chase_touches": t3["chase_touches"] + [{"touch": 3, "draft_id": "d3", "drafted_at": "2026-10-16T13:00:00Z",
-                                                    "sent_at": "2026-10-16T15:00:00Z", "answer_at": answer}]}
-    _check("touch 3 due 10 days after our answer (Sun Oct 18 -> Fri Oct 16); touch 4 20 days after it "
+    t4 = {**t3, "last_sent_at": "2026-10-19T15:00:00Z",
+          "chase_touches": t3["chase_touches"] + [{"touch": 3, "draft_id": "d3", "drafted_at": "2026-10-19T13:00:00Z",
+                                                    "sent_at": "2026-10-19T15:00:00Z", "answer_at": answer}]}
+    _check("touch 3 due 10 days after our answer (Sun Oct 18 -> Mon Oct 19); touch 4 20 days after it "
            "(Wed Oct 28): about 3 weeks after our answer",
-           plan(t3, at("2026-10-14T00:00:00Z"))["due"] == "2026-10-16"
-           and plan(t4, at("2026-10-17T00:00:00Z"))["due"] == "2026-10-28"
-           and plan(t4, at("2026-10-17T00:00:00Z"))["touch"] == 4, failures)
+           plan(t3, at("2026-10-14T00:00:00Z"))["due"] == "2026-10-19"
+           and plan(t4, at("2026-10-20T00:00:00Z"))["due"] == "2026-10-28"
+           and plan(t4, at("2026-10-20T00:00:00Z"))["touch"] == 4, failures)
     t4s = {**t4, "last_sent_at": "2026-10-28T15:00:00Z",
            "chase_touches": t4["chase_touches"] + [{"touch": 4, "draft_id": "d4", "drafted_at": "2026-10-28T13:00:00Z",
                                                      "sent_at": "2026-10-28T15:00:00Z", "answer_at": answer}]}
@@ -788,16 +866,21 @@ def _pure_selftest(failures: list[str]) -> None:
                                  "sent_at": "2026-11-02T15:00:00Z"}}
     pf = plan(follow_sent, at("2026-11-02T16:00:00Z"))
     _check("the follow-up draft IS touch 1: once sent, touch 2 is due 5 days after THEIR DATE (Sat Nov 7 -> "
-           "Fri Nov 6), touch 3 10 days after it",
-           pf["sent"] == 1 and pf["touch"] == 2 and pf["due"] == "2026-11-06"
-           and plan({**follow_sent, "last_sent_at": "2026-11-06T15:00:00Z",
-                     "chase_touches": [{"touch": 2, "draft_id": "f2", "drafted_at": "2026-11-06T13:00:00Z",
-                                        "sent_at": "2026-11-06T15:00:00Z"}]},
-                    at("2026-11-06T16:00:00Z"))["due"] == "2026-11-12", failures)
+           "Mon Nov 9), touch 3 10 days after it",
+           pf["sent"] == 1 and pf["touch"] == 2 and pf["due"] == "2026-11-09"
+           and plan({**follow_sent, "last_sent_at": "2026-11-09T15:00:00Z",
+                     "chase_touches": [{"touch": 2, "draft_id": "f2", "drafted_at": "2026-11-09T13:00:00Z",
+                                        "sent_at": "2026-11-09T15:00:00Z"}]},
+                    at("2026-11-09T16:00:00Z"))["due"] == "2026-11-12", failures)
     sat = {**clint, "follow_up": {"date": "2026-10-17", "promised_at": "2026-10-08T15:47:16.955Z"}}
-    _check("their date on a Saturday (Oct 17): touch 1 drafted Friday Oct 16",
-           plan(sat, at("2026-10-09T13:00:00Z"))["due"] == "2026-10-16"
-           and due_touch(sat, at("2026-10-16T13:00:00Z")) == {"touch": 1, "due": "2026-10-16"}, failures)
+    thanks = {**clint, "follow_up": {"date": "2026-11-26", "promised_at": "2026-10-08T15:47:16.955Z"}}
+    _check("their date on a Saturday (Oct 17): touch 1 drafted Monday Oct 19, not before; on Thanksgiving: "
+           "Fri Nov 27",
+           plan(sat, at("2026-10-09T13:00:00Z"))["due"] == "2026-10-19"
+           and "(drafted 2026-10-19, the next workday)" in plan(sat, at("2026-10-09T13:00:00Z"))["why"]
+           and due_touch(sat, at("2026-10-16T13:00:00Z")) is None
+           and due_touch(sat, at("2026-10-19T13:00:00Z")) == {"touch": 1, "due": "2026-10-19"}
+           and plan(thanks, at("2026-10-09T13:00:00Z"))["due"] == "2026-11-27", failures)
     _check("they wrote after the promise: the date is void, the reply turn owns it",
            plan({**clint, "last_reply_at": "2026-10-10T10:00:00Z"}, at("2026-10-13T13:00:00Z"))["status"]
            == WAITING_ANSWER, failures)
@@ -874,6 +957,34 @@ def _pure_selftest(failures: list[str]) -> None:
            and touch_asset(2, "podcast", repo, [want["podcast"][1]]) == ("academy_url", "https://naironai.com/academy")
            and touch_asset(2, "mentorship", repo, [want["mentorship"][1]]) == (None, "")
            and not any("cal.com" in url for _, url in every), failures)
+    guest = want["podcast"][1]
+    _check("touch 1 when an email of ours already carried the lane's link (Bill Sisson, 2026-10-09): the next "
+           "unused lane asset (podcast -> the academy, sales -> the tour video), else no link (mentorship); "
+           "a trailing slash, a ?query or other case still counts as sent",
+           touch_asset(1, "podcast", repo, [guest]) == ("academy_url", "https://naironai.com/academy")
+           and touch_asset(1, "podcast", repo, ["HTTPS://naironai.com/podcast/guest/"])[0] == "academy_url"
+           and touch_asset(1, "podcast", repo, [f"{guest}?utm_source=x"])[0] == "academy_url"
+           and touch_asset(2, "sales", repo, [want["sales"][1], "https://naironai.com/voice-agent#faq"]) \
+           == ("tour_video_url", video)
+           and touch_asset(1, "podcast", repo, [guest, "https://naironai.com/academy"]) == (None, "")
+           and touch_asset(1, "podcast", assets, [guest]) == (None, "")
+           and touch_asset(1, "sales", repo, [want["sales"][1]]) == ("tour_video_url", video)
+           and touch_asset(1, "mentorship", repo, ["https://naironai.com/academy"]) == (None, "")
+           and touch_asset(1, "podcast", repo, ["https://naironai.com/podcast"]) == ("podcast_info_url", guest),
+           failures)
+    bill_hist = [{"type": "SENT", "email_body": "<p>Hi Bill, it's a new show</p>"},
+                 {"type": "REPLY", "email_body": "<p>See https://wls-inc.com/about</p>"},
+                 {"type": "SENT", "email_body": f'<p>Here is the page: <a href="{guest}?a=1&amp;b=2">{guest}</a>. '
+                                                f'And {guest}.</p>'},
+                 {"type": "SENT", "time": None, "email_body": "<p>Tour: https://naironai.com/voice-agent#video)</p>"}]
+    _check("sent_urls: every link in OUR SENT bodies (href and text, entities read, trailing punctuation cut, no "
+           "repeats), never one from their REPLY; used_links = this chase's touch assets + those",
+           sent_urls(bill_hist) == [f"{guest}?a=1&b=2", guest, video]
+           and used_links({"chase_touches": [{"touch": 1, "drafted_at": "2026-10-09T13:00:00Z",
+                                              "asset": "https://x.com/a"}]}, sent_urls(bill_hist))
+           == ["https://x.com/a", f"{guest}?a=1&b=2", guest, video]
+           and used_links({"sent_urls": [guest]}) == [guest] and used_links({"sent_urls": [guest]}, []) == [],
+           failures)
     _check("touch 4 always ends with the stop line (added when the model left it out); touch 1 carries its link",
            finish_text("Hi Greg, last note from me.\n\nBest,\nLuka", 4, "").endswith("\n" + STOP_LINE)
            and finish_text("Last note.\nEither way, I'll stop emailing", 4, "").count("stop emailing") == 1

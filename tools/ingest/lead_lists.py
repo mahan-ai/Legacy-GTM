@@ -1132,11 +1132,11 @@ def selftest() -> list[str]:
            and by["clint@x.com"]["view"]["next_step"] == "Follow-up on their date"
            and by["clint@x.com"]["view"]["next_step_due"] == "2026-10-13", failures)
     _check("Greg: yes, preview his words (signature cut) from Smartlead, follow-up 1 due Sat Oct 10 (2 days "
-           "after our Oct 8 answer), so Fri Oct 9",
+           "after our Oct 8 answer), so Mon Oct 12 (never the Friday before)",
            by["greg@x.com"]["view"]["intent"] == "yes"
            and by["greg@x.com"]["view"]["last_message_preview"] == "Sure, sounds interesting."
            and by["greg@x.com"]["view"]["last_message_at"] == "2026-10-07T21:58:00.000Z"
-           and by["greg@x.com"]["view"]["next_step_due"] == "2026-10-09", failures)
+           and by["greg@x.com"]["view"]["next_step_due"] == "2026-10-12", failures)
     _check("John: soft no from the objection thread, Closed - said no",
            by["john@x.com"]["view"]["intent"] == "soft no"
            and by["john@x.com"]["view"]["chase_status"] == CLOSED_NO, failures)
