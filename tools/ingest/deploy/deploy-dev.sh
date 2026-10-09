@@ -108,6 +108,7 @@ if ! aws iam get-role --role-name "$ROLE" >/dev/null 2>&1; then
 fi
 # ListBucket on dev/* makes S3 answer a missing key 404 (not 403), so the
 # reply agent can tell "no thread yet" from a real access failure.
+# FilterLogEvents on the agent's own log group: `reply_agent health --env dev`.
 aws iam put-role-policy --role-name "$ROLE" --policy-name gtm-dev-inline \
   --policy-document "{\"Version\":\"2012-10-17\",\"Statement\":[
     {\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\"],
@@ -115,7 +116,9 @@ aws iam put-role-policy --role-name "$ROLE" --policy-name gtm-dev-inline \
     {\"Effect\":\"Allow\",\"Action\":\"s3:ListBucket\",\"Resource\":\"arn:aws:s3:::$BUCKET\",
      \"Condition\":{\"StringLike\":{\"s3:prefix\":[\"dev/*\"]}}},
     {\"Effect\":\"Allow\",\"Action\":\"lambda:InvokeFunction\",
-     \"Resource\":\"arn:aws:lambda:$REGION:$ACCOUNT:function:$AGENT_FN\"}]}" >/dev/null
+     \"Resource\":\"arn:aws:lambda:$REGION:$ACCOUNT:function:$AGENT_FN\"},
+    {\"Effect\":\"Allow\",\"Action\":\"logs:FilterLogEvents\",
+     \"Resource\":\"arn:aws:logs:$REGION:$ACCOUNT:log-group:/aws/lambda/$AGENT_FN:*\"}]}" >/dev/null
 
 # ── package: one zip, both handlers, the context pack ────────────────────────
 BUILD="$WORK/build"; mkdir -p "$BUILD/reply_context"

@@ -1239,7 +1239,10 @@ def _is_engagement(event: str, payload: dict, interest: str | None = None,
 # While the hook is installed, `_engage` posts no Slack DM for a reply (the
 # agent opens the thread instead); the Attio task and the company freeze
 # still happen. A hook that raises or answers False falls back to today's
-# DM, so a failed hand-off never loses the alert.
+# DM, so a failed hand-off never loses the alert: a positive reply gets the
+# usual one, and every other human reply (soft no, objection, "thanks")
+# gets `handoff_failed_alert` (failure-alerts, 2026-10-09). Auto-replies and
+# empty replies stay silent; the row is flagged `events:reply_handoff_failed`.
 REPLY_HANDOFF = None
 
 # The referral campaigns' ids (REFERRAL_CAMPAIGNS_JSON, installed by the
@@ -1395,6 +1398,106 @@ def hand_off_reply(event: dict) -> bool:
         return REPLY_HANDOFF(event) is True
     except Exception:
         return False
+
+
+# ─────────────────────────────────────────── failure alerts (2026-10-09)
+#
+# No infrastructure failure is silent (package failure-alerts). The text
+# lives here so the selftest covers it; the Lambdas only call it. Every
+# alert names the lead and a short reason, never the reply or a key.
+
+HANDOFF_FAILED_TITLE = "⚠️ Reply · fast reply never got it"
+REASON_CHARS = 120
+_REPLY_EVENT_NAMES = frozenset({"EMAIL_REPLY", "EMAIL_REPLIED", "LEAD_REPLIED", "REPLY_RECEIVED"})
+_SECRET_SHAPES = re.compile(r"(?i)\bbearer\s+\S+|\b(api[_-]?key|token|secret|password|"
+                            r"authorization|k)\s*[=:]\s*\S+")
+
+
+def short_reason(error: BaseException, *, avoid=()) -> str:
+    """'AttioError: POST /v2/objects/people/records/query -> 503' for an
+    alert: the exception's class and the first line of its message, at most
+    `REASON_CHARS`, links and anything shaped like a key cut. An Attio-style
+    "-> <status>: <detail>" stops at the status (the detail can echo a value
+    we sent). A message sharing 20 characters in a row with any `avoid` text
+    (the reply, our draft), or holding a short one whole, drops to the class
+    name alone."""
+    name = type(error).__name__
+    lines = str(error).strip().splitlines()
+    msg = lines[0] if lines else ""
+    status = re.match(r"(.*?->\s*\d{3})\b", msg)
+    if status:
+        msg = status.group(1)
+    msg = _SECRET_SHAPES.sub("[redacted]", _URLS.sub("[link]", msg)).strip()
+    flat = re.sub(r"\s+", " ", msg).lower()
+    for text in avoid:
+        words = re.sub(r"\s+", " ", str(text or "")).strip().lower()
+        if len(words) < 6:
+            continue
+        if (words in flat if len(words) < 20
+                else any(flat[i:i + 20] in words for i in range(max(0, len(flat) - 19)))):
+            msg = ""
+            break
+    if len(msg) > REASON_CHARS:
+        msg = msg[:REASON_CHARS - 1] + "…"
+    return f"{name}: {msg}" if msg else name
+
+
+def _is_reply_payload(payload) -> bool:
+    if not isinstance(payload, dict):
+        return False
+    name = payload.get("event_type") or payload.get("event") or payload.get("type")
+    return str(name or "").strip().upper() in _REPLY_EVENT_NAMES
+
+
+def ingest_failure_text(source: str, payload, error: BaseException) -> str | None:
+    """'⚠️ Reply ingest failed for <lead email> (<campaign>): <short reason>'
+    for a reply webhook whose handling raised (an Attio outage, a bad
+    payload), None for any other event: a failed EMAIL_SENT is not worth a
+    ping, and an Attio outage would make hundreds."""
+    if not _is_reply_payload(payload):
+        return None
+    lead = str(_dig(payload, "sl_lead_email", "lead_email", "to_email", "email", "lead.email")
+               or "an unknown lead").strip().lower()
+    campaign = _dig(payload, "campaign_name", "campaign.name", "campaign_id", "campaign.id")
+    try:
+        avoid = (_reply_shown(payload), _reply_text(payload))
+    except Exception:
+        avoid = ()
+    reason = short_reason(error, avoid=avoid)
+    return (f"⚠️ Reply ingest failed for {_mrkdwn(lead)} ({_mrkdwn(str(campaign or 'unknown campaign'))}): "
+            f"{_mrkdwn(reason)}")
+
+
+def alert_ingest_failure(source: str, payload, error: BaseException) -> bool:
+    """One short #alerts message for a reply webhook that raised
+    (`deploy/lambda_handler.py`; the webhook still answers 200). True when
+    Slack took it. Never raises."""
+    try:
+        text = ingest_failure_text(source, payload, error)
+        return bool(text) and notify_slack(text)
+    except Exception:
+        return False
+
+
+def handoff_failed_alert(person: dict, company_id: str | None, company_name: str | None,
+                         enrollment: dict | None, payload: dict,
+                         reply_class: dict | None) -> tuple[str, list]:
+    """The alert for a human reply that is not positive (a soft no, an
+    objection, a "thanks", a referral) when the reply agent never got it:
+    the agent would have answered or shown it, so Luka has to. The positive
+    alert's layout with its own header and footer; no Attio task."""
+    reply_text = _reply_shown(payload, person)
+    name = Attio.value(person, "name") or "a lead"
+    text = (f"⚠️ Fast reply never got a reply from {name}: "
+            + slack_dm_text(person, company_id, "reply_received", enrollment, reply_text, reply_class))
+    blocks = slack_alert_blocks(person, company_name, "reply_received", enrollment, reply_text,
+                                reply_class, when=_dig(payload, "time_replied", "event_timestamp"))
+    blocks[0] = {"type": "header", "text": {"type": "plain_text", "text": HANDOFF_FAILED_TITLE,
+                                            "emoji": False}}
+    blocks[-1] = {"type": "context", "elements": [{"type": "mrkdwn", "text":
+        "Fast reply never got this reply (hand-off failed) · Answer from Smartlead's inbox, "
+        "same thread · no Attio task"}]}
+    return text, blocks
 
 
 def _unmatched_reply(stage, rid: str, *, event: str, email: str | None, tried: list[str],
@@ -1684,6 +1787,9 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
             email=email, campaign_id=campaign_id, event_id=event_id, interest=interest,
             reply_class=reply_class))
         extra["reply_handoff"] = handed_off
+        if not handed_off:
+            stage.flag(rid, "events:reply_handoff_failed",
+                       detail="the reply agent did not take this reply")
 
     # A category update while the agent owns replies (Luka, 2026-10-08):
     # the agent writes Smartlead's category itself, and Smartlead echoes it
@@ -1709,6 +1815,19 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
         if engage.get("slack_sent") is False:
             stage.flag(rid, "events:slack_unreachable", detail="notify_slack unreachable or absent")
             extra["follow_up"] = engage.get("follow_up")
+    elif (event == "reply_received" and REPLY_HANDOFF is not None and not handed_off
+          and not _is_auto_reply(payload, interest, reply_class)):
+        # failure-alerts (2026-10-09): a human reply the agent would have
+        # answered or shown (soft no, objection, "thanks") never reached it,
+        # so it reaches Luka. An alert only: no task, no Engaged freeze.
+        text, blocks = handoff_failed_alert(person, company_id, sink.company_name(company_id),
+                                            enrollment, payload, reply_class)
+        sent = notify_slack(text, blocks)
+        extra["handoff_fallback"] = {"slack_sent": sent}
+        if not sent:
+            stage.flag(rid, "events:slack_unreachable",
+                       detail="hand-off fallback: notify_slack unreachable or absent")
+            extra["follow_up"] = {"channel": "slack_dm", "to": "Luka", "text": text}
 
     # Provider keys (finding #10), only onto THIS campaign's enrollment:
     # `open_enrollment` falls back to the person's latest open row when no
@@ -3326,11 +3445,83 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
         r_false = h_run("h-false", "Happy to chat.", jev_answer("interested", 0.9))
         _check("a hook answering False: reply_handoff False, the DM goes out instead",
                r_false.get("reply_handoff") is False and len(r_false["_dms"]) == 1, failures)
+
+        # failure-alerts (2026-10-09): EVERY human reply falls back, not only positives.
+        r_fneg = h_run("h-fail-neg", "Not for us right now, thanks.", jev_answer("not_interested", 0.9))
+        _check("hand-off failed, a soft no: one fallback alert, no task, no company freeze",
+               r_fneg.get("reply_handoff") is False and len(r_fneg["_dms"]) == 1
+               and r_fneg["_dms"][0].startswith("⚠️ Fast reply never got a reply from Dana Hart")
+               and "Not for us right now" in r_fneg["_dms"][0]
+               and r_fneg["_tasks"] == 0 and r_fneg["_company_merges"] == 0
+               and (r_fneg.get("handoff_fallback") or {}).get("slack_sent") is True, failures)
+        r_fother = h_run("h-fail-other", "Thanks!", jev_answer("other_human", 0.9))
+        _check("hand-off failed, an 'other' reply ('Thanks!'): one fallback alert",
+               len(r_fother["_dms"]) == 1 and r_fother["_tasks"] == 0, failures)
+        r_fooo = h_run("h-fail-ooo", "Out of office until the 14th.", jev_answer("out_of_office", 0.95))
+        r_fempty = h_run("h-fail-empty", "", None, reply_message={
+            "html": '<div dir="ltr"><br></div>', "message_id": "<h-fail-empty@x.com>"})
+        _check("hand-off failed: an auto-reply and an empty reply stay silent",
+               r_fooo["_dms"] == [] and r_fempty["_dms"] == []
+               and "handoff_fallback" not in r_fooo and "handoff_fallback" not in r_fempty, failures)
+        _check("a positive reply with a failed hand-off gets the usual alert only (never two)",
+               len(r_false["_dms"]) == 1 and "handoff_fallback" not in r_false, failures)
+        SLACK_NOTIFIER = lambda text: False
+        r_fdown = h_run("h-fail-down", "Maybe next quarter.", jev_answer("not_interested", 0.8))
+        SLACK_NOTIFIER = lambda text: h_dms.append(text) is None
+        h_flags = h_led.to_dict()[0]["flags"]
+        _check("...and Slack down too: flagged events:slack_unreachable, the text kept as follow_up",
+               str((r_fdown.get("follow_up") or {}).get("text") or "").startswith("⚠️ Fast reply never got")
+               and any(f["id"] == "h-fail-down" and f["reason"] == "events:slack_unreachable"
+                       for f in h_flags), failures)
+        _check("every failed hand-off is flagged events:reply_handoff_failed (never a handed-off one)",
+               {f["id"] for f in h_flags if f["reason"] == "events:reply_handoff_failed"}
+               == {"h-raise", "h-false", "h-fail-neg", "h-fail-other", "h-fail-ooo", "h-fail-empty",
+                   "h-fail-down"}, failures)
     finally:
         REPLY_CLASSIFIER, SLACK_NOTIFIER, REPLY_HANDOFF = prior
     _check("module globals restored after the hand-off block",
            (REPLY_CLASSIFIER, SLACK_NOTIFIER, REPLY_HANDOFF) == prior, failures)
     _check("the hand-off ledger balances", h_led.balanced(), failures)
+
+    # ---- failure-alerts (2026-10-09): a reply webhook that raised ----
+    print("failure alerts: ingest_failure_text / alert_ingest_failure")
+    fa_payload = {"event_type": "EMAIL_REPLY", "sl_lead_email": "Dana@X.com", "campaign_id": 4091659,
+                  "campaign_name": "sales/Leasing/L2/Manager/11-250/intro",
+                  "reply_message": {"html": "<p>Yes, call me Tuesday afternoon please</p>"}}
+    fa_attio = RuntimeError('POST /v2/objects/people/records/query -> 503: {"message": "busy"}')
+    _check("a reply webhook that raised: '⚠️ Reply ingest failed for <lead> (<campaign>): <reason>'",
+           ingest_failure_text("smartlead", fa_payload, fa_attio)
+           == "⚠️ Reply ingest failed for dana@x.com (sales/Leasing/L2/Manager/11-250/intro): "
+              "RuntimeError: POST /v2/objects/people/records/query -&gt; 503", failures)  # Slack shows ->
+    fa_echo = ingest_failure_text("smartlead", fa_payload,
+                                  ValueError("Yes, call me Tuesday afternoon please"))
+    _check("the reply's words never ride in the reason (class name only)",
+           fa_echo.endswith("intro): ValueError") and "Tuesday" not in fa_echo, failures)
+    fa_keys = ingest_failure_text("smartlead", {**fa_payload, "campaign_name": None}, RuntimeError(
+        "GET https://server.smartlead.ai/api/v1/x?api_key=abc123 failed; token=xyz " + "z" * 300))
+    _check("links and key-shaped values are cut, the reason capped; no campaign name -> its id",
+           "abc123" not in fa_keys and "xyz" not in fa_keys and "(4091659)" in fa_keys
+           and len(fa_keys) < 220, failures)
+    _check("a non-reply event that raised gets no alert",
+           ingest_failure_text("smartlead", {"event_type": "EMAIL_SENT"}, RuntimeError("x")) is None
+           and ingest_failure_text("smartlead", "not a dict", RuntimeError("x")) is None, failures)
+    prior_fa = SLACK_NOTIFIER
+    fa_sent: list[str] = []
+    try:
+        SLACK_NOTIFIER = lambda text: fa_sent.append(text) is None
+        fa_ok = alert_ingest_failure("smartlead", fa_payload, fa_attio)
+        fa_none = alert_ingest_failure("smartlead", {"event_type": "EMAIL_SENT"}, fa_attio)
+
+        def fa_boom(text):
+            raise RuntimeError("slack down")
+        SLACK_NOTIFIER = fa_boom
+        fa_down = alert_ingest_failure("smartlead", fa_payload, fa_attio)
+    finally:
+        SLACK_NOTIFIER = prior_fa
+    _check("alert_ingest_failure posts exactly one message for a reply, none for a send, "
+           "and never raises when Slack is down",
+           fa_ok is True and fa_none is False and fa_down is False and len(fa_sent) == 1
+           and fa_sent[0].startswith("⚠️ Reply ingest failed for dana@x.com"), failures)
 
     # ---- a retired source at the Lambda's gate: /webhook/heyreach passes the
     # signature gate (not a verified source) and so answers 200 with

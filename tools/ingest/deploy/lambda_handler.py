@@ -496,7 +496,11 @@ def http(event: dict) -> dict:
             # we will never parse; the error belongs in our logs, not in a
             # retry storm.
             print(f"webhook {source} failed: {e}\n{traceback.format_exc()[-1500:]}")
-            return reply(200, {"ok": False, "error": str(e)[:300]})
+            # failure-alerts (2026-10-09): a reply that failed here is never
+            # silent: one short #alerts line (lead, campaign, short reason;
+            # never the reply or a key). Other events stay log-only.
+            alerted = events_mod.alert_ingest_failure(source, payload, e)
+            return reply(200, {"ok": False, "error": str(e)[:300], "failure_alerted": alerted})
         if DEV_FIXTURES:
             result["dev_fixture_writes"] = crm.writes
         if DEV_FIXTURES or "reply_handoff" in result:
