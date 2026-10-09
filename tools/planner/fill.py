@@ -342,6 +342,10 @@ def first_name(person: dict) -> str:
     entries = (person.get('values') or {}).get('name') or []
     entry = entries[0] if entries else {}
     first = (entry.get('first_name') or '').strip()
+    if first and ' ' in first and not (entry.get('last_name') or '').strip():
+        # The whole name stored in first_name ("Jim Miller"): its first word,
+        # as `tools.finder.contact._name` splits it (bug sweep 2026-10-09 #19).
+        return first.split()[0]
     if first:
         return first
     words = (entry.get('full_name') or '').split()
