@@ -1048,7 +1048,8 @@ AUTO_REPLY_TYPES = frozenset({"out_of_office", "left_company", "bounce_or_block"
 # with the exact values `_INTEREST` already writes for the provider's own
 # lead_interested / lead_not_interested — never a new Attio option. An
 # `unsubscribe` reading is negative, never `do_not_contact`: blocking a
-# human stays Smartlead's own LEAD_UNSUBSCRIBED event.
+# human stays Smartlead's own LEAD_UNSUBSCRIBED event and the reply agent's
+# opt-out (keyword AND model agree, or Luka's button; 2026-10-09).
 POSITIVE_REPLY_TYPES = frozenset({"interested", "meeting_request"})
 NEGATIVE_REPLY_TYPES = frozenset({"not_interested", "unsubscribe"})
 # Independent tests found Jev's confident answers right 90-100% of the time
@@ -1767,8 +1768,12 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
         # when it comes, sets positive or negative.
 
     elif event == "lead_unsubscribed":
-        # The one event that blocks the human rather than a channel.
-        person_values["do_not_contact"] = True
+        # The one event that blocks the human rather than a channel (they
+        # clicked an unsubscribe link, or fast reply unsubscribed a "stop"
+        # reply and Smartlead echoed it, 2026-10-09). do_not_contact only
+        # when not already set (the reply agent may have set it first).
+        if Attio.value(person, "do_not_contact") is not True:
+            person_values["do_not_contact"] = True
         person_values["contact_status"] = "Unsubscribed"
         enroll_values["outcome"] = "Unsubscribed"
         enroll_values["ended_date"] = _today()
@@ -3740,6 +3745,20 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
            r4.get("person") == "person-dana", failures)
     _check("do_not_contact lands on that person", r4["person_values"].get("do_not_contact") is True,
            failures)
+    # Fast reply's systematic opt-out (2026-10-09) may set do_not_contact
+    # first; Smartlead's echo then writes the status only, never an alert.
+    dana_dnc = {"id": dana["id"], "values": {**dana["values"], "do_not_contact": [{"value": True}]}}
+    r4b = sl_run(load_fixture("event_lead_unsubscribed.json"),
+                 attio=_FakeEventsAttio(dry_run=False, people=[dana_dnc],
+                                        enrollments_by_person={"person-dana": [enr_dana]}),
+                 ledger=Ledger("ingest", vocabulary=EVENT_REASONS, flag_vocabulary=EVENT_FLAGS),
+                 event_id="unsub-already-dnc")
+    _check("already do_not_contact: not written again; contact_status and the enrollment still Unsubscribed; "
+           "no engagement (no alert, no hand-off)",
+           "do_not_contact" not in r4b["person_values"]
+           and r4b["person_values"].get("contact_status") == "Unsubscribed"
+           and r4b["enrollment_values"].get("outcome") == "Unsubscribed"
+           and "engage" not in r4b and "engage" not in r4 and "reply_handoff" not in r4b, failures)
 
     # ---- 5. LEAD_CATEGORY_UPDATED 'Interested' -> lead_interested, engagement ----
     print("smartlead: LEAD_CATEGORY_UPDATED Interested (#5)")

@@ -15,7 +15,7 @@ import type { Req, Res } from './_lambda.js'
  *    or badly signed request is never processed.
  * 2. Parse the form field `payload`; act only on `block_actions` carrying
  *    one of ACTION_IDS (the draft's Send, a referral card's Approve / Skip /
- *    level); the "Open in Smartlead" link button also calls here, and is
+ *    level, the "Unsubscribe?" card's two buttons); the "Open in Smartlead" link button also calls here, and is
  *    acknowledged and ignored.
  * 3. Hand a trimmed payload to the reply-agent Lambda as an async invoke
  *    (REPLY_AGENT_FUNCTION) and answer 200 inside Slack's 3-second window.
@@ -30,14 +30,18 @@ export const config = { api: { bodyParser: false } }
 const lambda = new LambdaClient({ region: process.env.AWS_REGION || 'us-east-1' })
 const MAX_SKEW_SECONDS = 60 * 5
 // The draft's Send button, its Book it button (a time the lead named with
-// no time zone, REPLY_AUTOBOOK), and the referral card's Approve / Skip /
-// level buttons (referral follow-up, 2026-10-08).
+// no time zone, REPLY_AUTOBOOK), the referral card's Approve / Skip /
+// level buttons (referral follow-up, 2026-10-08), and the "Unsubscribe?"
+// card's Unsubscribe / Not an opt-out (systematic unsubscribe, 2026-10-09;
+// value = the lead's address).
 const ACTION_IDS = new Set([
   'fastreply_send',
   'fastreply_book',
   'fastreply_ref_approve',
   'fastreply_ref_skip',
   'fastreply_ref_level',
+  'fastreply_unsub',
+  'fastreply_unsub_no',
 ])
 // A referral card's level buttons carry one action_id each
 // (`fastreply_ref_level_L1`..`_L4`: Slack refuses duplicate ids with

@@ -1470,10 +1470,14 @@ class SmartleadProvider:
         return True
 
     def unsubscribe_lead(self, email: str) -> bool:
-        """Smartlead documents this as IRREVERSIBLE. Nothing in this
-        package calls it and --smoke never calls it — it may only ever be
-        invoked from the exact path the design names for it
-        (context/process/10-smartlead-migration.md §1.7, #49)."""
+        """Smartlead documents this as IRREVERSIBLE (global: every campaign).
+        --smoke never calls it. It may only ever be invoked from the exact
+        paths named for it: the design's (context/process/10-smartlead-
+        migration.md §1.7, #49) and the one sanctioned caller today, fast
+        reply's systematic opt-out (Luka 2026-10-09, decisions.md):
+        `reply_agent.Agent._smartlead_unsubscribe`, reached only when a
+        reply asks us to stop AND both the keyword check and the model
+        agree, or when Luka presses Unsubscribe on the "Unsubscribe?" card."""
         if self.dry_run or not self.api_key:
             return True
         lead_id = self._resolve_lead_id(email)
