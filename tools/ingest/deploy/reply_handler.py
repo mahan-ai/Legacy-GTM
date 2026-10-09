@@ -14,6 +14,8 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "rebuild_cards", "apply": bool}   from `referrals rebuild-cards`
     {"kind": "refresh_cards", "apply": bool}   from `referrals refresh-cards`
     {"kind": "followups", "apply": bool}       EventBridge (weekdays 13:00 UTC) / `reply_agent followups`
+                                                (the chase, 2026-10-09)
+    {"kind": "chase", "apply": bool}           from `reply_agent chase --apply`
     {"kind": "objection_stats"}                from `reply_agent objection-stats`
     {"kind": "rebuild_parents", "apply", "days"}  from `reply_agent rebuild-parents`
     {"kind": "add_followup", "lead", "campaign_id", "date", "apply"}  from `reply_agent add-followup`
@@ -93,8 +95,12 @@ def handler(event: dict, context) -> dict:
         # `referrals backfill --apply`: the referral flow alone for a past reply.
         return agent.handle_referral(event.get("event") or {})
     if kind == "followups":
-        # EventBridge weekdays 13:00 UTC ({"apply": true}), or `reply_agent followups`.
+        # EventBridge weekdays 13:00 UTC ({"apply": true}), or `reply_agent followups`:
+        # the chase since 2026-10-09 (a promised date is its touch 1).
         return agent.followups(apply=bool(event.get("apply")))
+    if kind == "chase":
+        # `reply_agent chase --apply`: the same run as the weekday rule.
+        return agent.chase(apply=bool(event.get("apply")))
     if kind == "add_followup":
         # `reply_agent add-followup`: a promise made outside the agent.
         return agent.add_followup(event.get("lead"), event.get("campaign_id"), event.get("date"),

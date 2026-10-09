@@ -252,6 +252,8 @@ keys = ["INGEST_BUCKET", "ATTIO_API_KEY", "SMARTLEAD_API_KEY", "OPENROUTER_API_K
         "REFERRAL_ATTIO_WRITES", "REFERRAL_LANES", "EXA_API_KEY", "REPLY_AUTOBOOK",
         "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN", "REPLY_CC"]
 env = {k: os.environ.get(k, "") for k in keys}
+# The chase (2026-10-09) checks Cal.com for a booking before any touch.
+env["CAL_API_KEY"] = os.environ.get("CAL_API_KEY", "")
 try:
     client = json.load(open(os.environ["GSHEETS_CLIENT_FILE"]))
     client = client.get("installed") or client.get("web") or {}
@@ -296,6 +298,7 @@ json.dump({"Variables": env}, sys.stdout)
   # Follow-up dates (2026-10-08): weekdays 13:00 UTC (9am ET), EventBridge
   # invokes the agent with {"kind": "followups", "apply": true}: every
   # thread whose promised follow-up date has come gets a DRAFT in its thread.
+  # Since 2026-10-09 that run is the chase (touches 1-4, drafts only).
   # Idempotent: put-rule / put-targets replace, add-permission once.
   FOLLOWUP_RULE="gtm-reply-agent-followups"
   aws events put-rule --name "$FOLLOWUP_RULE" --region "$REGION" --state ENABLED \
