@@ -185,6 +185,8 @@ keys = ["INGEST_BUCKET", "APP_PASSWORD", "OPENROUTER_API_KEY", "OPENROUTER_MODEL
         "APIFY_TOKEN", "REPLY_CC", "INBOXKIT_API_KEY", "INBOX_CHECK_MAILBOXES",
         "INBOX_CHECK_CAMPAIGNS", "INBOX_CHECK_PREFIX"]
 env = {k: os.environ.get(k, "") for k in keys}
+# Booking fixes (2026-10-09): the read-only bookings check before any auto-booking.
+env["CAL_API_KEY"] = os.environ.get("CAL_API_KEY", "")
 try:
     client = json.load(open(os.environ["GSHEETS_CLIENT_FILE"]))
     client = client.get("installed") or client.get("web") or {}
