@@ -1,0 +1,245 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-deluxelv-com",
+ "label": "research-oct09-find-deluxelv-com",
+ "started": "2026-10-09T12:24:14Z",
+ "ended": "2026-10-09T12:25:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.715
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:deluxelv.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:deluxelv.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:deluxelv.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:deluxelv.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:deluxelv.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/deluxe-realty-las-vegas-property-management)"
+    }
+   ],
+   "seconds": 13.152
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 55.328
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "web:deluxelv.com:mark-fleysher",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:deluxelv.com:martha-dougherty",
+     "reason": "label:not_target",
+     "detail": "Assistant"
+    },
+    {
+     "id": "web:deluxelv.com:john-marquez",
+     "reason": "label:not_target",
+     "detail": "Assistant"
+    }
+   ],
+   "flags": [],
+   "seconds": 19.878
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000827,
+  "total_usd": 0.0578,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0578,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 90.094,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.715,
+   "linkedin": 13.152,
+   "website": 55.328,
+   "extract": 0.021,
+   "label": 19.878,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-deluxelv-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-deluxelv-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0578,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000248,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "deluxelv.com",
+    "record_id": "bcd86072-282d-4ade-816f-d3600c1d7d0a",
+    "identity": {
+     "attio_name": "Deluxe Realty",
+     "site_name": "Deluxe Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/deluxe-realty-las-vegas-property-management",
+     "linkedin": "https://www.linkedin.com/company/deluxe-realty-las-vegas-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/deluxe-realty-las-vegas-property-management)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://deluxelv.com/team/john-marquez-assistant/",
+     "https://deluxelv.com/team/mark-fleysher/",
+     "https://deluxelv.com/team/martha-dougherty/"
+    ],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

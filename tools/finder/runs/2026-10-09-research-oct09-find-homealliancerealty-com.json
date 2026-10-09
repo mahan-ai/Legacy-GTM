@@ -1,0 +1,259 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-homealliancerealty-com",
+ "label": "research-oct09-find-homealliancerealty-com",
+ "started": "2026-10-09T12:29:51Z",
+ "ended": "2026-10-09T12:30:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.044
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:homealliancerealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:homealliancerealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.467
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:homealliancerealty.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:homealliancerealty.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:homealliancerealty.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    },
+    {
+     "id": "site:homealliancerealty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 14.514
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:homealliancerealty.com:ACwAAACugtYBrz4xtgpG77Kg7ArWsfyhgzRHi3g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:homealliancerealty.com:ACwAAAIXckQBbAbxKC9XYqSduzMHDB5n278nmeI",
+     "reason": "label:not_target",
+     "detail": "Realtor Associate"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:homealliancerealty.com:ACwAAAfQ9qMBSw7uQit8g8F9Ro8ahFaegngBRJA",
+     "reason": "label:company_mismatch",
+     "detail": "Alliance Home Realty, LLC"
+    },
+    {
+     "id": "li:homealliancerealty.com:ACwAAAfQ9qMBSw7uQit8g8F9Ro8ahFaegngBRJA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.504
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0605,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000484,
+  "total_usd": 0.068,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.068,
+  "usd_per_person": 0.068
+ },
+ "timings": {
+  "total_seconds": 39.529,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.044,
+   "linkedin": 11.467,
+   "website": 14.514,
+   "extract": 0.0,
+   "label": 12.504,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-homealliancerealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-homealliancerealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.068,
+   "by_kind": {
+    "persona_profile": 0.0605,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000164,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "homealliancerealty.com",
+    "record_id": "593c2a32-6686-434a-bfd5-b45865f4edf6",
+    "identity": {
+     "attio_name": "Home Alliance Realty",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/home-alliance-realty",
+     "linkedin": "https://www.linkedin.com/company/home-alliance-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

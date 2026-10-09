@@ -1,0 +1,249 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-peakpropertygroup-com",
+ "label": "loop-oct09-b17-find-peakpropertygroup-com",
+ "started": "2026-10-09T16:19:39Z",
+ "ended": "2026-10-09T16:20:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.211
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:peakpropertygroup.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:peakpropertygroup.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 7.434
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:peakpropertygroup.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 15.551
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:peakpropertygroup.com:ACwAAC6j7W8BM0h7DzFgBvONvHTilIPTwX2l_X4",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:peakpropertygroup.com:ACwAAC6j7W8BM0h7DzFgBvONvHTilIPTwX2l_X4",
+     "reason": "label:company_mismatch",
+     "detail": "Capital Peak Property Group"
+    },
+    {
+     "id": "li:peakpropertygroup.com:ACwAAEg9F44BxZUhOGFNL_kHv0kUWEy6xUSM2uc",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:peakpropertygroup.com:ACwAABBx_noB4sZiO5i1PbZZ9QyAgrVmd22HNOU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:peakpropertygroup.com:ACwAACvRCWUBwwke-DtNfobiTYRq1bPn5BoqZAw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 5.223
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.076,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000221,
+  "total_usd": 0.0762,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0762,
+  "usd_per_person": 0.0095
+ },
+ "timings": {
+  "total_seconds": 29.419,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.211,
+   "linkedin": 7.434,
+   "website": 15.551,
+   "extract": 0.0,
+   "label": 5.223,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-peakpropertygroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-peakpropertygroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0762,
+   "by_kind": {
+    "persona_profile": 0.076,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 7.5e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "peakpropertygroup.com",
+    "record_id": "364297f4-5921-4886-b0d3-69fc17af9616",
+    "identity": {
+     "attio_name": "Peak Property Group",
+     "site_name": "Peak Property Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/peak-property-group-llc",
+     "linkedin": "https://www.linkedin.com/company/peak-property-group-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

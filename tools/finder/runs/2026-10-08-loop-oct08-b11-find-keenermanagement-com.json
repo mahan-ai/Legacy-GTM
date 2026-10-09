@@ -1,0 +1,228 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-keenermanagement-com",
+ "label": "loop-oct08-b11-find-keenermanagement-com",
+ "started": "2026-10-08T21:45:22Z",
+ "ended": "2026-10-08T21:46:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.709
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:keenermanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:keenermanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:keenermanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.034
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.347
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:keenermanagement.com:ACwAAAFG5i4BJX0UWvipvUkokRA-pAPkHi4lnXI",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000516,
+  "total_usd": 0.0525,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0525,
+  "usd_per_person": 0.0262
+ },
+ "timings": {
+  "total_seconds": 41.1,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.709,
+   "linkedin": 12.034,
+   "website": 28.347,
+   "extract": 0.006,
+   "label": 0.004,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-keenermanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-keenermanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0525,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "keenermanagement.com",
+    "record_id": "023e3ea3-38df-4e2b-97a7-6fe544f9b92b",
+    "identity": {
+     "attio_name": "Keener Management",
+     "site_name": "Keener Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/keener-management-inc",
+     "linkedin": "https://www.linkedin.com/company/keener-management-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/keenermanagement",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://keenermanagement.com/contact"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

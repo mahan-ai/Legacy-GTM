@@ -1,0 +1,110 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+      "domain": "thekregroup.com",
+      "name": "KRE Group (Kushner Real Estate)",
+      "listing_model": "apartment-community",
+      "live_listings": 19,
+      "feed_url": "https://www.thekregroup.com/portfolio/residential/",
+      "category": "no_days",
+      "listing": {
+        "name": "18 Park",
+        "address_full": "199 Marin Blvd, Jersey City, NJ 07302",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/the-kre-group/snvpk97/",
+        "still_live_on_feed": true,
+        "attribution": "18 Park is listed on thekregroup.com/portfolio/residential/ as a KRE Group community ('With KRE Since 2014'); apartments.com's KRE Group PMC page shows it actively priced (Studio-1Bed $3,143-$3,845)."
+      },
+      "evidence": "KRE Group is an apartment-community operator (apartments.com: 25 communities, 8,261 units across NJ/PA); thekregroup.com/portfolio/residential/ lists ~19 of its own communities including 18 Park, 351 Marin, 485 Marin, Bay 151, Journal Squared. No per-unit days-on-market figures exist for this model, so category is no_days per the method's rule for apartment-community operators.",
+      "unknowns": "No KRE-run leasing microsite with per-unit availability dates was checked (budget); exact live unit count per community not verified beyond the aggregator page."
+    },
+    {
+      "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+      "domain": "nordblom.com",
+      "name": "Nordblom Company",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.lineacambridge.com/floorplans",
+      "category": "no_days",
+      "listing": {
+        "name": "the A1 1-bedroom at Linea Cambridge",
+        "address_full": "1 Whittemore Avenue, Cambridge, MA 02140",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.lineacambridge.com/floorplans/a1",
+        "still_live_on_feed": true,
+        "attribution": "Linea Cambridge is listed on nordblom.com/property/linea-cambridge/ as a Nordblom-managed community; its own leasing site lineacambridge.com shows Floor Plan A1 with '1 Apartment Available' (Apartment #412, starting $3,391)."
+      },
+      "evidence": "nordblom.com/property/linea-cambridge/ identifies Linea Cambridge (1 Whittemore Ave, Cambridge) as a Nordblom property; lineacambridge.com/floorplans/a1 shows one live, bookable unit with no explicit days-on-market figure, matching the apartment-community no_days rule. Nordblom's RentCafe test instance (nordblom.reslisting.com) appeared to be an unconfigured demo page, not used for attribution.",
+      "unknowns": "Could not verify a days-on-market figure for this or any other Nordblom unit; other Nordblom communities (The Huntington, Vantage, etc.) were not individually checked for availability within the call budget."
+    },
+    {
+      "account_id": "0395345a-9c26-4264-af18-2697891db283",
+      "domain": "langnelson.com",
+      "name": "Lang Nelson Associates, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 13,
+      "feed_url": "https://www.langnelson.com/minnesota-apartment-rentals.html",
+      "category": "no_days",
+      "listing": {
+        "name": "Cedarwood",
+        "address_full": "5450 Douglas Drive N, Crystal, MN 55429",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.langnelson.com/minnesota-apartment-rentals/cedarwood.html",
+        "still_live_on_feed": true,
+        "attribution": "Cedarwood's own page is hosted directly on langnelson.com under Lang Nelson's community list, with Lang Nelson's own contact info (info@lanel.com)."
+      },
+      "evidence": "langnelson.com/minnesota-apartment-rentals.html lists 13 of Lang Nelson's own senior/multi-family communities (Cedarwood, Emerald Pointe, Twin Lake North, etc.), each with its own live page on the firm's own domain, but none display per-unit vacancy dates or an 'apply now' availability module, consistent with the apartment-community no_days rule.",
+      "unknowns": "No explicit live-unit availability indicator (e.g. 'available now') was found on any Lang Nelson community page within budget, so true current vacancy at Cedarwood specifically is unconfirmed beyond the page being live today."
+    },
+    {
+      "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+      "domain": "thehamiltoncompany.com",
+      "name": "The Hamilton Company",
+      "listing_model": "per-address",
+      "live_listings": 58,
+      "feed_url": "https://www.thehamiltoncompany.com/community-search-photo-view.aspx",
+      "category": "with_days",
+      "listing": {
+        "name": "160 East Berkeley Street",
+        "address_full": "160 East Berkeley Street, Unit 501, Boston, MA 02118",
+        "days": 50,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-19",
+        "source_url": "https://www.zillow.com/homes/160-East-Berkeley-Street-Boston,-MA-02118_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Matches Hamilton's own feed entry 'East Berkeley Street, 160' (160 East Berkeley Street, Boston, MA, $3,500-$5,575, phone 857-475-7943) on thehamiltoncompany.com/community-search-photo-view.aspx."
+      },
+      "evidence": "Zillow's price history for 160 East Berkeley St Apt 501 shows the latest 'Listed for rent' event on 8/19/2026 (an 8/28/2026 row is a price change, not a relist), giving 50 days as of today 10/8/2026, still marked 'Available now'. 150 Camden St (listed 7/30/2026, 70 days) and 62 Boylston St (184 days) were checked and excluded as too old; 1078 Boylston St / MBH Apartments (listed 9/15/2026, 23 days) was too young for with_days.",
+      "unknowns": "Only 11 of Hamilton's ~58 live addresses were checked on Zillow within the call budget; an older-but-under-70-day listing may exist among the unchecked addresses. Several addresses (122 Dustin St, 57 Mill St, 233 Main St, 24 Hamilton Rd) had no usable Zillow rental page (off-market, wrong-city resolve, or sale-only Zestimate) and were skipped per the method."
+    },
+    {
+      "account_id": "075b9726-179d-4fd8-93a8-962e84aadffb",
+      "domain": "relatedbeal.com",
+      "name": "Related Beal",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.relatedrentals.com/apartment-rentals/boston/back-bay/one-back-bay",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bedroom at One Back Bay",
+        "address_full": "135 Clarendon Street, Boston, MA 02116",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.relatedrentals.com/apartment-rentals/boston/back-bay/one-back-bay",
+        "still_live_on_feed": true,
+        "attribution": "One Back Bay is listed on relatedbeal.com/residential and relatedbeal.com/our-company/properties/one-back-bay (Market Status: Currently Leasing) as a Related Beal property; its leasing site relatedrentals.com shows live available 1-bedroom units (e.g. Unit 05U, available now; Unit PHX, available Jun 16)."
+      },
+      "evidence": "relatedbeal.com/our-company/properties/one-back-bay confirms One Back Bay (135 Clarendon St) as 'Currently Leasing'; relatedrentals.com's One Back Bay page lists multiple available units with no per-unit days-on-market figure, matching the apartment-community no_days rule. The Arlington (100 Arlington St) is also 'Currently Leasing' per relatedbeal.com but was not individually checked for its own live unit listing within budget.",
+      "unknowns": "Could not verify whether relatedrentals.com (a shared Related-family leasing platform) vs. a Related-Beal-exclusive site is the attribution source; treated as attributable since relatedbeal.com itself names One Back Bay as its property with Currently Leasing status. Days-on-market not available for any Related Beal unit checked."
+    }
+  ]
+}

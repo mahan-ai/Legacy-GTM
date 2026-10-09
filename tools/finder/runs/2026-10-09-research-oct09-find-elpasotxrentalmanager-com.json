@@ -1,0 +1,470 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-elpasotxrentalmanager-com",
+ "label": "research-oct09-find-elpasotxrentalmanager-com",
+ "started": "2026-10-09T12:26:17Z",
+ "ended": "2026-10-09T12:27:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.265
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:elpasotxrentalmanager.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:elpasotxrentalmanager.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:elpasotxrentalmanager.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "6 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:elpasotxrentalmanager.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/ep-vision-realty)"
+    }
+   ],
+   "seconds": 7.198
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:elpasotxrentalmanager.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 34.444
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.015
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAB6QVo0B-5usIpAol-H7b55IGvL2--BEmYU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAALzLxEBfZhaksblLmmrY9QwZ7tIjpDrRzA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAvteb8BJwxa6ijtROjAW0JPhRfqQXLVId0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAOWZJcBVpnVuRF8WuV6YZ_2bDLWQf7TUpI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAFjrqYBFnhmuqQr1KYo2l2cg1of7CFUux0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAdHEdEBt9MwAcvk2CCFrA-Gsf_Qb0JNDiQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAJlrnkB6njjRaucn0WeTxFaCdTis66KDQ8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAFxn0YBeInNrqI_9JXnrSUGeOdWSWHYfE8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAALjcDABSlA_rmh4wq2a_dzd2UvbrqBgqas",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAGHeRIBILk0iEDCbmq1bE2wh4Fc85J8Z2o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAYQPUYBmQwkMCV8DtPdVT0L-Q-zW9eKMPM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAB9ORdkBwHOGlTEoiFhgSg-asjPaUitamHI",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAiXFYABfl5GP1Nd7179ywxPSqbGnACMFKE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAaPbdsBOvKjKoaoXwrJUWPwDkZ1p0YK0po",
+     "reason": "label:not_target",
+     "detail": "Assistant Supervisor"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAxZtCQB0p-TEBRE60XpD87nmS_epJ522fg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAgLRt0BWEFfAiIpxa2A5-hcsUi1_b7VzRs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAVGkdUBiQRitEp3gXk-6I08pC-AXUxb0Kc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAABRbrQwBv0OGXtdKb2dgG3xBankcZaFQslM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAABwaCnEBj6CJJOFsjqVqGFqcxm1SKILJH1g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAABNM890BO2gM_c10PdrUCkIRp-lUo4zAd6Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAlnB0oBr_i3cASmyg6iLNLBZEtdRDn1b8o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAOsT1oBIrf0KwEcR5z7vA2vfDrvdnop3JY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAGbhjsB-UxOL-jnPgZTuiz4SaPReYh5FZA",
+     "reason": "label:not_target",
+     "detail": "RON certified Signing Agent"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAABhwdqMBz-STbyaWaZvrfKhldt7nkewoTYg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAABaoApoBiz5DzJJMZXpzH_Z1KyRNAx2U0HY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:elpasotxrentalmanager.com:ruben-mata",
+     "reason": "label:not_target",
+     "detail": "Designated REALTOR\u00ae"
+    },
+    {
+     "id": "web:elpasotxrentalmanager.com:gustavo-luna",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAB6QVo0B-5usIpAol-H7b55IGvL2--BEmYU",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Realty Group  "
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAALzLxEBfZhaksblLmmrY9QwZ7tIjpDrRzA",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Realty & Development"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAvteb8BJwxa6ijtROjAW0JPhRfqQXLVId0",
+     "reason": "label:company_mismatch",
+     "detail": "Home Vision Roofing"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAOWZJcBVpnVuRF8WuV6YZ_2bDLWQf7TUpI",
+     "reason": "label:company_mismatch",
+     "detail": "Vision REALTY"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAFjrqYBFnhmuqQr1KYo2l2cg1of7CFUux0",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Realty"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAdHEdEBt9MwAcvk2CCFrA-Gsf_Qb0JNDiQ",
+     "reason": "label:company_mismatch",
+     "detail": "IN-VISION Realty "
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAJlrnkB6njjRaucn0WeTxFaCdTis66KDQ8",
+     "reason": "label:company_mismatch",
+     "detail": "vision realty"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAFxn0YBeInNrqI_9JXnrSUGeOdWSWHYfE8",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Realty"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAALjcDABSlA_rmh4wq2a_dzd2UvbrqBgqas",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Realty, International"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAGHeRIBILk0iEDCbmq1bE2wh4Fc85J8Z2o",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Realty Kauai"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAYQPUYBmQwkMCV8DtPdVT0L-Q-zW9eKMPM",
+     "reason": "label:company_mismatch",
+     "detail": "Associated Property Management, LLC"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAiXFYABfl5GP1Nd7179ywxPSqbGnACMFKE",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Realty"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAxZtCQB0p-TEBRE60XpD87nmS_epJ522fg",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Realty Group"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAgLRt0BWEFfAiIpxa2A5-hcsUi1_b7VzRs",
+     "reason": "label:company_mismatch",
+     "detail": "A Vision Realty"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAVGkdUBiQRitEp3gXk-6I08pC-AXUxb0Kc",
+     "reason": "label:company_mismatch",
+     "detail": "vision realty services"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAABRbrQwBv0OGXtdKb2dgG3xBankcZaFQslM",
+     "reason": "label:company_mismatch",
+     "detail": "A Vision Realty"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAABwaCnEBj6CJJOFsjqVqGFqcxm1SKILJH1g",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Realty"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAABNM890BO2gM_c10PdrUCkIRp-lUo4zAd6Y",
+     "reason": "label:company_mismatch",
+     "detail": "Best Agents Real Estate "
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAlnB0oBr_i3cASmyg6iLNLBZEtdRDn1b8o",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Realty"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAAAOsT1oBIrf0KwEcR5z7vA2vfDrvdnop3JY",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Realty"
+    },
+    {
+     "id": "li:elpasotxrentalmanager.com:ACwAABaoApoBiz5DzJJMZXpzH_Z1KyRNAx2U0HY",
+     "reason": "label:company_mismatch",
+     "detail": "Ironpaws"
+    }
+   ],
+   "seconds": 18.389
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.164,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000732,
+  "total_usd": 0.1717,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.1717,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 61.311,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.265,
+   "linkedin": 7.198,
+   "website": 34.444,
+   "extract": 0.015,
+   "label": 18.389,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-elpasotxrentalmanager-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-elpasotxrentalmanager-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1717,
+   "by_kind": {
+    "persona_profile": 0.164,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 19,
+    "distinct_rows": 19,
+    "batches": 1,
+    "answered": 19,
+    "retried": 0,
+    "usd": 0.000312,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "elpasotxrentalmanager.com",
+    "record_id": "3b184c53-3e2f-41c7-befb-e9433f436e70",
+    "identity": {
+     "attio_name": "Excellence Property Management",
+     "site_name": "Excellence Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ep-vision-realty",
+     "linkedin": "https://www.linkedin.com/company/ep-vision-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'elpasotxrentalmanager'; the site's og_site_name carries it; repair: exa names the page already tried (https://www.linkedin.com/company/ep-vision-realty)",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 18
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.elpasotxrentalmanager.com/about"
+    ],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,85 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "25ae91c0-46a9-4d2e-bcdd-eeb61b8cceea",
+      "domain": "barkerpacific.com",
+      "name": "Barker Pacific Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Barker Pacific Group (BPG) is primarily a commercial real-estate investment/third-party-management firm (office, retail, mixed-use); its site's 'Management Services' page is entirely commercial-leasing focused. Its 'Residential Properties' page (barkerpacific.com/residential-properties/category/Residential) lists portfolio entries like Chesapeake Apartments, The Hendrix, Mission Capp, Villas de Azul with dated (2022) author bylines and no leasing/availability/vacancy information — these read as acquisition/portfolio case studies, not a live rentals feed.",
+      "unknowns": "Could not confirm whether any of BPG's residential portfolio properties currently have a live, firm-attributed vacancy; no availability page, unit listing, or rent price was found on barkerpacific.com. Did not check whether BPG's managed apartment communities publish their own separate leasing sites (e.g. Villas de Azul Apartments might have its own site), which would need verification before use."
+    },
+    {
+      "account_id": "25d42387-a324-4b13-a947-815a852a45bb",
+      "domain": "pickeringandco.com",
+      "name": "Pickering & Company, Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "pickeringandco.com's own 'Availability' page funnels to search.pickeringandcorealestate.com/i/rentals, a rental search tool whose 'Agent Listings' are all explicitly attributed to OTHER firms ('Listed by: Your Home Triad Property Management', 'Tri Property Pros', 'Belvedere Properties', 'Real Property Management Triad', 'Marathon Property Solutions') — none attributed to Pickering & Co itself.",
+      "unknowns": "Could not find any listing on Pickering & Co's own feed attributed to Pickering & Co itself; every rental result found is a feed of other brokers' listings, which the method excludes from attribution."
+    },
+    {
+      "account_id": "26229136-62a9-4077-b8bc-403b6f12c4f4",
+      "domain": "demarcomc.com",
+      "name": "DeMarco Management Corporation",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.demarcomc.com/properties",
+      "category": "no_days",
+      "listing": {
+        "name": "Riverfront",
+        "address_full": "100 Franklin Street, Torrington, CT 06790",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.demarcomc.com/riverfront",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "DeMarco Management's own community page (demarcomc.com/riverfront) states 'Remaining available apartment homes are limited' and directs inquiries to riverfront@demarcomc.com, on the firm's own domain."
+      },
+      "evidence": "DeMarco Management Corporation (demarcomc.com) runs its own Properties directory (Talcott Mill, St Lukes, Bearwoods Apartments, Ojakian Commons, Lavender Fields, Riverfront, Mather Street, Spencer's Corner, Cedar Pointe) each with its own page. Riverfront's own page explicitly states remaining apartments are available ('limited'), and Cedar Pointe's page says 'Now leasing for 1- and 2-bedroom units' — both confirm live vacancies. No per-unit days-on-market figure is published (apartment-community model).",
+      "unknowns": "No explicit days-on-market number found for Riverfront or any other DeMarco community; live_listings (7) counts distinct named communities on demarcomc.com/properties, not individual vacant units."
+    },
+    {
+      "account_id": "27069c5c-ba7a-480d-8b37-4507aa5d1520",
+      "domain": "havenpm.com",
+      "name": "Haven Property Managers & Advisors (HPMA, LLC)",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.havenpm.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Glenlake",
+        "address_full": "Boulder, CO",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.havenpm.com/community-search-list-view.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Glenlake's own description text states 'Professionally managed by Haven Property Managers & Advisors', found on havenpm.com's community search page; havenpm.com's homepage also lists Glenlake under its own 'Featured Properties' with a live rent price ('Rent: From $1,346')."
+      },
+      "evidence": "havenpm.com is HPMA, LLC / Haven Property Managers & Advisors (since 1968), based in Colorado (phone 303-530-4444, 1100 S McCaslin Blvd). Its homepage Featured Properties list (Fox Ridge, The Piedmont Apartments, Verra West, Glenlake, Victoria Inn Apts) each shows a live 'Rent: From $X' price with a 'More info' link, confirming live vacancies. No per-unit days-on-market figure is published (apartment-community model).",
+      "unknowns": "No explicit days-on-market number found for Glenlake or any other Haven community. Two name-collision firms were excluded: 'havenpropertymanagement.com' and 'havenpm.us' (Haven Management Group) are different entities/domains from havenpm.com and were not used."
+    },
+    {
+      "account_id": "27b387d3-faca-42b3-9ee7-76ea8cfe9d6a",
+      "domain": "remny.com",
+      "name": "R.E.M. Residential",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://remny.com/nyc-apartment-listings/",
+      "category": "none",
+      "listing": null,
+      "evidence": "R.E.M. Residential (remny.com) manages 300+ buildings / 12,000+ units in NYC, Westchester and Northern NJ, and has its own 'NYC Apartment Listings' page (remny.com/nyc-apartment-listings/) advertising 'Explore R.E.M. Residential's Exclusive Apartment Listings'. The fetched page content rendered only the header/intro text with no specific unit, address, or price shown (listings likely load via JavaScript not captured by a static fetch), so no specific attributable listing could be confirmed.",
+      "unknowns": "Could not confirm any specific live listing or address on remny.com's listings page in this pass (content appears JS-rendered); R.E.M. Residential's Our Buildings page also lists managed buildings but without visible per-unit vacancy data in the fetched content. A live, JS-capable fetch of the listings page would be needed to confirm an actual current listing."
+    }
+  ]
+}

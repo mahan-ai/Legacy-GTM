@@ -1,0 +1,105 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "69caaa17-ddf5-4721-a82b-32452738627d",
+      "domain": "park7group.com",
+      "name": "Park7 Group",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.iconataustin.com/austin/icon-at-austin/student/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1x1 Style 1 at Icon at Austin",
+        "address_full": "2200 San Antonio St, Austin, TX 78705",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.iconataustin.com/austin/icon-at-austin/student/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "park7group.com/our-projects lists 'Icon at Austin' as a Park7 project; a Park7 Group (Rippling ATS) job posting for a 'Community Assistant... Icon at Austin' confirms Park7 Management currently operates the property; iconataustin.com's floor plans page shows live units (e.g. '1x1 Style 1', '1 Space Option Available')."
+      },
+      "evidence": "park7group.com/our-projects (Icon at Austin listed as a Park7 project); ats.rippling.com/park7-group job posting for Icon at Austin staff; iconataustin.com/austin/icon-at-austin/student/ floor plans page shows live availability ('1 Space Option Available' on several studio/1x1 plans, others 'Sold-Out').",
+      "unknowns": "No per-unit days-on-market figure exists for this apartment-community operator; exact vacant unit count and move-in date not captured."
+    },
+    {
+      "account_id": "55d2f7bc-07a8-4e0a-a41c-ff4bdc2e0b01",
+      "domain": "livebanyan.com",
+      "name": "Banyan Living",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.livehiddenlake.com/floorplans.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "the Winchester floor plan at Hidden Lake Apartments",
+        "address_full": "1941 Hidden Lake Drive, Stow, OH 44224",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rcqalive.com/apartments/oh/stow/hidden-lake-apartments0/default.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "RentCafe's Hidden Lake Apartments page states 'Property managed by: Banyan Living, LLC'; livehiddenlake.com (the community's own site) and the RentCafe feed both show live, 'Available Now' units in the Winchester (1BR) and Ambassador (2BR) floor plans."
+      },
+      "evidence": "rcqalive.com/apartments/oh/stow/hidden-lake-apartments0 shows 'Property managed by: Banyan Living, LLC' with units WAITWIN1/WAITWIN2 (Winchester, 1BR) and WAITAMB1/WAITAMB2 (Ambassador, 2BR) marked 'Availability: Now'; livehiddenlake.com/floorplans.aspx is the community's own branded leasing site and lists the same floor plans. livebanyan.com's own homepage is corporate-only (no listings page; /communities 404'd), consistent with Banyan running each community on its own branded domain.",
+      "unknowns": "No per-unit days-on-market figure exists for this apartment-community operator. Did not check whether Banyan has other, possibly older-looking, open communities (e.g. Barrington Place in Westlake) within the call budget."
+    },
+    {
+      "account_id": "55f0c163-6767-4eda-a1d3-2e454d253f96",
+      "domain": "jgpetrucci.com",
+      "name": "J.G. Petrucci Company, Inc.",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://www.stationatwillowgrove.com/floor-plans/",
+      "category": "no_days",
+      "listing": {
+        "name": "the one-bedroom at The Station at Willow Grove",
+        "address_full": "91 North York Road, Willow Grove, PA 19090",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.stationatwillowgrove.com/floor-plans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "apartments.com's J.G. Petrucci Co. company page lists 'The Station at Willow Grove' among J.G. Petrucci Co.'s managed communities (10 communities, 1,804 units); stationatwillowgrove.com (the community's own branded leasing site) shows live studio/1BR/2BR floor plans with pricing and 'Apply Now/Availability' buttons on individual unit codes."
+      },
+      "evidence": "apartments.com/pmc/j-g-petrucci-co/h08s4t2/ lists The Station at Willow Grove as a J.G. Petrucci Co. community; stationatwillowgrove.com/floor-plans/ and /one-bedroom-floor-plans/ show priced studio ($1,570-1,622), 1BR ($1,765-2,230) and 2BR ($2,550-2,900) plans with per-unit 'Apply Now/Availability' links. jgpetrucci.com's own /properties/ page is entirely commercial/industrial/build-to-suit space (non-residential, excluded).",
+      "unknowns": "No per-unit days-on-market figure exists for this apartment-community operator; could not confirm from the floor-plan page alone how many specific units are currently vacant vs. just priced."
+    },
+    {
+      "account_id": "56b2dfd0-6323-4a31-83dd-0ae4f9b30a68",
+      "domain": "macphersons.com",
+      "name": "MacPherson's Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://www.macphersonspm.com/seattle-homes-for-rent",
+      "category": "none",
+      "listing": null,
+      "evidence": "macphersons.com redirects to macphersonspm.com, 'MacPherson's Real Estate' (Lynnwood, WA), whose own /seattle-homes-for-rent page renders its listings via a JS widget not visible to a static fetch. Two of its single-family rentals were found via the Rentable.co aggregator (which credits 'Managed By: MacPherson's Property Management, Inc.'): 12567 Densmore Ave N, Seattle (Haller Lake) and 356 N 77th St, Seattle (Phinney Ridge). Both show FAQ text 'Is this property currently leasing units? No. This property is not currently accepting new tenants,' and the Apartments.com mirror for 356 N 77th St shows 'Check Back Soon for Upcoming Availability' rather than a live listing.",
+      "unknowns": "Could not render MacPherson's own JS-driven listing widget to see its current live inventory directly; the two candidate single-family addresses found via third-party aggregators both read as not currently available, so no live attributable listing was confirmed within the call budget. A live listing may exist that this search did not surface."
+    },
+    {
+      "account_id": "576f2570-fe09-4e8e-9dcd-61677489f74a",
+      "domain": "precisionmanaged.com",
+      "name": "Precision Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.edge.apartments/redmond/edge-apartments/conventional/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Edge Apartments",
+        "address_full": "8356 165th Ave NE, Redmond, WA 98052",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://hotpads.com/edge-apartments-redmond-wa-98052-246vmfu/pad",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "precisionmanaged.com/communities lists Edge Apartments (Redmond, WA) among Precision Management's communities; HotPads' Edge Apartments page names 'The property manager: Precision Management Company, Inc.'; edge.apartments (the community's own branded site) shows live 1-bedroom floor plans ('Only One Left!') matching HotPads' '1 one-bedroom apartment available for $2,295'."
+      },
+      "evidence": "precisionmanaged.com/communities lists Edge Apartments as a Precision-managed community; hotpads.com/edge-apartments-redmond-wa-98052 names Precision Management Company, Inc. as property manager and shows 1 unit (B22/Unit 305, 1BR) 'Available Now'; edge.apartments/redmond/edge-apartments/conventional/ shows the same 1BR plans (B21, B14) as 'Only One Left!'.",
+      "unknowns": "No per-unit days-on-market figure exists for this apartment-community operator; did not check Precision's other ~11 communities for a possibly longer-open unit within the call budget."
+    }
+  ]
+}

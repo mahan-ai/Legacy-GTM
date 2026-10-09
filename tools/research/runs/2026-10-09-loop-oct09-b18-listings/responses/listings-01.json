@@ -1,0 +1,95 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "492fe308-6a09-4e7f-a204-d80db2d11785",
+      "domain": "keyrealestateco.com",
+      "name": "Key Real Estate Company",
+      "listing_model": "apartment-community",
+      "live_listings": 21,
+      "feed_url": "https://keyrealestateco.com/rental-apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "American Can Apartments",
+        "address_full": "3700 Orleans Ave, New Orleans, LA 70119",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://keyrealestateco.com/property/american-can-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed as one of Key Real Estate Company's own managed communities on keyrealestateco.com/rental-apartments/, with its own property page carrying the firm's address/contact (643 Magazine Street, New Orleans) and phone number."
+      },
+      "evidence": "keyrealestateco.com/rental-apartments/ lists roughly 21 apartment communities across LA/GA/TX/TN/MS as the firm's own portfolio; American Can Apartments has its own property page (keyrealestateco.com/property/american-can-apartments/) with a matching street address and contact info.",
+      "unknowns": "No per-unit days-on-market signal exists for this apartment-community operator (no leasing office advertises per-unit list dates); exact ZIP for American Can Apartments not independently confirmed beyond the property page."
+    },
+    {
+      "account_id": "49820b23-b388-4d7e-a4ea-8f994006e723",
+      "domain": "columbia.reit",
+      "name": "Columbia Property Trust",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Columbia Property Trust's own portfolio pages (95 Columbus, 116 Huntington Avenue, Hudson House) are almost entirely office/mixed-use commercial space advertised by total rentable square feet, not residential units. The one residential property found, Hudson House, is leased/managed by Bozzuto Management Company (a different firm), not Columbia itself.",
+      "unknowns": "Did not check every property in Columbia's full New York/Boston/San Francisco/DC portfolio for a residential component within budget; relied on the portfolio page and two property pages found."
+    },
+    {
+      "account_id": "49bd88ff-4318-443d-8ab3-74ed1c5f333f",
+      "domain": "banyanstreet.com",
+      "name": "Banyan Street",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "banyanstreet.com describes itself as an investment/asset-management firm for office, parking and multifamily assets but has no public tenant-facing leasing or availability page. Its multifamily arm (Banyan Street Real Estate Funds / BSREF) is a private-equity fund that invests in value-add multifamily properties, not a direct residential leasing operation with its own listings.",
+      "unknowns": "Did not find a Banyan Street-branded multifamily property list or tenant leasing site within the call budget; cannot rule out that one of their owned multifamily assets has its own separate leasing site under a different brand name."
+    },
+    {
+      "account_id": "49d71cb5-cf76-413f-afec-d79d3cb8144c",
+      "domain": "quantumresidential.com",
+      "name": "Quantum Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 90,
+      "feed_url": "https://www.quantumresidential.com/property-search/",
+      "category": "no_days",
+      "listing": {
+        "name": "Sarang",
+        "address_full": "601 E 16th St, Vancouver, WA 98663",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.quantumresidential.com/property/sarang/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Property page is hosted directly on quantumresidential.com and appears in Quantum Residential's own property-search listing of their managed communities."
+      },
+      "evidence": "quantumresidential.com/property-search/ returns 90 results of communities across the Pacific Northwest; Quantum Residential is an IREM-Accredited Management Organization specializing in multifamily management, so no per-unit days-on-market data is published for any community.",
+      "unknowns": "Could not confirm within budget whether Sarang currently has an actual open/available unit (vs. being fully leased); the 90-result count is the size of Quantum's full managed portfolio, not a confirmed count of currently-open units; no per-unit availability or days data found for any Quantum community."
+    },
+    {
+      "account_id": "4a217458-e101-4a93-923e-d14e03496e99",
+      "domain": "atriummanagement.com",
+      "name": "Atrium Management Company",
+      "listing_model": "mixed",
+      "live_listings": 40,
+      "feed_url": "https://atriummanagement.appfolio.com/listings/rental_applications/new?listable_uid=724b8e74-6f7d-4232-acc1-ba2daae56238",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Aston Square",
+        "address_full": "Aston Square, Orlando, FL",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://atriummanagement.appfolio.com/listings/rental_applications/new?listable_uid=724b8e74-6f7d-4232-acc1-ba2daae56238",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Appears on Atrium Management's own AppFolio rental-listings feed (atriummanagement.appfolio.com), grouped under its Aston Square community branding with matching rent/description template."
+      },
+      "evidence": "Atrium's AppFolio feed lists dozens of live rentals mixing apartment-community units (Aston Square, Capistrano, Monterrey, La Paloma, The Catalina, The Milk Stacks, Avenues at Winter Springs) with standalone single-family/townhome rentals (e.g. a unit at 5305 N Boulevard, Tampa), confirming a mixed listing model.",
+      "unknowns": "No explicit days-on-market figure found for any Atrium listing within budget. The single-family Tampa unit (5305 N Boulevard Unit 215) appeared live on Atrium's feed but showed as 'Off market' with no data on Zillow -- an unresolved mismatch not chased further within budget. Exact street address for the Aston Square community itself was not surfaced in the feed excerpt."
+    }
+  ]
+}

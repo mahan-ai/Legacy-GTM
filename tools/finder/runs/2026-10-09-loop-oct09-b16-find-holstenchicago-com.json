@@ -1,0 +1,308 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-holstenchicago-com",
+ "label": "loop-oct09-b16-find-holstenchicago-com",
+ "started": "2026-10-09T12:06:37Z",
+ "ended": "2026-10-09T12:07:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.951
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:holstenchicago.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:holstenchicago.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:holstenchicago.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:holstenchicago.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:holstenchicago.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 7.833
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 46.584
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.032
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:holstenchicago.com:jackie-taylorholsten",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:holstenchicago.com:katherine-wilson",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:holstenchicago.com:robin-schaffer",
+     "reason": "label:not_target",
+     "detail": "Director of Training & Compliance"
+    },
+    {
+     "id": "web:holstenchicago.com:victor-medina",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:holstenchicago.com:exquilynn-stanford",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:holstenchicago.com:ashley-kappa",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:holstenchicago.com:larayne-wilson",
+     "reason": "label:not_target",
+     "detail": "Assistant Director of Operations"
+    },
+    {
+     "id": "web:holstenchicago.com:carrie-gilbert",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:holstenchicago.com:angela-williams",
+     "reason": "label:not_target",
+     "detail": "Assistant Director of Operations"
+    },
+    {
+     "id": "web:holstenchicago.com:cletis-parks",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:holstenchicago.com:jeffery-hubbard",
+     "reason": "label:not_target",
+     "detail": "Assistant Director of Operations"
+    },
+    {
+     "id": "web:holstenchicago.com:reggie-grant",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:holstenchicago.com:donna-clayborn",
+     "reason": "label:not_target",
+     "detail": "Human Resource Coordinator"
+    },
+    {
+     "id": "web:holstenchicago.com:bayyinah-dupart",
+     "reason": "label:not_target",
+     "detail": "Assistant Director of Operations"
+    }
+   ],
+   "flags": [],
+   "seconds": 17.513
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000842,
+  "total_usd": 0.0478,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0478,
+  "usd_per_person": 0.0159
+ },
+ "timings": {
+  "total_seconds": 72.913,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.951,
+   "linkedin": 7.833,
+   "website": 46.584,
+   "extract": 0.032,
+   "label": 17.513,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-holstenchicago-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-holstenchicago-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0478,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000218,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "holstenchicago.com",
+    "record_id": "2f921435-0bad-4b84-b0ea-36e70ef2faa1",
+    "identity": {
+     "attio_name": "Holsten Real Estate Development & Management",
+     "site_name": "Holsten",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/holsten-management-corporation",
+     "linkedin": "https://www.linkedin.com/company/holsten-management-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://holstenchicago.com/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-08-loop-oct08-rc1-hooks-ingest-2",
+ "label": "loop-oct08-rc1-hooks-ingest",
+ "started": "2026-10-08T22:32:48Z",
+ "ended": "2026-10-08T22:32:48Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "write",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "886600e2-2073-475e-baf9-c95fb6efa0b9",
+     "reason": "write:no_angle",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "exa_searches": 15,
+  "exa_usd": 0.105,
+  "exa_usd_by_person": {
+   "67cc7f0d-9432-42ac-9ebd-3eb7402ec65b": 0.021,
+   "ffc137a5-b2a3-43e7-88a1-6b4450a2658d": 0.014,
+   "91138201-955a-4428-800d-84f06bfac0f0": 0.014,
+   "4ab63016-1f3e-4b53-9c7a-4f3766543772": 0.021,
+   "886600e2-2073-475e-baf9-c95fb6efa0b9": 0.014,
+   "ed329e29-a022-4eef-8660-ad315499691a": 0.021
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.0175
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "write": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "written": 4,
+   "stopped": 2
+  },
+  "dig_list": []
+ }
+}

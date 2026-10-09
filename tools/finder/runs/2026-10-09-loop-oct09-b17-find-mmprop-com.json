@@ -1,0 +1,424 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-mmprop-com",
+ "label": "loop-oct09-b17-find-mmprop-com",
+ "started": "2026-10-09T16:17:47Z",
+ "ended": "2026-10-09T16:19:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.134
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:mmprop.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:mmprop.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:mmprop.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.486
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.68
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:mmprop.com:ACwAADBZ4o4BU1MFJoEOJT7QzkOvEze3hT-xCEk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmprop.com:ACwAACfOcX0BMT6yUrvPrI9NzMAUjzyyC6o9Bjo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmprop.com:ACwAABLmCVQBBlGD5IEDyp_9fN2rqMFBBBwlxd0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmprop.com:ACwAAAA8wegB3UfdtvDtVtEfuC3qyxBPD8j9Kvs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmprop.com:ACwAAC4qu7YBuY-w6nP6sFRQmYkDKVvpbr2u52E",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmprop.com:ACwAABAxwMsBbuxdSz1F2hikBCvfyxF3ksR9Rn0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmprop.com:ACwAABFyIjwBDiftSc0Sg2PCbO42b1DDE5EqQRk",
+     "reason": "label:not_target",
+     "detail": "Vice President - Investments"
+    },
+    {
+     "id": "li:mmprop.com:ACwAACfbnJoBJ9cBIRxStv4mKz4ObOi_QhlNH90",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmprop.com:ACwAABC_a6UBRMrRMuyj0zOu3mMGKWz1Km435To",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmprop.com:ACwAAA6AFRYB81hlOETb4gIq2jz5zsWymHZ8BHg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmprop.com:ACwAABjvY44BvDzaPwFPthLysf1E3MMn5dcZ8cQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmprop.com:ACwAAAPBu5QBTS_4IMCjp-WyNcD9-x5rvtk7tWo",
+     "reason": "label:not_target",
+     "detail": "Vice President Development, Design, and Construction"
+    },
+    {
+     "id": "web:mmprop.com:donald-mccormick",
+     "reason": "label:not_target",
+     "detail": "Vice President \u2013 Development, Design and Construction"
+    },
+    {
+     "id": "web:mmprop.com:kaitlan-moczulski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mmprop.com:greg-mancuso",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:mmprop.com:roger-ritter",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:mmprop.com:chris-duin",
+     "reason": "label:not_target",
+     "detail": "Vice President \u2013 Investments"
+    },
+    {
+     "id": "web:mmprop.com:stacy-frings",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:mmprop.com:lana-hathcock",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:mmprop.com:sean-lee",
+     "reason": "label:not_target",
+     "detail": "Director of Investments"
+    },
+    {
+     "id": "web:mmprop.com:gerry-alanis",
+     "reason": "label:not_target",
+     "detail": "Senior Accounting Manager"
+    },
+    {
+     "id": "web:mmprop.com:terry-ramirez",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:mmprop.com:elizabeth-nadal",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mmprop.com:ACwAAAeE1cYBftKwiPvO1ohFy1IqzlWHYPurrSs",
+     "reason": "label:company_mismatch",
+     "detail": "MM Properties"
+    },
+    {
+     "id": "li:mmprop.com:ACwAAAeE1cYBftKwiPvO1ohFy1IqzlWHYPurrSs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mmprop.com:ACwAADBZ4o4BU1MFJoEOJT7QzkOvEze3hT-xCEk",
+     "reason": "label:company_mismatch",
+     "detail": "MM Home Properties"
+    },
+    {
+     "id": "li:mmprop.com:ACwAABIohh4BCfhKRlStRA5r4c-6IK8HEu9eMZ8",
+     "reason": "label:company_mismatch",
+     "detail": "MM Properties"
+    },
+    {
+     "id": "li:mmprop.com:ACwAABIohh4BCfhKRlStRA5r4c-6IK8HEu9eMZ8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mmprop.com:ACwAABzIR_oBRh0qJbdGA0C7VTeNl6C_zfGtK4U",
+     "reason": "label:company_mismatch",
+     "detail": "MM PROPERTIES LLC"
+    },
+    {
+     "id": "li:mmprop.com:ACwAABzIR_oBRh0qJbdGA0C7VTeNl6C_zfGtK4U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mmprop.com:ACwAAAA8wegB3UfdtvDtVtEfuC3qyxBPD8j9Kvs",
+     "reason": "label:company_mismatch",
+     "detail": "MM Companies SA"
+    },
+    {
+     "id": "li:mmprop.com:ACwAAC4qu7YBuY-w6nP6sFRQmYkDKVvpbr2u52E",
+     "reason": "label:company_mismatch",
+     "detail": "Monarch Healthcare Management"
+    },
+    {
+     "id": "li:mmprop.com:ACwAAA3h-3YB7727G_F1WvQAE-0d_0U1G68Wzho",
+     "reason": "label:company_mismatch",
+     "detail": "MM Properties"
+    },
+    {
+     "id": "li:mmprop.com:ACwAAA3h-3YB7727G_F1WvQAE-0d_0U1G68Wzho",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mmprop.com:ACwAAAYcCFABFCslflz2cLSqWawTj41wTxhaX-o",
+     "reason": "label:company_mismatch",
+     "detail": "MM Properties"
+    },
+    {
+     "id": "li:mmprop.com:ACwAAAYcCFABFCslflz2cLSqWawTj41wTxhaX-o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.574
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:mmprop.com:kenneth-moczulski",
+     "reason": "merge:duplicate",
+     "detail": "li:mmprop.com:ACwAAA3h-3YB7727G_F1WvQAE-0d_0U1G68Wzho"
+    },
+    {
+     "id": "web:mmprop.com:john-lee",
+     "reason": "merge:duplicate",
+     "detail": "li:mmprop.com:ACwAAAYcCFABFCslflz2cLSqWawTj41wTxhaX-o"
+    },
+    {
+     "id": "web:mmprop.com:joel-mccarty",
+     "reason": "merge:duplicate",
+     "detail": "li:mmprop.com:ACwAAATuBcsBm2J1bG625QkbzKmOAzT0xVG9wgE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.116,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000727,
+  "total_usd": 0.1167,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.1167,
+  "usd_per_person": 0.0146
+ },
+ "timings": {
+  "total_seconds": 70.88,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.134,
+   "linkedin": 11.486,
+   "website": 30.68,
+   "extract": 0.005,
+   "label": 28.574,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-mmprop-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-mmprop-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1167,
+   "by_kind": {
+    "persona_profile": 0.116,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000437,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mmprop.com",
+    "record_id": "46026edb-cf04-4b49-ab97-c3dc2e9b4429",
+    "identity": {
+     "attio_name": "M-m Properties",
+     "site_name": "MM Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mm-properties",
+     "linkedin": "https://www.linkedin.com/company/mm-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 10
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mmprop.com/who-we-are/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 3,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

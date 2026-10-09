@@ -1,0 +1,286 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-rcg-llc-com",
+ "label": "loop-oct09-b18-find-rcg-llc-com",
+ "started": "2026-10-09T16:22:08Z",
+ "ended": "2026-10-09T16:22:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.236
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:rcg-llc.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:rcg-llc.com:L",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 6.389
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:rcg-llc.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:rcg-llc.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 8.296
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:rcg-llc.com:ACwAAAHPS4IB2xEml2A7b4e1zO-qiHJOx6fLopg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rcg-llc.com:ACwAAALL6O4BLJQmK4QXQipBh1pQJUcT926zuNI",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "li:rcg-llc.com:ACwAABUHkHsBmBcO5oQyS_IeHsODlrI6Hj8qank",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rcg-llc.com:ACwAAAACp8ABXQt_hdFy0ObT3CZOxbEPhaA4gGk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rcg-llc.com:ACwAAB1SNyQBc6KUNgPdCeZdOM4_iqOcEQeSt00",
+     "reason": "label:not_target",
+     "detail": "Senior Leasing Administrator"
+    },
+    {
+     "id": "li:rcg-llc.com:ACwAAAq5OLYBUa4rOw4P5GWIHVaagzfM_WUloWo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rcg-llc.com:ACwAAAh1JToBFFLNksQh855Pp2b9CnPoS-kqgyw",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rcg-llc.com:ACwAAEH-fkgBU6oklLjsy1sPZV0uy88ruZ37Vbg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rcg-llc.com:ACwAAAHqbzsB5Dp-zj1oxQY4t0TB7hAW6AQJxbc",
+     "reason": "label:company_mismatch",
+     "detail": "r c g"
+    },
+    {
+     "id": "li:rcg-llc.com:ACwAAAHqbzsB5Dp-zj1oxQY4t0TB7hAW6AQJxbc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rcg-llc.com:ACwAAAup4fQBLPRdIXEp6K5dvRwI_g07xvvZusU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.212
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.144,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000311,
+  "total_usd": 0.1513,
+  "accounts_searched": 1,
+  "people": 18,
+  "usd_per_account": 0.1513,
+  "usd_per_person": 0.0084
+ },
+ "timings": {
+  "total_seconds": 36.134,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.236,
+   "linkedin": 6.389,
+   "website": 8.296,
+   "extract": 0.0,
+   "label": 21.212,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-rcg-llc-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-rcg-llc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1513,
+   "by_kind": {
+    "persona_profile": 0.144,
+    "exa_search": 0.007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000311,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "rcg-llc.com",
+    "record_id": "4d786476-bd52-4597-91b2-7ec9d1a1acad",
+    "identity": {
+     "attio_name": "Rcg",
+     "site_name": "RCG Corporate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rcg-llc",
+     "linkedin": "https://www.linkedin.com/company/rcg-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 14
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 18,
+    "by_persona": {
+     "C-suite": 17,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 17,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 18
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

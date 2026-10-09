@@ -1,0 +1,267 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-stylresidential-com",
+ "label": "loop-oct09-b20-find-stylresidential-com",
+ "started": "2026-10-09T16:31:37Z",
+ "ended": "2026-10-09T16:33:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.481
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:stylresidential.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 33.278
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.349
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.018
+  },
+  {
+   "name": "label",
+   "arrived": 51,
+   "passed": 44,
+   "stopped": [
+    {
+     "id": "li:stylresidential.com:ACwAADJ2vusBkhwMWzuPlDI6hECfKRDteIFjqwg",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAAFV-WhMBvO8p-e9eKjq1OkCIgXy8KMMooI8",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAAEOqAYkBkXsMauRDCuq6lXwXVCuSrKBKJFg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAACcbO2oBAxqQWoRT0ewh3wjDeycvbcFQO1c",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAAAiU2-AB02CKOjEr3N4viOrbSh0cV-ThsQc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stylresidential.com:nick-fetchik",
+     "reason": "label:not_target",
+     "detail": "Sales Director"
+    },
+    {
+     "id": "web:stylresidential.com:gaby-tabatt",
+     "reason": "label:not_target",
+     "detail": "Senior Marketing Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stylresidential.com:ACwAAADKw40BvSQOu1faS9sd2jnCBj13soz_K7U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.815
+  },
+  {
+   "name": "merge",
+   "arrived": 44,
+   "passed": 43,
+   "stopped": [
+    {
+     "id": "web:stylresidential.com:jay-friedeck",
+     "reason": "merge:duplicate",
+     "detail": "li:stylresidential.com:ACwAAADKw40BvSQOu1faS9sd2jnCBj13soz_K7U"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.245,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000744,
+  "total_usd": 0.2457,
+  "accounts_searched": 1,
+  "people": 43,
+  "usd_per_account": 0.2457,
+  "usd_per_person": 0.0057
+ },
+ "timings": {
+  "total_seconds": 83.943,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.481,
+   "linkedin": 33.278,
+   "website": 38.349,
+   "extract": 0.018,
+   "label": 11.815,
+   "merge": 0.002,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-stylresidential-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-stylresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2457,
+   "by_kind": {
+    "persona_profile": 0.245,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000192,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "stylresidential.com",
+    "record_id": "6b49f7d8-5feb-4df1-9ef2-0ba0b6508584",
+    "identity": {
+     "attio_name": "Styl Residential",
+     "site_name": "STYL Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stylresidential",
+     "linkedin": "https://www.linkedin.com/company/stylresidential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 43
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.stylresidential.com/about/"
+    ],
+    "people_found": 43,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 3,
+     "Leasing manager": 18,
+     "Leasing agent": 21
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 3,
+   "Leasing manager": 18,
+   "Leasing agent": 21
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 41,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

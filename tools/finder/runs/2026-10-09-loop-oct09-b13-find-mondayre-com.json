@@ -1,0 +1,423 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-mondayre-com",
+ "label": "loop-oct09-b13-find-mondayre-com",
+ "started": "2026-10-09T12:12:02Z",
+ "ended": "2026-10-09T12:13:19Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.387
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:mondayre.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:mondayre.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.628
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.714
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.015
+  },
+  {
+   "name": "label",
+   "arrived": 43,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:mondayre.com:ACwAAA9MX-kB73I6jD3YEw4M8UEGGnqQ3zWOVjA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mondayre.com:ACwAABY6gZwBAJXfaoQEhCYEmwPTMRr_M0v60AQ",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management and Operations"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAGgw6ABhj0NBdRZS3HNCqkmW_GgBnkl11U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAKu5eEB0q6lVuCn5vxE_Xk5lBiWztWrToA",
+     "reason": "label:not_target",
+     "detail": "Vice President, Design & Construction"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAL7lgoBRiHljs_E4IkAXk7ZvYaXvfaGhDA",
+     "reason": "label:not_target",
+     "detail": "Vice President - Multifamily Acquisitions"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAEKlkMBz0cA9NQCdfR1BaETfYkynwRPwzQ",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Human Resources"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAlSeDkBgHvJgLrbyikkgpBufyhmWizREh8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAMiJIkBGqzhROpL6p2vb5Yr3HZra_8xlrg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAA4uKqUBDphY1S98loSFU8n3M5t9Z-qpoC0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAIiF-cBEwyyiyKPU9tNaARIlfdIv8J1hiI",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Construction "
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAE7Lb8Btn2yL-k4PGWoocFIJ5agKflxUuM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAIJwsgBd9VVJCXBLnLmTEgaYzAuwuiNSPE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mondayre.com:ACwAACGdGeQBTPBFmBbFH2GwFirYgYUIQuGSJjA",
+     "reason": "label:not_target",
+     "detail": "Vice President, Acquisitions & Capital Transactions"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAZZI0kBCNa0l2n6_-7SGpMVEo5liH24ezE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mondayre.com:ACwAABKodpUBiBOrvWSaaOWEDE6eY5kyD3rqLwI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAjwK3UBCKs-r2orKQxDiT2bfKwM1pzPRgU",
+     "reason": "label:not_target",
+     "detail": "Stationary Engineer"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAA1Oh4UB4wjM9DlLkwHapE8ORaMf-BKhI_Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAFFdxz8B7lrRM19lyn1BI9u3wotE-xZLEE4",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Human Resources"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAIjb94BvpaeoJQDWrc3Lwx0orNb9Q0Xh_c",
+     "reason": "label:not_target",
+     "detail": "SVP Information Technology"
+    },
+    {
+     "id": "web:mondayre.com:derek-altobello",
+     "reason": "label:not_target",
+     "detail": "Director, Asset Management"
+    },
+    {
+     "id": "web:mondayre.com:aileen-cahill",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Human Resources"
+    },
+    {
+     "id": "web:mondayre.com:wenzhen-cai",
+     "reason": "label:not_target",
+     "detail": "Vice President, Accounting"
+    },
+    {
+     "id": "web:mondayre.com:stephen-corrigan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mondayre.com:frank-craighill",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Development"
+    },
+    {
+     "id": "web:mondayre.com:macy-finn",
+     "reason": "label:not_target",
+     "detail": "Vice President, Acquisitions and Capital Transactions"
+    },
+    {
+     "id": "web:mondayre.com:ted-hallinan",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Construction"
+    },
+    {
+     "id": "web:mondayre.com:kenneth-harris",
+     "reason": "label:not_target",
+     "detail": "Director, Property Management Accounting"
+    },
+    {
+     "id": "web:mondayre.com:austin-merkley",
+     "reason": "label:not_target",
+     "detail": "Director, Technology Initatives"
+    },
+    {
+     "id": "web:mondayre.com:jason-spencer",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:mondayre.com:grant-towles",
+     "reason": "label:not_target",
+     "detail": "Director, Asset Management Multifamily"
+    },
+    {
+     "id": "web:mondayre.com:chris-wiederhold",
+     "reason": "label:not_target",
+     "detail": "Vice President, Multifamily Acquisitions"
+    },
+    {
+     "id": "web:mondayre.com:amy-zheng",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management and Operations"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mondayre.com:ACwAADgtWM4BGISDQQ52DSy98phA1PwO9PsLzQQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mondayre.com:anthony-westreich",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.905
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:mondayre.com:ariel-cohen",
+     "reason": "merge:duplicate",
+     "detail": "li:mondayre.com:ACwAAAAZAjYBZY0jXzEePx5pH29_0rtYwOhX_qI"
+    },
+    {
+     "id": "li:mondayre.com:ACwAAAyTBeABR_vDyLzQWM1ZrbV1-0GLHKs1_Og",
+     "reason": "merge:duplicate",
+     "detail": "li:mondayre.com:ACwAADgtWM4BGISDQQ52DSy98phA1PwO9PsLzQQ"
+    },
+    {
+     "id": "web:mondayre.com:anthony-westreich",
+     "reason": "merge:duplicate",
+     "detail": "li:mondayre.com:ACwAADgtWM4BGISDQQ52DSy98phA1PwO9PsLzQQ"
+    },
+    {
+     "id": "web:mondayre.com:timothy-helmig",
+     "reason": "merge:duplicate",
+     "detail": "li:mondayre.com:ACwAACjocncBYd9hL4HCehB3Fz_HC6RUgqjq-HE"
+    },
+    {
+     "id": "web:mondayre.com:adam-carr",
+     "reason": "merge:duplicate",
+     "detail": "li:mondayre.com:ACwAAADHbToBfQuSoOFA4xD0q5iF9_WRa6H133A"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mondayre.com:ACwAAAyTBeABR_vDyLzQWM1ZrbV1-0GLHKs1_Og",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:mondayre.com:ACwAADgtWM4BGISDQQ52DSy98phA1PwO9PsLzQQ"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.148,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000878,
+  "total_usd": 0.1489,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.1489,
+  "usd_per_person": 0.0248
+ },
+ "timings": {
+  "total_seconds": 75.649,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.387,
+   "linkedin": 11.628,
+   "website": 39.714,
+   "extract": 0.015,
+   "label": 23.905,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-mondayre-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-mondayre-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1489,
+   "by_kind": {
+    "persona_profile": 0.148,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000325,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mondayre.com",
+    "record_id": "1b7be3ca-6395-4fd1-9e6f-6559710e23a6",
+    "identity": {
+     "attio_name": "Monday Properties",
+     "site_name": "Monday Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/monday-properties",
+     "linkedin": "https://www.linkedin.com/company/monday-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mondayre.com/leadership"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

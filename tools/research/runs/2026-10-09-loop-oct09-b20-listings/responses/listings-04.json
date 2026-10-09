@@ -1,0 +1,115 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "59365405-1744-4aeb-9203-305d1227e41f",
+      "domain": "kdmdevelopment.com",
+      "name": "KDM Development Corporation",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://kdmdevelopment.com/project-portfolio/fox-crossing/",
+      "category": "no_days",
+      "listing": {
+        "name": "Fox Crossing",
+        "address_full": "Durham, NC",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://kdmdevelopment.com/project-portfolio/fox-crossing/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Fox Crossing is listed directly on kdmdevelopment.com's own Project Portfolio page under 'Retail / Multi Family / Mixed Use', with marketing copy written in KDM's voice ('Get ready to make memories you can only create at Fox Crossing in Durham, NC!')."
+      },
+      "evidence": "kdmdevelopment.com/project-portfolio/fox-crossing/ (fetched today) advertises active leasing: 'We offer several floor plans... Each apartment receives one gig internet/streaming service through Google Fiber.'",
+      "unknowns": "KDM is primarily a manufactured-housing-community owner/operator with a few multifamily apartment projects (Fox Crossing, Swift Creek, Village Gate); no per-unit vacancy/days data exists on its own site. Swift Creek Apartments (Garner, NC) is a similar live alternative; did not check a third-party source (Zillow/Apartments.com) for either within budget."
+    },
+    {
+      "account_id": "5a2b958a-2b4a-4f93-bda4-d82763e277e5",
+      "domain": "livenovo.com",
+      "name": "Novo Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 36,
+      "feed_url": "https://rentals.livenovo.com/searchlisting.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Carlyn Hill Apartments",
+        "address_full": "3407 Carlyn Hill Drive, Falls Church, VA 22041",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://rentals.livenovo.com/searchlisting.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "rentals.livenovo.com is Novo Properties' own RentCafe-powered listing search (same domain family as livenovo.com); Carlyn Hill Apartments also appears on livenovo.com/locate-your-apartment/ under 'Northern Virginia'."
+      },
+      "evidence": "rentals.livenovo.com/searchlisting.aspx (fetched today) shows 36 live apartment listings pulled from NOVO's ~2,000-unit DC/VA/MD/Chicago portfolio, including Carlyn Hill Apartments at $1,925/mo with an active 'Specials' tag indicating current availability.",
+      "unknowns": "No explicit days-on-market figure is exposed on the RentCafe search grid itself; would need to open each unit's detail page (not done within budget) or cross-check Zillow/Zumper per address, none of which was attempted for this community."
+    },
+    {
+      "account_id": "5bc809c1-dba5-40f6-8a4a-2719dd6fbaae",
+      "domain": "mountainstatespm.com",
+      "name": "Mountain States Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.mountainstatespm.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-2 bed at Seasons on Riverdale",
+        "address_full": "3697 S Riverdale Road, South Ogden, UT 84405",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.mountainstatespm.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on mountainstatespm.com's own homepage with its own office phone number (385-489-8156), and matches the apartments.com PMC profile for Mountain States Property Management."
+      },
+      "evidence": "mountainstatespm.com (fetched today) lists 'Seasons on Riverdale... 1 - 2 Bedrooms, 427 - 882 SQ FT... Tours available until 30 minutes before close' as a current community.",
+      "unknowns": "Mountain States is an apartment-community owner/operator; no per-unit days-on-market figure exists on its own site. Did not check Zillow/Zumper for a specific unit at this address within budget."
+    },
+    {
+      "account_id": "6a8e497f-6c86-407a-b150-a185b4a2219d",
+      "domain": "pacificcrestre.com",
+      "name": "Pacific Crest Real Estate",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://pacificcrestre.com/vacancies/",
+      "category": "no_days",
+      "listing": {
+        "name": "100 Aloha",
+        "address_full": "Seattle, WA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://pacificcrestre.com/vacancies/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "100 Aloha is named directly on pacificcrestre.com's own /vacancies/ page, which the firm states is 'updated in real time from the communities we manage.'"
+      },
+      "evidence": "pacificcrestre.com/vacancies/ (fetched today) names '100 Aloha' among its live building names and states the listing grid 'pulls live availability straight from our property management system.'",
+      "unknowns": "The actual unit-level grid (price, sq ft, availability date) is JS-rendered and did not come through in the static fetch, so no explicit days-on-market or listed-date figure could be pulled; could not independently verify each named building against Zillow/MLS within budget. Pacific Crest mixes small named buildings (per-address style) with larger communities (Fionia, H2O, Crystal Springs), hence 'mixed'."
+    },
+    {
+      "account_id": "6b49f7d8-5feb-4df1-9ef2-0ba0b6508584",
+      "domain": "stylresidential.com",
+      "name": "STYL Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.apartments.com/ember-peaks-at-american-fork-american-fork-ut/pkbtmxv/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed (Angels Landing) at Ember Peaks at American Fork",
+        "address_full": "299 S 850 W, American Fork, UT 84003",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/ember-peaks-at-american-fork-american-fork-ut/pkbtmxv/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Ember Peaks at American Fork appears on stylresidential.com/properties/ under STYL's own property collection, and its Apartments.com listing explicitly shows 'Property Management Company' as STYL Residential with units marked available."
+      },
+      "evidence": "stylresidential.com/properties/ (fetched today) lists 'Ember Peaks at American Fork' as a current STYL property; its Apartments.com page shows the Angels Landing 1-bed floor plan with 3 available units, availability 'Now'.",
+      "unknowns": "STYL is a multi-market apartment-community operator with no per-unit days-on-market data on its own site; Apartments.com shows unit availability as a move-in date ('Now', 'May 3', etc.) rather than an explicit days-listed count, so this stays no_days rather than with_days. Did not independently check Zillow for this address within budget."
+    }
+  ]
+}

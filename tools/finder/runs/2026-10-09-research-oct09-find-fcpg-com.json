@@ -1,0 +1,388 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-fcpg-com",
+ "label": "research-oct09-find-fcpg-com",
+ "started": "2026-10-09T12:26:57Z",
+ "ended": "2026-10-09T12:28:24Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.741
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "pull:fcpg.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:fcpg.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:fcpg.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/first-capital-property-group-inc- -> https://www.linkedin.com/company/firstcapitalpropertygroup"
+    }
+   ],
+   "seconds": 23.872
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 59.899
+  },
+  {
+   "name": "extract",
+   "arrived": 40,
+   "passed": 40,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:fcpg.com:0",
+     "reason": "extract:site_email",
+     "detail": "tscott@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:2",
+     "reason": "extract:site_email",
+     "detail": "trey@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:3",
+     "reason": "extract:site_email",
+     "detail": "dan@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:5",
+     "reason": "extract:site_email",
+     "detail": "kristin@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:6",
+     "reason": "extract:site_email",
+     "detail": "chelsea@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:7",
+     "reason": "extract:site_email",
+     "detail": "jmatheny@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:8",
+     "reason": "extract:site_email",
+     "detail": "michael@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:9",
+     "reason": "extract:site_email",
+     "detail": "ben@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:10",
+     "reason": "extract:site_email",
+     "detail": "gonzalo@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:12",
+     "reason": "extract:site_email",
+     "detail": "dwilson@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:13",
+     "reason": "extract:site_email",
+     "detail": "jesse@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:14",
+     "reason": "extract:site_email",
+     "detail": "bryan@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:15",
+     "reason": "extract:site_email",
+     "detail": "dominique@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:16",
+     "reason": "extract:site_email",
+     "detail": "liam@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:17",
+     "reason": "extract:site_email",
+     "detail": "ssegre@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:18",
+     "reason": "extract:site_email",
+     "detail": "christina@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:19",
+     "reason": "extract:site_email",
+     "detail": "jamie@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:20",
+     "reason": "extract:site_email",
+     "detail": "heather@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:21",
+     "reason": "extract:site_email",
+     "detail": "markus@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:22",
+     "reason": "extract:site_email",
+     "detail": "haylee@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:24",
+     "reason": "extract:site_email",
+     "detail": "nichelle@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:25",
+     "reason": "extract:site_email",
+     "detail": "patrick@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:26",
+     "reason": "extract:site_email",
+     "detail": "raymond@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:27",
+     "reason": "extract:site_email",
+     "detail": "madison@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:28",
+     "reason": "extract:site_email",
+     "detail": "stella@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:29",
+     "reason": "extract:site_email",
+     "detail": "sami@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:30",
+     "reason": "extract:site_email",
+     "detail": "maleesa@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:32",
+     "reason": "extract:site_email",
+     "detail": "wyatt@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:33",
+     "reason": "extract:site_email",
+     "detail": "jackie@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:34",
+     "reason": "extract:site_email",
+     "detail": "benjamin@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:36",
+     "reason": "extract:site_email",
+     "detail": "michaela@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:37",
+     "reason": "extract:site_email",
+     "detail": "wrizza@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:38",
+     "reason": "extract:site_email",
+     "detail": "ashley@fcpg.com"
+    },
+    {
+     "id": "xr:fcpg.com:39",
+     "reason": "extract:site_email",
+     "detail": "dorothy@fcpg.com"
+    }
+   ],
+   "seconds": 0.073
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.2165,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000951,
+  "total_usd": 0.2245,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.2245,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 84.585,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.741,
+   "linkedin": 23.872,
+   "website": 59.899,
+   "extract": 0.073,
+   "label": 0.0,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": false,
+ "unbalanced": [
+  "label: arrived 16 != passed 0 + stopped 0; unaccounted (16) ['li:fcpg.com:ACwAAAIV0ZQBhHP7KSuhXqDgztjimMcWwQjb8ok', 'li:fcpg.com:ACwAAAdiVR8BXbj8NiaGWzNHsZstBdNmsTBTGrI', 'li:fcpg.com:ACwAAFnKY9QBUu-7qEfr-LIkrVSUfwh3BAX6xgk', 'li:fcpg.com:ACwAADxPbBMB717Hk5nWrq9SGfx9h0uyKoXiRiA', 'li:fcpg.com:ACwAAB8KOyABsR3fEnw5-0VcFQICLIuw-xjT2Us', 'li:fcpg.com:ACwAAA9wf6oBwEvg3j2s9V4epuwFX-vJ3VVfvHA', 'li:fcpg.com:ACwAACWbgAYBUXdqcYE9NS1_iwmE3JeTE4ri_b4', 'li:fcpg.com:ACwAAAMB12IB-U1cK5bfT5Fi5f4je80rcOWpwh0', 'li:fcpg.com:ACwAABISkmUBWVJOTr6Yln2QO8EvKPGJN8X4ZgE', 'li:fcpg.com:ACwAABiMTBQBX4AfSSGAIUiq3sfOuBjKkTiGaLc']; phantom (0) []",
+  "label: row li:fcpg.com:ACwAAAIV0ZQBhHP7KSuhXqDgztjimMcWwQjb8ok arrived twice"
+ ],
+ "report": {
+  "people_csv": null,
+  "accounts_csv": null,
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.2245,
+   "by_kind": {
+    "persona_profile": 0.2165,
+    "exa_company": 0.007,
+    "llm_extract": 0.001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {},
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fcpg.com",
+    "record_id": "73d61b09-414e-4836-9216-865b839c0104",
+    "identity": {
+     "attio_name": "FCPG",
+     "site_name": "FCPG",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/first-capital-property-group-inc-",
+     "linkedin": "https://www.linkedin.com/company/firstcapitalpropertygroup",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/first-capital-property-group-inc- -> https://www.linkedin.com/company/firstcapitalpropertygroup",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 10
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://fcpg.com/meet-the-fcpg-team/"
+    ],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "fcpg.com",
+     "old": "https://www.linkedin.com/company/first-capital-property-group-inc-",
+     "new": "https://www.linkedin.com/company/firstcapitalpropertygroup",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

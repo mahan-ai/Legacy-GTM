@@ -1,0 +1,101 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-08-loop-oct08-rc2-openers-openers-ingest",
+ "label": "loop-oct08-rc2-openers-openers-ingest",
+ "started": "2026-10-08T22:34:55Z",
+ "ended": "2026-10-08T22:34:55Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 21,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "01fe1c38-3b62-4ce3-8a28-bdd285ab1657",
+     "reason": "openers:not_sales",
+     "detail": "row 1 (thectgroupllc.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "23ecbf95-fd29-43a4-98ce-81b7da8bbcf8",
+     "reason": "openers:held",
+     "detail": "row 2 (athomehere.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "4a1c81f8-cbdc-4fad-8823-a77e99a0776c",
+     "reason": "openers:held",
+     "detail": "row 3 (acorn-oak.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "5f1d0df0-47ea-4bfe-a1ca-59abbb94a4e1",
+     "reason": "openers:not_sales",
+     "detail": "row 5 (nexuspropertymanagement.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "139f7932-83a0-4206-be93-4e6afc5b54d2",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (kearny.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "8c871c1c-1794-4e32-bb2f-a16075f38ace",
+     "reason": "openers:not_sales",
+     "detail": "row 8 (birchstonecapital.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "8f1766ee-3e2e-45d8-b48e-aa023476dc31",
+     "reason": "openers:not_sales",
+     "detail": "row 9 (onerealestateinvestment.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "6b02e744-b8b9-48c4-802a-ee5bddf24abc",
+     "reason": "openers:held",
+     "detail": "row 11 (nexuspropertymanagement.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "c4f5c001-c17c-4594-bcad-6b289a1d0e60",
+     "reason": "openers:held",
+     "detail": "row 12 (fyve.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "f3f04a33-48ee-4251-9d37-31193097a5ad",
+     "reason": "openers:not_sales",
+     "detail": "row 15 (tpw.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "04afb94c-9ffd-4e6e-9538-a19a7a21f2fc",
+     "reason": "openers:held",
+     "detail": "row 16 (mwrealtyla.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "c07a3845-15a0-4731-bfc9-2fc1bf3f9480",
+     "reason": "openers:not_sales",
+     "detail": "row 17 (connectonepropertymanagement.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "5e4cb859-fa9a-4d1f-958e-565d48ca7ca5",
+     "reason": "openers:held",
+     "detail": "row 20 (puhc.org): pick is held (carried from prepare)"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "openers": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-08-loop-oct08-rc2-openers",
+  "today": "2026-10-08",
+  "openers_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-08-loop-oct08-rc2-openers-openers.json",
+  "openers_written": 8,
+  "file_errors": [],
+  "unknown_record_ids": []
+ }
+}

@@ -1,0 +1,95 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "0dd27823-4b1a-42ae-818d-626c3eb97bed",
+      "domain": "faithproperty.com",
+      "name": "Faith Pro LLC",
+      "listing_model": "per-address",
+      "live_listings": 53,
+      "feed_url": "https://www.faithproperty.com/rental-services/avaliable-properties/",
+      "category": "with_days",
+      "listing": {
+        "name": "625 Brewer Dr",
+        "address_full": "625 Brewer Dr, Fort Collins, CO 80524",
+        "days": 31,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-08",
+        "source_url": "https://www.zillow.com/homes/625-Brewer-Drive-Fort-Collins,-CO-80524_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "625 Brewer Dr appears on Faith Pro LLC's own Available Properties page (faithproperty.com/rental-services/avaliable-properties); the Zillow listing is 'Available now' with matching bed/bath/sqft and the same Resident Benefits Package boilerplate Faith Pro uses."
+      },
+      "evidence": "Faith Pro LLC's Available Properties page lists dozens of Fort Collins/Loveland/Windsor/Timnath addresses, including 625 Brewer Dr. Zillow's price history for 625 Brewer Dr shows the latest 'Listed for rent' event on 9/8/2026 (prior 8/4/2026 listing was marked removed 8/26/2026), giving 31 days as of 2026-10-09.",
+      "unknowns": "Did not check all ~53 listed addresses for an older still-under-70-days listing (checked 812 Mansfield Dr = 8 days, 1800 Corriedale Dr = 22 days per Zillow's 'days on Zillow' counter which was not used for the pick, 625 Brewer Dr = 31 days via Listed-for-rent date); a listing older than 625 Brewer Dr but still under 70 days may exist among the untried addresses."
+    },
+    {
+      "account_id": "0e2c9d1e-2f95-46ca-8c8c-b47ec86ff100",
+      "domain": "bdg.net",
+      "name": "Blumenfeld Development Group (BDG)",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://bdg.net/availabilities/",
+      "category": "none",
+      "listing": null,
+      "evidence": "BDG's own Availabilities page (bdg.net/availabilities) lists only commercial office, retail and industrial suites/pad sites (Bulova Corporate Center, East River Plaza, Bricktown, Bulova Retail Plaza, Nicolls Plaza II, Gatlin Plaza) with no residential units. Its residential developments (e.g. The Smile, 233 units) have their own dedicated sites (thesmile.com) and no current public per-unit rental listing was found there; coverage articles about 'mixed-income units from $1,023/month' are old press, not a live listing.",
+      "unknowns": "Did not check thesmile.com or other individual BDG residential-project microsites directly for live per-unit availability; none found within the per-account call budget."
+    },
+    {
+      "account_id": "0ed68b77-db23-43c6-873c-47d119e9e5bc",
+      "domain": "trihill.com",
+      "name": "Tri-Hill Management LLC",
+      "listing_model": "per-address",
+      "live_listings": 19,
+      "feed_url": "https://www.showmetherent.com/company/details/Tri-Hill-Management-LLC/b52b5750-3b12-11e9-aca5-0a1eaf164794",
+      "category": "with_days",
+      "listing": {
+        "name": "1810 Venango St #103",
+        "address_full": "1810 E Venango St #103, Philadelphia, PA 19134",
+        "days": 45,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-25",
+        "source_url": "https://www.zillow.com/homes/1810-East-Venango-Street-Philadelphia,-PA-19134_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zillow's building-details field names the owner/manager as '1810 Venango Street, LLC', which is one of the owning LLCs grouped on ShowMeTheRent.com's company page for Tri-Hill Management LLC (trihill.com's own availability page is JS-rendered and returned no listings to a direct fetch)."
+      },
+      "evidence": "ShowMeTheRent's Tri-Hill Management LLC company page lists '1810 Venango Street, LLC' at 1810 E Venango St, Philadelphia with 4 units. Zillow's price history for unit #103 shows the latest 'Listed for rent' event on 8/25/2026 (a prior Bright MLS listing from 7/1/2026 was removed 7/7/2026), giving 45 days as of 2026-10-09. Page also notes 'Available now' and '4 available units in this apartment building'.",
+      "unknowns": "trihill.com's own /availability page would not render via fetch (JS widget, no static content), so attribution relies on the ShowMeTheRent aggregator grouping by owning LLC rather than Tri-Hill's own site. Did not check every other address/unit on the ShowMeTheRent page for an older but still under-70-day listing."
+    },
+    {
+      "account_id": "104abb49-42f2-4548-b4c3-5cee1ad5e8cd",
+      "domain": "dabcomgmt.com",
+      "name": "DABCO Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.dabcomgmt.com/pullman/pimlico-apartments/conventional/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Pimlico Apartments",
+        "address_full": "Pimlico Apartments, Pullman, WA 99163",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.dabcomgmt.com/pullman/pimlico-apartments/conventional/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on DABCO Property Management's own site under its Pullman apartment-community pages (dabcomgmt.com/pullman/pimlico-apartments), one of the communities named on dabcomgmt.com/our-rental-properties."
+      },
+      "evidence": "DABCO Property Management operates only apartment communities in Pullman, WA (Pimlico, Aspen Village, Birch Hills, Maple Valley, Pine Ridge, Churchill Downs, Emerald Downs, Providence Court, and others), each with floor-plan-level availability, not per-address single listings; Pimlico Apartments' own page currently shows a 2-bedroom floor plan available 'From $1,250 per month' with a future move-in date of Dec 15, 2026, and a 3-bedroom from $1,485 available Nov 10, 2026 — no 'days on market' figure is published for apartment-community floor plans.",
+      "unknowns": "No explicit 'listed since' date exists for apartment-community floor plans by design; could not determine exactly how long this floor plan has been postable vs. just a future-dated availability."
+    },
+    {
+      "account_id": "110b9c14-805a-40b4-9b6a-eb60b3db885a",
+      "domain": "marcuspartners.com",
+      "name": "Marcus Partners",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Marcus Partners is a real estate private equity/development firm (30+ year history, 4,300+ multifamily units, $7M+ sqft portfolio) with no public 'available rentals' page of its own. Its multifamily properties are leased through separate property-specific sites/management companies — e.g. The Belstead (304-unit North Attleboro community it developed) is 'Professionally managed by Greystar' with leasing at thebelsteadapts.com, and Mio Apartments in Weymouth leased via miowayworth.com/leasing teams — so any live listings found there would not be attributable to Marcus Partners as the firm's own feed.",
+      "unknowns": "Did not individually check every Marcus Partners-developed property's leasing microsite (e.g. thebelsteadapts.com) for live units, since attribution would fail per the 'developed but someone else manages' rule in all cases checked so far."
+    }
+  ]
+}

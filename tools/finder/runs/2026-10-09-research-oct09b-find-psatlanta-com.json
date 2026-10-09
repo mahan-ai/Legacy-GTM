@@ -1,0 +1,282 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-psatlanta-com",
+ "label": "research-oct09b-find-psatlanta-com",
+ "started": "2026-10-09T13:21:53Z",
+ "ended": "2026-10-09T13:23:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.834
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:psatlanta.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:psatlanta.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:psatlanta.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.364
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:psatlanta.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:psatlanta.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 45.169
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:psatlanta.com:1",
+     "reason": "extract:site_email",
+     "detail": "glee@psatlanta.com"
+    },
+    {
+     "id": "xr:psatlanta.com:2",
+     "reason": "extract:site_email",
+     "detail": "sliholm@psatlanta.com"
+    },
+    {
+     "id": "xr:psatlanta.com:3",
+     "reason": "extract:site_email",
+     "detail": "slittle@psatlanta.com"
+    },
+    {
+     "id": "xr:psatlanta.com:4",
+     "reason": "extract:site_email",
+     "detail": "mdeavers@psatlanta.com"
+    }
+   ],
+   "seconds": 0.024
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:psatlanta.com:gerry-lee",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:psatlanta.com:sonja-liholm",
+     "reason": "label:not_target",
+     "detail": "Sales/Property Manager"
+    },
+    {
+     "id": "web:psatlanta.com:shari-little",
+     "reason": "label:not_target",
+     "detail": "Property Manager Assistant"
+    },
+    {
+     "id": "web:psatlanta.com:michael-deavers",
+     "reason": "label:not_target",
+     "detail": "Vice President of Operations/Accounting Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 8.447
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:psatlanta.com:david-campbell",
+     "reason": "merge:duplicate",
+     "detail": "li:psatlanta.com:ACwAABON9QsBGl20x4hhl4HOq32LaJULllTYf9c"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.048,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000489,
+  "total_usd": 0.0555,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0555,
+  "usd_per_person": 0.0278
+ },
+ "timings": {
+  "total_seconds": 106.838,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 40.834,
+   "linkedin": 12.364,
+   "website": 45.169,
+   "extract": 0.024,
+   "label": 8.447,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-psatlanta-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-psatlanta-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0555,
+   "by_kind": {
+    "persona_profile": 0.048,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000113,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "psatlanta.com",
+    "record_id": "64214807-fc90-486e-87ff-a61ac6f434a3",
+    "identity": {
+     "attio_name": "Property Services of Atlanta",
+     "site_name": "IIS Windows Server",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/property-services-of-atlanta-inc",
+     "linkedin": "https://www.linkedin.com/company/property-services-of-atlanta-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.psatlanta.com/about"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

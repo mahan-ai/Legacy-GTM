@@ -1,0 +1,283 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-abcmgt-com",
+ "label": "loop-oct08-b12-find-abcmgt-com",
+ "started": "2026-10-08T21:43:32Z",
+ "ended": "2026-10-08T21:44:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.85
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:abcmgt.com:O",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 6.239
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.158
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.039
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:abcmgt.com:ACwAADaxH4EBRdLE44Mh6nELlf5Qj_VyulJ2gac",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:abcmgt.com:ACwAAFVXjckBI7n50gPGXJJWVjyehz8YjiCjn7I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:abcmgt.com:ACwAACsXsXMBb-F1Z1TYqbs8MRZ0sfm4DhlJMx0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:abcmgt.com:david-roth",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:abcmgt.com:tina-gamad",
+     "reason": "label:not_target",
+     "detail": "ABC Controller"
+    },
+    {
+     "id": "web:abcmgt.com:spencer-yasinow",
+     "reason": "label:not_target",
+     "detail": "Senior Analyst"
+    },
+    {
+     "id": "web:abcmgt.com:bill-scopilliti",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:abcmgt.com:larry-looney",
+     "reason": "label:not_current",
+     "detail": "President Emeritus"
+    },
+    {
+     "id": "web:abcmgt.com:maureen-flannery",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:abcmgt.com:ACwAAAXrNjEBT9SYhgcXTsCFG5O2_85SsNHXxDo",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:abcmgt.com:devon-palmowski",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 8.68
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:abcmgt.com:devon-palmowski",
+     "reason": "merge:duplicate",
+     "detail": "li:abcmgt.com:ACwAAAXrNjEBT9SYhgcXTsCFG5O2_85SsNHXxDo"
+    },
+    {
+     "id": "web:abcmgt.com:cameron-orlean",
+     "reason": "merge:duplicate",
+     "detail": "li:abcmgt.com:ACwAAASt_PYBllgGrAGtUTqmO-LyL369nS_8R84"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000635,
+  "total_usd": 0.0726,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0726,
+  "usd_per_person": 0.0104
+ },
+ "timings": {
+  "total_seconds": 53.967,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.85,
+   "linkedin": 6.239,
+   "website": 38.158,
+   "extract": 0.039,
+   "label": 8.68,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-abcmgt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-abcmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0726,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000165,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "abcmgt.com",
+    "record_id": "0ef34d61-fa49-43fd-b663-e3e291106953",
+    "identity": {
+     "attio_name": "Abc Management",
+     "site_name": "ABC Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/abc-management-co",
+     "linkedin": "https://www.linkedin.com/company/abc-management-co",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://abcmgt.com/about/team/"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 2,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,523 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-pelicanmgt-com",
+ "label": "loop-oct08-b11-find-pelicanmgt-com",
+ "started": "2026-10-08T21:44:53Z",
+ "ended": "2026-10-08T21:45:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.082
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:pelicanmgt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:pelicanmgt.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.572
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.661
+  },
+  {
+   "name": "extract",
+   "arrived": 57,
+   "passed": 57,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.09
+  },
+  {
+   "name": "label",
+   "arrived": 62,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:pelicanmgt.com:ACwAACZ7LW4BYi0vnrESdYepIIp-si4_CvJBHDk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pelicanmgt.com:david-hosmer",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:pelicanmgt.com:alex-jirsa",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:pelicanmgt.com:katie-desotell",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:pelicanmgt.com:sean-riley",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:pelicanmgt.com:connor-lee",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:pelicanmgt.com:phil-cohen",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Transition Coordinator"
+    },
+    {
+     "id": "web:pelicanmgt.com:mick-buchanan",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:michelle-cerny",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:matt-cohen",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:justin-moore",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:jen-wilson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:joanne-frallicciardi",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:julia-neph",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:lea-annjones",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:karim-kechrid",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:dave-osullivan",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:jon-blair",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:jenn-ehrhardt",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:zev-schechter",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:heather-woessner",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:denise-rines",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:tammy-langley",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:robby-brockmeyer",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:ethan-bunney",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pelicanmgt.com:bradley-blair",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pelicanmgt.com:amanda-jones",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:apple-allera",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:sam-cohen",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:cherry-matildo",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:erin-verenazi",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:eunice-daroy",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:analiese-virden",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:nikki-malines",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:roxy-serentas",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:janin-tolo",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:sophie-eckerd",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:kristy-etcuban",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:shayna-clark",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:raiza-rafols",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:lisa-monteiro",
+     "reason": "label:not_target",
+     "detail": "Support Team Administrator"
+    },
+    {
+     "id": "web:pelicanmgt.com:tim-howell",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:pelicanmgt.com:baily-lynch",
+     "reason": "label:not_target",
+     "detail": "Assistant Director of Maintenance"
+    },
+    {
+     "id": "web:pelicanmgt.com:luis-amadotaquez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:pelicanmgt.com:manuel-melara",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:pelicanmgt.com:mike-spigler",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:pelicanmgt.com:edwin-ventura",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:pelicanmgt.com:axel-cordonsosa",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:pelicanmgt.com:derek-cernohorsky",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:pelicanmgt.com:rosa-quizar",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:pelicanmgt.com:kevin-cordon",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:pelicanmgt.com:francisco-roldan",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:pelicanmgt.com:eddie-stephens",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:pelicanmgt.com:ulises-barrientos",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    }
+   ],
+   "flags": [],
+   "seconds": 12.539
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:pelicanmgt.com:joseph-rector",
+     "reason": "merge:duplicate",
+     "detail": "li:pelicanmgt.com:ACwAAAuPbzYBfpPNaCRuCPMk_zKgOsS7B-jbW4Q"
+    },
+    {
+     "id": "web:pelicanmgt.com:rick-williams",
+     "reason": "merge:duplicate",
+     "detail": "li:pelicanmgt.com:ACwAAAHbaQEBkc4qH0eUWf1rWsbSchV-bNZyJeI"
+    },
+    {
+     "id": "web:pelicanmgt.com:jim-miller",
+     "reason": "merge:duplicate",
+     "detail": "li:pelicanmgt.com:ACwAAAQXmQUByGaVAyEByAkIa9CltP9uGUuFyiE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pelicanmgt.com:ACwAAAHbaQEBkc4qH0eUWf1rWsbSchV-bNZyJeI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHbaQEBkc4qH0eUWf1rWsbSchV-bNZyJeI -> https://www.linkedin.com/in/rick-williams-cpa"
+    },
+    {
+     "id": "li:pelicanmgt.com:ACwAAAQXmQUByGaVAyEByAkIa9CltP9uGUuFyiE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAQXmQUByGaVAyEByAkIa9CltP9uGUuFyiE -> https://www.linkedin.com/in/jim-miller-cpm-145bab1a"
+    },
+    {
+     "id": "web:pelicanmgt.com:jordan-levine",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/jordan-levine-53860317"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001029,
+  "total_usd": 0.061,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.061,
+  "usd_per_person": 0.0122
+ },
+ "timings": {
+  "total_seconds": 64.945,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.082,
+   "linkedin": 11.572,
+   "website": 40.661,
+   "extract": 0.09,
+   "label": 12.539,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-pelicanmgt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-pelicanmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.061,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000194,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pelicanmgt.com",
+    "record_id": "3d95559d-d444-400b-a859-6082965b9397",
+    "identity": {
+     "attio_name": "Pelican Property Management",
+     "site_name": "Pelican Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pelican-property-management",
+     "linkedin": "https://www.linkedin.com/company/pelican-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://pelicanmgt.com/about-us/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

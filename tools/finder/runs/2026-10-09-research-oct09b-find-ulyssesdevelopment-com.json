@@ -1,0 +1,298 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-ulyssesdevelopment-com",
+ "label": "research-oct09b-find-ulyssesdevelopment-com",
+ "started": "2026-10-09T13:40:43Z",
+ "ended": "2026-10-09T13:41:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.242
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:ulyssesdevelopment.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ulyssesdevelopment.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:ulyssesdevelopment.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.461
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:ulyssesdevelopment.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 25.099
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAAAA-hpMBYt3JbnxTivBXHfsoM-1fwIs5Mnk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAAAEuCa0BTjmoBu4h3d-diMk31-XVaqKVxtA",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAAAm9YJYBK5q5hxdd2EOjRf0az1Do5y5fO0c",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Asset Management"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAAACr7dcBhNQR1qZDhpDT7SJpXZ6zQerzvcI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAAAFEeBEB-zYu4tZzuqIlhIEUNdEYZ4QVfxk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAABDfxAYBmXe-8MNL1lpyrTDIV8OC8mgzCBs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAAAP3wSoBQJSdtSoB639AC7GqiVsRntvjSIw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAABZ0ptUBASO568Q3drqf3WuffNvP19cP7d8",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President - Development"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAADOOLicB7bWF6btDEwivF4J28_WkakzM4EU",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President of Resident Services"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAAADpDF8BwOFYUPmBOYm75lsaRxW3Kd35kGg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAAAGkhWgBHVVDG14cZy47rShR7c3iK7sny0Q",
+     "reason": "label:not_target",
+     "detail": "Sr. Vice President/Head of Construction"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAAABTwKABmTC2qglmjjRJnVueQLtVOtyc79Y",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Finance Administration"
+    },
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAABnDdR0BuxQ9v-6gT8miShZbxng9WITyEy0",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President of People Services"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ulyssesdevelopment.com:ACwAAAL8iY0BA7yGm3aTYEB2UWuAvcVJYP7y1Bc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.473
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.108,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000533,
+  "total_usd": 0.1085,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.1085,
+  "usd_per_person": 0.0362
+ },
+ "timings": {
+  "total_seconds": 56.276,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.242,
+   "linkedin": 11.461,
+   "website": 25.099,
+   "extract": 0.0,
+   "label": 19.473,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-ulyssesdevelopment-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-ulyssesdevelopment-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1085,
+   "by_kind": {
+    "persona_profile": 0.108,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000287,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ulyssesdevelopment.com",
+    "record_id": "46dd4689-a203-4282-9a87-7f1ca10a21c1",
+    "identity": {
+     "attio_name": "Ulysses Development Group",
+     "site_name": "Ulysses Development Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ulysses-development-group",
+     "linkedin": "https://www.linkedin.com/company/ulysses-development-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

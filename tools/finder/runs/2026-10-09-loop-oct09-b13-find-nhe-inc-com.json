@@ -1,0 +1,361 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-nhe-inc-com",
+ "label": "loop-oct09-b13-find-nhe-inc-com",
+ "started": "2026-10-09T12:04:05Z",
+ "ended": "2026-10-09T12:05:38Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.942
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:nhe-inc.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.305
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:nhe-inc.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 59.293
+  },
+  {
+   "name": "extract",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:nhe-inc.com:9",
+     "reason": "extract:site_email",
+     "detail": "jnathan@nhe-inc.com"
+    }
+   ],
+   "seconds": 0.079
+  },
+  {
+   "name": "label",
+   "arrived": 39,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:nhe-inc.com:ACwAAEL9wIwBUAsSr0n4qWmhfCF9kfH9bDNn7JI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nhe-inc.com:ACwAAARq_owBq9oQRtc9_RauBdMbjRSXX-NGu2o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nhe-inc.com:cindy-lollis",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Finance"
+    },
+    {
+     "id": "web:nhe-inc.com:alicia-abrahams",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nhe-inc.com:lety-arnold",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:nhe-inc.com:caroline-calder",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:nhe-inc.com:clifton-davis",
+     "reason": "label:not_target",
+     "detail": "Director of IT"
+    },
+    {
+     "id": "web:nhe-inc.com:joel-morrow",
+     "reason": "label:not_target",
+     "detail": "Director of Affordable Property Management"
+    },
+    {
+     "id": "web:nhe-inc.com:jake-nathan",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:nhe-inc.com:kamaryn-brenneman",
+     "reason": "label:not_target",
+     "detail": "Association Accounting Supervisor"
+    },
+    {
+     "id": "web:nhe-inc.com:wanda-cain",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:nhe-inc.com:minnie-davis",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:nhe-inc.com:katrina-decanto",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:nhe-inc.com:kayla-gantt",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:nhe-inc.com:ashley-glenn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nhe-inc.com:zanthia-green",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:nhe-inc.com:sparkle-harris",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:nhe-inc.com:alissa-heater",
+     "reason": "label:not_target",
+     "detail": "HOA Operations Manager"
+    },
+    {
+     "id": "web:nhe-inc.com:joseph-kass",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nhe-inc.com:eric-kohorn",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nhe-inc.com:ACwAAAIv50EBhxlglDO6CzYF3xFXTBaqWESiXQc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nhe-inc.com:ACwAAES9eXQBrtS2IE4mzC7CVznGo8N5sihqI_s",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:nhe-inc.com:pat-fountain",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.103
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "web:nhe-inc.com:pat-fountain",
+     "reason": "merge:duplicate",
+     "detail": "li:nhe-inc.com:ACwAAAIv50EBhxlglDO6CzYF3xFXTBaqWESiXQc"
+    },
+    {
+     "id": "web:nhe-inc.com:taylor-davis",
+     "reason": "merge:duplicate",
+     "detail": "li:nhe-inc.com:ACwAAAaBiAABjd5KkLiSW-S0-Y71NTmIclxavq8"
+    },
+    {
+     "id": "web:nhe-inc.com:patricia-sherman",
+     "reason": "merge:duplicate",
+     "detail": "li:nhe-inc.com:ACwAAAPsmpsBSl94_LzP3AcOATkv_si3cG-EiWM"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.112,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001075,
+  "total_usd": 0.1131,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.1131,
+  "usd_per_person": 0.0071
+ },
+ "timings": {
+  "total_seconds": 90.722,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.942,
+   "linkedin": 6.305,
+   "website": 59.293,
+   "extract": 0.079,
+   "label": 24.103,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-nhe-inc-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-nhe-inc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1131,
+   "by_kind": {
+    "persona_profile": 0.112,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000332,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nhe-inc.com",
+    "record_id": "26d86e80-ddf1-48f0-99fe-11f97ef591c2",
+    "identity": {
+     "attio_name": "Nhe",
+     "site_name": "NHE",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nhe-inc",
+     "linkedin": "https://www.linkedin.com/company/nhe-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 13
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://nhe-inc.com/about/our-leadership/"
+    ],
+    "people_found": 16,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 2,
+     "Leasing agent": 10
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 2,
+   "Leasing agent": 10
+  },
+  "found_via_counts": {
+   "linkedin": 13,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

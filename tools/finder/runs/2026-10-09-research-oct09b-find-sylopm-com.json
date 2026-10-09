@@ -1,0 +1,329 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-sylopm-com",
+ "label": "research-oct09b-find-sylopm-com",
+ "started": "2026-10-09T13:39:00Z",
+ "ended": "2026-10-09T13:40:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.773
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:sylopm.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.568
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 56.089
+  },
+  {
+   "name": "extract",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.026
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:sylopm.com:ACwAABEILiYBaPpj3jxOr3qaV7uVIhxDlrS0b_0",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:sylopm.com:randy-baltzell",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:sylopm.com:melinda-saintis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sylopm.com:melanie-curry",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:sylopm.com:pamela-nichols",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:sylopm.com:amanda-peterson",
+     "reason": "label:not_target",
+     "detail": "Multi-site Property Manager"
+    },
+    {
+     "id": "web:sylopm.com:joy-pope",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:sylopm.com:brandon-orick",
+     "reason": "label:not_target",
+     "detail": "Projects and Property Manager"
+    },
+    {
+     "id": "web:sylopm.com:mya-maletteri",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:sylopm.com:annah-kamhoot",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "web:sylopm.com:kayla-munoz",
+     "reason": "label:not_target",
+     "detail": "Administrative Coordinator"
+    },
+    {
+     "id": "web:sylopm.com:jesus-portillo",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:sylopm.com:juan-ortizvasquez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:sylopm.com:stephen-forde",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:sylopm.com:chris-hay",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:sylopm.com:shawn-maeda",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:sylopm.com:julio-martinez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    }
+   ],
+   "flags": [],
+   "seconds": 3.941
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:sylopm.com:mason-chasteen",
+     "reason": "merge:duplicate",
+     "detail": "li:sylopm.com:ACwAAFDAMwwBmQEWzs1cn8Z8-7Pul3N3U0NVBqg"
+    },
+    {
+     "id": "web:sylopm.com:rob-moen",
+     "reason": "merge:duplicate",
+     "detail": "li:sylopm.com:ACwAADnTvJEB3aBU5K36DPIFhnkDV3zaeNEL5nQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sylopm.com:ACwAAFDAMwwBmQEWzs1cn8Z8-7Pul3N3U0NVBqg",
+     "reason": "merge:persona_conflict",
+     "detail": "Leasing manager vs Leasing agent"
+    },
+    {
+     "id": "li:sylopm.com:ACwAAFDAMwwBmQEWzs1cn8Z8-7Pul3N3U0NVBqg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAFDAMwwBmQEWzs1cn8Z8-7Pul3N3U0NVBqg -> https://www.linkedin.com/in/mason-chasteen"
+    },
+    {
+     "id": "li:sylopm.com:ACwAADnTvJEB3aBU5K36DPIFhnkDV3zaeNEL5nQ",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAADnTvJEB3aBU5K36DPIFhnkDV3zaeNEL5nQ -> https://www.linkedin.com/in/rob-moen-501ab1230"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00081,
+  "total_usd": 0.0528,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0528,
+  "usd_per_person": 0.0176
+ },
+ "timings": {
+  "total_seconds": 73.398,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.773,
+   "linkedin": 12.568,
+   "website": 56.089,
+   "extract": 0.026,
+   "label": 3.941,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-sylopm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-sylopm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0528,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 6.4e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sylopm.com",
+    "record_id": "21ded3eb-90c9-4272-aee5-a0ac24b97d1b",
+    "identity": {
+     "attio_name": "SYLO Property Management",
+     "site_name": "SYLO Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sylo-property-management",
+     "linkedin": "https://www.linkedin.com/company/sylo-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.sylopm.com/meet-the-team"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,1376 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-09-loop-oct09-b13-openers",
+ "label": "loop-oct09-b13-openers",
+ "started": "2026-10-09T14:02:21Z",
+ "today": "2026-10-09",
+ "source": "tools/planner/runs/2026-10-06-loop-oct09-b13-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-09-loop-oct09-b13-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "4873d5ac-4e68-498e-ab7d-fddc4b604122": {
+   "record_id": "4873d5ac-4e68-498e-ab7d-fddc4b604122",
+   "account_id": "13b01f94-2dac-4fbe-b2f5-e37639276bca",
+   "first_name": "Richard",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "nodelparks.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "a home at Westwood",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "13b01f94-2dac-4fbe-b2f5-e37639276bca",
+     "domain": "nodelparks.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Nodel Parks LLC is a manufactured-housing community operator (nodelparks.com lists 60+ named communities across many states, each with its own page under the main domain, e.g. /westwood, /bedford-hills, /creek-valley). The Westwood community page (fetched 2026-10-09) reads: 'If you are looking for a NEW or like-new MOBILE HOME to RENT TO OWN or BUY, contact us now! We have great specials on three bedroom, two bath homes,' confirming a live residential rental offer with no per-unit address or listed date, consistent with the apartment-community no_days rule."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "13b01f94-2dac-4fbe-b2f5-e37639276bca",
+     "domain": "nodelparks.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "a home at Westwood",
+     "source_url": "https://www.nodelparks.com/westwood",
+     "evidence": "Page is published on the firm's own domain (nodelparks.com/westwood) under its 'Manufacturing Housing Communities' site structure and explicitly invites applicants to rent a home at the Westwood community. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "09",
+    "10",
+    "60",
+    "2026"
+   ],
+   "body": ""
+  },
+  "a1b531c6-c638-4de7-a324-36f4506179fc": {
+   "record_id": "a1b531c6-c638-4de7-a324-36f4506179fc",
+   "account_id": "127a2df4-13b7-4f7b-80b7-670c02c0a5bc",
+   "first_name": "Greg",
+   "job_title": "Senior Vice President, Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "combinedproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Dexter 1-bed at 160 Pleasant Street Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "127a2df4-13b7-4f7b-80b7-670c02c0a5bc",
+     "domain": "combinedproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; combinedproperties.com/live/ (fetched 2026-10-09) lists only two residential communities it developed and manages: 160 Pleasant Street Apartments (206 units, Malden MA) and Exchange Street Apartments (210 units, Malden MA). 160 Pleasant Street Apartments' own site (160pleasant.com/residences/) and its apartments.com page both show multiple floor plans with units available now, e.g. Dexter (1bd/1ba, unit 16507, $2,660, available now)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "127a2df4-13b7-4f7b-80b7-670c02c0a5bc",
+     "domain": "combinedproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the Dexter 1-bed at 160 Pleasant Street Apartments",
+     "source_url": "https://www.apartments.com/160-pleasant-street-apartments-malden-ma/t7792fc/",
+     "evidence": "160 Pleasant Street Apartments is one of two residential communities listed on combinedproperties.com/live/ ('160 Pleasant Street' and 'exchange street apartments'), both described as developed by Combined Properties; apartments.com's listing for the same address shows the Dexter floor plan (unit 16507) available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "09",
+    "10",
+    "160",
+    "206",
+    "210",
+    "660",
+    "2026",
+    "16507"
+   ],
+   "body": ""
+  },
+  "3712d27b-093c-48ca-b07c-e69aaf25a3f9": {
+   "record_id": "3712d27b-093c-48ca-b07c-e69aaf25a3f9",
+   "account_id": "1269843a-575b-4e94-bec1-9762a81040dd",
+   "first_name": "Sierra",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "trioproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Studio at The Shelton Grove",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1269843a-575b-4e94-bec1-9762a81040dd",
+     "domain": "trioproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; trioproperties.com/communities/ (fetched 2026-10-09) lists 23 apartment communities across CT, NY and FL. The Shelton Grove's own site (thesheltongrove.com/floor-plans) is actively advertising available studios and 2-bed lofts. Overland Crossing (overlandcrossingapts.com) and Greyson West (greysonwesthartford.com) are both still pre-leasing ('Now Open for Tours' / 'Tours Coming Soon'), so neither is a live residential listing yet."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1269843a-575b-4e94-bec1-9762a81040dd",
+     "domain": "trioproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the Studio at The Shelton Grove",
+     "source_url": "https://thesheltongrove.com/floor-plans",
+     "evidence": "The Shelton Grove, Shelton CT, is listed on trioproperties.com/communities/ as one of Trio Properties' managed communities; thesheltongrove.com/floor-plans (its own site) advertises 'Studios and 2 Bedroom Lofts Available' as of 2026-10-09. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "09",
+    "10",
+    "23",
+    "2026"
+   ],
+   "body": ""
+  },
+  "837bd8a7-1a07-4e70-bc1a-cdacb00fdbcd": {
+   "record_id": "837bd8a7-1a07-4e70-bc1a-cdacb00fdbcd",
+   "account_id": "127a2df4-13b7-4f7b-80b7-670c02c0a5bc",
+   "first_name": "Lisa",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "combinedproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Dexter 1-bed at 160 Pleasant Street Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "127a2df4-13b7-4f7b-80b7-670c02c0a5bc",
+     "domain": "combinedproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; combinedproperties.com/live/ (fetched 2026-10-09) lists only two residential communities it developed and manages: 160 Pleasant Street Apartments (206 units, Malden MA) and Exchange Street Apartments (210 units, Malden MA). 160 Pleasant Street Apartments' own site (160pleasant.com/residences/) and its apartments.com page both show multiple floor plans with units available now, e.g. Dexter (1bd/1ba, unit 16507, $2,660, available now)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "127a2df4-13b7-4f7b-80b7-670c02c0a5bc",
+     "domain": "combinedproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the Dexter 1-bed at 160 Pleasant Street Apartments",
+     "source_url": "https://www.apartments.com/160-pleasant-street-apartments-malden-ma/t7792fc/",
+     "evidence": "160 Pleasant Street Apartments is one of two residential communities listed on combinedproperties.com/live/ ('160 Pleasant Street' and 'exchange street apartments'), both described as developed by Combined Properties; apartments.com's listing for the same address shows the Dexter floor plan (unit 16507) available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "09",
+    "10",
+    "160",
+    "206",
+    "210",
+    "660",
+    "2026",
+    "16507"
+   ],
+   "body": ""
+  },
+  "00a505e5-6274-472c-a596-e95d4b10339a": {
+   "record_id": "00a505e5-6274-472c-a596-e95d4b10339a",
+   "account_id": "19c616a2-0bca-4a03-a100-a232b440a71e",
+   "first_name": "Destinie",
+   "job_title": "Floating Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "incoreresidential.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Ruby (S1Alt) studio at Mosaic at Lake Toho",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "19c616a2-0bca-4a03-a100-a232b440a71e",
+     "domain": "incoreresidential.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; apartments.com's Incore Residential PMC page lists 16 communities / 3,541 units across 13 cities, including Villas at Gulf Coast, Mosaic at Lake Toho, Brookview at Middletown and The Club on Pine Island, all showing active rent ranges. mosaicatlaketoho.com/kissimmee/mosaic-at-lake-toho/conventional/ (checked 2026-10-09) lists multiple floor plans with 2-3 units each 'Available Now', but no days-on-market figure for any unit \u2014 consistent with an apartment-community operator where per-unit days don't exist. The Cape at Savona Point (incoreresidential.com/savona/) is still 'Coming Soon' and not yet live."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "19c616a2-0bca-4a03-a100-a232b440a71e",
+     "domain": "incoreresidential.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the Ruby (S1Alt) studio at Mosaic at Lake Toho",
+     "source_url": "https://www.mosaicatlaketoho.com/kissimmee/mosaic-at-lake-toho/conventional/",
+     "evidence": "apartments.com's Incore Residential PMC page (apartments.com/pmc/incore-residential/yyth45t/) lists Mosaic at Lake Toho, 110 Lakeview Dr, Kissimmee, FL as one of Incore's 16 managed communities; mosaicatlaketoho.com's own floor-plan page shows live unit-level availability (e.g. unit 1-1113, Ruby S1Alt, $1,520/mo, available now). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "09",
+    "10",
+    "13",
+    "16",
+    "45",
+    "110",
+    "520",
+    "541",
+    "1113",
+    "2026"
+   ],
+   "body": ""
+  },
+  "176f90db-a46f-48a8-92cf-68bd6d8fdeec": {
+   "record_id": "176f90db-a46f-48a8-92cf-68bd6d8fdeec",
+   "account_id": "1f88bea1-362a-4147-a716-8cad5f2d1bbf",
+   "first_name": "Michael",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "woodruffway.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Hunters Run Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1f88bea1-362a-4147-a716-8cad5f2d1bbf",
+     "domain": "woodruffway.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Woodruff Property Management Company (woodruffway.com) is a Southeast multifamily apartment-community operator based in Columbus, GA. Hunters Run Apartments, also in Columbus, GA, has live available 1BR and 2BR units per Rentable's listing (explicitly 'Managed By: Woodruff Property Management Company'), with no per-unit days-on-market figure available (apartment community)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1f88bea1-362a-4147-a716-8cad5f2d1bbf",
+     "domain": "woodruffway.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the 1-bed at Hunters Run Apartments",
+     "source_url": "https://www.rentable.co/columbus-ga/hunters-run",
+     "evidence": "Hunters Run Apartments' own community site (huntersruncolumbus.com) lists it as an active community; Rentable's aggregator listing for the same address explicitly tags units as 'Managed By: Woodruff Property Management Company', and Woodruff's own site (woodruffway.com) states it manages ~7,000 multifamily units in GA/AL/FL/SC with its office in Columbus, GA (matching Hunters Run's location). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "7",
+    "000"
+   ],
+   "body": ""
+  },
+  "509d1d79-16e9-4bc7-8ad4-33441a43a2d5": {
+   "record_id": "509d1d79-16e9-4bc7-8ad4-33441a43a2d5",
+   "account_id": "127a2df4-13b7-4f7b-80b7-670c02c0a5bc",
+   "first_name": "Katelyne",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "combinedproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Dexter 1-bed at 160 Pleasant Street Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "127a2df4-13b7-4f7b-80b7-670c02c0a5bc",
+     "domain": "combinedproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; combinedproperties.com/live/ (fetched 2026-10-09) lists only two residential communities it developed and manages: 160 Pleasant Street Apartments (206 units, Malden MA) and Exchange Street Apartments (210 units, Malden MA). 160 Pleasant Street Apartments' own site (160pleasant.com/residences/) and its apartments.com page both show multiple floor plans with units available now, e.g. Dexter (1bd/1ba, unit 16507, $2,660, available now)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "127a2df4-13b7-4f7b-80b7-670c02c0a5bc",
+     "domain": "combinedproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the Dexter 1-bed at 160 Pleasant Street Apartments",
+     "source_url": "https://www.apartments.com/160-pleasant-street-apartments-malden-ma/t7792fc/",
+     "evidence": "160 Pleasant Street Apartments is one of two residential communities listed on combinedproperties.com/live/ ('160 Pleasant Street' and 'exchange street apartments'), both described as developed by Combined Properties; apartments.com's listing for the same address shows the Dexter floor plan (unit 16507) available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "09",
+    "10",
+    "160",
+    "206",
+    "210",
+    "660",
+    "2026",
+    "16507"
+   ],
+   "body": ""
+  },
+  "b3568715-23f3-488e-97e8-c1bec163ffce": {
+   "record_id": "b3568715-23f3-488e-97e8-c1bec163ffce",
+   "account_id": "1301b09b-bedc-4492-8048-9bccb2b8a044",
+   "first_name": "Jake",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "urbancoastproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "253 10th Ave, Unit 532",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1301b09b-bedc-4492-8048-9bccb2b8a044",
+     "domain": "urbancoastproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history for 253 10th Ave Unit 532, San Diego CA 92101 shows the latest 'Listed for rent' event on 9/1/2026 at $2,450 (a later 9/4/2026 row is only a price change on the same listing, not a relist); today is 2026-10-09, so days = 38. Page fetched via Exa on 2026-10-09; confirmed residential (1 bed/1 bath condo-style apartment) and attributed to Urban Coast Properties in the listing copy."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1301b09b-bedc-4492-8048-9bccb2b8a044",
+     "domain": "urbancoastproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "253 10th Ave, Unit 532",
+     "source_url": "https://www.zillow.com/homes/253-10th-Ave-UNIT-532-San-Diego,-CA-92101_rb/",
+     "evidence": "Listing description ends 'Professionally Managed by: Urban Coast Properties DRE: 02010392' on the Zillow rental page; the unit (253 10th Ave Unit 532) also appears as a live listing-item on urbancoastproperties.appfolio.com/listings. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1301b09b-bedc-4492-8048-9bccb2b8a044",
+     "domain": "urbancoastproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_days",
+     "value": "38",
+     "source_url": "https://www.zillow.com/homes/253-10th-Ave-UNIT-532-San-Diego,-CA-92101_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-09 minus listed 2026-09-01"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "9",
+    "01",
+    "09",
+    "10",
+    "38",
+    "253",
+    "450",
+    "532",
+    "2026",
+    "92101",
+    "02010392"
+   ],
+   "body": ""
+  },
+  "610e3f04-6f5c-49bc-bab3-6635b5cf601f": {
+   "record_id": "610e3f04-6f5c-49bc-bab3-6635b5cf601f",
+   "account_id": "1a20c4b6-f17d-4254-853b-0f2fd11e0216",
+   "first_name": "Oscar",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "alexanderforrest.com",
+   "use_case": "sales",
+   "campaign_ids": [
+    "li-sales-l4-luka-no-note"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1001 University Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1a20c4b6-f17d-4254-853b-0f2fd11e0216",
+     "domain": "alexanderforrest.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; alexanderforrest.appfolio.com/listings (fetched via curl, 2026-10-09) contains ~84 unique active listing addresses spanning 17 states (TX, MO, NC, KS, TN, AR, KY, IN, MN, GA, AL, MI, OK, CO, NE, SC, MT), consistent with AFI being a national multifamily asset manager, not just a Columbia, MO-only firm. Attempted Zillow rental-history lookups for 5 of the lowest-rent addresses (likely longest-vacant: 4226 University Ave Columbus GA, 301 NW 3rd St Evansville IN, 821 E O St Russellville AR, 2101 Que Ave Lubbock TX, 8625 Winkler Dr Houston TX, 1001 University Ave Columbia MO) \u2014 Zillow's _rb URL scheme resolved to the wrong city in every case (Colorado Springs, Spring Valley NY, Eutaw AL, etc.) or returned 'off market'/no price-history data, so no explicit days-on-market figure could be sourced within the call budget."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1a20c4b6-f17d-4254-853b-0f2fd11e0216",
+     "domain": "alexanderforrest.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "1001 University Ave",
+     "source_url": "https://alexanderforrest.appfolio.com/listings",
+     "evidence": "Listed directly on alexanderforrest.appfolio.com/listings, the AppFolio feed under the firm's own name; address is in Columbia, MO, where Alexander Forrest Investments is headquartered (confirmed via alexanderforrest.com, 'AFI - Multifamily Asset Services', and separately via alexanderforrest.appfolio.com/listings search results on Exa referencing North Light Luxury Lofts and Jenne Hill, both Columbia, MO). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "5",
+    "09",
+    "10",
+    "17",
+    "84",
+    "301",
+    "821",
+    "1001",
+    "2026",
+    "2101",
+    "4226",
+    "8625"
+   ],
+   "body": ""
+  },
+  "5f5cd9ca-1ea1-4a0f-845c-03dc3dfaa1ca": {
+   "record_id": "5f5cd9ca-1ea1-4a0f-845c-03dc3dfaa1ca",
+   "account_id": "0ed68b77-db23-43c6-873c-47d119e9e5bc",
+   "first_name": "Chris",
+   "job_title": "Founder",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "trihill.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "1810 Venango St #103",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0ed68b77-db23-43c6-873c-47d119e9e5bc",
+     "domain": "trihill.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; ShowMeTheRent's Tri-Hill Management LLC company page lists '1810 Venango Street, LLC' at 1810 E Venango St, Philadelphia with 4 units. Zillow's price history for unit #103 shows the latest 'Listed for rent' event on 8/25/2026 (a prior Bright MLS listing from 7/1/2026 was removed 7/7/2026), giving 45 days as of 2026-10-09. Page also notes 'Available now' and '4 available units in this apartment building'."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0ed68b77-db23-43c6-873c-47d119e9e5bc",
+     "domain": "trihill.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "1810 Venango St #103",
+     "source_url": "https://www.zillow.com/homes/1810-East-Venango-Street-Philadelphia,-PA-19134_rb/",
+     "evidence": "Zillow's building-details field names the owner/manager as '1810 Venango Street, LLC', which is one of the owning LLCs grouped on ShowMeTheRent.com's company page for Tri-Hill Management LLC (trihill.com's own availability page is JS-rendered and returned no listings to a direct fetch). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "0ed68b77-db23-43c6-873c-47d119e9e5bc",
+     "domain": "trihill.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_days",
+     "value": "45",
+     "source_url": "https://www.zillow.com/homes/1810-East-Venango-Street-Philadelphia,-PA-19134_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-09 minus listed 2026-08-25"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "7",
+    "8",
+    "08",
+    "09",
+    "10",
+    "25",
+    "45",
+    "103",
+    "1810",
+    "2026"
+   ],
+   "body": ""
+  },
+  "20fd143f-0389-4e68-bc52-1766e4e8b2f9": {
+   "record_id": "20fd143f-0389-4e68-bc52-1766e4e8b2f9",
+   "account_id": "104abb49-42f2-4548-b4c3-5cee1ad5e8cd",
+   "first_name": "Meghan",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "dabcomgmt.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Pimlico Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "104abb49-42f2-4548-b4c3-5cee1ad5e8cd",
+     "domain": "dabcomgmt.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; DABCO Property Management operates only apartment communities in Pullman, WA (Pimlico, Aspen Village, Birch Hills, Maple Valley, Pine Ridge, Churchill Downs, Emerald Downs, Providence Court, and others), each with floor-plan-level availability, not per-address single listings; Pimlico Apartments' own page currently shows a 2-bedroom floor plan available 'From $1,250 per month' with a future move-in date of Dec 15, 2026, and a 3-bedroom from $1,485 available Nov 10, 2026 \u2014 no 'days on market' figure is published for apartment-community floor plans."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "104abb49-42f2-4548-b4c3-5cee1ad5e8cd",
+     "domain": "dabcomgmt.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the 2-bed at Pimlico Apartments",
+     "source_url": "https://www.dabcomgmt.com/pullman/pimlico-apartments/conventional/",
+     "evidence": "Listed directly on DABCO Property Management's own site under its Pullman apartment-community pages (dabcomgmt.com/pullman/pimlico-apartments), one of the communities named on dabcomgmt.com/our-rental-properties. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "15",
+    "250",
+    "485",
+    "2026"
+   ],
+   "body": ""
+  },
+  "319534aa-0f38-459e-9506-52d3b46dd773": {
+   "record_id": "319534aa-0f38-459e-9506-52d3b46dd773",
+   "account_id": "154460e2-7c82-4500-be23-aba6fe80a528",
+   "first_name": "Mia",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "nustyle.net",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the available unit at Atlas Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "154460e2-7c82-4500-be23-aba6fe80a528",
+     "domain": "nustyle.net",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; nustyledevelopment.appfolio.com/listings/listings (curl, 2026-10-09) shows 191 unique active unit listings spread across ~10 Omaha, NE apartment buildings Nustyle developed and manages (NICO, Rochester Lofts, TipTop Lofts, The Slate, The Flats on Howard, Breakers, The Wire, The Highline, Atlas, The Bank, The Duo \u2014 all named on nustyle.net's homepage). These are whole apartment communities/buildings, so no per-unit days-on-market figure exists; all listings show only move-in-ready 'Available' status, no listed date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "154460e2-7c82-4500-be23-aba6fe80a528",
+     "domain": "nustyle.net",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the available unit at Atlas Apartments",
+     "source_url": "https://nustyledevelopment.appfolio.com/listings/listings",
+     "evidence": "2929 California Plaza is Atlas Apartments, listed on nustyle.net's own 'Apartments' page ('Atlas Apartments, 2929 California Plaza, OMAHA, $1,190 - $3,365'); the unit-level listing (e.g. unit 2112, $1,095) appears on nustyledevelopment.appfolio.com/listings/listings, the firm's AppFolio feed. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "09",
+    "10",
+    "095",
+    "190",
+    "191",
+    "365",
+    "2026",
+    "2112",
+    "2929"
+   ],
+   "body": ""
+  },
+  "9b88357e-1695-40b2-976f-3b77fb22d50e": {
+   "record_id": "9b88357e-1695-40b2-976f-3b77fb22d50e",
+   "account_id": "1a20c4b6-f17d-4254-853b-0f2fd11e0216",
+   "first_name": "Mariangel",
+   "job_title": "Leasing agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "alexanderforrest.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1001 University Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1a20c4b6-f17d-4254-853b-0f2fd11e0216",
+     "domain": "alexanderforrest.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; alexanderforrest.appfolio.com/listings (fetched via curl, 2026-10-09) contains ~84 unique active listing addresses spanning 17 states (TX, MO, NC, KS, TN, AR, KY, IN, MN, GA, AL, MI, OK, CO, NE, SC, MT), consistent with AFI being a national multifamily asset manager, not just a Columbia, MO-only firm. Attempted Zillow rental-history lookups for 5 of the lowest-rent addresses (likely longest-vacant: 4226 University Ave Columbus GA, 301 NW 3rd St Evansville IN, 821 E O St Russellville AR, 2101 Que Ave Lubbock TX, 8625 Winkler Dr Houston TX, 1001 University Ave Columbia MO) \u2014 Zillow's _rb URL scheme resolved to the wrong city in every case (Colorado Springs, Spring Valley NY, Eutaw AL, etc.) or returned 'off market'/no price-history data, so no explicit days-on-market figure could be sourced within the call budget."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1a20c4b6-f17d-4254-853b-0f2fd11e0216",
+     "domain": "alexanderforrest.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "1001 University Ave",
+     "source_url": "https://alexanderforrest.appfolio.com/listings",
+     "evidence": "Listed directly on alexanderforrest.appfolio.com/listings, the AppFolio feed under the firm's own name; address is in Columbia, MO, where Alexander Forrest Investments is headquartered (confirmed via alexanderforrest.com, 'AFI - Multifamily Asset Services', and separately via alexanderforrest.appfolio.com/listings search results on Exa referencing North Light Luxury Lofts and Jenne Hill, both Columbia, MO). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "5",
+    "09",
+    "10",
+    "17",
+    "84",
+    "301",
+    "821",
+    "1001",
+    "2026",
+    "2101",
+    "4226",
+    "8625"
+   ],
+   "body": ""
+  },
+  "92c733cb-7ce7-4c84-a144-654700c76373": {
+   "record_id": "92c733cb-7ce7-4c84-a144-654700c76373",
+   "account_id": "0dc8265f-bb97-4868-a130-d6ed876b861e",
+   "first_name": "Imari",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "pembrokerealty.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Pembroke Crossing Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0dc8265f-bb97-4868-a130-d6ed876b861e",
+     "domain": "pembrokerealty.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Pembroke Realty Group (pembrokerealty.com) is primarily a Hampton Roads commercial (office/retail) firm but also manages several apartment communities (North Beach, Park 216, Pembroke Crossing, Summer Station, Washington Village). Pembroke Crossing Apartments' own site has a live 'View Vacancies & Apply Online' availability page, and Pembroke's own portfolio page marks it 'Availability: For Lease' with 148 units -- confirming it is live and theirs. No per-unit days-on-market figure exists (apartment community)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0dc8265f-bb97-4868-a130-d6ed876b861e",
+     "domain": "pembrokerealty.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Pembroke Crossing Apartments",
+     "source_url": "https://www.pembrokerealty.com/our-portfolio/apartments/pembroke-crossing-apartments/",
+     "evidence": "Pembroke Realty Group's own portfolio page (pembrokerealty.com/our-portfolio/apartments/pembroke-crossing-apartments/) lists Pembroke Crossing Apartments with 'Availability: For Lease', and the community's own branded site (pembrokecrossingapartments.com/availability) is live with a leasing office email at pembrokerealty.com, confirming it is Pembroke's own feed. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "148",
+    "216"
+   ],
+   "body": ""
+  },
+  "06135849-4c77-4534-9295-45d03c6b3686": {
+   "record_id": "06135849-4c77-4534-9295-45d03c6b3686",
+   "account_id": "19c616a2-0bca-4a03-a100-a232b440a71e",
+   "first_name": "Terry",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "incoreresidential.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Ruby (S1Alt) studio at Mosaic at Lake Toho",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "19c616a2-0bca-4a03-a100-a232b440a71e",
+     "domain": "incoreresidential.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; apartments.com's Incore Residential PMC page lists 16 communities / 3,541 units across 13 cities, including Villas at Gulf Coast, Mosaic at Lake Toho, Brookview at Middletown and The Club on Pine Island, all showing active rent ranges. mosaicatlaketoho.com/kissimmee/mosaic-at-lake-toho/conventional/ (checked 2026-10-09) lists multiple floor plans with 2-3 units each 'Available Now', but no days-on-market figure for any unit \u2014 consistent with an apartment-community operator where per-unit days don't exist. The Cape at Savona Point (incoreresidential.com/savona/) is still 'Coming Soon' and not yet live."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "19c616a2-0bca-4a03-a100-a232b440a71e",
+     "domain": "incoreresidential.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the Ruby (S1Alt) studio at Mosaic at Lake Toho",
+     "source_url": "https://www.mosaicatlaketoho.com/kissimmee/mosaic-at-lake-toho/conventional/",
+     "evidence": "apartments.com's Incore Residential PMC page (apartments.com/pmc/incore-residential/yyth45t/) lists Mosaic at Lake Toho, 110 Lakeview Dr, Kissimmee, FL as one of Incore's 16 managed communities; mosaicatlaketoho.com's own floor-plan page shows live unit-level availability (e.g. unit 1-1113, Ruby S1Alt, $1,520/mo, available now). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "09",
+    "10",
+    "13",
+    "16",
+    "45",
+    "110",
+    "520",
+    "541",
+    "1113",
+    "2026"
+   ],
+   "body": ""
+  },
+  "5e671f8c-36f8-4f59-9a61-cae52316d9b2": {
+   "record_id": "5e671f8c-36f8-4f59-9a61-cae52316d9b2",
+   "account_id": "1269843a-575b-4e94-bec1-9762a81040dd",
+   "first_name": "Jeffrey",
+   "job_title": "President, TRIO Properties",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "trioproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Studio at The Shelton Grove",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1269843a-575b-4e94-bec1-9762a81040dd",
+     "domain": "trioproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; trioproperties.com/communities/ (fetched 2026-10-09) lists 23 apartment communities across CT, NY and FL. The Shelton Grove's own site (thesheltongrove.com/floor-plans) is actively advertising available studios and 2-bed lofts. Overland Crossing (overlandcrossingapts.com) and Greyson West (greysonwesthartford.com) are both still pre-leasing ('Now Open for Tours' / 'Tours Coming Soon'), so neither is a live residential listing yet."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1269843a-575b-4e94-bec1-9762a81040dd",
+     "domain": "trioproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the Studio at The Shelton Grove",
+     "source_url": "https://thesheltongrove.com/floor-plans",
+     "evidence": "The Shelton Grove, Shelton CT, is listed on trioproperties.com/communities/ as one of Trio Properties' managed communities; thesheltongrove.com/floor-plans (its own site) advertises 'Studios and 2 Bedroom Lofts Available' as of 2026-10-09. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "09",
+    "10",
+    "23",
+    "2026"
+   ],
+   "body": ""
+  },
+  "ce6ce060-96f2-47d2-8668-e3e586894326": {
+   "record_id": "ce6ce060-96f2-47d2-8668-e3e586894326",
+   "account_id": "1ce36ba4-fa3e-47a8-82d1-bb8dbd85e2b5",
+   "first_name": "Jim",
+   "job_title": "Principal/President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "stoladi.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Martin's View Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1ce36ba4-fa3e-47a8-82d1-bb8dbd85e2b5",
+     "domain": "stoladi.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Stoladi is primarily a DC-area commercial (office) property manager (stoladi.com/properties/ shows mostly Office/Multifamily commercial listings), but it also manages a handful of residential apartment buildings listed on its contact page (Fort Dupont Overlook, Martins View Apartments, Milestone Apartments, Oak Park Apartments, Waterford Tower Apartments). Martin's View has its own Stoladi property page and a 2026-07-30 'Now Leasing' post from Stoladi's LinkedIn, confirming it is live and theirs; no per-unit days-on-market figure exists for it."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1ce36ba4-fa3e-47a8-82d1-bb8dbd85e2b5",
+     "domain": "stoladi.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Martin's View Apartments",
+     "source_url": "https://www.linkedin.com/posts/stoladi-property-group_nowleasing-martinsview-southwestdc-activity-7488579283200794627-KlyH",
+     "evidence": "Stoladi's own property page (stoladi.com/properties/martins-view-apartments/) lists Martin's View Apartments, and Stoladi's company LinkedIn page posted 'Now Leasing at Martin's View Apartments!' on 2026-07-30 with the leasing contact MartinsViewPM@stoladi.com, matching the stoladi.com contact page. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "07",
+    "30",
+    "2026"
+   ],
+   "body": ""
+  },
+  "e9576fd6-0d9d-44fc-b125-610b3bd84c82": {
+   "record_id": "e9576fd6-0d9d-44fc-b125-610b3bd84c82",
+   "account_id": "19330eb9-0c96-47f6-be3d-f544c731fc96",
+   "first_name": "Dianne",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "syringaproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "a unit at Falcons Landing Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "19330eb9-0c96-47f6-be3d-f544c731fc96",
+     "domain": "syringaproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; syringaproperties.com/communities/idaho lists 60+ multifamily communities managed by Syringa Property Management (apartment-community operator, no per-unit days data exists); falconslandingapts.com states 'Now leasing beautiful modern apartments in Mountain Home, Idaho' with no explicit days-on-market figure, fetched today 2026-10-09. A same-named 'Syringa Village' apartment community in Boise, ID was checked and excluded: highrises.com shows it is actually managed by OnPoint Property Management, not Syringa Properties (name collision)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "19330eb9-0c96-47f6-be3d-f544c731fc96",
+     "domain": "syringaproperties.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "a unit at Falcons Landing Apartments",
+     "source_url": "https://falconslandingapts.com/",
+     "evidence": "Falcons Landing's own site lists contact as falconslanding@syringaproperties.com and the corporate phone 208.336.4610 matches Syringa Property Management's corporate office; a third-party credit page (leaphousing.org) also lists Syringa Property Management as a project partner and gives the same phone for leasing inquiries. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "09",
+    "10",
+    "60",
+    "208",
+    "336",
+    "2026",
+    "4610"
+   ],
+   "body": ""
+  },
+  "1a9aa4c8-3d2b-4655-b70e-26a7e5f8eb3b": {
+   "record_id": "1a9aa4c8-3d2b-4655-b70e-26a7e5f8eb3b",
+   "account_id": "0dc8265f-bb97-4868-a130-d6ed876b861e",
+   "first_name": "Lenny",
+   "job_title": "Vice President of Sales and Leasing and an Associate Broker",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "pembrokerealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Pembroke Crossing Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0dc8265f-bb97-4868-a130-d6ed876b861e",
+     "domain": "pembrokerealty.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Pembroke Realty Group (pembrokerealty.com) is primarily a Hampton Roads commercial (office/retail) firm but also manages several apartment communities (North Beach, Park 216, Pembroke Crossing, Summer Station, Washington Village). Pembroke Crossing Apartments' own site has a live 'View Vacancies & Apply Online' availability page, and Pembroke's own portfolio page marks it 'Availability: For Lease' with 148 units -- confirming it is live and theirs. No per-unit days-on-market figure exists (apartment community)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0dc8265f-bb97-4868-a130-d6ed876b861e",
+     "domain": "pembrokerealty.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Pembroke Crossing Apartments",
+     "source_url": "https://www.pembrokerealty.com/our-portfolio/apartments/pembroke-crossing-apartments/",
+     "evidence": "Pembroke Realty Group's own portfolio page (pembrokerealty.com/our-portfolio/apartments/pembroke-crossing-apartments/) lists Pembroke Crossing Apartments with 'Availability: For Lease', and the community's own branded site (pembrokecrossingapartments.com/availability) is live with a leasing office email at pembrokerealty.com, confirming it is Pembroke's own feed. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "148",
+    "216"
+   ],
+   "body": ""
+  },
+  "2ae0904f-46d2-4d69-9732-c69d5f337cfd": {
+   "record_id": "2ae0904f-46d2-4d69-9732-c69d5f337cfd",
+   "account_id": "154460e2-7c82-4500-be23-aba6fe80a528",
+   "first_name": "Todd",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "nustyle.net",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the available unit at Atlas Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "154460e2-7c82-4500-be23-aba6fe80a528",
+     "domain": "nustyle.net",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; nustyledevelopment.appfolio.com/listings/listings (curl, 2026-10-09) shows 191 unique active unit listings spread across ~10 Omaha, NE apartment buildings Nustyle developed and manages (NICO, Rochester Lofts, TipTop Lofts, The Slate, The Flats on Howard, Breakers, The Wire, The Highline, Atlas, The Bank, The Duo \u2014 all named on nustyle.net's homepage). These are whole apartment communities/buildings, so no per-unit days-on-market figure exists; all listings show only move-in-ready 'Available' status, no listed date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "154460e2-7c82-4500-be23-aba6fe80a528",
+     "domain": "nustyle.net",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the available unit at Atlas Apartments",
+     "source_url": "https://nustyledevelopment.appfolio.com/listings/listings",
+     "evidence": "2929 California Plaza is Atlas Apartments, listed on nustyle.net's own 'Apartments' page ('Atlas Apartments, 2929 California Plaza, OMAHA, $1,190 - $3,365'); the unit-level listing (e.g. unit 2112, $1,095) appears on nustyledevelopment.appfolio.com/listings/listings, the firm's AppFolio feed. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "09",
+    "10",
+    "095",
+    "190",
+    "191",
+    "365",
+    "2026",
+    "2112",
+    "2929"
+   ],
+   "body": ""
+  },
+  "3b93bbec-f4cb-497d-8b47-f96a1e58d395": {
+   "record_id": "3b93bbec-f4cb-497d-8b47-f96a1e58d395",
+   "account_id": "0ed68b77-db23-43c6-873c-47d119e9e5bc",
+   "first_name": "Ken",
+   "job_title": "Director Of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "trihill.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "1810 Venango St #103",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0ed68b77-db23-43c6-873c-47d119e9e5bc",
+     "domain": "trihill.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; ShowMeTheRent's Tri-Hill Management LLC company page lists '1810 Venango Street, LLC' at 1810 E Venango St, Philadelphia with 4 units. Zillow's price history for unit #103 shows the latest 'Listed for rent' event on 8/25/2026 (a prior Bright MLS listing from 7/1/2026 was removed 7/7/2026), giving 45 days as of 2026-10-09. Page also notes 'Available now' and '4 available units in this apartment building'."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0ed68b77-db23-43c6-873c-47d119e9e5bc",
+     "domain": "trihill.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "1810 Venango St #103",
+     "source_url": "https://www.zillow.com/homes/1810-East-Venango-Street-Philadelphia,-PA-19134_rb/",
+     "evidence": "Zillow's building-details field names the owner/manager as '1810 Venango Street, LLC', which is one of the owning LLCs grouped on ShowMeTheRent.com's company page for Tri-Hill Management LLC (trihill.com's own availability page is JS-rendered and returned no listings to a direct fetch). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "0ed68b77-db23-43c6-873c-47d119e9e5bc",
+     "domain": "trihill.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_days",
+     "value": "45",
+     "source_url": "https://www.zillow.com/homes/1810-East-Venango-Street-Philadelphia,-PA-19134_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-09 minus listed 2026-08-25"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "7",
+    "8",
+    "08",
+    "09",
+    "10",
+    "25",
+    "45",
+    "103",
+    "1810",
+    "2026"
+   ],
+   "body": ""
+  },
+  "0648347b-f4e7-411b-ab27-e0fc2bd8a25f": {
+   "record_id": "0648347b-f4e7-411b-ab27-e0fc2bd8a25f",
+   "account_id": "1e2f8942-f4d7-47f0-b9f4-769c77a85e34",
+   "first_name": "Jake",
+   "job_title": "Operations Director",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "cornerstoneapartments.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 3-bed townhome at University Hills Townhomes",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1e2f8942-f4d7-47f0-b9f4-769c77a85e34",
+     "domain": "cornerstoneapartments.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Cornerstone Apartment Services (cornerstoneapartments.com) is a Denver apartment-community operator managing 325+ properties. University Hills Townhomes is a brand-new (2026-built) community on their own site with 9 available 3-bedroom units marked 'Available Now', and RentCafe's page for the same address confirms management by 'Cornerstone Apartment Services'. No per-unit days-on-market number exists, consistent with apartment-community = no_days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1e2f8942-f4d7-47f0-b9f4-769c77a85e34",
+     "domain": "cornerstoneapartments.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the 3-bed townhome at University Hills Townhomes",
+     "source_url": "https://cornerstoneapartments.com/our-buildings/university-hills-townhomes/",
+     "evidence": "Cornerstone's own site (cornerstoneapartments.com/our-buildings/university-hills-townhomes/) lists University Hills Townhomes with 9 available units and 'Professionally managed by STOLADI' is not applicable here -- RentCafe's listing for this address explicitly states 'Property managed by: Cornerstone Apartment Services', matching the firm (cornerstoneapartments.com 'About Us' names itself 'Cornerstone Apartment Services'). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "9",
+    "325",
+    "2026"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "4873d5ac-4e68-498e-ab7d-fddc4b604122",
+    "a1b531c6-c638-4de7-a324-36f4506179fc",
+    "3712d27b-093c-48ca-b07c-e69aaf25a3f9",
+    "837bd8a7-1a07-4e70-bc1a-cdacb00fdbcd",
+    "00a505e5-6274-472c-a596-e95d4b10339a",
+    "176f90db-a46f-48a8-92cf-68bd6d8fdeec",
+    "509d1d79-16e9-4bc7-8ad4-33441a43a2d5",
+    "b3568715-23f3-488e-97e8-c1bec163ffce",
+    "610e3f04-6f5c-49bc-bab3-6635b5cf601f",
+    "5f5cd9ca-1ea1-4a0f-845c-03dc3dfaa1ca"
+   ],
+   [
+    "20fd143f-0389-4e68-bc52-1766e4e8b2f9",
+    "319534aa-0f38-459e-9506-52d3b46dd773",
+    "9b88357e-1695-40b2-976f-3b77fb22d50e",
+    "92c733cb-7ce7-4c84-a144-654700c76373",
+    "06135849-4c77-4534-9295-45d03c6b3686",
+    "5e671f8c-36f8-4f59-9a61-cae52316d9b2",
+    "ce6ce060-96f2-47d2-8668-e3e586894326",
+    "e9576fd6-0d9d-44fc-b125-610b3bd84c82",
+    "1a9aa4c8-3d2b-4655-b70e-26a7e5f8eb3b",
+    "2ae0904f-46d2-4d69-9732-c69d5f337cfd"
+   ],
+   [
+    "3b93bbec-f4cb-497d-8b47-f96a1e58d395",
+    "0648347b-f4e7-411b-ab27-e0fc2bd8a25f"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "4fa41657-87a9-4cea-810e-65894495c82f",
+   "reason": "openers:held",
+   "detail": "row 2 (dabcomgmt.com): pick is held"
+  },
+  {
+   "id": "5d5c442e-dceb-4a51-bd3c-ac844dfe662e",
+   "reason": "openers:held",
+   "detail": "row 3 (faithproperty.com): pick is held"
+  },
+  {
+   "id": "0189d24c-d20b-4dcd-bb6b-d157f1e83395",
+   "reason": "openers:not_sales",
+   "detail": "row 5 (natdev.com): lane content"
+  },
+  {
+   "id": "2d7eae30-f947-4d84-ae7a-3cdafe16cc7a",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (alexanderforrest.com): lane content"
+  },
+  {
+   "id": "167f2a76-bdd9-4142-a445-0f273ff4d268",
+   "reason": "openers:not_sales",
+   "detail": "row 10 (borgerresidential.com): lane content"
+  },
+  {
+   "id": "786f476e-97d6-485d-ae90-c197ccb7def8",
+   "reason": "openers:not_sales",
+   "detail": "row 13 (natdev.com): lane content"
+  },
+  {
+   "id": "a0e77903-5110-42f7-9ef0-b7082250e607",
+   "reason": "openers:not_sales",
+   "detail": "row 14 (sanzari.com): lane content"
+  },
+  {
+   "id": "2b7cfaff-9843-41c6-b9a3-589f676ac071",
+   "reason": "openers:not_sales",
+   "detail": "row 19 (cornerstoneapartments.com): lane content"
+  },
+  {
+   "id": "b00a70c3-6a73-440e-a55c-e0d6141b5a5f",
+   "reason": "openers:not_sales",
+   "detail": "row 22 (stoladi.com): lane content"
+  },
+  {
+   "id": "94271f2b-3339-44e5-9b1d-a03b6077a3b1",
+   "reason": "openers:no_listing",
+   "detail": "row 23 (natdev.com): listing_category none"
+  },
+  {
+   "id": "216cdff9-b06a-4465-8147-f78ad4fb14d4",
+   "reason": "openers:not_sales",
+   "detail": "row 25 (marcuspartners.com): lane content"
+  },
+  {
+   "id": "9ec81056-477b-4230-8840-0bcb40761f8c",
+   "reason": "openers:not_sales",
+   "detail": "row 26 (sanzari.com): lane content"
+  },
+  {
+   "id": "70ec541e-d45e-4454-8fbd-3074625422f8",
+   "reason": "openers:not_sales",
+   "detail": "row 27 (sanzari.com): lane content"
+  },
+  {
+   "id": "d1aadc35-b5ea-459e-b5e7-9d4a502d528a",
+   "reason": "openers:no_listing",
+   "detail": "row 28 (mondayre.com): listing_category missing or expired"
+  },
+  {
+   "id": "281e09c4-581a-4d64-a313-0482dc44866d",
+   "reason": "openers:held",
+   "detail": "row 30 (combinedproperties.com): pick is held"
+  },
+  {
+   "id": "2b1adb3b-feb7-4c2d-a52b-eed29be17b88",
+   "reason": "openers:held",
+   "detail": "row 31 (woodruffway.com): pick is held"
+  },
+  {
+   "id": "6d1ec031-e6e5-4123-9317-ab5a394767c5",
+   "reason": "openers:not_sales",
+   "detail": "row 33 (monroegroup.com): lane content"
+  },
+  {
+   "id": "828602c4-7595-455d-acc4-ed27cbbe989f",
+   "reason": "openers:held",
+   "detail": "row 34 (bdg.net): pick is held"
+  },
+  {
+   "id": "ba881cc6-995b-435b-8922-9cbe815528b0",
+   "reason": "openers:held",
+   "detail": "row 35 (pembrokerealty.com): pick is held"
+  },
+  {
+   "id": "fd6c31a0-83fd-4daf-a3e7-6c7ecbae73ec",
+   "reason": "openers:not_sales",
+   "detail": "row 38 (cornerstoneapartments.com): lane content"
+  },
+  {
+   "id": "5820ea3f-1d93-42a5-b4cb-b309ebffbe83",
+   "reason": "openers:held",
+   "detail": "row 40 (sanzari.com): pick is held"
+  },
+  {
+   "id": "09bf6b00-992f-4170-b361-515ba7e31586",
+   "reason": "openers:held",
+   "detail": "row 42 (bdg.net): pick is held"
+  },
+  {
+   "id": "5900614a-ff8b-441a-b6b2-abe7e35cbc68",
+   "reason": "openers:held",
+   "detail": "row 44 (marcuspartners.com): pick is held"
+  },
+  {
+   "id": "78f927bb-4460-4093-aa77-e527bb113609",
+   "reason": "openers:held",
+   "detail": "row 45 (urbancoastproperties.com): pick is held"
+  },
+  {
+   "id": "6a0f02d0-30c9-46fc-9f83-802112dab511",
+   "reason": "openers:no_listing",
+   "detail": "row 46 (monroegroup.com): listing_category none"
+  },
+  {
+   "id": "142584d4-6e73-46d1-b63a-fab41b63dd03",
+   "reason": "openers:held",
+   "detail": "row 47 (urbancoastproperties.com): pick is held"
+  },
+  {
+   "id": "b61c46f1-30ed-4820-9b00-1fae5d8178b5",
+   "reason": "openers:held",
+   "detail": "row 48 (premrentals.com): pick is held"
+  },
+  {
+   "id": "1156e232-fedb-40d9-bd62-2aa7a0cd6016",
+   "reason": "openers:held",
+   "detail": "row 50 (tablerockres.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-09T14:26:25Z"
+}

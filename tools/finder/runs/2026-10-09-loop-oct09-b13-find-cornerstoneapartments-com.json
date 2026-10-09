@@ -1,0 +1,866 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-cornerstoneapartments-com",
+ "label": "loop-oct09-b13-find-cornerstoneapartments-com",
+ "started": "2026-10-09T12:12:13Z",
+ "ended": "2026-10-09T12:15:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.749
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:cornerstoneapartments.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:cornerstoneapartments.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.867
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cornerstoneapartments.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:cornerstoneapartments.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 140.212
+  },
+  {
+   "name": "extract",
+   "arrived": 123,
+   "passed": 70,
+   "stopped": [
+    {
+     "id": "xr:cornerstoneapartments.com:17",
+     "reason": "extract:title_not_near_name",
+     "detail": "Nate McDonald / Renovation Technician"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:20",
+     "reason": "extract:title_not_near_name",
+     "detail": "John Valerio / Painter"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:57",
+     "reason": "extract:title_not_near_name",
+     "detail": "Arek Chucovich / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:58",
+     "reason": "extract:duplicate",
+     "detail": "Cara Young / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:59",
+     "reason": "extract:title_not_near_name",
+     "detail": "Colin Reinhart / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:60",
+     "reason": "extract:title_not_near_name",
+     "detail": "Conor Cavanor / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:61",
+     "reason": "extract:title_not_near_name",
+     "detail": "Jaret Marchetti / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:62",
+     "reason": "extract:title_not_near_name",
+     "detail": "Judy Hawronsky / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:63",
+     "reason": "extract:title_not_near_name",
+     "detail": "Justin Ulfig / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:64",
+     "reason": "extract:title_not_near_name",
+     "detail": "Keith Black / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:65",
+     "reason": "extract:title_not_near_name",
+     "detail": "Kevin Goodman / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:66",
+     "reason": "extract:duplicate",
+     "detail": "Mike Coleman / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:67",
+     "reason": "extract:title_not_near_name",
+     "detail": "Zach LaRue / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:68",
+     "reason": "extract:title_not_near_name",
+     "detail": "Aeolian Curtis / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:69",
+     "reason": "extract:title_not_near_name",
+     "detail": "Daniel Carrasco / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:70",
+     "reason": "extract:title_not_near_name",
+     "detail": "Daryl Johnson / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:71",
+     "reason": "extract:title_not_near_name",
+     "detail": "Dusko Stupar / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:72",
+     "reason": "extract:title_not_near_name",
+     "detail": "Michael Creech / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:73",
+     "reason": "extract:title_not_near_name",
+     "detail": "Michael Noel / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:74",
+     "reason": "extract:title_not_near_name",
+     "detail": "Noah Montoya / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:75",
+     "reason": "extract:title_not_near_name",
+     "detail": "Ray Richards / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:76",
+     "reason": "extract:title_not_near_name",
+     "detail": "Robert Medina / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:77",
+     "reason": "extract:title_not_near_name",
+     "detail": "Ryan Hagaman / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:78",
+     "reason": "extract:title_not_near_name",
+     "detail": "Wyatt Johnson / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:80",
+     "reason": "extract:duplicate",
+     "detail": "Jim Lorenzen / President"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:81",
+     "reason": "extract:duplicate",
+     "detail": "Charlie Hogan / Chief Operating Officer"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:82",
+     "reason": "extract:duplicate",
+     "detail": "Marc Hruby / Chief Financial Officer"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:83",
+     "reason": "extract:duplicate",
+     "detail": "Amanda Young / Chief Marketing Officer"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:84",
+     "reason": "extract:duplicate",
+     "detail": "Derek Baco / Accounts Payable Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:85",
+     "reason": "extract:duplicate",
+     "detail": "Jacqueline Booz / Client Account Specialist"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:88",
+     "reason": "extract:duplicate",
+     "detail": "Stacy Bear / Auditor"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:89",
+     "reason": "extract:duplicate",
+     "detail": "Calley O\u2019Crowley / Transactions Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:90",
+     "reason": "extract:duplicate",
+     "detail": "Courtney Harms / HR Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:92",
+     "reason": "extract:duplicate",
+     "detail": "Sam Waldron / Office Assistant"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:93",
+     "reason": "extract:duplicate",
+     "detail": "Deb Yamashita / Office Assistant"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:95",
+     "reason": "extract:duplicate",
+     "detail": "Paul Mann / Software Support/IT"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:97",
+     "reason": "extract:duplicate",
+     "detail": "Alex Flynn / Field Leasing Agent"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:100",
+     "reason": "extract:duplicate",
+     "detail": "Shauna Bilger / Office Leasing Coordiantor"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:104",
+     "reason": "extract:duplicate",
+     "detail": "Cara Young / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:105",
+     "reason": "extract:title_not_near_name",
+     "detail": "Colin Reinhart / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:106",
+     "reason": "extract:title_not_near_name",
+     "detail": "Conor Cavanor / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:107",
+     "reason": "extract:title_not_near_name",
+     "detail": "Jake Smith / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:108",
+     "reason": "extract:title_not_near_name",
+     "detail": "Judy Hawronsky / Portfolio Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:109",
+     "reason": "extract:duplicate",
+     "detail": "Allie Seay / Assistant Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:110",
+     "reason": "extract:title_not_near_name",
+     "detail": "Ben Molzhon / Assistant Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:111",
+     "reason": "extract:title_not_near_name",
+     "detail": "Jaret Marchetti / Assistant Manager"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:112",
+     "reason": "extract:duplicate",
+     "detail": "Cory Graybill / Renovation Technician"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:113",
+     "reason": "extract:title_not_near_name",
+     "detail": "Doug Westphal / Renovation Technician"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:114",
+     "reason": "extract:title_not_near_name",
+     "detail": "Nate McDonald / Renovation Technician"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:116",
+     "reason": "extract:duplicate",
+     "detail": "Brian Gray / Appliance Technician"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:117",
+     "reason": "extract:duplicate",
+     "detail": "Mario Hernandez / Painter"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:118",
+     "reason": "extract:title_not_near_name",
+     "detail": "John Valerio / Painter"
+    },
+    {
+     "id": "xr:cornerstoneapartments.com:120",
+     "reason": "extract:duplicate",
+     "detail": "Theron Sax / Landscape Technician"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.114
+  },
+  {
+   "name": "label",
+   "arrived": 84,
+   "passed": 31,
+   "stopped": [
+    {
+     "id": "web:cornerstoneapartments.com:cara-young",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:mike-coleman",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:max-clark",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:michael-halligan",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:adam-edwards",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:brian-tucci",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:adam-escudero",
+     "reason": "label:not_target",
+     "detail": "Assistant Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:matt-gordon",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:john-szczerban",
+     "reason": "label:not_target",
+     "detail": "Assistant Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:jacob-casados",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:trent-bonczynski",
+     "reason": "label:not_target",
+     "detail": "Assistant Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:john-martanovic",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:kay-mathews",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:jared-anderson",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:quin-crist",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:will-lowry",
+     "reason": "label:not_target",
+     "detail": "Assistant Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:cory-graybill",
+     "reason": "label:not_target",
+     "detail": "Renovation Technician"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:brian-gray",
+     "reason": "label:not_target",
+     "detail": "Appliance Technician"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:mario-hernandez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:brian-leiter",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:brandon-welch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:theron-sax",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:dan-jones",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:andy-dipalma",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:ted-behrend",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:doug-westphal",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:derek-baco",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:jacqueline-booz",
+     "reason": "label:not_target",
+     "detail": "Client Accounting Specialist"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:caralyn-korndoerfer",
+     "reason": "label:not_target",
+     "detail": "Client Accounting Specialist"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:amanda-zamora",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:jessa-coulter",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:stacy-bear",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:calley-ocrowley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:courtney-harms",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:shauna-bilger",
+     "reason": "label:not_target",
+     "detail": "HR Assistant"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:angelica-zepeda",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:darby-garrison",
+     "reason": "label:not_target",
+     "detail": "Admin Assistant"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:deb-yamashita",
+     "reason": "label:not_target",
+     "detail": "Office Assistant"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:morgan-dzakowic",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:paul-mann",
+     "reason": "label:not_target",
+     "detail": "IT Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:dalton-morris",
+     "reason": "label:not_target",
+     "detail": "Pricing Analyst"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:allie-seay",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:marty-weinstock",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:ashley-baggiani",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:duane-rich",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:courtney-stump",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:anna-young",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:adrien-merklein",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:david-johns",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:fernando-maradiaga",
+     "reason": "label:not_target",
+     "detail": "HVAC Technician"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:sade-williams",
+     "reason": "label:not_target",
+     "detail": "Housekeeping"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:justin-merkle",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:mike-goodwin",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cornerstoneapartments.com:ACwAAAK_ByUBSFBn7PgZ7pbXbIf0SMhPTO0uixg",
+     "reason": "label:company_mismatch",
+     "detail": "Cornerstone Apartment Communities, Ltd."
+    },
+    {
+     "id": "li:cornerstoneapartments.com:ACwAAAK_ByUBSFBn7PgZ7pbXbIf0SMhPTO0uixg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cornerstoneapartments.com:ACwAAEPuB_8Bs8ts8Wavsz4IWrWsIovWhPueLsU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:cornerstoneapartments.com:ACwAAGJJwvkBXCjA2xWtlIyMamokc1pINedODx4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:cornerstoneapartments.com:ACwAAGQvOB8BwZAIZuzpt_xT3UWnDSdkbLjbiqY",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:cornerstoneapartments.com:ACwAAEertScBc_l2lQOAshZxPUyk-Gz6orS6hwE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:cornerstoneapartments.com:ACwAAAuvg-cBQ9u13p6T0VQbs0S6Fkj8ff6Oe5E",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:camile-clarke",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:lucas-murdock",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:sam-waldron",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:amy-keschl",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:john-mercier",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:alan-buyok",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:andrea-bezesky",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 42.288
+  },
+  {
+   "name": "merge",
+   "arrived": 31,
+   "passed": 27,
+   "stopped": [
+    {
+     "id": "web:cornerstoneapartments.com:marc-hruby",
+     "reason": "merge:duplicate",
+     "detail": "li:cornerstoneapartments.com:ACwAAAC2eAMBhNs1gh8HHoJ9lEymltmWVWYMqK8"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:charlie-hogan",
+     "reason": "merge:duplicate",
+     "detail": "li:cornerstoneapartments.com:ACwAAAI6VFEBRzhelU-DRfkS_Md2LY-yVlB1t0I"
+    },
+    {
+     "id": "li:cornerstoneapartments.com:ACwAAEertScBc_l2lQOAshZxPUyk-Gz6orS6hwE",
+     "reason": "merge:duplicate",
+     "detail": "li:cornerstoneapartments.com:ACwAAGJJwvkBXCjA2xWtlIyMamokc1pINedODx4"
+    },
+    {
+     "id": "web:cornerstoneapartments.com:alan-buyok",
+     "reason": "merge:duplicate",
+     "detail": "li:cornerstoneapartments.com:ACwAAAuvg-cBQ9u13p6T0VQbs0S6Fkj8ff6Oe5E"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cornerstoneapartments.com:ACwAAEertScBc_l2lQOAshZxPUyk-Gz6orS6hwE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:cornerstoneapartments.com:ACwAAGJJwvkBXCjA2xWtlIyMamokc1pINedODx4"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.096,
+  "exa_usd": 0.007,
+  "llm_usd": 0.002648,
+  "total_usd": 0.1056,
+  "accounts_searched": 1,
+  "people": 27,
+  "usd_per_account": 0.1056,
+  "usd_per_person": 0.0039
+ },
+ "timings": {
+  "total_seconds": 191.231,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.749,
+   "linkedin": 6.867,
+   "website": 140.212,
+   "extract": 0.114,
+   "label": 42.288,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-cornerstoneapartments-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-cornerstoneapartments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1056,
+   "by_kind": {
+    "persona_profile": 0.096,
+    "exa_search": 0.007,
+    "llm_extract": 0.002,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 23,
+    "distinct_rows": 23,
+    "batches": 1,
+    "answered": 23,
+    "retried": 0,
+    "usd": 0.00061,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cornerstoneapartments.com",
+    "record_id": "1e2f8942-f4d7-47f0-b9f4-769c77a85e34",
+    "identity": {
+     "attio_name": "Cornerstone Apartment Services",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cornerstone-apartment-services",
+     "linkedin": "https://www.linkedin.com/company/cornerstone-apartment-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 11
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://cornerstoneapartments.com/about-us/",
+     "https://cornerstoneapartments.com/wp-content/uploads/2019/04/Cornerstone_Proposal_Bifold-Brochure.pdf",
+     "https://cornerstoneapartments.com/wp-content/uploads/cornerstone-management-proposal-brochure-2020.pdf"
+    ],
+    "people_found": 27,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1,
+     "Leasing agent": 21
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1,
+   "Leasing agent": 21
+  },
+  "found_via_counts": {
+   "linkedin": 10,
+   "website": 14,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,538 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-magellandevelopment-com",
+ "label": "loop-oct09-b13-find-magellandevelopment-com",
+ "started": "2026-10-09T12:02:39Z",
+ "ended": "2026-10-09T12:04:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.652
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:magellandevelopment.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:magellandevelopment.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.594
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 78.229
+  },
+  {
+   "name": "extract",
+   "arrived": 47,
+   "passed": 47,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.066
+  },
+  {
+   "name": "label",
+   "arrived": 73,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:magellandevelopment.com:ACwAACRbJ44BvbmluuvAKKKZpdU2dbV3lREgk54",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAADAzxiwBtcFfp34n5DjSoxM7irGjtzRaxvM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAAAGu1KkBX6ESoQKOwIarYQkwq0RYeuxHqu4",
+     "reason": "label:not_target",
+     "detail": "Vice President, Residential Asset Management"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAAACHXUoBeJBbVVKqLl6muEZNxXWCWFfQS-Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAAA0vj00BC7ZhPEiLNL2z1kMksAC-u4GvVxU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAAAD8G8MBNDv2noN1V0-SCzpvPkb22hVwBmY",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAACg9f-MBNcf6eaoKx1JVljuEVB2zIZHsKQU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAACeCTs0Bgof2UJa7oesNwIjwPzBuUFpn8us",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAAB-HqAMB38TChLzDx29-Xkgknqk1GZJ8ejY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAAADQhRkBalW6Z6qZR4jLdVv-7uHrx19EF18",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAAAG0EFQBwqkE7CVC1J8i4ZZlfik7PV2VF5I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAAAqpUQ8BlgqBTqSRMoJg2yoAk_kHL5AH7Y0",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAAB-HpyIBQFFlU6ODBneFUUVM-PDsfLZV5ic",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAAAPFv0wBXKsG0c8BS2G1T-XXnabFqp_hE54",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    },
+    {
+     "id": "web:magellandevelopment.com:joel-carlins",
+     "reason": "label:not_current",
+     "detail": "Chairman Emeritus"
+    },
+    {
+     "id": "web:magellandevelopment.com:sean-linnane",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:brian-gordon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:kristopher-schwengel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:kimberly-sharon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:ryan-schell",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    },
+    {
+     "id": "web:magellandevelopment.com:leila-zammatta",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Sales"
+    },
+    {
+     "id": "web:magellandevelopment.com:patrick-borzenski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:sherri-cuda",
+     "reason": "label:not_target",
+     "detail": "Vice President, Residential Asset Management"
+    },
+    {
+     "id": "web:magellandevelopment.com:kate-mahoney",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "web:magellandevelopment.com:david-lencioni",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:jeri-chen",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "web:magellandevelopment.com:kara-pellaton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:robert-owak",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:amber-chandler",
+     "reason": "label:not_target",
+     "detail": "Senior Graphic Designer, Marketing"
+    },
+    {
+     "id": "web:magellandevelopment.com:cecelia-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:charli-gillett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:christine-powell",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:magellandevelopment.com:clarence-perry",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:magellandevelopment.com:galab-bankov",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:gloria-aguilera",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:magellandevelopment.com:jennifer-wilson",
+     "reason": "label:not_target",
+     "detail": "Project Coordinator"
+    },
+    {
+     "id": "web:magellandevelopment.com:kat-withseidelin",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:magellandevelopment.com:kathy-biondo",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    },
+    {
+     "id": "web:magellandevelopment.com:kelly-drinnan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:khushboo-shah",
+     "reason": "label:not_target",
+     "detail": "Project Coordinator"
+    },
+    {
+     "id": "web:magellandevelopment.com:kim-kelly",
+     "reason": "label:not_target",
+     "detail": "Marketing Coordinator"
+    },
+    {
+     "id": "web:magellandevelopment.com:lee-okamoto",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:margaret-cahill",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:maruice-raines",
+     "reason": "label:not_target",
+     "detail": "System Analyst"
+    },
+    {
+     "id": "web:magellandevelopment.com:molly-sundby",
+     "reason": "label:not_target",
+     "detail": "Condominium Sales Consultant"
+    },
+    {
+     "id": "web:magellandevelopment.com:nancy-furth",
+     "reason": "label:not_target",
+     "detail": "Sales Counselor"
+    },
+    {
+     "id": "web:magellandevelopment.com:nishant-agrawal",
+     "reason": "label:not_target",
+     "detail": "IT Manager"
+    },
+    {
+     "id": "web:magellandevelopment.com:peter-newman",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:magellandevelopment.com:peter-schlosser",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:magellandevelopment.com:ricardo-soto",
+     "reason": "label:not_target",
+     "detail": "Senior Systems Analyst"
+    },
+    {
+     "id": "web:magellandevelopment.com:sandi-doretti",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:magellandevelopment.com:sarah-basken",
+     "reason": "label:not_target",
+     "detail": "Condominium Sales Consultant"
+    },
+    {
+     "id": "web:magellandevelopment.com:sedina-kamencic",
+     "reason": "label:not_target",
+     "detail": "Assistant Project Coordinator"
+    },
+    {
+     "id": "web:magellandevelopment.com:shirley-wilson",
+     "reason": "label:not_target",
+     "detail": "Sales Office Manager"
+    },
+    {
+     "id": "web:magellandevelopment.com:valerie-baldassin",
+     "reason": "label:not_target",
+     "detail": "Closing Agent/Staff Accountant"
+    },
+    {
+     "id": "web:magellandevelopment.com:vanessa-casciano",
+     "reason": "label:not_target",
+     "detail": "Marketing & Community Relations Director"
+    },
+    {
+     "id": "web:magellandevelopment.com:vanessa-mendoza",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:magellandevelopment.com:ACwAABJErfAB3f1B9tC3JPynqEzD0SPEJUIJ9m8",
+     "reason": "label:company_mismatch",
+     "detail": "Magellan Development"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAABJErfAB3f1B9tC3JPynqEzD0SPEJUIJ9m8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:magellandevelopment.com:ACwAAAxHDcgBFMqiU2K27L_w5bMrK2MIxSjwKPM",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:magellandevelopment.com:ben-treutler",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 32.769
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:magellandevelopment.com:jr-berger",
+     "reason": "merge:duplicate",
+     "detail": "li:magellandevelopment.com:ACwAAALwF1kBRwdFtj8kiqbCc4BSGaxHwKjktBQ"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.148,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001603,
+  "total_usd": 0.1496,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.1496,
+  "usd_per_person": 0.01
+ },
+ "timings": {
+  "total_seconds": 123.311,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.652,
+   "linkedin": 11.594,
+   "website": 78.229,
+   "extract": 0.066,
+   "label": 32.769,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-magellandevelopment-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-magellandevelopment-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1496,
+   "by_kind": {
+    "persona_profile": 0.148,
+    "llm_extract": 0.0011,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 22,
+    "distinct_rows": 22,
+    "batches": 1,
+    "answered": 22,
+    "retried": 0,
+    "usd": 0.000506,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "magellandevelopment.com",
+    "record_id": "2383e0ed-47c1-4ee4-98e0-c4317f2ac558",
+    "identity": {
+     "attio_name": "Magellan Development Group",
+     "site_name": "Magellan Development Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/magellan-development",
+     "linkedin": "https://www.linkedin.com/company/magellan-development",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.magellandevelopment.com/company/"
+    ],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of leasing": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of leasing": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 11,
+   "website": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

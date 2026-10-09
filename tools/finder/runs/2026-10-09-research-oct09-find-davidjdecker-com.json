@@ -1,0 +1,257 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-davidjdecker-com",
+ "label": "research-oct09-find-davidjdecker-com",
+ "started": "2026-10-09T12:24:14Z",
+ "ended": "2026-10-09T12:25:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.084
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:davidjdecker.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:davidjdecker.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:davidjdecker.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.527
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.027
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:davidjdecker.com:ACwAAE6tl94BXe7tmkb9fM9YR5HCoNeiQMW0lCU",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:davidjdecker.com:ACwAAAlRTHQBUsWqEQYQrEk9DJFQm1AsZfZ2xmg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davidjdecker.com:ACwAAE6tl94BXe7tmkb9fM9YR5HCoNeiQMW0lCU",
+     "reason": "label:company_mismatch",
+     "detail": "Eau Claire Laser and Fabrication"
+    }
+   ],
+   "seconds": 5.11
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:davidjdecker.com:david-decker",
+     "reason": "merge:duplicate",
+     "detail": "li:davidjdecker.com:ACwAAAHGumUBnmpzwRkmm9Wy9oCn5r8CwNx0CZE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:davidjdecker.com:ACwAAAHGumUBnmpzwRkmm9Wy9oCn5r8CwNx0CZE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHGumUBnmpzwRkmm9Wy9oCn5r8CwNx0CZE -> https://www.linkedin.com/in/david-decker-b99b919"
+    },
+    {
+     "id": "li:davidjdecker.com:ACwAAAlRTHQBUsWqEQYQrEk9DJFQm1AsZfZ2xmg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAlRTHQBUsWqEQYQrEk9DJFQm1AsZfZ2xmg -> https://www.linkedin.com/in/lisa-raymond-7b042844"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000257,
+  "total_usd": 0.0563,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0563,
+  "usd_per_person": 0.0282
+ },
+ "timings": {
+  "total_seconds": 49.749,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.084,
+   "linkedin": 11.527,
+   "website": 33.027,
+   "extract": 0.001,
+   "label": 5.11,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-davidjdecker-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-davidjdecker-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0563,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 8.3e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "davidjdecker.com",
+    "record_id": "126a8350-738d-4aad-8bab-46e4ab9203ab",
+    "identity": {
+     "attio_name": "Decker Properties",
+     "site_name": "Decker Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/decker-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/decker-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/decker-properties-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://davidjdecker.com/about-us/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

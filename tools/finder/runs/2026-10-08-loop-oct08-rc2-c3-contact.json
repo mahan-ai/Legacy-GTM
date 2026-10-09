@@ -1,0 +1,309 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-rc2-c3-contact",
+ "label": "loop-oct08-rc2-c3-contact",
+ "started": "2026-10-08T22:17:35Z",
+ "ended": "2026-10-08T22:19:15Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "2759eec6-4f0b-4b14-a3cc-2fbcea4c4d44",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "18d00027-d63b-4a88-8d37-463185a917da",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "2759eec6-4f0b-4b14-a3cc-2fbcea4c4d44",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "18d00027-d63b-4a88-8d37-463185a917da",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 93.354
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "2759eec6-4f0b-4b14-a3cc-2fbcea4c4d44",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "18d00027-d63b-4a88-8d37-463185a917da",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.567
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0,
+  "by_kind": {
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 93.921,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 0.0,
+   "finders": 93.354,
+   "verify": 0.0,
+   "outcome": 0.0,
+   "write": 0.567,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct08-rc2-c3-input.json",
+  "today": "2026-10-08",
+  "rows": [
+   {
+    "record_id": "2759eec6-4f0b-4b14-a3cc-2fbcea4c4d44",
+    "account_id": "0fa95634-6467-4576-a4cb-c0e5720641ff",
+    "domain": "nexuspropertymanagement.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "18d00027-d63b-4a88-8d37-463185a917da",
+    "account_id": "0fa95634-6467-4576-a4cb-c0e5720641ff",
+    "domain": "nexuspropertymanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "2759eec6-4f0b-4b14-a3cc-2fbcea4c4d44",
+   "18d00027-d63b-4a88-8d37-463185a917da"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0,
+   "by_kind": {
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "nexuspropertymanagement.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {},
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 2
+   },
+   "prospeo": {
+    "400 not_found": 2
+   },
+   "anymailfinder": {
+    "200 not_found": 2
+   },
+   "icypeas": {
+    "200 not_found": 2
+   },
+   "enrow": {
+    "200 not_found": 2
+   }
+  }
+ }
+}

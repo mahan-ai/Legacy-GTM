@@ -1,0 +1,277 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-shindamanagement-com",
+ "label": "loop-oct09-b16-find-shindamanagement-com",
+ "started": "2026-10-09T12:03:37Z",
+ "ended": "2026-10-09T12:04:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.98
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:shindamanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.471
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.317
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:shindamanagement.com:ACwAAD6cEc8BhvihXyZ1YVM4wzE-O2Zan_rQNoU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:shindamanagement.com:ACwAACBsgp0B2pde5tNhTm6jyqEo04kYG0M4Vq4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:shindamanagement.com:ACwAABSsm6IBR2M20MCU5o8oSbN5Y735sh-KWW8",
+     "reason": "label:not_target",
+     "detail": "Licensed Property Manager"
+    },
+    {
+     "id": "web:shindamanagement.com:alvin-chin",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:shindamanagement.com:lance-ashbywilliams",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:shindamanagement.com:ACwAAAL0vmQB3SjoiQRDWQr06TbmH14AFy_LaMo",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:shindamanagement.com:ACwAAD6cEc8BhvihXyZ1YVM4wzE-O2Zan_rQNoU",
+     "reason": "label:company_mismatch",
+     "detail": "Shinda logistics"
+    },
+    {
+     "id": "li:shindamanagement.com:ACwAAAs1Iz4BrT0_8zUllLhAb1lBOhAPvNtSU5k",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:shindamanagement.com:russell-bramwell",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:shindamanagement.com:christopher-chriscrandon",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 27.525
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:shindamanagement.com:jonathan-warner",
+     "reason": "merge:duplicate",
+     "detail": "li:shindamanagement.com:ACwAAAhHVKUB3HF_SZ0Ui5oUiUQXOsFKbKf-rfQ"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000729,
+  "total_usd": 0.0687,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0687,
+  "usd_per_person": 0.0098
+ },
+ "timings": {
+  "total_seconds": 73.303,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.98,
+   "linkedin": 11.471,
+   "website": 33.317,
+   "extract": 0.009,
+   "label": 27.525,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-shindamanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-shindamanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0687,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000359,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "shindamanagement.com",
+    "record_id": "39bbbc1f-a14b-4e3d-991e-57f59c346989",
+    "identity": {
+     "attio_name": "Shinda Management",
+     "site_name": "Shinda",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/shinda-management-corp.",
+     "linkedin": "https://www.linkedin.com/company/shinda-management-corp.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://shindamanagement.com/about-us"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "website": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

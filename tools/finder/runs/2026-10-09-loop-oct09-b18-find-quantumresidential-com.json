@@ -1,0 +1,268 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-quantumresidential-com",
+ "label": "loop-oct09-b18-find-quantumresidential-com",
+ "started": "2026-10-09T16:21:21Z",
+ "ended": "2026-10-09T16:22:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.946
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.581
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.87
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:quantumresidential.com:ACwAAAIzFCoBD1jFbMchYd0CsmZCFGqazpEljF0",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:quantumresidential.com:hollie-forsman",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:quantumresidential.com:matt-devore",
+     "reason": "label:not_target",
+     "detail": "HR Director"
+    },
+    {
+     "id": "web:quantumresidential.com:janelle-bell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:quantumresidential.com:emma-warner",
+     "reason": "label:not_target",
+     "detail": "Property Controller"
+    },
+    {
+     "id": "web:quantumresidential.com:margaret-campbell",
+     "reason": "label:not_target",
+     "detail": "Compliance Director"
+    },
+    {
+     "id": "web:quantumresidential.com:joe-veno",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:quantumresidential.com:ACwAABAcLNIBRtiBTzR0WYkFsGbCPlFrjWk-3Pw",
+     "reason": "label:company_mismatch",
+     "detail": "Quantum Residential Services, LLC"
+    },
+    {
+     "id": "li:quantumresidential.com:ACwAABAcLNIBRtiBTzR0WYkFsGbCPlFrjWk-3Pw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:quantumresidential.com:ACwAAB8apAoBjgCSOb1xyNZTMDf73PGy68y7vnE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 4.99
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:quantumresidential.com:kalib-locke",
+     "reason": "merge:duplicate",
+     "detail": "li:quantumresidential.com:ACwAAAiUIAgBtYM3449KNBg0PLThozRhdmp_0Ac"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000335,
+  "total_usd": 0.0683,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0683,
+  "usd_per_person": 0.0114
+ },
+ "timings": {
+  "total_seconds": 44.396,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.946,
+   "linkedin": 11.581,
+   "website": 26.87,
+   "extract": 0.009,
+   "label": 4.99,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-quantumresidential-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-quantumresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0683,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 8.2e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "quantumresidential.com",
+    "record_id": "49d71cb5-cf76-413f-afec-d79d3cb8144c",
+    "identity": {
+     "attio_name": "Quantum Residential",
+     "site_name": "Quantum Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/quantumresidential",
+     "linkedin": "https://www.linkedin.com/company/quantumresidential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.quantumresidential.com/about/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

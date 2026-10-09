@@ -1,0 +1,323 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-apmportland-com",
+ "label": "loop-oct09-b13-find-apmportland-com",
+ "started": "2026-10-09T12:03:42Z",
+ "ended": "2026-10-09T12:04:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.895
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:apmportland.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.601
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:apmportland.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 20.401
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:apmportland.com:ACwAAAQyIBABozl-WT_H4X-jxoiFahwoLQ_bLnU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:apmportland.com:ACwAAAjBjYgBQ7IGdZR169ygf8P-FEZT4m0h6gM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:apmportland.com:ACwAABzZna4BvdhN9lSqLsTiAZ4FOAMh2ZgJFYY",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Director/Bookkeeper"
+    },
+    {
+     "id": "li:apmportland.com:ACwAABHf8mABuK6zzwyxTfpsnVy5dWyLdrCRbyc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:apmportland.com:ACwAAADodjkBn2A7ehyP-CCbUnMdDNvD9A6GLpw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:apmportland.com:ACwAABBAIzMBVs8WFLjpnH-kYTwyy9rZaVwc2a4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:apmportland.com:ACwAAAHt7BQBLLNjks5Bb5pNbJk7a7vrCPoVEvw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:apmportland.com:ACwAAASIIZQB7IL_illdC0ls95kWwAvkXkKgrn0",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:apmportland.com:ACwAABFp0dYBogcAre65Z2CXCzLEkRkqdSTZB_0",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:apmportland.com:ACwAAAjBjYgBQ7IGdZR169ygf8P-FEZT4m0h6gM",
+     "reason": "label:company_mismatch",
+     "detail": "American Community Management"
+    },
+    {
+     "id": "li:apmportland.com:ACwAAAGlrk0BllQK9fS8u-kXfHJFbVXQ4qancVo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:apmportland.com:ACwAAAGUXe0BoU5ZwMJdiZYhZ8j9zbfqx9bKQHo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:apmportland.com:ACwAAAKhKQQBfRK8fFT-PzOCQEXUSargIZB7lK8",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:apmportland.com:ACwAABHf8mABuK6zzwyxTfpsnVy5dWyLdrCRbyc",
+     "reason": "label:company_mismatch",
+     "detail": "American Property Management Specialists"
+    },
+    {
+     "id": "li:apmportland.com:ACwAAASIIZQB7IL_illdC0ls95kWwAvkXkKgrn0",
+     "reason": "label:company_mismatch",
+     "detail": "American Property Management of IL, Inc"
+    },
+    {
+     "id": "li:apmportland.com:ACwAABDQN0gBrhZWU3q7eX46ZuQ4rUhAxtFxs3Q",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:apmportland.com:ACwAAAPM48EBtS-POy_VbHbkiEFfgz8dEjr7z2A",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:apmportland.com:ACwAAAD8HM4BaVrK3hBwWSwWftYsqupCQC3Ksn8",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 39.407
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:apmportland.com:ACwAAAKhKQQBfRK8fFT-PzOCQEXUSargIZB7lK8",
+     "reason": "merge:duplicate",
+     "detail": "li:apmportland.com:ACwAAAGUXe0BoU5ZwMJdiZYhZ8j9zbfqx9bKQHo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:apmportland.com:ACwAAAKhKQQBfRK8fFT-PzOCQEXUSargIZB7lK8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:apmportland.com:ACwAAAGUXe0BoU5ZwMJdiZYhZ8j9zbfqx9bKQHo"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.128,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000682,
+  "total_usd": 0.1287,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1287,
+  "usd_per_person": 0.0107
+ },
+ "timings": {
+  "total_seconds": 72.305,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.895,
+   "linkedin": 11.601,
+   "website": 20.401,
+   "extract": 0.0,
+   "label": 39.407,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-apmportland-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-apmportland-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1287,
+   "by_kind": {
+    "persona_profile": 0.128,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000539,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "apmportland.com",
+    "record_id": "24dee703-a821-43b6-92df-bc3b7dabdd57",
+    "identity": {
+     "attio_name": "American Property Management",
+     "site_name": "American Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/american-property-management",
+     "linkedin": "https://www.linkedin.com/company/american-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'apmportland'; the site's title carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 8
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 12,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 4,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 4,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 12
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

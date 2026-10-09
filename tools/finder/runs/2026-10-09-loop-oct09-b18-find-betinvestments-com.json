@@ -1,0 +1,325 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-betinvestments-com",
+ "label": "loop-oct09-b18-find-betinvestments-com",
+ "started": "2026-10-09T16:22:32Z",
+ "ended": "2026-10-09T16:23:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.399
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:betinvestments.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.733
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 47.11
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.055
+  },
+  {
+   "name": "label",
+   "arrived": 32,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:betinvestments.com:ACwAAEBY_hMBiWvcyZGrHptN6PB1TZpXw0VvWYI",
+     "reason": "label:not_target",
+     "detail": "Leasing Associate/ Maintenance Support"
+    },
+    {
+     "id": "li:betinvestments.com:ACwAAAUL0p0BxgZzXx7F0B-T_hlcRhSe49ieo74",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:betinvestments.com:ACwAAANvGtUBMwiYnqAcxcrc34vBOYco4WO6Q2M",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "li:betinvestments.com:ACwAAAMHbO0BojKjTTWu_4LXWhsEXoMQcMorjBI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:betinvestments.com:ACwAAAdJhU4B3VGf3XTSqRFQDaE2PUNquHtyZYk",
+     "reason": "label:not_target",
+     "detail": "Vice President Residential Property Management"
+    },
+    {
+     "id": "li:betinvestments.com:ACwAAAiMMRwBsefqov_cLI-vfukHNv8dnu84apc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:betinvestments.com:ACwAAABLgGsBb1RQeofHVkC9viai1yEngHSxTcw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:betinvestments.com:ACwAAAPOEz0BpdOj7hpDAJaLDVZrHDjqLd3CC9c",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:betinvestments.com:ACwAAAON3OwBBwQaW6XSeDWNKLoD5pP7ShBkRuQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:betinvestments.com:gregory-gambel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:betinvestments.com:peter-clelland",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "web:betinvestments.com:sharon-nelson",
+     "reason": "label:not_target",
+     "detail": "Senior Commercial Property Manager"
+    },
+    {
+     "id": "web:betinvestments.com:nancy-mateleska",
+     "reason": "label:not_target",
+     "detail": "Vice President, Residential Property Management"
+    },
+    {
+     "id": "web:betinvestments.com:daniel-greeley",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "web:betinvestments.com:judy-wisniewski",
+     "reason": "label:not_target",
+     "detail": "Senior Director-Asset Management"
+    },
+    {
+     "id": "web:betinvestments.com:priscilla-difeo",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:betinvestments.com:ACwAAC25VNYBSZZLayheXsy_MseuhNLqQjTWa_c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:betinvestments.com:ACwAABnfC-gBD73yFonetcher1OR57swaMU6eFA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:betinvestments.com:ACwAAD--QpoBl1zF9YGMq6TlD5Sdktso0WmEQDA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:betinvestments.com:ACwAAAqgtnABU5EHsoQdi3b2D23u1pXp8JAWfes",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 18.726
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:betinvestments.com:chris-schiele",
+     "reason": "merge:duplicate",
+     "detail": "li:betinvestments.com:ACwAAAMXzaEBxlUqNuuuKUVtQ3abGBQ_uWpa2Gw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.128,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000951,
+  "total_usd": 0.129,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.129,
+  "usd_per_person": 0.0086
+ },
+ "timings": {
+  "total_seconds": 78.024,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.399,
+   "linkedin": 11.733,
+   "website": 47.11,
+   "extract": 0.055,
+   "label": 18.726,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-betinvestments-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-betinvestments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.129,
+   "by_kind": {
+    "persona_profile": 0.128,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000323,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "betinvestments.com",
+    "record_id": "5038022b-7692-43b0-8065-5e61553b9e8a",
+    "identity": {
+     "attio_name": "Bet Investments",
+     "site_name": "BET Investments",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bet-investments",
+     "linkedin": "https://www.linkedin.com/company/bet-investments",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.betinvestments.com/about-us/"
+    ],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing manager": 1,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing manager": 1,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 12,
+   "linkedin, website": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

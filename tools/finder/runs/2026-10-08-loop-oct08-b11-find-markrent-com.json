@@ -1,0 +1,305 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-markrent-com",
+ "label": "loop-oct08-b11-find-markrent-com",
+ "started": "2026-10-08T21:44:13Z",
+ "ended": "2026-10-08T21:45:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.027
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:markrent.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:markrent.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.45
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.633
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.029
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:markrent.com:lisa-blanzy",
+     "reason": "label:not_target",
+     "detail": "Director of Brokerage Sales"
+    },
+    {
+     "id": "web:markrent.com:diane-brandon",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:markrent.com:jessica-marshall",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:markrent.com:mary-perez",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:markrent.com:naraiza-damato",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:markrent.com:rose-padaon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:markrent.com:miguel-hayes",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:markrent.com:marjorie-pepino",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:markrent.com:melvar-vargas",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:markrent.com:marie-canaria",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:markrent.com:ACwAADpXQJwBkvORN_AY9M_oNO5BcO6UN9RLwD0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:markrent.com:ronald-padaon",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 8.588
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:markrent.com:mark-brower",
+     "reason": "merge:duplicate",
+     "detail": "li:markrent.com:ACwAAAD5qoEBclVhA3i1EQU8zZOjXxVAjgej2IE"
+    },
+    {
+     "id": "web:markrent.com:cj-wessel",
+     "reason": "merge:duplicate",
+     "detail": "li:markrent.com:ACwAAAX4JesBM_5mnR48KS_VdtxKY7nlD5KJB-E"
+    },
+    {
+     "id": "web:markrent.com:ronald-padaon",
+     "reason": "merge:duplicate",
+     "detail": "li:markrent.com:ACwAADpXQJwBkvORN_AY9M_oNO5BcO6UN9RLwD0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:markrent.com:ACwAAAD5qoEBclVhA3i1EQU8zZOjXxVAjgej2IE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAD5qoEBclVhA3i1EQU8zZOjXxVAjgej2IE -> https://www.linkedin.com/in/markbrower"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0605,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000852,
+  "total_usd": 0.0614,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0614,
+  "usd_per_person": 0.0154
+ },
+ "timings": {
+  "total_seconds": 63.727,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.027,
+   "linkedin": 12.45,
+   "website": 41.633,
+   "extract": 0.029,
+   "label": 8.588,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-markrent-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-markrent-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0614,
+   "by_kind": {
+    "persona_profile": 0.0605,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.00015,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "markrent.com",
+    "record_id": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+    "identity": {
+     "attio_name": "Mark Brower Properties, LLC",
+     "site_name": "Mark Brower Properties, LLC",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/markbrowerproperties",
+     "linkedin": "https://www.linkedin.com/company/markbrowerproperties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://markrent.com/meet-the-team"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

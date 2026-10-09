@@ -1,0 +1,101 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+      "domain": "rockwellmgmt.com",
+      "name": "Rockwell Management Corporation",
+      "listing_model": "mixed",
+      "live_listings": 3,
+      "feed_url": "https://www.northfieldliving.com/rent-a-home/",
+      "category": "no_days",
+      "listing": {
+        "name": "7834 Oakington Drive",
+        "address_full": "7834 Oakington Drive, Houston, TX 77071",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.northfieldliving.com/rent-a-home/7834-oakington-drive/",
+        "still_live_on_feed": true,
+        "attribution": "rockwellmgmt.com/homes-for-rent-in-houston/ identifies Northfield Living as 'Rockwell Management's division of professionally managed condominiums and rental homes'; northfieldliving.com/rent-a-home/ lists 7834 Oakington Drive as the only home with upcoming availability as of 2026-10-08."
+      },
+      "evidence": "rockwellmgmt.com/homes-for-rent-in-houston/ links to northfieldliving.com as Rockwell Management's rental division; northfieldliving.com/rent-a-home/ currently lists 7834 Oakington Drive, Houston, TX 77071 under 'Homes with Upcoming Availability'. NOTE: the Houston-based rockwellmgmt.com (this account's firm) is a separate company from the Utah-based property manager at rockwell.appfolio.com (Draper/Sandy/SLC listings) -- that AppFolio feed was excluded as a name collision per rockwellmgmt.com's own Houston address and phone (713-957-8993).",
+      "unknowns": "No reliable days-on-market figure: HotPads cache for 7834 Oakington Drive shows conflicting stale data ('taken off the market on 05/01/26', 'Listed Mar 17') that contradicts the firm's own page showing it live today, so no days figure was used. Condo communities (Bellfort Square, West Bellfort Condos) are shown by building only, with no per-unit listings or counts available."
+    },
+    {
+      "account_id": "0835ce1e-3054-4100-9704-650ecec7f9c9",
+      "domain": "bvwpm.com",
+      "name": "BVW Property Management",
+      "listing_model": "mixed",
+      "live_listings": 11,
+      "feed_url": "https://bvwpm.com/rental-listings/",
+      "category": "with_days",
+      "listing": {
+        "name": "1106 Ardmore St",
+        "address_full": "1106 Ardmore St, Holland, MI 49423",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-06",
+        "source_url": "https://www.zillow.com/homes/1106-Ardmore-St-Holland,-MI-49423_rb/",
+        "still_live_on_feed": true,
+        "attribution": "1106 Ardmore St appears on bvwpm.com/rental-listings/ as 'Spacious 3 Bed 2 Bath Home in Holland'; the Zillow page for this exact address shows it as a currently-listed house for rent."
+      },
+      "evidence": "bvwpm.com/rental-listings/ lists 1106 Ardmore St (bvwpm.com/properties/spacious-3-bed-2-bath-home-in-holland/) among 11 residential properties (plus 1 excluded commercial lease). Zillow's price history for 1106 Ardmore St, Holland, MI 49423 shows the latest 'Listed for rent' event on 8/6/2026 at $2,400 (with a 9/2/2026 price change to $2,300); today is 2026-10-08, giving 63 days. This was the oldest under-70-days candidate checked; 125 E 15th St, Holland (listed 8/7/2026, 62 days) was the next oldest, and 112 E 24th St (listed 9/23/2026, 15 days) and 209 Rex St, Spring Lake (listed 10/6/2026, 2 days) were newer.",
+      "unknowns": "Addresses/days for 3 of the 12 listed properties (spacious-5-bedroom-3-bathroom-home..., updated-3-bedroom-1-bathroom-home-for-rent, spacious-updated-rental-in-kalamazoo) could not be extracted from their pages, so they were not checked on Zillow. 217 Waverly Rd Apt 2, Holland and 6026 Port View Dr SE, Grand Rapids had no live Zillow rental page (wrong-city result / off-market), so were not usable."
+    },
+    {
+      "account_id": "09ca7a9e-509a-4426-81c3-e0a27ed77cfc",
+      "domain": "shamcomanagement.com",
+      "name": "Shamco Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://shamco.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "shamcomanagement.com is a NYC-based residential/commercial manager ('Shamco Management', midtown NYC buildings); its AppFolio feed at shamco.appfolio.com/listings displays 'We currently have no available properties for rent.'",
+      "unknowns": "Could not verify whether Shamco publishes any listings outside this AppFolio feed; no other rental-listing page was found on shamcomanagement.com itself."
+    },
+    {
+      "account_id": "0a1b96b8-90db-435f-bf63-7ee2e3c58aec",
+      "domain": "townwestrealty.com",
+      "name": "Town West Realty",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://townwestrealty.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "Park Place Apartments",
+        "address_full": "Orange Grove Rd & Oracle Rd, Tucson, AZ",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://townwestrealty.com/properties/tucson-area/park-place-apartments/",
+        "still_live_on_feed": true,
+        "attribution": "Park Place Apartments is listed on townwestrealty.com/properties/ under the Tucson-area portfolio, described as a residential apartment property (vs. the firm's many commercial/retail/office properties, which were excluded)."
+      },
+      "evidence": "townwestrealty.com/properties/ lists mostly commercial retail/office/medical centers (e.g. Oro Valley Marketplace, Campbell Financial Plaza), with only Park Place Apartments and University Rincon Apartments identified as residential apartment communities via their page text ('Apartment', 'bed', 'unit').",
+      "unknowns": "No exact street address, floor plan, or vacancy/availability data found on the static Park Place Apartments property page; no per-unit days-on-market figure exists for an apartment-community listing."
+    },
+    {
+      "account_id": "0a70e11d-8314-4b63-8fa8-2ca0f4508052",
+      "domain": "perryguestco.com",
+      "name": "Perry Guest Co.",
+      "listing_model": "apartment-community",
+      "live_listings": 16,
+      "feed_url": "https://management.perryguest.com/for-rent/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Studio at 4907 Bryan St",
+        "address_full": "4907 Bryan St, Dallas, TX 75206",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/perry-guest-company/h3hydb3/",
+        "still_live_on_feed": true,
+        "attribution": "perryguestco.com is a parked domain; the real site is management.perryguest.com / perryguest.com, whose staff use @perryguestco.com email addresses. Apartments.com's PMC page for 'Perry Guest Company' (16 communities, 784 units, Dallas, TX) lists 4907 Bryan St with a Studio available."
+      },
+      "evidence": "perryguestco.com itself resolves to a GoDaddy parking page; the firm's working sites are perryguest.com and management.perryguest.com/for-rent/ (Texas office, 2517 Thomas Ave, Dallas), and staff emails use @perryguestco.com (per perryguest.prospectportal.com/our-team). Apartments.com's Perry Guest Company PMC page lists 4907 Bryan St, Dallas, TX 75206, Studio, $1,695-$1,995.",
+      "unknowns": "management.perryguest.com/for-rent/ renders its listing widget via JavaScript, so its content could not be read directly; relied on the Apartments.com PMC page (explicitly attributed to Perry Guest Company) for the specific community/unit. No per-unit days-on-market figure exists for an apartment-community listing."
+    }
+  ]
+}

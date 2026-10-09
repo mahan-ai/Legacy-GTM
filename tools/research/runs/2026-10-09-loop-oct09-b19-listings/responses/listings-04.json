@@ -1,0 +1,105 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "4dba368d-0c01-4887-afdc-98f176befccb",
+      "domain": "skymanagement.com",
+      "name": "Sky Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://skymanagement.com/availabilities/",
+      "category": "no_days",
+      "listing": {
+        "name": "53 Ludlow Street",
+        "address_full": "53 Ludlow Street, Lower East Side, New York, NY",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://skymanagement.com/availabilities/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on skymanagement.com's own Availabilities page under 'Apartments available by Exclusive Brokers,' with 'View Listings' pointed at this Sky Management-managed building (part of its own Properties portfolio at skymanagement.com/properties/)."
+      },
+      "evidence": "Sky Management's own in-house search table on skymanagement.com/availabilities/ returned 'No results found' for directly-managed vacancies, but the same page's secondary section lists buildings in Sky's own portfolio with apartments 'available by Exclusive Brokers,' led by 53 Ludlow Street, confirmed also as a Sky Management property on skymanagement.com/properties/.",
+      "unknowns": "No explicit days-on-market figure found; the only path to a specific unit and date would be the StreetEasy broker link (not one of the allowed days sources per the method's ordered list of Zillow/MLS mirrors/Zumper/HotPads), so days could not be verified. Could not confirm unit-level details (apt #, price) since the firm's own page only names the building, not a specific unit."
+    },
+    {
+      "account_id": "4e9938dc-e34d-4d56-aea1-256990055c61",
+      "domain": "syracuserealtygroup.com",
+      "name": "Syracuse Realty Group",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.syracuserealtygroup.com/apartment-rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "David's Landing",
+        "address_full": "Clay Marketplace, NYS Route 31 & Henry Clay Boulevard, Town of Clay, NY",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.syracuserealtygroup.com/apartment-rentals/clay-marketplace-featuring-davids-landing/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on syracuserealtygroup.com's own Apartment Rentals section, developed by Syracuse Realty Group (SRG) per the page's own text, with its own floor plans, amenities, and contact details."
+      },
+      "evidence": "syracuserealtygroup.com/apartment-rentals/clay-marketplace-featuring-davids-landing/ is on SRG's own site, says 'NOW TAKING APPLICATIONS' for the 96-unit garden-style community under development by SRG, and lists specific floor plans (1BR/1BA, multiple 2BR layouts) with square footages and amenities.",
+      "unknowns": "No per-unit days-on-market figure exists for this apartment-community listing. Could not determine if units are move-in ready yet versus still under construction ('well underway'), so could not confirm true current occupancy-readiness beyond the applications-open status stated on the page. Another SRG listing, Village Commons (117 South Main Street), is password-protected and could not be checked."
+    },
+    {
+      "account_id": "50ae849a-b4fd-4086-9756-bafbe6b1ea7d",
+      "domain": "kbcmgmt.com",
+      "name": "KBC Management, Inc",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.kbcmgmt.com/southeast-rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "KBC Management's own AppFolio-powered rental search widgets on its site returned 'Showing 0 of 0 results' on every regional rentals page checked today: southeast-rentals, northwest-rentals, and southwest-rentals. kbcmgmt.com/properties lists dozens of Portland, OR apartment buildings (San Carlos, The Barcelona, Trinity Place, etc.) KBC manages, but none currently show a live vacancy on the firm's own search.",
+      "unknowns": "Did not check every individual building's own page (kbcmgmt.com/property/<name>) for a vacancy notice outside the central search widget; the firm manages dozens of buildings and checking each was out of budget. If a vacancy exists on an individual building page not reflected in the central search, it was not found."
+    },
+    {
+      "account_id": "513eb262-a10c-415b-a4c8-80aa6f7292b8",
+      "domain": "rachuba.com",
+      "name": "Rachuba",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.rachuba.com/our-communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Prospect Hall Apartments",
+        "address_full": "909 Mansion Dr, Frederick, MD",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/frederick-md/prospect-hall-apartments/5hWKrp/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Prospect Hall Apartments is listed on rachuba.com/our-communities/ as one of Rachuba's own communities, and has its own Rachuba-branded leasing site (rachubamanagement.com) describing it as 'Rachuba, A Name Built on Trust.'"
+      },
+      "evidence": "rachuba.com/our-communities/ lists 5 communities Rachuba manages (Prospect Hall, The Terrace at Sycamore Ridge, Kemp Hall Lofts & Studios, 69 South Market Street Apartments, Piney Ridge Apartments & Townhomes). Zillow's apartment page for Prospect Hall Apartments shows 18 available units today (1-bed from $1,993, 2-bed from $2,072) across multiple unit numbers, confirming current live availability, but as an apartment-community listing there is no per-unit days-on-market figure (Zillow's building page gives only 'Available' status per unit, no listed-for-rent date).",
+      "unknowns": "No per-unit days-on-market figure exists for this apartment-community operator. Could not verify which specific unit is oldest since Zillow's community page does not date individual units."
+    },
+    {
+      "account_id": "527e1fde-9ca6-403b-b5c7-b87dbb4c0732",
+      "domain": "pmresi.com",
+      "name": "PM Residential Management",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.pmresi.com/home/gallery/",
+      "category": "no_days",
+      "listing": {
+        "name": "Perdido Isle Apartment Homes",
+        "address_full": "Perdido Isle Apartment Homes (city/state not given on firm's site)",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.pmresi.com/home/gallery/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on pmresi.com/home/gallery/ under 'Current Properties & Assets,' the firm's own portfolio page."
+      },
+      "evidence": "pmresi.com/home/gallery/ (PM Residential Management's own portfolio page) lists 5 communities under 'Current Properties & Assets': Perdido Isle Apartment Homes, Tierra Vida Apartment Homes, Magnolia Commons Apartment Homes, Lost Mountain Apartment Homes, and Aubrey's Landing Apartment Homes, each with its own floor-plan description. This is a corporate asset-management site with no individual unit listings or leasing portal of its own.",
+      "unknowns": "No city/state given for Perdido Isle on PM Residential's own site, and no per-unit days-on-market data exists for this apartment-community operator. Did not search for each community's dedicated leasing website (not linked from pmresi.com) within budget."
+    }
+  ]
+}

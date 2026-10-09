@@ -1,0 +1,239 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-rushmoremgmt-com",
+ "label": "loop-oct09-b16-find-rushmoremgmt-com",
+ "started": "2026-10-09T12:04:37Z",
+ "ended": "2026-10-09T12:04:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.089
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:rushmoremgmt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.232
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:rushmoremgmt.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 9.506
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:rushmoremgmt.com:ACwAAB64VbMByTPoyna8FgAEi-KGDlkEmyqYN_w",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:rushmoremgmt.com:ACwAAFCLomYBuVnFva-RadQJb6LbofbXSbLVQxQ",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:rushmoremgmt.com:ACwAAC7UrFsBNyFHpa7-7_Y1RqraP7wCUA3Wi9E",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:rushmoremgmt.com:ACwAAC-NUS0B04Apm_BemS7gItVuNOCA8mzqnBw",
+     "reason": "label:not_target",
+     "detail": "Head of Maintenance"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 8e-05,
+  "total_usd": 0.0881,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0881,
+  "usd_per_person": 0.011
+ },
+ "timings": {
+  "total_seconds": 15.829,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.089,
+   "linkedin": 6.232,
+   "website": 9.506,
+   "extract": 0.0,
+   "label": 0.002,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-rushmoremgmt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-rushmoremgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0881,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rushmoremgmt.com",
+    "record_id": "3f143025-7a34-4384-8aee-8ae43810f0ee",
+    "identity": {
+     "attio_name": "Rushmore Management",
+     "site_name": "Rushmore Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rushmore-management",
+     "linkedin": "https://www.linkedin.com/company/rushmore-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 8
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

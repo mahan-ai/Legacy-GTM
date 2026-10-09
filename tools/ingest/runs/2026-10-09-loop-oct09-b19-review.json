@@ -1,0 +1,543 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-09-loop-oct09-b19-review",
+ "label": "loop-oct09-b19-review",
+ "started": "2026-10-09T18:13:24Z",
+ "ended": "2026-10-09T18:13:58Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 52,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "8f4fd21b-62e6-465b-ac1a-ce44d35c5471",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-no-note"
+    },
+    {
+     "id": "796d5657-11be-410d-a868-c7f5876e4dda",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-no-note"
+    },
+    {
+     "id": "7ca64127-29c1-406a-a851-52719e7350d0",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-note"
+    },
+    {
+     "id": "15a4b83d-af31-4f89-b687-8dadd40be763",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-note"
+    },
+    {
+     "id": "29512368-4240-4270-87fb-a6400242e064",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-mahan-no-note"
+    },
+    {
+     "id": "636d2c14-d514-46fe-af19-d1407e5ae37c",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-luka-no-note"
+    },
+    {
+     "id": "9427ec0d-8b25-4a0c-b214-1a3766a56f17",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-luka-note"
+    },
+    {
+     "id": "c2ce98b8-903a-4b18-bf45-a2326867463f",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-mahan-no-note"
+    },
+    {
+     "id": "609f78d8-39e9-4b88-a6d8-5027f686f17b",
+     "reason": "review:not_email",
+     "detail": "li-mentorship-l4-luka-no-note"
+    },
+    {
+     "id": "0b6d14fc-30aa-4423-b744-41ea77fc880d",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-mahan-no-note"
+    },
+    {
+     "id": "ab09e6fb-f8f7-4d89-ab0a-79fea8d7e9fd",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-luka-no-note"
+    },
+    {
+     "id": "c152f1db-6227-4243-8fd5-cac4f7807d10",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "8d649dac-0f55-4198-b634-aa43010e4136",
+     "reason": "review:not_personalized",
+     "detail": "4091656"
+    },
+    {
+     "id": "76820a78-a9d2-4f24-8b85-0e501848a896",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "da898e61-ebf1-474d-878b-041003acdeaa",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "6b90b8cd-9d2d-4449-afe3-f5a1585fd9ca",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "37c0bfa0-4a4b-4311-9b7a-ce650b511f10",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "65cccbff-1b6d-442b-8867-6782acfc2c4d",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "4c629477-ecb8-470d-bddc-ea3e6416cb40",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "8217ccef-ad06-4e28-ac98-94c9cf58f4d4",
+     "reason": "review:missing_variable",
+     "detail": "8217ccef-ad06-4e28-ac98-94c9cf58f4d4 outreach_hook"
+    },
+    {
+     "id": "32666ccf-0673-47e9-8b27-061675643367",
+     "reason": "review:missing_variable",
+     "detail": "32666ccf-0673-47e9-8b27-061675643367 outreach_hook"
+    },
+    {
+     "id": "1f0cddaa-6864-45fe-bdd7-0b23e481745a",
+     "reason": "review:missing_variable",
+     "detail": "1f0cddaa-6864-45fe-bdd7-0b23e481745a outreach_hook"
+    }
+   ],
+   "flags": [],
+   "seconds": 34.188
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 34.188,
+  "by_stage": {
+   "review": 34.188
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 52,
+   "rendered": 30,
+   "written": 30,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_email": 11,
+    "review:not_personalized": 8,
+    "review:missing_variable": 3
+   },
+   "renders": [
+    {
+     "record_id": "1234905f-9f32-43ab-97ad-5620c0e19589",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the studio at York Towers",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: the studio at York Towers\n\nHi Jon,\n\nUtilities are included in the rent on the studio at York Towers in downtown Louisville.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the studio at York Towers\n\nHi Jon,\n\nUtilities are included in the rent on the studio at York Towers in downtown Louisville.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "9eff5f89-c910-4613-9f6a-23a1dea8ae47",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Ozzie, went down a rabbit hole on what the micron plant means for central new york and a wsyr story had your apartments nearby already housing micron workers. Want to go deeper on building ahead of a wave like that on my podcast?\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Ozzie, went down a rabbit hole on what the micron plant means for central new york and a wsyr story had your apartments nearby already housing micron workers. Want to go deeper on building ahead of a wave like that on my podcast?\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "b8a3f483-8ae0-4524-9767-06e864aef5bf",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Theresa, i was googling family owned property management firms for owners to learn from and your bio came up, you running the family business top to bottom. That's someone whose advice i'd want.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Theresa, i was googling family owned property management firms for owners to learn from and your bio came up, you running the family business top to bottom. That's someone whose advice i'd want.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "960d4c7c-d042-4282-bc9c-ba4233845254",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake\n\nHi Rebecca,\n\nThere are 4 units listed in the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake\n\nHi Rebecca,\n\nThere are 4 units listed in the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "0367135b-0b28-44d2-9645-e8bd03b6937d",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at Prospect Hall Apartments",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: the 1-bed at Prospect Hall Apartments\n\nHi Sarah,\n\nOver in Frederick, the 1-bed at Prospect Hall Apartments is up for rent.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: the 1-bed at Prospect Hall Apartments\n\nHi Sarah,\n\nOver in Frederick, the 1-bed at Prospect Hall Apartments is up for rent.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "bdac56d0-0ce2-42e8-95c2-9fbfde8943ee",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "The Clover at Olive Crossing",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: The Clover at Olive Crossing\n\nHi Heather,\n\nApartments at The Clover at Olive Crossing are up for rent in the St. Louis area.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: The Clover at Olive Crossing\n\nHi Heather,\n\nApartments at The Clover at Olive Crossing are up for rent in the St. Louis area.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "e56daf87-0e77-4e85-b2ff-2df1e8a932af",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake\n\nHi Andrew,\n\nRight now the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake is up for lease.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake\n\nHi Andrew,\n\nRight now the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake is up for lease.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "60b38ae3-307e-482c-8eb4-544e0cbb246b",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "The Colony",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: The Colony\n\nHi Derron,\n\nThe Colony is open to new renters on Colony Plaza Dr in Charlotte.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: The Colony\n\nHi Derron,\n\nThe Colony is open to new renters on Colony Plaza Dr in Charlotte.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "bd4f8dcc-150b-4183-9d73-b359d05afe05",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "The Meadow",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: The Meadow\n\nHi Daisey,\n\nThe Meadow sits on Daniel Alexander Way in Austin and is up for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: The Meadow\n\nHi Daisey,\n\nThe Meadow sits on Daniel Alexander Way in Austin and is up for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "ed3f3ddd-9f84-4241-bc9a-a6690f8400a7",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1bed/1bath at Ravenwood Apartments",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the 1bed/1bath at Ravenwood Apartments\n\nHi Jason,\n\nWith its own private patio, the 1bed/1bath at Ravenwood Apartments is up for rent in Mauldin.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: the 1bed/1bath at Ravenwood Apartments\n\nHi Jason,\n\nWith its own private patio, the 1bed/1bath at Ravenwood Apartments is up for rent in Mauldin.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "74e6a800-ae10-4bd1-87d8-3d1d5209b666",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "2 Worthington St",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 2 Worthington St\n\nHi Chris,\n\n2 Worthington St went up for rent in Mission Hill in early October.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 2 Worthington St\n\nHi Chris,\n\n2 Worthington St went up for rent in Mission Hill in early October.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "60381379-5f1a-409e-a253-225f401e1762",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "Perdido Isle Apartment Homes",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: Perdido Isle Apartment Homes\n\nHi Angel,\n\nPerdido Isle Apartment Homes, down in Orange Beach, has apartments up for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: Perdido Isle Apartment Homes\n\nHi Angel,\n\nPerdido Isle Apartment Homes, down in Orange Beach, has apartments up for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "9ab9f11d-0fd9-4d6e-9ed8-1dcd13989382",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "The Seasons of Cherry Creek",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: The Seasons of Cherry Creek\n\nHi Aaron,\n\nFrom studios to penthouses, The Seasons of Cherry Creek has apartments up for lease in Denver.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: The Seasons of Cherry Creek\n\nHi Aaron,\n\nFrom studios to penthouses, The Seasons of Cherry Creek has apartments up for lease in Denver.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "16cae9aa-e737-4597-bd25-189a33eb3e86",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "The Seasons of Cherry Creek",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: The Seasons of Cherry Creek\n\nHi Douglas,\n\nLeasing is open at The Seasons of Cherry Creek on Ellsworth Avenue in Denver.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: The Seasons of Cherry Creek\n\nHi Douglas,\n\nLeasing is open at The Seasons of Cherry Creek on Ellsworth Avenue in Denver.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "917592e3-153b-45e8-b4df-b80751d10f2c",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Dean, was reading up on family run property firms in chicago and the story of you naming the company with your three daughters' initials came up. If you're open to it i'd love to talk about building a business around family on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Dean, was reading up on family run property firms in chicago and the story of you naming the company with your three daughters' initials came up. If you're open to it i'd love to talk about building a business around family on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "a1741ff8-52cb-4242-9c29-35229cd303d2",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Lyle, i was on chatgpt asking who in multifamily has worked every side of the business, and your intro episode came up with forty plus years of exactly that. That's the kind of range i'd love to learn from.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Lyle, i was on chatgpt asking who in multifamily has worked every side of the business, and your intro episode came up with forty plus years of exactly that. That's the kind of range i'd love to learn from.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "dc1fa9ad-af47-4c9f-bd04-a4eb68df31be",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "The Fitz Flats",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: The Fitz Flats\n\nHi Nick,\n\nStudios at The Fitz Flats are listed from $1,075 to $1,195 a month.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: The Fitz Flats\n\nHi Nick,\n\nStudios at The Fitz Flats are listed from $1,075 to $1,195 a month.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "c3f33c3e-829d-4ce5-9000-541c7a29965f",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the studio at York Towers",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the studio at York Towers\n\nHi Rubi,\n\nThe studio at York Towers is up for rent. It's a short walk from the public library in downtown Louisville.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: the studio at York Towers\n\nHi Rubi,\n\nThe studio at York Towers is up for rent. It's a short walk from the public library in downtown Louisville.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "419d20ef-8c67-44dc-8a84-3f159dfdc0bf",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake\n\nHi Pamela,\n\nNow leasing in Texas is the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake\n\nHi Pamela,\n\nNow leasing in Texas is the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "4abbf293-872d-4279-aa15-184857288fe5",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "The Colony",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: The Colony\n\nHi Timothy,\n\nPricing at The Colony starts at $1,689 a month and goes up to $4,049.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: The Colony\n\nHi Timothy,\n\nPricing at The Colony starts at $1,689 a month and goes up to $4,049.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "ee8706bb-b517-4fdb-8cf1-0682d5f64820",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Rusty, i was looking for guests with a big growth story and your fast forward STL episode came up, the fail fast, fail forward approach that grew your dad's paving company. Would you talk about building that way on my podcast?\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Rusty, i was looking for guests with a big growth story and your fast forward STL episode came up, the fail fast, fail forward approach that grew your dad's paving company. Would you talk about building that way on my podcast?\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "3f08e2de-f98b-4612-a7ec-68f83333c448",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "Oaks Station Place",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: Oaks Station Place\n\nHi Norman,\n\nPet friendly with the light rail right outside, Oaks Station Place is leasing in South Minneapolis.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: Oaks Station Place\n\nHi Norman,\n\nPet friendly with the light rail right outside, Oaks Station Place is leasing in South Minneapolis.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "57b3044a-37a2-48b8-82ae-c06c53b762f5",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Michael, i went looking for greenville operators to learn from and your spotlight interview came up, decades running one firm and then chairing the national apartment association. That's the kind of person i'd want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Michael, i went looking for greenville operators to learn from and your spotlight interview came up, decades running one firm and then chairing the national apartment association. That's the kind of person i'd want in my corner.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "25581078-e27f-4ad6-aaf8-0f0594fc67e4",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the studio at York Towers",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: the studio at York Towers\n\nHi Steve,\n\nAt 400 square feet, the studio at York Towers rents from $976 a month.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the studio at York Towers\n\nHi Steve,\n\nAt 400 square feet, the studio at York Towers rents from $976 a month.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "8453b4e1-f181-4c57-a5c6-9378c57ae037",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "Perdido Isle Apartment Homes",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: Perdido Isle Apartment Homes\n\nHi Aimee,\n\nOrange Beach is where Perdido Isle Apartment Homes is leasing right now.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: Perdido Isle Apartment Homes\n\nHi Aimee,\n\nOrange Beach is where Perdido Isle Apartment Homes is leasing right now.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "c6aa8d05-9b41-4a46-9a9e-5cb66026f09a",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "The Colony",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: The Colony\n\nHi Michelle,\n\nEverything from a 1 to a 3 bed is up for rent at The Colony in Charlotte.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: The Colony\n\nHi Michelle,\n\nEverything from a 1 to a 3 bed is up for rent at The Colony in Charlotte.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "e08b7b96-9890-4f52-ba3e-937bb40513fe",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Joe, looking for engineers in property management led me to your bio, with you running the energy audits that bring owners' costs down. Would enjoy digging into what an engineer's eye does for a building with you on my podcast.\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "195dd7f1-c80f-479b-ad80-cad623deee14",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "David's Landing",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: David's Landing\n\nHi Justin,\n\nDavid's Landing is taking applications in the Town of Clay.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: David's Landing\n\nHi Justin,\n\nDavid's Landing is taking applications in the Town of Clay.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "3347eb8a-6618-4084-90e9-9cb0f451e31f",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Twala, found you on linkedin while looking for property management leaders around austin. Would enjoy hearing how you see all the AI stuff showing up in the business, maybe even on my podcast.\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "d6ff9ab0-c1f3-4716-ab09-5a10ff3d1fdc",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "The Fitz Flats",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-11"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: The Fitz Flats\n\nHi Ashley,\n\nThe Fitz Flats has studios up for rent in Saint Paul.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: The Fitz Flats\n\nHi Ashley,\n\nThe Fitz Flats has studios up for rent in Saint Paul.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

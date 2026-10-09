@@ -1,0 +1,669 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-cpmanagement-com",
+ "label": "loop-oct09-b20-find-cpmanagement-com",
+ "started": "2026-10-09T16:28:27Z",
+ "ended": "2026-10-09T16:30:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.039
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:cpmanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 15.454
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 45.641
+  },
+  {
+   "name": "extract",
+   "arrived": 40,
+   "passed": 40,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:cpmanagement.com:1",
+     "reason": "extract:site_email",
+     "detail": "tracyl@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:2",
+     "reason": "extract:site_email",
+     "detail": "katel@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:3",
+     "reason": "extract:site_email",
+     "detail": "jrobinson@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:4",
+     "reason": "extract:site_email",
+     "detail": "asiac@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:5",
+     "reason": "extract:site_email",
+     "detail": "walterp@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:6",
+     "reason": "extract:site_email",
+     "detail": "kgaffney@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:7",
+     "reason": "extract:site_email",
+     "detail": "katieh@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:8",
+     "reason": "extract:site_email",
+     "detail": "stephaniep@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:9",
+     "reason": "extract:site_email",
+     "detail": "michaels@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:10",
+     "reason": "extract:site_email",
+     "detail": "marisac@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:11",
+     "reason": "extract:site_email",
+     "detail": "brandonp@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:12",
+     "reason": "extract:site_email",
+     "detail": "katiem@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:13",
+     "reason": "extract:site_email",
+     "detail": "lreal@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:14",
+     "reason": "extract:site_email",
+     "detail": "sydneyr@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:15",
+     "reason": "extract:site_email",
+     "detail": "coleenk@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:16",
+     "reason": "extract:site_email",
+     "detail": "joshb@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:18",
+     "reason": "extract:site_email",
+     "detail": "emilyp@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:19",
+     "reason": "extract:site_email",
+     "detail": "sslabon@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:20",
+     "reason": "extract:site_email",
+     "detail": "dohara@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:21",
+     "reason": "extract:site_email",
+     "detail": "amandak@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:25",
+     "reason": "extract:site_email",
+     "detail": "miriam@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:26",
+     "reason": "extract:site_email",
+     "detail": "mstpeter@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:27",
+     "reason": "extract:site_email",
+     "detail": "junel@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:28",
+     "reason": "extract:site_email",
+     "detail": "lisal@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:29",
+     "reason": "extract:site_email",
+     "detail": "mollyt@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:30",
+     "reason": "extract:site_email",
+     "detail": "kellyr@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:31",
+     "reason": "extract:site_email",
+     "detail": "sarahg@cpmanagement.com"
+    },
+    {
+     "id": "xr:cpmanagement.com:32",
+     "reason": "extract:site_email",
+     "detail": "barbaras@cpmanagement.com"
+    }
+   ],
+   "seconds": 0.069
+  },
+  {
+   "name": "label",
+   "arrived": 62,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "li:cpmanagement.com:ACwAAAWMo5EB42aKnZzTMU6o33MFUTuYW2_wf4M",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAvDtKABM0-hf1jVqZ1fv3OvZwNPePpTe6A",
+     "reason": "label:no_name",
+     "detail": ""
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAb9ha0BdpdL9_JDy1rwVg5FGLdTtQQm4TM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:cpmanagement.com:kate-leonard",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:jeff-robinson",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:walter-pastor",
+     "reason": "label:not_target",
+     "detail": "Southern NE Regional Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:kyle-gaffney",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development & Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:katie-haidaczuk",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:stephanie-porter",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Director of Training"
+    },
+    {
+     "id": "web:cpmanagement.com:michael-street",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:marisa-christiansen",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:brandon-pileggi",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:katie-mcmaster",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:lidia-real",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:sydney-rousseau",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:coleen-kingsley",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:josh-berke",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:jessica-babcock",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:emily-plourde",
+     "reason": "label:not_target",
+     "detail": "Portfolio Administrator"
+    },
+    {
+     "id": "web:cpmanagement.com:stephanie-slabon",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager & Human Resource Administrator"
+    },
+    {
+     "id": "web:cpmanagement.com:devon-ohara",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager & Business Development Associate"
+    },
+    {
+     "id": "web:cpmanagement.com:amanda-knoepfler",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:cpmanagement.com:barbara-pasquale",
+     "reason": "label:not_target",
+     "detail": "Administrator"
+    },
+    {
+     "id": "web:cpmanagement.com:kristie-hughes",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    },
+    {
+     "id": "web:cpmanagement.com:jennifer-sherman",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:cpmanagement.com:miriam-leclair",
+     "reason": "label:not_target",
+     "detail": "Service & Maintenance Coordinator"
+    },
+    {
+     "id": "web:cpmanagement.com:martha-stpeter",
+     "reason": "label:not_target",
+     "detail": "Residential Coordinator"
+    },
+    {
+     "id": "web:cpmanagement.com:june-little",
+     "reason": "label:not_target",
+     "detail": "Commercial Lease Administrator"
+    },
+    {
+     "id": "web:cpmanagement.com:lisa-lundborn",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:cpmanagement.com:molly-thibodeau",
+     "reason": "label:not_target",
+     "detail": "Accounts Receivable Coordinator"
+    },
+    {
+     "id": "web:cpmanagement.com:kelly-ramsdell",
+     "reason": "label:not_target",
+     "detail": "Accounts Payable Coordinator"
+    },
+    {
+     "id": "web:cpmanagement.com:sarah-goodman",
+     "reason": "label:not_target",
+     "detail": "Accounting Administrator"
+    },
+    {
+     "id": "web:cpmanagement.com:barbara-stevens",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:cpmanagement.com:thomas-hand",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor - Seacoast, NH"
+    },
+    {
+     "id": "web:cpmanagement.com:dan-gove",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor - Seacoast, NH"
+    },
+    {
+     "id": "web:cpmanagement.com:daren-geddes",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor - Central, NH"
+    },
+    {
+     "id": "web:cpmanagement.com:les-marcotte",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor - Pease, NH"
+    },
+    {
+     "id": "web:cpmanagement.com:justin-beall",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:cpmanagement.com:nicole-cunningham",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:cpmanagement.com:lionel-benoit",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cpmanagement.com:ACwAABZcvT4BDtPBW39MpY80uf7kY51gFb74BaE",
+     "reason": "label:company_mismatch",
+     "detail": "Cp management solutions"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAABZcvT4BDtPBW39MpY80uf7kY51gFb74BaE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAACh7kJoBYmK2PqcCM5jVy5uP3rNT0EJiLVA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAACORyN8BxiZcIYOitUQDqguIlbqw2exTrjY",
+     "reason": "label:company_mismatch",
+     "detail": "CP Management Care"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAACORyN8BxiZcIYOitUQDqguIlbqw2exTrjY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAEFs6EBAImjaRAMq5F7y1JcSMWYsZGy4R0",
+     "reason": "label:company_mismatch",
+     "detail": "C P Management"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAEFs6EBAImjaRAMq5F7y1JcSMWYsZGy4R0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAAmdZABC0SLf0DtEByNdbIs-Sl-Up6cIwc",
+     "reason": "label:company_mismatch",
+     "detail": "CP Management Services"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAAmdZABC0SLf0DtEByNdbIs-Sl-Up6cIwc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAADSwaigBC4mG-8lOUFstE2pEDjim2o1i93Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAWMo5EB42aKnZzTMU6o33MFUTuYW2_wf4M",
+     "reason": "label:company_mismatch",
+     "detail": "Black Sword Management Limited"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAB_XvlsBwljepfQddKl_XnssrydBGcDjKH8",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAb9ha0BdpdL9_JDy1rwVg5FGLdTtQQm4TM",
+     "reason": "label:company_mismatch",
+     "detail": "Compa\u00f1\u00eda de Producci\u00f3n y Management del Uruguay"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAAtSm8BQPyA7T4gU5Yq7RNzAzl2WJ1i-4I",
+     "reason": "label:company_mismatch",
+     "detail": "CP Management Solutions, LLC"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAAtSm8BQPyA7T4gU5Yq7RNzAzl2WJ1i-4I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.783
+  },
+  {
+   "name": "merge",
+   "arrived": 22,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:cpmanagement.com:ACwAADSwaigBC4mG-8lOUFstE2pEDjim2o1i93Q",
+     "reason": "merge:duplicate",
+     "detail": "li:cpmanagement.com:ACwAACh7kJoBYmK2PqcCM5jVy5uP3rNT0EJiLVA"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAAmdZABC0SLf0DtEByNdbIs-Sl-Up6cIwc",
+     "reason": "merge:duplicate",
+     "detail": "li:cpmanagement.com:ACwAAAEFs6EBAImjaRAMq5F7y1JcSMWYsZGy4R0"
+    },
+    {
+     "id": "web:cpmanagement.com:james-horne",
+     "reason": "merge:duplicate",
+     "detail": "li:cpmanagement.com:ACwAAAGc1JsBoiGFPRIv0zDD3fDf-cxyLw767Pk"
+    },
+    {
+     "id": "web:cpmanagement.com:asia-connors",
+     "reason": "merge:duplicate",
+     "detail": "li:cpmanagement.com:ACwAAAk53IQBq1b449EwU1gByI8w0Gow-fDqKkw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cpmanagement.com:ACwAADSwaigBC4mG-8lOUFstE2pEDjim2o1i93Q",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:cpmanagement.com:ACwAACh7kJoBYmK2PqcCM5jVy5uP3rNT0EJiLVA"
+    },
+    {
+     "id": "li:cpmanagement.com:ACwAAAAmdZABC0SLf0DtEByNdbIs-Sl-Up6cIwc",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:cpmanagement.com:ACwAAAEFs6EBAImjaRAMq5F7y1JcSMWYsZGy4R0"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.132,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001085,
+  "total_usd": 0.1331,
+  "accounts_searched": 1,
+  "people": 18,
+  "usd_per_account": 0.1331,
+  "usd_per_person": 0.0074
+ },
+ "timings": {
+  "total_seconds": 87.986,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.039,
+   "linkedin": 15.454,
+   "website": 45.641,
+   "extract": 0.069,
+   "label": 25.783,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-cpmanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-cpmanagement-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-cpmanagement-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1331,
+   "by_kind": {
+    "persona_profile": 0.132,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000388,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cpmanagement.com",
+    "record_id": "62689504-f962-431c-838a-a6114f84c0b6",
+    "identity": {
+     "attio_name": "Cp Management",
+     "site_name": "CPManagement",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cp-management",
+     "linkedin": "https://www.linkedin.com/company/cp-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 11
+     },
+     "L": {
+      "status": "passed",
+      "people": 7
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cpmanagement.com/about-us/team"
+    ],
+    "people_found": 18,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of operations": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of operations": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 15,
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

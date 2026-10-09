@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "5fbbefc1-bf43-4df5-869d-5ac6700e8c3d",
+      "domain": "mcwhinney.com",
+      "name": "McWhinney",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://baselinecolorado.com/realberry/",
+      "category": "no_days",
+      "listing": {
+        "name": "Finley Townhomes at Parkside West Village",
+        "address_full": "Parkside West Village, Baseline, Broomfield, CO",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://baselinecolorado.com/realberry/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "mcwhinney.com/portfolio/finley/ lists Finley as a McWhinney built-to-rent townhome community co-created with AHV Communities; baselinecolorado.com (Realberry, McWhinney's successor brand for Baseline) states Parkside West's townhomes 'are now leasing'."
+      },
+      "evidence": "mcwhinney.com/portfolio/finley/: 'Finley is offering townhomes for rent in Baseline's Parkside West Village... Anticipated to open in early 2024.' baselinecolorado.com/realberry/: 'Single-family and townhomes are now selling and stylish amenity-rich townhomes are leasing.'",
+      "unknowns": "Could not re-fetch the Parkside West subpage live today (CRAWL_NOT_FOUND) to confirm it is still accepting applications right now, or get a per-unit days-on-market figure — McWhinney is a developer/owner, not a per-address listing feed, so no address-level days exist. No AppFolio/Buildium-style feed found; this is the most specific currently-open rental project attributable to McWhinney found within budget."
+    },
+    {
+      "account_id": "6119f57e-73df-476a-a8e1-5bcd93fa4968",
+      "domain": "thechampioncompanies.com",
+      "name": "The Champion Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 22,
+      "feed_url": "https://livewithchampion.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Lake Club at Polaris",
+        "address_full": "1038 Bayridge Dr, Lewis Center, OH 43035",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://livewithchampion.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "livewithchampion.com footer reads 'The Champion Companies 380 Polaris Parkway Westerville, Ohio 43082', the same address and phone as thechampioncompanies.com; Lake Club at Polaris also appears in thechampioncompanies.com/portfolio/ at 1038 Bayridge Dr, Lewis Center, OH."
+      },
+      "evidence": "livewithchampion.com (fetched today) shows an active move-in special: 'Lake Club at Polaris... Discounted Pricing: One bedroom homes starting at $1,195... Must move in by 10/31 to be eligible,' confirming current, live availability.",
+      "unknowns": "Champion owns and manages its own communities exclusively (apartment-community model, no per-unit days data exists). Did not check all 22 communities individually within budget; Lake Club, The Retreat at Crosswoods, and Northpark Place all showed live specials today."
+    },
+    {
+      "account_id": "62457df4-c017-498f-8b4f-f8455431875b",
+      "domain": "urbanrengroup.com",
+      "name": "Urban Renaissance Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://columbiacenterseattle.com/availability/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Urban Renaissance Group is a commercial office/retail real estate manager (Seattle, Bellevue, Portland). Its portfolio page (urbanrengroup.com/portfolio/) and availability pages (e.g. columbiacenterseattle.com/availability/) list only office suites and square footage, no residential units.",
+      "unknowns": "Did not find any residential arm or multifamily listings for this firm; everything found was Class-A office/retail space, which is excluded per the residential-only rule."
+    },
+    {
+      "account_id": "62689504-f962-431c-838a-a6114f84c0b6",
+      "domain": "cpmanagement.com",
+      "name": "CPManagement",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://www.cpmanagement.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Hadley Falls Residences",
+        "address_full": "Goffstown, NH",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.cpmanagement.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Hadley Falls Residences appears on cpmanagement.com's own homepage property carousel and in its news section ('Goffstown's Newest Luxury Apartment Community is Now Leasing!') under the CPManagement brand."
+      },
+      "evidence": "cpmanagement.com homepage (fetched today) lists 'Goffstown, NH Hadley Falls Residences' with a 'Take A Look' link; cpmanagement.com/news confirms 'CP Management is proud to announce... the grand opening of Hadley Falls... a new standard of luxury living is being unveiled.'",
+      "unknowns": "The cpmanagement.com/properties portfolio search/filter page did not render any listing data via fetch (likely JS-driven), so no per-unit days-on-market or vacancy count could be confirmed; could not verify an exact listed date for Hadley Falls."
+    },
+    {
+      "account_id": "62bb2c92-fb96-4015-ac32-6a78825a8759",
+      "domain": "kotarides.com",
+      "name": "Kotarides",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.kotarides.com/services/apartments/virginia/",
+      "category": "no_days",
+      "listing": {
+        "name": "Clairmont at Greenbrier",
+        "address_full": "Chesapeake, VA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.kotarides.com/services/apartments/virginia/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on kotarides.com's own apartments/virginia page under the Kotarides Property Management brand, with the firm's phone and email in the page footer."
+      },
+      "evidence": "kotarides.com/services/apartments/virginia/ (fetched today) lists Clairmont at Greenbrier, Chesapeake, VA, 700 units, 'Luxury Apartments', alongside Kotarides' other VA communities.",
+      "unknowns": "Kotarides is a pure apartment-community owner/operator (no per-address or per-unit days-on-market data exists on its site). Did not check every one of its ~15+ communities for a specific current vacancy/floor-plan page within budget; picked the first clearly-current listing on its own VA page."
+    }
+  ]
+}

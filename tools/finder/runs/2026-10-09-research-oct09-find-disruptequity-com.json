@@ -1,0 +1,312 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-disruptequity-com",
+ "label": "research-oct09-find-disruptequity-com",
+ "started": "2026-10-09T12:25:02Z",
+ "ended": "2026-10-09T12:26:24Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.481
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:disruptequity.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.611
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 45.005
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.02
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:disruptequity.com:ACwAACZiak4BkySh_Hb244JqhD3PscGpM8o1NtU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:disruptequity.com:ACwAAAg4Nu8B3xGO_uUsSfvgubLM4kll85WIj0I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:disruptequity.com:shanna-griffin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:disruptequity.com:mike-campbell",
+     "reason": "label:not_target",
+     "detail": "Head of Acquisitions"
+    },
+    {
+     "id": "web:disruptequity.com:david-hudgins",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director of Investments"
+    },
+    {
+     "id": "web:disruptequity.com:tarek-moussa",
+     "reason": "label:not_target",
+     "detail": "Managing Director Capital Markets"
+    },
+    {
+     "id": "web:disruptequity.com:angela-soto",
+     "reason": "label:not_target",
+     "detail": "Sr. Director of Human Resources"
+    },
+    {
+     "id": "web:disruptequity.com:dan-phelan",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "web:disruptequity.com:chris-ingle",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:disruptequity.com:nick-parshall",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Asset Management"
+    },
+    {
+     "id": "web:disruptequity.com:phong-hua",
+     "reason": "label:not_target",
+     "detail": "Sr. Director of Marketing"
+    },
+    {
+     "id": "web:disruptequity.com:malisa-vincenti",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:disruptequity.com:melissa-torres",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:disruptequity.com:ACwAAAGl3G0B29RONfvXi_RB5HC5j_ppLB9oiDg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.436
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:disruptequity.com:roman-stephens",
+     "reason": "merge:duplicate",
+     "detail": "li:disruptequity.com:ACwAAANQ1osBL-q74QnTy3ZLmV4QwH_5yqOkKL0"
+    },
+    {
+     "id": "web:disruptequity.com:ben-suttles",
+     "reason": "merge:duplicate",
+     "detail": "li:disruptequity.com:ACwAAAEdNVYBVMLoF_Eul1p8fRVA8NwlMIF1O_g"
+    },
+    {
+     "id": "web:disruptequity.com:michael-racusin",
+     "reason": "merge:duplicate",
+     "detail": "li:disruptequity.com:ACwAAADjMisB8vJjByilxFv04vuCq3PNbzZB5Lo"
+    },
+    {
+     "id": "web:disruptequity.com:deborah-pritchard",
+     "reason": "merge:duplicate",
+     "detail": "li:disruptequity.com:ACwAACKwH1kB_Ccd_s7e7r2fq32zLZwLPG7C1U0"
+    },
+    {
+     "id": "web:disruptequity.com:feras-moussa",
+     "reason": "merge:duplicate",
+     "detail": "li:disruptequity.com:ACwAAC316ecBG-G-0RUS1a_dFfzreOKS_MSwz6I"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.076,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000871,
+  "total_usd": 0.0769,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0769,
+  "usd_per_person": 0.011
+ },
+ "timings": {
+  "total_seconds": 78.554,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.481,
+   "linkedin": 11.611,
+   "website": 45.005,
+   "extract": 0.02,
+   "label": 21.436,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-disruptequity-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-disruptequity-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0769,
+   "by_kind": {
+    "persona_profile": 0.076,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000282,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "disruptequity.com",
+    "record_id": "649f31d3-3990-4130-85a6-987af9c8cc98",
+    "identity": {
+     "attio_name": "Disrupt Equity",
+     "site_name": "Disrupt Equity",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/disruptequity",
+     "linkedin": "https://www.linkedin.com/company/disruptequity",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.disruptequity.com/our-team/"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 6,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 5,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

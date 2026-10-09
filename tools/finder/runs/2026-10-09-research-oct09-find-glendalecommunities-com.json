@@ -1,0 +1,253 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-glendalecommunities-com",
+ "label": "research-oct09-find-glendalecommunities-com",
+ "started": "2026-10-09T12:27:20Z",
+ "ended": "2026-10-09T12:28:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.319
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:glendalecommunities.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:glendalecommunities.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:glendalecommunities.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:glendalecommunities.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 7.191
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:glendalecommunities.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 45.358
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:glendalecommunities.com:ACwAAAMrRtEBAPeSQLGmG5kqoeFNgRJZFWHQH_c",
+     "reason": "label:company_mismatch",
+     "detail": "Glendale Development, LLC"
+    },
+    {
+     "id": "li:glendalecommunities.com:ACwAAAMrRtEBAPeSQLGmG5kqoeFNgRJZFWHQH_c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:glendalecommunities.com:ACwAAA5szbMBp_F92r4c30rRziRJtvyKcTp1C4g",
+     "reason": "label:company_mismatch",
+     "detail": "Glendale Development LLC"
+    },
+    {
+     "id": "li:glendalecommunities.com:ACwAAA5szbMBp_F92r4c30rRziRJtvyKcTp1C4g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.523
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.048,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000328,
+  "total_usd": 0.0553,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0553,
+  "usd_per_person": 0.0277
+ },
+ "timings": {
+  "total_seconds": 69.391,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.319,
+   "linkedin": 7.191,
+   "website": 45.358,
+   "extract": 0.0,
+   "label": 14.523,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-glendalecommunities-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-glendalecommunities-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0553,
+   "by_kind": {
+    "persona_profile": 0.048,
+    "exa_company": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000175,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "glendalecommunities.com",
+    "record_id": "6c5319e3-270f-4391-a883-641fc1fed7c7",
+    "identity": {
+     "attio_name": "Glendale Communities",
+     "site_name": "Glendale Realty Services Group LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/glendale-development-llc",
+     "linkedin": "https://www.linkedin.com/company/glendale-development-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

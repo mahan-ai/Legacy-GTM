@@ -1,0 +1,363 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-banyanstreet-com",
+ "label": "loop-oct09-b18-find-banyanstreet-com",
+ "started": "2026-10-09T16:21:19Z",
+ "ended": "2026-10-09T16:22:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.511
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:banyanstreet.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:banyanstreet.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.735
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.777
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.017
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:banyanstreet.com:ACwAAE9Cg2EBw7b9TIo8Pe1p-KN0TCfekWy-arM",
+     "reason": "label:not_target",
+     "detail": "Senior Leasing Administrator"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAAChVD_oBslhvNYjTm-zdk4ldsS3gMGxUyr8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAAAk9Ug4BMsadA7QNfdQKR9uzV4S8zoq24Z4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAADwbwasBU4sdKaimkioZiUnDH5-1dJ9uZxc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAAAUI6nEBqMBX9QjbMcT_SbfV5CYtj_BYqZg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAACNsbMcBbG9pP7Gr8pHfsHbypQIpSnXggKU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAABwX7aABkQHu_gTs856d2DnkN0Ey6qvduDU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAABKSKiMBaERGIE26j0k7tjnmwmKl8r_tRnI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAABPas1sBAc_ningg1jbxIAeaxih9dzSTmBc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAACYRSWUB8BXMABWEO_6VQF0cGFwy9e-xMaY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAAB7HipMBho9UhmcS7VR6yKIbZN5lXA5xSjw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAACfAu-0BV6m2UmYPbzg1AdGYDeLOMgIM3jE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAAB8ZhVQBPTfQ2DjLHEG88ILzUHFFd_D48yc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAAAn_x10BDwBWHCf9lcMy_2WGN9pA56khtlY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAACQ8zL8BxL84G5dbCRCFvnG6HA-SGdg8KDI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:banyanstreet.com:noble-carpenter",
+     "reason": "label:not_target",
+     "detail": "SENIOR MANAGING DIRECTOR | CAPITAL FORMATION"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:banyanstreet.com:ACwAAABmCu4BPMIW6_JgyOupaMbEDAw1Rlk4zqg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAAAFn9BoBN7-_avFKBUJNCQdTKnVNJTRYRr0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAAAF3PKcBCHbGCcKJex6JzdA7nkfLnkVRAPc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:banyanstreet.com:ACwAABu_jJ8BlXtdV_QZ5eRccSSNv18MpmDidmU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:banyanstreet.com:rudy-touzet",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:banyanstreet.com:taylor-white",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:banyanstreet.com:zac-gruber",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.594
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:banyanstreet.com:rudy-touzet",
+     "reason": "merge:duplicate",
+     "detail": "li:banyanstreet.com:ACwAAC3jV7oBeEHqc7ieD2IeT84HLPdhflZJr5k"
+    },
+    {
+     "id": "web:banyanstreet.com:taylor-white",
+     "reason": "merge:duplicate",
+     "detail": "li:banyanstreet.com:ACwAAABmCu4BPMIW6_JgyOupaMbEDAw1Rlk4zqg"
+    },
+    {
+     "id": "web:banyanstreet.com:danny-zwieg",
+     "reason": "merge:duplicate",
+     "detail": "li:banyanstreet.com:ACwAABa44FkB5MVvzoE1tYYgHfBqHnyfUQg5gPE"
+    },
+    {
+     "id": "web:banyanstreet.com:zac-gruber",
+     "reason": "merge:duplicate",
+     "detail": "li:banyanstreet.com:ACwAAAFn9BoBN7-_avFKBUJNCQdTKnVNJTRYRr0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:banyanstreet.com:ACwAABa44FkB5MVvzoE1tYYgHfBqHnyfUQg5gPE",
+     "reason": "merge:name_variant",
+     "detail": "Danny Zwieg (web:banyanstreet.com:danny-zwieg)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.128,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000865,
+  "total_usd": 0.1289,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.1289,
+  "usd_per_person": 0.0184
+ },
+ "timings": {
+  "total_seconds": 69.635,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.511,
+   "linkedin": 11.735,
+   "website": 31.777,
+   "extract": 0.017,
+   "label": 25.594,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-banyanstreet-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-banyanstreet-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1289,
+   "by_kind": {
+    "persona_profile": 0.128,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 16,
+    "distinct_rows": 16,
+    "batches": 1,
+    "answered": 16,
+    "retried": 0,
+    "usd": 0.000419,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "banyanstreet.com",
+    "record_id": "49bd88ff-4318-443d-8ab3-74ed1c5f333f",
+    "identity": {
+     "attio_name": "Banyan Street Capital",
+     "site_name": "Banyan Street",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/banyan-street-capital",
+     "linkedin": "https://www.linkedin.com/company/banyan-street-capital",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.banyanstreet.com/team"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 7
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

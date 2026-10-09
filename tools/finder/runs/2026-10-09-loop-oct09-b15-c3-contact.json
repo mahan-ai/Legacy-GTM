@@ -1,0 +1,762 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b15-c3-contact",
+ "label": "loop-oct09-b15-c3-contact",
+ "started": "2026-10-09T14:20:19Z",
+ "ended": "2026-10-09T14:25:03Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 7,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "d895cc3c-31cc-435d-837f-247eced5d805",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "f30e94d5-eba8-4d20-8459-c67e53ac7016",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "bff7ca91-6c6b-4565-a66c-ec85ebb7ca8c",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "f488d5ae-b98f-45ee-b1a9-423ee301da57",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "2e3f3a9c-61a4-4e4d-978e-966567ea2d0d",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "f6ebf081-7efc-48ee-8c07-c993662c3a69",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "f488d5ae-b98f-45ee-b1a9-423ee301da57",
+     "reason": "convention:pattern_learned",
+     "detail": "first.last"
+    },
+    {
+     "id": "f6ebf081-7efc-48ee-8c07-c993662c3a69",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    },
+    {
+     "id": "827d4ebb-79f4-4ff7-a3db-a6fb10b36f25",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    }
+   ],
+   "seconds": 22.13
+  },
+  {
+   "name": "finders",
+   "arrived": 6,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "d895cc3c-31cc-435d-837f-247eced5d805",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "f30e94d5-eba8-4d20-8459-c67e53ac7016",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "bff7ca91-6c6b-4565-a66c-ec85ebb7ca8c",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "f488d5ae-b98f-45ee-b1a9-423ee301da57",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "2e3f3a9c-61a4-4e4d-978e-966567ea2d0d",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "f6ebf081-7efc-48ee-8c07-c993662c3a69",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 223.585
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.301
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 7,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "f30e94d5-eba8-4d20-8459-c67e53ac7016",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "bff7ca91-6c6b-4565-a66c-ec85ebb7ca8c",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "f488d5ae-b98f-45ee-b1a9-423ee301da57",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "2e3f3a9c-61a4-4e4d-978e-966567ea2d0d",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "d895cc3c-31cc-435d-837f-247eced5d805",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "f6ebf081-7efc-48ee-8c07-c993662c3a69",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.6
+  },
+  {
+   "name": "write",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.457
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.883
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0201,
+  "by_kind": {
+   "catch_all_probe": 0.008,
+   "verify": 0.012,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0201
+ },
+ "timings": {
+  "total_seconds": 261.956,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 22.13,
+   "finders": 223.585,
+   "verify": 6.301,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 1.6,
+   "write": 2.457,
+   "queue": 5.883
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct09-b15-c3-input.json",
+  "today": "2026-10-09",
+  "rows": [
+   {
+    "record_id": "f30e94d5-eba8-4d20-8459-c67e53ac7016",
+    "account_id": "2e8569d8-ae97-4782-9f1b-5550d4243bad",
+    "domain": "valcapgroup.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "bff7ca91-6c6b-4565-a66c-ec85ebb7ca8c",
+    "account_id": "2ff9ca15-2bbd-4114-aaf0-680230e8a01e",
+    "domain": "rookwoodproperties.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "f488d5ae-b98f-45ee-b1a9-423ee301da57",
+    "account_id": "308b6bd3-4c2f-4f9c-b055-1fe29eb71792",
+    "domain": "ginkgores.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "2e3f3a9c-61a4-4e4d-978e-966567ea2d0d",
+    "account_id": "2e8569d8-ae97-4782-9f1b-5550d4243bad",
+    "domain": "valcapgroup.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "d895cc3c-31cc-435d-837f-247eced5d805",
+    "account_id": "2cf81a8a-e0cd-4cdd-b3b2-e85833cb5e8e",
+    "domain": "weigandomega.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "f6ebf081-7efc-48ee-8c07-c993662c3a69",
+    "account_id": "227099f5-1dd8-42d3-9dd1-4692cdce4fc5",
+    "domain": "nickelplateproperties.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "827d4ebb-79f4-4ff7-a3db-a6fb10b36f25",
+    "account_id": "24c88fe9-506e-44eb-8753-5853347b4019",
+    "domain": "tiamatl.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ddunn@tiamatl.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "ddunn@tiamatl.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 6,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "f30e94d5-eba8-4d20-8459-c67e53ac7016",
+   "bff7ca91-6c6b-4565-a66c-ec85ebb7ca8c",
+   "f488d5ae-b98f-45ee-b1a9-423ee301da57",
+   "2e3f3a9c-61a4-4e4d-978e-966567ea2d0d",
+   "d895cc3c-31cc-435d-837f-247eced5d805",
+   "f6ebf081-7efc-48ee-8c07-c993662c3a69"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.7,
+   "spent_usd": 0.0201,
+   "by_kind": {
+    "catch_all_probe": 0.008,
+    "verify": 0.012,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "valcapgroup.com": "No",
+   "rookwoodproperties.com": "No",
+   "ginkgores.com": "No",
+   "weigandomega.com": "No",
+   "nickelplateproperties.com": "No",
+   "tiamatl.com": "No"
+  },
+  "catch_all_control": {
+   "valcapgroup.com": {
+    "addresses": [
+     "bqibkgwvlfcj@valcapgroup.com",
+     "rkdsvnmysdio@valcapgroup.com",
+     "koswpyauvrvc@valcapgroup.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "rookwoodproperties.com": {
+    "addresses": [
+     "mkhkddqshjlk@rookwoodproperties.com",
+     "enjpdfxroarj@rookwoodproperties.com",
+     "vjuzguurzwwh@rookwoodproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "ginkgores.com": {
+    "addresses": [
+     "syiommgasdry@ginkgores.com",
+     "dsmbwicqmpqg@ginkgores.com",
+     "eloekvtmlsdf@ginkgores.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "weigandomega.com": {
+    "addresses": [
+     "seldzaisojam@weigandomega.com",
+     "mttpquutlicn@weigandomega.com",
+     "estfealmanvf@weigandomega.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "nickelplateproperties.com": {
+    "addresses": [
+     "nydzhqhrqsdw@nickelplateproperties.com",
+     "xqktqvbvipjh@nickelplateproperties.com",
+     "uggfmqpjtgev@nickelplateproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "tiamatl.com": {
+    "addresses": [
+     "lnskrfplygzo@tiamatl.com",
+     "dxghnaeasevz@tiamatl.com",
+     "rdpiqlxsddrb@tiamatl.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "tiamatl.com",
+    "record_id": "24c88fe9-506e-44eb-8753-5853347b4019",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "valcapgroup.com": "flast",
+   "rookwoodproperties.com": "flast",
+   "tiamatl.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 6
+   },
+   "prospeo": {
+    "400 not_found": 6
+   },
+   "anymailfinder": {
+    "200 not_found": 6
+   },
+   "icypeas": {
+    "200 not_found": 6
+   },
+   "enrow": {
+    "200 not_found": 6
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

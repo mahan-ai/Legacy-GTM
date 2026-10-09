@@ -1,0 +1,300 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-incoreresidential-com",
+ "label": "loop-oct09-b13-find-incoreresidential-com",
+ "started": "2026-10-09T12:11:22Z",
+ "ended": "2026-10-09T12:12:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.89
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:incoreresidential.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:incoreresidential.com:L",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.46
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:incoreresidential.com",
+     "reason": "website:fetch_errors",
+     "detail": "11"
+    }
+   ],
+   "seconds": 63.34
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:incoreresidential.com:ACwAAANDysMBvTbWm2WwO8X6HmeQHrTLPK3wV68",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:incoreresidential.com:ACwAADooGnMB4arxdkqyNUCsPlbVaaMbem-BHv8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:incoreresidential.com:ACwAAB6Qm5cB7SfAgAkxrYRJL_6aZa4jm5zRNSc",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:incoreresidential.com:ACwAADnXrO8BHNvsdRxe81gyQ2bNQVunolTkPYI",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:incoreresidential.com:ACwAAAyKkrABytV6_081HmYsagvju0uUY8iaBqw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:incoreresidential.com:malissa-lich",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:incoreresidential.com:becky-conti",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:incoreresidential.com:mary-genzale",
+     "reason": "label:not_target",
+     "detail": "Human Resources Generalist"
+    },
+    {
+     "id": "web:incoreresidential.com:brian-schaeffer",
+     "reason": "label:not_target",
+     "detail": "I.T./Systems Administrator"
+    },
+    {
+     "id": "web:incoreresidential.com:andrea-saunders",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:incoreresidential.com:nova-birdwell",
+     "reason": "label:not_target",
+     "detail": "Assistant Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:incoreresidential.com:ACwAAANDysMBvTbWm2WwO8X6HmeQHrTLPK3wV68",
+     "reason": "label:company_mismatch",
+     "detail": "Motto Mortgage Infinity"
+    },
+    {
+     "id": "li:incoreresidential.com:ACwAADooGnMB4arxdkqyNUCsPlbVaaMbem-BHv8",
+     "reason": "label:company_mismatch",
+     "detail": "Incore Marketing Agency"
+    }
+   ],
+   "seconds": 15.727
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:incoreresidential.com:andy-bravo",
+     "reason": "merge:duplicate",
+     "detail": "li:incoreresidential.com:ACwAAAVt9-MB6jS9RfC-R7woLg0suhCyE9kzbgU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00073,
+  "total_usd": 0.0887,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0887,
+  "usd_per_person": 0.0127
+ },
+ "timings": {
+  "total_seconds": 93.426,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.89,
+   "linkedin": 11.46,
+   "website": 63.34,
+   "extract": 0.009,
+   "label": 15.727,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-incoreresidential-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-incoreresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0887,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000209,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "incoreresidential.com",
+    "record_id": "19c616a2-0bca-4a03-a100-a232b440a71e",
+    "identity": {
+     "attio_name": "Incore Residential",
+     "site_name": "Incore Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/incore-residential",
+     "linkedin": "https://www.linkedin.com/company/incore-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 7
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.incoreresidential.com/about-us/"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 1,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-kands-com",
+ "label": "loop-oct09-b17-find-kands-com",
+ "started": "2026-10-09T16:19:38Z",
+ "ended": "2026-10-09T16:20:24Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.589
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:kands.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:kands.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.627
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:kands.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 17.109
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:kands.com:ACwAABb_J1ABlOfwEX-RFp7a7h502OlpohyTtik",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:kands.com:ACwAAAZs4a4BydmlY99dwN1IFyNsNNjC9d7crP0",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 14.674
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:kands.com:ACwAAAVmLQ0BwCHgIPw0OHz1IgY7gyv5HE5Bxxo",
+     "reason": "merge:duplicate",
+     "detail": "li:kands.com:ACwAABwIKL8BKEUs1C-OxBjd54uRgcyqgFrV73E"
+    },
+    {
+     "id": "li:kands.com:ACwAAAoIalcBLZNioN0UFx3fJArmJRdtouFS1z4",
+     "reason": "merge:duplicate",
+     "detail": "li:kands.com:ACwAABwIKL8BKEUs1C-OxBjd54uRgcyqgFrV73E"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kands.com:ACwAAAVmLQ0BwCHgIPw0OHz1IgY7gyv5HE5Bxxo",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:kands.com:ACwAABwIKL8BKEUs1C-OxBjd54uRgcyqgFrV73E"
+    },
+    {
+     "id": "li:kands.com:ACwAAAoIalcBLZNioN0UFx3fJArmJRdtouFS1z4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:kands.com:ACwAABwIKL8BKEUs1C-OxBjd54uRgcyqgFrV73E"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000351,
+  "total_usd": 0.0644,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0644,
+  "usd_per_person": 0.0322
+ },
+ "timings": {
+  "total_seconds": 43.999,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.589,
+   "linkedin": 11.627,
+   "website": 17.109,
+   "extract": 0.0,
+   "label": 14.674,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-kands-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-kands-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0644,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.00019,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "kands.com",
+    "record_id": "36075fb4-08f6-499b-b228-76c27a0cd24d",
+    "identity": {
+     "attio_name": "K & S Company",
+     "site_name": "K&S Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/k-&-s-company-inc.",
+     "linkedin": "https://www.linkedin.com/company/k-&-s-company-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

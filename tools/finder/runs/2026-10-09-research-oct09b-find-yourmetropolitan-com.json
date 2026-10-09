@@ -1,0 +1,518 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-yourmetropolitan-com",
+ "label": "research-oct09b-find-yourmetropolitan-com",
+ "started": "2026-10-09T13:43:26Z",
+ "ended": "2026-10-09T13:45:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.901
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.432
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 83.066
+  },
+  {
+   "name": "extract",
+   "arrived": 33,
+   "passed": 32,
+   "stopped": [
+    {
+     "id": "xr:yourmetropolitan.com:0",
+     "reason": "extract:title_not_near_name",
+     "detail": "A. Scott Fagan / Chief Executive Officer"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:yourmetropolitan.com:8",
+     "reason": "extract:site_email",
+     "detail": "smiller@yourmetropolitan.com"
+    },
+    {
+     "id": "xr:yourmetropolitan.com:14",
+     "reason": "extract:site_email",
+     "detail": "chersch@yourmetropolitan.com"
+    },
+    {
+     "id": "xr:yourmetropolitan.com:15",
+     "reason": "extract:site_email",
+     "detail": "sbernik@yourmetropolitan.com"
+    },
+    {
+     "id": "xr:yourmetropolitan.com:18",
+     "reason": "extract:site_email",
+     "detail": "jbair@yourmetropolitan.com"
+    },
+    {
+     "id": "xr:yourmetropolitan.com:19",
+     "reason": "extract:site_email",
+     "detail": "sanderson@yourmetropolitan.com"
+    },
+    {
+     "id": "xr:yourmetropolitan.com:21",
+     "reason": "extract:site_email",
+     "detail": "lsachs@yourmetropolitan.com"
+    },
+    {
+     "id": "xr:yourmetropolitan.com:25",
+     "reason": "extract:site_email",
+     "detail": "cmarchesani@yourmetropolitan.com"
+    },
+    {
+     "id": "xr:yourmetropolitan.com:27",
+     "reason": "extract:site_email",
+     "detail": "craube@yourmetropolitan.com"
+    },
+    {
+     "id": "xr:yourmetropolitan.com:30",
+     "reason": "extract:site_email",
+     "detail": "tcaputo@yourmetropolitan.com"
+    },
+    {
+     "id": "xr:yourmetropolitan.com:32",
+     "reason": "extract:site_email",
+     "detail": "marena@yourmetropolitan.com"
+    }
+   ],
+   "seconds": 0.059
+  },
+  {
+   "name": "label",
+   "arrived": 47,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:yourmetropolitan.com:ACwAAAeUd7wBOq3f3T903eVcWdGWRKFRMyXXM2U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAACHH7j4BbAlHUwtZKZzUwquvjJlcpbFExjo",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAARkSroBTvgBRUY2xIklkR2kqGsdhuqnOX0",
+     "reason": "label:not_target",
+     "detail": "Director Of Property Management"
+    },
+    {
+     "id": "web:yourmetropolitan.com:judi-goldstein",
+     "reason": "label:not_current",
+     "detail": "President Emeritus"
+    },
+    {
+     "id": "web:yourmetropolitan.com:barry-taitelman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:laura-beyer",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:yourmetropolitan.com:howard-smith",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:yourmetropolitan.com:robin-grzadzielewski",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:yourmetropolitan.com:staci-miller",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:yourmetropolitan.com:peter-berman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:beth-chesney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:dylan-hetzer",
+     "reason": "label:not_target",
+     "detail": "Senior Accounting Manager"
+    },
+    {
+     "id": "web:yourmetropolitan.com:sharon-lamoureux",
+     "reason": "label:not_target",
+     "detail": "Accounting Team"
+    },
+    {
+     "id": "web:yourmetropolitan.com:bill-chimekas",
+     "reason": "label:not_target",
+     "detail": "Accounting Team"
+    },
+    {
+     "id": "web:yourmetropolitan.com:cheri-hersch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:stella-bernik",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:andrea-dangelo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:lauren-schatz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:jenna-bair",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:shanna-anderson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:linda-sachs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:billie-jeancollins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:caroline-marchesani",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:charlotte-raube",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:danielle-gillespie",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:tiffany-caputo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yourmetropolitan.com:melissa-arena",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:yourmetropolitan.com:ACwAABvfigQBTwpd3Zk8VVHCYOI4tElnYfHWIhg",
+     "reason": "label:company_mismatch",
+     "detail": "Metropolitan Management Communities"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAABvfigQBTwpd3Zk8VVHCYOI4tElnYfHWIhg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAABZC80cBe6JuswvwQ2VHvC6hUaiMOjNsFU0",
+     "reason": "label:company_mismatch",
+     "detail": "Metropolitan Management Corporation"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAABZC80cBe6JuswvwQ2VHvC6hUaiMOjNsFU0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAAbVhYMB7k8iid1TSyiJr1CWoJRmQiXyhjo",
+     "reason": "label:company_mismatch",
+     "detail": "Metropolitan Management Corporation"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAAbVhYMB7k8iid1TSyiJr1CWoJRmQiXyhjo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAAgA8g0B75-37sm3TtEvVcb-SzyTTty3ApE",
+     "reason": "label:company_mismatch",
+     "detail": "Metropolitan Management Corporation"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAAgA8g0B75-37sm3TtEvVcb-SzyTTty3ApE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAFIdbO4Bfisw48l5S0XWc4KHQz-DQkHsYtk",
+     "reason": "label:company_mismatch",
+     "detail": "Metropolitan Management Communities"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAFIdbO4Bfisw48l5S0XWc4KHQz-DQkHsYtk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAADrauN8BosTp4ic3vfJ9L31aLl6_8zD8BXU",
+     "reason": "label:company_mismatch",
+     "detail": "Metropolitan Management Communities"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAADrauN8BosTp4ic3vfJ9L31aLl6_8zD8BXU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAABT_U0EBW49Ta-c5AFbLWb0XDMgF1dkCnXY",
+     "reason": "label:company_mismatch",
+     "detail": "Metropolitan Management Corporation"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAABT_U0EBW49Ta-c5AFbLWb0XDMgF1dkCnXY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAAan-doBr_YTEfu7jTN7MVraaZTawL4BjwU",
+     "reason": "label:company_mismatch",
+     "detail": "Metropolitan Communities, LLC"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAAan-doBr_YTEfu7jTN7MVraaZTawL4BjwU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.156
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "web:yourmetropolitan.com:jeff-bianco",
+     "reason": "merge:duplicate",
+     "detail": "li:yourmetropolitan.com:ACwAABvfigQBTwpd3Zk8VVHCYOI4tElnYfHWIhg"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAAbVhYMB7k8iid1TSyiJr1CWoJRmQiXyhjo",
+     "reason": "merge:duplicate",
+     "detail": "li:yourmetropolitan.com:ACwAABZC80cBe6JuswvwQ2VHvC6hUaiMOjNsFU0"
+    },
+    {
+     "id": "web:yourmetropolitan.com:marissa-semidey",
+     "reason": "merge:duplicate",
+     "detail": "li:yourmetropolitan.com:ACwAADrauN8BosTp4ic3vfJ9L31aLl6_8zD8BXU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:yourmetropolitan.com:ACwAAAbVhYMB7k8iid1TSyiJr1CWoJRmQiXyhjo",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:yourmetropolitan.com:ACwAABZC80cBe6JuswvwQ2VHvC6hUaiMOjNsFU0"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAFIdbO4Bfisw48l5S0XWc4KHQz-DQkHsYtk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAFIdbO4Bfisw48l5S0XWc4KHQz-DQkHsYtk -> https://www.linkedin.com/in/abbas-raouf-03a461325"
+    },
+    {
+     "id": "li:yourmetropolitan.com:ACwAAAan-doBr_YTEfu7jTN7MVraaZTawL4BjwU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAan-doBr_YTEfu7jTN7MVraaZTawL4BjwU -> https://www.linkedin.com/in/gary-k-jones-a4a49431"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001211,
+  "total_usd": 0.1012,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.1012,
+  "usd_per_person": 0.006
+ },
+ "timings": {
+  "total_seconds": 121.615,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.901,
+   "linkedin": 12.432,
+   "website": 83.066,
+   "extract": 0.059,
+   "label": 24.156,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-yourmetropolitan-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-yourmetropolitan-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1012,
+   "by_kind": {
+    "persona_profile": 0.1,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000333,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "yourmetropolitan.com",
+    "record_id": "189063fa-4911-401a-a2c9-364dec1251fd",
+    "identity": {
+     "attio_name": "Metropolitan Management",
+     "site_name": "Metropolitan Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/metropolitan-management-corporation",
+     "linkedin": "https://www.linkedin.com/company/metropolitan-management-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.yourmetropolitan.com/about-us/",
+     "https://www.yourmetropolitan.com/contact-us/"
+    ],
+    "people_found": 17,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of operations": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of operations": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 9,
+   "website": 6,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

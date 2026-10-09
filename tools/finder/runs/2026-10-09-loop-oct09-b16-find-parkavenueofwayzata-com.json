@@ -1,0 +1,257 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-parkavenueofwayzata-com",
+ "label": "loop-oct09-b16-find-parkavenueofwayzata-com",
+ "started": "2026-10-09T12:04:54Z",
+ "ended": "2026-10-09T12:05:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.589
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:parkavenueofwayzata.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:parkavenueofwayzata.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.633
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.019
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:parkavenueofwayzata.com:3",
+     "reason": "extract:site_email",
+     "detail": "pwilson@parkavenueofwayzata.com"
+    }
+   ],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:parkavenueofwayzata.com:megan-swanson",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:parkavenueofwayzata.com:jovette-hankins",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:parkavenueofwayzata.com:lucy-reilly",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:parkavenueofwayzata.com:ACwAAAbGGqYBX4jQdSsAPnkHwueDcmep9etMZFw",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 3.73
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:parkavenueofwayzata.com:pam-wilson",
+     "reason": "merge:duplicate",
+     "detail": "li:parkavenueofwayzata.com:ACwAAAbGGqYBX4jQdSsAPnkHwueDcmep9etMZFw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000315,
+  "total_usd": 0.0603,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0603,
+  "usd_per_person": 0.0121
+ },
+ "timings": {
+  "total_seconds": 40.974,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.589,
+   "linkedin": 11.633,
+   "website": 25.019,
+   "extract": 0.003,
+   "label": 3.73,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-parkavenueofwayzata-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-parkavenueofwayzata-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-parkavenueofwayzata-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0603,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 5.7e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "parkavenueofwayzata.com",
+    "record_id": "2b92214f-8238-4e95-aab8-ddcb8b39ce6d",
+    "identity": {
+     "attio_name": "Park Avenue Of Wayzata",
+     "site_name": "Park Avenue of Wayzata",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/park-avenue-of-wayzata-inc",
+     "linkedin": "https://www.linkedin.com/company/park-avenue-of-wayzata-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://parkavenueofwayzata.com/contact-us/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

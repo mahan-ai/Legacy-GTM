@@ -1,0 +1,240 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-theleafgroup-com",
+ "label": "research-oct09-find-theleafgroup-com",
+ "started": "2026-10-09T12:49:01Z",
+ "ended": "2026-10-09T12:51:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.131
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:theleafgroup.com:E",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs failed after 5 attempts: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "id": "pull:theleafgroup.com:L",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs failed after 5 attempts: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "id": "pull:theleafgroup.com:O",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs failed after 5 attempts: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "id": "pull:theleafgroup.com:X",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs failed after 5 attempts: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    }
+   ],
+   "flags": [],
+   "seconds": 30.059
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:theleafgroup.com",
+     "reason": "website:exa_failed",
+     "detail": "0: [Errno 8] nodename nor servname provided, or not known"
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:theleafgroup.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    }
+   ],
+   "seconds": 14.155
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:theleafgroup.com",
+     "reason": "result:source_failed",
+     "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:O actor_failed; linkedin:X actor_failed; website:exa_failed"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0,
+  "total_usd": 0.04,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.04,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 74.345,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 30.131,
+   "linkedin": 30.059,
+   "website": 14.155,
+   "extract": 0.0,
+   "label": 0.0,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-theleafgroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-theleafgroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.04,
+   "by_kind": {
+    "persona_profile": 0.04
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "theleafgroup.com",
+    "record_id": "611d7788-b8d1-4c01-9ebd-8d94e93c9235",
+    "identity": {
+     "attio_name": "The Leaf Group",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-leaf-group",
+     "linkedin": "https://www.linkedin.com/company/the-leaf-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     }
+    },
+    "website": "website:exa_failed",
+    "pages": [],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [
+   {
+    "domain": "theleafgroup.com",
+    "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:O actor_failed; linkedin:X actor_failed; website:exa_failed",
+    "people_found": 0
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

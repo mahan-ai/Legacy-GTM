@@ -1,0 +1,319 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-towbes-com",
+ "label": "loop-oct09-b18-find-towbes-com",
+ "started": "2026-10-09T16:22:07Z",
+ "ended": "2026-10-09T16:23:26Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.146
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:towbes.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:towbes.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.609
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.01
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.044
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:towbes.com:ACwAAAJoP8sBgKIt3snYwrOfra5Qb91gVX1lTXU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:towbes.com:ACwAACTArSoBqEjdCQXD2T7HJ7zyq_JILS9RJyQ",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:towbes.com:ACwAAAC21icBSNiQmFwr5SYIcABGGISEdiBX9qw",
+     "reason": "label:not_target",
+     "detail": "Vice President Information Technology"
+    },
+    {
+     "id": "li:towbes.com:ACwAAAJYGoABqsGCdmLuz9wdo90Q2_Co1qsfV2M",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the CEO"
+    },
+    {
+     "id": "li:towbes.com:ACwAAAGkOwUB7XfMJ2S171CAplpPqGNC4zZ9Cmo",
+     "reason": "label:not_target",
+     "detail": "Director of Commercial Property Management"
+    },
+    {
+     "id": "li:towbes.com:ACwAABUDhGQBnxzquf31mEYIjMqNGR1gpb5HU1Q",
+     "reason": "label:not_target",
+     "detail": "Vice President, Human Resources Manager"
+    },
+    {
+     "id": "web:towbes.com:jay-bardessono",
+     "reason": "label:not_target",
+     "detail": "VP, Information Technology"
+    },
+    {
+     "id": "web:towbes.com:amy-dunn",
+     "reason": "label:not_target",
+     "detail": "VP, Human Resources"
+    },
+    {
+     "id": "web:towbes.com:peter-goodell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:towbes.com:danell-navarro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:towbes.com:bri-webster",
+     "reason": "label:not_target",
+     "detail": "Director, Marketing"
+    },
+    {
+     "id": "web:towbes.com:ernesto-cardenas",
+     "reason": "label:not_target",
+     "detail": "Director, Construction and Facility Management"
+    },
+    {
+     "id": "web:towbes.com:summer-buckley",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:towbes.com:tristan-rymer",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:towbes.com:madison-good",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:towbes.com:mary-figueroa",
+     "reason": "label:not_target",
+     "detail": "Construction Accounting Manager"
+    },
+    {
+     "id": "web:towbes.com:kim-shlens",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:towbes.com:robert-skinner",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.944
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:towbes.com:robert-skinner",
+     "reason": "merge:duplicate",
+     "detail": "li:towbes.com:ACwAAAsjX30BTX8uQhocHoDYEFcMYL3L1ZuJ6FI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000816,
+  "total_usd": 0.0888,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0888,
+  "usd_per_person": 0.0148
+ },
+ "timings": {
+  "total_seconds": 74.753,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.146,
+   "linkedin": 11.609,
+   "website": 41.01,
+   "extract": 0.044,
+   "label": 19.944,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-towbes-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-towbes-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0888,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000275,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "towbes.com",
+    "record_id": "4d0d131f-88f6-433e-a275-8e3285cb254b",
+    "identity": {
+     "attio_name": "The Towbes Group",
+     "site_name": "The Towbes Group",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/towbesgroup",
+     "linkedin": "https://www.linkedin.com/company/towbesgroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.towbes.com/our-team/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1,
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

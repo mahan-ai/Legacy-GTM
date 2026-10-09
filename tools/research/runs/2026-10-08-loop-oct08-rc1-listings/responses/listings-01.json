@@ -1,0 +1,92 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "46c46852-78ca-425c-8205-753f79acfcc4",
+      "domain": "dominorealty.com",
+      "name": "Domino Realty",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "dominorealty.com (fetched via Exa) is a corporate marketing site (Investments, Management, and Development; Residential/Commercial/Storage) with no listings, availability, or 'apply now' page anywhere in its nav; a web search for 'Domino Realty apartments for rent Beverly Hills' returns only directory profiles (BBB, LinkedIn, Exa Places) and unrelated third-party Beverly Hills listings (Villa Rebecca, Gardenhouse, 9955 Durant) that do not name Domino Realty as manager or agent.",
+      "unknowns": "Domino Realty privately holds residential buildings (per LinkedIn: 'one of California's leading real estate firms... buy, build and manage') but none of its own addresses are published anywhere we could find, so no live listing could be attributed to the firm."
+    },
+    {
+      "account_id": "1ed7ef2b-6262-4d5a-8e89-385c63dda3df",
+      "domain": "northwoodoffice.com",
+      "name": "Northwood Office",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "northwoodoffice.com (fetched via Exa) states the firm 'specializes in office leasing, development and property management' across 9.6M SF of Class A office space in Atlanta, Boston, Charlotte, Miami, Nashville, Los Angeles and Seattle. This is a commercial office landlord, not a residential rental operator, so per the rules no commercial/office space can be picked regardless of listings found.",
+      "unknowns": "Did not check for individual office-suite listings since they would be out of scope (commercial) by rule."
+    },
+    {
+      "account_id": "0945a071-371b-41d5-8a09-cf708493dc3b",
+      "domain": "reeapartments.com",
+      "name": "Real Estate Equities",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.rentcafe.com/housing/az/casa-grande/agave-house/default.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "the Sage 2-bed at Agave House",
+        "address_full": "1936 N Trekell Road, Casa Grande, AZ 85122",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/housing/az/casa-grande/agave-house/default.aspx",
+        "still_live_on_feed": true,
+        "attribution": "RentCafe's Agave House listing page states 'Property managed by: Real Estate Equities, Inc.' and reeapartments.com (Exa fetch) lists Agave House, 1936 N Trekell Road Casa Grande, AZ 85122 as one of its Featured Properties, matching address exactly."
+      },
+      "evidence": "reeapartments.com is a multi-state apartment-community portfolio (RentCafe-powered) spanning affordable and market-rate housing in AZ, MN, NH, VT, RI, NJ, DE, MD. Agave House (one of its featured properties) shows live units on RentCafe with explicit per-unit 'Availability: Now' and Apply Now buttons for Sage (2bd, units #202/#366) and Juniper (4bd, units #368/#224), updated 'today' per the page; it is an income-restricted (LIHTC) community with real open units to apply for today, not a pure waitlist, so it qualifies as a live listing of the firm's own, but apartment communities carry no per-unit days-on-market figure.",
+      "unknowns": "Could not fetch reeapartments.com's own property subpage (agave-house) directly (CRAWL_NOT_FOUND) or the-landing-at-amber-fields page (CRAWL_HTTP_502); relied on RentCafe's management attribution and the firm's own homepage featured-properties list instead. Did not check REE's other states' properties (NH/VT/RI/NJ/DE/MD) for an older or non-restricted listing given the 25-call budget; Agave House was the first confirmed live, attributable listing found."
+    },
+    {
+      "account_id": "9fac1f9e-613a-4486-8189-1dbefcb5dfcd",
+      "domain": "vivolivingcharlottenc.com",
+      "name": "Vivo Living Charlotte",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.vivolivingcharlottenc.com/floorplans/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Vivo Living Charlotte",
+        "address_full": "8503 N Tryon Street, Charlotte, NC 28262",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/vivo-living-charlottenc/5w3kw1p/",
+        "still_live_on_feed": true,
+        "attribution": "vivolivingcharlottenc.com (the firm's own site, fetched via Exa) is a single-community site for Vivo Living Charlotte at 8503 N Tryon Street, Charlotte, NC 28262; Apartments.com, Sunny.com, ForRent.com and HotPads all list the same community at the same address with the same floor-plan names (The Fitz, The Douglas) and matching rent range ($1,059-$1,349), confirming it is the same property."
+      },
+      "evidence": "Vivo Living Charlotte is a single apartment community (studio and 1-bedroom only, built 2022, 91 units). Third-party syndication (Apartments.com, Sunny.com, HotPads) shows live available units today: The Fitz Executive Unit #923 'Available Now', The Fitz-Furnished Unit #513, The Douglas Unit #510, and HotPads shows Unit #1221 available 8/3/2026. No per-unit days-on-market figure exists for this apartment-community model, so days stays null.",
+      "unknowns": "Could not pull a specific per-unit availability table directly from vivolivingcharlottenc.com's own /floorplans page (it rendered without the dynamic unit grid in our fetch); relied on third-party syndicated copies of the same feed for the unit-level detail."
+    },
+    {
+      "account_id": "2df67a9c-cc2a-4caa-9062-daa8b1d001e9",
+      "domain": "asdenproperties.com",
+      "name": "Asden Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://asdenproperties.com/houston-rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1x1 at Woodlake Meadows",
+        "address_full": "8155 Richmond Ave, Houston, TX 77063",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.har.com/woodlake-meadows/apartment_2719A",
+        "still_live_on_feed": true,
+        "attribution": "asdenproperties.com/houston-rentals/ names 'Woodlake Meadows Apartment Homes' as one of its Houston communities ('a gated community of loft-style apartments... Asden Properties'); HAR.com's Woodlake Meadows listing page states 'Managed by Asden Properties' and gives the same address and unit mix."
+      },
+      "evidence": "Asden Properties is a nationwide apartment-community portfolio (21 communities, 2,603 units across Memphis, Houston, Columbus, Miami, New Jersey per apartments.com/pmc listing). Its Houston Rentals page names Woodlake Meadows, and HAR.com confirms Asden as manager with live floor plans/pricing: 7 of 8 1-bedroom options and 1 of 1 2-bedroom option shown as available with pricing ($735-$1,079). No per-unit days-on-market exists for this community model.",
+      "unknowns": "Did not check whether any of Asden's other 20 communities (Greenbrook, Sapphire Resort, Westlake at Summer Cove, The Reserve at Capital Pointe, Mason Run, etc.) have an older attributable listing; Woodlake Meadows was the first confirmed live, attributed listing found within budget. Did not independently verify unit-level availability directly on asdenproperties.com itself (it links out to each community's own site rather than hosting a unit grid)."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "24d8e625-f851-4493-913e-6e8e3791e893",
+      "domain": "ludwigco.com",
+      "name": "Ludwig and Company",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "ludwigco.com is a 70-community affordable/tax-credit/senior apartment manager across IL, OH, PA, and IN (www.ludwigco.com, our-properties pages). The site lists each community with address and phone but has no apply/vacancy/availability page or feed; searches for an availability or apply page returned none.",
+      "unknowns": "Could not confirm whether any individual community has public vacancy info (e.g., via a community's own separate website); checked only ludwigco.com itself, which has no leasing feed."
+    },
+    {
+      "account_id": "24dee703-a821-43b6-92df-bc3b7dabdd57",
+      "domain": "apmportland.com",
+      "name": "American Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://rent.apmportland.com/availability",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Multnomah Ridge",
+        "address_full": "7915 SW 30th Ave #3, Portland, OR 97219",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://rent.apmportland.com/listings/detail/a9632278-0bb5-478b-a654-e6018191d64c",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "Listing detail page is on rent.apmportland.com, branded American Property Management in the footer, with APM's own phone/contact info."
+      },
+      "evidence": "American Property Management (apmportland.com, 'APM') manages ~200 Portland-area apartment buildings owned by Weston Investment Co. Individual unit listing detail pages exist for named buildings (Multnomah Ridge, Jo-Lyn Lanai, Sixpence, Dorchester), each with its own address and APM contact phone number.",
+      "unknowns": "The listings carry a cached-looking 'Accepting applications 72hrs from this date and time: 2026-06-23' stamp that is months old; the live availability search page (rent.apmportland.com/availability) is a JS-rendered app that returned no content via static fetch, so current open/closed status of these specific units as of 2026-10-09 could not be independently confirmed. No per-unit days-on-market figure exists for this apartment-community model."
+    },
+    {
+      "account_id": "260e9c9a-43f4-45d4-a363-967618e7b74b",
+      "domain": "mcbrealestate.com",
+      "name": "MCB Real Estate",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "MCB Real Estate is a national commercial real estate investment/development firm (industrial, office, retail, multifamily) that leases through a general 'Leasing Inquiries' email, not per-unit public listings. The one residential example found, Guilford Row townhomes, is leased by a separate manager (Thornhill Properties), not MCB itself, so it does not attribute to MCB.",
+      "unknowns": "Could not rule out that individual MCB-owned apartment communities (e.g., The Fitzgerald, Hampton Point) have unit-level listings elsewhere (e.g., Apartments.com), as none appeared in search; not checked building-by-building given the firm's commercial/developer focus."
+    },
+    {
+      "account_id": "26d86e80-ddf1-48f0-99fe-11f97ef591c2",
+      "domain": "nhe-inc.com",
+      "name": "NHE, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://www.apartments.com/pmc/nhe/dk8jfth/",
+      "category": "no_days",
+      "listing": {
+        "name": "The View at Crow Creek",
+        "address_full": "74 Callaway Dr NW, Calabash, NC 28467",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/nhe/dk8jfth/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Apartments.com's NHE Property Management Company page lists this community directly under NHE's portfolio (11 Communities, 2,291 Units) with current pricing."
+      },
+      "evidence": "NHE, Inc. (nhe-inc.com) manages affordable and conventional apartment communities across the Carolinas and Georgia. Its own site (nhe-inc.com/apartments/conventional-apartments/) directories communities by name/contact, and its Apartments.com property-management-company page lists live communities with current prices (e.g., The View at Crow Creek $1,395-$1,799).",
+      "unknowns": "No per-unit days-on-market figure exists for this apartment-community model; nhe-inc.com itself does not run its own availability/apply feed, only a community directory, so the Apartments.com PMC page was used as the live feed."
+    },
+    {
+      "account_id": "27022c8a-a97e-4384-ab5b-c61a939329be",
+      "domain": "bluestonemgt.com",
+      "name": "Bluestone Real Estate Services",
+      "listing_model": "mixed",
+      "live_listings": 8,
+      "feed_url": "https://www.bluestonemgt.com/availability",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Gem Lane Village",
+        "address_full": "12520 SW Gem Lane #1404, Beaverton, OR 97005",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.showmojo.com/l/1405086082/12520-sw-gem-lane-1404-beaverton-or-97005",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ShowMojo listing page title is 'Bluestone Property Management'; the Zumper and Listanza mirrors of the same community both point back to bluestonemgt.com for application/screening."
+      },
+      "evidence": "Bluestone Real Estate Services (bluestonemgt.com) manages single-family homes and apartment communities across Oregon/SW Washington, posting individual units via ShowMojo. A live Gem Lane Village unit (#1404, $1,650/mo, Apply Now) was directly confirmed on ShowMojo today. Zillow had no 'Listed for rent' price-history row for the 2 Bluestone addresses checked (4611 SW Luradel St and 12520 SW Gem Lane), so no explicit days figure could be sourced.",
+      "unknowns": "One third-party aggregator (Apartments.com) attributed the same Gem Lane Village unit to a differently-named company, 'Bluestone & Hockley Real Estate Services' (bluestonehockley.com) -- this looks like a stale/mismatched listing on that aggregator, since the ShowMojo, Zumper, and Listanza copies all point to bluestonemgt.com; flagging in case this is actually a distinct, unrelated firm. No sourced days-on-market figure found for any Bluestone address checked."
+    }
+  ]
+}

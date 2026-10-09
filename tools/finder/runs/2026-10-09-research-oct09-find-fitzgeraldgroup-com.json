@@ -1,0 +1,256 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-fitzgeraldgroup-com",
+ "label": "research-oct09-find-fitzgeraldgroup-com",
+ "started": "2026-10-09T12:27:03Z",
+ "ended": "2026-10-09T12:27:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.595
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:fitzgeraldgroup.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:fitzgeraldgroup.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.496
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.58
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:fitzgeraldgroup.com:ACwAAAE4L80BB6OvMLj_SGTKMvMAC7hDeu75tYk",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:fitzgeraldgroup.com:ACwAAAUQHksBQhOwex75mVfs6JRHSn1crEGWSss",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fitzgeraldgroup.com:ACwAAACJhQAB0OUrrB61puGQu7KVm-KrOna9zoY",
+     "reason": "label:company_mismatch",
+     "detail": "The Fitzgerald Corporation"
+    },
+    {
+     "id": "li:fitzgeraldgroup.com:ACwAAACJhQAB0OUrrB61puGQu7KVm-KrOna9zoY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fitzgeraldgroup.com:ACwAAAE4L80BB6OvMLj_SGTKMvMAC7hDeu75tYk",
+     "reason": "label:company_mismatch",
+     "detail": "The Fitzgerald Group Wellness Concierge"
+    }
+   ],
+   "seconds": 9.846
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:fitzgeraldgroup.com:bradford-fitzgerald",
+     "reason": "merge:duplicate",
+     "detail": "li:fitzgeraldgroup.com:ACwAAAFTXp4BT-TnL8h7JKlXLfZY4apZaBdNkKU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fitzgeraldgroup.com:ACwAAAFTXp4BT-TnL8h7JKlXLfZY4apZaBdNkKU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAFTXp4BT-TnL8h7JKlXLfZY4apZaBdNkKU -> https://www.linkedin.com/in/bradford-fitzgerald-aa65467"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000451,
+  "total_usd": 0.0705,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0705,
+  "usd_per_person": 0.0235
+ },
+ "timings": {
+  "total_seconds": 50.525,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.595,
+   "linkedin": 11.496,
+   "website": 26.58,
+   "extract": 0.007,
+   "label": 9.846,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-fitzgeraldgroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-fitzgeraldgroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0705,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000147,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fitzgeraldgroup.com",
+    "record_id": "53214e93-704c-46a8-af2f-12b5689d9dc0",
+    "identity": {
+     "attio_name": "The Fitzgerald Group",
+     "site_name": "The Fitzgerald Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-fitzgerald-group",
+     "linkedin": "https://www.linkedin.com/company/the-fitzgerald-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/122663",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://fitzgeraldgroup.com/about-us/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

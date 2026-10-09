@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "20899ba5-43a5-4a6e-b478-bda560c26b48",
+      "domain": "mcgrathpg.com",
+      "name": "McGrath Property Group",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://mcgrathpg.com/apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "the B1 floor plan at Factory District",
+        "address_full": "1222 E Washington Ave, Madison, WI 53703",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/factory-district-madison-wi/n44y42m/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Apartments.com's Factory District page states it is 'a mixed-use development by McGrath Property Group'; the community also appears on mcgrathpg.com's own /apartments feed under the Tenney-Lapham neighborhood."
+      },
+      "evidence": "mcgrathpg.com is an apartment-community operator (its own /apartments page lists ~10 buildings by neighborhood); Factory District at 1222 E Washington Ave shows multiple available floor plans (e.g. B1, 5 available units) on apartments.com with no per-unit days-on-market figure.",
+      "unknowns": "No per-unit listed date or days-on-market figure exists for apartment-community floor plans; could not verify an exact days number for any unit."
+    },
+    {
+      "account_id": "20b8a9bb-7887-4570-8846-892fdd22cde1",
+      "domain": "speedwayproperties.com",
+      "name": "Speedway Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.speedwayproperties.com/residential/",
+      "category": "no_days",
+      "listing": {
+        "name": "Canopy Row Apartments",
+        "address_full": "140 South Canopy Street, Lincoln, NE 68508",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.speedwayproperties.com/residential/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Canopy Row is listed as one of Speedway Properties' 7 Downtown Lincoln communities on speedwayproperties.com/residential/, and the community's own RENTCafe site (canopyrow.rentcafewebsite.com) confirms it is actively leasing."
+      },
+      "evidence": "speedwayproperties.com/residential/ lists 7 Lincoln, NE apartment communities (Telegraph West/East, Canopy Park/Row, Cadillac Lofts, Arena Lofts, Telegraph Flats); Canopy Row's own site is a live, operating leasing page with no per-unit days-on-market data.",
+      "unknowns": "No per-unit listed date or days-on-market figure exists for this apartment-community operator; exact current vacancy/unit count not verifiable from the public site."
+    },
+    {
+      "account_id": "22e392bb-b1d5-4cde-a707-f4bfb8d6f70f",
+      "domain": "sovproperties.com",
+      "name": "Sovereign Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 12,
+      "feed_url": "https://www.sovproperties.com/pages/find-your-apartment.asp",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Baytree Apartment Homes",
+        "address_full": "Baytree Apartment Homes, Dover, DE",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://sovproperties.residentport.com/baytreeapartments/check_availability/2",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Baytree Apartment Homes is listed on sovproperties.com's 'Find Your Apartment' page, and its availability page lives on sovproperties.residentport.com/baytreeapartments/, the firm's own resident portal subdomain."
+      },
+      "evidence": "sovproperties.com/pages/find-your-apartment.asp lists 12 communities (Arbor Pointe, The Grande, Baytree, Arundel, etc.); Baytree's residentport.com availability page shows a live 2BR/2BA unit (F103) but the date field is garbled/stale (shows a 2024 vacate date and 2026-03-31 expected date) so no clean days figure could be extracted.",
+      "unknowns": "Baytree's availability page date fields appear corrupted/stale (vacate-2024-03-20, expect-2026-03-31) so no reliable days-on-market number could be verified for any Sovereign unit; this operator has no clean per-unit days data."
+    },
+    {
+      "account_id": "24c88fe9-506e-44eb-8753-5853347b4019",
+      "domain": "tiamatl.com",
+      "name": "TI Asset Management",
+      "listing_model": "mixed",
+      "live_listings": 10,
+      "feed_url": "https://www.easyatlantarentals.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2BR/2BA at Summerdale Apartments",
+        "address_full": "2745 Old Hapeville Road SW, Atlanta, GA 30354",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.easyatlantarentals.com/listings/detail/3bea0e4d-c16e-493a-ae45-da70c405e4f5",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The listing is published on TI Asset Management's own leasing site, easyatlantarentals.com (tiamatl.com's rental brand, contact info@tiamatl.com), naming Summerdale Apartments directly."
+      },
+      "evidence": "easyatlantarentals.com/listings is TIAM's own feed of individual unit listings inside its apartment communities (Summerdale, Centra Villa, Towne Square, Oakland City West-End); the Summerdale 2BR/2BA listing carries a move-in special but no explicit listed date. Zillow had no matching for-rent page for this address (resolved to an unrelated city), so no days-on-market could be verified.",
+      "unknowns": "No explicit listed date or days-on-market figure found for any TIAM unit; Zillow does not carry a matching rental listing for this address."
+    },
+    {
+      "account_id": "24edc493-535b-4220-b208-945c9dd3f388",
+      "domain": "krgre.com",
+      "name": "Kohr Royer Griffith, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 12,
+      "feed_url": "https://krgre.com/rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "343 Mithoff St",
+        "address_full": "343 Mithoff St, Columbus, OH 43206",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://krgre.com/rentals/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "343 Mithoff St appears directly on krgre.com/rentals under 'Residential Availability', Kohr Royer Griffith's own live listing feed."
+      },
+      "evidence": "krgre.com/rentals/ (Residential Availability) lists ~12 current non-campus addresses including 343 Mithoff St, 2051 W Case Rd, and 6106 Sugar Maple Dr, with no listed/available date shown. Zillow has no active for-rent page for 2051 W Case Rd or 343 E Mithoff St (both resolve only to Zestimate/home-value pages, not active rental listings), so no days-on-market figure could be verified for this firm's listings.",
+      "unknowns": "No explicit listed date or days-on-market number verifiable for any KRGRE residential address; KRG's separate campus-rentals feed shows 'Available August 15, 2025' dates that are over a year stale and were not used."
+    }
+  ]
+}

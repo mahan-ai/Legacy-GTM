@@ -1,0 +1,238 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-meritpropertiesaustin-com",
+ "label": "research-oct09-find-meritpropertiesaustin-com",
+ "started": "2026-10-09T12:34:48Z",
+ "ended": "2026-10-09T12:35:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.963
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:meritpropertiesaustin.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:meritpropertiesaustin.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:meritpropertiesaustin.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:meritpropertiesaustin.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:meritpropertiesaustin.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 13.809
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.54
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "xr:meritpropertiesaustin.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Lisa / owner, broker and real estate investor"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "web:meritpropertiesaustin.com:melanie-hillin",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000434,
+  "total_usd": 0.0474,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0474,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 53.319,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.963,
+   "linkedin": 13.809,
+   "website": 38.54,
+   "extract": 0.003,
+   "label": 0.004,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-meritpropertiesaustin-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-meritpropertiesaustin-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0474,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "meritpropertiesaustin.com",
+    "record_id": "bad6c45d-021b-49c2-a1cc-08ace5f68a45",
+    "identity": {
+     "attio_name": "Merit Properties Austin",
+     "site_name": "Merit Properties, Austin TX",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/merit-properties-group-l-l-c",
+     "linkedin": "https://www.linkedin.com/company/merit-properties-group-l-l-c",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.meritpropertiesaustin.com/our-team"
+    ],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

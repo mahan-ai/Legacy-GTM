@@ -1,0 +1,666 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-chinburg-com",
+ "label": "loop-oct08-b12-find-chinburg-com",
+ "started": "2026-10-08T21:43:42Z",
+ "ended": "2026-10-08T21:44:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.123
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.142
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:chinburg.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 49.765
+  },
+  {
+   "name": "extract",
+   "arrived": 79,
+   "passed": 79,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.205
+  },
+  {
+   "name": "label",
+   "arrived": 87,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:chinburg.com:ACwAAAFfK7YBteJgE1roZZ4jnh_i3CknGKdr6Cw",
+     "reason": "label:not_target",
+     "detail": "Leasing Accountant "
+    },
+    {
+     "id": "li:chinburg.com:ACwAAAL8DeUBT4ff0DPwpN-NWzFZkdy7VZHHDks",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:chinburg.com:ACwAAAFehMMBySEXP0pjQyUGTUMqM0fDjGT6x0A",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:chinburg.com:ACwAAAB7xMwBIB8cgq2k1hhgAaGCMM1T1cZHJh4",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Human Resources, People & Culture"
+    },
+    {
+     "id": "web:chinburg.com:matt-assia",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President Development and Asset Management"
+    },
+    {
+     "id": "web:chinburg.com:jen-chinburg",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Corporate Development & Brand"
+    },
+    {
+     "id": "web:chinburg.com:jon-chinburg",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Single-Family Construction"
+    },
+    {
+     "id": "web:chinburg.com:stacy-perro",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Human Resources, People & Culture"
+    },
+    {
+     "id": "web:chinburg.com:brinton-shone",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:jared-trayer",
+     "reason": "label:not_target",
+     "detail": "Residential Property Management Director"
+    },
+    {
+     "id": "web:chinburg.com:todd-allen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:katie-barry",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:chinburg.com:beka-barski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:susan-bellis",
+     "reason": "label:not_target",
+     "detail": "Construction Purchasing Coordinator, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:alexandra-binns",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:meghan-boland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:kyle-bowser",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:karen-cantrell",
+     "reason": "label:not_target",
+     "detail": "Accounts Payable Bookkeeper, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:kate-carkin",
+     "reason": "label:not_target",
+     "detail": "Property Lease Bookkeeper"
+    },
+    {
+     "id": "web:chinburg.com:carla-carpentiere",
+     "reason": "label:not_target",
+     "detail": "Accounts Payable Bookkeeper, Residential Construction"
+    },
+    {
+     "id": "web:chinburg.com:karen-carr",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:mike-cavanaugh",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:andrew-cheney",
+     "reason": "label:not_target",
+     "detail": "Commercial Construction Project Manager"
+    },
+    {
+     "id": "web:chinburg.com:mark-chiasson",
+     "reason": "label:not_target",
+     "detail": "Project Manager, Residential Construction"
+    },
+    {
+     "id": "web:chinburg.com:lars-chinburg",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager, Development & Asset Management"
+    },
+    {
+     "id": "web:chinburg.com:peter-chinburg",
+     "reason": "label:not_target",
+     "detail": "Project Manager II, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:dan-clapp",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:emma-crowley",
+     "reason": "label:not_target",
+     "detail": "Marketing Coordinator"
+    },
+    {
+     "id": "web:chinburg.com:paul-demars",
+     "reason": "label:not_target",
+     "detail": "Project Manager, Residential Construction"
+    },
+    {
+     "id": "web:chinburg.com:catherine-dewees",
+     "reason": "label:not_target",
+     "detail": "Insurance & Compliance Administrator"
+    },
+    {
+     "id": "web:chinburg.com:carey-foss",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:amy-fukuizumi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:brad-getman",
+     "reason": "label:not_target",
+     "detail": "IT Systems Administrator"
+    },
+    {
+     "id": "web:chinburg.com:adam-gilsdorf",
+     "reason": "label:not_target",
+     "detail": "Senior Project Manager, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:paul-goodwin",
+     "reason": "label:not_target",
+     "detail": "Director of Commercial Development"
+    },
+    {
+     "id": "web:chinburg.com:jeanne-griffin",
+     "reason": "label:not_target",
+     "detail": "Property Management Bookkeeper"
+    },
+    {
+     "id": "web:chinburg.com:corey-hartson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:kathy-hatch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:ashley-herrick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:marina-hodgdon",
+     "reason": "label:not_target",
+     "detail": "Construction and Development Accountant"
+    },
+    {
+     "id": "web:chinburg.com:kate-holland",
+     "reason": "label:not_target",
+     "detail": "People Coordinator"
+    },
+    {
+     "id": "web:chinburg.com:jill-jarvis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:caylyn-lamson",
+     "reason": "label:not_target",
+     "detail": "Project Manager, Residential Construction"
+    },
+    {
+     "id": "web:chinburg.com:kelley-larue",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:deborah-limoges",
+     "reason": "label:not_target",
+     "detail": "Property Lease Bookkeeper"
+    },
+    {
+     "id": "web:chinburg.com:emilie-macdonald",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:chinburg.com:jan-marston",
+     "reason": "label:not_target",
+     "detail": "Accounting Director"
+    },
+    {
+     "id": "web:chinburg.com:greg-may",
+     "reason": "label:not_target",
+     "detail": "Senior Project Manager, Residential Construction"
+    },
+    {
+     "id": "web:chinburg.com:kim-mccue",
+     "reason": "label:not_target",
+     "detail": "Selections Coordinator"
+    },
+    {
+     "id": "web:chinburg.com:andrea-mccurry",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:mat-ouellette",
+     "reason": "label:not_target",
+     "detail": "Project Manager, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:jessica-peirce",
+     "reason": "label:not_target",
+     "detail": "Project Manager, Residential Construction"
+    },
+    {
+     "id": "web:chinburg.com:sara-poitras",
+     "reason": "label:not_target",
+     "detail": "Property Management Bookkeeper"
+    },
+    {
+     "id": "web:chinburg.com:maria-pyburn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:shawna-sammis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:maisie-sanderson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:dave-schommer",
+     "reason": "label:not_target",
+     "detail": "Warranty Manager, Residential Construction"
+    },
+    {
+     "id": "web:chinburg.com:tim-upton",
+     "reason": "label:not_target",
+     "detail": "Project Manager, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:jon-willeman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:mark-williams",
+     "reason": "label:not_target",
+     "detail": "Project Executive, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:owen-winkler",
+     "reason": "label:not_target",
+     "detail": "Project Manager, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:aaron-wolfsonslepian",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:jennifer-wrobleski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:junior-anduray",
+     "reason": "label:not_target",
+     "detail": "Assistant Site Supervisor, Residential Construction"
+    },
+    {
+     "id": "web:chinburg.com:mauricio-anduray",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:kenneth-beers",
+     "reason": "label:not_target",
+     "detail": "Site Supervisor, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:matt-boisvert",
+     "reason": "label:not_target",
+     "detail": "Site Supervisor, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:shaun-casey",
+     "reason": "label:not_target",
+     "detail": "General Laborer, Residential Construction"
+    },
+    {
+     "id": "web:chinburg.com:pernell-collins",
+     "reason": "label:not_target",
+     "detail": "Site Supervisor, Residential Construction"
+    },
+    {
+     "id": "web:chinburg.com:miguel-dejesus",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:shane-dube",
+     "reason": "label:not_target",
+     "detail": "Fire Alarm Technician"
+    },
+    {
+     "id": "web:chinburg.com:robert-felt",
+     "reason": "label:not_target",
+     "detail": "Carpenter II, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:jesse-felt",
+     "reason": "label:not_target",
+     "detail": "Finish Carpenter, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:adam-ferland",
+     "reason": "label:not_target",
+     "detail": "General Laborer, Commercial Construction"
+    },
+    {
+     "id": "web:chinburg.com:dylan-giovannucci",
+     "reason": "label:not_target",
+     "detail": "Assistant Site Supervisor"
+    },
+    {
+     "id": "web:chinburg.com:shea-hatch",
+     "reason": "label:not_target",
+     "detail": "General Laborer, Residential Construction"
+    },
+    {
+     "id": "web:chinburg.com:daniel-huckins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chinburg.com:mike-king",
+     "reason": "label:not_target",
+     "detail": "Site Supervisor, Commercial Construction"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:chinburg.com:ACwAAA60Fe4BI6XUaihi7ghMiq96qY_0hbxWtB8",
+     "reason": "label:company_mismatch",
+     "detail": "Chinburg Insurance"
+    },
+    {
+     "id": "li:chinburg.com:ACwAAA60Fe4BI6XUaihi7ghMiq96qY_0hbxWtB8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:chinburg.com:ACwAAAAAnBkBZY7SCEQPUyqVyXY4aJpMpfeeEvs",
+     "reason": "label:company_mismatch",
+     "detail": "Chinburg Builders, Inc."
+    },
+    {
+     "id": "li:chinburg.com:ACwAAAAAnBkBZY7SCEQPUyqVyXY4aJpMpfeeEvs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:chinburg.com:ACwAABCSaE0BFu0clYEC3tPxjvJUbSM8CRZDFpk",
+     "reason": "label:company_mismatch",
+     "detail": "Chinburg Builders"
+    },
+    {
+     "id": "li:chinburg.com:ACwAABCSaE0BFu0clYEC3tPxjvJUbSM8CRZDFpk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:chinburg.com:rob-nunez",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.164
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:chinburg.com:bob-greene",
+     "reason": "merge:duplicate",
+     "detail": "li:chinburg.com:ACwAAAAAnBkBZY7SCEQPUyqVyXY4aJpMpfeeEvs"
+    },
+    {
+     "id": "web:chinburg.com:jake-gould",
+     "reason": "merge:duplicate",
+     "detail": "li:chinburg.com:ACwAACYQ47IBhBc52v1EZ-T9HiJPCDC8kkBqllI"
+    },
+    {
+     "id": "web:chinburg.com:dave-daigneault",
+     "reason": "merge:duplicate",
+     "detail": "li:chinburg.com:ACwAABCSaE0BFu0clYEC3tPxjvJUbSM8CRZDFpk"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:chinburg.com:ACwAACYQ47IBhBc52v1EZ-T9HiJPCDC8kkBqllI",
+     "reason": "merge:name_variant",
+     "detail": "Jake Gould (web:chinburg.com:jake-gould)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001452,
+  "total_usd": 0.0735,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0735,
+  "usd_per_person": 0.0122
+ },
+ "timings": {
+  "total_seconds": 73.399,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.123,
+   "linkedin": 8.142,
+   "website": 49.765,
+   "extract": 0.205,
+   "label": 15.164,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-chinburg-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-chinburg-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0735,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "llm_extract": 0.0011,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 28,
+    "distinct_rows": 28,
+    "batches": 1,
+    "answered": 28,
+    "retried": 0,
+    "usd": 0.000351,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "chinburg.com",
+    "record_id": "121e3a11-7694-4536-925d-fc2ea15e9ba8",
+    "identity": {
+     "attio_name": "Chinburg",
+     "site_name": "Chinburg Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/chinburg-properties",
+     "linkedin": "https://www.linkedin.com/company/chinburg-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/3510932",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://chinburg.com/team/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin": 1,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

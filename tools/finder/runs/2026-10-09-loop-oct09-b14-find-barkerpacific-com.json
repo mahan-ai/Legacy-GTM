@@ -1,0 +1,407 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b14-find-barkerpacific-com",
+ "label": "loop-oct09-b14-find-barkerpacific-com",
+ "started": "2026-10-09T12:05:54Z",
+ "ended": "2026-10-09T12:07:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.196
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:barkerpacific.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:barkerpacific.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:barkerpacific.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.46
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.813
+  },
+  {
+   "name": "extract",
+   "arrived": 32,
+   "passed": 32,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 40,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:barkerpacific.com:ACwAABpbzRYBNHb16SXj0wtKYdRhz8g2mIJ6gto",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:barkerpacific.com:ACwAAB39YPEBH77FAE7vdQbCEPfye3bi3Wpnbb4",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:barkerpacific.com:ACwAAAcxB5MB-93-28WqbIu6VF3dSkLOsgiEfsA",
+     "reason": "label:not_target",
+     "detail": "Vice President, Controller"
+    },
+    {
+     "id": "web:barkerpacific.com:mory-barak",
+     "reason": "label:board_or_advisor",
+     "detail": "EXECUTIVE CHAIRMAN OF THE BOARD"
+    },
+    {
+     "id": "web:barkerpacific.com:jeff-weller",
+     "reason": "label:board_or_advisor",
+     "detail": "BOARD MEMBER"
+    },
+    {
+     "id": "web:barkerpacific.com:jim-albrecht",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:barkerpacific.com:julius-yi",
+     "reason": "label:not_target",
+     "detail": "CONTROLLER"
+    },
+    {
+     "id": "web:barkerpacific.com:kelly-lentz",
+     "reason": "label:not_target",
+     "detail": "HEAD OF PROPERTY MANAGEMENT"
+    },
+    {
+     "id": "web:barkerpacific.com:karla-akins",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:jeremy-colvin",
+     "reason": "label:not_target",
+     "detail": "ACCOUNTANT"
+    },
+    {
+     "id": "web:barkerpacific.com:noel-garcia",
+     "reason": "label:not_target",
+     "detail": "JUNIOR ACCOUNTANT"
+    },
+    {
+     "id": "web:barkerpacific.com:chris-hiramatsu",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:barkerpacific.com:stephanie-melgoza",
+     "reason": "label:not_target",
+     "detail": "ASSISTANT PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:camerin-nestor",
+     "reason": "label:not_target",
+     "detail": "TENANT SERVICE COORDINATOR"
+    },
+    {
+     "id": "web:barkerpacific.com:jennifer-ostenik",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:kara-triboulet",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:alliana-alcid",
+     "reason": "label:not_target",
+     "detail": "ASSISTANT PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:daisy-espejo",
+     "reason": "label:not_target",
+     "detail": "TENANT SERVICE COORDINATOR"
+    },
+    {
+     "id": "web:barkerpacific.com:israel-gutierrez",
+     "reason": "label:not_target",
+     "detail": "SENIOR ACCOUNTANT"
+    },
+    {
+     "id": "web:barkerpacific.com:shanan-jackson",
+     "reason": "label:not_target",
+     "detail": "SENIOR ACCOUNTANT"
+    },
+    {
+     "id": "web:barkerpacific.com:logan-miller",
+     "reason": "label:not_target",
+     "detail": "ASSISTANT PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:stephanie-nordberg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:barkerpacific.com:michelle-perez",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:brandy-vallette",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:dylan-bermingham",
+     "reason": "label:not_target",
+     "detail": "SENIOR ASSISTANT PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:michael-garcia",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:amanda-harney",
+     "reason": "label:not_target",
+     "detail": "ASSISTANT PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:jenny-le",
+     "reason": "label:not_target",
+     "detail": "TENANT SERVICE COORDINATOR"
+    },
+    {
+     "id": "web:barkerpacific.com:mark-moreno",
+     "reason": "label:not_target",
+     "detail": "SENIOR CONSTRUCTION MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:carmen-orlando",
+     "reason": "label:not_target",
+     "detail": "ASSISTANT GENERAL MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:krystal-quick",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:barkerpacific.com:cathy-zembik",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:barkerpacific.com:ACwAAACxEpwBbZmkOz3vXSYSkRzpguDjXcYeQts",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:barkerpacific.com:ACwAAAjZsKcB_6D-N-1Uf6kIuoqp-62um3lXNxQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.929
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:barkerpacific.com:mark-handin",
+     "reason": "merge:duplicate",
+     "detail": "li:barkerpacific.com:ACwAAAGCk2cB-yg6tI50WPWtOY-NMwuGcgl73nM"
+    },
+    {
+     "id": "web:barkerpacific.com:alex-bacon",
+     "reason": "merge:duplicate",
+     "detail": "li:barkerpacific.com:ACwAABL9gwcBh7lAuNO5U7VNJErLMsXVBVyFAoU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.076,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00085,
+  "total_usd": 0.0769,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0769,
+  "usd_per_person": 0.0128
+ },
+ "timings": {
+  "total_seconds": 79.425,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.196,
+   "linkedin": 11.46,
+   "website": 38.813,
+   "extract": 0.027,
+   "label": 28.929,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-barkerpacific-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-barkerpacific-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0769,
+   "by_kind": {
+    "persona_profile": 0.076,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000348,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "barkerpacific.com",
+    "record_id": "25ae91c0-46a9-4d2e-bcdd-eeb61b8cceea",
+    "identity": {
+     "attio_name": "Barker Pacific Group",
+     "site_name": "BARKER PACIFIC GROUP",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/barkerpacificgroup",
+     "linkedin": "https://www.linkedin.com/company/barkerpacificgroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.barkerpacific.com/team"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

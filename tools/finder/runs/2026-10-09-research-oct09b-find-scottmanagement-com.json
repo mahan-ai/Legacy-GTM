@@ -1,0 +1,281 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-scottmanagement-com",
+ "label": "research-oct09b-find-scottmanagement-com",
+ "started": "2026-10-09T13:34:11Z",
+ "ended": "2026-10-09T13:34:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.379
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:scottmanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.593
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:scottmanagement.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.126
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:scottmanagement.com:ACwAABT6_GsBum9FvmP0YB7wXVjUi619H0-g2HI",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "li:scottmanagement.com:ACwAACYMvrkB0eIhaYD7nQ0jN52pGKJCupHvERw",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper/ Leasing consultang"
+    },
+    {
+     "id": "li:scottmanagement.com:ACwAAAGSDbkBfbs3FJfCjKemRVBqh6-dHj7BRMM",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:scottmanagement.com:ACwAAA-oX0YBOAXjsF5h3wUYRoJ0OjiZ8duzjqI",
+     "reason": "label:company_mismatch",
+     "detail": "Scott Company"
+    },
+    {
+     "id": "li:scottmanagement.com:ACwAAA-oX0YBOAXjsF5h3wUYRoJ0OjiZ8duzjqI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:scottmanagement.com:ACwAAAWQaeEBDj8EFQ3jwFy6NUmqaitDIxsMU8E",
+     "reason": "label:company_mismatch",
+     "detail": "Scott Management  LCP"
+    },
+    {
+     "id": "li:scottmanagement.com:ACwAAAWQaeEBDj8EFQ3jwFy6NUmqaitDIxsMU8E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:scottmanagement.com:ACwAAAT5zmgBcTA0aMPzhW6b4EipNt0NPnDBBlg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:scottmanagement.com:ACwAAAqk0B0BYoN_32hD1ie5GzdEOErg7iXtLNA",
+     "reason": "label:company_mismatch",
+     "detail": "SCOTT COMPANY"
+    },
+    {
+     "id": "li:scottmanagement.com:ACwAAAqk0B0BYoN_32hD1ie5GzdEOErg7iXtLNA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.152
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:scottmanagement.com:ACwAAAqk0B0BYoN_32hD1ie5GzdEOErg7iXtLNA",
+     "reason": "merge:duplicate",
+     "detail": "li:scottmanagement.com:ACwAAA-oX0YBOAXjsF5h3wUYRoJ0OjiZ8duzjqI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:scottmanagement.com:ACwAAAqk0B0BYoN_32hD1ie5GzdEOErg7iXtLNA",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:scottmanagement.com:ACwAAA-oX0YBOAXjsF5h3wUYRoJ0OjiZ8duzjqI"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000373,
+  "total_usd": 0.0884,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0884,
+  "usd_per_person": 0.0111
+ },
+ "timings": {
+  "total_seconds": 42.251,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.379,
+   "linkedin": 11.593,
+   "website": 16.126,
+   "extract": 0.0,
+   "label": 14.152,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-scottmanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-scottmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0884,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000191,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "scottmanagement.com",
+    "record_id": "b7dcf47c-a732-4df3-9f07-52aacc4fd83f",
+    "identity": {
+     "attio_name": "Scott Management Company",
+     "site_name": "Scott Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/scott-management-company",
+     "linkedin": "https://www.linkedin.com/company/scott-management-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 6,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

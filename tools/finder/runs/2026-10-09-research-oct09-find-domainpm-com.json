@@ -1,0 +1,264 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-domainpm-com",
+ "label": "research-oct09-find-domainpm-com",
+ "started": "2026-10-09T12:25:05Z",
+ "ended": "2026-10-09T12:26:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.283
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:domainpm.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:domainpm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:domainpm.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 13.184
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:domainpm.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:domainpm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 25.801
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:domainpm.com:ACwAAAE1QwgBOu4RjMOC-YbbBGjmez9KiZ2n9YA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:domainpm.com:ACwAAAOnRBwB2FsGMyScHcrUSohoPSrdZHvydDI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:domainpm.com:ACwAACuLhKgBS_x3cH3vLTtHcC3MKM0Gu95mhJI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:domainpm.com:ACwAAA83hBABoSkuS7OE-LkdUuNZewUX31A9Ilw",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:domainpm.com:ACwAAAE1QwgBOu4RjMOC-YbbBGjmez9KiZ2n9YA",
+     "reason": "label:company_mismatch",
+     "detail": "Domain Realty"
+    },
+    {
+     "id": "li:domainpm.com:ACwAACuLhKgBS_x3cH3vLTtHcC3MKM0Gu95mhJI",
+     "reason": "label:company_mismatch",
+     "detail": "Seyhill Real Estate Advisors"
+    },
+    {
+     "id": "li:domainpm.com:ACwAAA83hBABoSkuS7OE-LkdUuNZewUX31A9Ilw",
+     "reason": "label:company_mismatch",
+     "detail": "Domain Group Realty LLC"
+    }
+   ],
+   "seconds": 24.457
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000755,
+  "total_usd": 0.0638,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0638,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 63.725,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.283,
+   "linkedin": 13.184,
+   "website": 25.801,
+   "extract": 0.0,
+   "label": 24.457,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-domainpm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-domainpm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0638,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000351,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "domainpm.com",
+    "record_id": "9ce6a668-3619-492b-a1b8-ee37488225f7",
+    "identity": {
+     "attio_name": "Domain Property Management",
+     "site_name": "Domain Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/domain-realty",
+     "linkedin": "https://www.linkedin.com/company/domain-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

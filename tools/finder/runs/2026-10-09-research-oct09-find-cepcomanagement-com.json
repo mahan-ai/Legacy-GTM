@@ -1,0 +1,276 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-cepcomanagement-com",
+ "label": "research-oct09-find-cepcomanagement-com",
+ "started": "2026-10-09T12:21:05Z",
+ "ended": "2026-10-09T12:22:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.782
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:cepcomanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:cepcomanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:cepcomanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 16.789
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.689
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:cepcomanagement.com:ACwAAAJLtR0BOZ9kI1ZLli2BwEnMn0BByWljNiw",
+     "reason": "label:not_current",
+     "detail": "Retired"
+    },
+    {
+     "id": "web:cepcomanagement.com:kristin-bender",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cepcomanagement.com:nick-hart",
+     "reason": "label:not_target",
+     "detail": "Assistant General Manager"
+    },
+    {
+     "id": "web:cepcomanagement.com:stephanie-david",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:cepcomanagement.com:nathan-grassie",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:cepcomanagement.com:ashley-rasset",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:cepcomanagement.com:maureen-webb",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cepcomanagement.com:ACwAAAdC_50Bz0QFj_76zRvACPhCFtlL3w5u0oM",
+     "reason": "label:company_mismatch",
+     "detail": "CEPCO"
+    },
+    {
+     "id": "li:cepcomanagement.com:ACwAAAdC_50Bz0QFj_76zRvACPhCFtlL3w5u0oM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 9.429
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:cepcomanagement.com:ACwAAAdC_50Bz0QFj_76zRvACPhCFtlL3w5u0oM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAdC_50Bz0QFj_76zRvACPhCFtlL3w5u0oM -> https://www.linkedin.com/in/curtis-g-2a597434"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000445,
+  "total_usd": 0.0524,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0524,
+  "usd_per_person": 0.0262
+ },
+ "timings": {
+  "total_seconds": 66.698,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.782,
+   "linkedin": 16.789,
+   "website": 39.689,
+   "extract": 0.009,
+   "label": 9.429,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-cepcomanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-cepcomanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0524,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000134,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cepcomanagement.com",
+    "record_id": "000de470-f254-4978-87e2-9bb3415503a8",
+    "identity": {
+     "attio_name": "Cepco Management",
+     "site_name": "CEPCO Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cepco-management-inc",
+     "linkedin": "https://www.linkedin.com/company/cepco-management-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://cepcomanagement.com/contact/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

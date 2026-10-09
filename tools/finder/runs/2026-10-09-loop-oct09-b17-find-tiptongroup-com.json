@@ -1,0 +1,466 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-tiptongroup-com",
+ "label": "loop-oct09-b17-find-tiptongroup-com",
+ "started": "2026-10-09T16:17:47Z",
+ "ended": "2026-10-09T16:19:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.125
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:tiptongroup.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 38.107
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:tiptongroup.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 47.395
+  },
+  {
+   "name": "extract",
+   "arrived": 36,
+   "passed": 35,
+   "stopped": [
+    {
+     "id": "xr:tiptongroup.com:35",
+     "reason": "extract:incomplete_name",
+     "detail": "Eddie / Regional Maintenance Supervisor"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.428
+  },
+  {
+   "name": "label",
+   "arrived": 78,
+   "passed": 42,
+   "stopped": [
+    {
+     "id": "li:tiptongroup.com:ACwAACb0E_EBF1EJny0hhWnEgtJV977mleGsUeE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAABV0MugB00C_QmR2EiIhUJr-pngMGiQAgOg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAEFsEDABO1uwkeI-WJlgiEOVYb73Awt9bN0",
+     "reason": "label:no_name",
+     "detail": ""
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAABbBt5oBA8uC-AFALsFOZMoEpqD-D2oM-Ec",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAEOsrq8B4AID941yuWUcRNQ49-hwcNAhUkI",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAAn5hRQByBv0RwAATTsAUgev9qvQGCniczE",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAAHt1IgBPRJhIQSZ0GjnHOADY9yzbEmHnLE",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:leslie-lamkin",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:tiptongroup.com:michael-kerns",
+     "reason": "label:not_target",
+     "detail": "Technology and Marketing Analyst"
+    },
+    {
+     "id": "web:tiptongroup.com:kent-caffery",
+     "reason": "label:not_target",
+     "detail": "Maintenance and Construction Supervisor"
+    },
+    {
+     "id": "web:tiptongroup.com:stephanie-phelps",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tiptongroup.com:angela-free",
+     "reason": "label:not_target",
+     "detail": "Digital Marketing Specialist"
+    },
+    {
+     "id": "web:tiptongroup.com:colby-delarosaramsey",
+     "reason": "label:not_target",
+     "detail": "Training & Development Coordinator"
+    },
+    {
+     "id": "web:tiptongroup.com:rhonda-parr",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:steve-polly",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:sheri-kerns",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:nanette-meeks",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:kassie-simmons",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:danni-spencer",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:jenna-perucci",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:bert-secker",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:tracy-tuiasosopokemper",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:elizabeth-longoria",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:beth-kruk",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:estefany-acosta",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:lauren-ramn",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:janelle-rogers",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:anna-salcedo",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:farrah-lawrence",
+     "reason": "label:not_target",
+     "detail": "Assistant Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:sheridan-zona",
+     "reason": "label:not_target",
+     "detail": "Assistant Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:shannon-nelson",
+     "reason": "label:not_target",
+     "detail": "Payroll/Human Resources Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:craig-stambaugh",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:tiptongroup.com:cris-sanchez",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:dharma-iyer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tiptongroup.com:joe-cano",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor"
+    },
+    {
+     "id": "web:tiptongroup.com:james-degraw",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tiptongroup.com:ACwAACb0E_EBF1EJny0hhWnEgtJV977mleGsUeE",
+     "reason": "label:company_mismatch",
+     "detail": "Five & Dime Creative"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAA_RiK8B3nQWb8Rt31Vd45CPjsqub0hPYwU",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAACR7UlQBkANIwmMvSqyY7tFN4q-Pwdztuzc",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:tiptongroup.com:tammie-varela",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:tiptongroup.com:amy-bartlett",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:tiptongroup.com:brandon-kerns",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:tiptongroup.com:patrick-kerns",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 22.811
+  },
+  {
+   "name": "merge",
+   "arrived": 42,
+   "passed": 39,
+   "stopped": [
+    {
+     "id": "web:tiptongroup.com:kelly-miller",
+     "reason": "merge:duplicate",
+     "detail": "li:tiptongroup.com:ACwAACJdOi8B13LnvcnX6jGYLqc6tiCM2f9LNv8"
+    },
+    {
+     "id": "web:tiptongroup.com:amy-bartlett",
+     "reason": "merge:duplicate",
+     "detail": "li:tiptongroup.com:ACwAAA_RiK8B3nQWb8Rt31Vd45CPjsqub0hPYwU"
+    },
+    {
+     "id": "web:tiptongroup.com:patrick-kerns",
+     "reason": "merge:duplicate",
+     "detail": "li:tiptongroup.com:ACwAACR7UlQBkANIwmMvSqyY7tFN4q-Pwdztuzc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.2145,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001043,
+  "total_usd": 0.2155,
+  "accounts_searched": 1,
+  "people": 39,
+  "usd_per_account": 0.2155,
+  "usd_per_person": 0.0055
+ },
+ "timings": {
+  "total_seconds": 109.868,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.125,
+   "linkedin": 38.107,
+   "website": 47.395,
+   "extract": 0.428,
+   "label": 22.811,
+   "merge": 0.002,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-tiptongroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-tiptongroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2155,
+   "by_kind": {
+    "persona_profile": 0.2145,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000334,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tiptongroup.com",
+    "record_id": "45f8cdc2-69e4-4e81-9251-cbcf64dde196",
+    "identity": {
+     "attio_name": "The Tipton Group",
+     "site_name": "The Tipton Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-tipton-group",
+     "linkedin": "https://www.linkedin.com/company/the-tipton-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 34
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.tiptongroup.com/leadership/"
+    ],
+    "people_found": 39,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of leasing": 2,
+     "Head of operations": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 27
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of leasing": 2,
+   "Head of operations": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 27
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 33,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-rosebriar-com",
+ "label": "research-oct09b-find-rosebriar-com",
+ "started": "2026-10-09T13:31:34Z",
+ "ended": "2026-10-09T13:32:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.464
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:rosebriar.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rosebriar.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rosebriar.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rosebriar.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:rosebriar.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 12.809
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rosebriar.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 34.446
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:rosebriar.com:2",
+     "reason": "extract:site_email",
+     "detail": "heather@rosebriar.com"
+    },
+    {
+     "id": "xr:rosebriar.com:3",
+     "reason": "extract:site_email",
+     "detail": "veronica@rosebriar.com"
+    },
+    {
+     "id": "xr:rosebriar.com:4",
+     "reason": "extract:site_email",
+     "detail": "hharris@rosebriar.com"
+    },
+    {
+     "id": "xr:rosebriar.com:5",
+     "reason": "extract:site_email",
+     "detail": "donna@rosebriar.com"
+    },
+    {
+     "id": "xr:rosebriar.com:6",
+     "reason": "extract:site_email",
+     "detail": "link@rosebriar.com"
+    }
+   ],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:rosebriar.com:veronica-steffes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rosebriar.com:heather-harris",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:rosebriar.com:donna-jeffery",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:rosebriar.com:link-jeffery",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 5.531
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "web:rosebriar.com:heather-slack",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/heather-slack-79076b53"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000471,
+  "total_usd": 0.0475,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0475,
+  "usd_per_person": 0.0158
+ },
+ "timings": {
+  "total_seconds": 55.262,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.464,
+   "linkedin": 12.809,
+   "website": 34.446,
+   "extract": 0.011,
+   "label": 5.531,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rosebriar-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rosebriar-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rosebriar-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0475,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 7.9e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rosebriar.com",
+    "record_id": "bb4a71ca-b638-4671-927c-ea9c94b4de2a",
+    "identity": {
+     "attio_name": "Rosebriar Property",
+     "site_name": "Rosebriar Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rosebriar-holdings-corporation",
+     "linkedin": "https://www.linkedin.com/company/rosebriar-holdings-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "http://www.rosebriar.com/team/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

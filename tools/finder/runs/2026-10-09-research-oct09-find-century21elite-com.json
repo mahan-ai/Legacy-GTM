@@ -1,0 +1,404 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-century21elite-com",
+ "label": "research-oct09-find-century21elite-com",
+ "started": "2026-10-09T12:21:04Z",
+ "ended": "2026-10-09T12:22:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.466
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:century21elite.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:century21elite.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:century21elite.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.589
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 52.165
+  },
+  {
+   "name": "extract",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:century21elite.com:1",
+     "reason": "extract:site_email",
+     "detail": "chris@century21elite.com"
+    },
+    {
+     "id": "xr:century21elite.com:2",
+     "reason": "extract:site_email",
+     "detail": "daquan@century21elite.com"
+    },
+    {
+     "id": "xr:century21elite.com:26",
+     "reason": "extract:site_email",
+     "detail": "ashton@century21elite.com"
+    }
+   ],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "web:century21elite.com:daquan-waldron",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:century21elite.com:samer-samhoury",
+     "reason": "label:not_target",
+     "detail": "Commercial, Residential & Business Sales Specialist"
+    },
+    {
+     "id": "web:century21elite.com:donna-holas",
+     "reason": "label:not_target",
+     "detail": "Referral Agent"
+    },
+    {
+     "id": "web:century21elite.com:donna-jones",
+     "reason": "label:not_target",
+     "detail": "Referral Agent"
+    },
+    {
+     "id": "web:century21elite.com:daralyn-sanders",
+     "reason": "label:not_target",
+     "detail": "Referral Agent"
+    },
+    {
+     "id": "web:century21elite.com:ashton-hatter",
+     "reason": "label:not_target",
+     "detail": "Referral Agent"
+    },
+    {
+     "id": "web:century21elite.com:sametria-williams",
+     "reason": "label:not_target",
+     "detail": "Referral Agent"
+    },
+    {
+     "id": "web:century21elite.com:brenda-rosado",
+     "reason": "label:not_target",
+     "detail": "Referral Agent"
+    },
+    {
+     "id": "web:century21elite.com:miekia-draughon",
+     "reason": "label:not_target",
+     "detail": "Referral Agent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:century21elite.com:patty-angelo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:century21elite.com:chris-angelo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:century21elite.com:ruddy-hostia",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:coleen-garner",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:lynn-werner",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:luis-arroyo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:matthew-cox",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:elanit-aaronskravetzky",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:john-gurba",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:lisa-weiss",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:frances-vella",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:kevin-baines",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:yvette-didierhogan",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:patrick-lancer",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:zenia-boughton",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:nan-duffy",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:miralem-isakovic",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:haya-liatzohar",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:minnie-bryant",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:nicolas-nieto",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:century21elite.com:chase-haney",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 22.585
+  },
+  {
+   "name": "merge",
+   "arrived": 22,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "web:century21elite.com:patty-angelo",
+     "reason": "merge:duplicate",
+     "detail": "li:century21elite.com:ACwAAAFtvXABqzb6sDAQNk7H6xvU1mGm57XVp70"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:century21elite.com:ACwAAAFtvXABqzb6sDAQNk7H6xvU1mGm57XVp70",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAFtvXABqzb6sDAQNk7H6xvU1mGm57XVp70 -> https://www.linkedin.com/in/c21elite"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.044,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000988,
+  "total_usd": 0.045,
+  "accounts_searched": 1,
+  "people": 21,
+  "usd_per_account": 0.045,
+  "usd_per_person": 0.0021
+ },
+ "timings": {
+  "total_seconds": 90.834,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.466,
+   "linkedin": 11.589,
+   "website": 52.165,
+   "extract": 0.027,
+   "label": 22.585,
+   "merge": 0.002,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-century21elite-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-century21elite-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-century21elite-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.045,
+   "by_kind": {
+    "persona_profile": 0.044,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.0003,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "century21elite.com",
+    "record_id": "49e2c701-5672-45f3-a497-452f4c59e5a5",
+    "identity": {
+     "attio_name": "Century 21 Elite Locations",
+     "site_name": "Century 21 Elite Locations, Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/century-21-elite-locations-inc-",
+     "linkedin": "https://www.linkedin.com/company/century-21-elite-locations-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/century-21-elite-locations-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://century21elite.com/our-agents/"
+    ],
+    "people_found": 21,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 19
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 19
+  },
+  "found_via_counts": {
+   "website": 20,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

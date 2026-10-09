@@ -1,0 +1,868 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17b20-precheck",
+ "label": "loop-oct09-b17b20-precheck",
+ "started": "2026-10-09T16:08:56Z",
+ "ended": "2026-10-09T16:16:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 128,
+   "passed": 128,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 128,
+   "passed": 127,
+   "stopped": [
+    {
+     "id": "acct:metroprop.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (0); attio name shares no word with 'metroprop'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "flags": [],
+   "seconds": 19.515
+  },
+  {
+   "name": "icp",
+   "arrived": 127,
+   "passed": 101,
+   "stopped": [
+    {
+     "id": "acct:beconet.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Looking for office space for lease?\""
+    },
+    {
+     "id": "acct:theplazaco.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Plaza Companies is a full-service commercial real estate firm specializing in leasing, management, construction, and development of various property types.\""
+    },
+    {
+     "id": "acct:sahahomes.org",
+     "reason": "icp:out_not_pm",
+     "detail": "\"Support SAHA\""
+    },
+    {
+     "id": "acct:paradigmprop.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Since 1997, Paradigm has invested in, developed, and operated institutional grade Creative Office, R&D, and Industrial properties in key strategic markets.\""
+    },
+    {
+     "id": "acct:denholtz.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"commercial real estate\""
+    },
+    {
+     "id": "acct:bigv.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Vertically Integrated Retail Real Estate Company\""
+    },
+    {
+     "id": "acct:seagisproperty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"leader in East Coast industrial property investment\""
+    },
+    {
+     "id": "acct:workspaceproperty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"commercial property management and tenant services across a nationwide suburban office and flex portfolio.\""
+    },
+    {
+     "id": "acct:talonprivate.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"commercial real estate private equity investment firm\""
+    },
+    {
+     "id": "acct:krm-dev.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"full-service commercial real estate developer\""
+    },
+    {
+     "id": "acct:cruzan.co",
+     "reason": "icp:out_commercial",
+     "detail": "\"Office\""
+    },
+    {
+     "id": "acct:midap.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"We concentrate on purchasing office and retail \u201cvalue-add\u201d properties.\""
+    },
+    {
+     "id": "acct:menloequities.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"commercial real estate investment firm\""
+    },
+    {
+     "id": "acct:goodmanrealty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"owners and developers of commercial real estate\""
+    },
+    {
+     "id": "acct:moredevco.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"international real estate development company\""
+    },
+    {
+     "id": "acct:metromgt.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"We specialize in managing retail, commercial office and industrial properties\""
+    },
+    {
+     "id": "acct:hillwoodurban.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"full-service commercial real estate organization\""
+    },
+    {
+     "id": "acct:interstatedevelopment.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"real estate development and investment company\""
+    },
+    {
+     "id": "acct:atkinscompanies.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"institutional-quality healthcare properties\""
+    },
+    {
+     "id": "acct:plymouthreit.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"focused on acquiring, developing, operating, and enhancing industrial properties across key U.S. markets.\""
+    },
+    {
+     "id": "acct:sihiproperties.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"commercial real estate portfolio comprised of high-quality shopping centers, industrial buildings and strategic land sites\""
+    },
+    {
+     "id": "acct:rosenproperties.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"acquisition, leasing and management of a diverse range of carefully-selected commercial properties.\""
+    },
+    {
+     "id": "acct:acfpm.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"neighborhood shopping center property management industry\""
+    },
+    {
+     "id": "acct:reichbros.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"national industrial real estate firm with a specialization in the acquisition, repurposing, and management of manufacturing and distribution facilities across the United States.\""
+    },
+    {
+     "id": "acct:stackwithus.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"We love designing, developing, and managing the best Class-A office space in the heart of Silicon Slopes.\""
+    },
+    {
+     "id": "acct:anawimhousing.org",
+     "reason": "icp:out_not_pm",
+     "detail": "\"Anawim Housing is the largest provider of Permanent Supportive Housing in the state of Iowa and a well-established leader in affordable housing development and management.\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:adaracommunities.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:stonecreekliving.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:pmrcompanies.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:tripalink.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:tiptongroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:mmprop.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:mmgapts.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Browse our apartment homes to find your perfect fit.\""
+    },
+    {
+     "id": "acct:irgens.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:karyamanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"future KPM Multifamily residents\""
+    },
+    {
+     "id": "acct:riedman.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Single Family Rentals\""
+    },
+    {
+     "id": "acct:simonedevelopment.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in the acquisition, development, ownership, and operation of ambulatory healthcare facilities, mixed-use developments, and industrial, retail, office, and residential properties.\""
+    },
+    {
+     "id": "acct:athomeapartments.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manages over 4,500 quality apartments across Minnesota\""
+    },
+    {
+     "id": "acct:keyrealestateco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Rental Apartments\""
+    },
+    {
+     "id": "acct:columbia.reit",
+     "reason": "icp:in_icp",
+     "detail": "\"We own, operate and develop exceptional office, residential and mixed-use properties\""
+    },
+    {
+     "id": "acct:banyanstreet.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing premium real estate assets, including office, parking and multi-family properties\""
+    },
+    {
+     "id": "acct:quantumresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in the management of multifamily communities throughout the Pacific Northwest.\""
+    },
+    {
+     "id": "acct:atriummanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"At the heart of Atrium is single-family and multifamily property management.\""
+    },
+    {
+     "id": "acct:livew3.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:viridianmgt.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:imagineersllc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full service rental property management company\""
+    },
+    {
+     "id": "acct:towbes.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:rcg-llc.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:simoncompanies.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:betinvestments.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:kleinmanpropertymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"professional apartment management services\""
+    },
+    {
+     "id": "acct:gobeal.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Full-service management for commercial and residential properties.\""
+    },
+    {
+     "id": "acct:whereumatter.com",
+     "reason": "icp:in_icp",
+     "detail": "\"owns and operates apartment communities throughout Indiana\""
+    },
+    {
+     "id": "acct:tsahousing.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specialized in developing and managing high-quality properties\""
+    },
+    {
+     "id": "acct:sundancemanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Sundance provides full-service management for various owners and investors of multifamily communities and manufactured housing communities\""
+    },
+    {
+     "id": "acct:mayfairmgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full-service property management company specializing in market-rate and affordable multi-family residential properties\""
+    },
+    {
+     "id": "acct:cagan.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Multi-Family Property Management\""
+    },
+    {
+     "id": "acct:pillarproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"At Pillar Properties we are dedicated to providing the best in apartment homes.\""
+    },
+    {
+     "id": "acct:birchstoneresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management Services\""
+    },
+    {
+     "id": "acct:syncoproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"provides comprehensive property and asset management services for third party owners as well as for its proprietary rental apartment properties.\""
+    },
+    {
+     "id": "acct:broerealestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"own and manage office and industrial properties, medical office buildings and multifamily communities across the country\""
+    },
+    {
+     "id": "acct:oaksproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Owning and managing our own communities\""
+    },
+    {
+     "id": "acct:mcwhinney.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:paramark.us",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:thechampioncompanies.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management Operations\""
+    },
+    {
+     "id": "acct:urbanrengroup.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:cpmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"commercial, multifamily, and condominium property management\""
+    },
+    {
+     "id": "acct:kotarides.com",
+     "reason": "icp:in_icp",
+     "detail": "\"real estate leasing and management firm specializing in multifamily properties\""
+    },
+    {
+     "id": "acct:trinitas.ventures",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in student and dynamic multifamily housing.\""
+    },
+    {
+     "id": "acct:capitalassetsok.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:jeffersonapartmentgroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in multifamily apartments and mixed-use real estate investments.\""
+    },
+    {
+     "id": "acct:stonehengenyc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Stonehenge NYC offers no-fee luxury rentals across Manhattan\""
+    },
+    {
+     "id": "acct:oddodevelopment.com",
+     "reason": "icp:in_icp",
+     "detail": "\"2500 + Units Managed\""
+    },
+    {
+     "id": "acct:park7group.com",
+     "reason": "icp:in_icp",
+     "detail": "\"developer, owner, and operator of large-scale, purpose-built student housing properties\""
+    },
+    {
+     "id": "acct:pacificcrestre.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Pacific Crest Real Estate manages 4,800+ homes across Seattle and Puget Sound.\""
+    },
+    {
+     "id": "acct:stylresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"nationwide property management company\""
+    },
+    {
+     "id": "acct:olympiamanagement.net",
+     "reason": "icp:in_icp",
+     "detail": "\"provides the affordable housing community with top quality living conditions, friendly management, and security.\""
+    },
+    {
+     "id": "acct:rise-residential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Multifamily communities that matter.\""
+    },
+    {
+     "id": "acct:burtoncarol.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Burton Carol Management, LLC - apartments in Ohio, Michigan and Florida\""
+    },
+    {
+     "id": "acct:carrprop.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we develop, own, and manage premium office and residential properties\""
+    },
+    {
+     "id": "acct:thenoblecompany.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Annual Rentals & Commercial Leasing\""
+    },
+    {
+     "id": "acct:foresidemanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management in Falmouth, ME\""
+    },
+    {
+     "id": "acct:kands.com",
+     "reason": "icp:in_icp",
+     "detail": "\"provides full-range property management services for both residential and commercial projects.\""
+    },
+    {
+     "id": "acct:peakpropertygroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Find apartments, townhomes, and homes for rent in Columbus and Cincinnati\""
+    },
+    {
+     "id": "acct:lisspropertygroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"As a leading apartment management company in Philadelphia and surrounding suburbs\""
+    },
+    {
+     "id": "acct:havenpropertymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Haven Property Management is a full service residential management company\""
+    },
+    {
+     "id": "acct:hurleygroup.net",
+     "reason": "icp:in_icp",
+     "detail": "\"The Hurley Group is a locally owned real estate development and property management firm with a diverse portfolio of commercial and residential properties\""
+    },
+    {
+     "id": "acct:b2kdevelopment.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in Commercial and Residential Real Estate from construction to management\""
+    },
+    {
+     "id": "acct:aorealtycorp.com",
+     "reason": "icp:in_icp",
+     "detail": "\"AO Realty Corp. currently manages a portfolio of 23 multifamily properties in California, Nevada, and Tennessee.\""
+    },
+    {
+     "id": "acct:paolinoproperties.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:altusproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"MULTIFAMILY\""
+    },
+    {
+     "id": "acct:dwell-communities.com",
+     "reason": "icp:in_icp",
+     "detail": "\"FIND A HOME\""
+    },
+    {
+     "id": "acct:arbourvalley.com",
+     "reason": "icp:in_icp",
+     "detail": "\"develops, owns, and manages multifamily properties throughout the southeastern United States.\""
+    },
+    {
+     "id": "acct:woodburymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"help with your apartment rental needs\""
+    },
+    {
+     "id": "acct:loganpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Full service property management companyfor conventional and affordable multifamily properties\""
+    },
+    {
+     "id": "acct:bosshardtpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:reisinvest.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Full Service Residential Property Management\""
+    },
+    {
+     "id": "acct:lpmproperty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Lubin Property Management LLC provides full-service Memphis property management for rental investors.\""
+    },
+    {
+     "id": "acct:herronpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of affordable & market rate housing\""
+    },
+    {
+     "id": "acct:purerealestatemanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Luxury Apartments and Townhomes for Rent\""
+    },
+    {
+     "id": "acct:rpmiowa.com",
+     "reason": "icp:in_icp",
+     "detail": "\"RPM Iowa offers professional rental management, tenant screening, maintenance coordination, and comprehensive property care solutions.\""
+    },
+    {
+     "id": "acct:monarchrealtygroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in condo, rental, and co-op management.\""
+    },
+    {
+     "id": "acct:aviseproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Looking for rentals in Nashua, Hudson, Manchester, Dover, Epping, Merrimack and more?\""
+    },
+    {
+     "id": "acct:chestnutholdings.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:propertyadvantage.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Advantage offers expert investment property management in Carlsbad and Southern California, maximizing rental income and property value.\""
+    },
+    {
+     "id": "acct:beaconproperty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"professional management of affordable housing\""
+    },
+    {
+     "id": "acct:gnprealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:richmondpropertymanagement.net",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Management\""
+    },
+    {
+     "id": "acct:skymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We own, operate and manage No-Fee Rentals located in the best neighborhoods of Manhattan.\""
+    },
+    {
+     "id": "acct:syracuserealtygroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"APARTMENT RENTALS\""
+    },
+    {
+     "id": "acct:wpmginc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential RE Management\""
+    },
+    {
+     "id": "acct:kbcmgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"View All KBC Rentals\""
+    },
+    {
+     "id": "acct:rachuba.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Experience excellent living in a Rachuba multi-family or apartment community.\""
+    },
+    {
+     "id": "acct:pmresi.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Multifamily Residential Management\""
+    },
+    {
+     "id": "acct:keeleyproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manages multifamily and mixed-use communities\""
+    },
+    {
+     "id": "acct:easlanmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"committed to providing unsurpassed service to the multi-family housing industry.\""
+    },
+    {
+     "id": "acct:adventpropertiesinc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:groma.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Annual Rent Roll $25M+\""
+    },
+    {
+     "id": "acct:livebanyan.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management services has led to high leasing percentages and low turnover\""
+    },
+    {
+     "id": "acct:jgpetrucci.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manager of commercial, industrial and residential properties\""
+    },
+    {
+     "id": "acct:macphersons.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing residential properties\""
+    },
+    {
+     "id": "acct:paramountpmg.com",
+     "reason": "icp:in_icp",
+     "detail": "\"care for your rental home.\""
+    },
+    {
+     "id": "acct:precisionmanaged.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manages multi-family, mixed-use retail, and commercial properties\""
+    },
+    {
+     "id": "acct:kdmdevelopment.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in the development and management of manufactured housing communities, apartment complexes, and mixed use projects\""
+    },
+    {
+     "id": "acct:oishis.net",
+     "reason": "icp:in_icp",
+     "detail": "\"residential Property Management is our only business!\""
+    },
+    {
+     "id": "acct:livenovo.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manage existing multifamily assets\""
+    },
+    {
+     "id": "acct:mountainstatespm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We offer residential apartments and townhomes\""
+    }
+   ],
+   "seconds": 317.545
+  }
+ ],
+ "cost": {
+  "total_usd": 0.022829,
+  "llm_usd": 0.022829,
+  "accounts": 128
+ },
+ "timings": {
+  "total_seconds": 337.06,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 19.515,
+   "icp": 317.545
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17b20-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 127,
+    "retry": 1
+   },
+   "linkedin_actions": {
+    "keep": 128
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [
+    {
+     "domain": "metroprop.com",
+     "attio_name": "Metropolitan Property Services",
+     "detail": "homepage not read (0); attio name shares no word with 'metroprop'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "confirmed_by": {
+    "attio_name": 122,
+    "site": 5,
+    "none": 1
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 117,
+   "verdicts": {
+    "unclear": 8,
+    "in_icp": 83,
+    "out_commercial": 22,
+    "out_not_pm": 4
+   },
+   "not_asked": {
+    "icp_status set": 4,
+    "no text": 6
+   },
+   "out": [
+    {
+     "domain": "beconet.com",
+     "verdict": "out_commercial",
+     "evidence": "Looking for office space for lease?"
+    },
+    {
+     "domain": "theplazaco.com",
+     "verdict": "out_commercial",
+     "evidence": "Plaza Companies is a full-service commercial real estate firm specializing in leasing, management, construction, and development of various property types."
+    },
+    {
+     "domain": "sahahomes.org",
+     "verdict": "out_not_pm",
+     "evidence": "Support SAHA"
+    },
+    {
+     "domain": "paradigmprop.com",
+     "verdict": "out_commercial",
+     "evidence": "Since 1997, Paradigm has invested in, developed, and operated institutional grade Creative Office, R&D, and Industrial properties in key strategic markets."
+    },
+    {
+     "domain": "denholtz.com",
+     "verdict": "out_commercial",
+     "evidence": "commercial real estate"
+    },
+    {
+     "domain": "bigv.com",
+     "verdict": "out_commercial",
+     "evidence": "Vertically Integrated Retail Real Estate Company"
+    },
+    {
+     "domain": "seagisproperty.com",
+     "verdict": "out_commercial",
+     "evidence": "leader in East Coast industrial property investment"
+    },
+    {
+     "domain": "workspaceproperty.com",
+     "verdict": "out_commercial",
+     "evidence": "commercial property management and tenant services across a nationwide suburban office and flex portfolio."
+    },
+    {
+     "domain": "talonprivate.com",
+     "verdict": "out_commercial",
+     "evidence": "commercial real estate private equity investment firm"
+    },
+    {
+     "domain": "krm-dev.com",
+     "verdict": "out_commercial",
+     "evidence": "full-service commercial real estate developer"
+    },
+    {
+     "domain": "cruzan.co",
+     "verdict": "out_commercial",
+     "evidence": "Office"
+    },
+    {
+     "domain": "midap.com",
+     "verdict": "out_commercial",
+     "evidence": "We concentrate on purchasing office and retail \u201cvalue-add\u201d properties."
+    },
+    {
+     "domain": "menloequities.com",
+     "verdict": "out_commercial",
+     "evidence": "commercial real estate investment firm"
+    },
+    {
+     "domain": "goodmanrealty.com",
+     "verdict": "out_commercial",
+     "evidence": "owners and developers of commercial real estate"
+    },
+    {
+     "domain": "moredevco.com",
+     "verdict": "out_not_pm",
+     "evidence": "international real estate development company"
+    },
+    {
+     "domain": "metromgt.com",
+     "verdict": "out_commercial",
+     "evidence": "We specialize in managing retail, commercial office and industrial properties"
+    },
+    {
+     "domain": "hillwoodurban.com",
+     "verdict": "out_commercial",
+     "evidence": "full-service commercial real estate organization"
+    },
+    {
+     "domain": "interstatedevelopment.com",
+     "verdict": "out_not_pm",
+     "evidence": "real estate development and investment company"
+    },
+    {
+     "domain": "atkinscompanies.com",
+     "verdict": "out_commercial",
+     "evidence": "institutional-quality healthcare properties"
+    },
+    {
+     "domain": "plymouthreit.com",
+     "verdict": "out_commercial",
+     "evidence": "focused on acquiring, developing, operating, and enhancing industrial properties across key U.S. markets."
+    },
+    {
+     "domain": "sihiproperties.com",
+     "verdict": "out_commercial",
+     "evidence": "commercial real estate portfolio comprised of high-quality shopping centers, industrial buildings and strategic land sites"
+    },
+    {
+     "domain": "rosenproperties.com",
+     "verdict": "out_commercial",
+     "evidence": "acquisition, leasing and management of a diverse range of carefully-selected commercial properties."
+    },
+    {
+     "domain": "acfpm.com",
+     "verdict": "out_commercial",
+     "evidence": "neighborhood shopping center property management industry"
+    },
+    {
+     "domain": "reichbros.com",
+     "verdict": "out_commercial",
+     "evidence": "national industrial real estate firm with a specialization in the acquisition, repurposing, and management of manufacturing and distribution facilities across the United States."
+    },
+    {
+     "domain": "stackwithus.com",
+     "verdict": "out_commercial",
+     "evidence": "We love designing, developing, and managing the best Class-A office space in the heart of Silicon Slopes."
+    },
+    {
+     "domain": "anawimhousing.org",
+     "verdict": "out_not_pm",
+     "evidence": "Anawim Housing is the largest provider of Permanent Supportive Housing in the state of Iowa and a well-established leader in affordable housing development and management."
+    }
+   ],
+   "usd": 0.022829,
+   "cap_usd": 0.5
+  }
+ }
+}

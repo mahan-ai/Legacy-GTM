@@ -1,0 +1,358 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-murnproperties-com",
+ "label": "loop-oct09-b16-find-murnproperties-com",
+ "started": "2026-10-09T12:07:22Z",
+ "ended": "2026-10-09T12:09:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.086
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.806
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 50.056
+  },
+  {
+   "name": "extract",
+   "arrived": 22,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "xr:murnproperties.com:2",
+     "reason": "extract:duplicate",
+     "detail": "Keith Gillan / Chief Operating Officer"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 43,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:murnproperties.com:ACwAADIUZQwBwK9R5GmPEKtI9A-XCi-VTXNZSjo",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:murnproperties.com:ACwAACKj5D8BxbLNkJsFetjpJSDlDH40aqPQyDk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:murnproperties.com:harry-murn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:murnproperties.com:tess-weyant",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:murnproperties.com:scott-goldberg",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:murnproperties.com:desire-gordon",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:murnproperties.com:becky-clise",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:murnproperties.com:shaneka-jones",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:murnproperties.com:caryn-fisher",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:murnproperties.com:devoughn-wallace",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:murnproperties.com:lauren-younes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:murnproperties.com:donte-logan",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Manager"
+    },
+    {
+     "id": "web:murnproperties.com:jason-stahli",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:murnproperties.com:patricia-castle",
+     "reason": "label:not_target",
+     "detail": "Accounting Supervisor"
+    },
+    {
+     "id": "web:murnproperties.com:jim-oates",
+     "reason": "label:not_target",
+     "detail": "AccountANT"
+    },
+    {
+     "id": "web:murnproperties.com:diedre-jernigan",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:murnproperties.com:carol-douglass",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:murnproperties.com:stephen-white",
+     "reason": "label:not_target",
+     "detail": "Analyst"
+    },
+    {
+     "id": "web:murnproperties.com:patrick-mcginnis",
+     "reason": "label:not_target",
+     "detail": "Project Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:murnproperties.com:ACwAABGqPNABuqX6YC8sKS3JKpqpUhQ8bTvbDec",
+     "reason": "label:company_mismatch",
+     "detail": "Murn Management"
+    },
+    {
+     "id": "li:murnproperties.com:ACwAABGqPNABuqX6YC8sKS3JKpqpUhQ8bTvbDec",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:murnproperties.com:ACwAAFqxN0kBQRx0fSdAjVuOaVP9avwRz-CCOCE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:murnproperties.com:ACwAAEagoVkB8IPwGa7czP7C0fpcfkCwTzPtYR8",
+     "reason": "label:company_mismatch",
+     "detail": "Murn management "
+    },
+    {
+     "id": "li:murnproperties.com:ACwAAEagoVkB8IPwGa7czP7C0fpcfkCwTzPtYR8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 31.621
+  },
+  {
+   "name": "merge",
+   "arrived": 24,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "web:murnproperties.com:chris-murn",
+     "reason": "merge:duplicate",
+     "detail": "li:murnproperties.com:ACwAAECkLp0BpG-zXoH4HEf1Ud3gMBwsgsAEENU"
+    },
+    {
+     "id": "web:murnproperties.com:patrick-butler",
+     "reason": "merge:duplicate",
+     "detail": "li:murnproperties.com:ACwAAAZZpaIBcruVIZloeJWgYI1Ry3DYjSw7_LQ"
+    },
+    {
+     "id": "web:murnproperties.com:keith-gillan",
+     "reason": "merge:duplicate",
+     "detail": "li:murnproperties.com:ACwAAAJef3YB63MqgNJVtf9OKjAACumBf6gqTCU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.128,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001023,
+  "total_usd": 0.129,
+  "accounts_searched": 1,
+  "people": 21,
+  "usd_per_account": 0.129,
+  "usd_per_person": 0.0061
+ },
+ "timings": {
+  "total_seconds": 93.578,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.086,
+   "linkedin": 11.806,
+   "website": 50.056,
+   "extract": 0.008,
+   "label": 31.621,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-murnproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-murnproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.129,
+   "by_kind": {
+    "persona_profile": 0.128,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000401,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "murnproperties.com",
+    "record_id": "3211ef23-ba73-47ba-a78c-99b13715d17f",
+    "identity": {
+     "attio_name": "Murn Properties",
+     "site_name": "Murn",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/murn-properties",
+     "linkedin": "https://www.linkedin.com/company/murn-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 17
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://murnproperties.com/about/",
+     "https://murnproperties.com/leadership/"
+    ],
+    "people_found": 21,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 4,
+     "Leasing agent": 12
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 4,
+   "Leasing agent": 12
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 1,
+   "linkedin": 17
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

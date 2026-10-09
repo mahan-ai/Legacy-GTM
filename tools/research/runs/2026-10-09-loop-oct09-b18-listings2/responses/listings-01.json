@@ -1,0 +1,27 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "43750901-1476-49cf-9c6a-01974034be7f",
+      "domain": "lpmproperty.com",
+      "name": "Lubin Property Management LLC",
+      "listing_model": "per-address",
+      "live_listings": 21,
+      "feed_url": "https://www.lpmproperty.com/memphis-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "1062 Delmar Ave",
+        "address_full": "1062 Delmar Ave, Memphis, TN 38105",
+        "days": 57,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-13",
+        "source_url": "https://www.zillow.com/homes/1062-Delmar-Ave-Memphis,-TN-38105_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address, rent ($675/mo) and listing-template style (\"$99 Move in Special\") match the listing on lpmproperty.com/memphis-homes-for-rent exactly; home type single-family residence."
+      },
+      "evidence": "lpmproperty.com's own feed (https://www.lpmproperty.com/memphis-homes-for-rent) lists 1062 Delmar Ave, Memphis, TN 38105 at $675/mo as a live single-family rental. Its Zillow rental page (checked via Exa fetch, ZIP 38105, city confirmed as Memphis) shows the latest Price-history row as 'Listed for rent' on 8/13/2026 at $675 -- 57 days before today (2026-10-09), ignoring Zillow's own 'days on Zillow' counter (which showed 49, a stale/relist artifact). Of the ~21 live listings checked (via Zillow Price History for each, 30-69 day band), this was the oldest attributable one still under 70 days; several others on the feed (e.g. 1043 College St Apt 11 at 78 days, 1016 Peabody Apt 2 at 89 days, 1049 Stonewall St at 88 days, 1455 Wabash Ave at 93 days) had explicit Listed-for-rent dates putting them at 70+ days and were excluded per the rule.",
+      "unknowns": "101 Christopher Cir, Byhalia, MS 38611's Zillow URL resolved to an unrelated North Attleboro, MA results page, so no days signal could be pulled for it. The 21-listing count is from the one feed page fetched; pagination/additional listings beyond that page were not checked. 10331 Oak Leaf Dr (51 days) and 1500 Rayner St (49 days) also had valid 30-69 day signals but were younger than the Delmar Ave listing, so not selected."
+    }
+  ]
+}

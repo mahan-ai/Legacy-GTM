@@ -1,0 +1,325 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-scaliserealestate-com",
+ "label": "research-oct09b-find-scaliserealestate-com",
+ "started": "2026-10-09T13:33:52Z",
+ "ended": "2026-10-09T13:35:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.562
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:scaliserealestate.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:scaliserealestate.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:scaliserealestate.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.52
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 79.06
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.028
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:scaliserealestate.com:dennis-cremonese",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:scaliserealestate.com:allison-destefano",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:scaliserealestate.com:rick-fritz",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:scaliserealestate.com:gina-guidera",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:scaliserealestate.com:dina-harr",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:scaliserealestate.com:brian-holnaider",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:scaliserealestate.com:dave-kontor",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:scaliserealestate.com:kathy-kromel",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:scaliserealestate.com:amy-latimer",
+     "reason": "label:title_noise",
+     "detail": "REALTOR\u00ae / Administrative Assistant"
+    },
+    {
+     "id": "web:scaliserealestate.com:amy-lettrich",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae / Marketing Coordinator"
+    },
+    {
+     "id": "web:scaliserealestate.com:lynn-scalise",
+     "reason": "label:not_target",
+     "detail": "Seniors Real Estate Specialist\u00ae (SRES\u00ae), e-PRO\u00ae certification REALTOR\u00ae"
+    },
+    {
+     "id": "web:scaliserealestate.com:kevin-shivetts",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:scaliserealestate.com:ACwAAATZEo4BrJuSNJxtmPzrg_Q5dDrh_PRflio",
+     "reason": "label:company_mismatch",
+     "detail": "Scalise Homes"
+    },
+    {
+     "id": "li:scaliserealestate.com:ACwAAATZEo4BrJuSNJxtmPzrg_Q5dDrh_PRflio",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:scaliserealestate.com:ACwAABovO6sBLUt5UAJayjIYYe57-8tdjAOiwzU",
+     "reason": "label:company_mismatch",
+     "detail": "Scalise Real Estate Inc   &   Scalise Homes Inc."
+    },
+    {
+     "id": "li:scaliserealestate.com:ACwAABovO6sBLUt5UAJayjIYYe57-8tdjAOiwzU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:scaliserealestate.com:ralph-scalise",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:scaliserealestate.com:ryan-scalise",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.363
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:scaliserealestate.com:ralph-scalise",
+     "reason": "merge:duplicate",
+     "detail": "li:scaliserealestate.com:ACwAAALpy8EBLpvenT1R56lC8bdnE3wfITMLcew"
+    },
+    {
+     "id": "web:scaliserealestate.com:ryan-scalise",
+     "reason": "merge:duplicate",
+     "detail": "li:scaliserealestate.com:ACwAAArtzn8Bj3SZqBq0knua5uMZzsc72GpftRw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000843,
+  "total_usd": 0.0568,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0568,
+  "usd_per_person": 0.0142
+ },
+ "timings": {
+  "total_seconds": 102.534,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.562,
+   "linkedin": 11.52,
+   "website": 79.06,
+   "extract": 0.028,
+   "label": 11.363,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-scaliserealestate-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-scaliserealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0568,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000155,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "scaliserealestate.com",
+    "record_id": "4db8d6d9-115a-424c-9294-e64201c264c9",
+    "identity": {
+     "attio_name": "Scalise Real Estate",
+     "site_name": "Scalise Real Estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/scalise-real-estate",
+     "linkedin": "https://www.linkedin.com/company/scalise-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/3892262",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://scaliserealestate.com/agents"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

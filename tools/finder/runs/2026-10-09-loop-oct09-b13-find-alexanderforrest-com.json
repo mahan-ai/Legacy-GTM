@@ -1,0 +1,277 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-alexanderforrest-com",
+ "label": "loop-oct09-b13-find-alexanderforrest-com",
+ "started": "2026-10-09T12:11:50Z",
+ "ended": "2026-10-09T12:12:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.223
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:alexanderforrest.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.307
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:alexanderforrest.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:alexanderforrest.com",
+     "reason": "website:redirected",
+     "detail": "afi-llc.com"
+    }
+   ],
+   "seconds": 20.924
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:alexanderforrest.com:ACwAAB8p4qwBuW2X7qDddLM_H5ZaQYh1JQLkxtk",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:alexanderforrest.com:ACwAAB2MgLoBdW1e3g-Ko_PjbypVdksOs-jkREk",
+     "reason": "label:title_noise",
+     "detail": "Owner Experience Specialist"
+    },
+    {
+     "id": "li:alexanderforrest.com:ACwAAGiq9pYBo-4cBbKIjgIeWrQIkxSU3frUDjU",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Chief Executive Officer"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:alexanderforrest.com:ACwAAFiMgh0BBHwcM13fA7hzx-_TG40lriezGIM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alexanderforrest.com:ACwAACjsj2wBmYv6Z0sH8Wa5THaB0Pfe3jDZnnk",
+     "reason": "label:company_mismatch",
+     "detail": "Alexander Forrest"
+    },
+    {
+     "id": "li:alexanderforrest.com:ACwAACjsj2wBmYv6Z0sH8Wa5THaB0Pfe3jDZnnk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alexanderforrest.com:ACwAABRB5dQB-Cvn2E5rL2AQmYp8RD5OiLBw3VE",
+     "reason": "label:company_mismatch",
+     "detail": "Alexander Forrest Investments LLC"
+    },
+    {
+     "id": "li:alexanderforrest.com:ACwAABRB5dQB-Cvn2E5rL2AQmYp8RD5OiLBw3VE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alexanderforrest.com:ACwAABEjzQYBZEnc76OIAnja3x3QshemLKWNs00",
+     "reason": "label:company_mismatch",
+     "detail": "Alexander Forrest"
+    },
+    {
+     "id": "li:alexanderforrest.com:ACwAABEjzQYBZEnc76OIAnja3x3QshemLKWNs00",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.062
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000457,
+  "total_usd": 0.1005,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1005,
+  "usd_per_person": 0.0084
+ },
+ "timings": {
+  "total_seconds": 42.517,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.223,
+   "linkedin": 11.307,
+   "website": 20.924,
+   "extract": 0.0,
+   "label": 10.062,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-alexanderforrest-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-alexanderforrest-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1005,
+   "by_kind": {
+    "persona_profile": 0.1,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000138,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "alexanderforrest.com",
+    "record_id": "1a20c4b6-f17d-4254-853b-0f2fd11e0216",
+    "identity": {
+     "attio_name": "Afi",
+     "site_name": "AFI, LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/alexander-forrest-investments-llc",
+     "linkedin": "https://www.linkedin.com/company/alexander-forrest-investments-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'alexanderforrest'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 12,
+    "by_persona": {
+     "C-suite": 8,
+     "Leasing manager": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Leasing manager": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 12
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,371 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-thekregroup-com",
+ "label": "loop-oct08-b11-find-thekregroup-com",
+ "started": "2026-10-08T21:42:33Z",
+ "ended": "2026-10-08T21:42:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.333
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:thekregroup.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.705
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:thekregroup.com",
+     "reason": "website:budget_exceeded",
+     "detail": "llm_extract"
+    }
+   ],
+   "flags": [],
+   "seconds": 10.208
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 39,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:thekregroup.com:ACwAAGgJ-4MBodWmH7OCdZxbmw4QJxLt4BuhBQ0",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAATKHD0B5S0pZDp2iX0ZZGNF9nT_G-U5l-0",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAFOjpuUBYGZ0eey9FHu7ipg1Et0FJp8TVLA",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAADkq8YABEhx7E7OmmddWJp418yA6VqMES-Q",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAAAn2kIBu9O8qFwubo68gIt7j_SFYVOcpSg",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAAGKe_ABFVuOcXKJCSz7Waoj1ne5wQeLlSY",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAEKKixEByDArif1AU6MNiau0A-O9HLuUlRk",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAACF3mckBePtr87fdHYxYK0EVPCoN9uO9PNI",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAEKtPmMBqK85wDb2gVLlfna6KV5kw_p0QM0",
+     "reason": "label:not_target",
+     "detail": "Senior Leasing Administrator"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAACCF4x4Bf0-2AX41efizJzUjwKVTpxnzSkM",
+     "reason": "label:title_noise",
+     "detail": "Leasing Administrative Assistant"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAGt0VnkBUyItXxPVVnNToW2nCzqTR1if-1I",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAADXOrIBagidOIFfJ_7G7SD1uP2z_cKIC6E",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAABOCAUMBx_FpOApdLXK9nSN0cjXUMwo6GVo",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAFMSZzUBVKXPZ7Axrh4AUeuEr9kz9w4KUNM",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAAEIQKQB9dOLmif24dd5FGqRSxCcLyPFZ3Y",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAB99o70BH5nlr2M9c8N3LBbLqHGa9btDo-Q",
+     "reason": "label:not_target",
+     "detail": "Event+Content Assistant"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAADS3MfEB6qSHofdKwLvQ4tdqVD3_0U-dbq0",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAAHKaPoBnoKHmc75Ve8OM_8MxzmLtNCoeP0",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAAJ6DcsBo7XpJcgzXGe_ZEpN1EZAti8OFAQ",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions "
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thekregroup.com:ACwAAATKHD0B5S0pZDp2iX0ZZGNF9nT_G-U5l-0",
+     "reason": "label:company_mismatch",
+     "detail": "KRE GROUP L.L.C."
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAFOjpuUBYGZ0eey9FHu7ipg1Et0FJp8TVLA",
+     "reason": "label:company_mismatch",
+     "detail": "kRE"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAADkq8YABEhx7E7OmmddWJp418yA6VqMES-Q",
+     "reason": "label:company_mismatch",
+     "detail": "KRE Lending Group & KRE Holdings"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAAAn2kIBu9O8qFwubo68gIt7j_SFYVOcpSg",
+     "reason": "label:company_mismatch",
+     "detail": "nonprofit-share"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAAGKe_ABFVuOcXKJCSz7Waoj1ne5wQeLlSY",
+     "reason": "label:company_mismatch",
+     "detail": "KRE"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAEKKixEByDArif1AU6MNiau0A-O9HLuUlRk",
+     "reason": "label:company_mismatch",
+     "detail": "Kushner Real Estate Group"
+    },
+    {
+     "id": "li:thekregroup.com:ACwAAGt0VnkBUyItXxPVVnNToW2nCzqTR1if-1I",
+     "reason": "label:company_mismatch",
+     "detail": "KRE"
+    }
+   ],
+   "seconds": 0.003
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:thekregroup.com",
+     "reason": "result:source_failed",
+     "detail": "website:budget_exceeded"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.2,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0,
+  "total_usd": 0.2,
+  "accounts_searched": 1,
+  "people": 20,
+  "usd_per_account": 0.2,
+  "usd_per_person": 0.01
+ },
+ "timings": {
+  "total_seconds": 22.249,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.333,
+   "linkedin": 11.705,
+   "website": 10.208,
+   "extract": 0.0,
+   "label": 0.003,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-thekregroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-thekregroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.2,
+   "by_kind": {
+    "persona_profile": 0.2
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 12,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {
+     "budget": 12
+    },
+    "unanswered": {
+     "thekregroup.com": 12
+    }
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "thekregroup.com",
+    "record_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+    "identity": {
+     "attio_name": "Kre Group",
+     "site_name": "Kushner Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-kre-group",
+     "linkedin": "https://www.linkedin.com/company/the-kre-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 9
+     },
+     "L": {
+      "status": "passed",
+      "people": 22
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "website:budget_exceeded",
+    "pages": [],
+    "people_found": 20,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing manager": 3,
+     "Leasing agent": 11
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing manager": 3,
+   "Leasing agent": 11
+  },
+  "found_via_counts": {
+   "linkedin": 20
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "thekregroup.com",
+    "detail": "website:budget_exceeded",
+    "people_found": 20
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 1,
+   "label_rows": 12,
+   "accounts": [
+    "thekregroup.com"
+   ]
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,464 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-specializedpropertymanagementorlando-com",
+ "label": "research-oct09b-find-specializedpropertymanagementorlando-com",
+ "started": "2026-10-09T13:37:07Z",
+ "ended": "2026-10-09T13:39:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.02
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "pull:specializedpropertymanagementorlando.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:specializedpropertymanagementorlando.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:specializedpropertymanagementorlando.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:specializedpropertymanagementorlando.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/specialized247 -> https://www.linkedin.com/company/presidential-group-south"
+    }
+   ],
+   "seconds": 23.827
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:specializedpropertymanagementorlando.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 83.885
+  },
+  {
+   "name": "extract",
+   "arrived": 28,
+   "passed": 28,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.098
+  },
+  {
+   "name": "label",
+   "arrived": 43,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAAu5MYBZZ_7HP7ci6KaiEgZY7VFXzhwUlo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAGyAGABwdGcaSLHaLuhYpiwcs5Tgdbnf1o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAB5JSYMBwpkuq0thNpjtRL_0SIhnJIBCnsc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAADCFlJ4BeE2uZqZm2xqab8ZPDLNJCsqzvhQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAACOHudYBWY-oEh3s31iP8ZiBuLEMjFytEQw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAD2VvD8B7BqO4aWLH0EekyaNXi9_gVzycDA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAC7_RQ4BmkkfzCJwsNlKv4lQ8Xx_WGpEgzc",
+     "reason": "label:not_target",
+     "detail": "Lease Renewals Coordinator "
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAABMvV7ABbCfGRzH-L9JmlgixhU7aPHLwOeg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAEjc2wBcydgP2vx4H8lxDgH5Ds0CVK6LLM",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAyGkBEBhBw5mb0NQ4ZFyUTRqZc7ps8kpAU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAS-InYByrQ3fMnyBfq4-Cumht6sDEC2aKA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAABM7aagBc5jRhhXTFdbd_auFuQrR_82nHW4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:michael-jeppson",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:jennifer-potter",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:kristin-moore",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:sergio-ordaz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:alexia-calton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:kim-palmer",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:jamee-vandermolen",
+     "reason": "label:not_target",
+     "detail": "Sr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:kristen-day",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:marie-ellanita",
+     "reason": "label:not_target",
+     "detail": "Jr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:nica-kho",
+     "reason": "label:not_target",
+     "detail": "Jr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:nick-guadagnino",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:aaron-miles",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:alejandro-ramirez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:seantel-hopkins",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:romulo-reyes",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:kyle-delmar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:nio-cinco",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:evan-terana",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:nena-mercer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:michael-pineda",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAAu5MYBZZ_7HP7ci6KaiEgZY7VFXzhwUlo",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAGyAGABwdGcaSLHaLuhYpiwcs5Tgdbnf1o",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAABMvV7ABbCfGRzH-L9JmlgixhU7aPHLwOeg",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAS-InYByrQ3fMnyBfq4-Cumht6sDEC2aKA",
+     "reason": "label:company_mismatch",
+     "detail": "Presidential Group South"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAABM7aagBc5jRhhXTFdbd_auFuQrR_82nHW4",
+     "reason": "label:company_mismatch",
+     "detail": "PRESIDENTIAL GROUP SOUTH LLC"
+    }
+   ],
+   "seconds": 24.018
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.14,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001212,
+  "total_usd": 0.1482,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.1482,
+  "usd_per_person": 0.0185
+ },
+ "timings": {
+  "total_seconds": 132.849,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.02,
+   "linkedin": 23.827,
+   "website": 83.885,
+   "extract": 0.098,
+   "label": 24.018,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-specializedpropertymanagementorlando-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-specializedpropertymanagementorlando-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1482,
+   "by_kind": {
+    "persona_profile": 0.14,
+    "exa_company": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 17,
+    "distinct_rows": 17,
+    "batches": 1,
+    "answered": 17,
+    "retried": 0,
+    "usd": 0.000404,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "specializedpropertymanagementorlando.com",
+    "record_id": "a895bcdf-58f0-434d-bc02-fd07fd244582",
+    "identity": {
+     "attio_name": "Specialized Property Management Orlando Florida",
+     "site_name": "Specialized Property Management Orlando",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/specialized247",
+     "linkedin": "https://www.linkedin.com/company/presidential-group-south",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/specialized247 -> https://www.linkedin.com/company/presidential-group-south",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://specializedpropertymanagementorlando.com/our-team/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "specializedpropertymanagementorlando.com",
+     "old": "https://www.linkedin.com/company/specialized247",
+     "new": "https://www.linkedin.com/company/presidential-group-south",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

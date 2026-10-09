@@ -1,0 +1,299 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-rpmiowa-com",
+ "label": "loop-oct09-b18-find-rpmiowa-com",
+ "started": "2026-10-09T16:23:52Z",
+ "ended": "2026-10-09T16:24:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.256
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:rpmiowa.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rpmiowa.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.525
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rpmiowa.com",
+     "reason": "website:redirected",
+     "detail": "rpmiowa.app"
+    }
+   ],
+   "seconds": 25.052
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.014
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:rpmiowa.com:ACwAAEFMjFoBerDv6tVdHxo5mNuUYRWFMdlMjmk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmiowa.com:shelbi-pitts",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmiowa.com:caleb-schafbuch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmiowa.com:candis-kerlin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmiowa.com:angela-canelos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmiowa.com:brooke-mettille",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmiowa.com:jacob-thompson",
+     "reason": "label:board_or_advisor",
+     "detail": "Property Management Advisor"
+    },
+    {
+     "id": "web:rpmiowa.com:gillian-brock",
+     "reason": "label:not_target",
+     "detail": "Sales & Onboarding Coordinator"
+    },
+    {
+     "id": "web:rpmiowa.com:aaron-scott",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:rpmiowa.com:alejandra-valenciana",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmiowa.com:harrison-griess",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:rpmiowa.com:brett-romig",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rpmiowa.com:anthony-rodriguez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmiowa.com:julio-silva",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rpmiowa.com:ACwAACXdgfABxUQUTIHX8uI2nIMk1dj4X5vl0Tc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.091
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.048,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000676,
+  "total_usd": 0.0487,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0487,
+  "usd_per_person": 0.0487
+ },
+ "timings": {
+  "total_seconds": 55.938,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.256,
+   "linkedin": 11.525,
+   "website": 25.052,
+   "extract": 0.014,
+   "label": 19.091,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-rpmiowa-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-rpmiowa-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0487,
+   "by_kind": {
+    "persona_profile": 0.048,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000283,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rpmiowa.com",
+    "record_id": "46d88c9d-6286-4ffd-ada8-0d308410cf3b",
+    "identity": {
+     "attio_name": "Rpm Iowa",
+     "site_name": "Des Moines Property Management Services",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rpm-iowa",
+     "linkedin": "https://www.linkedin.com/company/rpm-iowa",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rpmiowa.app/team/"
+    ],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

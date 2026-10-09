@@ -1,0 +1,380 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-borgerresidential-com",
+ "label": "loop-oct09-b13-find-borgerresidential-com",
+ "started": "2026-10-09T12:12:34Z",
+ "ended": "2026-10-09T12:13:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.21
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:borgerresidential.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.517
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.563
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 26,
+   "stopped": [
+    {
+     "id": "li:borgerresidential.com:ACwAAAjMc9IBWljGQ5r9xYjjmT9Ruj9SWa-yv4o",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAC5T3qcBIU9I90U9JDr8v8ssesWiRf11muE",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAFdA2vYB3WFfwRoRM2tgXj9hdV0je-Qm_TA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAAAcZOQB9d7KAYNlhgU9TRAHIZCMqiakvHk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAAG6IvoB3WFdYiknle2ltQRcGkWmjcb94mY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAACKjTPEBvuz4PghNCQkJ1djBs4R_B8H6Xbs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAACFj2lwBqJMJcDP8kvMkrKwTkTg0AzWwGi8",
+     "reason": "label:not_target",
+     "detail": "Resident Coordinator"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAAoimN4BUqDxyU2Dhy8Squ96XZN8WUrVZ9c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:borgerresidential.com:patricia-waddy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:borgerresidential.com:akilah-rollocks",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:borgerresidential.com:ACwAAASH_DsBMt385mRYELlwHKkPJtxBTjTRB0g",
+     "reason": "label:company_mismatch",
+     "detail": "Borger Management, Inc."
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAASH_DsBMt385mRYELlwHKkPJtxBTjTRB0g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAAp-q6EBi936jj7JZv0T5Ssm6Ee03eveSSE",
+     "reason": "label:company_mismatch",
+     "detail": "Borger Management, Inc."
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAAp-q6EBi936jj7JZv0T5Ssm6Ee03eveSSE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAAGR2lgB-xntVQdQU_dAGqZ_UNhJkSNFZKc",
+     "reason": "label:company_mismatch",
+     "detail": "Borger Management Inc"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAAGR2lgB-xntVQdQU_dAGqZ_UNhJkSNFZKc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAACf5LjwBBTsI75qmlgtfCsCzX_Q_M5NGB3Q",
+     "reason": "label:company_mismatch",
+     "detail": "Borger Management Inc"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAACf5LjwBBTsI75qmlgtfCsCzX_Q_M5NGB3Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAASb3pMBC64RBjIcJ9p_3pS3dxtZ91kxvR4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAACmg-hYBMRdjqxBxKhnMXlUNHwNxlODVr14",
+     "reason": "label:company_mismatch",
+     "detail": "Borger Management Inc"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAACmg-hYBMRdjqxBxKhnMXlUNHwNxlODVr14",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAABmOuhMBk5kIzd8p9C7zEYQT9LxVjIWS8i0",
+     "reason": "label:company_mismatch",
+     "detail": "Borger Management Inc"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAABmOuhMBk5kIzd8p9C7zEYQT9LxVjIWS8i0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAADDDsIUBGAmxxsdFqg_3KX2reFTKHvWpXt0",
+     "reason": "label:company_mismatch",
+     "detail": "Borger Management Inc"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAADDDsIUBGAmxxsdFqg_3KX2reFTKHvWpXt0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAClc3V8BKfRocSNX-yYX9DRUg665uNsmZug",
+     "reason": "label:company_mismatch",
+     "detail": "Borger Management Inc"
+    },
+    {
+     "id": "li:borgerresidential.com:ACwAAClc3V8BKfRocSNX-yYX9DRUg665uNsmZug",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 26.535
+  },
+  {
+   "name": "merge",
+   "arrived": 26,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "li:borgerresidential.com:ACwAAAp-q6EBi936jj7JZv0T5Ssm6Ee03eveSSE",
+     "reason": "merge:duplicate",
+     "detail": "li:borgerresidential.com:ACwAAASH_DsBMt385mRYELlwHKkPJtxBTjTRB0g"
+    },
+    {
+     "id": "web:borgerresidential.com:claudia-herrera",
+     "reason": "merge:duplicate",
+     "detail": "li:borgerresidential.com:ACwAAAGR2lgB-xntVQdQU_dAGqZ_UNhJkSNFZKc"
+    },
+    {
+     "id": "web:borgerresidential.com:timothy-taylor",
+     "reason": "merge:duplicate",
+     "detail": "li:borgerresidential.com:ACwAAADZu8kBoDwS9W9Rxtt49dC9l3uU73BmyGc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:borgerresidential.com:ACwAAAp-q6EBi936jj7JZv0T5Ssm6Ee03eveSSE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:borgerresidential.com:ACwAAASH_DsBMt385mRYELlwHKkPJtxBTjTRB0g"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.168,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000779,
+  "total_usd": 0.1688,
+  "accounts_searched": 1,
+  "people": 23,
+  "usd_per_account": 0.1688,
+  "usd_per_person": 0.0073
+ },
+ "timings": {
+  "total_seconds": 80.828,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.21,
+   "linkedin": 11.517,
+   "website": 41.563,
+   "extract": 0.003,
+   "label": 26.535,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-borgerresidential-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-borgerresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1688,
+   "by_kind": {
+    "persona_profile": 0.168,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000407,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "borgerresidential.com",
+    "record_id": "1e4ffe3c-e2ed-4595-bfaa-8be543f0b89c",
+    "identity": {
+     "attio_name": "Borger Residential",
+     "site_name": "Borger Residential",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/borgerresidential",
+     "linkedin": "https://www.linkedin.com/company/borgerresidential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 21
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://borgerresidential.com/about-us/"
+    ],
+    "people_found": 23,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 17
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 17
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 20,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

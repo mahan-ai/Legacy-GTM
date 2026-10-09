@@ -1,0 +1,307 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-hurleygroup-net",
+ "label": "loop-oct09-b17-find-hurleygroup-net",
+ "started": "2026-10-09T16:19:55Z",
+ "ended": "2026-10-09T16:21:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.058
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:hurleygroup.net:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.629
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.897
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:hurleygroup.net:1",
+     "reason": "extract:site_email",
+     "detail": "kristin.dolan@hurleygroup.net"
+    },
+    {
+     "id": "xr:hurleygroup.net:2",
+     "reason": "extract:site_email",
+     "detail": "alisha.woods@hurleygroup.net"
+    },
+    {
+     "id": "xr:hurleygroup.net:6",
+     "reason": "extract:site_email",
+     "detail": "darlene.reilly@hurleygroup.net"
+    },
+    {
+     "id": "xr:hurleygroup.net:7",
+     "reason": "extract:site_email",
+     "detail": "owen.stewart@hurleygroup.net"
+    }
+   ],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:hurleygroup.net:ACwAAAgSIeEBtBgfa1pqjBaKqQd1-eF9pebvZG0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hurleygroup.net:ACwAAA8ZdYABGqwiSXLCANPgIKqrwuMD_BGGLEU",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "li:hurleygroup.net:ACwAAAg6sAEBGHLnOsE-6B3wSXQeptaUpPal4l0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hurleygroup.net:ACwAAAY5HSkBP6uzmha2IU20hNFp1aaFLlzM5yI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hurleygroup.net:kristin-dolan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hurleygroup.net:alisha-woods",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:hurleygroup.net:lance-delisser",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:hurleygroup.net:michael-rivera",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:hurleygroup.net:fred-papale",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:hurleygroup.net:darlene-reilly",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hurleygroup.net:owen-stewart",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hurleygroup.net:ACwAACjOl5sB_ZbdBA4bIAXjK_scjT2cXdBV1kE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.867
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:hurleygroup.net:ACwAAADXg8sBnF5hfvQIDQTimGpbxTC7SGgbkgE",
+     "reason": "merge:duplicate",
+     "detail": "li:hurleygroup.net:ACwAAAAmF9IBee6sjnN0bYOQx56uu_9RVc45jqE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hurleygroup.net:ACwAAADXg8sBnF5hfvQIDQTimGpbxTC7SGgbkgE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:hurleygroup.net:ACwAAAAmF9IBee6sjnN0bYOQx56uu_9RVc45jqE"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.076,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000695,
+  "total_usd": 0.0767,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0767,
+  "usd_per_person": 0.0153
+ },
+ "timings": {
+  "total_seconds": 71.454,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.058,
+   "linkedin": 12.629,
+   "website": 32.897,
+   "extract": 0.003,
+   "label": 24.867,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-hurleygroup-net-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-hurleygroup-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0767,
+   "by_kind": {
+    "persona_profile": 0.076,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000348,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hurleygroup.net",
+    "record_id": "38dd5c6b-79cf-4e35-aa93-7ef62a083e47",
+    "identity": {
+     "attio_name": "The Hurley Group",
+     "site_name": "The Hurley Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-hurley-group",
+     "linkedin": "https://www.linkedin.com/company/the-hurley-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.hurleygroup.net/meet-the-team"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

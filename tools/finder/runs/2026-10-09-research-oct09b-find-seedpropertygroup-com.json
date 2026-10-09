@@ -1,0 +1,403 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-seedpropertygroup-com",
+ "label": "research-oct09b-find-seedpropertygroup-com",
+ "started": "2026-10-09T13:34:53Z",
+ "ended": "2026-10-09T13:35:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.095
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:seedpropertygroup.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:seedpropertygroup.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.43
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:seedpropertygroup.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 35.124
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:seedpropertygroup.com:0",
+     "reason": "extract:site_email",
+     "detail": "tammy@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:2",
+     "reason": "extract:site_email",
+     "detail": "amanda@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:3",
+     "reason": "extract:site_email",
+     "detail": "amymintz@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:5",
+     "reason": "extract:site_email",
+     "detail": "ashley@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:7",
+     "reason": "extract:site_email",
+     "detail": "juliet@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:8",
+     "reason": "extract:site_email",
+     "detail": "kam@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:9",
+     "reason": "extract:site_email",
+     "detail": "karol@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:10",
+     "reason": "extract:site_email",
+     "detail": "leslie@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:11",
+     "reason": "extract:site_email",
+     "detail": "kaitlyn@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:12",
+     "reason": "extract:site_email",
+     "detail": "raz@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:13",
+     "reason": "extract:site_email",
+     "detail": "sabrina@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:14",
+     "reason": "extract:site_email",
+     "detail": "sam@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:15",
+     "reason": "extract:site_email",
+     "detail": "sara@seedpropertygroup.com"
+    },
+    {
+     "id": "xr:seedpropertygroup.com:16",
+     "reason": "extract:site_email",
+     "detail": "abby@seedpropertygroup.com"
+    }
+   ],
+   "seconds": 0.104
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:seedpropertygroup.com:ACwAABx2hOgBGGM5e2LUXkj4mq3rdHTwtfv_8ac",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor"
+    },
+    {
+     "id": "web:seedpropertygroup.com:kristofer-kasper",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:amanda-dimova",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:amy-mintz",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:amy-mosier",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:ashley-rodgers",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:dominique-anderson",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:juliet-mccabe",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:kam-mccoy",
+     "reason": "label:not_target",
+     "detail": "Director of Development | REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:karol-maki",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:leslie-breeland",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:kaitlyn-luzarraga",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:raz-khandpur",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:sabrina-kennedy",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:sam-soldo",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:sara-arteaga",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:seedpropertygroup.com:abby-batterton",
+     "reason": "label:title_noise",
+     "detail": "Team Executive Assistant | REALTOR\u00ae"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:seedpropertygroup.com:ACwAAB9wWZgBUrSOa889zRdKr8nJrDVv9RNmr-0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:seedpropertygroup.com:tammy-young",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.572
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:seedpropertygroup.com:tammy-young",
+     "reason": "merge:duplicate",
+     "detail": "li:seedpropertygroup.com:ACwAAADZPJUBFV-ny83tNBiha6oVobv5K_fZb98"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:seedpropertygroup.com:ACwAAADZPJUBFV-ny83tNBiha6oVobv5K_fZb98",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADZPJUBFV-ny83tNBiha6oVobv5K_fZb98 -> https://www.linkedin.com/in/tammy-young-a999264"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000778,
+  "total_usd": 0.0528,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0528,
+  "usd_per_person": 0.0264
+ },
+ "timings": {
+  "total_seconds": 59.325,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.095,
+   "linkedin": 11.43,
+   "website": 35.124,
+   "extract": 0.104,
+   "label": 12.572,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-seedpropertygroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-seedpropertygroup-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-seedpropertygroup-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0528,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000156,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "seedpropertygroup.com",
+    "record_id": "ed5efafb-1ff9-42d5-88b0-6ae34660c7d5",
+    "identity": {
+     "attio_name": "Seed Property Group",
+     "site_name": "SEED Property Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/seed-property-group",
+     "linkedin": "https://www.linkedin.com/company/seed-property-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/10632854",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://seedpropertygroup.com/meet-the-team/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

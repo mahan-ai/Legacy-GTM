@@ -1,0 +1,313 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-jgpetrucci-com",
+ "label": "loop-oct09-b20-find-jgpetrucci-com",
+ "started": "2026-10-09T16:30:00Z",
+ "ended": "2026-10-09T16:31:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.167
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:jgpetrucci.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.446
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 51.543
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.038
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:jgpetrucci.com:ACwAAAOoMBEBg0dAG3gVu5BJcbMmddPA-l8gfHk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jgpetrucci.com:ACwAAGM1FsQBcEEQShEbP8C977yKhCnjswa6-gc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jgpetrucci.com:ACwAAAwD57sBTAHVwEckAr0Bd4y19dFKD2f6z90",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jgpetrucci.com:chris-amass",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "web:jgpetrucci.com:dominick-baker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jgpetrucci.com:tian-bao",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant, Assistant Lease Administrator, and occasionally an Accounting Assistant"
+    },
+    {
+     "id": "web:jgpetrucci.com:zoe-boone",
+     "reason": "label:not_target",
+     "detail": "Marketing Coordinator"
+    },
+    {
+     "id": "web:jgpetrucci.com:matthew-campbell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jgpetrucci.com:joe-correia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jgpetrucci.com:michael-duffy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jgpetrucci.com:taryn-earl",
+     "reason": "label:title_noise",
+     "detail": "Personal Assistant to Jim Petrucci and Office Manager"
+    },
+    {
+     "id": "web:jgpetrucci.com:joni-elekes",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management as well as a Lease Administrator"
+    },
+    {
+     "id": "web:jgpetrucci.com:julia-iorio",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:jgpetrucci.com:theresa-nyce",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:jgpetrucci.com:peter-polt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jgpetrucci.com:kaila-stracuzzi",
+     "reason": "label:title_noise",
+     "detail": "Assistant to CFO Michael Shwertfeger"
+    },
+    {
+     "id": "web:jgpetrucci.com:janelle-varga",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    }
+   ],
+   "flags": [],
+   "seconds": 33.162
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:jgpetrucci.com:joe-petrucci",
+     "reason": "merge:duplicate",
+     "detail": "li:jgpetrucci.com:ACwAACp_aHkBa_AQlggRhiFf_1GjTJa6pJoYpMo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jgpetrucci.com:ACwAACp_aHkBa_AQlggRhiFf_1GjTJa6pJoYpMo",
+     "reason": "merge:name_variant",
+     "detail": "Joe Petrucci (web:jgpetrucci.com:joe-petrucci)"
+    }
+   ],
+   "seconds": 0.008
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001177,
+  "total_usd": 0.0652,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0652,
+  "usd_per_person": 0.0163
+ },
+ "timings": {
+  "total_seconds": 97.364,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.167,
+   "linkedin": 11.446,
+   "website": 51.543,
+   "extract": 0.038,
+   "label": 33.162,
+   "merge": 0.008,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-jgpetrucci-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-jgpetrucci-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0652,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000421,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jgpetrucci.com",
+    "record_id": "55f0c163-6767-4eda-a1d3-2e454d253f96",
+    "identity": {
+     "attio_name": "J.g. Petrucci Company",
+     "site_name": "J.G. Petrucci Company, Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/jgpetrucci87",
+     "linkedin": "https://www.linkedin.com/company/jgpetrucci87",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/803705",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.jgpetrucci.com/about/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

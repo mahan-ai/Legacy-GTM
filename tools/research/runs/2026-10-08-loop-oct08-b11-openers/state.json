@@ -1,0 +1,1914 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-08-loop-oct08-b11-openers",
+ "label": "loop-oct08-b11-openers",
+ "started": "2026-10-08T22:41:39Z",
+ "today": "2026-10-08",
+ "source": "tools/planner/runs/2026-10-06-loop-oct08-b11-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-08-loop-oct08-b11-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "14ac4d63-f962-4d70-867b-09ea9224866d": {
+   "record_id": "14ac4d63-f962-4d70-867b-09ea9224866d",
+   "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+   "first_name": "Murray",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "thekregroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "18 Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+     "domain": "thekregroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; KRE Group is an apartment-community operator (apartments.com: 25 communities, 8,261 units across NJ/PA); thekregroup.com/portfolio/residential/ lists ~19 of its own communities including 18 Park, 351 Marin, 485 Marin, Bay 151, Journal Squared. No per-unit days-on-market figures exist for this model, so category is no_days per the method's rule for apartment-community operators."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+     "domain": "thekregroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "18 Park",
+     "source_url": "https://www.apartments.com/pmc/the-kre-group/snvpk97/",
+     "evidence": "18 Park is listed on thekregroup.com/portfolio/residential/ as a KRE Group community ('With KRE Since 2014'); apartments.com's KRE Group PMC page shows it actively priced (Studio-1Bed $3,143-$3,845). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "8",
+    "18",
+    "19",
+    "25",
+    "143",
+    "151",
+    "261",
+    "351",
+    "485",
+    "845",
+    "2014"
+   ],
+   "body": ""
+  },
+  "ec16c302-2cc2-4e3a-99a7-c0a99d652aef": {
+   "record_id": "ec16c302-2cc2-4e3a-99a7-c0a99d652aef",
+   "account_id": "25dca1fb-0b91-4114-a366-3fed485d5ced",
+   "first_name": "Vivian",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "wpirealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "2152 N 112th St Unit 308",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "25dca1fb-0b91-4114-a366-3fed485d5ced",
+     "domain": "wpirealestate.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; wpirealestate.appfolio.com/listings includes '2152 N 112th St, Unit 308, Seattle, WA 98133' among its 37 current listings. Its Zillow page's price history shows the latest 'Listed for rent' event on 8/3/2026 ($1,800), giving 66 days as of 2026-10-08 (today minus listed date), via https://www.zillow.com/homes/2152-N-112th-St-308-Seattle,-WA-98133_rb/. Checked 21 of 37 WPI addresses on Zillow: other under-70-day candidates were newer (3323 Tarabochia St 64d, 10606 Kline St SW #7 51d, 4343 Roosevelt Way NE #304 27d, 12215 NE 105th St 34d, 22925 79th Pl W Unit D 36d); several older-looking ones were excluded for being 70+ days (10700 24th Ave NE Unit E 80d, 2805 NE 125th St #501 92d, 400 E Denny Way #301 78d, 8510 Midvale Ave N #B 119d, 940 N 103rd St APT 5 97d, 4315 7th Ave NE #306 113d+)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "25dca1fb-0b91-4114-a366-3fed485d5ced",
+     "domain": "wpirealestate.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "2152 N 112th St Unit 308",
+     "source_url": "https://www.zillow.com/homes/2152-N-112th-St-308-Seattle,-WA-98133_rb/",
+     "evidence": "Address and unit number exactly match an entry (listing id 955) on WPI's own AppFolio feed at wpirealestate.appfolio.com/listings. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "25dca1fb-0b91-4114-a366-3fed485d5ced",
+     "domain": "wpirealestate.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "66",
+     "source_url": "https://www.zillow.com/homes/2152-N-112th-St-308-Seattle,-WA-98133_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-03"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "5",
+    "7",
+    "8",
+    "03",
+    "08",
+    "10",
+    "21",
+    "24",
+    "27",
+    "34",
+    "36",
+    "37",
+    "51",
+    "64",
+    "66",
+    "70",
+    "78",
+    "79",
+    "80",
+    "92",
+    "97",
+    "103",
+    "105",
+    "112",
+    "113",
+    "119",
+    "125",
+    "301",
+    "304",
+    "306",
+    "308",
+    "400",
+    "501",
+    "800",
+    "940",
+    "955",
+    "2026",
+    "2152",
+    "2805",
+    "3323",
+    "4315",
+    "4343",
+    "8510",
+    "10606",
+    "10700",
+    "12215",
+    "22925",
+    "98133"
+   ],
+   "body": ""
+  },
+  "d4396f52-4fe9-4b0d-a855-7d168f27523e": {
+   "record_id": "d4396f52-4fe9-4b0d-a855-7d168f27523e",
+   "account_id": "00e79579-48e3-4713-bb7a-901c988a45a6",
+   "first_name": "Rhonda",
+   "job_title": "Senior Vice President Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "grandpeaks.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Walker Landing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "00e79579-48e3-4713-bb7a-901c988a45a6",
+     "domain": "grandpeaks.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Walker Landing (2205 S Racine Way, Aurora, CO), one of Grand Peaks' 39 active assets, shows multiple current 2-bed (B1/B2/B3) units available now or in the coming weeks across Apartments.com, Realtor.com, and Sunny.com (the latter timestamped 'last updated about 2 hours ago'), all referencing Grand Peaks Property Management."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "00e79579-48e3-4713-bb7a-901c988a45a6",
+     "domain": "grandpeaks.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the 2-bed at Walker Landing",
+     "source_url": "https://www.sunny.com/co/aurora/walker-landing",
+     "evidence": "The applicant-rights disclosure on Walker Landing's own listing text explicitly names 'Grand Peaks Property Management' as the leasing entity; liveatwalkerlanding.com is the community's official branded site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "39",
+    "2205"
+   ],
+   "body": ""
+  },
+  "4887f7ec-ddca-47aa-ade5-20bd3a64a95d": {
+   "record_id": "4887f7ec-ddca-47aa-ade5-20bd3a64a95d",
+   "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+   "first_name": "Jesse",
+   "job_title": "Regional Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "thekregroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "18 Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+     "domain": "thekregroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; KRE Group is an apartment-community operator (apartments.com: 25 communities, 8,261 units across NJ/PA); thekregroup.com/portfolio/residential/ lists ~19 of its own communities including 18 Park, 351 Marin, 485 Marin, Bay 151, Journal Squared. No per-unit days-on-market figures exist for this model, so category is no_days per the method's rule for apartment-community operators."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+     "domain": "thekregroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "18 Park",
+     "source_url": "https://www.apartments.com/pmc/the-kre-group/snvpk97/",
+     "evidence": "18 Park is listed on thekregroup.com/portfolio/residential/ as a KRE Group community ('With KRE Since 2014'); apartments.com's KRE Group PMC page shows it actively priced (Studio-1Bed $3,143-$3,845). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "8",
+    "18",
+    "19",
+    "25",
+    "143",
+    "151",
+    "261",
+    "351",
+    "485",
+    "845",
+    "2014"
+   ],
+   "body": ""
+  },
+  "bf6a1abf-e52f-4f84-ba9e-3c34d86fd1ee": {
+   "record_id": "bf6a1abf-e52f-4f84-ba9e-3c34d86fd1ee",
+   "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+   "first_name": "Molly",
+   "job_title": "Senior Commercial Property & Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "nordblom.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the A1 1-bedroom at Linea Cambridge",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+     "domain": "nordblom.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; nordblom.com/property/linea-cambridge/ identifies Linea Cambridge (1 Whittemore Ave, Cambridge) as a Nordblom property; lineacambridge.com/floorplans/a1 shows one live, bookable unit with no explicit days-on-market figure, matching the apartment-community no_days rule. Nordblom's RentCafe test instance (nordblom.reslisting.com) appeared to be an unconfigured demo page, not used for attribution."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+     "domain": "nordblom.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the A1 1-bedroom at Linea Cambridge",
+     "source_url": "https://www.lineacambridge.com/floorplans/a1",
+     "evidence": "Linea Cambridge is listed on nordblom.com/property/linea-cambridge/ as a Nordblom-managed community; its own leasing site lineacambridge.com shows Floor Plan A1 with '1 Apartment Available' (Apartment #412, starting $3,391). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "391",
+    "412"
+   ],
+   "body": ""
+  },
+  "e9f944d0-4a2c-48b8-8caf-b310e95dad62": {
+   "record_id": "e9f944d0-4a2c-48b8-8caf-b310e95dad62",
+   "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+   "first_name": "Michael",
+   "job_title": "Residential Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "thornhillproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "a 1-bed at St. James Place Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+     "domain": "thornhillproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Thornhill Properties (Baltimore, est. 1986) manages a mix of named apartment communities (St. James Place at 301/319 W Franklin St, Whitelock Apartments, 1817 Maryland Ave) and scattered townhomes/offices, all on one AppFolio feed with ~20 current listings. Unit #311 at 301 W Franklin St shows 'Available 9/1/26', one of the oldest available-dates on the feed, but Zillow's page for this unit showed no rent price history/listing data to confirm a days-on-market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+     "domain": "thornhillproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "a 1-bed at St. James Place Apartments",
+     "source_url": "https://thornhill.appfolio.com/listings",
+     "evidence": "Listed directly on Thornhill Properties' own AppFolio feed (thornhill.appfolio.com/listings), which is linked from thornhillproperties.com's 'Multifamily Leasing' section. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "9",
+    "20",
+    "26",
+    "301",
+    "311",
+    "319",
+    "1817",
+    "1986"
+   ],
+   "body": ""
+  },
+  "0bed0c1c-66f4-4109-a877-3cec62ba5514": {
+   "record_id": "0bed0c1c-66f4-4109-a877-3cec62ba5514",
+   "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+   "first_name": "Allison",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "stoagroup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Waters at Heritage",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+     "domain": "stoagroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; stoagroup.com homepage/communities page lists Stoa's current portfolio including The Waters at Heritage; many other Stoa-built communities (e.g. Silver Oaks, Sweetwater, The Heights) are explicitly tagged 'Year Sold' on stoagroup.com, meaning Stoa no longer manages them, but The Waters at Heritage carries no such sold tag."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+     "domain": "stoagroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "The Waters at Heritage",
+     "source_url": "https://www.apartments.com/pmc/stoa-group/dvc9hdl/",
+     "evidence": "stoagroup.com's own site lists The Waters at Heritage (Year Built 2023, no 'Year Sold' tag) among its current communities, and Apartments.com's dedicated 'Stoa Group' PMC page confirms it as part of Stoa's current 11-community, 3,070-unit portfolio with live 1-3BR pricing ($1,327-$1,902). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "11",
+    "070",
+    "327",
+    "902",
+    "2023"
+   ],
+   "body": ""
+  },
+  "22383b47-1858-4ec8-8d9c-1a0febb2c922": {
+   "record_id": "22383b47-1858-4ec8-8d9c-1a0febb2c922",
+   "account_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+   "first_name": "Elizabeth",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "relisto.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "369 S 20th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+     "domain": "relisto.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; relisto.com/rentals lists '369 S 20th St, Richmond, CA 94804' among its 14 live rentals (relisto.com/rentals/442092409-369-s-20th-st-richmond-ca-94804/). Its Zillow page's price history shows the latest 'Listed for rent' event on 8/22/2026 ($3,400), giving 47 days as of 2026-10-08, via https://www.zillow.com/homes/369-S-20th-St-Richmond,-CA-94804_rb/. Checked all 14 ReLISTO addresses on Zillow: most other live rentals are much newer (2760 19th Ave Unit 26 at The Grove, 12 days; 1117 W Swain Rd #15, 27 days; 88 Townsend St #109, 18 days; 1545 Pine St #905, 7 days; 331 Campbell Ave #1, 4 days, explicitly 'presented by ReLISTO' in its Zillow description); the remaining 7 addresses (8 Octavia St, 2735 Larkin St, 2760 19th Ave's building sibling, 3678 17th St, 1 Hawthorne St, 1080 Sutter St, 1299 Bush St, 632 Cabrillo St) show as off-market/Zestimate-only pages on Zillow, i.e. not currently live rentals there."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+     "domain": "relisto.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "369 S 20th St",
+     "source_url": "https://www.zillow.com/homes/369-S-20th-St-Richmond,-CA-94804_rb/",
+     "evidence": "Listed on relisto.com's own rentals feed at relisto.com/rentals/442092409-369-s-20th-st-richmond-ca-94804/, branded 'ReLISTO'; confirmed still live on that page via a direct check today. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+     "domain": "relisto.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "47",
+     "source_url": "https://www.zillow.com/homes/369-S-20th-St-Richmond,-CA-94804_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-22"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "4",
+    "7",
+    "8",
+    "08",
+    "10",
+    "12",
+    "14",
+    "15",
+    "17",
+    "18",
+    "19",
+    "20",
+    "22",
+    "26",
+    "27",
+    "47",
+    "88",
+    "109",
+    "331",
+    "369",
+    "400",
+    "632",
+    "905",
+    "1080",
+    "1117",
+    "1299",
+    "1545",
+    "2026",
+    "2735",
+    "2760",
+    "3678",
+    "94804",
+    "442092409"
+   ],
+   "body": ""
+  },
+  "33451696-37db-4fd8-a863-e49bae3eaa02": {
+   "record_id": "33451696-37db-4fd8-a863-e49bae3eaa02",
+   "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+   "first_name": "WIlliam",
+   "job_title": "Leasing Consultant, Nightingale",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "nordblom.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the A1 1-bedroom at Linea Cambridge",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+     "domain": "nordblom.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; nordblom.com/property/linea-cambridge/ identifies Linea Cambridge (1 Whittemore Ave, Cambridge) as a Nordblom property; lineacambridge.com/floorplans/a1 shows one live, bookable unit with no explicit days-on-market figure, matching the apartment-community no_days rule. Nordblom's RentCafe test instance (nordblom.reslisting.com) appeared to be an unconfigured demo page, not used for attribution."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+     "domain": "nordblom.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the A1 1-bedroom at Linea Cambridge",
+     "source_url": "https://www.lineacambridge.com/floorplans/a1",
+     "evidence": "Linea Cambridge is listed on nordblom.com/property/linea-cambridge/ as a Nordblom-managed community; its own leasing site lineacambridge.com shows Floor Plan A1 with '1 Apartment Available' (Apartment #412, starting $3,391). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "391",
+    "412"
+   ],
+   "body": ""
+  },
+  "ccd772b3-e7cc-4844-966e-ca9ee0a3f73e": {
+   "record_id": "ccd772b3-e7cc-4844-966e-ca9ee0a3f73e",
+   "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+   "first_name": "Hal",
+   "job_title": "Senior Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "thornhillproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "a 1-bed at St. James Place Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+     "domain": "thornhillproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Thornhill Properties (Baltimore, est. 1986) manages a mix of named apartment communities (St. James Place at 301/319 W Franklin St, Whitelock Apartments, 1817 Maryland Ave) and scattered townhomes/offices, all on one AppFolio feed with ~20 current listings. Unit #311 at 301 W Franklin St shows 'Available 9/1/26', one of the oldest available-dates on the feed, but Zillow's page for this unit showed no rent price history/listing data to confirm a days-on-market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+     "domain": "thornhillproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "a 1-bed at St. James Place Apartments",
+     "source_url": "https://thornhill.appfolio.com/listings",
+     "evidence": "Listed directly on Thornhill Properties' own AppFolio feed (thornhill.appfolio.com/listings), which is linked from thornhillproperties.com's 'Multifamily Leasing' section. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "9",
+    "20",
+    "26",
+    "301",
+    "311",
+    "319",
+    "1817",
+    "1986"
+   ],
+   "body": ""
+  },
+  "11a5a5b7-be7e-4a24-bab9-beb8a6bdc7b2": {
+   "record_id": "11a5a5b7-be7e-4a24-bab9-beb8a6bdc7b2",
+   "account_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+   "first_name": "Eric",
+   "job_title": "Co-founder, Managing Director",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "relisto.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "369 S 20th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+     "domain": "relisto.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; relisto.com/rentals lists '369 S 20th St, Richmond, CA 94804' among its 14 live rentals (relisto.com/rentals/442092409-369-s-20th-st-richmond-ca-94804/). Its Zillow page's price history shows the latest 'Listed for rent' event on 8/22/2026 ($3,400), giving 47 days as of 2026-10-08, via https://www.zillow.com/homes/369-S-20th-St-Richmond,-CA-94804_rb/. Checked all 14 ReLISTO addresses on Zillow: most other live rentals are much newer (2760 19th Ave Unit 26 at The Grove, 12 days; 1117 W Swain Rd #15, 27 days; 88 Townsend St #109, 18 days; 1545 Pine St #905, 7 days; 331 Campbell Ave #1, 4 days, explicitly 'presented by ReLISTO' in its Zillow description); the remaining 7 addresses (8 Octavia St, 2735 Larkin St, 2760 19th Ave's building sibling, 3678 17th St, 1 Hawthorne St, 1080 Sutter St, 1299 Bush St, 632 Cabrillo St) show as off-market/Zestimate-only pages on Zillow, i.e. not currently live rentals there."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+     "domain": "relisto.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "369 S 20th St",
+     "source_url": "https://www.zillow.com/homes/369-S-20th-St-Richmond,-CA-94804_rb/",
+     "evidence": "Listed on relisto.com's own rentals feed at relisto.com/rentals/442092409-369-s-20th-st-richmond-ca-94804/, branded 'ReLISTO'; confirmed still live on that page via a direct check today. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+     "domain": "relisto.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "47",
+     "source_url": "https://www.zillow.com/homes/369-S-20th-St-Richmond,-CA-94804_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-22"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "4",
+    "7",
+    "8",
+    "08",
+    "10",
+    "12",
+    "14",
+    "15",
+    "17",
+    "18",
+    "19",
+    "20",
+    "22",
+    "26",
+    "27",
+    "47",
+    "88",
+    "109",
+    "331",
+    "369",
+    "400",
+    "632",
+    "905",
+    "1080",
+    "1117",
+    "1299",
+    "1545",
+    "2026",
+    "2735",
+    "2760",
+    "3678",
+    "94804",
+    "442092409"
+   ],
+   "body": ""
+  },
+  "ab62e70c-e82f-4870-a735-cf9117be0ba7": {
+   "record_id": "ab62e70c-e82f-4870-a735-cf9117be0ba7",
+   "account_id": "c1ea8321-a184-413d-87a5-ca58990942b0",
+   "first_name": "Shannon",
+   "job_title": "Leasing Team Lead, Realtor",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "chamberstheory.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "900 3rd St SE",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c1ea8321-a184-413d-87a5-ca58990942b0",
+     "domain": "chamberstheory.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Chambers Theory's AppFolio feed (chamberstheory.appfolio.com/listings/listings) shows ~25 current single-family/townhome/condo listings across Northern VA, DC and MD. 900 3rd St SE shows 'Available 9/10/26' (about 4 weeks before the listing was checked), the oldest available-date among listings with explicit dates, but Zillow returned only a for-sale value page (no active rental listing) for this address, so no sourced days-on-market figure could be confirmed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c1ea8321-a184-413d-87a5-ca58990942b0",
+     "domain": "chamberstheory.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "900 3rd St SE",
+     "source_url": "https://chamberstheory.appfolio.com/listings/listings",
+     "evidence": "The listing description itself states 'This home is professionally managed by Chambers Theory Property Management,' and it appears on Chambers Theory's own AppFolio listings feed. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "4",
+    "9",
+    "10",
+    "25",
+    "26",
+    "900"
+   ],
+   "body": ""
+  },
+  "3dd58d7e-d614-4ff4-b284-abe674d2debe": {
+   "record_id": "3dd58d7e-d614-4ff4-b284-abe674d2debe",
+   "account_id": "008b34c2-abb1-45a0-86c8-04eab851705e",
+   "first_name": "Konstantinos",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "almarealty.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Vordonia Towers",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "008b34c2-abb1-45a0-86c8-04eab851705e",
+     "domain": "almarealty.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; StreetEasy's Vordonia Towers building page lists multiple units marked 'Available: Now' (#402E, #E518, #E809, #W1505, #E907, #W1201), each attributed to Alma Realty. Alma's own almarealty.com/properties page lists no searchable inventory of its own; two other Alma buildings checked directly (Alma West, Alma East on Apartments.com) currently show 'Not Available'."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "008b34c2-abb1-45a0-86c8-04eab851705e",
+     "domain": "almarealty.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Vordonia Towers",
+     "source_url": "https://streeteasy.com/building/vordonia-towers",
+     "evidence": "StreetEasy's Vordonia Towers building page and a Compass unit listing both state 'Brought to you by Alma Realty' / Developer: Alma Realty. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "402",
+    "518",
+    "809",
+    "907",
+    "1201",
+    "1505"
+   ],
+   "body": ""
+  },
+  "611e634b-0cff-4912-8294-82907a112380": {
+   "record_id": "611e634b-0cff-4912-8294-82907a112380",
+   "account_id": "0395345a-9c26-4264-af18-2697891db283",
+   "first_name": "Susan",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "langnelson.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Cedarwood",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0395345a-9c26-4264-af18-2697891db283",
+     "domain": "langnelson.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; langnelson.com/minnesota-apartment-rentals.html lists 13 of Lang Nelson's own senior/multi-family communities (Cedarwood, Emerald Pointe, Twin Lake North, etc.), each with its own live page on the firm's own domain, but none display per-unit vacancy dates or an 'apply now' availability module, consistent with the apartment-community no_days rule."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0395345a-9c26-4264-af18-2697891db283",
+     "domain": "langnelson.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Cedarwood",
+     "source_url": "https://www.langnelson.com/minnesota-apartment-rentals/cedarwood.html",
+     "evidence": "Cedarwood's own page is hosted directly on langnelson.com under Lang Nelson's community list, with Lang Nelson's own contact info (info@lanel.com). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "13"
+   ],
+   "body": ""
+  },
+  "624b37fb-af67-4994-9955-63b0329c6b63": {
+   "record_id": "624b37fb-af67-4994-9955-63b0329c6b63",
+   "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+   "first_name": "Jameson",
+   "job_title": "Chairman and CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "thehamiltoncompany.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "160 East Berkeley Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+     "domain": "thehamiltoncompany.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 160 East Berkeley St Apt 501 shows the latest 'Listed for rent' event on 8/19/2026 (an 8/28/2026 row is a price change, not a relist), giving 50 days as of today 10/8/2026, still marked 'Available now'. 150 Camden St (listed 7/30/2026, 70 days) and 62 Boylston St (184 days) were checked and excluded as too old; 1078 Boylston St / MBH Apartments (listed 9/15/2026, 23 days) was too young for with_days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+     "domain": "thehamiltoncompany.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "160 East Berkeley Street",
+     "source_url": "https://www.zillow.com/homes/160-East-Berkeley-Street-Boston,-MA-02118_rb/",
+     "evidence": "Matches Hamilton's own feed entry 'East Berkeley Street, 160' (160 East Berkeley Street, Boston, MA, $3,500-$5,575, phone 857-475-7943) on thehamiltoncompany.com/community-search-photo-view.aspx. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+     "domain": "thehamiltoncompany.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "50",
+     "source_url": "https://www.zillow.com/homes/160-East-Berkeley-Street-Boston,-MA-02118_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-19"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "5",
+    "7",
+    "8",
+    "9",
+    "08",
+    "10",
+    "15",
+    "19",
+    "23",
+    "28",
+    "30",
+    "50",
+    "62",
+    "70",
+    "150",
+    "160",
+    "184",
+    "475",
+    "500",
+    "501",
+    "575",
+    "857",
+    "1078",
+    "2026",
+    "7943"
+   ],
+   "body": ""
+  },
+  "b37d2c84-e986-4222-8331-89306f471876": {
+   "record_id": "b37d2c84-e986-4222-8331-89306f471876",
+   "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+   "first_name": "Toby",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "stoagroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Waters at Heritage",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+     "domain": "stoagroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; stoagroup.com homepage/communities page lists Stoa's current portfolio including The Waters at Heritage; many other Stoa-built communities (e.g. Silver Oaks, Sweetwater, The Heights) are explicitly tagged 'Year Sold' on stoagroup.com, meaning Stoa no longer manages them, but The Waters at Heritage carries no such sold tag."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+     "domain": "stoagroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "The Waters at Heritage",
+     "source_url": "https://www.apartments.com/pmc/stoa-group/dvc9hdl/",
+     "evidence": "stoagroup.com's own site lists The Waters at Heritage (Year Built 2023, no 'Year Sold' tag) among its current communities, and Apartments.com's dedicated 'Stoa Group' PMC page confirms it as part of Stoa's current 11-community, 3,070-unit portfolio with live 1-3BR pricing ($1,327-$1,902). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "11",
+    "070",
+    "327",
+    "902",
+    "2023"
+   ],
+   "body": ""
+  },
+  "cc7b7aa2-6ea9-47ca-8ec2-5fae99180068": {
+   "record_id": "cc7b7aa2-6ea9-47ca-8ec2-5fae99180068",
+   "account_id": "1475dc35-8efc-49c5-9482-9e445dc716a2",
+   "first_name": "Michelle",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "eglproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "22018 Dumetz Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1475dc35-8efc-49c5-9482-9e445dc716a2",
+     "domain": "eglproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Fetched eglproperties.appfolio.com/listings/listings directly on 2026-10-08; it shows dozens of live per-address units/homes (no apartment-community feed) plus a couple of non-residential garage/parking spaces (excluded from consideration as not residential rentals). Zillow's page for 22018 Dumetz Rd showed only a truncated price-change history (no visible 'Listed for rent' row), so days were confirmed instead via MLS mirrors: exprealty.com shows 'List Date: Sep 8, 2026' and 'Days Active: 9' (as of its own cache date), and ashkongroup.com (MLS #26985483) shows the CRMLS 'Added to Database: September 08, 2026' event, matching willisallen.com's CRMLS history ('9/8/2026 Added to Database'). Today (2026-10-08) minus 2026-09-08 = 30 days, which is the oldest dated candidate found among EGL's listings (5433 N Cartwright Ave, North Hollywood was also checked on Zillow and found newer: 'Listed for rent' 9/11/2026 = 27 days, under the 30-day floor)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1475dc35-8efc-49c5-9482-9e445dc716a2",
+     "domain": "eglproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "22018 Dumetz Rd",
+     "source_url": "https://ashkongroup.com/ca/woodland-hills/22018-dumetz-rd/",
+     "evidence": "Listed by Leslie Melgar of EGL Properties Incorporated (per RentHop's listing agent/office field, MLS #26985483) and currently live on eglproperties.appfolio.com/listings/listings (fetched 2026-10-08). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1475dc35-8efc-49c5-9482-9e445dc716a2",
+     "domain": "eglproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "30",
+     "source_url": "https://ashkongroup.com/ca/woodland-hills/22018-dumetz-rd/",
+     "evidence": "mls_list_date; 2026-10-08 minus listed 2026-09-08"
+    }
+   },
+   "allowed_numbers": [
+    "8",
+    "9",
+    "08",
+    "09",
+    "10",
+    "11",
+    "27",
+    "30",
+    "2026",
+    "5433",
+    "22018",
+    "26985483"
+   ],
+   "body": ""
+  },
+  "a6a15274-1722-451d-85e3-4bc741490fc3": {
+   "record_id": "a6a15274-1722-451d-85e3-4bc741490fc3",
+   "account_id": "0c686f08-c309-4e24-8a4f-52c8c2261186",
+   "first_name": "Lizette",
+   "job_title": "Senior Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "purepm.co",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "10712 Sunday Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0c686f08-c309-4e24-8a4f-52c8c2261186",
+     "domain": "purepm.co",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Five current PURE PM of Texas - Austin Office listings found via Rentler/RentalSource, all marked 'Available Now' (10712 Sunday Dr, 1104 Kensington Castle Trl, 2208 Cornfield Dr #B, 2204 Cornfield Dr #A, 304 McClendon Dr); only 10712 Sunday Dr carries an explicit source date (advertised Oct 3, 2026, i.e. 5 days before today), which is under the 30-day floor for with_days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0c686f08-c309-4e24-8a4f-52c8c2261186",
+     "domain": "purepm.co",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "10712 Sunday Dr",
+     "source_url": "https://www.rentalsource.com/details/10712-sunday-dr-austin-tx-84505430/",
+     "evidence": "RentalSource states 'Managed by: PURE Property Management of Texas - Austin Office'; tx.purepm.co is PURE Property Management's Texas regional site (purepm.co network). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "5",
+    "30",
+    "304",
+    "1104",
+    "2026",
+    "2204",
+    "2208",
+    "10712"
+   ],
+   "body": ""
+  },
+  "dc4aed74-e869-4346-99ed-31f81f4aa1fc": {
+   "record_id": "dc4aed74-e869-4346-99ed-31f81f4aa1fc",
+   "account_id": "00e79579-48e3-4713-bb7a-901c988a45a6",
+   "first_name": "Chris",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "grandpeaks.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Walker Landing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "00e79579-48e3-4713-bb7a-901c988a45a6",
+     "domain": "grandpeaks.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Walker Landing (2205 S Racine Way, Aurora, CO), one of Grand Peaks' 39 active assets, shows multiple current 2-bed (B1/B2/B3) units available now or in the coming weeks across Apartments.com, Realtor.com, and Sunny.com (the latter timestamped 'last updated about 2 hours ago'), all referencing Grand Peaks Property Management."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "00e79579-48e3-4713-bb7a-901c988a45a6",
+     "domain": "grandpeaks.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the 2-bed at Walker Landing",
+     "source_url": "https://www.sunny.com/co/aurora/walker-landing",
+     "evidence": "The applicant-rights disclosure on Walker Landing's own listing text explicitly names 'Grand Peaks Property Management' as the leasing entity; liveatwalkerlanding.com is the community's official branded site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "39",
+    "2205"
+   ],
+   "body": ""
+  },
+  "3bcda8b8-2293-4b13-9a9a-1405e472df32": {
+   "record_id": "3bcda8b8-2293-4b13-9a9a-1405e472df32",
+   "account_id": "075b9726-179d-4fd8-93a8-962e84aadffb",
+   "first_name": "Catherine",
+   "job_title": "Vice President / Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "relatedbeal.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 1-bedroom at One Back Bay",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "075b9726-179d-4fd8-93a8-962e84aadffb",
+     "domain": "relatedbeal.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; relatedbeal.com/our-company/properties/one-back-bay confirms One Back Bay (135 Clarendon St) as 'Currently Leasing'; relatedrentals.com's One Back Bay page lists multiple available units with no per-unit days-on-market figure, matching the apartment-community no_days rule. The Arlington (100 Arlington St) is also 'Currently Leasing' per relatedbeal.com but was not individually checked for its own live unit listing within budget."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "075b9726-179d-4fd8-93a8-962e84aadffb",
+     "domain": "relatedbeal.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the 1-bedroom at One Back Bay",
+     "source_url": "https://www.relatedrentals.com/apartment-rentals/boston/back-bay/one-back-bay",
+     "evidence": "One Back Bay is listed on relatedbeal.com/residential and relatedbeal.com/our-company/properties/one-back-bay (Market Status: Currently Leasing) as a Related Beal property; its leasing site relatedrentals.com shows live available 1-bedroom units (e.g. Unit 05U, available now; Unit PHX, available Jun 16). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "05",
+    "16",
+    "100",
+    "135"
+   ],
+   "body": ""
+  },
+  "49a09864-2413-439f-8d9d-28d680b6754c": {
+   "record_id": "49a09864-2413-439f-8d9d-28d680b6754c",
+   "account_id": "030540aa-d9e0-4774-8357-224792a68c78",
+   "first_name": "Michelle",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "humphreymanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at 300 North Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "030540aa-d9e0-4774-8357-224792a68c78",
+     "domain": "humphreymanagement.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; humphreymanagement.com's homepage features '300 North Apartments' as a Featured Community; its own site (300northapartments.com) and an AffordableHousing.com listing both show Studio/1/2/3-bedroom units marked 'Available Now' as of today, with the 2BR unit at $1,297/mo."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "030540aa-d9e0-4774-8357-224792a68c78",
+     "domain": "humphreymanagement.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the 2-bed at 300 North Apartments",
+     "source_url": "https://www.affordablehousing.com/baltimore-md/300-north-apartments-493222/",
+     "evidence": "300 North Apartments is listed as one of 4 'Featured Communities' on humphreymanagement.com's own homepage. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "297",
+    "300"
+   ],
+   "body": ""
+  },
+  "aa566767-69de-4604-b85c-759f26beb09b": {
+   "record_id": "aa566767-69de-4604-b85c-759f26beb09b",
+   "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+   "first_name": "Andrew",
+   "job_title": "Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "thehamiltoncompany.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "160 East Berkeley Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+     "domain": "thehamiltoncompany.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 160 East Berkeley St Apt 501 shows the latest 'Listed for rent' event on 8/19/2026 (an 8/28/2026 row is a price change, not a relist), giving 50 days as of today 10/8/2026, still marked 'Available now'. 150 Camden St (listed 7/30/2026, 70 days) and 62 Boylston St (184 days) were checked and excluded as too old; 1078 Boylston St / MBH Apartments (listed 9/15/2026, 23 days) was too young for with_days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+     "domain": "thehamiltoncompany.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "160 East Berkeley Street",
+     "source_url": "https://www.zillow.com/homes/160-East-Berkeley-Street-Boston,-MA-02118_rb/",
+     "evidence": "Matches Hamilton's own feed entry 'East Berkeley Street, 160' (160 East Berkeley Street, Boston, MA, $3,500-$5,575, phone 857-475-7943) on thehamiltoncompany.com/community-search-photo-view.aspx. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+     "domain": "thehamiltoncompany.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "50",
+     "source_url": "https://www.zillow.com/homes/160-East-Berkeley-Street-Boston,-MA-02118_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-19"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "5",
+    "7",
+    "8",
+    "9",
+    "08",
+    "10",
+    "15",
+    "19",
+    "23",
+    "28",
+    "30",
+    "50",
+    "62",
+    "70",
+    "150",
+    "160",
+    "184",
+    "475",
+    "500",
+    "501",
+    "575",
+    "857",
+    "1078",
+    "2026",
+    "7943"
+   ],
+   "body": ""
+  },
+  "cce34c7f-e3e7-487e-a5bf-c5ad6f3e9939": {
+   "record_id": "cce34c7f-e3e7-487e-a5bf-c5ad6f3e9939",
+   "account_id": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+   "first_name": "Ronald",
+   "job_title": "Application Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "markrent.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "20865 E Shetland St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+     "domain": "markrent.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; markrent.com/availability and markrent.com/home-2/ list 12 live rental addresses on the firm's own site: 20865 E Shetland St, 5833 W Chicago St, 3882 E Jasper Dr, 451 S Hawes Rd #77, 270 W Dana Drive, 1346 S Sabino Dr, 21657 Dietz Dr, 36413 N Tahanta Trail, 4025 W Carol Ave, 1073 S Hawk Lane, 7347 E Navarro Ave, 4813 N 73rd St #37. Checked three of these on Zillow (20865 E Shetland St, 5833 W Chicago St, 3882 E Jasper Dr); all three show only as off-market Zestimate pages, not active rental listings there, so no dated days signal could be sourced from Zillow/MLS/Zumper/HotPads within budget. The firm's Rentvine public-listings portal (markbrowerproperties.rentvine.com/portals/public/listings) is JS-rendered and returned no static listing content via curl."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+     "domain": "markrent.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "20865 E Shetland St",
+     "source_url": "https://markrent.com/rentals/20865-e-shetland-st/",
+     "evidence": "Listed on markrent.com's own rentals page (markrent.com/rentals/20865-e-shetland-st/), the firm's branded listing feed, with 'Apply today!' CTA and Mark Brower Properties fee schedule. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "12",
+    "37",
+    "73",
+    "77",
+    "270",
+    "451",
+    "1073",
+    "1346",
+    "3882",
+    "4025",
+    "4813",
+    "5833",
+    "7347",
+    "20865",
+    "21657",
+    "36413"
+   ],
+   "body": ""
+  },
+  "5918076d-3154-41e9-abe0-17217ca3091c": {
+   "record_id": "5918076d-3154-41e9-abe0-17217ca3091c",
+   "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+   "first_name": "Peter",
+   "job_title": "Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "thekregroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "18 Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+     "domain": "thekregroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; KRE Group is an apartment-community operator (apartments.com: 25 communities, 8,261 units across NJ/PA); thekregroup.com/portfolio/residential/ lists ~19 of its own communities including 18 Park, 351 Marin, 485 Marin, Bay 151, Journal Squared. No per-unit days-on-market figures exist for this model, so category is no_days per the method's rule for apartment-community operators."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+     "domain": "thekregroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "18 Park",
+     "source_url": "https://www.apartments.com/pmc/the-kre-group/snvpk97/",
+     "evidence": "18 Park is listed on thekregroup.com/portfolio/residential/ as a KRE Group community ('With KRE Since 2014'); apartments.com's KRE Group PMC page shows it actively priced (Studio-1Bed $3,143-$3,845). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "8",
+    "18",
+    "19",
+    "25",
+    "143",
+    "151",
+    "261",
+    "351",
+    "485",
+    "845",
+    "2014"
+   ],
+   "body": ""
+  },
+  "d10953dc-9166-473e-abe2-f767cfb7a2c6": {
+   "record_id": "d10953dc-9166-473e-abe2-f767cfb7a2c6",
+   "account_id": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+   "first_name": "Richard",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "markrent.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "20865 E Shetland St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+     "domain": "markrent.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; markrent.com/availability and markrent.com/home-2/ list 12 live rental addresses on the firm's own site: 20865 E Shetland St, 5833 W Chicago St, 3882 E Jasper Dr, 451 S Hawes Rd #77, 270 W Dana Drive, 1346 S Sabino Dr, 21657 Dietz Dr, 36413 N Tahanta Trail, 4025 W Carol Ave, 1073 S Hawk Lane, 7347 E Navarro Ave, 4813 N 73rd St #37. Checked three of these on Zillow (20865 E Shetland St, 5833 W Chicago St, 3882 E Jasper Dr); all three show only as off-market Zestimate pages, not active rental listings there, so no dated days signal could be sourced from Zillow/MLS/Zumper/HotPads within budget. The firm's Rentvine public-listings portal (markbrowerproperties.rentvine.com/portals/public/listings) is JS-rendered and returned no static listing content via curl."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+     "domain": "markrent.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "20865 E Shetland St",
+     "source_url": "https://markrent.com/rentals/20865-e-shetland-st/",
+     "evidence": "Listed on markrent.com's own rentals page (markrent.com/rentals/20865-e-shetland-st/), the firm's branded listing feed, with 'Apply today!' CTA and Mark Brower Properties fee schedule. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "12",
+    "37",
+    "73",
+    "77",
+    "270",
+    "451",
+    "1073",
+    "1346",
+    "3882",
+    "4025",
+    "4813",
+    "5833",
+    "7347",
+    "20865",
+    "21657",
+    "36413"
+   ],
+   "body": ""
+  },
+  "cea0745b-7a0f-4897-ad90-ab3439495cc6": {
+   "record_id": "cea0745b-7a0f-4897-ad90-ab3439495cc6",
+   "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+   "first_name": "Maureen",
+   "job_title": "Leasing Director",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "nordblom.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the A1 1-bedroom at Linea Cambridge",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+     "domain": "nordblom.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; nordblom.com/property/linea-cambridge/ identifies Linea Cambridge (1 Whittemore Ave, Cambridge) as a Nordblom property; lineacambridge.com/floorplans/a1 shows one live, bookable unit with no explicit days-on-market figure, matching the apartment-community no_days rule. Nordblom's RentCafe test instance (nordblom.reslisting.com) appeared to be an unconfigured demo page, not used for attribution."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+     "domain": "nordblom.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the A1 1-bedroom at Linea Cambridge",
+     "source_url": "https://www.lineacambridge.com/floorplans/a1",
+     "evidence": "Linea Cambridge is listed on nordblom.com/property/linea-cambridge/ as a Nordblom-managed community; its own leasing site lineacambridge.com shows Floor Plan A1 with '1 Apartment Available' (Apartment #412, starting $3,391). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "391",
+    "412"
+   ],
+   "body": ""
+  },
+  "058d8299-4dc5-4660-9796-a9504695c337": {
+   "record_id": "058d8299-4dc5-4660-9796-a9504695c337",
+   "account_id": "023e3ea3-38df-4e2b-97a7-6fe544f9b92b",
+   "first_name": "Alison",
+   "job_title": "Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "keenermanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Asher #203",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "023e3ea3-38df-4e2b-97a7-6fe544f9b92b",
+     "domain": "keenermanagement.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Keener Management's own site lists 58 currently available residences across its 17 historic Washington DC buildings. The Asher #203 (2BD/2BA, 850 sq ft, Dupont Circle) is marked 'Available Now' on Keener's own availability page and has a dedicated unit page confirming the firm's management."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "023e3ea3-38df-4e2b-97a7-6fe544f9b92b",
+     "domain": "keenermanagement.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "The Asher #203",
+     "source_url": "https://keenermanagement.com/availability/listing/a1470989-c631-4897-b88c-a252f1f0e68c/",
+     "evidence": "Listed directly on Keener Management's own availability page (keenermanagement.com/availability/), and the unit's own page states 'Professionally managed by Keener Management.' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "17",
+    "58",
+    "203",
+    "850"
+   ],
+   "body": ""
+  },
+  "33744b44-0a95-4d8c-90f6-d8d1db8bafbb": {
+   "record_id": "33744b44-0a95-4d8c-90f6-d8d1db8bafbb",
+   "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+   "first_name": "Ashley",
+   "job_title": "Director of Property Operations Louisiana & Mississippi",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "stoagroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Waters at Heritage",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+     "domain": "stoagroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; stoagroup.com homepage/communities page lists Stoa's current portfolio including The Waters at Heritage; many other Stoa-built communities (e.g. Silver Oaks, Sweetwater, The Heights) are explicitly tagged 'Year Sold' on stoagroup.com, meaning Stoa no longer manages them, but The Waters at Heritage carries no such sold tag."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+     "domain": "stoagroup.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "The Waters at Heritage",
+     "source_url": "https://www.apartments.com/pmc/stoa-group/dvc9hdl/",
+     "evidence": "stoagroup.com's own site lists The Waters at Heritage (Year Built 2023, no 'Year Sold' tag) among its current communities, and Apartments.com's dedicated 'Stoa Group' PMC page confirms it as part of Stoa's current 11-community, 3,070-unit portfolio with live 1-3BR pricing ($1,327-$1,902). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "11",
+    "070",
+    "327",
+    "902",
+    "2023"
+   ],
+   "body": ""
+  },
+  "f4975bff-9f6b-4988-96ab-d5a6a3d91810": {
+   "record_id": "f4975bff-9f6b-4988-96ab-d5a6a3d91810",
+   "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+   "first_name": "Katie",
+   "job_title": "Director of Multifamily Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "thornhillproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "a 1-bed at St. James Place Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+     "domain": "thornhillproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Thornhill Properties (Baltimore, est. 1986) manages a mix of named apartment communities (St. James Place at 301/319 W Franklin St, Whitelock Apartments, 1817 Maryland Ave) and scattered townhomes/offices, all on one AppFolio feed with ~20 current listings. Unit #311 at 301 W Franklin St shows 'Available 9/1/26', one of the oldest available-dates on the feed, but Zillow's page for this unit showed no rent price history/listing data to confirm a days-on-market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+     "domain": "thornhillproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "a 1-bed at St. James Place Apartments",
+     "source_url": "https://thornhill.appfolio.com/listings",
+     "evidence": "Listed directly on Thornhill Properties' own AppFolio feed (thornhill.appfolio.com/listings), which is linked from thornhillproperties.com's 'Multifamily Leasing' section. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "9",
+    "20",
+    "26",
+    "301",
+    "311",
+    "319",
+    "1817",
+    "1986"
+   ],
+   "body": ""
+  },
+  "1e197bcd-f666-4f30-9953-4ee3326f6e23": {
+   "record_id": "1e197bcd-f666-4f30-9953-4ee3326f6e23",
+   "account_id": "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1",
+   "first_name": "Cynthia",
+   "job_title": "Designated Broker",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "northpacificproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "20031 6th Ave NE",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1",
+     "domain": "northpacificproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Fetched northpacificpm.appfolio.com/listings directly on 2026-10-08 and confirmed 14 live listings, all per-address homes/units (no apartment-community feed). Checked Zillow (via Exa fetch, ZIP-qualified URLs) for the 6 oldest-looking candidates (20031 6th Ave NE Shoreline 98155, 12022 32nd Ave NE Unit B Seattle 98125, 2821 14th Ave W Unit 5 Seattle 98119, 8116 Linden Ave N Seattle 98103, 2231 Franklin Ave E 301 Seattle 98102, 406 NE 80th St Seattle 98115): each resolved to an 'Off market'/sale page or the wrong listing type, not a current Zillow rental price history. HotPads showed 20031 6th Ave NE as 'Listed Feb 3 ... taken off the market on 04/28/26' -- a prior, already-ended rental cycle, not the current live listing. Zumper's page for 20031 6th Ave NE (single-family) carries no 'Days on market' stat (that field only appears on Zumper's multi-unit building pages). No MLS mirror (Redfin/eXp/Coldwell Banker/Realtor.com) turned up a List Date for any of the checked addresses."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1",
+     "domain": "northpacificproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "20031 6th Ave NE",
+     "source_url": "https://northpacificpm.appfolio.com/listings",
+     "evidence": "Appears on North Pacific Properties' own AppFolio feed (northpacificpm.appfolio.com/listings); contact is karen@northpacificproperties.com per the listing description, matching the account domain. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "5",
+    "6",
+    "04",
+    "08",
+    "10",
+    "14",
+    "26",
+    "28",
+    "32",
+    "80",
+    "301",
+    "406",
+    "2026",
+    "2231",
+    "2821",
+    "8116",
+    "12022",
+    "20031",
+    "98102",
+    "98103",
+    "98115",
+    "98119",
+    "98125",
+    "98155"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "14ac4d63-f962-4d70-867b-09ea9224866d",
+    "ec16c302-2cc2-4e3a-99a7-c0a99d652aef",
+    "d4396f52-4fe9-4b0d-a855-7d168f27523e",
+    "4887f7ec-ddca-47aa-ade5-20bd3a64a95d",
+    "bf6a1abf-e52f-4f84-ba9e-3c34d86fd1ee",
+    "e9f944d0-4a2c-48b8-8caf-b310e95dad62",
+    "0bed0c1c-66f4-4109-a877-3cec62ba5514",
+    "22383b47-1858-4ec8-8d9c-1a0febb2c922",
+    "33451696-37db-4fd8-a863-e49bae3eaa02",
+    "ccd772b3-e7cc-4844-966e-ca9ee0a3f73e"
+   ],
+   [
+    "11a5a5b7-be7e-4a24-bab9-beb8a6bdc7b2",
+    "ab62e70c-e82f-4870-a735-cf9117be0ba7",
+    "3dd58d7e-d614-4ff4-b284-abe674d2debe",
+    "611e634b-0cff-4912-8294-82907a112380",
+    "624b37fb-af67-4994-9955-63b0329c6b63",
+    "b37d2c84-e986-4222-8331-89306f471876",
+    "cc7b7aa2-6ea9-47ca-8ec2-5fae99180068",
+    "a6a15274-1722-451d-85e3-4bc741490fc3",
+    "dc4aed74-e869-4346-99ed-31f81f4aa1fc",
+    "3bcda8b8-2293-4b13-9a9a-1405e472df32"
+   ],
+   [
+    "49a09864-2413-439f-8d9d-28d680b6754c",
+    "aa566767-69de-4604-b85c-759f26beb09b",
+    "cce34c7f-e3e7-487e-a5bf-c5ad6f3e9939",
+    "5918076d-3154-41e9-abe0-17217ca3091c",
+    "d10953dc-9166-473e-abe2-f767cfb7a2c6",
+    "cea0745b-7a0f-4897-ad90-ab3439495cc6",
+    "058d8299-4dc5-4660-9796-a9504695c337",
+    "33744b44-0a95-4d8c-90f6-d8d1db8bafbb",
+    "f4975bff-9f6b-4988-96ab-d5a6a3d91810",
+    "1e197bcd-f666-4f30-9953-4ee3326f6e23"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "2b58f076-24a3-4ec7-b44f-7df85fad5879",
+   "reason": "openers:held",
+   "detail": "row 2 (pacificcontinentalrealty.com): pick is held"
+  },
+  {
+   "id": "d1e6484a-245a-4072-8c7b-4853e12be2b0",
+   "reason": "openers:held",
+   "detail": "row 3 (markrent.com): pick is held"
+  },
+  {
+   "id": "61328577-11ce-4579-8f13-fb529bcdc29f",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (thehamiltoncompany.com): lane content"
+  },
+  {
+   "id": "1a2f7c3c-812f-452f-9c83-bd432dae7d5c",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (grandpeaks.com): lane content"
+  },
+  {
+   "id": "3f4e75e6-d5e4-4cce-9daa-4a91ca1a174d",
+   "reason": "openers:not_sales",
+   "detail": "row 16 (mgrmgmt.com): lane content"
+  },
+  {
+   "id": "38265462-da08-41d5-9c94-e43cc1aa2057",
+   "reason": "openers:not_sales",
+   "detail": "row 18 (thekregroup.com): lane content"
+  },
+  {
+   "id": "74f3a8fa-cb0e-420f-9c9f-b4d2b03ddaf6",
+   "reason": "openers:held",
+   "detail": "row 22 (jawoodmanagement.com): pick is held"
+  },
+  {
+   "id": "9068ba1a-6a9d-4a5f-8d00-f3f58ccd8d52",
+   "reason": "openers:held",
+   "detail": "row 23 (chamberstheory.com): pick is held"
+  },
+  {
+   "id": "1b0d7bc6-5b7d-406b-a87d-81dc4b3240a8",
+   "reason": "openers:not_sales",
+   "detail": "row 26 (chamberstheory.com): lane content"
+  },
+  {
+   "id": "13e07895-e270-4677-9272-68806dfe8e3d",
+   "reason": "openers:held",
+   "detail": "row 28 (thornhillproperties.com): pick is held"
+  },
+  {
+   "id": "5dc41f36-d94a-457f-a94d-b1ff6457232d",
+   "reason": "openers:not_sales",
+   "detail": "row 29 (humphreymanagement.com): lane content"
+  },
+  {
+   "id": "22a2ce71-aca3-42f4-a43b-cebec082ee90",
+   "reason": "openers:held",
+   "detail": "row 30 (nordblom.com): pick is held"
+  },
+  {
+   "id": "d696fdee-8fdb-47a4-b34c-8dd9ad344177",
+   "reason": "openers:not_sales",
+   "detail": "row 40 (mcneeley.com): lane content"
+  },
+  {
+   "id": "6e951e55-8912-4275-855b-7c69503890e3",
+   "reason": "openers:held",
+   "detail": "row 42 (northpacificproperties.com): pick is held"
+  },
+  {
+   "id": "302e1712-63a2-439b-b797-cebcc6a62887",
+   "reason": "openers:held",
+   "detail": "row 45 (almarealty.com): pick is held"
+  },
+  {
+   "id": "4a95025f-c268-46d9-8a9a-5b5ab4efe906",
+   "reason": "openers:held",
+   "detail": "row 46 (humphreymanagement.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-08T22:55:59Z"
+}

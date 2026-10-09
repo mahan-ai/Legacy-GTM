@@ -1,0 +1,366 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-propertyadvantage-com",
+ "label": "loop-oct09-b18-find-propertyadvantage-com",
+ "started": "2026-10-09T16:24:24Z",
+ "ended": "2026-10-09T16:25:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.97
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.467
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:propertyadvantage.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:propertyadvantage.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 36.805
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:propertyadvantage.com:ACwAABKIjkEB6uqD-zGuqFRRsumdpVOKV85cITg",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAK4X-UBosHjWMW8BUAJfWDoraAlKUKDoVI",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAABPkr3UBxajkhldoFt6Hd6xia6ECWGF4nEk",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAOiQLcBj0ZfOUZldtbEsA9wqpT5ETr51ts",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAPO4MIB34L5n5kYEkxkIphL4NZr6FMK_As",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAOjLbwBmmkf8zwpbutqtRjXbD99lTSQpW4",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAEAMPi4BWtt8KpdlzOUwcQ5Akq6P1b-UmKc",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:propertyadvantage.com:ACwAAAGPZzEB0VUUDo5_7xc_s6G4maO7LVsIFeU",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAGPZzEB0VUUDo5_7xc_s6G4maO7LVsIFeU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAK4X-UBosHjWMW8BUAJfWDoraAlKUKDoVI",
+     "reason": "label:company_mismatch",
+     "detail": "Global Advantage Property"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAANhrG4BL6j6ts4rVynFtb2u1k2k_kLFyno",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAANhrG4BL6j6ts4rVynFtb2u1k2k_kLFyno",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAABPkr3UBxajkhldoFt6Hd6xia6ECWGF4nEk",
+     "reason": "label:company_mismatch",
+     "detail": "Home Advantage Property Group"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAOiQLcBj0ZfOUZldtbEsA9wqpT5ETr51ts",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Partners"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAC0te0BlSBa1s4txC4jDtMygVKNSMYz26s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAYcoy4BA5M9ZCfNeqSaPgwv1vN46casn98",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management, Inc."
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAYcoy4BA5M9ZCfNeqSaPgwv1vN46casn98",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAgp-z0BOwL50I6Yq_AJD-kNO-v8DPo99L8",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management Inc."
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAgp-z0BOwL50I6Yq_AJD-kNO-v8DPo99L8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAABPAM7QB5bhUY2NiW7Ai2ZhgwsLfpxG0v4Y",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management Inc."
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAABPAM7QB5bhUY2NiW7Ai2ZhgwsLfpxG0v4Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAS3FWkB6fRxXjbu_-lEjCYSldg4ZuzqFPU",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management Inc."
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAS3FWkB6fRxXjbu_-lEjCYSldg4ZuzqFPU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAPO4MIB34L5n5kYEkxkIphL4NZr6FMK_As",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Partners"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAA6siIUB5Z7sHkoymhCNG9apXJcn1fCJ4Lc",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAADTOBAB-_sKohbH6J7p_ZtMznAuVIx4_ns",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAEAMPi4BWtt8KpdlzOUwcQ5Akq6P1b-UmKc",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Services L.L.C."
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAGAhbsB4mlqvFxxY2P2WPgzSXXa5HhnUcU",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Mgt"
+    },
+    {
+     "id": "li:propertyadvantage.com:ACwAAAGAhbsB4mlqvFxxY2P2WPgzSXXa5HhnUcU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.526
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.124,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000756,
+  "total_usd": 0.1248,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.1248,
+  "usd_per_person": 0.0089
+ },
+ "timings": {
+  "total_seconds": 73.768,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.97,
+   "linkedin": 11.467,
+   "website": 36.805,
+   "extract": 0.0,
+   "label": 24.526,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-propertyadvantage-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-propertyadvantage-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1248,
+   "by_kind": {
+    "persona_profile": 0.124,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000422,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "propertyadvantage.com",
+    "record_id": "4b983eec-14d7-4372-bf8a-adaac306cdde",
+    "identity": {
+     "attio_name": "Property Advantage",
+     "site_name": "Property Advantage",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/property-advantage",
+     "linkedin": "https://www.linkedin.com/company/property-advantage",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 16
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 14,
+    "by_persona": {
+     "C-suite": 12,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 12,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 14
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

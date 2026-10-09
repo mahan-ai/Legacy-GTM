@@ -1,0 +1,345 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-circlepointhomes-com",
+ "label": "research-oct09-find-circlepointhomes-com",
+ "started": "2026-10-09T12:21:23Z",
+ "ended": "2026-10-09T12:23:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.312
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:circlepointhomes.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:circlepointhomes.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.576
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 87.7
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:circlepointhomes.com:0",
+     "reason": "extract:site_email",
+     "detail": "thomas@circlepointhomes.com"
+    },
+    {
+     "id": "xr:circlepointhomes.com:1",
+     "reason": "extract:site_email",
+     "detail": "trish@circlepointhomes.com"
+    },
+    {
+     "id": "xr:circlepointhomes.com:2",
+     "reason": "extract:site_email",
+     "detail": "nick@circlepointhomes.com"
+    },
+    {
+     "id": "xr:circlepointhomes.com:3",
+     "reason": "extract:site_email",
+     "detail": "joan@circlepointhomes.com"
+    },
+    {
+     "id": "xr:circlepointhomes.com:4",
+     "reason": "extract:site_email",
+     "detail": "jacob@circlepointhomes.com"
+    },
+    {
+     "id": "xr:circlepointhomes.com:5",
+     "reason": "extract:site_email",
+     "detail": "aimee@circlepointhomes.com"
+    },
+    {
+     "id": "xr:circlepointhomes.com:6",
+     "reason": "extract:site_email",
+     "detail": "anne@circlepointhomes.com"
+    }
+   ],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:circlepointhomes.com:nick-felure",
+     "reason": "label:title_noise",
+     "detail": "Assistant to Residential Operations"
+    },
+    {
+     "id": "web:circlepointhomes.com:joan-paulson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:circlepointhomes.com:jacob-werre",
+     "reason": "label:not_target",
+     "detail": "Administrator Coordinator"
+    },
+    {
+     "id": "web:circlepointhomes.com:ann-ni",
+     "reason": "label:not_target",
+     "detail": "Accounting & Budgets"
+    },
+    {
+     "id": "web:circlepointhomes.com:flora-palao",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:circlepointhomes.com:ACwAAAHyc10BZYAS2s2BWcF6bAaVp__vsvsZFKs",
+     "reason": "label:company_mismatch",
+     "detail": "Circle Point Homes Property Management Inc"
+    },
+    {
+     "id": "li:circlepointhomes.com:ACwAAAHyc10BZYAS2s2BWcF6bAaVp__vsvsZFKs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:circlepointhomes.com:ACwAAADZnf0BzShs4y_dYtB72HT4m_i9-n0yQSc",
+     "reason": "label:company_mismatch",
+     "detail": "Circle Point Homes Real Estate, Inc."
+    },
+    {
+     "id": "li:circlepointhomes.com:ACwAAADZnf0BzShs4y_dYtB72HT4m_i9-n0yQSc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:circlepointhomes.com:thomas-wilkerson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:circlepointhomes.com:trish-bjorson",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:circlepointhomes.com:aimee-dickerson",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 22.953
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:circlepointhomes.com:ACwAAAQhWhwBvptb9qPtO4Vymm7jQkJKrX18he0",
+     "reason": "merge:duplicate",
+     "detail": "li:circlepointhomes.com:ACwAAAOx6IwBFzTDgl-ugQ4GnWBlptttB1tC66Q"
+    },
+    {
+     "id": "li:circlepointhomes.com:ACwAAADZnf0BzShs4y_dYtB72HT4m_i9-n0yQSc",
+     "reason": "merge:duplicate",
+     "detail": "li:circlepointhomes.com:ACwAAAHyc10BZYAS2s2BWcF6bAaVp__vsvsZFKs"
+    },
+    {
+     "id": "web:circlepointhomes.com:thomas-wilkerson",
+     "reason": "merge:duplicate",
+     "detail": "li:circlepointhomes.com:ACwAAAHyc10BZYAS2s2BWcF6bAaVp__vsvsZFKs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:circlepointhomes.com:ACwAAAQhWhwBvptb9qPtO4Vymm7jQkJKrX18he0",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:circlepointhomes.com:ACwAAAOx6IwBFzTDgl-ugQ4GnWBlptttB1tC66Q"
+    },
+    {
+     "id": "li:circlepointhomes.com:ACwAAADZnf0BzShs4y_dYtB72HT4m_i9-n0yQSc",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:circlepointhomes.com:ACwAAAHyc10BZYAS2s2BWcF6bAaVp__vsvsZFKs"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000859,
+  "total_usd": 0.0649,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0649,
+  "usd_per_person": 0.0108
+ },
+ "timings": {
+  "total_seconds": 128.548,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 6.312,
+   "linkedin": 11.576,
+   "website": 87.7,
+   "extract": 0.007,
+   "label": 22.953,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-circlepointhomes-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-circlepointhomes-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-circlepointhomes-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0649,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000327,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "circlepointhomes.com",
+    "record_id": "6b8422a7-fe52-45ea-8b14-3ac804c3b11d",
+    "identity": {
+     "attio_name": "Circle Point Homes",
+     "site_name": "Circle Point Homes Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/circle-point-homes",
+     "linkedin": "https://www.linkedin.com/company/circle-point-homes",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://circlepointhomes.com/team/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

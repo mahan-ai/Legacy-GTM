@@ -1,0 +1,291 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-lpmproperty-com",
+ "label": "loop-oct09-b18-find-lpmproperty-com",
+ "started": "2026-10-09T16:23:26Z",
+ "ended": "2026-10-09T16:24:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.879
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:lpmproperty.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:lpmproperty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.788
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:lpmproperty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 36.784
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.03
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:lpmproperty.com:ACwAABJ6QgUBLUA6zWap0ggaZekdIOdxNvfaYzc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:lpmproperty.com:erica-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lpmproperty.com:kristen-raper",
+     "reason": "label:not_target",
+     "detail": "In-House Maintenance Supervisor"
+    },
+    {
+     "id": "web:lpmproperty.com:jonathan-bishop",
+     "reason": "label:not_target",
+     "detail": "Outside Maintenance Supervisor"
+    },
+    {
+     "id": "web:lpmproperty.com:bethany-sims",
+     "reason": "label:not_target",
+     "detail": "Head Bookkeeper"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lpmproperty.com:ACwAABJ6QgUBLUA6zWap0ggaZekdIOdxNvfaYzc",
+     "reason": "label:company_mismatch",
+     "detail": "Lang Home Solutions LLC"
+    },
+    {
+     "id": "web:lpmproperty.com:ryan-lubin",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:lpmproperty.com:michael-pelts",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:lpmproperty.com:angie-green",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 15.868
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:lpmproperty.com:ACwAACjjexgBo6JmxwSvgYm2RHsieRj7CalHke8",
+     "reason": "merge:duplicate",
+     "detail": "li:lpmproperty.com:ACwAACjUKBwBOEJP9btiFyWNe7t7aq62ALDX4po"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lpmproperty.com:ACwAACjjexgBo6JmxwSvgYm2RHsieRj7CalHke8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:lpmproperty.com:ACwAACjUKBwBOEJP9btiFyWNe7t7aq62ALDX4po"
+    },
+    {
+     "id": "web:lpmproperty.com:ryan-lubin",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/ryan-lubin-50b49b6"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000751,
+  "total_usd": 0.0528,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0528,
+  "usd_per_person": 0.0132
+ },
+ "timings": {
+  "total_seconds": 66.349,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.879,
+   "linkedin": 11.788,
+   "website": 36.784,
+   "extract": 0.03,
+   "label": 15.868,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-lpmproperty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-lpmproperty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0528,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.00027,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lpmproperty.com",
+    "record_id": "43750901-1476-49cf-9c6a-01974034be7f",
+    "identity": {
+     "attio_name": "Lubin Property Management",
+     "site_name": "Lubin Property Management LLC",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lubin-property-management-llc",
+     "linkedin": "https://www.linkedin.com/company/lubin-property-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lpmproperty.com/about"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

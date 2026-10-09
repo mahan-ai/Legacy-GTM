@@ -1,0 +1,92 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "680f22d5-21ad-4b78-af93-805c671d176c",
+      "domain": "onerealestateinvestment.com",
+      "name": "One Real Estate Investment",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "onerealestateinvestment.com (OREI) is a Miami-based multifamily investor/developer/asset manager with 11,000+ units; the site has no 'available rentals' or leasing page, only development/portfolio pages by state. Portfolio pages (e.g. https://onerealestateinvestment.com/home-2/one-real-esate-investment-porfolio/canvas-at-savannah/) show OREI brings in third-party property managers (e.g. Cushman & Wakefield) to run leasing at its communities, so any public listing for those buildings would not be OREI's own.",
+      "unknowns": "Did not find a leasing/availability portal under OREI's own name for any of its ~100 properties; could not confirm which, if any, specific communities are self-managed by OREI rather than a third-party manager."
+    },
+    {
+      "account_id": "0b1ed3a4-b25b-4101-ad52-ccd71e4d9e89",
+      "domain": "athomehere.com",
+      "name": "At Home Real Estate Services",
+      "listing_model": "mixed",
+      "live_listings": 15,
+      "feed_url": "https://athome.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "730 E Bain St",
+        "address_full": "730 E Bain St, Ozark, MO 65721",
+        "days": 1,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-07",
+        "source_url": "https://www.zillow.com/homes/730-E-Bain-St-Ozark,-MO-65721_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on athome.appfolio.com/listings (At Home Real Estate Services' own AppFolio feed) tagged 'MOVE IN SPECIAL - HALF OFF OCTOBER'S RENT'; Zillow listing at the same address/rent/description ($805, 2bd/2ba apartment, Ozark MO) matches the feed entry."
+      },
+      "evidence": "athomehere.com links to athome.appfolio.com, which lists 15 live units (houses, apartment-building units, plus 2 storage units and 1 office space, which were excluded as non-residential). Checked the 9 residential addresses on Zillow (808 E Walnut Apt 6, 1817 Tower Cir, 728 E Walnut #6, 2118 N 21st St, 730 E Bain St, 2315 W Village Ln) via Exa fetch with ZIP in the URL; every one shows a 'Listed for rent' date of 10/7/2026 or 10/8/2026 in Price history (0-1 days old), i.e. the feed listings are freshly (re)posted and none has a 30-69 day signal.",
+      "unknowns": "1040 S Ferguson Ave and 1141 E Cambridge St resolved on Zillow to for-sale/sold pages rather than the rental units on the feed (likely address/unit mismatch), so days could not be checked for those two. 930 S Campbell (Plaza 34) and 920 S Campbell (Regal 9) are apartment-community units on the feed; not checked individually since a no_days per-address listing already qualifies."
+    },
+    {
+      "account_id": "4db8d6d9-115a-424c-9294-e64201c264c9",
+      "domain": "scaliserealestate.com",
+      "name": "Scalise Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://scaliserealestate.com/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "411 Hannastown Road",
+        "address_full": "411 Hannastown Road, Derry, PA 15627",
+        "days": 37,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-01",
+        "source_url": "https://www.zillow.com/homes/411-Hannastown-Road-Derry,-PA-15627_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on scaliserealestate.com/rentals ('Available Rentals') with matching address, price ($1,850+utilities), bed/bath count and description text; Zillow listing for the same address has identical price and description."
+      },
+      "evidence": "scaliserealestate.com/rentals ('Apartments for Rent in Latrobe and Greensburg Areas') currently shows exactly one available rental: 411 Hannastown Road, Derry, PA, $1,850+utilities, 4bd/2ba (described on-page as '2 Bed 2 Bath 2 Car Integral Garage'). Zillow for that ZIP/address (checked via Exa fetch, city confirmed as Derry, PA 15627) shows Price history: 'Listed for rent' 9/1/2026 ($1,975), then a 10/7/2026 price change to $1,850 -- matching the site's current price. Today (2026-10-08) minus 2026-09-01 = 37 days, within the 30-69 window.",
+      "unknowns": "None material; the firm's main site (/our-listings, /patio-communities) is mostly for-sale/brokerage listings and was not counted."
+    },
+    {
+      "account_id": "790d4c7c-ac69-4c82-8b46-0051bfab335c",
+      "domain": "weinrebmanagement.com",
+      "name": "Weinreb Management LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://weinrebmanagement.com/the-manor-apts.html",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at The Manor Apartments",
+        "address_full": "18540 Prairie Street, Northridge, CA 91324",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/northridge-ca/manor-apartments/CkB9p7/",
+        "still_live_on_feed": null,
+        "attribution": "weinrebmanagement.com/the-manor-apts.html names 'THE MANOR APARTMENTS, 18540 Prairie Street, Northridge, CA 91324' with the same property manager (Ned Chukalovich) listed site-wide; Zillow's 'Manor Apartments' page at the identical address shows 1 available unit (1 bed, $1,750+)."
+      },
+      "evidence": "weinrebmanagement.com is a 5-page static site (The Manor, The Chalet, The Majestic, The Villa, Park Seville Apts), each a single apartment community on/near Prairie Street, Northridge/Sherman Oaks, CA, with no per-unit availability shown on the firm's own pages. Cross-checked each community on Apartments.com/Zillow: Majestic Prairie (18561 Prairie) and Northridge Villa (18521 Prairie) both show 'Not Available' on every floor plan; Manor Apartments (18540 Prairie) shows 1 available unit on Zillow. Apartment-community operators have no per-unit days by rule, so this is no_days.",
+      "unknowns": "Could not re-check Zillow's Manor Apartments page a second time today to confirm it is still showing as available at the moment of writing (still_live_on_feed left null). Chalet Apartments (18551 Prairie) showed pricing with 'Contact for Availability' on Rent.com, which was ambiguous and not used. Park Seville Apartments (14065 Moorpark St, Sherman Oaks) was not checked on a listing site; budget did not allow it since a qualifying listing was already found."
+    },
+    {
+      "account_id": "bad4b62d-ac99-4fa0-a02b-f8d48e609824",
+      "domain": "mwrealtyla.com",
+      "name": "MW Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://app.tenantturner.com/listings/mwrealtylacom",
+      "category": "none",
+      "listing": null,
+      "evidence": "mwrealtyla.com/rent/ sends to MW Real Estate's live listings system at app.tenantturner.com/listings/mwrealtylacom, which currently renders with no listings shown. The only rental unit post findable on MW's own site, 'Beautiful Unit Close to Cathay Square' (mwrealtyla.com/rental/beautiful-unit-close-to-cathay-square/, $2,349/mo, marked 'Available from now'), has no street address to verify and an og:modified date of 2026-05-02 with a 'Posted ... 04 Jul' byline of unclear year -- it reads as a stale/leftover post rather than a current listing, and it is not reflected in the live Tenant Turner feed.",
+      "unknowns": "Could not confirm whether the 'Beautiful Unit Close to Cathay Square' post is genuinely still live or a stale WordPress post left online after the unit was rented; it was excluded for lack of a verifiable address and date. Did not check whether MW's individually-branded managed buildings (e.g. any under /california/) carry their own separate listing pages."
+    }
+  ]
+}

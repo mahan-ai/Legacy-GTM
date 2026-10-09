@@ -1,0 +1,105 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "417175f1-e815-48b4-ace1-6abc297e5d49",
+      "domain": "bosshardtpm.com",
+      "name": "Bosshardt Property Management",
+      "listing_model": "per-address",
+      "live_listings": 24,
+      "feed_url": "https://bosshardt.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "3946 NW 59th Ave",
+        "address_full": "3946 NW 59th Ave, Gainesville, FL 32653",
+        "days": 59,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-11",
+        "source_url": "https://www.zillow.com/homes/3946-NW-59th-Ave-Gainesville,-FL-32653_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Matches Bosshardt's own AppFolio listing 'Contemporary Comfort: Open-Concept 3/2 in Millhopper Station' at the same address, same description template (Robinshore-built, Millhopper Station) and same photos."
+      },
+      "evidence": "Zillow's price history for 3946 NW 59th Ave shows the latest 'Listed for rent' event on 8/11/2026 at $2,350/mo, followed only by price-change rows (not relists); today (2026-10-09) minus 8/11/2026 = 59 days, inside the 30-69 with_days window.",
+      "unknowns": "Checked 2 other Bosshardt addresses: 941 NW 21st Avenue (latest 'Listed for rent' 7/15/2026, 86 days -- excluded as 70+) and 10000 SW 52nd Ave Unit K-60 (Zillow showed only a 273-day 'days on Zillow' counter with no dated price-history row, so unusable per rule). Did not check all ~24 live listings within the 6-call budget, so an older qualifying listing may exist unseen."
+    },
+    {
+      "account_id": "432c9901-fb8c-4575-ab33-5e2716de70d0",
+      "domain": "reisinvest.com",
+      "name": "Real Estate Investment Services (REIS)",
+      "listing_model": "per-address",
+      "live_listings": 15,
+      "feed_url": "https://fizbo.me/pm/34f7c6ec-1c8a-4993-92ea-db6003d1eb86",
+      "category": "no_days",
+      "listing": {
+        "name": "1201 North 4th Street - C",
+        "address_full": "1201 North 4th Street, Unit C, Lakewood, WA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://fizbo.me/pm/34f7c6ec-1c8a-4993-92ea-db6003d1eb86",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Fizbo's rental aggregator feed explicitly tagged 'via Reisinvest' as the managing company, one of 15 current Reisinvest residential rentals shown for the Lakewood, WA area."
+      },
+      "evidence": "REIS runs a separate commercial-leasing arm (office/retail via commercial.reisinvest.com, out of scope as non-residential) alongside residential single-family/townhouse property management; the Fizbo aggregator page lists 15 live Reisinvest residential rentals today, mostly single-family homes and townhouses in the Tacoma/Lakewood, WA area.",
+      "unknowns": "Could not reach reisinvest.com's own 'Available Properties' residential page directly within budget (it appears to be a dynamic widget not captured by search/fetch); no days-on-market figure found for any Reisinvest residential listing; exact ZIP for 1201 North 4th Street not confirmed."
+    },
+    {
+      "account_id": "44b60cd6-2185-484f-814d-f8e214f1afb3",
+      "domain": "herronpm.com",
+      "name": "Herron Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://herronpm.com/residents",
+      "category": "none",
+      "listing": null,
+      "evidence": "Checked two of Herron's own-brand communities -- Crown Point Apartments (Indianapolis) and Apperson Way Apartments (Kokomo) -- on their own community sites and listing aggregators (apartments.com, forrent.com); both show 'Check Back Soon for Upcoming Availability' / 'Not Available' for every unit type, and Apperson Way is explicitly income-restricted affordable housing with a waitlist-style application.",
+      "unknowns": "Did not check the remaining ~9 communities in Herron's portfolio (Colonial Park, Fall Creek View, Guerin Place, Linwood Manor, Garfield Vista, Hoagland, Kings Reserve by Elevation, Serenity Manor, The Haciendas) within the 6-call budget; one of those may have live availability."
+    },
+    {
+      "account_id": "44f77372-0c6f-4a9b-8734-745e4acdd5ae",
+      "domain": "purerealestatemanagement.com",
+      "name": "Pure Real Estate Management",
+      "listing_model": "apartment-community",
+      "live_listings": 6,
+      "feed_url": "https://purerealestate.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "The Augusta two-bedroom at Village East of Ada",
+        "address_full": "7566 Fulton St SE Apt. 406, Ada, MI 49301",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://purerealestate.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Appears on Pure Real Estate Management's own AppFolio listings feed (purerealestate.appfolio.com/listings), branded as part of their Village East of Ada community, matching the description on purerealestatemanagement.com."
+      },
+      "evidence": "Pure's AppFolio feed lists live apartment/townhome availability across several of their named communities (Village East of Ada, Meadowood Townhomes, The Hanover, Preserve Townhomes) with future move-in dates (e.g. 1/11/27, 11/14/26) but no listed-date/days-on-market figures, consistent with an apartment-community operator.",
+      "unknowns": "No days-on-market signal exists for any Pure Real Estate Management unit within budget; the dates shown on the feed are future move-in dates, not list dates, so days cannot be computed."
+    },
+    {
+      "account_id": "46d88c9d-6286-4ffd-ada8-0d308410cf3b",
+      "domain": "rpmiowa.com",
+      "name": "Real Property Management Iowa (RPM Iowa)",
+      "listing_model": "per-address",
+      "live_listings": 18,
+      "feed_url": "https://rpmia001.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "2935 Indianapolis Avenue",
+        "address_full": "2935 Indianapolis Avenue, Des Moines, IA 50317",
+        "days": 1,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-08",
+        "source_url": "https://www.zillow.com/homes/2935-Indianapolis-Avenue-Des-Moines,-IA-50317_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Matches RPM Iowa's own AppFolio listing (same address and description) at rpmia001.appfolio.com/listings."
+      },
+      "evidence": "Zillow's price history for 2935 Indianapolis Ave shows the latest 'Listed for rent' event on 10/8/2026, giving days=1 -- below the 30-69 with_days window, so per the under-30-is-no_days rule this falls to no_days rather than with_days.",
+      "unknowns": "Checked 5 other RPM Iowa addresses: 2537 NW 17th St, Ankeny (latest 'Listed for rent' 7/30/2026, 72 days -- excluded, 70+), 14440 Briarwood Ln, Urbandale (latest 'Listed for rent' 7/30/2026, 72 days -- excluded, 70+), 1651 SW Arlan Dr, Ankeny and 6810 Bright St, Johnston (both showed only the forbidden 'days on Zillow' counter with no dated price-history row visible), and 1022 Williams St, Des Moines (Zillow shows no data / off-market). None of the addresses checked fell in the qualifying 30-69 day with_days window."
+    }
+  ]
+}

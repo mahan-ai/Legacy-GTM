@@ -1,0 +1,92 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-08-loop-oct08-rc1-openers-openers-prepare",
+ "label": "loop-oct08-rc1-openers-openers-prepare",
+ "started": "2026-10-08T22:27:32Z",
+ "ended": "2026-10-08T22:27:32Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 23,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "67cc7f0d-9432-42ac-9ebd-3eb7402ec65b",
+     "reason": "openers:held",
+     "detail": "row 2 (mnpre.com): pick is held"
+    },
+    {
+     "id": "ffc137a5-b2a3-43e7-88a1-6b4450a2658d",
+     "reason": "openers:held",
+     "detail": "row 3 (onqpm.com): pick is held"
+    },
+    {
+     "id": "bb358ff0-af7e-4e70-83c6-746b82216dd1",
+     "reason": "openers:not_sales",
+     "detail": "row 5 (asdenproperties.com): lane content"
+    },
+    {
+     "id": "08024e15-7b4c-4872-ac65-90f592ae44c4",
+     "reason": "openers:not_sales",
+     "detail": "row 8 (vivolivingcharlottenc.com): lane content"
+    },
+    {
+     "id": "43fdb25c-bf95-46ab-8656-2ef17ec32345",
+     "reason": "openers:not_sales",
+     "detail": "row 12 (robbinspropertyllc.com): lane content"
+    },
+    {
+     "id": "91138201-955a-4428-800d-84f06bfac0f0",
+     "reason": "openers:held",
+     "detail": "row 14 (wlsinterests.com): pick is held"
+    },
+    {
+     "id": "4ab63016-1f3e-4b53-9c7a-4f3766543772",
+     "reason": "openers:held",
+     "detail": "row 16 (realtymortgageco.com): pick is held"
+    },
+    {
+     "id": "584b5e24-e607-4c09-b7cf-616849625000",
+     "reason": "openers:not_sales",
+     "detail": "row 17 (prohomeman.com): lane content"
+    },
+    {
+     "id": "566fcd96-f0ba-441d-88d0-6e229e49358a",
+     "reason": "openers:not_sales",
+     "detail": "row 20 (dominorealty.com): lane content"
+    },
+    {
+     "id": "886600e2-2073-475e-baf9-c95fb6efa0b9",
+     "reason": "openers:held",
+     "detail": "row 22 (sunworldgroup.com): pick is held"
+    },
+    {
+     "id": "ed329e29-a022-4eef-8660-ad315499691a",
+     "reason": "openers:held",
+     "detail": "row 23 (wisemanresidential.com): pick is held"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.002,
+  "by_stage": {
+   "openers": 0.002
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-08-loop-oct08-rc1-openers",
+  "today": "2026-10-08",
+  "source": "tools/planner/runs/2026-10-06-loop-oct08-rc1-final-plan.json",
+  "prompts": [
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-08-loop-oct08-rc1-openers/prompts/openers-01.md",
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-08-loop-oct08-rc1-openers/prompts/openers-02.md"
+  ]
+ }
+}

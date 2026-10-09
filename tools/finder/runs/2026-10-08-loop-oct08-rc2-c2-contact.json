@@ -1,0 +1,443 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-rc2-c2-contact",
+ "label": "loop-oct08-rc2-c2-contact",
+ "started": "2026-10-08T22:14:45Z",
+ "ended": "2026-10-08T22:16:59Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "d9f56a85-5637-4808-b748-bf6d25cded24",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "debd52b0-7067-4e9b-9702-19f42a60eead",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "c41edee7-1ab7-4eee-a544-13cebb87aceb",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "66da0bcf-d3e1-45f1-ab78-379bf839c8fa",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.598
+  },
+  {
+   "name": "finders",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "d9f56a85-5637-4808-b748-bf6d25cded24",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "debd52b0-7067-4e9b-9702-19f42a60eead",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "c41edee7-1ab7-4eee-a544-13cebb87aceb",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "66da0bcf-d3e1-45f1-ab78-379bf839c8fa",
+     "reason": "finder:off_domain",
+     "detail": ""
+    }
+   ],
+   "seconds": 100.865
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.58
+  },
+  {
+   "name": "outcome",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "c41edee7-1ab7-4eee-a544-13cebb87aceb",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "d9f56a85-5637-4808-b748-bf6d25cded24",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "debd52b0-7067-4e9b-9702-19f42a60eead",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.412
+  },
+  {
+   "name": "write",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.632
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.019
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0167,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0166,
+   "anymailfinder_find": 0.0,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0167
+ },
+ "timings": {
+  "total_seconds": 130.106,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 11.598,
+   "finders": 100.865,
+   "verify": 11.58,
+   "outcome": 0.412,
+   "write": 1.632,
+   "queue": 4.019
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct08-rc2-c2-input.json",
+  "today": "2026-10-08",
+  "rows": [
+   {
+    "record_id": "c41edee7-1ab7-4eee-a544-13cebb87aceb",
+    "account_id": "0cea6b0a-2d1b-4bb9-8b7e-0509581bf05f",
+    "domain": "ptmproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "d9f56a85-5637-4808-b748-bf6d25cded24",
+    "account_id": "1d1b2b3e-66f9-4edb-910f-cecc61ac518c",
+    "domain": "cottonwoodpropertiesnc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "debd52b0-7067-4e9b-9702-19f42a60eead",
+    "account_id": "0fa95634-6467-4576-a4cb-c0e5720641ff",
+    "domain": "nexuspropertymanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "66da0bcf-d3e1-45f1-ab78-379bf839c8fa",
+    "account_id": "e45a93a0-477a-40a8-b2d5-451823bc17a2",
+    "domain": "liveatmagnolia.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jnalle@mpcres.com",
+    "email_source": "prospeo",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0206,
+    "writes": {
+     "email_addresses": [
+      "jnalle@mpcres.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 3,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "c41edee7-1ab7-4eee-a544-13cebb87aceb",
+   "d9f56a85-5637-4808-b748-bf6d25cded24",
+   "debd52b0-7067-4e9b-9702-19f42a60eead"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.4,
+   "spent_usd": 0.0167,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0166,
+    "anymailfinder_find": 0.0,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "ptmproperties.com": "No",
+   "cottonwoodpropertiesnc.com": "No",
+   "nexuspropertymanagement.com": "No",
+   "liveatmagnolia.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {
+   "ptmproperties.com": "first",
+   "liveatmagnolia.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 4
+   },
+   "prospeo": {
+    "200 found": 1,
+    "200 not_found": 3
+   },
+   "anymailfinder": {
+    "200 not_found": 3
+   },
+   "icypeas": {
+    "200 not_found": 3
+   },
+   "enrow": {
+    "200 not_found": 3
+   }
+  }
+ }
+}

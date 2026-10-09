@@ -1,0 +1,472 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-ipm-tahoe-com",
+ "label": "research-oct09-find-ipm-tahoe-com",
+ "started": "2026-10-09T12:30:53Z",
+ "ended": "2026-10-09T12:32:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.759
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:ipm-tahoe.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ipm-tahoe.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:ipm-tahoe.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:ipm-tahoe.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/incline-property-management)"
+    }
+   ],
+   "seconds": 14.26
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 61.729
+  },
+  {
+   "name": "extract",
+   "arrived": 33,
+   "passed": 33,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.059
+  },
+  {
+   "name": "label",
+   "arrived": 39,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:ipm-tahoe.com:ACwAAB9ZZ2sB3ZlSBGukxUpv64ShVWa46_ZiuJU",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "li:ipm-tahoe.com:ACwAAB7CcxMBvG69spw7GSoWGn6XOiGcjbh54zw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:ipm-tahoe.com:emily-fralick",
+     "reason": "label:not_target",
+     "detail": "Regional Director \u2014 Incline Village, Supervising Community Manager, CCAM"
+    },
+    {
+     "id": "web:ipm-tahoe.com:eva-haro",
+     "reason": "label:not_target",
+     "detail": "Regional Director \u2014 Carson City, Supervising Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:vanessa-rude",
+     "reason": "label:not_target",
+     "detail": "Regional Director \u2014 Remote, Supervising Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:bella-gargano",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:dana-herlihy",
+     "reason": "label:not_target",
+     "detail": "Supervising Community Manager, CCAM"
+    },
+    {
+     "id": "web:ipm-tahoe.com:ellie-harbers",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:janessa-visnyei",
+     "reason": "label:not_target",
+     "detail": "Provisional Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:jenny-clark",
+     "reason": "label:not_target",
+     "detail": "Supervising Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:lexi-anderson",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:marian-young",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:marty-mcgarry",
+     "reason": "label:not_target",
+     "detail": "Supervising Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:shyann-rodgers",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:staci-thomas",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:taylor-parsons",
+     "reason": "label:not_target",
+     "detail": "Provisional Community Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:heidi-todd",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:ipm-tahoe.com:mel-gagliardo",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:ipm-tahoe.com:kimberly-ezellwright",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:ipm-tahoe.com:misty-hayes",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:ipm-tahoe.com:art-vasquez",
+     "reason": "label:not_target",
+     "detail": "Grounds Maintenance Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:bill-philpott",
+     "reason": "label:not_target",
+     "detail": "Building Maintenance Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:rosa-valdovinos",
+     "reason": "label:not_target",
+     "detail": "Grounds Maintenance Assistant Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:jordan-petereit",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ipm-tahoe.com:evelyn-monroy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ipm-tahoe.com:kenneth-richards",
+     "reason": "label:not_target",
+     "detail": "Rental Administrator"
+    },
+    {
+     "id": "web:ipm-tahoe.com:luis-guerrero",
+     "reason": "label:not_target",
+     "detail": "HOA Accounting Manager"
+    },
+    {
+     "id": "web:ipm-tahoe.com:anthony-botelho",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:ipm-tahoe.com:brittany-bergstrom",
+     "reason": "label:not_target",
+     "detail": "Accounting Clerk"
+    },
+    {
+     "id": "web:ipm-tahoe.com:michelle-hoffman",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:ipm-tahoe.com:kaleigh-petereit",
+     "reason": "label:not_target",
+     "detail": "Accounting Clerk"
+    },
+    {
+     "id": "web:ipm-tahoe.com:cara-rabang",
+     "reason": "label:not_target",
+     "detail": "Accounting Clerk"
+    },
+    {
+     "id": "web:ipm-tahoe.com:sean-smevik",
+     "reason": "label:not_target",
+     "detail": "Director of IT"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ipm-tahoe.com:ACwAAAgk6mMBrQVT76bEpB0vtniqoJMxrUWMKa8",
+     "reason": "label:company_mismatch",
+     "detail": "Incline Property Management"
+    },
+    {
+     "id": "li:ipm-tahoe.com:ACwAAAgk6mMBrQVT76bEpB0vtniqoJMxrUWMKa8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ipm-tahoe.com:ACwAACyxsoABaIvl0g37tko-IMhpzDyiUNXOlG8",
+     "reason": "label:company_mismatch",
+     "detail": "Incline Property Management"
+    },
+    {
+     "id": "li:ipm-tahoe.com:ACwAACyxsoABaIvl0g37tko-IMhpzDyiUNXOlG8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ipm-tahoe.com:ACwAAADsWWQB1_75PHmJsvMzHzUegaSlu-nvTn0",
+     "reason": "label:company_mismatch",
+     "detail": "Incline Property Management"
+    },
+    {
+     "id": "li:ipm-tahoe.com:ACwAAADsWWQB1_75PHmJsvMzHzUegaSlu-nvTn0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ipm-tahoe.com:ACwAAAB3lMYBAqRsWw-NYqYeN-XIML7ASj7ioLM",
+     "reason": "label:company_mismatch",
+     "detail": "Incline Property Management"
+    },
+    {
+     "id": "li:ipm-tahoe.com:ACwAAAB3lMYBAqRsWw-NYqYeN-XIML7ASj7ioLM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ipm-tahoe.com:ACwAAB7CcxMBvG69spw7GSoWGn6XOiGcjbh54zw",
+     "reason": "label:company_mismatch",
+     "detail": "Incline Property Group"
+    }
+   ],
+   "seconds": 21.19
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:ipm-tahoe.com:ACwAACyxsoABaIvl0g37tko-IMhpzDyiUNXOlG8",
+     "reason": "merge:duplicate",
+     "detail": "li:ipm-tahoe.com:ACwAAAgk6mMBrQVT76bEpB0vtniqoJMxrUWMKa8"
+    },
+    {
+     "id": "li:ipm-tahoe.com:ACwAAADsWWQB1_75PHmJsvMzHzUegaSlu-nvTn0",
+     "reason": "merge:duplicate",
+     "detail": "li:ipm-tahoe.com:ACwAAAgk6mMBrQVT76bEpB0vtniqoJMxrUWMKa8"
+    },
+    {
+     "id": "web:ipm-tahoe.com:larry-wodarski",
+     "reason": "merge:duplicate",
+     "detail": "li:ipm-tahoe.com:ACwAAAgk6mMBrQVT76bEpB0vtniqoJMxrUWMKa8"
+    },
+    {
+     "id": "web:ipm-tahoe.com:ashley-suzuki",
+     "reason": "merge:duplicate",
+     "detail": "li:ipm-tahoe.com:ACwAAAB3lMYBAqRsWw-NYqYeN-XIML7ASj7ioLM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ipm-tahoe.com:ACwAACyxsoABaIvl0g37tko-IMhpzDyiUNXOlG8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ipm-tahoe.com:ACwAAAgk6mMBrQVT76bEpB0vtniqoJMxrUWMKa8"
+    },
+    {
+     "id": "li:ipm-tahoe.com:ACwAAADsWWQB1_75PHmJsvMzHzUegaSlu-nvTn0",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ipm-tahoe.com:ACwAAAgk6mMBrQVT76bEpB0vtniqoJMxrUWMKa8"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0775,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001205,
+  "total_usd": 0.0857,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0857,
+  "usd_per_person": 0.0428
+ },
+ "timings": {
+  "total_seconds": 97.997,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.759,
+   "linkedin": 14.26,
+   "website": 61.729,
+   "extract": 0.059,
+   "label": 21.19,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-ipm-tahoe-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-ipm-tahoe-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0857,
+   "by_kind": {
+    "persona_profile": 0.0775,
+    "exa_company": 0.007,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000305,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ipm-tahoe.com",
+    "record_id": "1ac21d9b-3cca-4799-a6f7-6ff134126297",
+    "identity": {
+     "attio_name": "Tahoe HOA & Home Services",
+     "site_name": "Tahoe HOA & Home Services",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/incline-property-management",
+     "linkedin": "https://www.linkedin.com/company/incline-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/incline-property-management)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ipm-tahoe.com/about/our-team/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

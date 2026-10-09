@@ -1,0 +1,289 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-odinproperties-com",
+ "label": "loop-oct09-b16-find-odinproperties-com",
+ "started": "2026-10-09T12:03:34Z",
+ "ended": "2026-10-09T12:05:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.068
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:odinproperties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 32.642
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.799
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:odinproperties.com:ACwAAD07FxMBKamWZF-dOt400oG4rhxHaB1minY",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:odinproperties.com:ACwAABvpr68BH7rS-9M-06mptANijYBRDL8snMY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:odinproperties.com:ACwAAAFc6ikByGD7pVtP3pT5zbnES6hhqXYoCDE",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources Operations"
+    },
+    {
+     "id": "li:odinproperties.com:ACwAAAPBxqMBUWjtgX68Tko9ppnxqMSXpW0g1Rw",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:odinproperties.com:al-difrancesco",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "web:odinproperties.com:brett-torgan",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:odinproperties.com:justin-kaplan",
+     "reason": "label:not_target",
+     "detail": "Director of Development"
+    },
+    {
+     "id": "web:odinproperties.com:angel-sauers",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and\nDevelopment/Affordable"
+    },
+    {
+     "id": "web:odinproperties.com:nan-yun",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:odinproperties.com:jillian-cowden",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:odinproperties.com:ACwAABvpr68BH7rS-9M-06mptANijYBRDL8snMY",
+     "reason": "label:company_mismatch",
+     "detail": "Focused Athletics"
+    },
+    {
+     "id": "web:odinproperties.com:justin-pesin",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.524
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:odinproperties.com:philip-balderston",
+     "reason": "merge:duplicate",
+     "detail": "li:odinproperties.com:ACwAAAA0yy0BFwwxhyCgn7tKDhvpwGRM85TPO0s"
+    },
+    {
+     "id": "web:odinproperties.com:justin-pesin",
+     "reason": "merge:duplicate",
+     "detail": "li:odinproperties.com:ACwAAAAoqiIB_1PWOH0vY63bcdZ2b3k4uVkG2VA"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.108,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000479,
+  "total_usd": 0.1085,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1085,
+  "usd_per_person": 0.009
+ },
+ "timings": {
+  "total_seconds": 86.037,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.068,
+   "linkedin": 32.642,
+   "website": 43.799,
+   "extract": 0.004,
+   "label": 7.524,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-odinproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-odinproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1085,
+   "by_kind": {
+    "persona_profile": 0.108,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 8.5e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "odinproperties.com",
+    "record_id": "2fb8f67c-4fb2-4d1f-ba87-e172351259e9",
+    "identity": {
+     "attio_name": "Odin Properties",
+     "site_name": "Odin Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/odin-properties",
+     "linkedin": "https://www.linkedin.com/company/odin-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 11
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://odinproperties.com/"
+    ],
+    "people_found": 12,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

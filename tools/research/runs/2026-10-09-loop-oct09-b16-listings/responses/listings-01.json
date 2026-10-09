@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "3202f36c-2ecb-4546-ba66-95224a44da05",
+      "domain": "mwhs.org",
+      "name": "Metro West Housing Solutions",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://mwhs.org/communities/",
+      "category": "none",
+      "listing": null,
+      "evidence": "MWHS is a LIHTC/affordable housing developer-operator (formerly Lakewood Housing Authority) that fills its communities from application waitlists via RentCafe, not open per-unit rental listings; its /communities/ page advertises move-in specials at named communities (Maplewood, Paloma Villas, Lamar Station Crossing, etc.) but gives no individually dated or priced available unit.",
+      "unknowns": "Could not confirm whether any specific unit at any MWHS community is open for immediate move-in outside the waitlist/application process within budget."
+    },
+    {
+      "account_id": "3342cea2-48b9-4a46-9d18-595aec910613",
+      "domain": "cmgleasing.com",
+      "name": "CMG Leasing",
+      "listing_model": "per-address",
+      "live_listings": 99,
+      "feed_url": "https://www.cmgleasing.com/search/",
+      "category": "no_days",
+      "listing": {
+        "name": "1200-B and C Fairfax Street",
+        "address_full": "1200-B and C Fairfax Street, Blacksburg, VA 24060",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.cmgleasing.com/search/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on CMG Leasing's own rental search page (cmgleasing.com/search) as part of the Fairfax Street Apartments portfolio, with no 'Leased' tag (unlike many neighboring units, e.g. 1211 University Terrace Apt C, which are explicitly marked 'Leased')"
+      },
+      "evidence": "cmgleasing.com/search lists 1200-B and C Fairfax Street as a 2BR/1BA apartment at $610/mo (per bedroom) with no 'Leased' marker, under CMG's own Fairfax Street Apartments listings.",
+      "unknowns": "No explicit days-on-market figure found. Attempted Zillow lookups for CMG addresses (110 Sutherland Dr and 1200 Fairfax St, both in the 24060/24141 zips) did not return a matching live rental page within budget: one resolved to an off-market sale Zestimate, the other mismatched to Glendale, AZ listings, so no dated days signal could be sourced."
+    },
+    {
+      "account_id": "3432cf8b-f8c7-4795-9799-d4a9342a6178",
+      "domain": "clipperequity.com",
+      "name": "Clipper Equity",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://clipperequity.com/properties/parkside-bk/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Parkside BK",
+        "address_full": "125 Parkside Ave, Brooklyn, NY 11226",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://clipperequity.com/properties/parkside-bk/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed with a price and a live 'Apply Now' application link directly on Clipper Equity's own property page for Parkside BK, under its 'Properties' portfolio"
+      },
+      "evidence": "clipperequity.com/properties/parkside-bk/ shows a unit availability table with per-unit prices and active 'Apply Now' links (e.g. a 1BD/1BA unit coded WAIT11 at $3,045/mo); Parkside BK is listed under Clipper Equity's own Properties page at 125 Parkside Ave, Brooklyn.",
+      "unknowns": "No explicit days-on-market or listed-date exists for this apartment-community operator. Unit codes are prefixed 'WAIT' (e.g. WAIT11, WAIT22) which may denote a waitlist status rather than immediate availability — could not confirm the distinction within budget."
+    },
+    {
+      "account_id": "355bbb20-792c-4aaa-8261-6d83c96c8853",
+      "domain": "walnutcapital.com",
+      "name": "Walnut Capital",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.walnutcapital.com/properties/walnut-on-the-park",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Walnut on the Park",
+        "address_full": "5326 Pocusset Street, Pittsburgh, PA 15217",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.walnutcapital.com/properties/walnut-on-the-park",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Walnut Capital's own property page for Walnut on the Park, which is one of Walnut Capital's own branded communities on walnutcapital.com"
+      },
+      "evidence": "walnutcapital.com/properties/walnut-on-the-park shows '2/2 Available' for the 2BR/1BA floor plan ($1,633-$1,991/mo), under Walnut Capital's own Properties listing at 5326 Pocusset Street, Pittsburgh.",
+      "unknowns": "No explicit days-on-market or listed-date exists for this apartment-community operator; 'Available' counts are shown but not dated."
+    },
+    {
+      "account_id": "3632f9c5-907e-49af-9684-3e16bdfb79c0",
+      "domain": "thestellarfamily.com",
+      "name": "The Stellar Family of Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.catalinawest.com/floor-plans/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Avalon floor plan at Catalina West",
+        "address_full": "3420 Milwaukee Ave, Lubbock, TX 79407",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.catalinawest.com/floor-plans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Stellar Family's own contact page (thestellarfamily.com/contact) lists 'Avalon' as one of its 'Property of Reference' managed communities; the community originally built/branded as Avalon Apartments at 3420 Milwaukee Ave, Lubbock is now marketed as Catalina West, which still runs an active 'Avalon' floor plan and 'Avalon Rent Special'"
+      },
+      "evidence": "catalinawest.com/floor-plans lists the Avalon 1BD/1BA floor plan ($1,299/mo) as a current offering; ForRent.com's Catalina West listing (3420 Milwaukee Ave, Lubbock TX 79407, 'Last Updated: 3 Days Ago') shows an active 'Avalon Rent Special' (4 weeks free).",
+      "unknowns": "Could not independently confirm on a Stellar-branded page that Catalina West is still managed by The Stellar Family today under its current name (the firm's contact-page property list uses the older 'Avalon' name, not 'Catalina West'); no explicit days-on-market figure exists for apartment-community floor plans."
+    }
+  ]
+}

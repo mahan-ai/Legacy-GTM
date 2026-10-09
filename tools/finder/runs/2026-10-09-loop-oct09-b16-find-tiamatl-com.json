@@ -1,0 +1,259 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-tiamatl-com",
+ "label": "loop-oct09-b16-find-tiamatl-com",
+ "started": "2026-10-09T12:05:24Z",
+ "ended": "2026-10-09T12:06:19Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.069
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:tiamatl.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.541
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 22.228
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:tiamatl.com:ACwAAAIX8hsBYFrpTmtPlOgO_VEFRD4vWKnrn7Y",
+     "reason": "label:not_target",
+     "detail": "Vice President - Finance"
+    },
+    {
+     "id": "li:tiamatl.com:ACwAAAgaj7YB3IXGaJKf_R7PwXGAO1_3bSpOAVA",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tiamatl.com:ACwAACPFJe8BSZPD9DhWQGeBykfPMaEcmo3Y4ig",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tiamatl.com:darion-dunn",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tiamatl.com:trenton-dunn",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.438
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:tiamatl.com:trenton-dunn",
+     "reason": "merge:duplicate",
+     "detail": "li:tiamatl.com:ACwAACPFJe8BSZPD9DhWQGeBykfPMaEcmo3Y4ig"
+    },
+    {
+     "id": "web:tiamatl.com:margaret-stagmeier",
+     "reason": "merge:duplicate",
+     "detail": "li:tiamatl.com:ACwAABCKwLMBFO0HAuRWwDLvL7QYEj73EXl64MM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tiamatl.com:ACwAACPFJe8BSZPD9DhWQGeBykfPMaEcmo3Y4ig",
+     "reason": "merge:name_variant",
+     "detail": "Trenton Dunn (web:tiamatl.com:trenton-dunn)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000487,
+  "total_usd": 0.0605,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0605,
+  "usd_per_person": 0.0151
+ },
+ "timings": {
+  "total_seconds": 49.288,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.069,
+   "linkedin": 11.541,
+   "website": 22.228,
+   "extract": 0.012,
+   "label": 15.438,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-tiamatl-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-tiamatl-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0605,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000194,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tiamatl.com",
+    "record_id": "24c88fe9-506e-44eb-8753-5853347b4019",
+    "identity": {
+     "attio_name": "Ti Asset Management",
+     "site_name": "TI Asset Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ti-asset-management",
+     "linkedin": "https://www.linkedin.com/company/ti-asset-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'tiamatl'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://tiamatl.com/our-team/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

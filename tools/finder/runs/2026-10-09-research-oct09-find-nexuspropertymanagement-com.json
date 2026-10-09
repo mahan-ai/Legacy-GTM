@@ -1,0 +1,295 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-nexuspropertymanagement-com",
+ "label": "research-oct09-find-nexuspropertymanagement-com",
+ "started": "2026-10-09T12:37:59Z",
+ "ended": "2026-10-09T12:38:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.61
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:nexuspropertymanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.53
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:nexuspropertymanagement.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 18.662
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAACIAlSIBUCwuGTqb1zsMXsx-f-qD8QEudRU",
+     "reason": "label:franchise_owner",
+     "detail": "Franchisor"
+    },
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAAAPRmJoBxCoQmWqxkBhyLqLpf6e0Diiu40I",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAAAAYUgUBH-pfqTBlb40rqKGTr8SEc8SwTD0",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAAAU1v5YBWEJvUhD8-Sb-ReaPA7CQ7IXPtOs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAABNG_8wBO4yrdWaohwa-ah2O5Q8YlGHQ7iM",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAABeCvdYBcU3JcBru7-49uQYES2WEhXJdl98",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAAAnXjxsBRv08ik3KE4Md2NsCnIKHgAP02zU",
+     "reason": "label:company_mismatch",
+     "detail": "Nexus Property Management/Pinnacle Pointe Apartments"
+    },
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAAAnXjxsBRv08ik3KE4Md2NsCnIKHgAP02zU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.018
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAACbnLZgB-P0kp26lTBAtdzwHi8xcShcy5G8",
+     "reason": "merge:duplicate",
+     "detail": "li:nexuspropertymanagement.com:ACwAACuKsngBTW1PM71LC16PM5CFGzTq0myAKqw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAACbnLZgB-P0kp26lTBAtdzwHi8xcShcy5G8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:nexuspropertymanagement.com:ACwAACuKsngBTW1PM71LC16PM5CFGzTq0myAKqw"
+    },
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAAAU1v5YBWEJvUhD8-Sb-ReaPA7CQ7IXPtOs",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAU1v5YBWEJvUhD8-Sb-ReaPA7CQ7IXPtOs -> https://www.linkedin.com/in/krystynamcqueeney"
+    },
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAAFqFJxsBCYUelBI-5W9XHhHEHDNWgauX_lQ",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAFqFJxsBCYUelBI-5W9XHhHEHDNWgauX_lQ -> https://www.linkedin.com/in/averymardis"
+    },
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAAARvcBQBUrpyE1ZqzkuTdmDAnZ6NOpFw8tY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAARvcBQBUrpyE1ZqzkuTdmDAnZ6NOpFw8tY -> https://www.linkedin.com/in/mikalai-zhukavets-644b0620"
+    },
+    {
+     "id": "li:nexuspropertymanagement.com:ACwAACWIRSgBJ53yBShOrT-eJ1Grku3fSUiXEyA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACWIRSgBJ53yBShOrT-eJ1Grku3fSUiXEyA -> https://www.linkedin.com/in/mick-lefort-660a6a156"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.116,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000539,
+  "total_usd": 0.1165,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.1165,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 55.82,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.61,
+   "linkedin": 12.53,
+   "website": 18.662,
+   "extract": 0.0,
+   "label": 24.018,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-nexuspropertymanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-nexuspropertymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1165,
+   "by_kind": {
+    "persona_profile": 0.116,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000296,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nexuspropertymanagement.com",
+    "record_id": "0fa95634-6467-4576-a4cb-c0e5720641ff",
+    "identity": {
+     "attio_name": "Nexus Property Management",
+     "site_name": "Nexus Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nexus-property-management",
+     "linkedin": "https://www.linkedin.com/company/nexus-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 14,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 14
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

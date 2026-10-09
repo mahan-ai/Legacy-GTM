@@ -1,0 +1,621 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-thechampioncompanies-com",
+ "label": "loop-oct09-b20-find-thechampioncompanies-com",
+ "started": "2026-10-09T16:28:05Z",
+ "ended": "2026-10-09T16:29:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.327
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:thechampioncompanies.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "10 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.51
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 53.087
+  },
+  {
+   "name": "extract",
+   "arrived": 55,
+   "passed": 55,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.06
+  },
+  {
+   "name": "label",
+   "arrived": 82,
+   "passed": 33,
+   "stopped": [
+    {
+     "id": "li:thechampioncompanies.com:ACwAAGLFdfoB7gEuuTuF7X1VwlYmKL7YryT7iiU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAFdD6y0B9MS8LLnRWMqpao3JT2-UnhV8G5w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAB_eCi8BGaxAipQ3RO1pWMU1mIR9_Z9nByM",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager at Champion Property Management"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAADb4TL0BO3fprizAX_eewFzgf_aR-lIJTbE",
+     "reason": "label:not_target",
+     "detail": "Vice President of Investments"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAABMZM8oBaFyjBYTIGt1_TscS1TFM_OS90uU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Maintenance"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAACqRuzwBGDVhoJYOdyc07GxHtJj4SO86t7c",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAABqg6LkBnTfKtAp-dKhzU2-mbeGkAVl5Rhs",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAAuXwrEB8h6a6XaSUnIM744e6LTXk8FLBSc",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Finance"
+    },
+    {
+     "id": "web:thechampioncompanies.com:mike-mayhew",
+     "reason": "label:not_target",
+     "detail": "Vice President of Investments"
+    },
+    {
+     "id": "web:thechampioncompanies.com:nicole-sattler",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thechampioncompanies.com:ken-mantini",
+     "reason": "label:not_target",
+     "detail": "Senior Financial Analyst"
+    },
+    {
+     "id": "web:thechampioncompanies.com:kevin-murphy",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Finance"
+    },
+    {
+     "id": "web:thechampioncompanies.com:tim-klunk",
+     "reason": "label:not_target",
+     "detail": "Junior Financial Analyst"
+    },
+    {
+     "id": "web:thechampioncompanies.com:johnna-evans",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thechampioncompanies.com:matt-zeiger",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thechampioncompanies.com:adam-phillips",
+     "reason": "label:not_target",
+     "detail": "Multi-Site Maintenance Supervisor"
+    },
+    {
+     "id": "web:thechampioncompanies.com:andy-bell",
+     "reason": "label:not_target",
+     "detail": "Commercial Maintenance Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:andy-hager",
+     "reason": "label:not_target",
+     "detail": "Area Maintenance Supervisor"
+    },
+    {
+     "id": "web:thechampioncompanies.com:barry-hale",
+     "reason": "label:not_target",
+     "detail": "Multi-Site Maintenance Supervisor"
+    },
+    {
+     "id": "web:thechampioncompanies.com:brian-davis",
+     "reason": "label:not_target",
+     "detail": "Senior Maintenance Supervisor"
+    },
+    {
+     "id": "web:thechampioncompanies.com:brian-speece",
+     "reason": "label:not_target",
+     "detail": "Area Maintenance Supervisor"
+    },
+    {
+     "id": "web:thechampioncompanies.com:drew-johnson",
+     "reason": "label:not_target",
+     "detail": "Senior Maintenance Supervisor"
+    },
+    {
+     "id": "web:thechampioncompanies.com:kurtis-murfield",
+     "reason": "label:not_target",
+     "detail": "Multi-Site Maintenance Supervisor"
+    },
+    {
+     "id": "web:thechampioncompanies.com:lucas-hatton",
+     "reason": "label:not_target",
+     "detail": "Vice President of Maintenance Operations"
+    },
+    {
+     "id": "web:thechampioncompanies.com:nick-smith",
+     "reason": "label:not_target",
+     "detail": "Senior Maintenance Supervisor"
+    },
+    {
+     "id": "web:thechampioncompanies.com:shawn-sass",
+     "reason": "label:not_target",
+     "detail": "Vice President of Maintenance Operations"
+    },
+    {
+     "id": "web:thechampioncompanies.com:don-noble",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thechampioncompanies.com:meredith-higgins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thechampioncompanies.com:tara-mcintosh",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "web:thechampioncompanies.com:jason-mcintosh",
+     "reason": "label:not_target",
+     "detail": "Creative Marketing Specialist"
+    },
+    {
+     "id": "web:thechampioncompanies.com:jenna-thomas",
+     "reason": "label:not_target",
+     "detail": "Marketing & Communications Coordinator"
+    },
+    {
+     "id": "web:thechampioncompanies.com:kristen-weber",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thechampioncompanies.com:amanda-titus",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thechampioncompanies.com:kenzie-cruey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thechampioncompanies.com:abbey-king",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:abby-spoelstra",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:adam-carrocci",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:aria-allen",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:beau-williamson",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:bobby-schmitz",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:erin-revak",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:lindsey-stevens",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:meg-ryan",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:megan-seffernick",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:nathan-robles",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:nathanael-duncan",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:nick-fell",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:regan-wilson",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:thechampioncompanies.com:whitney-kossoudji",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thechampioncompanies.com:ACwAAEioWUwBis6zR4rW0sDbpRAeC6edKqKk5xo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAAdT1BUB5a-RMapBggOq16OzWS_PzVakAX0",
+     "reason": "label:company_mismatch",
+     "detail": "Champion Real Estate Services LLC"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAAdT1BUB5a-RMapBggOq16OzWS_PzVakAX0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAACs5HTwBNYHayMs6xeK3s05IUpBvSCyew9M",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAAKqW6QBJJ0jw3e9et9Xy72xWUeTvrA9m8w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAAm05s8BWfv8N38eVD8843qslY9n_lnTtck",
+     "reason": "label:company_mismatch",
+     "detail": "Champion Real Estate Services"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAAm05s8BWfv8N38eVD8843qslY9n_lnTtck",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAGLFdfoB7gEuuTuF7X1VwlYmKL7YryT7iiU",
+     "reason": "label:company_mismatch",
+     "detail": "Champion Cleaning Group"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAAJK4-sBpvy9Q4-QnBnffVy7RTm6xBI4UJs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAAnEdJgB10FAzXjRg2Gc_j8B9ExrW8IMHgE",
+     "reason": "label:company_mismatch",
+     "detail": "Champion Real Estate Services"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAAnEdJgB10FAzXjRg2Gc_j8B9ExrW8IMHgE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:thechampioncompanies.com:michelle-yeagerthornton",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:thechampioncompanies.com:tom-bently",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:thechampioncompanies.com:jon-mcmillen",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:thechampioncompanies.com:bridget-murphy",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.323
+  },
+  {
+   "name": "merge",
+   "arrived": 33,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "web:thechampioncompanies.com:jon-mcmillen",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAAEioWUwBis6zR4rW0sDbpRAeC6edKqKk5xo"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAEUeh38BamL4jttXjCMi-14Ex1GyvKiRDEg",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAAE0FfdEB6XC_9pEUQcOoXxn35wt2ZCcOG0M"
+    },
+    {
+     "id": "web:thechampioncompanies.com:kelli-berner",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAAE0FfdEB6XC_9pEUQcOoXxn35wt2ZCcOG0M"
+    },
+    {
+     "id": "web:thechampioncompanies.com:steve-doyle",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAAANDpGUBgK7Qfdt4LTLlS7VWiyJalB2GEgs"
+    },
+    {
+     "id": "web:thechampioncompanies.com:tom-bently",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAAAKqW6QBJJ0jw3e9et9Xy72xWUeTvrA9m8w"
+    },
+    {
+     "id": "web:thechampioncompanies.com:britany-lovins",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAAAWTr2wBOJa0xdRX5V5GKXGZH50XK63q1Tw"
+    },
+    {
+     "id": "web:thechampioncompanies.com:caroline-worley",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAAAFxEe4Bjw3a0BwclKAdVn4C79npMz_wS3E"
+    },
+    {
+     "id": "web:thechampioncompanies.com:brett-tinnes",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAACdaWasBQ04CkrpqboMk-GjaoQaKHDg5y3Q"
+    },
+    {
+     "id": "web:thechampioncompanies.com:bridget-murphy",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAAAJK4-sBpvy9Q4-QnBnffVy7RTm6xBI4UJs"
+    },
+    {
+     "id": "web:thechampioncompanies.com:brian-hoar",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAAAqIUOYB0-2NurYk2F5aQeCR-w38-RUkuZI"
+    },
+    {
+     "id": "web:thechampioncompanies.com:brad-clapp",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAABK3B94BjIa-ieChkVaQNktmLFr2NJ6nacI"
+    },
+    {
+     "id": "web:thechampioncompanies.com:jenny-donnellon",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAAAG8MQkBxABryhvgtSBGGcWmZKm5ZVkqap4"
+    },
+    {
+     "id": "web:thechampioncompanies.com:meredith-wolf",
+     "reason": "merge:duplicate",
+     "detail": "li:thechampioncompanies.com:ACwAABYq6EcB4NZHReoTS_ZMmmF_ScaEqaQMg2k"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thechampioncompanies.com:ACwAAEUeh38BamL4jttXjCMi-14Ex1GyvKiRDEg",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:thechampioncompanies.com:ACwAAE0FfdEB6XC_9pEUQcOoXxn35wt2ZCcOG0M"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAAANDpGUBgK7Qfdt4LTLlS7VWiyJalB2GEgs",
+     "reason": "merge:name_variant",
+     "detail": "Steve Doyle (web:thechampioncompanies.com:steve-doyle)"
+    },
+    {
+     "id": "li:thechampioncompanies.com:ACwAABK3B94BjIa-ieChkVaQNktmLFr2NJ6nacI",
+     "reason": "merge:name_variant",
+     "detail": "Brad Clapp (web:thechampioncompanies.com:brad-clapp)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.188,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001204,
+  "total_usd": 0.1892,
+  "accounts_searched": 1,
+  "people": 20,
+  "usd_per_account": 0.1892,
+  "usd_per_person": 0.0095
+ },
+ "timings": {
+  "total_seconds": 94.308,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.327,
+   "linkedin": 12.51,
+   "website": 53.087,
+   "extract": 0.06,
+   "label": 27.323,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-thechampioncompanies-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-thechampioncompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1892,
+   "by_kind": {
+    "persona_profile": 0.188,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 21,
+    "distinct_rows": 21,
+    "batches": 1,
+    "answered": 21,
+    "retried": 0,
+    "usd": 0.000533,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "thechampioncompanies.com",
+    "record_id": "6119f57e-73df-476a-a8e1-5bcd93fa4968",
+    "identity": {
+     "attio_name": "The Champion Companies",
+     "site_name": "The Champion Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/champion-real-estate-services",
+     "linkedin": "https://www.linkedin.com/company/champion-real-estate-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 15
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 4
+     },
+     "X": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://thechampioncompanies.com/our-team/"
+    ],
+    "people_found": 20,
+    "by_persona": {
+     "C-suite": 14,
+     "Head of operations": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 14,
+   "Head of operations": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "website": 2,
+   "linkedin, website": 12
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

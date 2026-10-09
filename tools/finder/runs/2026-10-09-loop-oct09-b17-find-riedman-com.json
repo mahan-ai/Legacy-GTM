@@ -1,0 +1,289 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-riedman-com",
+ "label": "loop-oct09-b17-find-riedman-com",
+ "started": "2026-10-09T16:19:00Z",
+ "ended": "2026-10-09T16:20:23Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.212
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:riedman.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.543
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:riedman.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 63.629
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "xr:riedman.com:1",
+     "reason": "extract:duplicate",
+     "detail": "David J. Riedman / President"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.048
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:riedman.com:ACwAABqJDP4BEyYYI6cgvcdcH76BqCcWgKocz1E",
+     "reason": "label:not_target",
+     "detail": "Vice President, Operations and Property Management"
+    },
+    {
+     "id": "li:riedman.com:ACwAAALiS60BsQHN7iMP_1MXjA-yomx_mJASkwI",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:riedman.com:ACwAAAPeOXsB0IwkETpjL2gOg8aBvakWVi0vGS4",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:riedman.com:peter-delucia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:riedman.com:alec-riedman",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management and Operations"
+    },
+    {
+     "id": "web:riedman.com:maria-robare",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:riedman.com:michael-valent",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:riedman.com:mary-vogler",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:riedman.com:brian-walsh",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "web:riedman.com:jessica-wood",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.236
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:riedman.com:jeff-hurwitz",
+     "reason": "merge:duplicate",
+     "detail": "li:riedman.com:ACwAAAMz4ikBF321smW1aIVf4iUhQ60m70V8bzo"
+    },
+    {
+     "id": "web:riedman.com:david-riedman",
+     "reason": "merge:duplicate",
+     "detail": "li:riedman.com:ACwAAAxN7O0BxEuWdGzn5CedtEQesYmVUZAo7BI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000692,
+  "total_usd": 0.0887,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0887,
+  "usd_per_person": 0.0111
+ },
+ "timings": {
+  "total_seconds": 81.668,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.212,
+   "linkedin": 11.543,
+   "website": 63.629,
+   "extract": 0.048,
+   "label": 6.236,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-riedman-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-riedman-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0887,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 8.5e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "riedman.com",
+    "record_id": "475ead2b-8af1-4d7f-82a5-d399ea2e89cd",
+    "identity": {
+     "attio_name": "Riedman Companies",
+     "site_name": "Riedman",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/riedman-companies",
+     "linkedin": "https://www.linkedin.com/company/riedman-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://riedman.com/about/",
+     "https://riedman.com/our-team/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

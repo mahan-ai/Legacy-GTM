@@ -1,0 +1,39 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "6da9aae8-6095-4a98-8218-5d6d5bfb5918",
+      "domain": "olympiamanagement.net",
+      "name": "Olympia Management",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://olympiamanagement.net/property/",
+      "category": "none",
+      "listing": null,
+      "evidence": "olympiamanagement.net/property/ and /property-search/ list only income-restricted affordable and senior (55+) apartment communities in Alabama and Georgia (e.g. 904 Commons - Columbus GA, Magnolia Gardens I/II - Selma AL, Wyatt Lee Meadows - Rainbow City AL, Seth Davis Gardens - Calera AL, Maria Senior Gardens - Jesup GA), all marketed with 'Income Restricted' pricing bands rather than open-market availability.",
+      "unknowns": "Every property checked on Olympia Management's own site is subsidized/income-restricted (several additionally senior-only), which the method excludes from 'with_days'/'no_days' per the 'subsidized waitlists' none-category rule, so none were picked even though some had phone numbers and 'Read More' detail pages. A same-named but unrelated company, 'Olympic Management' (olympicmanagement.appfolio.com, a market-rate manager in Washington State with an active AppFolio feed), surfaced prominently in search and was excluded as a name collision — different company, different state, different market segment. Not every one of Olympia Management's AL/GA properties was individually opened within the call budget, so a non-restricted unit on their site cannot be fully ruled out, but none of those checked were unrestricted."
+    },
+    {
+      "account_id": "6e341e83-dd43-4d76-b4c6-70ae3bcb7faf",
+      "domain": "rise-residential.com",
+      "name": "Rise Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.rise-residential.com/property/city-square-lofts/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at City Square Lofts",
+        "address_full": "705 West Avenue B, Garland, TX 75040",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://bundles.affordablehousing.com/garland-tx/705-w-avenue-b-833248/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "City Square Lofts' own page on rise-residential.com/property/city-square-lofts/ states 'RISE Residential or their affiliate is the GP and owner of the development partnership'; AffordableHousing.com's listing for the same address (705 W Avenue B, Garland, TX) shows a 2BR/2BA unit as 'Available Now'."
+      },
+      "evidence": "rise-residential.com/property/city-square-lofts/ names RISE Residential as GP/owner of this 126-unit, 9% HTC, mixed-income (70% income-restricted / 30% market-rate) Garland, TX development; AffordableHousing.com's listing for 705 W Avenue B shows a 999 sq ft, 2 bed/2 bath unit at 'Availability: Available Now'.",
+      "unknowns": "Apartments.com's own pricing table for City Square Lofts currently shows all floor plans as 'Not Available' (Check Back Soon), which conflicts with the AffordableHousing.com 'Available Now' listing — the live unit count could not be fully reconciled within the call budget. No per-unit days-on-market signal exists for this property. 'Rise48 Communities' (rise48communities.com, AZ/TX/NC) and 'Rise at Signal Mountain' (risechattanooga.com) also surfaced under the 'Rise' name during search and were excluded as unrelated companies — neither appears on rise-residential.com's own properties list."
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-skymanagement-com",
+ "label": "loop-oct09-b19-find-skymanagement-com",
+ "started": "2026-10-09T16:26:29Z",
+ "ended": "2026-10-09T16:27:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.952
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:skymanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.605
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 22.135
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:skymanagement.com:ACwAAANZUwgB3QWMFCXj31TQUZ6Ngh_FY3mMW94",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:skymanagement.com:yuliia-barragan",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:skymanagement.com:joel-culotta",
+     "reason": "label:not_target",
+     "detail": "Downtown Director of Property Management"
+    },
+    {
+     "id": "web:skymanagement.com:andy-dushey",
+     "reason": "label:not_target",
+     "detail": "Uptown Director of Property Management"
+    }
+   ],
+   "flags": [],
+   "seconds": 2.886
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:skymanagement.com:ben-ohebshalom",
+     "reason": "merge:duplicate",
+     "detail": "li:skymanagement.com:ACwAAAGndQMBiFd5bJlEPbqb2WOvVY2a6Gth4Qc"
+    },
+    {
+     "id": "web:skymanagement.com:lindsay-jahnig",
+     "reason": "merge:duplicate",
+     "detail": "li:skymanagement.com:ACwAABocuYIBM-4Sogl8nBOtGfqwL9wpYCJtJaA"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000322,
+  "total_usd": 0.0523,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0523,
+  "usd_per_person": 0.0174
+ },
+ "timings": {
+  "total_seconds": 37.583,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.952,
+   "linkedin": 11.605,
+   "website": 22.135,
+   "extract": 0.005,
+   "label": 2.886,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-skymanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-skymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0523,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 5.4e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "skymanagement.com",
+    "record_id": "4dba368d-0c01-4887-afdc-98f176befccb",
+    "identity": {
+     "attio_name": "Sky Management",
+     "site_name": "Sky Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sky-management-corporation",
+     "linkedin": "https://www.linkedin.com/company/sky-management-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://skymanagement.com/company"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

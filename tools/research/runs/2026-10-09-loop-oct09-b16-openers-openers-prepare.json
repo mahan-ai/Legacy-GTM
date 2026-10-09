@@ -1,0 +1,143 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-09-loop-oct09-b16-openers-openers-prepare",
+ "label": "loop-oct09-b16-openers-openers-prepare",
+ "started": "2026-10-09T14:30:16Z",
+ "ended": "2026-10-09T14:30:16Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 49,
+   "passed": 28,
+   "stopped": [
+    {
+     "id": "d5b8ca77-140a-4fe3-923f-f42f2a206ab7",
+     "reason": "openers:held",
+     "detail": "row 2 (drp-llc.com): pick is held"
+    },
+    {
+     "id": "5cb55d3c-1fc9-4c72-8757-8e61b9023d59",
+     "reason": "openers:not_sales",
+     "detail": "row 4 (walnutcapital.com): lane content"
+    },
+    {
+     "id": "e82441a9-c77b-43d4-8aed-5d82892d7a4b",
+     "reason": "openers:not_sales",
+     "detail": "row 8 (clipperequity.com): lane content"
+    },
+    {
+     "id": "1032875f-399c-48ca-834e-fcc90892cbc6",
+     "reason": "openers:not_sales",
+     "detail": "row 11 (liveatinland.com): lane content"
+    },
+    {
+     "id": "6577f2b0-6af8-4597-9ed2-dfdfd9495e73",
+     "reason": "openers:not_sales",
+     "detail": "row 14 (wgapts.com): lane content"
+    },
+    {
+     "id": "7ee831b9-8652-4dad-9455-8016c3fa2b45",
+     "reason": "openers:not_sales",
+     "detail": "row 15 (cscapartments.com): lane content"
+    },
+    {
+     "id": "69ebadb3-07e1-49a6-9528-7a4bbd676794",
+     "reason": "openers:held",
+     "detail": "row 18 (wgapts.com): pick is held"
+    },
+    {
+     "id": "2118cc3e-b034-46e6-a3d8-e5d8e47b8b38",
+     "reason": "openers:not_sales",
+     "detail": "row 21 (hayloftapartmenthomes.com): lane content"
+    },
+    {
+     "id": "9a9af424-765d-4a83-be45-adbcc2054aad",
+     "reason": "openers:not_sales",
+     "detail": "row 23 (cihproperties.com): lane content"
+    },
+    {
+     "id": "34e7f614-48d8-4ce5-bd59-7076a3d8c044",
+     "reason": "openers:not_sales",
+     "detail": "row 26 (pliskinrealty.com): lane content"
+    },
+    {
+     "id": "d8b2a502-80f7-4e95-b8a5-1bf74586819b",
+     "reason": "openers:not_sales",
+     "detail": "row 27 (cihproperties.com): lane content"
+    },
+    {
+     "id": "eb5a130f-b19b-4ed2-aa0d-7a517bcdd39b",
+     "reason": "openers:held",
+     "detail": "row 28 (bieckmanagement.com): pick is held"
+    },
+    {
+     "id": "2acb386d-6bdb-41b6-8e89-4362b0c7546a",
+     "reason": "openers:not_sales",
+     "detail": "row 29 (murnproperties.com): lane content"
+    },
+    {
+     "id": "f5baa625-f718-4cb3-afe0-3fe36b277db4",
+     "reason": "openers:held",
+     "detail": "row 31 (mwhs.org): pick is held"
+    },
+    {
+     "id": "36a1e8cf-28fc-493a-be83-b8d8c9d9fc39",
+     "reason": "openers:held",
+     "detail": "row 32 (heldproperties.com): pick is held"
+    },
+    {
+     "id": "3664cb9f-0162-4ada-ab61-5fdd24556056",
+     "reason": "openers:not_sales",
+     "detail": "row 33 (balcoproperties.com): lane content"
+    },
+    {
+     "id": "8f60de57-8581-4c1e-a7de-6ee3ac607f80",
+     "reason": "openers:held",
+     "detail": "row 35 (murnproperties.com): pick is held"
+    },
+    {
+     "id": "9d60e5cd-23fe-42b5-b376-f187c93bd330",
+     "reason": "openers:held",
+     "detail": "row 36 (holstenchicago.com): pick is held"
+    },
+    {
+     "id": "f5f0ca9d-c0d5-4a96-8e94-f335736e6792",
+     "reason": "openers:held",
+     "detail": "row 39 (clipperequity.com): pick is held"
+    },
+    {
+     "id": "828295f7-0e1f-4bcf-9583-4119622f6ee9",
+     "reason": "openers:held",
+     "detail": "row 43 (pliskinrealty.com): pick is held"
+    },
+    {
+     "id": "77f776cf-32e2-4ea4-933e-e31de0db6a4d",
+     "reason": "openers:not_sales",
+     "detail": "row 49 (rushmoremgmt.com): lane content"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.005
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.005,
+  "by_stage": {
+   "openers": 0.005
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-09-loop-oct09-b16-openers",
+  "today": "2026-10-09",
+  "source": "tools/planner/runs/2026-10-06-loop-oct09-b16-final-plan.json",
+  "prompts": [
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-09-loop-oct09-b16-openers/prompts/openers-01.md",
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-09-loop-oct09-b16-openers/prompts/openers-02.md",
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-09-loop-oct09-b16-openers/prompts/openers-03.md"
+  ]
+ }
+}

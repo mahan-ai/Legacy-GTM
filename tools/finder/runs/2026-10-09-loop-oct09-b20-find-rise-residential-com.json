@@ -1,0 +1,246 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-rise-residential-com",
+ "label": "loop-oct09-b20-find-rise-residential-com",
+ "started": "2026-10-09T16:31:43Z",
+ "ended": "2026-10-09T16:32:50Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.849
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:rise-residential.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.676
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:rise-residential.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 39.217
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:rise-residential.com:ACwAACggfEUBxIcGZFc2ZizsLrZKUHu0Wu1tAlE",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:rise-residential.com:ACwAABguStUBVbJ9YwdNXpoX6bL00hoJ8jq2mcU",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:rise-residential.com:ACwAAFhD-f0BmhYeSxHWKrq0eTaro6c5lqJzAi8",
+     "reason": "label:not_target",
+     "detail": "Vice-President Compliance and Special Projects"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rise-residential.com:ACwAAAG94rYBJNddpf9PRWHwoVN_DZWFw9M8RNE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rise-residential.com:ACwAACggfEUBxIcGZFc2ZizsLrZKUHu0Wu1tAlE",
+     "reason": "label:company_mismatch",
+     "detail": "Rise Residential Painting"
+    }
+   ],
+   "seconds": 13.081
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000343,
+  "total_usd": 0.0883,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0883,
+  "usd_per_person": 0.011
+ },
+ "timings": {
+  "total_seconds": 64.824,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.849,
+   "linkedin": 11.676,
+   "website": 39.217,
+   "extract": 0.0,
+   "label": 13.081,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-rise-residential-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-rise-residential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0883,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000218,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rise-residential.com",
+    "record_id": "6e341e83-dd43-4d76-b4c6-70ae3bcb7faf",
+    "identity": {
+     "attio_name": "Rise Residential",
+     "site_name": "Rise Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rise-residential-construction",
+     "linkedin": "https://www.linkedin.com/company/rise-residential-construction",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 3,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 3,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,399 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b14-find-westminstercompany-com",
+ "label": "loop-oct09-b14-find-westminstercompany-com",
+ "started": "2026-10-09T12:04:11Z",
+ "ended": "2026-10-09T12:05:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.603
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:westminstercompany.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:westminstercompany.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:westminstercompany.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.117
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.662
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:westminstercompany.com:0",
+     "reason": "extract:site_email",
+     "detail": "llyerly@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:1",
+     "reason": "extract:site_email",
+     "detail": "rcagno@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:2",
+     "reason": "extract:site_email",
+     "detail": "thankins@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:3",
+     "reason": "extract:site_email",
+     "detail": "jhenderson@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:4",
+     "reason": "extract:site_email",
+     "detail": "phunter@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:5",
+     "reason": "extract:site_email",
+     "detail": "llongie@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:6",
+     "reason": "extract:site_email",
+     "detail": "mmurphy@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:7",
+     "reason": "extract:site_email",
+     "detail": "knail@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:8",
+     "reason": "extract:site_email",
+     "detail": "lnewell@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:9",
+     "reason": "extract:site_email",
+     "detail": "ksearcy@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:10",
+     "reason": "extract:site_email",
+     "detail": "cpeterson@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:11",
+     "reason": "extract:site_email",
+     "detail": "sphagan@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:12",
+     "reason": "extract:site_email",
+     "detail": "lore@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:13",
+     "reason": "extract:site_email",
+     "detail": "pcapps@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:15",
+     "reason": "extract:site_email",
+     "detail": "mchadmon@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:16",
+     "reason": "extract:site_email",
+     "detail": "lfinch@westminstercompany.com"
+    },
+    {
+     "id": "xr:westminstercompany.com:17",
+     "reason": "extract:site_email",
+     "detail": "kbighinatti@westminstercompany.com"
+    }
+   ],
+   "seconds": 0.015
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:westminstercompany.com:tripp-hankins",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "web:westminstercompany.com:pam-hunter",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:westminstercompany.com:logan-longie",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:westminstercompany.com:michelle-murphy",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:westminstercompany.com:kathy-nail",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:westminstercompany.com:leiona-newell",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:westminstercompany.com:kelly-searcy",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:westminstercompany.com:cassandra-peterson",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:westminstercompany.com:scott-phagan",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:westminstercompany.com:lisa-ore",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:westminstercompany.com:patti-capps",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:westminstercompany.com:craig-capps",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:westminstercompany.com:maria-chadmon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:westminstercompany.com:lindsay-finch",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "web:westminstercompany.com:kent-bighinatti",
+     "reason": "label:not_target",
+     "detail": "Information Technology Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:westminstercompany.com:leah-lyerly",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:westminstercompany.com:jane-henderson",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 10.795
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.044,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000604,
+  "total_usd": 0.0446,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0446,
+  "usd_per_person": 0.0112
+ },
+ "timings": {
+  "total_seconds": 51.194,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.603,
+   "linkedin": 6.117,
+   "website": 33.662,
+   "extract": 0.015,
+   "label": 10.795,
+   "merge": 0.002,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-westminstercompany-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-westminstercompany-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-westminstercompany-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0446,
+   "by_kind": {
+    "persona_profile": 0.044,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000135,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "westminstercompany.com",
+    "record_id": "304e8246-35c2-4080-9def-54bdc99f6d0f",
+    "identity": {
+     "attio_name": "Westminster Company",
+     "site_name": "The Westminster Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/westminstercompany",
+     "linkedin": "https://www.linkedin.com/company/westminstercompany",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://westminstercompany.com/management-team/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

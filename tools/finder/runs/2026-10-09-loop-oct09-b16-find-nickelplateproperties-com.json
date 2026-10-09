@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-nickelplateproperties-com",
+ "label": "loop-oct09-b16-find-nickelplateproperties-com",
+ "started": "2026-10-09T12:05:00Z",
+ "ended": "2026-10-09T12:05:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.177
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:nickelplateproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:nickelplateproperties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.596
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:nickelplateproperties.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:nickelplateproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 16.769
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:nickelplateproperties.com:ACwAAAij4JABTNQW--BF3j_Byy3XkcNUXEidP1k",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nickelplateproperties.com:ACwAACI2ipQBaaunp8o5pl4xfyGFiHQgAlcPKwA",
+     "reason": "label:company_mismatch",
+     "detail": "Nickel Plate Properties"
+    },
+    {
+     "id": "li:nickelplateproperties.com:ACwAACI2ipQBaaunp8o5pl4xfyGFiHQgAlcPKwA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nickelplateproperties.com:ACwAABg0wXYBOP4YoVicgHCR3pRmJZ9ZkhWPYHc",
+     "reason": "label:company_mismatch",
+     "detail": "Nickel Plate Property Management"
+    },
+    {
+     "id": "li:nickelplateproperties.com:ACwAABg0wXYBOP4YoVicgHCR3pRmJZ9ZkhWPYHc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nickelplateproperties.com:ACwAACg4UzUB8CwLLXrWwyXbahar42mEP87Orwk",
+     "reason": "label:company_mismatch",
+     "detail": "Nickel Plate Properties, LLC"
+    },
+    {
+     "id": "li:nickelplateproperties.com:ACwAACg4UzUB8CwLLXrWwyXbahar42mEP87Orwk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nickelplateproperties.com:ACwAAFU4QCoBtOcSPtw3dScxJ0-tLnR2RwVo4wg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 19.468
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.082,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000367,
+  "total_usd": 0.0894,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0894,
+  "usd_per_person": 0.0179
+ },
+ "timings": {
+  "total_seconds": 48.01,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.177,
+   "linkedin": 11.596,
+   "website": 16.769,
+   "extract": 0.0,
+   "label": 19.468,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-nickelplateproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-nickelplateproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0894,
+   "by_kind": {
+    "persona_profile": 0.082,
+    "exa_search": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000265,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nickelplateproperties.com",
+    "record_id": "227099f5-1dd8-42d3-9dd1-4692cdce4fc5",
+    "identity": {
+     "attio_name": "Nickel Plate Properties & Management",
+     "site_name": "Nickel Plate Properties & Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nickel-plate-properties-llc",
+     "linkedin": "https://www.linkedin.com/company/nickel-plate-properties-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

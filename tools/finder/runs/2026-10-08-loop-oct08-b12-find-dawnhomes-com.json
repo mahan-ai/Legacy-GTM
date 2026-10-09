@@ -1,0 +1,405 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-dawnhomes-com",
+ "label": "loop-oct08-b12-find-dawnhomes-com",
+ "started": "2026-10-08T21:42:15Z",
+ "ended": "2026-10-08T21:43:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.262
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:dawnhomes.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 13.042
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:dawnhomes.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:dawnhomes.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 41.859
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:dawnhomes.com:ACwAAC8c3P8Bt5yXM4orcRjnszrQnMXQI4CGoPE",
+     "reason": "label:franchise_owner",
+     "detail": "Independent Business Owner"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAACgEu5UB46P-F2pKwAQZmFou6CynBD4jA94",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAABHGIKoB7wSskJr7KRFfKVDVu7UAwiR-hHA",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dawnhomes.com:ACwAAALuX0wB4ozuIaevzRBZ3rHnvzSGoah5QfI",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn  Homes Manangement"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAALuX0wB4ozuIaevzRBZ3rHnvzSGoah5QfI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAAJa7kgBqggDxq8B5zu1CxJ9T7Za9niuE6U",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (aka DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAAJa7kgBqggDxq8B5zu1CxJ9T7Za9niuE6U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAEUpBb4BchWUwJjF_tQHVWVNMlRHAQ7fAdY",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAEUpBb4BchWUwJjF_tQHVWVNMlRHAQ7fAdY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAAJcMDQBXkWxeCp3yZ3fVB-1gCcqknx7LnY",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAAhudMgBaat5slGBOLwdcXb-ueG7H7I_XU8",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAAhudMgBaat5slGBOLwdcXb-ueG7H7I_XU8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAFKEwQwB3R7HGOONB6TmBTrLvCMRHjf4XIw",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAFKEwQwB3R7HGOONB6TmBTrLvCMRHjf4XIw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAACn56EIBNV9LEAaTjVQku1aRl1pGArfgiRs",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAACn56EIBNV9LEAaTjVQku1aRl1pGArfgiRs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAACa5jgEBA_IbzsGL-GuDQEym34i4q2zNpiY",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAACa5jgEBA_IbzsGL-GuDQEym34i4q2zNpiY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAACfzsjgB3jdtJ14bD_4M3N7cAQ98195tPRE",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management LLC aka DHM Properties"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAACfzsjgB3jdtJ14bD_4M3N7cAQ98195tPRE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAEYhfvIBClIVZ_da2ufmVuktghy3_2Lvk1M",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAEYhfvIBClIVZ_da2ufmVuktghy3_2Lvk1M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAADKiI8YBNYGTE-vMKTuBODta_lL1-SXGOLo",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAADKiI8YBNYGTE-vMKTuBODta_lL1-SXGOLo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAC1DhzcB_8xLjdhne90uyUvM4D5OTlJq1vs",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management LLC aka DHM Properties"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAC1DhzcB_8xLjdhne90uyUvM4D5OTlJq1vs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAADR3CtcBLrsj1qKCxHErFI3tRO4bse69sAg",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAADR3CtcBLrsj1qKCxHErFI3tRO4bse69sAg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAAHDLl0B82NX-rOXpqYhOQ4k6xP6A2kfeRc",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAEYgT28BeVlXFOjD0RjZtZZ1xH_yz_zrve8",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAEYgT28BeVlXFOjD0RjZtZZ1xH_yz_zrve8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAFUjNQoBxEI-GVlugRUuqVTFFbrFWpWPAXg",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAFUjNQoBxEI-GVlugRUuqVTFFbrFWpWPAXg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAAEcz0IBKXeO5BAM1T6IQadt7drTDA6D5Ng",
+     "reason": "label:company_mismatch",
+     "detail": "Dawn Homes Management (DHM Properties)"
+    },
+    {
+     "id": "li:dawnhomes.com:ACwAAAEcz0IBKXeO5BAM1T6IQadt7drTDA6D5Ng",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.968
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.136,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00047,
+  "total_usd": 0.1435,
+  "accounts_searched": 1,
+  "people": 20,
+  "usd_per_account": 0.1435,
+  "usd_per_person": 0.0072
+ },
+ "timings": {
+  "total_seconds": 76.131,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.262,
+   "linkedin": 13.042,
+   "website": 41.859,
+   "extract": 0.0,
+   "label": 20.968,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-dawnhomes-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-dawnhomes-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.1435,
+   "by_kind": {
+    "persona_profile": 0.136,
+    "exa_search": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000402,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dawnhomes.com",
+    "record_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+    "identity": {
+     "attio_name": "Dawn Homes Management",
+     "site_name": "Dawn Homes",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dawn-homes-management",
+     "linkedin": "https://www.linkedin.com/company/dawn-homes-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 19
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 20,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing manager": 3,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing manager": 3,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "linkedin": 20
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

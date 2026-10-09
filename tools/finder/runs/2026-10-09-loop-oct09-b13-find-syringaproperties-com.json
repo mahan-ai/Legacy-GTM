@@ -1,0 +1,243 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-syringaproperties-com",
+ "label": "loop-oct09-b13-find-syringaproperties-com",
+ "started": "2026-10-09T12:11:22Z",
+ "ended": "2026-10-09T12:12:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.874
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:syringaproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:syringaproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.318
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:syringaproperties.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 27.279
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:syringaproperties.com:ACwAAAgDFq4BSd9Rv1pdO7EDWh4gWV-Po1qpIjA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:syringaproperties.com:ACwAACzaifoBMJkhXD9U9tjzD6i-DNvBMdfZSlw",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 7.967
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:syringaproperties.com:ACwAAAGefiwBpKDAFtXuMtA5DDIfbE5g1Dwcvlo",
+     "reason": "merge:duplicate",
+     "detail": "li:syringaproperties.com:ACwAAANSeJ0B7VmcY4wqEEpvyZ_knuTrei_uILE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:syringaproperties.com:ACwAAAGefiwBpKDAFtXuMtA5DDIfbE5g1Dwcvlo",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:syringaproperties.com:ACwAAANSeJ0B7VmcY4wqEEpvyZ_knuTrei_uILE"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000485,
+  "total_usd": 0.0645,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0645,
+  "usd_per_person": 0.0215
+ },
+ "timings": {
+  "total_seconds": 42.438,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.874,
+   "linkedin": 6.318,
+   "website": 27.279,
+   "extract": 0.0,
+   "label": 7.967,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-syringaproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-syringaproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0645,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000103,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "syringaproperties.com",
+    "record_id": "19330eb9-0c96-47f6-be3d-f544c731fc96",
+    "identity": {
+     "attio_name": "Syringa Property Management",
+     "site_name": "Syringa Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/syringa-property-management",
+     "linkedin": "https://www.linkedin.com/company/syringa-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

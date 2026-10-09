@@ -1,0 +1,465 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-gnprealty-com",
+ "label": "loop-oct09-b19-find-gnprealty-com",
+ "started": "2026-10-09T16:26:13Z",
+ "ended": "2026-10-09T16:28:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.404
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:gnprealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:gnprealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:gnprealty.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.774
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 67.089
+  },
+  {
+   "name": "extract",
+   "arrived": 41,
+   "passed": 41,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.049
+  },
+  {
+   "name": "label",
+   "arrived": 53,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:gnprealty.com:ACwAAA2z39QBuVuKkhnmExpFjRx6qXWq0KJSmYw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gnprealty.com:ACwAAELiEgIBzRc3KEm-d9CquWiBussYHt7nOwg",
+     "reason": "label:not_target",
+     "detail": "Vice President - Facilities Management"
+    },
+    {
+     "id": "li:gnprealty.com:ACwAAAMQFfkBpdKEGb_j7GL7P5KcAx4CwM0h3XU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gnprealty.com:ACwAAAcUjnEB_iR3TJnMYUWxcE4R3xCp-4AlHsM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gnprealty.com:ACwAACfHXc0Bt5joOWM7m8-CPeRfRyRMdkUFRyw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gnprealty.com:ACwAAADIPEEBs8JrZyaMqmie59rD0G6sgrSWP0M",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager, Associate Vice President"
+    },
+    {
+     "id": "li:gnprealty.com:ACwAAAMNpTQBXymd2qnJRZBzvmGOq9A0sfHt1wk",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to CEO"
+    },
+    {
+     "id": "web:gnprealty.com:rudy-banducci",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Property Management"
+    },
+    {
+     "id": "web:gnprealty.com:john-gagliardo",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Development & Construction"
+    },
+    {
+     "id": "web:gnprealty.com:aaron-hoffman",
+     "reason": "label:not_target",
+     "detail": "Vice President, Acquisitions & Investments"
+    },
+    {
+     "id": "web:gnprealty.com:viki-kerkeres",
+     "reason": "label:not_target",
+     "detail": "Director of Talent & Development"
+    },
+    {
+     "id": "web:gnprealty.com:deanna-hicks",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gnprealty.com:nicholas-morrissey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gnprealty.com:john-ribando",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gnprealty.com:rosi-rosas",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President - Controller"
+    },
+    {
+     "id": "web:gnprealty.com:adam-anthony",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gnprealty.com:edel-abrego",
+     "reason": "label:not_target",
+     "detail": "Stationary Engineer"
+    },
+    {
+     "id": "web:gnprealty.com:brian-dalton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gnprealty.com:tricia-faust",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gnprealty.com:joe-frascati",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gnprealty.com:belen-guerrero",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:gnprealty.com:jenna-hindes",
+     "reason": "label:not_target",
+     "detail": "Property Administrator"
+    },
+    {
+     "id": "web:gnprealty.com:lauren-josefowicz",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager - Assistant Vice President"
+    },
+    {
+     "id": "web:gnprealty.com:rich-luksa",
+     "reason": "label:not_target",
+     "detail": "Construction Superintendent"
+    },
+    {
+     "id": "web:gnprealty.com:spiro-maglaras",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gnprealty.com:agustin-nunez",
+     "reason": "label:not_target",
+     "detail": "Superintendent"
+    },
+    {
+     "id": "web:gnprealty.com:kelly-monroy",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager & Supervisor"
+    },
+    {
+     "id": "web:gnprealty.com:brandon-park",
+     "reason": "label:not_target",
+     "detail": "Property Administrator"
+    },
+    {
+     "id": "web:gnprealty.com:tim-peterson",
+     "reason": "label:not_target",
+     "detail": "Stationary Engineer"
+    },
+    {
+     "id": "web:gnprealty.com:janeth-ramos",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:gnprealty.com:abel-rosa",
+     "reason": "label:not_target",
+     "detail": "Stationary Engineer"
+    },
+    {
+     "id": "web:gnprealty.com:diana-rosas",
+     "reason": "label:not_target",
+     "detail": "Accounting Administrator"
+    },
+    {
+     "id": "web:gnprealty.com:elizabeth-rosas",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:gnprealty.com:maribel-rosas",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:gnprealty.com:rosemary-ursorusso",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:gnprealty.com:bryan-springman",
+     "reason": "label:not_target",
+     "detail": "Portfolio Property Manager"
+    },
+    {
+     "id": "web:gnprealty.com:christine-stec",
+     "reason": "label:not_target",
+     "detail": "Project Assistant"
+    },
+    {
+     "id": "web:gnprealty.com:jhoana-vargas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gnprealty.com:elizabeth-valois",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gnprealty.com:elias-voulgaris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gnprealty.com:thomas-kienzle",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:gnprealty.com:ACwAABNbWJkBttVYHJg5OS4gm9vMZ5uurgZLuG4",
+     "reason": "label:company_mismatch",
+     "detail": "GNP Management Group"
+    },
+    {
+     "id": "li:gnprealty.com:ACwAABNbWJkBttVYHJg5OS4gm9vMZ5uurgZLuG4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gnprealty.com:ACwAABc63d4BM_uue6oBGhA5bvDuUunXmvi9NRw",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 29.074
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:gnprealty.com:dean-kutrumanes",
+     "reason": "merge:duplicate",
+     "detail": "li:gnprealty.com:ACwAAAWcI0YBHTpx99lZedQ6h0al-0kIjo1js30"
+    },
+    {
+     "id": "web:gnprealty.com:natalie-kutrumanes",
+     "reason": "merge:duplicate",
+     "detail": "li:gnprealty.com:ACwAABa5SloBu0ADF13Mv0ohOwwPdTtHb6VDAek"
+    },
+    {
+     "id": "web:gnprealty.com:vasi-kutrumanes",
+     "reason": "merge:duplicate",
+     "detail": "li:gnprealty.com:ACwAACIe450BEJKvzlmeepMFNG8Ha1frH9bIeTM"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.102,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001342,
+  "total_usd": 0.1033,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.1033,
+  "usd_per_person": 0.0115
+ },
+ "timings": {
+  "total_seconds": 108.39,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.404,
+   "linkedin": 11.774,
+   "website": 67.089,
+   "extract": 0.049,
+   "label": 29.074,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-gnprealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-gnprealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1033,
+   "by_kind": {
+    "persona_profile": 0.102,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000433,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "gnprealty.com",
+    "record_id": "4c75cda7-4d6f-467a-a146-3560a1e13faf",
+    "identity": {
+     "attio_name": "Gnp Realty Partners",
+     "site_name": "GNP Realty Partners",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/gnp-realty-partners",
+     "linkedin": "https://www.linkedin.com/company/gnp-realty-partners",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.gnprealty.com/about/our-team/",
+     "https://www.gnprealty.com/services/property-management/commercial/"
+    ],
+    "people_found": 9,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 4,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,1009 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-beaconproperty-com",
+ "label": "loop-oct09-b19-find-beaconproperty-com",
+ "started": "2026-10-09T16:26:12Z",
+ "ended": "2026-10-09T16:28:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.423
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:beaconproperty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:beaconproperty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:beaconproperty.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:beaconproperty.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:beaconproperty.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:beaconproperty.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/beacon-property -> https://www.linkedin.com/company/beacon-lea-properties-llc"
+    }
+   ],
+   "seconds": 23.965
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 55.639
+  },
+  {
+   "name": "extract",
+   "arrived": 74,
+   "passed": 74,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:beaconproperty.com:0",
+     "reason": "extract:site_email",
+     "detail": "tyates@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:2",
+     "reason": "extract:site_email",
+     "detail": "credmon@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:3",
+     "reason": "extract:site_email",
+     "detail": "sgiles@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:4",
+     "reason": "extract:site_email",
+     "detail": "tsmith@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:5",
+     "reason": "extract:site_email",
+     "detail": "rbarr@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:6",
+     "reason": "extract:site_email",
+     "detail": "jhooper@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:7",
+     "reason": "extract:site_email",
+     "detail": "bcrouser@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:8",
+     "reason": "extract:site_email",
+     "detail": "mmoser@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:9",
+     "reason": "extract:site_email",
+     "detail": "kgraham@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:10",
+     "reason": "extract:site_email",
+     "detail": "abowles@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:11",
+     "reason": "extract:site_email",
+     "detail": "sjones@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:13",
+     "reason": "extract:site_email",
+     "detail": "stutor@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:14",
+     "reason": "extract:site_email",
+     "detail": "cray@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:15",
+     "reason": "extract:site_email",
+     "detail": "jdetore@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:16",
+     "reason": "extract:site_email",
+     "detail": "wcrouser@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:17",
+     "reason": "extract:site_email",
+     "detail": "jlilly@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:18",
+     "reason": "extract:site_email",
+     "detail": "hgibson@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:19",
+     "reason": "extract:site_email",
+     "detail": "sarnold@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:20",
+     "reason": "extract:site_email",
+     "detail": "hfrazier@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:21",
+     "reason": "extract:site_email",
+     "detail": "tjohnson@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:22",
+     "reason": "extract:site_email",
+     "detail": "tjohnston@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:23",
+     "reason": "extract:site_email",
+     "detail": "tpohlman@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:25",
+     "reason": "extract:site_email",
+     "detail": "mhobbs@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:26",
+     "reason": "extract:site_email",
+     "detail": "nwarren@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:27",
+     "reason": "extract:site_email",
+     "detail": "rbroyles@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:29",
+     "reason": "extract:site_email",
+     "detail": "tdavis@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:31",
+     "reason": "extract:site_email",
+     "detail": "ethompson@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:32",
+     "reason": "extract:site_email",
+     "detail": "brianna@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:33",
+     "reason": "extract:site_email",
+     "detail": "hlauyans@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:34",
+     "reason": "extract:site_email",
+     "detail": "dcole1@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:35",
+     "reason": "extract:site_email",
+     "detail": "pduggie@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:36",
+     "reason": "extract:site_email",
+     "detail": "jmaupin@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:38",
+     "reason": "extract:site_email",
+     "detail": "jsmith@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:39",
+     "reason": "extract:site_email",
+     "detail": "hbrewer@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:40",
+     "reason": "extract:site_email",
+     "detail": "tbelcher@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:41",
+     "reason": "extract:site_email",
+     "detail": "aparker@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:42",
+     "reason": "extract:site_email",
+     "detail": "jcoulter@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:43",
+     "reason": "extract:site_email",
+     "detail": "dgrindel@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:44",
+     "reason": "extract:site_email",
+     "detail": "ccole@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:45",
+     "reason": "extract:site_email",
+     "detail": "dyork@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:46",
+     "reason": "extract:site_email",
+     "detail": "jpendleton@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:47",
+     "reason": "extract:site_email",
+     "detail": "dmartin@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:48",
+     "reason": "extract:site_email",
+     "detail": "tbrewer@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:49",
+     "reason": "extract:site_email",
+     "detail": "alosch@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:50",
+     "reason": "extract:site_email",
+     "detail": "rbarbour@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:52",
+     "reason": "extract:site_email",
+     "detail": "mnasir@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:54",
+     "reason": "extract:site_email",
+     "detail": "arahmati@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:55",
+     "reason": "extract:site_email",
+     "detail": "jkakar@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:56",
+     "reason": "extract:site_email",
+     "detail": "mthomasson@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:58",
+     "reason": "extract:site_email",
+     "detail": "ebeard@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:59",
+     "reason": "extract:site_email",
+     "detail": "tgeorge@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:60",
+     "reason": "extract:site_email",
+     "detail": "thollowell@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:61",
+     "reason": "extract:site_email",
+     "detail": "jwinner@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:63",
+     "reason": "extract:site_email",
+     "detail": "arucker@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:64",
+     "reason": "extract:site_email",
+     "detail": "bhulings@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:65",
+     "reason": "extract:site_email",
+     "detail": "slovan@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:66",
+     "reason": "extract:site_email",
+     "detail": "bbelcher@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:67",
+     "reason": "extract:site_email",
+     "detail": "bgraham@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:68",
+     "reason": "extract:site_email",
+     "detail": "kchildress@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:69",
+     "reason": "extract:site_email",
+     "detail": "sburgan@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:70",
+     "reason": "extract:site_email",
+     "detail": "cburgan@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:71",
+     "reason": "extract:site_email",
+     "detail": "mredmon@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:72",
+     "reason": "extract:site_email",
+     "detail": "wbarbour@beaconproperty.com"
+    },
+    {
+     "id": "xr:beaconproperty.com:73",
+     "reason": "extract:site_email",
+     "detail": "drichardson@beaconproperty.com"
+    }
+   ],
+   "seconds": 0.07
+  },
+  {
+   "name": "label",
+   "arrived": 83,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:beaconproperty.com:ACwAAC4VaSMBmpeMksrNjhFCiBb_ZcBGhVSPe2Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAAAJoqRoBFCZ3v4joh99V6gc5I-ROZ4gtJq4",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Development"
+    },
+    {
+     "id": "web:beaconproperty.com:tara-smith",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:beaconproperty.com:rob-barr",
+     "reason": "label:not_target",
+     "detail": "Vice President of Physical Assets & Development"
+    },
+    {
+     "id": "web:beaconproperty.com:josh-hooper",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "web:beaconproperty.com:beth-crouser",
+     "reason": "label:not_target",
+     "detail": "HR Director"
+    },
+    {
+     "id": "web:beaconproperty.com:michelle-moser",
+     "reason": "label:not_target",
+     "detail": "Compliance Director"
+    },
+    {
+     "id": "web:beaconproperty.com:kristen-graham",
+     "reason": "label:not_target",
+     "detail": "Affordable Housing Compliance Coordinator"
+    },
+    {
+     "id": "web:beaconproperty.com:alex-bowles",
+     "reason": "label:not_target",
+     "detail": "IT Coordinator"
+    },
+    {
+     "id": "web:beaconproperty.com:sarah-jones",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:beaconproperty.com:brandie-bryan",
+     "reason": "label:not_target",
+     "detail": "Director of Finance Development"
+    },
+    {
+     "id": "web:beaconproperty.com:shannon-tutor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beaconproperty.com:cheryl-ray",
+     "reason": "label:not_target",
+     "detail": "Affordable Housing Compliance Coordinator"
+    },
+    {
+     "id": "web:beaconproperty.com:joy-detore",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant & Office Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:wesley-crouser",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beaconproperty.com:jon-lilly",
+     "reason": "label:not_target",
+     "detail": "Construction Liaison"
+    },
+    {
+     "id": "web:beaconproperty.com:howard-gibson",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:beaconproperty.com:hannah-frazier",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beaconproperty.com:travis-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beaconproperty.com:tonya-johnston",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beaconproperty.com:terah-pohlman",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:kortney-grahammcnelly",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:beaconproperty.com:michelle-hobbs",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:beaconproperty.com:nick-warren",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:beaconproperty.com:ronda-broyles",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:beaconproperty.com:zhu-weizheng",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:beaconproperty.com:trenton-davis",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:beaconproperty.com:cathy-lilly",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:emily-thompson",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:brianna-yates",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:beaconproperty.com:haley-lauyans",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:denise-cole",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:priscilla-duggie",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:jennifer-maupin",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:meredith-hendrixbrown",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beaconproperty.com:jada-smith",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:heather-brewer",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:taylor-belcher",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:beaconproperty.com:amanda-parker",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:jimelia-coulter",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:dennis-grindel",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:charlie-cole",
+     "reason": "label:not_target",
+     "detail": "Building Engineer Technician"
+    },
+    {
+     "id": "web:beaconproperty.com:dustin-york",
+     "reason": "label:not_target",
+     "detail": "Building Engineer Technician"
+    },
+    {
+     "id": "web:beaconproperty.com:jarcathy-pendleton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beaconproperty.com:debbie-martin",
+     "reason": "label:not_target",
+     "detail": "Building Engineer Technician"
+    },
+    {
+     "id": "web:beaconproperty.com:tyler-brewer",
+     "reason": "label:not_target",
+     "detail": "Building Engineer Technician"
+    },
+    {
+     "id": "web:beaconproperty.com:amy-losch",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:modeste-hakizimana",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:mohammad-nasir",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:beaconproperty.com:mohammadosman-nemati",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:beaconproperty.com:ameerjan-rahmati",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:beaconproperty.com:jamshid-kakar",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:beaconproperty.com:matthew-thomasson",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:beaconproperty.com:trey-yates",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beaconproperty.com:emily-beard",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:tracey-george",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:telaisha-hollowell",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:joe-winner",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:beaconproperty.com:rhygis-barbour",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:amanda-rucker",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:brittiany-hulings",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:sheri-lovan",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:brandy-belcher",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:beaconproperty.com:briahna-graham",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:beaconproperty.com:kyle-childress",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:beaconproperty.com:shelly-burgan",
+     "reason": "label:not_target",
+     "detail": "Service Coordinator"
+    },
+    {
+     "id": "web:beaconproperty.com:clarence-burgan",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:beaconproperty.com:matthew-redmon",
+     "reason": "label:not_target",
+     "detail": "Service Coordinator"
+    },
+    {
+     "id": "web:beaconproperty.com:wendy-barbour",
+     "reason": "label:not_target",
+     "detail": "Service Coordinator"
+    },
+    {
+     "id": "web:beaconproperty.com:dana-richardson",
+     "reason": "label:not_target",
+     "detail": "Service Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:beaconproperty.com:ACwAAAQLynUBXSNlmAKbSC8T3C14Az6swqJuJ7M",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Property Care Inc."
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAAAQLynUBXSNlmAKbSC8T3C14Az6swqJuJ7M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAAAbOJ-oButgVvlwumInEAHpNFXTU1zFSHTE",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Property Management Inc"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAAAbOJ-oButgVvlwumInEAHpNFXTU1zFSHTE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAAADcreEBVk9ZQkTGssbP9Uri5hQ64yqhaOM",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Property Partners, LLC"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAAADcreEBVk9ZQkTGssbP9Uri5hQ64yqhaOM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAAAFNoEYBJn1BTpWnD4mkW1hwwYeBrwBRHUY",
+     "reason": "label:company_mismatch",
+     "detail": "The Junction At Narberth Apartments & Offices"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAAAFNoEYBJn1BTpWnD4mkW1hwwYeBrwBRHUY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAABJG7wQB6ukSCor-sGX1or4zAou4lqsvN1Y",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Property Investors"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAABJG7wQB6ukSCor-sGX1or4zAou4lqsvN1Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAAAmIXVYBNQmqxSMLqgi22XQryIHCfBkNb68",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAAAmIXVYBNQmqxSMLqgi22XQryIHCfBkNb68",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAABTAiEQBo0ixUHFlOvsduZbH3BZoXDUsc1w",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Properties"
+    },
+    {
+     "id": "li:beaconproperty.com:ACwAABTAiEQBo0ixUHFlOvsduZbH3BZoXDUsc1w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:beaconproperty.com:stephen-arnold",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 25.254
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:beaconproperty.com:stacey-grahamgiles",
+     "reason": "merge:duplicate",
+     "detail": "li:beaconproperty.com:ACwAAAmIXVYBNQmqxSMLqgi22XQryIHCfBkNb68"
+    },
+    {
+     "id": "web:beaconproperty.com:chris-redmon",
+     "reason": "merge:duplicate",
+     "detail": "li:beaconproperty.com:ACwAABTAiEQBo0ixUHFlOvsduZbH3BZoXDUsc1w"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.126,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001304,
+  "total_usd": 0.1273,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1273,
+  "usd_per_person": 0.0116
+ },
+ "timings": {
+  "total_seconds": 105.352,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.423,
+   "linkedin": 23.965,
+   "website": 55.639,
+   "extract": 0.07,
+   "label": 25.254,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-beaconproperty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-beaconproperty-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-beaconproperty-com-site-email-facts.json",
+  "site_emails": 5,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1273,
+   "by_kind": {
+    "persona_profile": 0.126,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000384,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "beaconproperty.com",
+    "record_id": "4c682dd1-dc78-413e-bde9-6f327a36f4e4",
+    "identity": {
+     "attio_name": "Beacon - Socayr",
+     "site_name": "Beacon Property",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/beacon-property",
+     "linkedin": "https://www.linkedin.com/company/beacon-lea-properties-llc",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/beacon-lea-properties-llc; repair: homepage https://www.linkedin.com/company/beacon-property -> https://www.linkedin.com/company/beacon-lea-properties-llc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://beaconproperty.com/team"
+    ],
+    "people_found": 11,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of operations": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "beaconproperty.com",
+     "old": "https://www.linkedin.com/company/beacon-property",
+     "new": "https://www.linkedin.com/company/beacon-lea-properties-llc",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of operations": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "website": 4,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

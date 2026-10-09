@@ -1,0 +1,337 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-daladgroup-com",
+ "label": "loop-oct09-b13-find-daladgroup-com",
+ "started": "2026-10-09T12:06:25Z",
+ "ended": "2026-10-09T12:07:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.561
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:daladgroup.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:daladgroup.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.637
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 46.184
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:daladgroup.com:0",
+     "reason": "extract:site_email",
+     "detail": "nviny@daladgroup.com"
+    },
+    {
+     "id": "xr:daladgroup.com:1",
+     "reason": "extract:site_email",
+     "detail": "gmurphy@daladgroup.com"
+    },
+    {
+     "id": "xr:daladgroup.com:2",
+     "reason": "extract:site_email",
+     "detail": "jasimes@daladgroup.com"
+    },
+    {
+     "id": "xr:daladgroup.com:3",
+     "reason": "extract:site_email",
+     "detail": "jbalog@daladgroup.com"
+    },
+    {
+     "id": "xr:daladgroup.com:4",
+     "reason": "extract:site_email",
+     "detail": "dchernay@daladgroup.com"
+    },
+    {
+     "id": "xr:daladgroup.com:5",
+     "reason": "extract:site_email",
+     "detail": "kgail@daladgroup.com"
+    },
+    {
+     "id": "xr:daladgroup.com:6",
+     "reason": "extract:site_email",
+     "detail": "thasson@daladgroup.com"
+    },
+    {
+     "id": "xr:daladgroup.com:7",
+     "reason": "extract:site_email",
+     "detail": "jgagan@daladgroup.com"
+    },
+    {
+     "id": "xr:daladgroup.com:8",
+     "reason": "extract:site_email",
+     "detail": "tlove@daladgroup.com"
+    },
+    {
+     "id": "xr:daladgroup.com:9",
+     "reason": "extract:site_email",
+     "detail": "kmatthews@daladgroup.com"
+    }
+   ],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:daladgroup.com:ACwAAGT2wxABahHgVLuRX9YTc4aARjqzvybNtxo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:daladgroup.com:ACwAADXoeqYB_eqML91u6h_odQRRKQp11mTAfAw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:daladgroup.com:ACwAAAGaEPgB4GWXgUI4uGylZn-vCjFecEN5odw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:daladgroup.com:ACwAAAXYho8BIQ5nlTZWy1RCyJ1rx3PC86Xmc_o",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:daladgroup.com:joe-balog",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:daladgroup.com:denise-chernay",
+     "reason": "label:not_target",
+     "detail": "Director of HR & Property Accounting"
+    },
+    {
+     "id": "web:daladgroup.com:kevin-gail",
+     "reason": "label:not_target",
+     "detail": "VP of Property Management"
+    },
+    {
+     "id": "web:daladgroup.com:josh-gagan",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:daladgroup.com:tyese-love",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:daladgroup.com:kelly-matthews",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:daladgroup.com:thomas-hasson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.139
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:daladgroup.com:neil-viny",
+     "reason": "merge:duplicate",
+     "detail": "li:daladgroup.com:ACwAAD1oFM0B7dp288lIUYaKXAfrJaKB8YmtrWY"
+    },
+    {
+     "id": "web:daladgroup.com:gary-murphy",
+     "reason": "merge:duplicate",
+     "detail": "li:daladgroup.com:ACwAAAKCnfIBVOhp3owOJVarXIy7vtrYzVmf14o"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0695,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000796,
+  "total_usd": 0.0703,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0703,
+  "usd_per_person": 0.0176
+ },
+ "timings": {
+  "total_seconds": 83.538,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.561,
+   "linkedin": 11.637,
+   "website": 46.184,
+   "extract": 0.016,
+   "label": 22.139,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-daladgroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-daladgroup-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-daladgroup-com-site-email-facts.json",
+  "site_emails": 4,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0703,
+   "by_kind": {
+    "persona_profile": 0.0695,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000266,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "daladgroup.com",
+    "record_id": "1d42d9ee-48dc-4868-b700-34300db659e3",
+    "identity": {
+     "attio_name": "The Dalad Group",
+     "site_name": "Dalad Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-dalad-group",
+     "linkedin": "https://www.linkedin.com/company/the-dalad-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.daladgroup.com/capabilities/property-management/",
+     "https://www.daladgroup.com/company-profile/management-team/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

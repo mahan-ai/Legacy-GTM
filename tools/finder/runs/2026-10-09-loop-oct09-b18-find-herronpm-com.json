@@ -1,0 +1,328 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-herronpm-com",
+ "label": "loop-oct09-b18-find-herronpm-com",
+ "started": "2026-10-09T16:23:28Z",
+ "ended": "2026-10-09T16:24:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.281
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:herronpm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:herronpm.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.659
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.383
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:herronpm.com:ACwAACGrc_4B12XVPgb61jTLrRfW4UDQNWFNnVg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:herronpm.com:ACwAAGZ3bQ4BkfIYad2a4rzBBW38W73W3tAQK_4",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:herronpm.com:ACwAAF9Uc7wB6YM7if2mN9sEDQax32UHOBAAP4k",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "li:herronpm.com:ACwAAD0DjCQBEBUedzt6XpMDpLyVfvNI0wMnIIs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:herronpm.com:ACwAAAPmoMABKNrLCvAKRVoWemuepjzdGtn7i_g",
+     "reason": "label:not_target",
+     "detail": "Resident Services Coordinator"
+    },
+    {
+     "id": "web:herronpm.com:jenny-mcclure",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources and Benefits"
+    },
+    {
+     "id": "web:herronpm.com:amanda-cox",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:herronpm.com:amy-doppler",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:herronpm.com:emily-newcomb",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:herronpm.com:jessica-lovett",
+     "reason": "label:not_target",
+     "detail": "Quality Control Coordinator"
+    },
+    {
+     "id": "web:herronpm.com:destiny-johnson",
+     "reason": "label:not_target",
+     "detail": "Resident Service Coordinator"
+    },
+    {
+     "id": "web:herronpm.com:ginai-lewismanning",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:herronpm.com:lisa-rowie",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:herronpm.com:rachel-dilworth",
+     "reason": "label:not_target",
+     "detail": "District Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:herronpm.com:ACwAAADbbeUBlRM5WDsEpyNtSoqi4-O6UFoKWNE",
+     "reason": "label:company_mismatch",
+     "detail": "Herron Property Group, LLC"
+    },
+    {
+     "id": "li:herronpm.com:ACwAAADbbeUBlRM5WDsEpyNtSoqi4-O6UFoKWNE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:herronpm.com:ACwAADTidAQBIJm5FqrkxUTCgNvbWq6pRCcpQ5M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:herronpm.com:ACwAAD0DjCQBEBUedzt6XpMDpLyVfvNI0wMnIIs",
+     "reason": "label:company_mismatch",
+     "detail": "Yogi's Rentals LLC"
+    }
+   ],
+   "seconds": 15.968
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:herronpm.com:jill-herron",
+     "reason": "merge:duplicate",
+     "detail": "li:herronpm.com:ACwAAALpKtgB0_kDR32c_Ro19vJMLNIwJUiMbPA"
+    },
+    {
+     "id": "web:herronpm.com:shelbie-hill",
+     "reason": "merge:duplicate",
+     "detail": "li:herronpm.com:ACwAADTidAQBIJm5FqrkxUTCgNvbWq6pRCcpQ5M"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.092,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00087,
+  "total_usd": 0.0929,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0929,
+  "usd_per_person": 0.0133
+ },
+ "timings": {
+  "total_seconds": 65.31,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.281,
+   "linkedin": 12.659,
+   "website": 36.383,
+   "extract": 0.019,
+   "label": 15.968,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-herronpm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-herronpm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0929,
+   "by_kind": {
+    "persona_profile": 0.092,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000274,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "herronpm.com",
+    "record_id": "44b60cd6-2185-484f-814d-f8e214f1afb3",
+    "identity": {
+     "attio_name": "Herron Property Management",
+     "site_name": "Herron Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/herron-property-management",
+     "linkedin": "https://www.linkedin.com/company/herron-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://herronpm.com/our-team"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 4,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

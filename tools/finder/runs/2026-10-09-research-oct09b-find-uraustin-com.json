@@ -1,0 +1,391 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-uraustin-com",
+ "label": "research-oct09b-find-uraustin-com",
+ "started": "2026-10-09T13:40:50Z",
+ "ended": "2026-10-09T13:42:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.939
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:uraustin.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:uraustin.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 14.273
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:uraustin.com",
+     "reason": "website:redirected",
+     "detail": "uptownrealtyaustin.com"
+    },
+    {
+     "id": "site:uraustin.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 58.184
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:uraustin.com:0",
+     "reason": "extract:site_email",
+     "detail": "joe@uraustin.com"
+    },
+    {
+     "id": "xr:uraustin.com:1",
+     "reason": "extract:site_email",
+     "detail": "russell@uraustin.com"
+    },
+    {
+     "id": "xr:uraustin.com:2",
+     "reason": "extract:site_email",
+     "detail": "max@uraustin.com"
+    },
+    {
+     "id": "xr:uraustin.com:3",
+     "reason": "extract:site_email",
+     "detail": "jason@uraustin.com"
+    },
+    {
+     "id": "xr:uraustin.com:4",
+     "reason": "extract:site_email",
+     "detail": "chris@uraustin.com"
+    },
+    {
+     "id": "xr:uraustin.com:5",
+     "reason": "extract:site_email",
+     "detail": "lynn@uraustin.com"
+    },
+    {
+     "id": "xr:uraustin.com:6",
+     "reason": "extract:site_email",
+     "detail": "will@uraustin.com"
+    }
+   ],
+   "seconds": 0.033
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:uraustin.com:ACwAAADGfG0BQhyrPrnXoWQWzX_XIOMxluZqdZ8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:uraustin.com:ACwAABc1u_kBbbrp_Dz7-VGwH2kOC6ioL7wIXxU",
+     "reason": "label:not_target",
+     "detail": "Managing Director/Realtor"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAFVdxgBep2dB60HHbzLqRTFwV0bTIO8Jfk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:uraustin.com:ACwAABmOQewBgRoME_1U-V0SXXM79RBorZ8apf8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAiQFZsBYAxygMb6hVR1KP7XGBfawJycTXQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAASBLn0B6e_jsdBXiWj5NjDq6ESBc2csQDw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAGjiDcBMKn3GT-yFpvCr0Sxf6EJK2YcOgA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAGN_1MBn4rO_iqiHG-2ZKVKc_bXttsDzGs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAcJjBkBY_ct9qTqmz-6iJB8fGujbUM-vZs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAPPaHQBfG7JJq85dzDiZT4LI22Rn7gFJJg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAsUprcBADnZnTwz2savVVr5nUGR0Oc_ROc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:uraustin.com:joe-yager",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:uraustin.com:russell-cavin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:uraustin.com:max-smirnoff",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:uraustin.com:jason-fuller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:uraustin.com:chris-paz",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:uraustin.com:lynn-johnson",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:uraustin.com:will-sheddan",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:uraustin.com:ACwAAADGfG0BQhyrPrnXoWQWzX_XIOMxluZqdZ8",
+     "reason": "label:company_mismatch",
+     "detail": "Uptown Realty LLC"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAFVdxgBep2dB60HHbzLqRTFwV0bTIO8Jfk",
+     "reason": "label:company_mismatch",
+     "detail": "Uptown Realty, Inc."
+    },
+    {
+     "id": "li:uraustin.com:ACwAABmOQewBgRoME_1U-V0SXXM79RBorZ8apf8",
+     "reason": "label:company_mismatch",
+     "detail": "Uptown Realty Co."
+    },
+    {
+     "id": "li:uraustin.com:ACwAAASBLn0B6e_jsdBXiWj5NjDq6ESBc2csQDw",
+     "reason": "label:company_mismatch",
+     "detail": "UPTOWN REALTY AB LTD"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAGjiDcBMKn3GT-yFpvCr0Sxf6EJK2YcOgA",
+     "reason": "label:company_mismatch",
+     "detail": "Uptown Realty Group"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAGN_1MBn4rO_iqiHG-2ZKVKc_bXttsDzGs",
+     "reason": "label:company_mismatch",
+     "detail": "Uptown Realty"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAcJjBkBY_ct9qTqmz-6iJB8fGujbUM-vZs",
+     "reason": "label:company_mismatch",
+     "detail": "Uptown Realty - Nairobi"
+    },
+    {
+     "id": "li:uraustin.com:ACwAAAPPaHQBfG7JJq85dzDiZT4LI22Rn7gFJJg",
+     "reason": "label:company_mismatch",
+     "detail": "Uptown Realty"
+    }
+   ],
+   "seconds": 31.4
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.084,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001041,
+  "total_usd": 0.092,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.092,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 105.829,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.939,
+   "linkedin": 14.273,
+   "website": 58.184,
+   "extract": 0.033,
+   "label": 31.4,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-uraustin-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-uraustin-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.092,
+   "by_kind": {
+    "persona_profile": 0.084,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000405,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "uraustin.com",
+    "record_id": "483bcb5a-7a13-4c61-a742-f5182f359271",
+    "identity": {
+     "attio_name": "Austin Realty Company",
+     "site_name": "Austin Realty Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/uptown-realty",
+     "linkedin": "https://www.linkedin.com/company/uptown-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 9
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://uptownrealtyaustin.com/team/"
+    ],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

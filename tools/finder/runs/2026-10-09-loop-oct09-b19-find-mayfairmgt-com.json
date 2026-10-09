@@ -1,0 +1,320 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-mayfairmgt-com",
+ "label": "loop-oct09-b19-find-mayfairmgt-com",
+ "started": "2026-10-09T16:25:15Z",
+ "ended": "2026-10-09T16:26:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.416
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:mayfairmgt.com:O",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:mayfairmgt.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.612
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.261
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.026
+  },
+  {
+   "name": "label",
+   "arrived": 40,
+   "passed": 29,
+   "stopped": [
+    {
+     "id": "li:mayfairmgt.com:ACwAAACFDb0BIsG3hhF8n8pXJQk1q8MuSXBeKpg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mayfairmgt.com:ACwAADYwlG0BUjDspF36MkFAsOGjBrZScLPJC00",
+     "reason": "label:not_target",
+     "detail": "Lease agent"
+    },
+    {
+     "id": "li:mayfairmgt.com:ACwAAAT2408BEDAr_408kIRJ_rmZ_oF3-IeJ8aA",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing/Operations Training"
+    },
+    {
+     "id": "web:mayfairmgt.com:mary-garza",
+     "reason": "label:not_target",
+     "detail": "Assistant VP of Operations"
+    },
+    {
+     "id": "web:mayfairmgt.com:ishshah-alacron",
+     "reason": "label:not_target",
+     "detail": "Assistant VP of Operations"
+    },
+    {
+     "id": "web:mayfairmgt.com:myra-robledo",
+     "reason": "label:not_target",
+     "detail": "Assistant VP of Operations"
+    },
+    {
+     "id": "web:mayfairmgt.com:amanda-townsend",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:mayfairmgt.com:scott-paschall",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:mayfairmgt.com:chelsea-maida",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:mayfairmgt.com:bridgett-caldwell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mayfairmgt.com:billy-dunn",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mayfairmgt.com:ACwAAAWBOCcB6ohZsdj4u2MKBI8HSzKiB2WP5n8",
+     "reason": "label:company_mismatch",
+     "detail": "Mayfair Management, Inc"
+    },
+    {
+     "id": "li:mayfairmgt.com:ACwAAAWBOCcB6ohZsdj4u2MKBI8HSzKiB2WP5n8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mayfairmgt.com:ACwAAABAiKQBnP33-rimS7MCheRnMNJKRyQOS4g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mayfairmgt.com:ACwAAACFDb0BIsG3hhF8n8pXJQk1q8MuSXBeKpg",
+     "reason": "label:company_mismatch",
+     "detail": "Savvy AI Marketing & Automation Agency"
+    },
+    {
+     "id": "li:mayfairmgt.com:ACwAAAF2m0kBctdi01gnAdFP_fwijhY_UkJlImk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mayfairmgt.com:ACwAACWbJwwBVqCyn8rHLKneImyrXz7rmHXtwYE",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 19.468
+  },
+  {
+   "name": "merge",
+   "arrived": 29,
+   "passed": 27,
+   "stopped": [
+    {
+     "id": "web:mayfairmgt.com:victor-salerno",
+     "reason": "merge:duplicate",
+     "detail": "li:mayfairmgt.com:ACwAAAF2m0kBctdi01gnAdFP_fwijhY_UkJlImk"
+    },
+    {
+     "id": "web:mayfairmgt.com:twala-gann",
+     "reason": "merge:duplicate",
+     "detail": "li:mayfairmgt.com:ACwAAFEFkfABfMh627RSlpniJikl-o38gffeeKE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.16,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000805,
+  "total_usd": 0.1608,
+  "accounts_searched": 1,
+  "people": 27,
+  "usd_per_account": 0.1608,
+  "usd_per_person": 0.006
+ },
+ "timings": {
+  "total_seconds": 72.784,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.416,
+   "linkedin": 11.612,
+   "website": 40.261,
+   "extract": 0.026,
+   "label": 19.468,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-mayfairmgt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-mayfairmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1608,
+   "by_kind": {
+    "persona_profile": 0.16,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000318,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mayfairmgt.com",
+    "record_id": "57b05829-e2bd-4a1f-b156-2abd51d74825",
+    "identity": {
+     "attio_name": "Mayfair Management Group",
+     "site_name": "Mayfair Management Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mayfair-management-group",
+     "linkedin": "https://www.linkedin.com/company/mayfair-management-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 17
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mayfairmgt.com/team/"
+    ],
+    "people_found": 27,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of operations": 2,
+     "Leasing agent": 16
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of operations": 2,
+   "Leasing agent": 16
+  },
+  "found_via_counts": {
+   "linkedin": 22,
+   "website": 3,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

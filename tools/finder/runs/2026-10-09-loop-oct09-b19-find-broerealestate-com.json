@@ -1,0 +1,375 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-broerealestate-com",
+ "label": "loop-oct09-b19-find-broerealestate-com",
+ "started": "2026-10-09T16:25:43Z",
+ "ended": "2026-10-09T16:27:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.139
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:broerealestate.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.615
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.131
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "xr:broerealestate.com:8",
+     "reason": "extract:duplicate",
+     "detail": "Dean Brown / SVP, Industrial Development"
+    },
+    {
+     "id": "xr:broerealestate.com:10",
+     "reason": "extract:duplicate",
+     "detail": "Milan Gutesha / SVP, Investments"
+    },
+    {
+     "id": "xr:broerealestate.com:11",
+     "reason": "extract:duplicate",
+     "detail": "Katie Vanderveen / SVP, Multifamily Asset Management"
+    },
+    {
+     "id": "xr:broerealestate.com:12",
+     "reason": "extract:duplicate",
+     "detail": "Scott Rogers / VP, Industrial Development"
+    },
+    {
+     "id": "xr:broerealestate.com:14",
+     "reason": "extract:duplicate",
+     "detail": "Marc Savela / SVP, Development"
+    },
+    {
+     "id": "xr:broerealestate.com:15",
+     "reason": "extract:duplicate",
+     "detail": "Chris Tecu / SVP, Industrial Development"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:broerealestate.com:ACwAABP7C30BbOYu48GXP2bEydIAzgb6EkuZpSs",
+     "reason": "label:not_target",
+     "detail": "Commercial Leasing Administrator "
+    },
+    {
+     "id": "li:broerealestate.com:ACwAABDpXcsBBNktxPhyayTZNtYeiWOy9r_ny6A",
+     "reason": "label:not_target",
+     "detail": "Sr Vice President - Development"
+    },
+    {
+     "id": "li:broerealestate.com:ACwAABKwZckBrHs6N5tIouljCjv6re06cAh6-PY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:broerealestate.com:ACwAAA1ZtjgBifXigoRpk4y5MoR5JM5lABuDTwQ",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Asset Management"
+    },
+    {
+     "id": "li:broerealestate.com:ACwAACYNQYIBmgrZK00wl4-8uu2EBukHbpo7l6s",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Industrial Development"
+    },
+    {
+     "id": "li:broerealestate.com:ACwAABEz-cQBBiPP92rAHcWIp3IKSp5TTeW5gms",
+     "reason": "label:title_noise",
+     "detail": "Sr. Executive Assistant to the CEO"
+    },
+    {
+     "id": "li:broerealestate.com:ACwAAAMUDooBU3pvPDrRlPO9SkCSPlPEBX1gllc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Design and Construction"
+    },
+    {
+     "id": "li:broerealestate.com:ACwAAAFSMyUBYwg5OHRHhNBXLJH-bu-sTY9NNwE",
+     "reason": "label:not_target",
+     "detail": "Vice President, Industrial Development"
+    },
+    {
+     "id": "li:broerealestate.com:ACwAAAKfAjUBjMGpQR-f7gRLwp89pk3WxFnoYbc",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - National Head of Construction"
+    },
+    {
+     "id": "li:broerealestate.com:ACwAABVZy6kBBVh2jqoCDCfgdCGXvbVZa1zn7L8",
+     "reason": "label:not_target",
+     "detail": "Vice President - Industrial Development"
+    },
+    {
+     "id": "web:broerealestate.com:katie-vanderveen",
+     "reason": "label:not_target",
+     "detail": "SVP, Asset Management"
+    },
+    {
+     "id": "web:broerealestate.com:milan-gutesha",
+     "reason": "label:not_target",
+     "detail": "VP, Asset Management"
+    },
+    {
+     "id": "web:broerealestate.com:marc-savela",
+     "reason": "label:not_target",
+     "detail": "SVP, Development"
+    },
+    {
+     "id": "web:broerealestate.com:scott-rogers",
+     "reason": "label:not_target",
+     "detail": "VP, Industrial Development"
+    },
+    {
+     "id": "web:broerealestate.com:dean-brown",
+     "reason": "label:not_target",
+     "detail": "SVP, Industrial Development"
+    },
+    {
+     "id": "web:broerealestate.com:chris-tecu",
+     "reason": "label:not_target",
+     "detail": "SVP, Industrial Development"
+    },
+    {
+     "id": "web:broerealestate.com:marykate-corbitt",
+     "reason": "label:not_target",
+     "detail": "SVP, Accounting"
+    },
+    {
+     "id": "web:broerealestate.com:steve-rogers",
+     "reason": "label:not_target",
+     "detail": "SVP, National Head of Construction"
+    },
+    {
+     "id": "web:broerealestate.com:kevin-caille",
+     "reason": "label:not_target",
+     "detail": "SVP, Industrial Development"
+    },
+    {
+     "id": "web:broerealestate.com:brian-chen",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:broerealestate.com:ACwAAAHC7ogBsE5DG6JFKgDQPOeH8-EGbmxgDuY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:broerealestate.com:ACwAAADrew4BfBy1mGGVfiepz91FN_mBH3eEFvk",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 20.26
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:broerealestate.com:doug-wells",
+     "reason": "merge:duplicate",
+     "detail": "li:broerealestate.com:ACwAAAh5i1MBlbks5zhFMNaeM4RDZKsnGyHx5bE"
+    },
+    {
+     "id": "web:broerealestate.com:elliot-pope",
+     "reason": "merge:duplicate",
+     "detail": "li:broerealestate.com:ACwAAAJWsfEBpghwDVxS4IY2qDMLj1twQ4V8tQc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:broerealestate.com:ACwAAAh5i1MBlbks5zhFMNaeM4RDZKsnGyHx5bE",
+     "reason": "merge:name_variant",
+     "detail": "Doug Wells (web:broerealestate.com:doug-wells)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.116,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000879,
+  "total_usd": 0.1169,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.1169,
+  "usd_per_person": 0.013
+ },
+ "timings": {
+  "total_seconds": 77.155,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.139,
+   "linkedin": 12.615,
+   "website": 43.131,
+   "extract": 0.009,
+   "label": 20.26,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-broerealestate-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-broerealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1169,
+   "by_kind": {
+    "persona_profile": 0.116,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000262,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "broerealestate.com",
+    "record_id": "5d7bea9d-c8f6-47b7-a485-3b5feeded22b",
+    "identity": {
+     "attio_name": "Broe Real Estate Group",
+     "site_name": "Broe Real Estate Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/broe-real-estate-group",
+     "linkedin": "https://www.linkedin.com/company/broe-real-estate-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://broerealestate.com/about/",
+     "https://broerealestate.com/leadership/"
+    ],
+    "people_found": 9,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

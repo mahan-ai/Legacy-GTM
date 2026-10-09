@@ -1,0 +1,68 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "dc38373a-fa76-4e58-a5ac-cb6196f253b6",
+      "domain": "rstrents.com",
+      "name": "RST & Associates",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://www.rstrents.com",
+      "category": "with_days",
+      "listing": {
+        "name": "11946 Montana Ave #103",
+        "address_full": "11946 Montana Ave, Los Angeles, CA 90049",
+        "days": 59,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-10",
+        "source_url": "https://www.zillow.com/homes/11946-Montana-Ave-APT-103,-Los-Angeles,-CA-90049_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on rstrents.com's own detail page for this exact unit ($4,295/mo, 3bd/2ba, Apartments #103), matching the Zillow listing at the same address/unit and price."
+      },
+      "evidence": "rstrents.com's homepage links to 3 live detail pages: 11946 Montana Ave #103 ($4,295), 175-181 N Sycamore Ave #177 ($5,150), and 4262 Lindblade Dr (#240 $2,295, #210 $3,495). The matching Zillow Price History shows the latest 'Listed for rent' row for #103 on 8/10/2026 = 59 days before 2026-10-08 (in the 30-69 window). Sycamore #177 (listed 9/10/2026 = 28 days) and Lindblade #210 (listed 9/23/2026 = 15 days) are under 30 days. Lindblade #240's latest 'Listed for rent' row is 6/24/2026 = 106 days, over the 70-day cutoff, so it was excluded even by name.",
+      "unknowns": "Could not re-verify beyond this session that the Montana Ave #103 listing remains live past the moment checked (Zillow showed 'last checked: 8 hours ago'; it was also present on rstrents.com during this session)."
+    },
+    {
+      "account_id": "186fa74e-e734-4801-9ae0-7c9d6453c69b",
+      "domain": "fandfinc.com",
+      "name": "F&F Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 31,
+      "feed_url": "https://www.fandfinc.com/properties",
+      "category": "no_days",
+      "listing": {
+        "name": "Le Jaime Apartments",
+        "address_full": "4820-4880 Clairemont Mesa Blvd, San Diego, CA 92117",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentalsource.com/listed-by/f-and-f-property-management/",
+        "still_live_on_feed": true,
+        "attribution": "RentalSource's aggregator feed (dated 'Updated October 8, 2026') lists Le Jaime Apartments as 'Managed by F&F Property Management' at 4820-4880 Clairemont Mesa Blvd, San Diego, matching the identical community name and address on F&F's own site (fandfinc.com/properties)."
+      },
+      "evidence": "F&F Properties (brand of F&F Property Management, inc.) operates 40+ named apartment communities across San Diego County (fandfinc.com/properties) through its own site plus per-community pages on fandfincapartments.com -- an apartment-community operator, not per-address. RentalSource's live feed for this firm (updated 2026-10-08) shows 31 rentals currently advertised, spanning studio-3bd units at $1,745-$5,495/mo, including Le Jaime Apartments (studio-3bd, $1,995-$3,595), with no per-unit days-on-market figure given anywhere in the feed.",
+      "unknowns": "No per-unit days-on-market signal exists for this apartment-community operator. F&F's own availability widgets (fandfinc.com/availability and fandfincapartments.com property pages) render their unit lists via JavaScript and returned 'Showing 0 of 0 results' on static fetch, so the live count could not be cross-checked directly on the firm's own domain within the call budget; relied on the RentalSource aggregator instead. Could not pin down a specific unit number or exact available date at Le Jaime."
+    },
+    {
+      "account_id": "483bcb5a-7a13-4c61-a742-f5182f359271",
+      "domain": "uraustin.com",
+      "name": "Uptown Realty",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://www.uraustin.com",
+      "category": "no_days",
+      "listing": {
+        "name": "2413 Leon",
+        "address_full": "2413 Leon St, Austin, TX 78705",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.uraustin.com",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Uptown Realty's own homepage (uraustin.com) as a current 'For rent' listing tagged 'New' -- 2 bed/1 bath, $1,850/month."
+      },
+      "evidence": "Uptown Realty's homepage lists 8 current rental addresses, all tagged 'New' (2413 Leon $1,850/mo; 2802 Nueces $1,850/mo; 204 W 31st $4,995/mo; 1800 Lavaca $1,995/mo; two unaddressed North Campus/Hyde Park rentals at $4,500 and $2,800/mo; 2714 Whitis $6,400/mo; one more unaddressed 3bd at $2,600/mo), alongside 2 for-sale condos marked 'List Price' that were excluded as not rentals. None of the rental entries carried an explicit days-on-market figure on the firm's own page. Cross-checked Zillow for 2413 Leon, 2802 Nueces, 204 W 31st, 1800 Lavaca, and 2714 Whitis: 204 W 31st and 2714 Whitis show as off-market sale valuations (no rental listing); 2802 Nueces only turned up for-sale condo MLS listings (different offer type, not attributable); 1800 Lavaca has a Zillow apartment listing in the same building but at a different price ($2,500 vs the firm's $1,995) and different available date (Dec 16, 2026 vs immediate), so it was not treated as the same unit; 2413 Leon showed only an 'Off market' Zillow shell with a Rent Zestimate, no listing or price history. No clean cross-source days figure was obtainable within the call budget.",
+      "unknowns": "Could not independently verify a days-on-market figure for any Uptown Realty listing. The 'New' tag on the firm's own site suggests a recently posted listing (consistent with under 30 days), but no exact listed date was found, so this is recorded as no_days rather than with_days. Could not confirm whether 2413 Leon is a single-family home or one unit within a multi-unit building."
+    }
+  ]
+}

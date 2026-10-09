@@ -1,0 +1,70 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-09-loop-oct09-b13-listings2-listings-ingest",
+ "label": "loop-oct09-b13-listings2-listings-ingest",
+ "started": "2026-10-09T14:00:31Z",
+ "ended": "2026-10-09T14:00:31Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-09-loop-oct09-b13-listings2",
+  "today": "2026-10-09",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-09-loop-oct09-b13-listings2-facts.json",
+  "facts_written": 7,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 2,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "19330eb9-0c96-47f6-be3d-f544c731fc96",
+    "domain": "syringaproperties.com",
+    "name": "Syringa Properties",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "1301b09b-bedc-4492-8048-9bccb2b8a044",
+    "domain": "urbancoastproperties.com",
+    "name": "Urban Coast Properties",
+    "listing_model": "mixed",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "13b01f94-2dac-4fbe-b2f5-e37639276bca",
+    "domain": "nodelparks.com",
+    "name": "Nodel Parks",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

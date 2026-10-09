@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-08-loop-oct08-b12-listings2",
+ "generated_at": "2026-10-08T22:41:18Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "09bdf63d-245c-47ff-9910-25964041f334",
+   "domain": "caritasmanagement.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Caritas Management Corporation (San Francisco affordable/HUD housing manager) has no public available-units listing. Its Housing page (https://caritasmanagement.com/housing/) only points to the Mayor's Office of Housing listing and explains each property maintains a separate waiting list; the Property Directory (https://caritasmanagement.com/contact-us/property-directory/) lists phone numbers for ~40 properties with no vacancy/availability data."
+  },
+  {
+   "scope": "account",
+   "account_id": "116e3f32-656a-47c0-9b1e-df4847580157",
+   "domain": "hornigcompanies.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model mixed; Hornig Companies (Twin Cities, MN) runs per-building availability widgets at the company-wide availability page and area-level pages (e.g. https://www.hornigcompanies.com/uptown-area-availability) and on individual property pages (e.g. https://www.hornigcompanies.com/property/242-west-franklin-ave, https://www.hornigcompanies.com/property/809-douglas-ave). Every one checked rendered 'Showing 0 of 0 results' under the Vacancies/availability widget, consistent across the Uptown area page and two individual property pages."
+  },
+  {
+   "scope": "account",
+   "account_id": "0a6f5187-1a91-4326-b0cc-5eeebb287083",
+   "domain": "sunpropertygroup.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Sun Property Group (Boston, MA) has a Leasing page (https://www.sunpropertygroup.com/leasing/) that says available units are 'listed below' but no listing content renders; the resident/tenant portals are Rent Manager login-only (https://sunpg.twa.rentmanager.com/, https://sunpg.owa.rentmanager.com/) with no public listings. Its /portfolio/ pages (e.g. 153 Dorchester Street, 147 Babcock Street, 10 Essex Street) look like active flyers but the avada_portfolio-sitemap.xml shows every portfolio URL last modified 2023-01-06T06:xx:xx \u2014 a static, years-old property showcase, not a live vacancy feed."
+  }
+ ]
+}

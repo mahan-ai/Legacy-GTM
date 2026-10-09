@@ -1,0 +1,518 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-specializedpropertymanagementatlanta-com",
+ "label": "research-oct09b-find-specializedpropertymanagementatlanta-com",
+ "started": "2026-10-09T13:36:33Z",
+ "ended": "2026-10-09T13:39:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.268
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:specializedpropertymanagementatlanta.com:E:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:specializedpropertymanagementatlanta.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:specializedpropertymanagementatlanta.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:specializedpropertymanagementatlanta.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:specializedpropertymanagementatlanta.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/specialized247 -> https://www.linkedin.com/company/specialized-property-management-atlanta"
+    }
+   ],
+   "seconds": 21.277
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:specializedpropertymanagementatlanta.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 109.566
+  },
+  {
+   "name": "extract",
+   "arrived": 33,
+   "passed": 33,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.122
+  },
+  {
+   "name": "label",
+   "arrived": 46,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAB5JSYMBwpkuq0thNpjtRL_0SIhnJIBCnsc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAADCFlJ4BeE2uZqZm2xqab8ZPDLNJCsqzvhQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAACOHudYBWY-oEh3s31iP8ZiBuLEMjFytEQw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAC7_RQ4BmkkfzCJwsNlKv4lQ8Xx_WGpEgzc",
+     "reason": "label:not_target",
+     "detail": "Lease Renewals Coordinator "
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAD2VvD8B7BqO4aWLH0EekyaNXi9_gVzycDA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAAyGkBEBhBw5mb0NQ4ZFyUTRqZc7ps8kpAU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAAEjc2wBcydgP2vx4H8lxDgH5Ds0CVK6LLM",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:michael-jeppson",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:aaron-miles",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:jennifer-potter",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:kristin-moore",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:glenda-malone",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:sergio-ordaz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:alexia-calton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:kim-palmer",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:jamee-vandermolen",
+     "reason": "label:not_target",
+     "detail": "Sr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:kristen-day",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:marie-ellanita",
+     "reason": "label:not_target",
+     "detail": "Jr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:nica-kho",
+     "reason": "label:not_target",
+     "detail": "Jr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:nick-guadagnino",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development/Asset Manager"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:nena-mercer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:alejandro-ramirez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:seantel-hopkins",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:romulo-reyes",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:kyle-delmar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:nio-cinco",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:evan-terana",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:michael-pineda",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:cynthia-puthran",
+     "reason": "label:not_target",
+     "detail": "Accounting Support"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:valarie-smith",
+     "reason": "label:not_target",
+     "detail": "Accounting Support"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:rianna-smith",
+     "reason": "label:not_target",
+     "detail": "Accounting Support"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:patrick-shenoy",
+     "reason": "label:not_target",
+     "detail": "Accounting Support"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:nathan-jackson",
+     "reason": "label:not_target",
+     "detail": "Vice President of Technology"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAAAu5MYBZZ_7HP7ci6KaiEgZY7VFXzhwUlo",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAAAu5MYBZZ_7HP7ci6KaiEgZY7VFXzhwUlo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAAGyAGABwdGcaSLHaLuhYpiwcs5Tgdbnf1o",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAAGyAGABwdGcaSLHaLuhYpiwcs5Tgdbnf1o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAABMvV7ABbCfGRzH-L9JmlgixhU7aPHLwOeg",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAABMvV7ABbCfGRzH-L9JmlgixhU7aPHLwOeg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.056
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:rodd-schifferdecker",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementatlanta.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:charles-thompson",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementatlanta.com:ACwAAAAu5MYBZZ_7HP7ci6KaiEgZY7VFXzhwUlo"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:ari-lund",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementatlanta.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:shane-faller",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementatlanta.com:ACwAAAGyAGABwdGcaSLHaLuhYpiwcs5Tgdbnf1o"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:lilly-vazquez",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementatlanta.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U"
+    },
+    {
+     "id": "web:specializedpropertymanagementatlanta.com:dustin-flynn",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementatlanta.com:ACwAABMvV7ABbCfGRzH-L9JmlgixhU7aPHLwOeg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:specializedpropertymanagementatlanta.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "merge:name_variant",
+     "detail": "Lilly Vazquez (web:specializedpropertymanagementatlanta.com:lilly-vazquez)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.132,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001378,
+  "total_usd": 0.1404,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.1404,
+  "usd_per_person": 0.0201
+ },
+ "timings": {
+  "total_seconds": 159.289,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.268,
+   "linkedin": 21.277,
+   "website": 109.566,
+   "extract": 0.122,
+   "label": 27.056,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-specializedpropertymanagementatlanta-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-specializedpropertymanagementatlanta-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1404,
+   "by_kind": {
+    "persona_profile": 0.132,
+    "exa_company": 0.007,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000398,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "specializedpropertymanagementatlanta.com",
+    "record_id": "a5d1559b-ece8-4063-acb0-2b7347d04b74",
+    "identity": {
+     "attio_name": "Specialized Property Management Atlanta",
+     "site_name": "Specialized Property Management Atlanta",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/specialized247",
+     "linkedin": "https://www.linkedin.com/company/specialized-property-management-atlanta",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/specialized247 -> https://www.linkedin.com/company/specialized-property-management-atlanta",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://specializedpropertymanagementatlanta.com/our-team/",
+     "https://specializedpropertymanagementatlanta.com/team-test/"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "specializedpropertymanagementatlanta.com",
+     "old": "https://www.linkedin.com/company/specialized247",
+     "new": "https://www.linkedin.com/company/specialized-property-management-atlanta",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 6,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,320 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-triumphpm-com",
+ "label": "research-oct09b-find-triumphpm-com",
+ "started": "2026-10-09T13:40:43Z",
+ "ended": "2026-10-09T13:42:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.624
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:triumphpm.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:triumphpm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:triumphpm.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:triumphpm.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 14.215
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:triumphpm.com",
+     "reason": "website:redirected",
+     "detail": "triumphpropertymanagement.com"
+    }
+   ],
+   "seconds": 54.584
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.045
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:triumphpm.com:ashley-herbes",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:triumphpm.com:noelle-delanty",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:triumphpm.com:corinne-sarmiento",
+     "reason": "label:not_target",
+     "detail": "Repairs Coordinator"
+    },
+    {
+     "id": "web:triumphpm.com:aaron-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Vacancies Coordinator"
+    },
+    {
+     "id": "web:triumphpm.com:madison-modglin",
+     "reason": "label:not_target",
+     "detail": "Vacancies Coordinator"
+    },
+    {
+     "id": "web:triumphpm.com:vincent-gerold",
+     "reason": "label:not_target",
+     "detail": "Vacancies Coordinator"
+    },
+    {
+     "id": "web:triumphpm.com:edson-velazquez",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:triumphpm.com:herlyn-dumaicos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:triumphpm.com:karina-rojas",
+     "reason": "label:not_target",
+     "detail": "Accounting Director"
+    },
+    {
+     "id": "web:triumphpm.com:alexa-martinez",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:triumphpm.com:ACwAADF_wkkBD5CeTYaS1NWLUktwa1f1oV27-hg",
+     "reason": "label:company_mismatch",
+     "detail": "Triumph Property Management"
+    },
+    {
+     "id": "li:triumphpm.com:ACwAADF_wkkBD5CeTYaS1NWLUktwa1f1oV27-hg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triumphpm.com:ACwAADF_p-cBBaqBl7Wa4NyU9Y5ZPS85hg6xr8k",
+     "reason": "label:company_mismatch",
+     "detail": "Triumph Property Management"
+    },
+    {
+     "id": "li:triumphpm.com:ACwAADF_p-cBBaqBl7Wa4NyU9Y5ZPS85hg6xr8k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 4.944
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:triumphpm.com:shantal-miller",
+     "reason": "merge:duplicate",
+     "detail": "li:triumphpm.com:ACwAADF_wkkBD5CeTYaS1NWLUktwa1f1oV27-hg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:triumphpm.com:kamyar-zargari",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/kamyar-zargari-8075a17"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.058,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00076,
+  "total_usd": 0.0658,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0658,
+  "usd_per_person": 0.0219
+ },
+ "timings": {
+  "total_seconds": 75.413,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.624,
+   "linkedin": 14.215,
+   "website": 54.584,
+   "extract": 0.045,
+   "label": 4.944,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-triumphpm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-triumphpm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0658,
+   "by_kind": {
+    "persona_profile": 0.058,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 8.3e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "triumphpm.com",
+    "record_id": "08fd03fc-c926-4113-b53c-b8666ae2a407",
+    "identity": {
+     "attio_name": "Triumph Property Management - Las Vegas, NV",
+     "site_name": "Triumph Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/triumph-property-management",
+     "linkedin": "https://www.linkedin.com/company/triumph-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://triumphpropertymanagement.com/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,430 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-sanzari-com",
+ "label": "loop-oct09-b13-find-sanzari-com",
+ "started": "2026-10-09T12:15:43Z",
+ "ended": "2026-10-09T12:17:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.242
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:sanzari.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:sanzari.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.901
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 52.374
+  },
+  {
+   "name": "extract",
+   "arrived": 39,
+   "passed": 39,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.073
+  },
+  {
+   "name": "label",
+   "arrived": 46,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:sanzari.com:ACwAAAF4fgABHh5-cQxCxrhfeHSD1T6nQNvtksU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sanzari.com:ben-sanzari",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sanzari.com:robert-migliorelli",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sanzari.com:ursula-henry",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the CEO"
+    },
+    {
+     "id": "web:sanzari.com:sarah-kearns",
+     "reason": "label:not_target",
+     "detail": "Corporate Accountant"
+    },
+    {
+     "id": "web:sanzari.com:chris-gilroy",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:sanzari.com:imelda-muca",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:sanzari.com:george-waas",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:sanzari.com:paul-ahn",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:sanzari.com:jennifer-cuba",
+     "reason": "label:not_target",
+     "detail": "Accounts Payable Analyst"
+    },
+    {
+     "id": "web:sanzari.com:daisy-sanchez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sanzari.com:mike-lyberatos",
+     "reason": "label:not_target",
+     "detail": "Vice President & Director of Property Management"
+    },
+    {
+     "id": "web:sanzari.com:steven-foote",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sanzari.com:tomasz-mackiewicz",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:sanzari.com:jesse-mcneill",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:sanzari.com:carley-ciocci",
+     "reason": "label:not_target",
+     "detail": "Residential Portfolio Manager"
+    },
+    {
+     "id": "web:sanzari.com:priyank-gajjar",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:sanzari.com:lisa-polera",
+     "reason": "label:not_target",
+     "detail": "Property Administrator"
+    },
+    {
+     "id": "web:sanzari.com:lamaya-holmes",
+     "reason": "label:not_target",
+     "detail": "Property Administrator"
+    },
+    {
+     "id": "web:sanzari.com:liriano-espinal",
+     "reason": "label:not_target",
+     "detail": "Lead Maintenance Technician"
+    },
+    {
+     "id": "web:sanzari.com:arthur-rench",
+     "reason": "label:not_target",
+     "detail": "Lead Maintenance Technician"
+    },
+    {
+     "id": "web:sanzari.com:fernando-brito",
+     "reason": "label:not_target",
+     "detail": "Senior Maintenance Technician"
+    },
+    {
+     "id": "web:sanzari.com:aritmedes-borgen",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:sanzari.com:john-tantsis",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:sanzari.com:giovanni-colon",
+     "reason": "label:not_target",
+     "detail": "Building Technician"
+    },
+    {
+     "id": "web:sanzari.com:sergey-kozarevich",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:sanzari.com:michael-calderone",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:sanzari.com:pete-merkle",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:sanzari.com:osiris-roman",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "web:sanzari.com:daniel-lasman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sanzari.com:paul-bouchard",
+     "reason": "label:not_target",
+     "detail": "Construction Supervisor"
+    },
+    {
+     "id": "web:sanzari.com:guy-malatino",
+     "reason": "label:not_target",
+     "detail": "Construction Supervisor"
+    },
+    {
+     "id": "web:sanzari.com:dorothy-bates",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:sanzari.com:mike-bouchard",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sanzari.com:ACwAAAXvRaUBYl3v91Icn-iEZ-lizRrHtq5FyRE",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "web:sanzari.com:carolina-gutierrez",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 21.003
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:sanzari.com:ryan-sanzari",
+     "reason": "merge:duplicate",
+     "detail": "li:sanzari.com:ACwAAAgpZHQB_1CxWMJc-vbNBMh0FvXzzifB8ak"
+    },
+    {
+     "id": "web:sanzari.com:timothy-decola",
+     "reason": "merge:duplicate",
+     "detail": "li:sanzari.com:ACwAAArlITYB6LI3Cp13RMLTZW_OkXZCXPO0r64"
+    },
+    {
+     "id": "web:sanzari.com:carolina-gutierrez",
+     "reason": "merge:duplicate",
+     "detail": "li:sanzari.com:ACwAAAXvRaUBYl3v91Icn-iEZ-lizRrHtq5FyRE"
+    },
+    {
+     "id": "web:sanzari.com:christopher-delorenzo",
+     "reason": "merge:duplicate",
+     "detail": "li:sanzari.com:ACwAAAgIJoEB1rsXH0PjVOeu3QlT3yTn8A-vV-I"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001145,
+  "total_usd": 0.0731,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0731,
+  "usd_per_person": 0.0091
+ },
+ "timings": {
+  "total_seconds": 85.593,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.242,
+   "linkedin": 11.901,
+   "website": 52.374,
+   "extract": 0.073,
+   "label": 21.003,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-sanzari-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-sanzari-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0731,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000299,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sanzari.com",
+    "record_id": "14eb18b4-0a7b-48cb-8c91-186860461254",
+    "identity": {
+     "attio_name": "Alfred Sanzari Enterprises",
+     "site_name": "Alfred Sanzari Enterprises, Inc.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/alfred-sanzari-enterprises",
+     "linkedin": "https://www.linkedin.com/company/alfred-sanzari-enterprises",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/614720",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://sanzari.com/the-company/our-team/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 4,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,323 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-hjkalikow-com",
+ "label": "research-oct09-find-hjkalikow-com",
+ "started": "2026-10-09T12:29:40Z",
+ "ended": "2026-10-09T12:30:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.952
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:hjkalikow.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:hjkalikow.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:hjkalikow.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.723
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.755
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:hjkalikow.com:nicholas-kalikow",
+     "reason": "label:board_or_advisor",
+     "detail": "Vice Chairman for Strategic Planning"
+    },
+    {
+     "id": "web:hjkalikow.com:steve-kostulias",
+     "reason": "label:not_target",
+     "detail": "CPA Vice President \u2013 Controller"
+    },
+    {
+     "id": "web:hjkalikow.com:david-jhee",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hjkalikow.com:danilo-cabus",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hjkalikow.com:john-mcentyre",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hjkalikow.com:jin-santulli",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hjkalikow.com:ACwAAElBsM8BqXsCm_F6H7XGSpzzr8xKXhCIHZ0",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:hjkalikow.com:ACwAAAsmZxoBrJOFSu1s1NNlEkMQbb2qfnzsL9M",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:hjkalikow.com:ACwAABGpS3sBneTkqe-Xy6niF1WH_LE1aCD3JOM",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:hjkalikow.com:ACwAAAHrlp4B4q20zvfTqI7d80mK04VrqnaTaWY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:hjkalikow.com:daniel-cremins",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:hjkalikow.com:richard-nasti",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:hjkalikow.com:richard-gurvitz",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 24.16
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:hjkalikow.com:ACwAAAHrlp4B4q20zvfTqI7d80mK04VrqnaTaWY",
+     "reason": "merge:duplicate",
+     "detail": "li:hjkalikow.com:ACwAAElBsM8BqXsCm_F6H7XGSpzzr8xKXhCIHZ0"
+    },
+    {
+     "id": "web:hjkalikow.com:richard-gurvitz",
+     "reason": "merge:duplicate",
+     "detail": "li:hjkalikow.com:ACwAAElBsM8BqXsCm_F6H7XGSpzzr8xKXhCIHZ0"
+    },
+    {
+     "id": "web:hjkalikow.com:richard-nasti",
+     "reason": "merge:duplicate",
+     "detail": "li:hjkalikow.com:ACwAAAsmZxoBrJOFSu1s1NNlEkMQbb2qfnzsL9M"
+    },
+    {
+     "id": "web:hjkalikow.com:peter-kalikow",
+     "reason": "merge:duplicate",
+     "detail": "li:hjkalikow.com:ACwAAB7PfSgBgWIXWJhbLKaYs-JehPBRQkjhcts"
+    },
+    {
+     "id": "web:hjkalikow.com:kathryn-kalikow",
+     "reason": "merge:duplicate",
+     "detail": "li:hjkalikow.com:ACwAAEDEAZQByWPLxl9sKIoFjAWaz_tZBWv4i7w"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hjkalikow.com:ACwAAAHrlp4B4q20zvfTqI7d80mK04VrqnaTaWY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:hjkalikow.com:ACwAAElBsM8BqXsCm_F6H7XGSpzzr8xKXhCIHZ0"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000728,
+  "total_usd": 0.0727,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0727,
+  "usd_per_person": 0.0121
+ },
+ "timings": {
+  "total_seconds": 71.595,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.952,
+   "linkedin": 11.723,
+   "website": 34.755,
+   "extract": 0.005,
+   "label": 24.16,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-hjkalikow-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-hjkalikow-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0727,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000351,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hjkalikow.com",
+    "record_id": "ad8c646a-8683-410f-b85e-8fc6eefe8dcd",
+    "identity": {
+     "attio_name": "Hj Kalikow &",
+     "site_name": "HJ Kalikow & Co",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hj-kalikow-&-co-",
+     "linkedin": "https://www.linkedin.com/company/hj-kalikow-&-co-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.hjkalikow.com/about/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 4,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

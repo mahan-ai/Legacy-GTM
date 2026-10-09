@@ -1,0 +1,453 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-karyamanagement-com",
+ "label": "loop-oct09-b17-find-karyamanagement-com",
+ "started": "2026-10-09T16:18:42Z",
+ "ended": "2026-10-09T16:19:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.791
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:karyamanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.526
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:karyamanagement.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 25.178
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 35,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:karyamanagement.com:ACwAABCg5DQBEZckruLeEEwBaLnZSIrvzjqPZr4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAAqK3VYBDvwDVO4Y3IQ19xmL24M_AUvJKLU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAEskW4UBcuBBo3m1QzJOQiF0gGnHMmGq9E8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACvmYeEBQpubCwHRuzT_obODcT9dDwZ3kl8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACrgDuMBt8DI4gtD4Upm8_iBZwwT242ii_s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAAgQ8aUB4gPuy4CPUZLgJSrQyShk7tXYOpo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAADUaVnkBI2oeH5pgEzdkCf-bvYSaxf_sU5I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAADVzRYEBUX4alx_OhIvKaXLK6cdsirDG4Tk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAGzi62gB88aatSqMPmaDzpSy0hIwisKMVZE",
+     "reason": "label:not_current",
+     "detail": "Retired"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACvFcMMBBnHXRavVewl-N5N8b9oiMr5t6Fg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACOZ8-oBfYpo_6bhviR2xVwgjSbSQ7oXlFg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAElZq_wBX-mbe2evBVCxzBZO-nbnBGi0F8w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAADghYbcBomEugKQWFBwDy8ejsbtxToxQ9RU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAAN-e7EB9CqKn9_pYyEaHyS4bgcQLf_05Ho",
+     "reason": "label:franchise_owner",
+     "detail": "Multi-Unit Franchise Owner"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAAKJ6AIBUQIiNWaYAZW4DYminSiiSh9brK0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAABpI9p8BMw_UnS-93dZdMiTHJW-54jZxRB4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAGSkzCUBIl9XgaXn6AuzgEXb71J26I5gIXs",
+     "reason": "label:not_target",
+     "detail": "Assistant General Property Manager"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAABs-VUABDWMG6FeZ53USF7jJBDv0PzzO4fo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAA8wja0BUh3eR4azs6oFy3X363LISSG3-dQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACgH8aMBsV2gwKjFT5ypPeWzDWJ8ri3pmCM",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:karyamanagement.com:ACwAABCg5DQBEZckruLeEEwBaLnZSIrvzjqPZr4",
+     "reason": "label:company_mismatch",
+     "detail": "ONENESS MANAGEMENT"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACDBJXkBw0LNmcQ3QU3kyIGmn6i0mhptI0M",
+     "reason": "label:company_mismatch",
+     "detail": "Karya Property Management"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACDBJXkBw0LNmcQ3QU3kyIGmn6i0mhptI0M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAABtBLv8BdkONjk7_CPdqoYt6Q__GQtu760Y",
+     "reason": "label:company_mismatch",
+     "detail": "Karya Property Management"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAABtBLv8BdkONjk7_CPdqoYt6Q__GQtu760Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACM7SscB8kAvOXr0A0zUSoohnoEWojji_xw",
+     "reason": "label:company_mismatch",
+     "detail": "Karya Property Management"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACM7SscB8kAvOXr0A0zUSoohnoEWojji_xw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACOuq6cB3nzdQ74CkMUgU7aFp-bK0vHC0T0",
+     "reason": "label:company_mismatch",
+     "detail": "Karya Property Management"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACOuq6cB3nzdQ74CkMUgU7aFp-bK0vHC0T0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAADG3tRQBsYxOqn6CBOsc89pfa16SihwB7DU",
+     "reason": "label:company_mismatch",
+     "detail": "Karya Property Management"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAADG3tRQBsYxOqn6CBOsc89pfa16SihwB7DU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACCscgUBtOkAnfPUkKFn064PoYXIvcISabw",
+     "reason": "label:company_mismatch",
+     "detail": "Karya Property Management"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACCscgUBtOkAnfPUkKFn064PoYXIvcISabw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAAKJ6AIBUQIiNWaYAZW4DYminSiiSh9brK0",
+     "reason": "label:company_mismatch",
+     "detail": "Kotarides Companies"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACCslmoB1ZFZV7wcztfHzbCwCLl1zMXrOIg",
+     "reason": "label:company_mismatch",
+     "detail": "Karya Property Management"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACCslmoB1ZFZV7wcztfHzbCwCLl1zMXrOIg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAAvwJaMBagI-Oxc0q-3l-yG6kv37LaMS5ZM",
+     "reason": "label:company_mismatch",
+     "detail": "Karya Property Management"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAAvwJaMBagI-Oxc0q-3l-yG6kv37LaMS5ZM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACGzVTUBBDU_PoCZYCPVHYQvCIFAOPqafhE",
+     "reason": "label:company_mismatch",
+     "detail": "Karya Property Management"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACGzVTUBBDU_PoCZYCPVHYQvCIFAOPqafhE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACCm_z8B8CbqMk7jaeQuYwg5O7pvz8oc5X0",
+     "reason": "label:company_mismatch",
+     "detail": "Karya Property Management"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACCm_z8B8CbqMk7jaeQuYwg5O7pvz8oc5X0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACIx_b8BnxkWnedPfmD19LdBCY0UezQVijo",
+     "reason": "label:company_mismatch",
+     "detail": "Karya Property Management"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAACIx_b8BnxkWnedPfmD19LdBCY0UezQVijo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAABs-VUABDWMG6FeZ53USF7jJBDv0PzzO4fo",
+     "reason": "label:company_mismatch",
+     "detail": "KPM Property Services"
+    },
+    {
+     "id": "li:karyamanagement.com:ACwAAA8wja0BUh3eR4azs6oFy3X363LISSG3-dQ",
+     "reason": "label:company_mismatch",
+     "detail": "The Fluxton Flower Co"
+    }
+   ],
+   "seconds": 33.22
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.192,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000708,
+  "total_usd": 0.1927,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.1927,
+  "usd_per_person": 0.0128
+ },
+ "timings": {
+  "total_seconds": 70.716,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.791,
+   "linkedin": 11.526,
+   "website": 25.178,
+   "extract": 0.0,
+   "label": 33.22,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-karyamanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-karyamanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1927,
+   "by_kind": {
+    "persona_profile": 0.192,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 20,
+    "distinct_rows": 20,
+    "batches": 1,
+    "answered": 20,
+    "retried": 0,
+    "usd": 0.000535,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "karyamanagement.com",
+    "record_id": "47496e76-ec40-466d-b736-9e4c2946d417",
+    "identity": {
+     "attio_name": "Kpm Property Management",
+     "site_name": "KPM Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/kpm-property-management",
+     "linkedin": "https://www.linkedin.com/company/kpm-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'karyamanagement'; the site's title carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 15
+     },
+     "L": {
+      "status": "passed",
+      "people": 15
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 11
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 11
+  },
+  "found_via_counts": {
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

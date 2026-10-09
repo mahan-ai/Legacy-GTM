@@ -1,0 +1,235 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-comsource-com",
+ "label": "loop-oct09-b13-find-comsource-com",
+ "started": "2026-10-09T12:02:39Z",
+ "ended": "2026-10-09T12:03:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.746
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:comsource.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.531
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.692
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:comsource.com:ACwAABTQlCoBYJQgRxJrJujTVEfJULtgUVF-wlQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:comsource.com:ACwAABOQ37QB_VikxMV0J6MPVz9ZUjTADYEtLKY",
+     "reason": "label:not_target",
+     "detail": "Vice President Finance"
+    },
+    {
+     "id": "web:comsource.com:dan-lowery",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:comsource.com:guihua-tian",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    }
+   ],
+   "flags": [],
+   "seconds": 26.475
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000716,
+  "total_usd": 0.0567,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0567,
+  "usd_per_person": 0.0142
+ },
+ "timings": {
+  "total_seconds": 72.449,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.746,
+   "linkedin": 11.531,
+   "website": 33.692,
+   "extract": 0.005,
+   "label": 26.475,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-comsource-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-comsource-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0567,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000284,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "comsource.com",
+    "record_id": "21de1795-5cd0-4d7c-bfa0-8f8582e3556a",
+    "identity": {
+     "attio_name": "Comsource Management",
+     "site_name": "Comsource Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/comsource-management",
+     "linkedin": "https://www.linkedin.com/company/comsource-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/10384926",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://comsource.com/team.html"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

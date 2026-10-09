@@ -1,0 +1,314 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-relisto-com",
+ "label": "loop-oct08-b11-find-relisto-com",
+ "started": "2026-10-08T21:44:09Z",
+ "ended": "2026-10-08T21:45:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.739
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:relisto.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:relisto.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:relisto.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 6.309
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 56.725
+  },
+  {
+   "name": "extract",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:relisto.com:ACwAADbdBP0BRlDt6u3HQ4l3YrGhTVpdkyaWeDE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:relisto.com:ACwAAA0EzrgBeRvkH6jFx5KEmLTuacJQ9F8RPlg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:relisto.com:virginia-imbrogiano",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:relisto.com:martha-dolese",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:relisto.com:danielle-parado",
+     "reason": "label:not_target",
+     "detail": "Head of Finance"
+    },
+    {
+     "id": "web:relisto.com:aliea-marrero",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:relisto.com:amy-terhar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:relisto.com:lizeth-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Transaction and Listing Coordinator"
+    },
+    {
+     "id": "web:relisto.com:fernanda-robles",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:relisto.com:aliyah-davis",
+     "reason": "label:not_target",
+     "detail": "Real Estate Assistant"
+    },
+    {
+     "id": "web:relisto.com:kylie-aring",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:relisto.com:melody-xicotencatl",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:relisto.com:deodato-bigay",
+     "reason": "label:not_target",
+     "detail": "Transaction Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:relisto.com:eric-baird",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.888
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:relisto.com:elizabeth-kim",
+     "reason": "merge:duplicate",
+     "detail": "li:relisto.com:ACwAAACjEf0BL22L0PNnzI4JFnOkANcUf2B3_ms"
+    },
+    {
+     "id": "web:relisto.com:joseph-johnston",
+     "reason": "merge:duplicate",
+     "detail": "li:relisto.com:ACwAABCzQQYB7QAAdNkGPA-LAdDwukbQU_dOzfw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:relisto.com:eric-baird",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/ebaird"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000934,
+  "total_usd": 0.0609,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0609,
+  "usd_per_person": 0.0076
+ },
+ "timings": {
+  "total_seconds": 78.683,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.739,
+   "linkedin": 6.309,
+   "website": 56.725,
+   "extract": 0.021,
+   "label": 13.888,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-relisto-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-relisto-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0609,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000276,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "relisto.com",
+    "record_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+    "identity": {
+     "attio_name": "ReLISTO",
+     "site_name": "ReLISTO",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/relisto",
+     "linkedin": "https://www.linkedin.com/company/relisto",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.relisto.com/about/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "website": 6,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

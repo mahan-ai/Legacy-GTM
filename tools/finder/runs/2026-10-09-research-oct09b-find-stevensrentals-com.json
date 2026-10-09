@@ -1,0 +1,422 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-stevensrentals-com",
+ "label": "research-oct09b-find-stevensrentals-com",
+ "started": "2026-10-09T13:37:59Z",
+ "ended": "2026-10-09T13:39:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.892
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:stevensrentals.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:stevensrentals.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.409
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:stevensrentals.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 75.145
+  },
+  {
+   "name": "extract",
+   "arrived": 36,
+   "passed": 36,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.251
+  },
+  {
+   "name": "label",
+   "arrived": 38,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:stevensrentals.com:ACwAABkF8dIBjYvFW1R8U0lPHmNt4KnQtI81Twc",
+     "reason": "label:title_noise",
+     "detail": "Property Management Sales & Owner Relations"
+    },
+    {
+     "id": "web:stevensrentals.com:jamie-stevens",
+     "reason": "label:not_target",
+     "detail": "Property Manager Chattanooga TN"
+    },
+    {
+     "id": "web:stevensrentals.com:scott-goodeon",
+     "reason": "label:not_target",
+     "detail": "Property Manager in Cookeville TN"
+    },
+    {
+     "id": "web:stevensrentals.com:paul-oakley",
+     "reason": "label:not_target",
+     "detail": "Property Manager in Nashville TN"
+    },
+    {
+     "id": "web:stevensrentals.com:michael-currey",
+     "reason": "label:not_target",
+     "detail": "Property Manager Lawton, Oklahoma"
+    },
+    {
+     "id": "web:stevensrentals.com:carolyn-halsey",
+     "reason": "label:not_target",
+     "detail": "Property Manager McMinnville, TN"
+    },
+    {
+     "id": "web:stevensrentals.com:courteney-king",
+     "reason": "label:not_target",
+     "detail": "Property Manager Knoxville, TN"
+    },
+    {
+     "id": "web:stevensrentals.com:jordan-reid",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:elliot-rodriquez",
+     "reason": "label:not_target",
+     "detail": "Senior Operations Manager"
+    },
+    {
+     "id": "web:stevensrentals.com:dawn-torilla",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:stevensrentals.com:glenn-nengasca",
+     "reason": "label:not_target",
+     "detail": "IT Operations Specialist"
+    },
+    {
+     "id": "web:stevensrentals.com:marc-stevencacho",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:chennie-celera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:aaron-daco",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:charm-lamigo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:jerome-celera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:maria-celera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:rodelyn-gracepepana",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:matt-contreras",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:bernd-renfertdinglasan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:jezrael-monreal",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:madelene-cerezo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:kristel-joycebajao",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:chrestian-costan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:diane-florida",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:david-mercado",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:vicky-senin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:gladys-tejada",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:ana-padre",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:kristine-urmeneta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:aldin-chris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:shiela-limatan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:angela-lagdaos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:jaezille-joycabigon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stevensrentals.com:emmylyn-tolintino",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:stevensrentals.com:jim-stevens",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:stevensrentals.com:mary-elizabethstevens",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.835
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:stevensrentals.com:jim-stevens",
+     "reason": "merge:duplicate",
+     "detail": "li:stevensrentals.com:ACwAAA5E8eUBoZndEb_Iq8xxlnYjkJvO6beIjFU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stevensrentals.com:ACwAAA5E8eUBoZndEb_Iq8xxlnYjkJvO6beIjFU",
+     "reason": "merge:name_variant",
+     "detail": "Jim Stevens (web:stevensrentals.com:jim-stevens)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.054,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001136,
+  "total_usd": 0.0551,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0551,
+  "usd_per_person": 0.0276
+ },
+ "timings": {
+  "total_seconds": 104.532,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.892,
+   "linkedin": 11.409,
+   "website": 75.145,
+   "extract": 0.251,
+   "label": 16.835,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-stevensrentals-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-stevensrentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0551,
+   "by_kind": {
+    "persona_profile": 0.054,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000217,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "stevensrentals.com",
+    "record_id": "76cd4a08-4162-4a7b-912e-e639e5efee41",
+    "identity": {
+     "attio_name": "Stevens Realty",
+     "site_name": "Stevens Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stevensrealty",
+     "linkedin": "https://www.linkedin.com/company/stevensrealty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://stevensrentals.com/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

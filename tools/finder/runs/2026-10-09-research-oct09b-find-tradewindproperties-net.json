@@ -1,0 +1,297 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-tradewindproperties-net",
+ "label": "research-oct09b-find-tradewindproperties-net",
+ "started": "2026-10-09T13:39:47Z",
+ "ended": "2026-10-09T13:42:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.819
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:tradewindproperties.net:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:tradewindproperties.net:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.642
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:tradewindproperties.net",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 121.577
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:tradewindproperties.net:2",
+     "reason": "extract:site_email",
+     "detail": "judy@tradewindproperties.net"
+    },
+    {
+     "id": "xr:tradewindproperties.net:3",
+     "reason": "extract:site_email",
+     "detail": "taylor@tradewindproperties.net"
+    }
+   ],
+   "seconds": 0.037
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:tradewindproperties.net:ACwAAAGAmMAB-zsjXLJhbl7c1LJNdIAQjmBr1cc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:tradewindproperties.net:ACwAAAiIXToBtORiBV5hLz0hSsKFWbM2fsIAKcg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:tradewindproperties.net:ACwAAAtTHc4BSQKYPfoKaEYg_9xMJryNqRrccHQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tradewindproperties.net:dachari-pittman",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "web:tradewindproperties.net:judy-composto",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tradewindproperties.net:taylor-bartsch",
+     "reason": "label:title_noise",
+     "detail": "Leasing and Administrative Assistant"
+    },
+    {
+     "id": "web:tradewindproperties.net:nesha-johnson",
+     "reason": "label:title_noise",
+     "detail": "Leasing and Administrative Assistant"
+    },
+    {
+     "id": "web:tradewindproperties.net:twana-chrisp",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent/Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tradewindproperties.net:ACwAAAGAmMAB-zsjXLJhbl7c1LJNdIAQjmBr1cc",
+     "reason": "label:company_mismatch",
+     "detail": "Agility Property Solutions"
+    },
+    {
+     "id": "li:tradewindproperties.net:ACwAAAYt2YYBHke1RsnS5ijzmGaO95zMhykzPyQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tradewindproperties.net:ACwAAAiIXToBtORiBV5hLz0hSsKFWbM2fsIAKcg",
+     "reason": "label:company_mismatch",
+     "detail": "Zee Medical"
+    },
+    {
+     "id": "web:tradewindproperties.net:jessica-composto",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.785
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000923,
+  "total_usd": 0.0689,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0689,
+  "usd_per_person": 0.023
+ },
+ "timings": {
+  "total_seconds": 159.861,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 7.819,
+   "linkedin": 11.642,
+   "website": 121.577,
+   "extract": 0.037,
+   "label": 18.785,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-tradewindproperties-net-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-tradewindproperties-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0689,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000275,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tradewindproperties.net",
+    "record_id": "ea84896a-414b-4b41-98aa-04d4fb78460a",
+    "identity": {
+     "attio_name": "Tradewind Properties",
+     "site_name": "Tradewind Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/tradewind-properties-llc",
+     "linkedin": "https://www.linkedin.com/company/tradewind-properties-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.tradewindproperties.net/about-us/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

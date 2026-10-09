@@ -1,0 +1,273 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-kotarides-com",
+ "label": "loop-oct09-b20-find-kotarides-com",
+ "started": "2026-10-09T16:28:31Z",
+ "ended": "2026-10-09T16:29:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.21
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:kotarides.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.615
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:kotarides.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 27.885
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:kotarides.com:ACwAAARZAtwBvI_14H1sErMOhf3-zXjgHtKikiY",
+     "reason": "label:not_target",
+     "detail": "Leasing/Sales"
+    },
+    {
+     "id": "li:kotarides.com:ACwAAAE0kAcBGr77noedUEt9Brb69EfU8LHTqqE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:kotarides.com:ACwAABGHQkABapUutRvI1KY-W_tXhyQfHp0n394",
+     "reason": "label:not_target",
+     "detail": "Construction Project Manager Assistant / AP Specialist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kotarides.com:ACwAAAf5kCIBZzA7elHw0pyn8plrC_K-1g8XK2U",
+     "reason": "label:company_mismatch",
+     "detail": "Kotarides Enterprises"
+    },
+    {
+     "id": "li:kotarides.com:ACwAAAf5kCIBZzA7elHw0pyn8plrC_K-1g8XK2U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:kotarides.com:ACwAAAkA9XoBMHGbNdYYrNJewdVJ7woxyyAm4JU",
+     "reason": "label:company_mismatch",
+     "detail": "Kotarides"
+    },
+    {
+     "id": "li:kotarides.com:ACwAAAkA9XoBMHGbNdYYrNJewdVJ7woxyyAm4JU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.903
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:kotarides.com:ACwAAAKJ6AIBUQIiNWaYAZW4DYminSiiSh9brK0",
+     "reason": "merge:duplicate",
+     "detail": "li:kotarides.com:ACwAAFxMbqsBWWFRfN1EDZ6Wlf49wrC4H5IBkkw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kotarides.com:ACwAAAKJ6AIBUQIiNWaYAZW4DYminSiiSh9brK0",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:kotarides.com:ACwAAFxMbqsBWWFRfN1EDZ6Wlf49wrC4H5IBkkw"
+    },
+    {
+     "id": "li:kotarides.com:ACwAAFBdyYIBcalcuBVm9CVuV8gXdTiBX70oe_E",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAFBdyYIBcalcuBVm9CVuV8gXdTiBX70oe_E -> https://www.linkedin.com/in/nicolette-moore-ba7b5996"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000414,
+  "total_usd": 0.1044,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1044,
+  "usd_per_person": 0.0087
+ },
+ "timings": {
+  "total_seconds": 54.613,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.21,
+   "linkedin": 11.615,
+   "website": 27.885,
+   "extract": 0.0,
+   "label": 13.903,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-kotarides-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-kotarides-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1044,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000198,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "kotarides.com",
+    "record_id": "62bb2c92-fb96-4015-ac32-6a78825a8759",
+    "identity": {
+     "attio_name": "Kotarides Companies",
+     "site_name": "Kotarides",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/kotarides-companies",
+     "linkedin": "https://www.linkedin.com/company/kotarides-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 13
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 12,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 10
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 10
+  },
+  "found_via_counts": {
+   "linkedin": 12
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

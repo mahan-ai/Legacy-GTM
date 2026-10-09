@@ -1,0 +1,101 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "3d95559d-d444-400b-a859-6082965b9397",
+      "domain": "pelicanmgt.com",
+      "name": "Pelican Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://pelicanmgt.com/rental-properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "pelicanmgt.com (HQ 'The Nest', 410 area code, founded 2014 by Jordan A. Levine and Joseph C. Rector) is primarily an HOA/condo/commercial manager. Its own /rental-properties/ page returned no listing content when fetched (appears to be a JS-rendered widget with no static HTML listings). No AppFolio/Buildium/Rentvine/ShowMojo feed was found under this domain.",
+      "unknowns": "Could not render the JS-based rental-properties widget to see if it currently holds any live units; several same-named but unrelated 'Pelican Property Management/Pelican Property Mgmt Inc' firms exist in Port Charlotte FL, Sarasota FL, and Klamath Falls OR — these were excluded as name collisions (different domain, different area code/region)."
+    },
+    {
+      "account_id": "c1ea8321-a184-413d-87a5-ca58990942b0",
+      "domain": "chamberstheory.com",
+      "name": "Chambers Theory",
+      "listing_model": "per-address",
+      "live_listings": 25,
+      "feed_url": "https://chamberstheory.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "900 3rd St SE",
+        "address_full": "900 3rd St SE, Washington, DC 20003",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://chamberstheory.appfolio.com/listings/listings",
+        "still_live_on_feed": true,
+        "attribution": "The listing description itself states 'This home is professionally managed by Chambers Theory Property Management,' and it appears on Chambers Theory's own AppFolio listings feed."
+      },
+      "evidence": "Chambers Theory's AppFolio feed (chamberstheory.appfolio.com/listings/listings) shows ~25 current single-family/townhome/condo listings across Northern VA, DC and MD. 900 3rd St SE shows 'Available 9/10/26' (about 4 weeks before the listing was checked), the oldest available-date among listings with explicit dates, but Zillow returned only a for-sale value page (no active rental listing) for this address, so no sourced days-on-market figure could be confirmed.",
+      "unknowns": "Could not confirm a days-on-market figure from Zillow/MLS/Zumper/HotPads for this address (Zillow resolved to a for-sale value estimate, not a rental listing); two other candidate addresses checked on Zillow (530 N Nelson St Arlington, 13612 Red Squirrel Way Herndon, 1851 Stratford Park Pl Reston) likewise resolved to for-sale/estimate pages with no rental price history; one candidate (4241 Columbia Pike Apt 101, Arlington) WAS confirmed via Zillow at 91 days since last 'Listed for rent' (7/9/2026) and was excluded for being 70+ days."
+    },
+    {
+      "account_id": "078f273f-9aee-405e-9dd1-dff7b5af2b8b",
+      "domain": "mcneeley.com",
+      "name": "Jim McNeeley Real Estate and Property Management, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 15,
+      "feed_url": "https://showmojo.com/a820a30035/l",
+      "category": "no_days",
+      "listing": {
+        "name": "1033 SW Gibbs Street #303",
+        "address_full": "1033 SW Gibbs Street #303, Portland, OR 97239",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://showmojo.com/l/f2aae2003e/1033-sw-gibbs-street-303-portland-or-97239",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on McNeeley's own ShowMojo feed, with the listing's showing/application system branded 'Jim McNeeley Real Estate & Property Management, Inc.' and application links posted at mcneeley.com."
+      },
+      "evidence": "McNeeley's ShowMojo feed (showmojo.com/a820a30035/l) lists ~15-18 current Portland-area rental homes/condos. 1033 SW Gibbs Street #303 shows 'OPEN APPLICATION PERIOD begins on 8/11/26' and 'Available now' — a date 58 days before today, but this is an application-period date, not one of the sanctioned Zillow/MLS/Zumper/HotPads days signals, so it is not used as a with_days figure.",
+      "unknowns": "No Zillow/MLS/Zumper/HotPads rental page was located for this condo (Marquam Commons) within the call budget; the Open Application Period date suggests the unit may have been vacant for some time but this is not a confirmed days-on-market source per the method; did not exhaustively check all other McNeeley listings for an older, independently-dated one."
+    },
+    {
+      "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+      "domain": "thornhillproperties.com",
+      "name": "Thornhill Properties",
+      "listing_model": "mixed",
+      "live_listings": 20,
+      "feed_url": "https://thornhill.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "a 1-bed at St. James Place Apartments",
+        "address_full": "301 W Franklin Street, Baltimore, MD 21201",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://thornhill.appfolio.com/listings",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Thornhill Properties' own AppFolio feed (thornhill.appfolio.com/listings), which is linked from thornhillproperties.com's 'Multifamily Leasing' section."
+      },
+      "evidence": "Thornhill Properties (Baltimore, est. 1986) manages a mix of named apartment communities (St. James Place at 301/319 W Franklin St, Whitelock Apartments, 1817 Maryland Ave) and scattered townhomes/offices, all on one AppFolio feed with ~20 current listings. Unit #311 at 301 W Franklin St shows 'Available 9/1/26', one of the oldest available-dates on the feed, but Zillow's page for this unit showed no rent price history/listing data to confirm a days-on-market figure.",
+      "unknowns": "Zillow checks for 301 W Franklin St #311 (no rental price history shown) and 1821 Guilford Ave (resolved to an unrelated Manassas, VA search page) did not yield a usable days-on-market figure; did not check MLS/Zumper/HotPads fallbacks within the call budget. Unrelated same-named entities exist (Thornhill Apartments, Raleigh NC; Thornhill neighborhood, Markham/Toronto) and were excluded as name collisions."
+    },
+    {
+      "account_id": "023e3ea3-38df-4e2b-97a7-6fe544f9b92b",
+      "domain": "keenermanagement.com",
+      "name": "Keener Management",
+      "listing_model": "apartment-community",
+      "live_listings": 58,
+      "feed_url": "https://keenermanagement.com/availability/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Asher #203",
+        "address_full": "2110 19th Street NW #203, Washington, DC 20009",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://keenermanagement.com/availability/listing/a1470989-c631-4897-b88c-a252f1f0e68c/",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Keener Management's own availability page (keenermanagement.com/availability/), and the unit's own page states 'Professionally managed by Keener Management.'"
+      },
+      "evidence": "Keener Management's own site lists 58 currently available residences across its 17 historic Washington DC buildings. The Asher #203 (2BD/2BA, 850 sq ft, Dupont Circle) is marked 'Available Now' on Keener's own availability page and has a dedicated unit page confirming the firm's management.",
+      "unknowns": "Keener's availability page shows only move-in-ready dates ('AVAIL NOW', 'AVAIL 15 OCT', etc.), not a sourced days-on-market figure; no Zillow/MLS/Zumper/HotPads page was checked for this specific unit within the call budget, so no with_days figure could be confirmed."
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-wgapts-com",
+ "label": "loop-oct09-b16-find-wgapts-com",
+ "started": "2026-10-09T12:05:39Z",
+ "ended": "2026-10-09T12:07:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.287
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:wgapts.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wgapts.com:E:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wgapts.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wgapts.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:wgapts.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:wgapts.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/walters-group -> https://www.linkedin.com/company/waltersapartments"
+    }
+   ],
+   "seconds": 18.004
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:wgapts.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:wgapts.com",
+     "reason": "website:redirected",
+     "detail": "waltersgroupapartments.com"
+    }
+   ],
+   "seconds": 29.211
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:wgapts.com:ACwAAAVNpLMBJxMSWvBXA4kgddTGj4eZ1ww7hSA",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAjemQgBCxW8fZmZV04J6_gMJuuWefxRn7M",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAA1me18BsIDURsDL8X5PuYdHgbeLpwpb1L8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAByWUJ4BtAu7B7uswh_jdo_7dAaHRpcl6oM",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAHY9KYBKjHUjIieqnC6i6iDjiJCJtlN8l4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:wgapts.com:ACwAABT7dZQBMrJKEaiNEWWtN59lOxjFRPkV73w",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:wgapts.com:ACwAADpOtMMBPBrpOe4TQNWuXTBrHcRvw9e6c30",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAD1Eb0BQ9vcshUQytyIP07v8ja_1PoTctI",
+     "reason": "label:franchise_owner",
+     "detail": "President and Franchise Partner"
+    },
+    {
+     "id": "li:wgapts.com:ACwAABs-T2EB5Fn3g-dew90lRLPri7VdbVs25xo",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAE_9tlABGQGkXXCZRNyKR83Z1P_gJOxZn2U",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAP7iM8BKlazdG8Nh6sslDKKkNwgKP8BzOI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:wgapts.com:ACwAADaXJxUBkjpeSTz6xjkZxDUKMmlsQSZr0xM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAB0y9N4BeSH8FRsxdlM9dmb7b_BRlsI7ANs",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wgapts.com:ACwAAAFhrWgBt--gIqFUbzbUbzYC-itwBs7neL8",
+     "reason": "label:company_mismatch",
+     "detail": "The Walters Group"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAFhrWgBt--gIqFUbzbUbzYC-itwBs7neL8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAcuLF8BtBfyfo2LJ-QzHCF4wxMvYJGQR1Q",
+     "reason": "label:company_mismatch",
+     "detail": "Walters Group Ltd"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAcuLF8BtBfyfo2LJ-QzHCF4wxMvYJGQR1Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAACONV0BHXCxyp0KdncFCJK8fvJlhGBaXjw",
+     "reason": "label:company_mismatch",
+     "detail": "Walters Group"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAACONV0BHXCxyp0KdncFCJK8fvJlhGBaXjw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAC6GjgEBX2Ldg8LAn0rbVLpYSPk4-GFQYys",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:wgapts.com:ACwAACOzsRUBxFr0acW2FcjTCpqkt-5_SmlVSlo",
+     "reason": "label:company_mismatch",
+     "detail": "Walters Group"
+    },
+    {
+     "id": "li:wgapts.com:ACwAACOzsRUBxFr0acW2FcjTCpqkt-5_SmlVSlo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAVNpLMBJxMSWvBXA4kgddTGj4eZ1ww7hSA",
+     "reason": "label:company_mismatch",
+     "detail": "The Walters Financial Group"
+    },
+    {
+     "id": "li:wgapts.com:ACwAADrhja4B0fk-H48PWYuhg6SvxbAe5KuPSQw",
+     "reason": "label:company_mismatch",
+     "detail": "The Walters"
+    },
+    {
+     "id": "li:wgapts.com:ACwAADrhja4B0fk-H48PWYuhg6SvxbAe5KuPSQw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAjemQgBCxW8fZmZV04J6_gMJuuWefxRn7M",
+     "reason": "label:company_mismatch",
+     "detail": "Element Fleet Management"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAByWUJ4BtAu7B7uswh_jdo_7dAaHRpcl6oM",
+     "reason": "label:company_mismatch",
+     "detail": "The Walters Group and BW Auto Ventures"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAHY9KYBKjHUjIieqnC6i6iDjiJCJtlN8l4",
+     "reason": "label:company_mismatch",
+     "detail": "The Walters Firm, PLLC"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAlZ6N4Beq1DDsYlS6_XPzLumvJncYx2Dvo",
+     "reason": "label:company_mismatch",
+     "detail": "The Walters Group"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAlZ6N4Beq1DDsYlS6_XPzLumvJncYx2Dvo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAALtPgABW0k3GAuPEaJQWkqetwYh3rvThVQ",
+     "reason": "label:company_mismatch",
+     "detail": "The Walters Group"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAALtPgABW0k3GAuPEaJQWkqetwYh3rvThVQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAMKtfEBCbkdsvdRwWRozsgearr3fw2h8gw",
+     "reason": "label:company_mismatch",
+     "detail": "The Walters Group LLC"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAMKtfEBCbkdsvdRwWRozsgearr3fw2h8gw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wgapts.com:ACwAACA1t-UBVE-Cp_RZRLYEDc9-DbHjoA2K0lM",
+     "reason": "label:company_mismatch",
+     "detail": "Walters Group Inc"
+    },
+    {
+     "id": "li:wgapts.com:ACwAACA1t-UBVE-Cp_RZRLYEDc9-DbHjoA2K0lM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAANfOCkBGA55N5nWQHRdN4fxA2mwfNt9hX8",
+     "reason": "label:company_mismatch",
+     "detail": "Walters Group"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAANfOCkBGA55N5nWQHRdN4fxA2mwfNt9hX8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAHCK6ABZ5c1jnmPelyCTrupwGHiIliaEAM",
+     "reason": "label:company_mismatch",
+     "detail": "The Walters Group"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAHCK6ABZ5c1jnmPelyCTrupwGHiIliaEAM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wgapts.com:ACwAADpOtMMBPBrpOe4TQNWuXTBrHcRvw9e6c30",
+     "reason": "label:company_mismatch",
+     "detail": "Walters Group Ohio"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAJmi10By933hmLmB4P0ou0MmKauPDisih8",
+     "reason": "label:company_mismatch",
+     "detail": "The Walters Group, LLC"
+    },
+    {
+     "id": "li:wgapts.com:ACwAAAJmi10By933hmLmB4P0ou0MmKauPDisih8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 51.884
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:wgapts.com:ACwAAANfOCkBGA55N5nWQHRdN4fxA2mwfNt9hX8",
+     "reason": "merge:duplicate",
+     "detail": "li:wgapts.com:ACwAAAFhrWgBt--gIqFUbzbUbzYC-itwBs7neL8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wgapts.com:ACwAAANfOCkBGA55N5nWQHRdN4fxA2mwfNt9hX8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:wgapts.com:ACwAAAFhrWgBt--gIqFUbzbUbzYC-itwBs7neL8"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.204,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000852,
+  "total_usd": 0.2049,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.2049,
+  "usd_per_person": 0.0137
+ },
+ "timings": {
+  "total_seconds": 100.387,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.287,
+   "linkedin": 18.004,
+   "website": 29.211,
+   "extract": 0.0,
+   "label": 51.884,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-wgapts-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-wgapts-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2049,
+   "by_kind": {
+    "persona_profile": 0.204,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 20,
+    "distinct_rows": 20,
+    "batches": 1,
+    "answered": 20,
+    "retried": 0,
+    "usd": 0.0007,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wgapts.com",
+    "record_id": "2c92ed35-d1c1-429d-a732-188b44982baf",
+    "identity": {
+     "attio_name": "Walters Apartments",
+     "site_name": "Walters Apartments",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/walters-group",
+     "linkedin": "https://www.linkedin.com/company/waltersapartments",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'wgapts'; the site's og_site_name carries it; homepage links https://www.linkedin.com/company/waltersapartments; repair: homepage https://www.linkedin.com/company/walters-group -> https://www.linkedin.com/company/waltersapartments",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 20
+     },
+     "L": {
+      "status": "passed",
+      "people": 7
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 4
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 12,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "wgapts.com",
+     "old": "https://www.linkedin.com/company/walters-group",
+     "new": "https://www.linkedin.com/company/waltersapartments",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 12,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

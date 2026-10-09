@@ -1,0 +1,395 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-msc-rents-com",
+ "label": "loop-oct09-b16-find-msc-rents-com",
+ "started": "2026-10-09T12:04:45Z",
+ "ended": "2026-10-09T12:06:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.438
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:msc-rents.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:msc-rents.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/management-services-corporation)"
+    }
+   ],
+   "seconds": 12.917
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.808
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "xr:msc-rents.com:1",
+     "reason": "extract:duplicate",
+     "detail": "DOUG CATON / CHAIRMAN OF THE BOARD"
+    },
+    {
+     "id": "xr:msc-rents.com:11",
+     "reason": "extract:duplicate",
+     "detail": "Doug Caton / founder and chairman"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 26,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:msc-rents.com:ACwAAATnleoBUhAs3CLDCzJ0ihYaiYRl-HktwmI",
+     "reason": "label:board_or_advisor",
+     "detail": "Board of Directors"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAAWaUcIBWyKzFySiLf0e9ts8mbLy6vV28UU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:msc-rents.com:rick-jones",
+     "reason": "label:board_or_advisor",
+     "detail": "VICE CHAIRMAN"
+    },
+    {
+     "id": "web:msc-rents.com:brian-roy",
+     "reason": "label:not_target",
+     "detail": "VP FINANCE"
+    },
+    {
+     "id": "web:msc-rents.com:rob-neil",
+     "reason": "label:not_target",
+     "detail": "VP ACCOUNTING"
+    },
+    {
+     "id": "web:msc-rents.com:steve-houchens",
+     "reason": "label:not_target",
+     "detail": "VP ACQUISITIONS"
+    },
+    {
+     "id": "web:msc-rents.com:trey-steigman",
+     "reason": "label:not_target",
+     "detail": "VP DEVELOPMENT"
+    },
+    {
+     "id": "web:msc-rents.com:wendy-austin",
+     "reason": "label:not_target",
+     "detail": "VP PROPERTY MANAGEMENT"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:msc-rents.com:ACwAAGyBJDYBJAM0MZ4T2s9JhTbCeDsgdVzZWtY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEhXXg8Bb_Ja4gz005Q408LyubcqiC-Yq24",
+     "reason": "label:company_mismatch",
+     "detail": "Management Services Corporation"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEhXXg8Bb_Ja4gz005Q408LyubcqiC-Yq24",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAFfAaecBvNhYabol6e-_BUFgU59BL_XoVZI",
+     "reason": "label:company_mismatch",
+     "detail": "Management Services Corporation"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAFfAaecBvNhYabol6e-_BUFgU59BL_XoVZI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAFDo7CQBxSJ4d2E3EVbEx216NryZoiPp_U0",
+     "reason": "label:company_mismatch",
+     "detail": "Management Services Corporation"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAFDo7CQBxSJ4d2E3EVbEx216NryZoiPp_U0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEs_z7kBD38NUTWyfrvrnnDLMQGbKAXRlzA",
+     "reason": "label:company_mismatch",
+     "detail": "Management Services Corporation"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEs_z7kBD38NUTWyfrvrnnDLMQGbKAXRlzA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAAwGhDABWyJ_e0b_jOJM66mwW9ZNIz_EUEA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEuVNn4BLefsJegFLSf8ysl7vUNuiz3kA0o",
+     "reason": "label:company_mismatch",
+     "detail": "Management Services Corporation"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEuVNn4BLefsJegFLSf8ysl7vUNuiz3kA0o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEOjrO8BF3k7Yl7K_qkOgSBSfe0c-C8ZDdA",
+     "reason": "label:company_mismatch",
+     "detail": "Management Services Corporation"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEOjrO8BF3k7Yl7K_qkOgSBSfe0c-C8ZDdA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAB6Y3s0Bg1y3tAz6QBsozyLx_PDYIAoCoro",
+     "reason": "label:company_mismatch",
+     "detail": "Management Services Corporation"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAB6Y3s0Bg1y3tAz6QBsozyLx_PDYIAoCoro",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAD7hoigBfg9X3JwEKIrwHqhqgqdHGUBN82c",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAD5XxlABtFcoTBnBOW2MK4Su4QDndlmp-Fk",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEltd_gBaChPtLmkBD-iLCygi0jWe9EYmks",
+     "reason": "label:company_mismatch",
+     "detail": "Management Services Corporation"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEltd_gBaChPtLmkBD-iLCygi0jWe9EYmks",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAD816vYBgjSbIkdppielIYYEUNvalobL1ms",
+     "reason": "label:company_mismatch",
+     "detail": "Management Services Corporation"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAD816vYBgjSbIkdppielIYYEUNvalobL1ms",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEYbH6UB2yq03qkEO-LXLlf8b6T0RZjf26I",
+     "reason": "label:company_mismatch",
+     "detail": "Management Services Corporation"
+    },
+    {
+     "id": "li:msc-rents.com:ACwAAEYbH6UB2yq03qkEO-LXLlf8b6T0RZjf26I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.1
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000842,
+  "total_usd": 0.1118,
+  "accounts_searched": 1,
+  "people": 18,
+  "usd_per_account": 0.1118,
+  "usd_per_person": 0.0062
+ },
+ "timings": {
+  "total_seconds": 75.271,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.438,
+   "linkedin": 12.917,
+   "website": 37.808,
+   "extract": 0.007,
+   "label": 24.1,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-msc-rents-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-msc-rents-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1118,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000329,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "msc-rents.com",
+    "record_id": "3f5f0db4-59b3-4417-8141-f84179e1fd31",
+    "identity": {
+     "attio_name": "MSC",
+     "site_name": "MSC",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/management-services-corporation",
+     "linkedin": "https://www.linkedin.com/company/management-services-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/management-services-corporation)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 13
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.msc-rents.com/",
+     "https://www.msc-rents.com/our-team"
+    ],
+    "people_found": 18,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 13
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 13
+  },
+  "found_via_counts": {
+   "website": 4,
+   "linkedin": 14
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

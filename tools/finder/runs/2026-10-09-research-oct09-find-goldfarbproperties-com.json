@@ -1,0 +1,285 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-goldfarbproperties-com",
+ "label": "research-oct09-find-goldfarbproperties-com",
+ "started": "2026-10-09T12:27:56Z",
+ "ended": "2026-10-09T12:28:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.976
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:goldfarbproperties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.345
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:goldfarbproperties.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 24.243
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:goldfarbproperties.com:ACwAAAJCO-8BV_jG79FyqR2IN0t951Gciss158w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:goldfarbproperties.com:ACwAAAULlAUBypnTofizZslOXtS82zYdGciKyrI",
+     "reason": "label:not_target",
+     "detail": "Director Security Technology & Telecom Infrastructure"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:goldfarbproperties.com:ACwAACuhaUsBiPVcK7DP6EzWgwezdt981F4J87Q",
+     "reason": "label:company_mismatch",
+     "detail": "Goldfarb"
+    },
+    {
+     "id": "li:goldfarbproperties.com:ACwAACuhaUsBiPVcK7DP6EzWgwezdt981F4J87Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldfarbproperties.com:ACwAAB6L6JYBFcawlxkJ0DzN8l-PgWr1tGyzQio",
+     "reason": "label:company_mismatch",
+     "detail": "Goldfarb"
+    },
+    {
+     "id": "li:goldfarbproperties.com:ACwAAB6L6JYBFcawlxkJ0DzN8l-PgWr1tGyzQio",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldfarbproperties.com:ACwAADebdpMBtkaQDLIUogT0i-z0BANuWKdnMrU",
+     "reason": "label:company_mismatch",
+     "detail": "Goldfarb"
+    },
+    {
+     "id": "li:goldfarbproperties.com:ACwAADebdpMBtkaQDLIUogT0i-z0BANuWKdnMrU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldfarbproperties.com:ACwAAAdIgfsBqshD6847TqqyhRji_7yb0EMw_zU",
+     "reason": "label:company_mismatch",
+     "detail": "Goldfarb"
+    },
+    {
+     "id": "li:goldfarbproperties.com:ACwAAAdIgfsBqshD6847TqqyhRji_7yb0EMw_zU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldfarbproperties.com:ACwAAByWJ4wBMos_Kdt-KM00I0cSSY8qitwy86I",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:goldfarbproperties.com:ACwAAAnFifIB-YdMbmgoVeZ4zKGLVeVMuvuFmPo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.514
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.108,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000602,
+  "total_usd": 0.1086,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.1086,
+  "usd_per_person": 0.0078
+ },
+ "timings": {
+  "total_seconds": 59.078,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.976,
+   "linkedin": 11.345,
+   "website": 24.243,
+   "extract": 0.0,
+   "label": 22.514,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-goldfarbproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-goldfarbproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1086,
+   "by_kind": {
+    "persona_profile": 0.108,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000293,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "goldfarbproperties.com",
+    "record_id": "a09afd18-4f68-44d3-9a02-70422031d18d",
+    "identity": {
+     "attio_name": "Goldfarb Properties",
+     "site_name": "Goldfarb Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/goldfarb-properties",
+     "linkedin": "https://www.linkedin.com/company/goldfarb-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 8
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 14,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Head of operations": 3,
+     "Leasing manager": 4,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Head of operations": 3,
+   "Leasing manager": 4,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 14
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

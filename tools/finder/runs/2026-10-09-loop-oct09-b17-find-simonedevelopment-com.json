@@ -1,0 +1,438 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-simonedevelopment-com",
+ "label": "loop-oct09-b17-find-simonedevelopment-com",
+ "started": "2026-10-09T16:19:00Z",
+ "ended": "2026-10-09T16:20:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.258
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:simonedevelopment.com:L",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:simonedevelopment.com:O",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:simonedevelopment.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "6 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.574
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 45.89
+  },
+  {
+   "name": "extract",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.032
+  },
+  {
+   "name": "label",
+   "arrived": 49,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "li:simonedevelopment.com:ACwAAAd3hlQBAUSy2WQKJwCJ48qKkG6g5Af8Svw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAAWs2JEB_MRy1mNZ7ZbiaS5aqxe-3gh2yPY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAAwrmWEB5KE50TELQv2xYxgNxFu9FFOSOj4",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAASdKKUB1CoE_BbmhFTqHf9dyTZMTE-E0Bc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAAPGsR4BZAPgSUQdtKDVhucaF-he9-0fqgc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAAAUvfcBqDM7Em52thJzYQ1-RWxuMi-YrK4",
+     "reason": "label:not_target",
+     "detail": "Vice President Development"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAAV_tUcB5Be22yj1N0GPaKzKj9HQSM1Nm0I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAAByZPIBcAWW76uQ-wfPmRs2o5J33b7RVCI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAAVzvy4ByMb2YL6jtLX8lLR4uwdS1z5z7lc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAAPjDdUBI9HME3R6QZJx7Rue3yesOt7AfyI",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Property Management"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAASBK9YBOv-wK2oY3IyjAcwCHy47IacKW9Q",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAABZtqEsBjFy7SZi-wvRM9tdf-uDLbkoQb1s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:michael-colarossi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:josh-gopan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:megan-guy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:sean-heneghan",
+     "reason": "label:not_target",
+     "detail": "Assistant General Counsel"
+    },
+    {
+     "id": "web:simonedevelopment.com:cristina-johns",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:michelle-luciano",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:marianne-marrone",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:kevin-murphy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:kevin-plunkett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:olivia-feldmanprikazsky",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:brian-reardon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:luis-rios",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:paul-thomas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simonedevelopment.com:karen-traversa",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:simonedevelopment.com:ACwAAAd3hlQBAUSy2WQKJwCJ48qKkG6g5Af8Svw",
+     "reason": "label:company_mismatch",
+     "detail": "Simone Metro Properties"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAAKS87EByyF59q60MtKA7YUNWt6nWHFjz7w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAARowdgBh0CNjEV5E6mny2p7f-QdqxvmexM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAAHSqDsBQ9zGnpGDZIjWiCedOrTnuFYiJVA",
+     "reason": "label:company_mismatch",
+     "detail": "Simone Development Company"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAAAHSqDsBQ9zGnpGDZIjWiCedOrTnuFYiJVA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:simonedevelopment.com:ACwAABhlC5QBSIupGeWeOQZlhP2VGjtLg1Pgd-4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:simonedevelopment.com:mark-rubin",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.554
+  },
+  {
+   "name": "merge",
+   "arrived": 23,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:simonedevelopment.com:ACwAAAK8PPkBZ6VaT0XGxpYCn2bM66_SYtDpW_k",
+     "reason": "merge:duplicate",
+     "detail": "li:simonedevelopment.com:ACwAAE9AthYBAGD27wZShG3GrdCbgn3sOqPjSsk"
+    },
+    {
+     "id": "web:simonedevelopment.com:joe-simone",
+     "reason": "merge:duplicate",
+     "detail": "li:simonedevelopment.com:ACwAAE9AthYBAGD27wZShG3GrdCbgn3sOqPjSsk"
+    },
+    {
+     "id": "web:simonedevelopment.com:matthew-holst",
+     "reason": "merge:duplicate",
+     "detail": "li:simonedevelopment.com:ACwAADH6108B2aKsRzKwGZgpc2N-TlhEDprY1kY"
+    },
+    {
+     "id": "web:simonedevelopment.com:lee-tu",
+     "reason": "merge:duplicate",
+     "detail": "li:simonedevelopment.com:ACwAAAEWuakBM_kQCg9GMGf8mqkfZF1yufLK-ys"
+    },
+    {
+     "id": "web:simonedevelopment.com:mark-rubin",
+     "reason": "merge:duplicate",
+     "detail": "li:simonedevelopment.com:ACwAAAKS87EByyF59q60MtKA7YUNWt6nWHFjz7w"
+    },
+    {
+     "id": "web:simonedevelopment.com:joanna-simone",
+     "reason": "merge:duplicate",
+     "detail": "li:simonedevelopment.com:ACwAAARowdgBh0CNjEV5E6mny2p7f-QdqxvmexM"
+    },
+    {
+     "id": "web:simonedevelopment.com:danielle-contillo",
+     "reason": "merge:duplicate",
+     "detail": "li:simonedevelopment.com:ACwAACDEW3QB1vXhyK1E_UkPAkov3uoJsJD5isI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:simonedevelopment.com:ACwAAAK8PPkBZ6VaT0XGxpYCn2bM66_SYtDpW_k",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:simonedevelopment.com:ACwAAE9AthYBAGD27wZShG3GrdCbgn3sOqPjSsk"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.182,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001024,
+  "total_usd": 0.183,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.183,
+  "usd_per_person": 0.0114
+ },
+ "timings": {
+  "total_seconds": 88.309,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.258,
+   "linkedin": 12.574,
+   "website": 45.89,
+   "extract": 0.032,
+   "label": 28.554,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-simonedevelopment-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-simonedevelopment-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.183,
+   "by_kind": {
+    "persona_profile": 0.182,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000464,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "simonedevelopment.com",
+    "record_id": "4897a017-0fe9-4e5b-b9e5-92f46036d9bf",
+    "identity": {
+     "attio_name": "Simone Development Companies",
+     "site_name": "Simone Development Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/simone-development-companies",
+     "linkedin": "https://www.linkedin.com/company/simone-development-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 10
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://simonedevelopment.com/our-company/executive-team/"
+    ],
+    "people_found": 16,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of leasing": 5,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of leasing": 5,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 6,
+   "website": 2,
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

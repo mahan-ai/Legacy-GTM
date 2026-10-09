@@ -1,0 +1,278 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-rentcwp-com",
+ "label": "research-oct09b-find-rentcwp-com",
+ "started": "2026-10-09T13:29:49Z",
+ "ended": "2026-10-09T13:30:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.64
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:rentcwp.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.766
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.29
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "xr:rentcwp.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Miriam / Leasing Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:rentcwp.com:1",
+     "reason": "extract:site_email",
+     "detail": "paul.z@rentcwp.com"
+    },
+    {
+     "id": "xr:rentcwp.com:2",
+     "reason": "extract:site_email",
+     "detail": "betty.b@rentcwp.com"
+    },
+    {
+     "id": "xr:rentcwp.com:3",
+     "reason": "extract:site_email",
+     "detail": "rosalie.o@rentcwp.com"
+    },
+    {
+     "id": "xr:rentcwp.com:4",
+     "reason": "extract:site_email",
+     "detail": "mike.f@rentcwp.com"
+    }
+   ],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:rentcwp.com:ACwAADcX6X0BAY54EXaO_pzzGdPXFZ9008SJrTs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentcwp.com:ACwAAATPcNUBZRJY0FPf3F7DNb4v1Jr4s8VLHd8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentcwp.com:ACwAABHLBRgBMPq6BbZwhoD66W1zmJLyxo8j9zw",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Leasing Associate"
+    },
+    {
+     "id": "li:rentcwp.com:ACwAAEuUH6QBNKMoc3JEafmxo4yGXE4NsH3Oc-s",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Leasing Associate"
+    },
+    {
+     "id": "li:rentcwp.com:ACwAABrDVL0B4pn91sWqLCp6Fk2Qzg0OSYQCbPU",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rentcwp.com:paul-zakarian",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentcwp.com:betty-batochir",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentcwp.com:rosalie-ong",
+     "reason": "label:not_target",
+     "detail": "Corporate Accounts & Controller"
+    },
+    {
+     "id": "web:rentcwp.com:mike-fitz",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    }
+   ],
+   "flags": [],
+   "seconds": 13.383
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000527,
+  "total_usd": 0.0605,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0605,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 54.086,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.64,
+   "linkedin": 11.766,
+   "website": 28.29,
+   "extract": 0.007,
+   "label": 13.383,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rentcwp-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rentcwp-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0605,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000179,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentcwp.com",
+    "record_id": "5f7a2fd5-2874-4882-b749-6ef892123f15",
+    "identity": {
+     "attio_name": "Century West Properties",
+     "site_name": "Century West Properties Inc.",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/century-west-properties",
+     "linkedin": "https://www.linkedin.com/company/century-west-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rentcwp.com/contact-us"
+    ],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,245 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-townwestrealty-com",
+ "label": "loop-oct08-b12-find-townwestrealty-com",
+ "started": "2026-10-08T21:45:11Z",
+ "ended": "2026-10-08T21:46:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.512
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:townwestrealty.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 14.459
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.294
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:townwestrealty.com:ACwAAAMfyxEBPjBrpZCnmE2oHygUYmzMlhPT_mU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:townwestrealty.com:ACwAAABIJWUBrE5k_PSkYmXmWVEXVscPRGNThEY",
+     "reason": "label:not_target",
+     "detail": "Sales/Leasing Associate"
+    },
+    {
+     "id": "li:townwestrealty.com:ACwAACv9vXEB8Vp6BLx9WBWdA6J6fp3_WF9g2_w",
+     "reason": "label:not_target",
+     "detail": "Accountant/Project Manager"
+    },
+    {
+     "id": "li:townwestrealty.com:ACwAAAeGQFIB7L9PbbGOyt9-M920va5vgZYSBN8",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 9.376
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:townwestrealty.com:jim-horvath",
+     "reason": "merge:duplicate",
+     "detail": "li:townwestrealty.com:ACwAAA6cMKoBX5iS-TRJ7HWM5AclGaFwjtqdv2c"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:townwestrealty.com:ACwAAA6cMKoBX5iS-TRJ7HWM5AclGaFwjtqdv2c",
+     "reason": "merge:name_variant",
+     "detail": "Jim Horvath (web:townwestrealty.com:jim-horvath)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000376,
+  "total_usd": 0.0704,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0704,
+  "usd_per_person": 0.0352
+ },
+ "timings": {
+  "total_seconds": 58.645,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.512,
+   "linkedin": 14.459,
+   "website": 33.294,
+   "extract": 0.004,
+   "label": 9.376,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-townwestrealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-townwestrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0704,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000159,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "townwestrealty.com",
+    "record_id": "0a1b96b8-90db-435f-bf63-7ee2e3c58aec",
+    "identity": {
+     "attio_name": "Town West Realty",
+     "site_name": "Town West Realty Inc.",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/town-west-realty-inc-",
+     "linkedin": "https://www.linkedin.com/company/town-west-realty-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://townwestrealty.com/about/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

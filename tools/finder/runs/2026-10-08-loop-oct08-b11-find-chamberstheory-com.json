@@ -1,0 +1,360 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-chamberstheory-com",
+ "label": "loop-oct08-b11-find-chamberstheory-com",
+ "started": "2026-10-08T21:44:54Z",
+ "ended": "2026-10-08T21:46:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.717
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:chamberstheory.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 16.94
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:chamberstheory.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 48.994
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "xr:chamberstheory.com:1",
+     "reason": "extract:duplicate",
+     "detail": "Tommy Chambers / CEO"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.066
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:chamberstheory.com:ACwAABS6zGMBBe4WpabjcwwUNByN7p3HflcZSkY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAADklCwMBBdNp5lNfHYJlk1w3Z14VHD1_qp0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chamberstheory.com:carissa-wadding",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:chamberstheory.com:zack-brown",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:chamberstheory.com:alex-susi",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:chamberstheory.com:ACwAAAEAAgEB9Bk3LyoulpclBuQbJz44HxAVAoI",
+     "reason": "label:company_mismatch",
+     "detail": "Chambers Theory Property Management"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAAAEAAgEB9Bk3LyoulpclBuQbJz44HxAVAoI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAAADTYqYBoTA3Vj_xJQ-iD89nwPzS3JxW2LI",
+     "reason": "label:company_mismatch",
+     "detail": "Chambers Theory Property Management"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAAADTYqYBoTA3Vj_xJQ-iD89nwPzS3JxW2LI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAABmw53cBdVbJC0NXeZWJx3TkACXgYB5nI8I",
+     "reason": "label:company_mismatch",
+     "detail": "Chambers Theory Property Management"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAABmw53cBdVbJC0NXeZWJx3TkACXgYB5nI8I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAAC4VrCoBt9SrLj-OXQX_dNeHtoSYz79PKlI",
+     "reason": "label:company_mismatch",
+     "detail": "Chambers Theory Property Management"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAAC4VrCoBt9SrLj-OXQX_dNeHtoSYz79PKlI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAAA_NeA8BD6_YC7i_ZYV1p7JVA3XJHw6sv_M",
+     "reason": "label:company_mismatch",
+     "detail": "Chambers Theory Property Management"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAAA_NeA8BD6_YC7i_ZYV1p7JVA3XJHw6sv_M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAAASvXEABHdieY2cbIfHqdxoPH7P58cKq1CU",
+     "reason": "label:company_mismatch",
+     "detail": "Chambers Theory Property Management"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAAASvXEABHdieY2cbIfHqdxoPH7P58cKq1CU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:chamberstheory.com:jessica-stinnette",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:chamberstheory.com:lindsay-curtis",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.051
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:chamberstheory.com:tommy-chambers",
+     "reason": "merge:duplicate",
+     "detail": "li:chamberstheory.com:ACwAAAEAAgEB9Bk3LyoulpclBuQbJz44HxAVAoI"
+    },
+    {
+     "id": "web:chamberstheory.com:jessica-stinnette",
+     "reason": "merge:duplicate",
+     "detail": "li:chamberstheory.com:ACwAAADTYqYBoTA3Vj_xJQ-iD89nwPzS3JxW2LI"
+    },
+    {
+     "id": "web:chamberstheory.com:taylor-bittner",
+     "reason": "merge:duplicate",
+     "detail": "li:chamberstheory.com:ACwAAA_NeA8BD6_YC7i_ZYV1p7JVA3XJHw6sv_M"
+    },
+    {
+     "id": "web:chamberstheory.com:lindsay-curtis",
+     "reason": "merge:duplicate",
+     "detail": "li:chamberstheory.com:ACwAAASvXEABHdieY2cbIfHqdxoPH7P58cKq1CU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:chamberstheory.com:ACwAAAEAAgEB9Bk3LyoulpclBuQbJz44HxAVAoI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAEAAgEB9Bk3LyoulpclBuQbJz44HxAVAoI -> https://www.linkedin.com/in/chamberstheory"
+    },
+    {
+     "id": "li:chamberstheory.com:ACwAAA_NeA8BD6_YC7i_ZYV1p7JVA3XJHw6sv_M",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA_NeA8BD6_YC7i_ZYV1p7JVA3XJHw6sv_M -> https://www.linkedin.com/in/taylor-bittner-1a795874"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.083,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00107,
+  "total_usd": 0.0841,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0841,
+  "usd_per_person": 0.014
+ },
+ "timings": {
+  "total_seconds": 82.769,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.717,
+   "linkedin": 16.94,
+   "website": 48.994,
+   "extract": 0.066,
+   "label": 15.051,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-chamberstheory-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-chamberstheory-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0841,
+   "by_kind": {
+    "persona_profile": 0.083,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000312,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "chamberstheory.com",
+    "record_id": "c1ea8321-a184-413d-87a5-ca58990942b0",
+    "identity": {
+     "attio_name": "Chambers Theory",
+     "site_name": "Chambers Theory",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/chambers-theory-llc",
+     "linkedin": "https://www.linkedin.com/company/chambers-theory-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.chamberstheory.com/about",
+     "https://www.chamberstheory.com/our-team"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

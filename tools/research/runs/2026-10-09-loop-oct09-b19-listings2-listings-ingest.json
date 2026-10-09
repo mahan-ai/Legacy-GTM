@@ -1,0 +1,52 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-09-loop-oct09-b19-listings2-listings-ingest",
+ "label": "loop-oct09-b19-listings2-listings-ingest",
+ "started": "2026-10-09T17:46:43Z",
+ "ended": "2026-10-09T17:46:43Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-09-loop-oct09-b19-listings2",
+  "today": "2026-10-09",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-09-loop-oct09-b19-listings2-facts.json",
+  "facts_written": 2,
+  "by_category": {
+   "with_days": 0,
+   "no_days": 1,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "54f0bb88-eccf-45a5-8395-ec56b54b92f0",
+    "domain": "groma.com",
+    "name": "Groma",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-kdmdevelopment-com",
+ "label": "loop-oct09-b20-find-kdmdevelopment-com",
+ "started": "2026-10-09T16:30:46Z",
+ "ended": "2026-10-09T16:32:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.61
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:kdmdevelopment.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:kdmdevelopment.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 8.204
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 64.609
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.063
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:kdmdevelopment.com:ACwAABiPO7ABsFUm2N9bVw0n9qxnzMkiJzIP7aA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kdmdevelopment.com:peter-crossett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kdmdevelopment.com:shane-saucier",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kdmdevelopment.com:chris-martin",
+     "reason": "label:not_target",
+     "detail": "Senior Accounts Receivable Coordinator"
+    },
+    {
+     "id": "web:kdmdevelopment.com:diane-volkmar",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:kdmdevelopment.com:debra-demars",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kdmdevelopment.com:holly-vanapeldoorn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kdmdevelopment.com:miranda-hawley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kdmdevelopment.com:kristin-thornburg",
+     "reason": "label:not_target",
+     "detail": "Area Property Manager"
+    },
+    {
+     "id": "web:kdmdevelopment.com:kaydi-markham",
+     "reason": "label:not_target",
+     "detail": "Senior Accounting Specialist"
+    },
+    {
+     "id": "web:kdmdevelopment.com:cole-thompson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kdmdevelopment.com:laurel-carey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kdmdevelopment.com:jessi-topping",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:kdmdevelopment.com:charles-hassinger",
+     "reason": "label:not_target",
+     "detail": "Head of Construction"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kdmdevelopment.com:ACwAAAHWqK0BGzWQKbUqjw7cduhUy8Q_Zxflg9w",
+     "reason": "label:company_mismatch",
+     "detail": "Various Real Estate projects"
+    },
+    {
+     "id": "li:kdmdevelopment.com:ACwAAAHWqK0BGzWQKbUqjw7cduhUy8Q_Zxflg9w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:kdmdevelopment.com:ACwAAA5j8iYB8q8-sUN3uIhTDi8lno_GLD5z1G8",
+     "reason": "label:company_mismatch",
+     "detail": "KDM Development Corporation"
+    },
+    {
+     "id": "li:kdmdevelopment.com:ACwAAA5j8iYB8q8-sUN3uIhTDi8lno_GLD5z1G8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.759
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:kdmdevelopment.com:kenneth-burnham",
+     "reason": "merge:duplicate",
+     "detail": "li:kdmdevelopment.com:ACwAAAHWqK0BGzWQKbUqjw7cduhUy8Q_Zxflg9w"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001341,
+  "total_usd": 0.0603,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0603,
+  "usd_per_person": 0.0121
+ },
+ "timings": {
+  "total_seconds": 99.246,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.61,
+   "linkedin": 8.204,
+   "website": 64.609,
+   "extract": 0.063,
+   "label": 25.759,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-kdmdevelopment-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-kdmdevelopment-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0603,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "exa_company": 0.007,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000352,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "kdmdevelopment.com",
+    "record_id": "59365405-1744-4aeb-9203-305d1227e41f",
+    "identity": {
+     "attio_name": "Kdm Development",
+     "site_name": "KDM Development Corporation",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/kdm-development-corporation",
+     "linkedin": "https://www.linkedin.com/company/kdm-development-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://kdmdevelopment.com/",
+     "https://kdmdevelopment.com/about-us/",
+     "https://kdmdevelopment.com/meet_the_team/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 3,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

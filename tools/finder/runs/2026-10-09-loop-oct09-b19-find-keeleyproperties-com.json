@@ -1,0 +1,305 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-keeleyproperties-com",
+ "label": "loop-oct09-b19-find-keeleyproperties-com",
+ "started": "2026-10-09T16:27:22Z",
+ "ended": "2026-10-09T16:28:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.078
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:keeleyproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.46
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.941
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:keeleyproperties.com:ACwAADRFU8UBo6KDFfL3loB3C3h205K5CAkVo2w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:keeleyproperties.com:ACwAAAFmVPgB3p5rFDogKuGsICQdGseoO8zkFi8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:keeleyproperties.com:ACwAAAEVdiwBJek6WlvxzEhmEjA-sO0nYboT7EE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:keeleyproperties.com:ACwAAAP-SzgBNY44w2CzY9mS56OGUv-yfiQwB8o",
+     "reason": "label:not_target",
+     "detail": "Operations Manager/Property Manager"
+    },
+    {
+     "id": "li:keeleyproperties.com:ACwAAAFq_wkBvYy6_xPtSRuAPnTmBZXYmn8ebWA",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:keeleyproperties.com:ACwAAARSOygBQBMSiCDhDiegAFybgy4iFNFHxkE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:keeleyproperties.com:ACwAAB5Jo_gBGkYsAYpFA0Y89oSHehEMHKWX_kQ",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:keeleyproperties.com:mark-rubin",
+     "reason": "label:not_target",
+     "detail": "VICE PRESIDENT OF DEVELOPMENT"
+    },
+    {
+     "id": "web:keeleyproperties.com:julie-panagos",
+     "reason": "label:not_target",
+     "detail": "VICE PRESIDENT OF PROPERTY MANAGEMENT"
+    },
+    {
+     "id": "web:keeleyproperties.com:angela-caruso",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF ASSET MANAGEMENT"
+    },
+    {
+     "id": "web:keeleyproperties.com:jenna-beaird",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF PROPERTY MANAGEMENT"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:keeleyproperties.com:ACwAAFDD3joBs35qni2MK28Mza3nHUTjfRrmxC0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:keeleyproperties.com:ACwAAGEHuVEB9LqbIdAxEfejTSeiPgWAg23povM",
+     "reason": "label:company_mismatch",
+     "detail": "Keeley Properties And Services LLC"
+    },
+    {
+     "id": "li:keeleyproperties.com:ACwAAGEHuVEB9LqbIdAxEfejTSeiPgWAg23povM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:keeleyproperties.com:ACwAAAEVdiwBJek6WlvxzEhmEjA-sO0nYboT7EE",
+     "reason": "label:company_mismatch",
+     "detail": "Schott & Hamilton"
+    }
+   ],
+   "seconds": 18.941
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:keeleyproperties.com:jason-braidwood",
+     "reason": "merge:duplicate",
+     "detail": "li:keeleyproperties.com:ACwAAAIW9WABB-ROVqJ7jNElY69NPLIW0llrYpI"
+    },
+    {
+     "id": "web:keeleyproperties.com:michael-johnson",
+     "reason": "merge:duplicate",
+     "detail": "li:keeleyproperties.com:ACwAAACz_ycB5aRJV8FvFAbkcXG_Z46tKM9jBqo"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000601,
+  "total_usd": 0.0886,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0886,
+  "usd_per_person": 0.0127
+ },
+ "timings": {
+  "total_seconds": 62.436,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.078,
+   "linkedin": 12.46,
+   "website": 30.941,
+   "extract": 0.016,
+   "label": 18.941,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-keeleyproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-keeleyproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0886,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000256,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "keeleyproperties.com",
+    "record_id": "5292993f-d2e1-4ef0-9f90-ca3cf5914feb",
+    "identity": {
+     "attio_name": "Keeley Properties",
+     "site_name": "Keeley Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/keeley-properties",
+     "linkedin": "https://www.linkedin.com/company/keeley-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://keeleyproperties.com/team/"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "website": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,493 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-nordblom-com",
+ "label": "loop-oct08-b11-find-nordblom-com",
+ "started": "2026-10-08T21:42:38Z",
+ "ended": "2026-10-08T21:44:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.762
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:nordblom.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.526
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 54.589
+  },
+  {
+   "name": "extract",
+   "arrived": 47,
+   "passed": 47,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.01
+  },
+  {
+   "name": "label",
+   "arrived": 63,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:nordblom.com:ACwAAAkcVDMBKzBYTTeDPYtt-OP8qJfFwJSY_Qw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nordblom.com:ACwAAAtbEGIBtVcfajcLeQlYEQXwmkd36wVa_KQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nordblom.com:ACwAAABxhTIBJc9WJ3Y37fugb0JennG6mgXelaQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nordblom.com:ACwAAAAJrUcBabmpXpTxTmXNGGUtOcQZoCuz99M",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nordblom.com:ACwAAABNJtQBjIbOgD3p9odrPa7anPEM1dX7l-o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nordblom.com:ACwAAADy0lgBw_B2NigVdxdFqJkv3_sXhR0M7ws",
+     "reason": "label:not_target",
+     "detail": "Vice President of Residential Asset and Property Management "
+    },
+    {
+     "id": "web:nordblom.com:aaron-scavuzzoduggan",
+     "reason": "label:not_target",
+     "detail": "Service Technician, Nightingale"
+    },
+    {
+     "id": "web:nordblom.com:amanda-patterson",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:nordblom.com:bo-driscoll",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:nordblom.com:brian-gourley",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:nordblom.com:caera-monahan",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:nordblom.com:caroline-oneill",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Brookline Portfolio"
+    },
+    {
+     "id": "web:nordblom.com:crosby-nordblom",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nordblom.com:dan-barrett",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, Brookline Portfolio"
+    },
+    {
+     "id": "web:nordblom.com:dan-bowen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nordblom.com:dana-reid",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:nordblom.com:deandra-deremer",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager, The Tremont, The Huntington"
+    },
+    {
+     "id": "web:nordblom.com:dennis-sackal",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, Nightingale"
+    },
+    {
+     "id": "web:nordblom.com:edgar-esquivel",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, Life Time Living"
+    },
+    {
+     "id": "web:nordblom.com:jack-keane",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:nordblom.com:jennifer-obrien",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Nightingale"
+    },
+    {
+     "id": "web:nordblom.com:jessie-wallace",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:nordblom.com:julia-arsenault",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Director of Commercial Property and Asset Management"
+    },
+    {
+     "id": "web:nordblom.com:julie-spataro",
+     "reason": "label:not_target",
+     "detail": "Director, Human Resources & Office Administration"
+    },
+    {
+     "id": "web:nordblom.com:kris-dalen",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:nordblom.com:laura-boul",
+     "reason": "label:not_target",
+     "detail": "Vice President of Residential Asset & Property Management"
+    },
+    {
+     "id": "web:nordblom.com:matt-brown",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:nordblom.com:michael-oneill",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "web:nordblom.com:mike-lynch",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:nordblom.com:mike-riley",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, The Huntington & The Tremont"
+    },
+    {
+     "id": "web:nordblom.com:miroslav-tagarovsky",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, Brookline Portfolio & 735 Truman"
+    },
+    {
+     "id": "web:nordblom.com:ogden-hunnewell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nordblom.com:orlando-bohorquez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, Brookline Portfolio & Linea Cambridge"
+    },
+    {
+     "id": "web:nordblom.com:patrick-oneill",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nordblom.com:paul-lucci",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, The Huntington & The Tremont"
+    },
+    {
+     "id": "web:nordblom.com:peter-nordblom",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairperson"
+    },
+    {
+     "id": "web:nordblom.com:windernordblom",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nordblom.com:rhonda-vitohutton",
+     "reason": "label:not_target",
+     "detail": "Property Manager, 28 Austin, 735 Truman"
+    },
+    {
+     "id": "web:nordblom.com:rob-hazel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nordblom.com:robyn-agostino",
+     "reason": "label:not_target",
+     "detail": "Property Manager, The Huntington, The Tremont"
+    },
+    {
+     "id": "web:nordblom.com:stacey-blais",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Life Time Living"
+    },
+    {
+     "id": "web:nordblom.com:stephen-stewart",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nordblom.com:todd-fremontsmith",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    },
+    {
+     "id": "web:nordblom.com:tony-camillo",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Accounting"
+    },
+    {
+     "id": "web:nordblom.com:tory-oneill",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:nordblom.com:vladimir-niagolov",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, The Huntington & The Tremont"
+    },
+    {
+     "id": "web:nordblom.com:weberson-pinto",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, 28 Austin & 735 Truman"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nordblom.com:ACwAAALUJgYBnCy1TPY2f0kGoJSMnJTgrGvJdBU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:nordblom.com:ACwAAAXvXbkBXExeMFlShAClGweQlYdlx21NKDA",
+     "reason": "label:company_mismatch",
+     "detail": "Nordblom Management Company"
+    },
+    {
+     "id": "li:nordblom.com:ACwAAAXvXbkBXExeMFlShAClGweQlYdlx21NKDA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nordblom.com:ACwAAAEu0_QBG903eJSmxg_eoDcKj7NOGDYI7kc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.235
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:nordblom.com:todd-nordblom",
+     "reason": "merge:duplicate",
+     "detail": "li:nordblom.com:ACwAAAKjm0YBSeYdl4K1H_SRziUhumyb3QLgHFQ"
+    },
+    {
+     "id": "web:nordblom.com:will-demers",
+     "reason": "merge:duplicate",
+     "detail": "li:nordblom.com:ACwAAAo8j-IB9szKEDB3r9052LF-_CdXczNXzc4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nordblom.com:ACwAAAo8j-IB9szKEDB3r9052LF-_CdXczNXzc4",
+     "reason": "merge:name_variant",
+     "detail": "Will Demers (web:nordblom.com:will-demers)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001258,
+  "total_usd": 0.1053,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.1053,
+  "usd_per_person": 0.0075
+ },
+ "timings": {
+  "total_seconds": 93.123,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.762,
+   "linkedin": 11.526,
+   "website": 54.589,
+   "extract": 0.01,
+   "label": 25.235,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-nordblom-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-nordblom-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.1053,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000492,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nordblom.com",
+    "record_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+    "identity": {
+     "attio_name": "Nordblom Company",
+     "site_name": "Nordblom",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nordblom-company",
+     "linkedin": "https://www.linkedin.com/company/nordblom-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 8
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.nordblom.com/team/"
+    ],
+    "people_found": 14,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 10
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 10
+  },
+  "found_via_counts": {
+   "linkedin": 8,
+   "linkedin, website": 2,
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

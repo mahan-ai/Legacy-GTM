@@ -1,0 +1,263 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-freshwatergroupllc-com",
+ "label": "research-oct09-find-freshwatergroupllc-com",
+ "started": "2026-10-09T12:27:17Z",
+ "ended": "2026-10-09T12:27:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.962
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:freshwatergroupllc.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:freshwatergroupllc.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:freshwatergroupllc.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:freshwatergroupllc.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/freshwatergroupllc)"
+    }
+   ],
+   "seconds": 14.158
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:freshwatergroupllc.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.148
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:freshwatergroupllc.com:ACwAACwHM0QBFVnk33-Y8mlXQKZVPyagdu4dLlM",
+     "reason": "label:company_mismatch",
+     "detail": "Freshwater Group"
+    },
+    {
+     "id": "li:freshwatergroupllc.com:ACwAACwHM0QBFVnk33-Y8mlXQKZVPyagdu4dLlM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:freshwatergroupllc.com:ACwAAASumLMBs9nStz397UkIB4nz5302_C3WS70",
+     "reason": "label:company_mismatch",
+     "detail": "Freshwater Group"
+    },
+    {
+     "id": "li:freshwatergroupllc.com:ACwAAASumLMBs9nStz397UkIB4nz5302_C3WS70",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:freshwatergroupllc.com:ACwAAAM38d4BHj6tad-sY6pTeb6lCu_vTvYcINI",
+     "reason": "label:company_mismatch",
+     "detail": "Freshwater Group"
+    },
+    {
+     "id": "li:freshwatergroupllc.com:ACwAAAM38d4BHj6tad-sY6pTeb6lCu_vTvYcINI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 4.682
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000239,
+  "total_usd": 0.0592,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0592,
+  "usd_per_person": 0.0197
+ },
+ "timings": {
+  "total_seconds": 38.95,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.962,
+   "linkedin": 14.158,
+   "website": 19.148,
+   "extract": 0.0,
+   "label": 4.682,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-freshwatergroupllc-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-freshwatergroupllc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0592,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "exa_company": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 8.4e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "freshwatergroupllc.com",
+    "record_id": "bd02662b-bb06-49e7-a02d-365fc2a02326",
+    "identity": {
+     "attio_name": "Freshwater",
+     "site_name": "Freshwater",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/freshwatergroupllc",
+     "linkedin": "https://www.linkedin.com/company/freshwatergroupllc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/freshwatergroupllc)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

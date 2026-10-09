@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-09-loop-oct09-b15-listings2-listings-ingest",
+ "label": "loop-oct09-b15-listings2-listings-ingest",
+ "started": "2026-10-09T14:38:29Z",
+ "ended": "2026-10-09T14:38:29Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-09-loop-oct09-b15-listings2",
+  "today": "2026-10-09",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-09-loop-oct09-b15-listings2-facts.json",
+  "facts_written": 4,
+  "by_category": {
+   "with_days": 0,
+   "no_days": 2,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "2ff9ca15-2bbd-4114-aaf0-680230e8a01e",
+    "domain": "rookwoodproperties.com",
+    "name": "Rookwood Properties",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "227099f5-1dd8-42d3-9dd1-4692cdce4fc5",
+    "domain": "nickelplateproperties.com",
+    "name": "Nickel Plate Properties & Management",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "50642d14-7a2b-4785-bd76-2a31bbd856c6",
+      "domain": "kleinmanpropertymanagement.com",
+      "name": "Kleinman Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://krcapartments.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Fitz Flats",
+        "address_full": "5 7th St W, Saint Paul, MN 55102",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/kleinman-realty/zg9yshz/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Apartments.com PMC page for Kleinman Realty lists The Fitz Flats (studio, $1,075-$1,195) as part of Kleinman Realty's community portfolio; Kleinman's own site confirms Kleinman Property Management is a division/manager under Kleinman Realty Co., and KRC Apartments (krcapartments.com) is explicitly 'A Division of Kleinman Realty Co.'"
+      },
+      "evidence": "Kleinman Property Management's own site (kleinmanpropertymanagement.com) says it exclusively manages multifamily properties of 20+ units (no single-family homes) and links to its leasing arm KRC Apartments (krcapartments.com, 'A Division of Kleinman Realty Co.'). The Apartments.com PMC page for 'Kleinman Realty' lists 58 communities/3,593 units in Minnesota, including The Fitz Flats, Rose Park Commons, The Markham, and Shelard Village Apartments (one of Kleinman's own named properties) as currently advertised with prices.",
+      "unknowns": "No per-unit days-on-market figure exists for an apartment-community operator; krcapartments.com's own site has no availability/pricing page with dates, so day counts could not be checked. Could not confirm current unit-level availability directly on krcapartments.com (it has no searchable listings page, only a landing page)."
+    },
+    {
+      "account_id": "50b5b806-ca84-4a97-b763-32ae009cafed",
+      "domain": "gobeal.com",
+      "name": "Beal Properties (Beal Real Estate)",
+      "listing_model": "mixed",
+      "live_listings": 80,
+      "feed_url": "https://gobeal.com/for-rent/residential/",
+      "category": "no_days",
+      "listing": {
+        "name": "172 Riley St. Apt. 2",
+        "address_full": "172 Riley St Apt 2, Dundee, MI 48131",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://gobeal.com/unit-details/172r-02/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on gobeal.com's own residential listings page (for-rent/residential/) and its own unit-details page, carrying Beal's standard description template and a Beal-branded move-in special offer."
+      },
+      "evidence": "gobeal.com/for-rent/residential/ is Beal's own live residential feed (fetched today, still showing the unit as available 'Now' for $945/mo with a '$250 off' move-in special, often a sign of extended vacancy). Checked for a days signal: Zillow shows this unit 'Off market' with no price history; a Zumper page for the address (zumper.com/address/172-dundee-mi-48131-usa) shows 'Days on market' values of 2647, 2752, 557, and 697 for units at this address, which are clearly stale/non-resetting counters, not a usable 30-69 day figure, and none specifically tied by unit number to Apt. 2.",
+      "unknowns": "Could not attribute any specific Zumper 'days on market' number to Apt. 2 vs. the building's other units, so no valid days figure. No MLS mirror or HotPads listing found for this unit. Could not fully verify whether an older address on the residential feed (not reviewed exhaustively across all 80 units) might have a verifiable days-on-market figure within 30-69 days; budget did not allow checking further."
+    },
+    {
+      "account_id": "516e3069-6402-4bd5-a24d-9ed7cd14c187",
+      "domain": "whereumatter.com",
+      "name": "Renewing Management",
+      "listing_model": "apartment-community",
+      "live_listings": 25,
+      "feed_url": "https://www.whereumatter.com/properties",
+      "category": "no_days",
+      "listing": {
+        "name": "20 East Apartments",
+        "address_full": "Elkhart, IN",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.whereumatter.com/properties/20-east-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on whereumatter.com (Renewing Management's own site) under 'Our Communities', with its own property page describing the community and linking to its leasing site (20eastapartments.com)."
+      },
+      "evidence": "whereumatter.com/properties lists ~25 apartment communities Renewing Management owns/operates across Indiana (20 East, Northwoods, Hidden Elms, Treece Meadows, Freeman, Eastway Court, etc.), each with its own property page on the firm's site. This is a pure apartment-community operator; no per-address or per-unit listings with days exist.",
+      "unknowns": "No per-unit days-on-market figures exist for this apartment-community operator. Did not check each community's dedicated leasing site (e.g., 20eastapartments.com) for unit-level availability counts, as apartment-community operators are no_days by definition."
+    },
+    {
+      "account_id": "55d71936-a06f-42ee-9216-80da8dc2a94b",
+      "domain": "tsahousing.com",
+      "name": "Thomas Safran & Associates",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://tsahousing.com/for-rent/",
+      "category": "none",
+      "listing": null,
+      "evidence": "tsahousing.com/for-rent/ and its waiting-list pages show Thomas Safran & Associates properties are exclusively age-restricted or income-restricted (Section 8/Tax Credit/LIHTC) affordable housing with waitlists (e.g., Coleman Court, Clark Terrace, Lexington Square, Town Meadows). The site explicitly states these are waitlist-based, not open-market live listings: 'These buildings have a waitlist for future vacancies' and an 'Interest List' that is 'NOT a waitlist associated with any specific property.'",
+      "unknowns": "Could not find any open-market (non-waitlist) residential rental unit on tsahousing.com; all properties checked required waitlist applications tied to income/age restrictions, which the method excludes as subsidized waitlist housing."
+    },
+    {
+      "account_id": "56e24903-08b2-49b4-8aa5-e0e1a6db9964",
+      "domain": "sundancemanagement.com",
+      "name": "Sundance Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 97,
+      "feed_url": "https://www.sundancemanagement.com/properties",
+      "category": "no_days",
+      "listing": {
+        "name": "Broadwell Apartments",
+        "address_full": "3411 Broadwell Ave, Cincinnati, OH 45211",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.sundancemanagement.com/listing/broadwell-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on sundancemanagement.com (Sundance Property Management's own site) with its own property page showing floor plans and a 'contact to schedule a tour' call to action."
+      },
+      "evidence": "sundancemanagement.com/properties lists 97 apartment communities across OH, KY, AL, IN, GA, SC, TN that Sundance manages, each with its own page on the firm's site (e.g., Broadwell Apartments, 2560 Madison, Chelsea Garden, The Henry, Autumn Ridge) showing floor plans. This is a pure apartment-community operator; no per-unit days-on-market data exists.",
+      "unknowns": "No per-unit days-on-market figures exist for this apartment-community operator. Did not check whether any community has specific unit-level listings with move-in dates, since the site shows floor plans by type/base rent only, not individual dated units."
+    }
+  ]
+}

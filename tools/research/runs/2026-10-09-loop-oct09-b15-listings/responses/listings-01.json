@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "292544b3-0a37-4548-bebe-0cca4f65b7a2",
+      "domain": "arbors.com",
+      "name": "Arbors Management, Inc.",
+      "listing_model": "mixed",
+      "live_listings": 45,
+      "feed_url": "https://arbors.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "1213 Veto St",
+        "address_full": "1213 Veto St, Pittsburgh, PA 15212",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://arbors.appfolio.com/listings/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listing description signs off 'ARBORS MANAGEMENT' and directs inquiries to vivianp@arbors.com, matching the firm's own domain and AppFolio feed."
+      },
+      "evidence": "arbors.appfolio.com/listings/listings (fetched via Exa search) is Arbors Management's own AppFolio feed, with ~45 live per-address/unit listings plus a handful of named apartment communities (e.g. Weston Arbors, Carmichaels Arbors) referenced on arbors.com/page/4. The 1213 Veto St listing ('Northside') explicitly signs off as Arbors Management with an @arbors.com contact. No explicit days-on-market figure was captured for any address in this pass (only 'Available Now' / future move-in dates, which are availability dates, not listed-date).",
+      "unknowns": "No Zillow/MLS/Zumper/HotPads day counts were pulled for any Arbors address in this pass, so days/listed_date/days_signal are unverified and left null. live_listings count (45) is an approximate count of distinct listing blocks visible in the fetched feed snippet, not an exact total."
+    },
+    {
+      "account_id": "2936f24d-f722-4ef8-a86a-eb7b4bd296cf",
+      "domain": "wanbridge.com",
+      "name": "Wan Bridge",
+      "listing_model": "apartment-community",
+      "live_listings": 20,
+      "feed_url": "https://wanbridge.com/tx/austin/",
+      "category": "no_days",
+      "listing": {
+        "name": "Georgetown Heights",
+        "address_full": "Georgetown, TX 78628",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://wanbridge.com/tx/austin/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on wanbridge.com's own Austin communities page with the community name, city, and ZIP; Wan Bridge's own site states these build-to-rent communities are managed by its property management team."
+      },
+      "evidence": "Wan Bridge is a build-to-rent single-family/townhome operator; its own site (wanbridge.com/tx/austin/, wanbridge.com/tx/houston/, wanbridge.com/) lists each community (Georgetown Heights, Pradera Oaks, Lakeside Conroe, Mirror Lake, etc.) with starting prices and addresses, but never a per-unit address with a listed/days figure — consistent with the apartment-community classification (whole communities, not per-unit listings).",
+      "unknowns": "No per-unit day-on-market figure exists for this operator's model (communities, not individually dated units), so days/listed_date/days_signal are null per the apartment-community rule. live_listings is an approximate count of distinct named communities seen across wanbridge.com's TX pages, not a unit count."
+    },
+    {
+      "account_id": "2a00fda2-79c7-483c-8adc-ab338a05adc8",
+      "domain": "midwoodid.com",
+      "name": "Midwood Investment & Development",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "midwoodid.com (Midwood Investment & Development, NYC-based developer/owner) has Portfolio pages (Development, Residential, Office and Retail) and a Contact page with a 'Residential Leasing Contact' email (residential@midwoodid.com), but no public live-listings feed, availability page, or per-unit/per-community listing with vacancy info was found on the firm's own site.",
+      "unknowns": "Could not verify whether Midwood has any currently-vacant units; only a leasing contact email was found, no listing page. Two name-collision risks were excluded: a 'Mid Wood Property Management' entry on Bayut and a NY property-management office listed on an Exa library page pointing to midwoodmanagement.com (different phone/site, not midwoodid.com) — neither was used. A Zillow result for 524 Midwood St in Brooklyn is an unrelated street-name match, not this firm, and was excluded."
+    },
+    {
+      "account_id": "2ba5397f-1044-4bea-85f9-42293c994198",
+      "domain": "fairwaymanagement.com",
+      "name": "Fairway Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://fairwaymanagement.com/community/overlook-at-ellijay/",
+      "category": "no_days",
+      "listing": {
+        "name": "Overlook at Ellijay",
+        "address_full": "168 Courier Street, Ellijay, GA 30540",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://fairwaymanagement.com/community/overlook-at-ellijay/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Fairway Management's own community page (fairwaymanagement.com/community/overlook-at-ellijay/), tagged 'Now Leasing' directly under the Fairway Management header/nav."
+      },
+      "evidence": "Fairway Management is an affordable/conventional apartment-community operator (12,000+ units across 7 states). Its own site's community page for Overlook at Ellijay is explicitly tagged 'Now Leasing', confirming a live vacancy at that community today, but no per-unit days-on-market figure is published (consistent with apartment-community operators).",
+      "unknowns": "Fairway's Communities directory (fairwaymanagement.com/community/) lists many other properties; only Overlook at Ellijay was confirmed 'Now Leasing' in this pass via a direct fetch, so leasing status of other listed communities is unverified."
+    },
+    {
+      "account_id": "2cf81a8a-e0cd-4cdd-b3b2-e85833cb5e8e",
+      "domain": "weigandomega.com",
+      "name": "Weigand-Omega Management",
+      "listing_model": "apartment-community",
+      "live_listings": 22,
+      "feed_url": "https://weigandomega.com/find-a-property/properties-tag/apartment/",
+      "category": "no_days",
+      "listing": {
+        "name": "900 Delaware Street",
+        "address_full": "900 Delaware Street, Lawrence, KS 66044",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://weigandomega.com/find-a-property/properties-tag/apartment/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on weigandomega.com's own 'apartment' property-tag directory, Weigand-Omega Management's own property search."
+      },
+      "evidence": "weigandomega.com/find-a-property/properties-tag/apartment/ is Weigand-Omega's own directory of managed apartment communities (22 properties found, mostly Kansas/Missouri/Oklahoma/Iowa). The firm separately tags 3 commercial (office/retail) properties under 'for-lease', which were excluded as non-residential. No per-unit days-on-market data is published for any community (apartment-community model).",
+      "unknowns": "No per-unit vacancy or days-on-market figure was found for any Weigand-Omega community; live_listings (22) counts the community pages on the apartment-tag directory, not individual vacant units."
+    }
+  ]
+}

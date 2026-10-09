@@ -1,0 +1,95 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "4897a017-0fe9-4e5b-b9e5-92f46036d9bf",
+      "domain": "simonedevelopment.com",
+      "name": "Simone Development Companies",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://simonedevelopment.com/available-spaces/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Simone Development's own 'Available Spaces' leasing page (https://simonedevelopment.com/available-spaces/) is filtered by Business type: Healthcare, Mixed-Use, Retail, Industrial, Residential, and by location (Bronx, Queens, Long Island, Westchester, CT, NJ) -- but the firm's 'residential' developments found in site search (e.g. West View Apartments, 186 units, QWest Towers, 228 units) are affordable-housing projects reserved for households under an area-median-income cap, leased via lottery/waitlist rather than an open live-rental feed. No market-rate residential unit listings with price/availability were found anywhere on simonedevelopment.com.",
+      "unknowns": "Could not load the Available Spaces results list itself (it renders via JS filters), so could not rule out a current residential-labeled entry there; from context (healthcare/mixed-use/retail/industrial/medical-office portfolio) any entries are overwhelmingly likely to be commercial space, not apartments for rent."
+    },
+    {
+      "account_id": "48f89ade-0123-4a49-a40b-73f2f8e5142a",
+      "domain": "athomeapartments.com",
+      "name": "At Home Apartments",
+      "listing_model": "apartment-community",
+      "live_listings": 70,
+      "feed_url": "https://athomeapartments.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2BR/2BA at Park Place Estates",
+        "address_full": "3720 W St Germain Street - 112, St Cloud, MN 56301",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://athomeapartments.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on At Home Apartments' own AppFolio feed (athomeapartments.appfolio.com/listings), which the firm links to from athomeapartments.com; the unit is inside Park Place Estates, one of AHA's named communities, which also appears on athomeapartments.com/apartments/."
+      },
+      "evidence": "At Home Apartments (AHA) operates 70+ named apartment communities across the Twin Cities/St. Cloud area (per athomeapartments.com homepage: '70+ Communities, 4,500+ Apartment Homes'). Their AppFolio feed (athomeapartments.appfolio.com/listings) lists individual units within those communities, including '2 BR/2 BA at Park Place Estates $1,000 Off 1st Full month rent W/ 12 Month Lease' at 3720 W St Germain - 112, St Cloud, MN 56301, Available 9/1/26 -- a rent concession suggesting it has sat vacant a while.",
+      "unknowns": "No explicit days-on-market figure exists for any unit (per the apartment-community rule, none is expected); could not determine exactly how long 3720 W St Germain-112 has been listed, only that a move-in incentive is attached."
+    },
+    {
+      "account_id": "357a686b-c9bd-4f42-9ff9-4eb46fe40ad5",
+      "domain": "thenoblecompany.com",
+      "name": "The Noble Company",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.thenoblecompany.com/rental-properties.php",
+      "category": "none",
+      "listing": null,
+      "evidence": "The Noble Company's own 'Available Annual Rental Properties' page (thenoblecompany.com/rental-properties.php) currently shows only a COMMERCIAL PROPERTIES table (one row: $500.00/mo, Myrtle Beach, no address/type given); no residential rows are present on the page, meaning the firm has no open residential rental listing of its own right now.",
+      "unknowns": "Could not confirm whether the single commercial row is a storefront/office (it has no type or address detail beyond 'Myrtle Beach'); it is not used regardless since it is explicitly under 'COMMERCIAL PROPERTIES', not residential."
+    },
+    {
+      "account_id": "35a6458f-fb5b-4fb4-9ca7-4767dddaa6f1",
+      "domain": "foresidemanagement.com",
+      "name": "Foreside Real Estate Management",
+      "listing_model": "per-address",
+      "live_listings": 25,
+      "feed_url": "https://foresidemanagement.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "497 Cumberland Ave",
+        "address_full": "497 Cumberland Ave, Unit 1, Portland, ME 04101",
+        "days": 64,
+        "days_signal": "other",
+        "listed_date": "2026-08-06",
+        "source_url": "https://www.rentalsource.com/details/493497-cumberland-ave-portland-me-84144644/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed live today on Foreside's own AppFolio feed (foresidemanagement.appfolio.com/listings) as '1BR/1BA Available Fall 2026!!! 497 Cumberland Ave., Unit 1, Portland, ME 04101'; RentalSource's mirror of the same unit (84144644) explicitly states 'presented by Foreside Real Estate Management' and gives the sourced advertised date."
+      },
+      "evidence": "RentalSource's listing for 493-497 Cumberland Ave #1, Portland, ME states it 'was advertised by Foreside Real Estate Management on August 6, 2026... last updated on September 29, 2026... last checked today [Oct 1, 2026]', Listing Status: Active. Today is 2026-10-09, so days = 64 (Oct 9 minus Aug 6), within the 30-69 window. The same unit is still shown live on Foreside's own AppFolio feed today. Zillow has no active rental page for this address (it resolves to an off-market for-sale Zestimate); no MLS mirror, Zumper, or HotPads listing with a date was found for it, so the RentalSource advertised-date is used (days_signal: 'other').",
+      "unknowns": "Checked a handful of Foreside's Orono, ME 2027-2028-school-year pre-lease units via RentalSource (e.g. 86/88 N Main Ave, 102-106 N Main Ave, 74 N Main Ave, 15 Water St, 227 Main St) -- all were advertised October 2, 2026 (7 days old), newer than the Cumberland Ave unit, so Cumberland Ave is the oldest confirmed among those checked; did not check all ~25 live listings individually given the call budget, so a slightly older under-70-day unit may exist unchecked."
+    },
+    {
+      "account_id": "36075fb4-08f6-499b-b228-76c27a0cd24d",
+      "domain": "kands.com",
+      "name": "K&S Company, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://www.kands.com/vacancies",
+      "category": "with_days",
+      "listing": {
+        "name": "521 Kains Ave",
+        "address_full": "521 Kains Ave, Albany, CA 94706",
+        "days": 63,
+        "days_signal": "other",
+        "listed_date": "2026-08-07",
+        "source_url": "https://www.rentalsource.com/details/521-kains-ave-albany-ca-84148673/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "RentalSource's listing explicitly states 'Managed by: K&S Co' with phone (510) 528-1900, which matches K&S Company's own published number exactly; a separate aggregator (rentable.co, in a nearby El Cerrito building's listing page) also shows '521 Kains Ave, Albany, CA -- 1 BR | Available Now' confirming it is currently on the market."
+      },
+      "evidence": "RentalSource's page for 521 Kains Ave, Albany, CA states it 'was advertised by K&S Co on August 7, 2026... last updated on August 19, 2026... last checked [August 22, 2026]', Listing Status: Active, 1bd/1ba, $2,145/mo. Today is 2026-10-09, so days = 63 (Oct 9 minus Aug 7), within the 30-69 window. kands.com's own /vacancies page is JS-rendered (returned 0 results to a plain fetch) so it could not be directly re-checked today; rentable.co's more recent cross-listing of the same address as 'Available Now' is used as corroboration that it is still on the market.",
+      "unknowns": "Could not re-confirm the 521 Kains Ave listing directly on kands.com/vacancies today because that page loads results via JavaScript and returned an empty shell to a plain fetch (hence still_live_on_feed: null). Other K&S units checked (2609/2613 Sacramento St Berkeley, 2437 Shattuck Ave Berkeley, 516 Buena Vista Ave Alameda, 2126 Dwight Way Berkeley) had move-in specials suggesting some vacancy time but no dated source beyond vague '5+ Days Ago' PadMapper tags, so they could not be used for a with_days figure; 2533 Durant Ave Apt 2, Berkeley was excluded as its own description says 'Available: Now or 6/1/2026', implying it has been on the market well past 70 days."
+    }
+  ]
+}

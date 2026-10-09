@@ -1,0 +1,279 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-pcrapts-com",
+ "label": "research-oct09-find-pcrapts-com",
+ "started": "2026-10-09T12:41:36Z",
+ "ended": "2026-10-09T12:43:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.361
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:pcrapts.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:pcrapts.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:pcrapts.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/pacific-crest-realty)"
+    }
+   ],
+   "seconds": 27.204
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:pcrapts.com",
+     "reason": "website:model_error",
+     "detail": "0: [Errno 8] nodename nor servname provided, or not known"
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:pcrapts.com",
+     "reason": "website:fetch_errors",
+     "detail": "5"
+    }
+   ],
+   "seconds": 64.31
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:pcrapts.com:ACwAAFabXBYBceMM-gu6-39KlyB702DUNhBCuJs",
+     "reason": "label:unchecked",
+     "detail": "model_error"
+    },
+    {
+     "id": "li:pcrapts.com:ACwAAAEW64UBejR5kbhrPhR_1a7dV9NMoyg6deA",
+     "reason": "label:unchecked",
+     "detail": "model_error"
+    },
+    {
+     "id": "li:pcrapts.com:ACwAAAEdnVIBLhmFYv5U3aNxOOZHsbyVhuyParU",
+     "reason": "label:unchecked",
+     "detail": "model_error"
+    },
+    {
+     "id": "li:pcrapts.com:ACwAAAKjDnIBw6oU3ioYjGKBPJGqlgez9MpTHcs",
+     "reason": "label:board_or_advisor",
+     "detail": "Member NAR Reserves Investment Advisory Board"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pcrapts.com:ACwAAFabXBYBceMM-gu6-39KlyB702DUNhBCuJs",
+     "reason": "label:company_mismatch",
+     "detail": "Pacific Crest Real Estate"
+    },
+    {
+     "id": "li:pcrapts.com:ACwAAAEW64UBejR5kbhrPhR_1a7dV9NMoyg6deA",
+     "reason": "label:company_mismatch",
+     "detail": "Pacific Crest Real Estate"
+    },
+    {
+     "id": "li:pcrapts.com:ACwAAAEdnVIBLhmFYv5U3aNxOOZHsbyVhuyParU",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Properties Group"
+    }
+   ],
+   "seconds": 15.039
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:pcrapts.com",
+     "reason": "result:source_failed",
+     "detail": "website:model_error"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.066,
+  "exa_usd": 0.007,
+  "llm_usd": 0.003,
+  "total_usd": 0.076,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.076,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 108.914,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.361,
+   "linkedin": 27.204,
+   "website": 64.31,
+   "extract": 0.0,
+   "label": 15.039,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-pcrapts-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-pcrapts-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.076,
+   "by_kind": {
+    "persona_profile": 0.066,
+    "exa_company": 0.007,
+    "llm_extract": 0.003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 3,
+    "batches": 2,
+    "answered": 0,
+    "retried": 3,
+    "usd": 0.0,
+    "skipped": {
+     "model_error": 3
+    },
+    "unanswered": {
+     "pcrapts.com": 3
+    }
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pcrapts.com",
+    "record_id": "6928e258-b357-4b93-bdc7-a9379dbedeab",
+    "identity": {
+     "attio_name": "Pacific Crest Realty",
+     "site_name": "Pacific Crest Real Estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pacific-crest-realty",
+     "linkedin": "https://www.linkedin.com/company/pacific-crest-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/pacific-crest-realty)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:model_error",
+    "pages": [],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [
+   {
+    "domain": "pcrapts.com",
+    "detail": "website:model_error",
+    "people_found": 0
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

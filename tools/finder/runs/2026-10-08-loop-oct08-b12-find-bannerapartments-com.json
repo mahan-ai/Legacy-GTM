@@ -1,0 +1,314 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-bannerapartments-com",
+ "label": "loop-oct08-b12-find-bannerapartments-com",
+ "started": "2026-10-08T21:42:47Z",
+ "ended": "2026-10-08T21:43:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.261
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:bannerapartments.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.677
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.837
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "li:bannerapartments.com:ACwAAAcK8scB1DfaZWYVEfiCyu1HrXlnPA0HiTY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bannerapartments.com:ACwAAC1px50B2oZKpRioxYcebahs_E81InrBc4E",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bannerapartments.com:ACwAACAqiQMBCdmKMpBHWkrmvgUOONcR3mdJH3A",
+     "reason": "label:not_target",
+     "detail": "Vice President of Operations & Marketing"
+    },
+    {
+     "id": "web:bannerapartments.com:lindsey-colby",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bannerapartments.com:brian-gibbons",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:bannerapartments.com:jose-napoles",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:bannerapartments.com:gregory-schwantes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bannerapartments.com:amber-hernandezbuino",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bannerapartments.com:nina-glassmire",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "web:bannerapartments.com:drew-allison",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bannerapartments.com:mary-sullivan",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bannerapartments.com:ACwAAAg7RrIBl3-FygG4_4PMKdkKhHHkF1uxWz4",
+     "reason": "label:company_mismatch",
+     "detail": "Banner Apartments, LLC"
+    },
+    {
+     "id": "li:bannerapartments.com:ACwAAAg7RrIBl3-FygG4_4PMKdkKhHHkF1uxWz4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bannerapartments.com:ACwAAAAEbnoByN4tZY-UePZLRBxcewh6Gwf768Q",
+     "reason": "label:company_mismatch",
+     "detail": "Banner Property Group"
+    },
+    {
+     "id": "li:bannerapartments.com:ACwAAAAEbnoByN4tZY-UePZLRBxcewh6Gwf768Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bannerapartments.com:ACwAAALpGjsB0yUePzlAqCGyiT1zix3spsbmcGQ",
+     "reason": "label:company_mismatch",
+     "detail": "Banner Management"
+    },
+    {
+     "id": "li:bannerapartments.com:ACwAAALpGjsB0yUePzlAqCGyiT1zix3spsbmcGQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bannerapartments.com:ACwAAD3edLsB6tQKrwEPepbYcE__jJox2owcIWw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 17.143
+  },
+  {
+   "name": "merge",
+   "arrived": 23,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "web:bannerapartments.com:cheryl-brock",
+     "reason": "merge:duplicate",
+     "detail": "li:bannerapartments.com:ACwAABp8iyUBJZgkiKmH8jBo5tYiVDDDYZy5nXI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.144,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000687,
+  "total_usd": 0.1447,
+  "accounts_searched": 1,
+  "people": 22,
+  "usd_per_account": 0.1447,
+  "usd_per_person": 0.0066
+ },
+ "timings": {
+  "total_seconds": 54.928,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.261,
+   "linkedin": 11.677,
+   "website": 25.837,
+   "extract": 0.009,
+   "label": 17.143,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-bannerapartments-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-bannerapartments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.1447,
+   "by_kind": {
+    "persona_profile": 0.144,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000348,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bannerapartments.com",
+    "record_id": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83",
+    "identity": {
+     "attio_name": "Banner Property Management",
+     "site_name": "Banner Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/banner-property-management-llc",
+     "linkedin": "https://www.linkedin.com/company/banner-property-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 19
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.bannerapartments.com/who-we-are/"
+    ],
+    "people_found": 22,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 3,
+     "Leasing agent": 15
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 3,
+   "Leasing agent": 15
+  },
+  "found_via_counts": {
+   "linkedin": 21,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

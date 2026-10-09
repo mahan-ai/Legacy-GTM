@@ -1,0 +1,265 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-olympiamanagement-net",
+ "label": "loop-oct09-b20-find-olympiamanagement-net",
+ "started": "2026-10-09T16:31:38Z",
+ "ended": "2026-10-09T16:33:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.754
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:olympiamanagement.net:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:olympiamanagement.net:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.688
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 49.275
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:olympiamanagement.net:ACwAAAf4UCABoPGEu9mppFiJkAA0QiKgrjzsdDc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:olympiamanagement.net:ACwAAA6hBfoB5MwF6tTdJdnfiX6gQiih06eQGfM",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:olympiamanagement.net:david-thornhill",
+     "reason": "label:not_target",
+     "detail": "Accountant/Human Resources"
+    },
+    {
+     "id": "web:olympiamanagement.net:lindsey-douglas",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:olympiamanagement.net:debbie-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:olympiamanagement.net:tracey-reyes",
+     "reason": "label:not_target",
+     "detail": "Regional Operations Manager"
+    },
+    {
+     "id": "web:olympiamanagement.net:becky-lang",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:olympiamanagement.net:dorothy-fitch",
+     "reason": "label:not_target",
+     "detail": "Compliance Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:olympiamanagement.net:john-reeves",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 21.846
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0665,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000655,
+  "total_usd": 0.0672,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0672,
+  "usd_per_person": 0.0224
+ },
+ "timings": {
+  "total_seconds": 83.579,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.754,
+   "linkedin": 11.688,
+   "website": 49.275,
+   "extract": 0.016,
+   "label": 21.846,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-olympiamanagement-net-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-olympiamanagement-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0672,
+   "by_kind": {
+    "persona_profile": 0.0665,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000303,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "olympiamanagement.net",
+    "record_id": "6da9aae8-6095-4a98-8218-5d6d5bfb5918",
+    "identity": {
+     "attio_name": "Olympia Management",
+     "site_name": "Olympia Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/olympia-management-inc-",
+     "linkedin": "https://www.linkedin.com/company/olympia-management-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://olympiamanagement.net/leadership/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

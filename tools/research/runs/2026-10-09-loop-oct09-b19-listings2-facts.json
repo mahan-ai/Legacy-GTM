@@ -1,0 +1,28 @@
+{
+ "run_id": "2026-10-09-loop-oct09-b19-listings2",
+ "generated_at": "2026-10-09T17:46:43Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "54f0bb88-eccf-45a5-8395-ec56b54b92f0",
+   "domain": "groma.com",
+   "found_at": "2026-10-09",
+   "expires_at": "2026-10-11",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Firm is Groma (Boston-based property manager/owner; rentals.groma.com/rentals is their own live-rentals feed, confirmed to exist but JS-rendered and not readable via Exa fetch). Searched broadly for 'managed by Groma' / 'Groma Realty' live listings across Zillow, Compass, Coldwell Banker, REMAX, Rent.com, ApartmentGuide, Zumper, HotPads. Found two currently-live, very fresh units with explicit Zillow 'Listed for rent' dates: 2 Worthington St #2, Boston 02120 (listed 10/4/2026, 'Listing updated: October 06, 2026' per Zillow) and 1540 Tremont St #2R, Boston 02120 (listed 10/5/2026). Both are younger than 30 days as of 2026-10-09, so neither carries a usable 30-69 day signal; picked the older of the two (2 Worthington St, 5 days) as the listing to use. Separately checked Groma's prior MLS wave (listed 5/7/2026-5/12/2026 across ~10 units in Boston, Chelsea, Malden, Revere, Everett and Medford, via Compass/Coldwell Banker/REMAX): every one of those (e.g. 8 Cheever Ct #1, 205 Chelsea St #2, 52-54 Clark Ave units, 223 Main St #2 Medford, 22-24 Gladstone St Everett, 72-74 Myrtle St Malden) shows an MLS 'Sold'/'Rented' event on 8/28-8/30/2026, so none of those is still live, and all would be 150+ days old if they were. No listing attributable to Groma was found anywhere in the 30-69 day window."
+  },
+  {
+   "scope": "account",
+   "account_id": "54f0bb88-eccf-45a5-8395-ec56b54b92f0",
+   "domain": "groma.com",
+   "found_at": "2026-10-09",
+   "expires_at": "2026-10-11",
+   "name": "listing_name",
+   "value": "2 Worthington St",
+   "source_url": "https://www.zillow.com/homes/2-Worthington-St-Boston,-MA-02120_rb/",
+   "evidence": "Zillow listing copy: 'Welcome to 2 Worthington Street, managed by Groma... Renting at a Groma Property Always Includes: - No Broker Fee Paid to Groma - Flexible security deposit based on qualifications - Groma's in-house Maintenance Team...' matches Groma's standard listing template verbatim; unit is in Mission Hill, Boston, consistent with Groma's confirmed Boston portfolio (rentals.groma.com). Still on the firm feed today."
+  }
+ ]
+}

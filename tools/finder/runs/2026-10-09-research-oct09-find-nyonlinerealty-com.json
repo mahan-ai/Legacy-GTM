@@ -1,0 +1,349 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-nyonlinerealty-com",
+ "label": "research-oct09-find-nyonlinerealty-com",
+ "started": "2026-10-09T12:38:49Z",
+ "ended": "2026-10-09T12:42:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.079
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:nyonlinerealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:nyonlinerealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:nyonlinerealty.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:nyonlinerealty.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 14.202
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:nyonlinerealty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 166.328
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:nyonlinerealty.com:1",
+     "reason": "extract:site_email",
+     "detail": "516-798-3000jocelyn@nyonlinerealty.com"
+    },
+    {
+     "id": "xr:nyonlinerealty.com:2",
+     "reason": "extract:site_email",
+     "detail": "516-798-3000jennifer@nyonlinerealty.com"
+    },
+    {
+     "id": "xr:nyonlinerealty.com:3",
+     "reason": "extract:site_email",
+     "detail": "516-798-3000chris@nyonlinerealty.com"
+    },
+    {
+     "id": "xr:nyonlinerealty.com:9",
+     "reason": "extract:site_email",
+     "detail": "516-798-3000carlo.iacona@nyonlinerealty.com"
+    }
+   ],
+   "seconds": 0.036
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:nyonlinerealty.com:jocelyn-saunders",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nyonlinerealty.com:jennifer-erazo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nyonlinerealty.com:chris-cintron",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nyonlinerealty.com:evelyn-maldonado",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nyonlinerealty.com:kostandin-terbaci",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nyonlinerealty.com:pollyana-sanchez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nyonlinerealty.com:cory-knox",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nyonlinerealty.com:scot-derough",
+     "reason": "label:not_target",
+     "detail": "Marketing"
+    },
+    {
+     "id": "web:nyonlinerealty.com:carl-iacona",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nyonlinerealty.com:viena-benito",
+     "reason": "label:not_target",
+     "detail": "Marketing"
+    },
+    {
+     "id": "web:nyonlinerealty.com:thea-edine",
+     "reason": "label:not_target",
+     "detail": "Administration Assistant"
+    },
+    {
+     "id": "web:nyonlinerealty.com:michael-cecilo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nyonlinerealty.com:fritz-cunanan",
+     "reason": "label:not_target",
+     "detail": "Admin Assistant"
+    },
+    {
+     "id": "web:nyonlinerealty.com:grace-santos",
+     "reason": "label:not_target",
+     "detail": "Admin Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nyonlinerealty.com:ACwAAAJ2etgBEZYZu4LNTjDPWcMJBfvGMFBi_SA",
+     "reason": "label:company_mismatch",
+     "detail": "NyOnlineRealty.com"
+    },
+    {
+     "id": "li:nyonlinerealty.com:ACwAAAJ2etgBEZYZu4LNTjDPWcMJBfvGMFBi_SA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.953
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:nyonlinerealty.com:mark-arenella",
+     "reason": "merge:duplicate",
+     "detail": "li:nyonlinerealty.com:ACwAAAJ2etgBEZYZu4LNTjDPWcMJBfvGMFBi_SA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nyonlinerealty.com:ACwAAAJ2etgBEZYZu4LNTjDPWcMJBfvGMFBi_SA",
+     "reason": "merge:name_variant",
+     "detail": "Mark Arenella (web:nyonlinerealty.com:mark-arenella)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.054,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000637,
+  "total_usd": 0.0616,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0616,
+  "usd_per_person": 0.0616
+ },
+ "timings": {
+  "total_seconds": 191.598,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.079,
+   "linkedin": 14.202,
+   "website": 166.328,
+   "extract": 0.036,
+   "label": 10.953,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-nyonlinerealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-nyonlinerealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0616,
+   "by_kind": {
+    "persona_profile": 0.054,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000164,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nyonlinerealty.com",
+    "record_id": "30d5b4f1-ba4c-4e44-a648-f3194b0e6fdf",
+    "identity": {
+     "attio_name": "New York Online Realty",
+     "site_name": "New York Online Realty",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ny-online-realty",
+     "linkedin": "https://www.linkedin.com/company/ny-online-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://nyonlinerealty.com/about"
+    ],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,326 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b14-find-krgre-com",
+ "label": "loop-oct09-b14-find-krgre-com",
+ "started": "2026-10-09T12:05:36Z",
+ "ended": "2026-10-09T12:07:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.944
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:krgre.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:krgre.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:krgre.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.598
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 56.585
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "xr:krgre.com:6",
+     "reason": "extract:duplicate",
+     "detail": "John W Royer / President / Partner"
+    },
+    {
+     "id": "xr:krgre.com:7",
+     "reason": "extract:duplicate",
+     "detail": "Paul Bloomfield / Executive Vice President / Partner"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.077
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:krgre.com:ACwAAADs4fABCW8BoWLkc81AxWhREoI35gtSaqA",
+     "reason": "label:not_target",
+     "detail": "Commercial Real Estate Sales & Leasing"
+    },
+    {
+     "id": "li:krgre.com:ACwAAAQMl4sBLWmUJyXwE9v97icJEhmQapwVRpY",
+     "reason": "label:not_target",
+     "detail": "Vice President Sales/Development"
+    },
+    {
+     "id": "li:krgre.com:ACwAAFH6UPgBtMfDiuW8Tp5vat_ICl8wvQHRBkA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krgre.com:michael-kohr",
+     "reason": "label:not_current",
+     "detail": "RETIRED EVP/PARTNER"
+    },
+    {
+     "id": "web:krgre.com:paul-bloomfield",
+     "reason": "label:title_noise",
+     "detail": "EXECUTIVE VP DEVELOPMENT / PARTNER"
+    },
+    {
+     "id": "web:krgre.com:william-werth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krgre.com:eric-morton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krgre.com:rob-gillie",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krgre.com:paulina-canini",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krgre.com:denny-connor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krgre.com:matt-degraw",
+     "reason": "label:not_target",
+     "detail": "Brokerage Associate / Property Manager"
+    },
+    {
+     "id": "web:krgre.com:ray-degraw",
+     "reason": "label:not_target",
+     "detail": "Brokerage Associate / Property Manager"
+    },
+    {
+     "id": "web:krgre.com:brent-garland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krgre.com:paul-trautman",
+     "reason": "label:not_target",
+     "detail": "Brokerage Associate / Property Manager"
+    },
+    {
+     "id": "web:krgre.com:greg-arndt",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:krgre.com:steve-hess",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:krgre.com:nancy-maugerdavis",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 23.964
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00098,
+  "total_usd": 0.061,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.061,
+  "usd_per_person": 0.0152
+ },
+ "timings": {
+  "total_seconds": 93.168,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.944,
+   "linkedin": 11.598,
+   "website": 56.585,
+   "extract": 0.077,
+   "label": 23.964,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-krgre-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-krgre-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.061,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000335,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "krgre.com",
+    "record_id": "24edc493-535b-4220-b208-945c9dd3f388",
+    "identity": {
+     "attio_name": "Kohr Royer Griffith",
+     "site_name": "Kohr Royer Griffith, Inc.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/kohr-royer-griffith",
+     "linkedin": "https://www.linkedin.com/company/kohr-royer-griffith",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'krgre'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://krgre.com/agents/",
+     "https://krgre.com/executive-team/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-park7group-com",
+ "label": "loop-oct09-b20-find-park7group-com",
+ "started": "2026-10-09T16:29:53Z",
+ "ended": "2026-10-09T16:30:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.232
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:park7group.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.465
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.606
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:park7group.com:ACwAAAMRZ2UBONHQ4FiiG447OPvVt6EWB0ktUUA",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:park7group.com:ACwAACCMGl0BavxEErJYBPwGtyURQ2Uleti9xPU",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:park7group.com:ACwAAEVbsfkBeXJpqfRu-MNQa8tiChpOLd8xaPQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:park7group.com:ACwAAB9_xKQBdbZMllfikU7EZ61WC-A0Mr_27ek",
+     "reason": "label:not_target",
+     "detail": "Community Assistant"
+    },
+    {
+     "id": "li:park7group.com:ACwAAAB346MB2hISoQew_-e5dSRdXggtxT8UsM0",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:park7group.com:paul-levine",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Development"
+    },
+    {
+     "id": "web:park7group.com:philip-smith",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Construction"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:park7group.com:ACwAAGqgm-UBgn7qrjlKzvLqGnWO1nWGEA5DHyc",
+     "reason": "label:company_mismatch",
+     "detail": "Park7Group"
+    },
+    {
+     "id": "li:park7group.com:ACwAAGqgm-UBgn7qrjlKzvLqGnWO1nWGEA5DHyc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:park7group.com:ACwAAD2MkMYB6gJ7IaGnzY7i0JR91UIfFOj5LKI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:park7group.com:ACwAAAtDSScBe3hmVruT7OmgM1OTDvq5JniID30",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.463
+  },
+  {
+   "name": "merge",
+   "arrived": 24,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "web:park7group.com:beejan-savabi",
+     "reason": "merge:duplicate",
+     "detail": "li:park7group.com:ACwAAAttFMUBBlE6EG7KF1n6B9OAdxOFRpGxYP0"
+    },
+    {
+     "id": "web:park7group.com:ron-gatehouse",
+     "reason": "merge:duplicate",
+     "detail": "li:park7group.com:ACwAAASJlXEBkvMDuVqjRZ9SUSMFCPvZI7s3yj0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:park7group.com:ACwAAAttFMUBBlE6EG7KF1n6B9OAdxOFRpGxYP0",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of operations"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.16,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000573,
+  "total_usd": 0.1606,
+  "accounts_searched": 1,
+  "people": 22,
+  "usd_per_account": 0.1606,
+  "usd_per_person": 0.0073
+ },
+ "timings": {
+  "total_seconds": 56.769,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.232,
+   "linkedin": 12.465,
+   "website": 23.606,
+   "extract": 0.002,
+   "label": 20.463,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-park7group-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-park7group-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1606,
+   "by_kind": {
+    "persona_profile": 0.16,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.00027,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "park7group.com",
+    "record_id": "69caaa17-ddf5-4721-a82b-32452738627d",
+    "identity": {
+     "attio_name": "Park7 Group",
+     "site_name": "Park7Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/park7-group",
+     "linkedin": "https://www.linkedin.com/company/park7-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 19
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.park7group.com/team"
+    ],
+    "people_found": 22,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 20
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

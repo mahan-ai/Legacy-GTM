@@ -1,0 +1,289 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-paramountpmg-com",
+ "label": "loop-oct09-b20-find-paramountpmg-com",
+ "started": "2026-10-09T16:30:30Z",
+ "ended": "2026-10-09T16:31:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.062
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:paramountpmg.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:paramountpmg.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.538
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.481
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.025
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:paramountpmg.com:ACwAAANyhV8BoTa26cBSPNFgS_eA64Hgz8dlTWg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:paramountpmg.com:makayla-blissmiller",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:paramountpmg.com:chris-jamieson",
+     "reason": "label:not_target",
+     "detail": "Realtor, Property Manager"
+    },
+    {
+     "id": "web:paramountpmg.com:miranda-larrin",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:paramountpmg.com:rachel-nilsen",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:paramountpmg.com:ACwAABgpmx4BrZZ3ACmwkq9H9gPlIP7aHOpFW5c",
+     "reason": "label:company_mismatch",
+     "detail": "Paramount property group"
+    },
+    {
+     "id": "li:paramountpmg.com:ACwAABgpmx4BrZZ3ACmwkq9H9gPlIP7aHOpFW5c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:paramountpmg.com:ACwAAANyhV8BoTa26cBSPNFgS_eA64Hgz8dlTWg",
+     "reason": "label:company_mismatch",
+     "detail": "Paramount Real Estate Group"
+    },
+    {
+     "id": "li:paramountpmg.com:ACwAAAINCScBiHNvC7MfWEeJnLrSh-D9joY17hA",
+     "reason": "label:company_mismatch",
+     "detail": "Paramount Property Management and Investing Group LLC. "
+    },
+    {
+     "id": "li:paramountpmg.com:ACwAAAINCScBiHNvC7MfWEeJnLrSh-D9joY17hA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.86
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:paramountpmg.com:heather-larrin",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountpmg.com:ACwAAA3e59cBY1YlLYjah5cVFqhJYHisvi-thDg"
+    },
+    {
+     "id": "li:paramountpmg.com:ACwAAEKL9jEB6V49bQqgyro52Dq2anrqE77ByLY",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountpmg.com:ACwAACdbN_ABkYH7VXBlN0qwCuTHBcbNjsm8nLE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:paramountpmg.com:ACwAAEKL9jEB6V49bQqgyro52Dq2anrqE77ByLY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:paramountpmg.com:ACwAACdbN_ABkYH7VXBlN0qwCuTHBcbNjsm8nLE"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000686,
+  "total_usd": 0.0647,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0647,
+  "usd_per_person": 0.0129
+ },
+ "timings": {
+  "total_seconds": 65.966,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.062,
+   "linkedin": 11.538,
+   "website": 41.481,
+   "extract": 0.025,
+   "label": 11.86,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-paramountpmg-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-paramountpmg-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0647,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000191,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "paramountpmg.com",
+    "record_id": "5716e704-9e6f-4681-96e0-b74189b6006c",
+    "identity": {
+     "attio_name": "Paramount Property Management Group",
+     "site_name": "Paramount Property Management Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/paramount-property-management-group",
+     "linkedin": "https://www.linkedin.com/company/paramount-property-management-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.paramountpmg.com/about"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "website": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

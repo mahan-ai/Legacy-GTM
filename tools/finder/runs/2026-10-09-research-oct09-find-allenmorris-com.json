@@ -1,0 +1,412 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-allenmorris-com",
+ "label": "research-oct09-find-allenmorris-com",
+ "started": "2026-10-09T12:18:28Z",
+ "ended": "2026-10-09T12:20:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.654
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:allenmorris.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 12.224
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 54.62
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:allenmorris.com:ACwAAAHj6HoBBUpTRraK3AHYi1IvHMTK2bP9GLA",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAADzlUMB0OyBrhhUzfPCwox4tY47ytUyrmM",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to President"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAALO35sBouPSLTjhNvfsOEG872TvBBSjl6A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAKTNBMBnc7UNB6y8sJrDi70mByXjHHnq1c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAGXwFMBsyATII3fjrZsxS9XdsptEoPrKts",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAN5Y1UBJFVk1M21ALr-9Fe5S_Cu6dfmEaQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAYlKGQB1zb-8sBALudrE3BINfuPH8kXFsk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAXCo9YBEhwsSl4e4HfMOqSHSTXluhXmrh8",
+     "reason": "label:not_target",
+     "detail": "Property Manager/ Leasing and Sales Agent"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAIHDrwBMSROM5bfCNNC_Qv_yLFcW9dOYcA",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Operations & Asset Management"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAmq-fsBr50VsH3lHeE4Qg66P71Ssr4DTY0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAB2zT8IBdHlN81TsEOvZWAwwhkHQf-aZ-7c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAR0GhEB6Zw-zUTU8AT6jf2AZlf3jpitwJI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAACCkk7oBJ0n9-GcTM5DN_zOCEDXhVw6-cf0",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Chairman & CEO"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAB8RFIBvEJ3Ld0Nfwz3VnQtRGWgEXj9tqg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAI94PsBvbbJyJM9yAchqWNceUmHKvOB7ck",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:allenmorris.com:carmine-berardi",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Capital Markets"
+    },
+    {
+     "id": "web:allenmorris.com:henry-pieiro",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Operations & Asset Management"
+    },
+    {
+     "id": "web:allenmorris.com:daniel-schwimmer",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "web:allenmorris.com:scott-flatley",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Construction"
+    },
+    {
+     "id": "web:allenmorris.com:nathan-hedges",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Acquisitions and Development, Southeast"
+    },
+    {
+     "id": "web:allenmorris.com:dennis-suarez",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Acquisitions and Development, Florida"
+    },
+    {
+     "id": "web:allenmorris.com:thad-adams",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Brokerage"
+    },
+    {
+     "id": "web:allenmorris.com:reve-attias",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:allenmorris.com:larry-cardinal",
+     "reason": "label:not_target",
+     "detail": "Director of Investments"
+    },
+    {
+     "id": "web:allenmorris.com:derek-cardenas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:allenmorris.com:bill-russell",
+     "reason": "label:not_target",
+     "detail": "Construction Manager, Southeast"
+    },
+    {
+     "id": "web:allenmorris.com:loaidyn-bolado",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:allenmorris.com:william-bell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:allenmorris.com:amanda-brown",
+     "reason": "label:not_target",
+     "detail": "Development Analyst"
+    },
+    {
+     "id": "web:allenmorris.com:luke-ellison",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:allenmorris.com:maricarmen-cabrera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:allenmorris.com:carlos-barrera",
+     "reason": "label:not_target",
+     "detail": "IT Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:allenmorris.com:ACwAAAOrkcEBdFl0QKN-ZN_Nf4Feg7kugWREfMY",
+     "reason": "label:company_mismatch",
+     "detail": "The Allen Morris Company"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAOrkcEBdFl0QKN-ZN_Nf4Feg7kugWREfMY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAKTNBMBnc7UNB6y8sJrDi70mByXjHHnq1c",
+     "reason": "label:company_mismatch",
+     "detail": "The Allen Morris Company"
+    },
+    {
+     "id": "li:allenmorris.com:ACwAAAN5Y1UBJFVk1M21ALr-9Fe5S_Cu6dfmEaQ",
+     "reason": "label:company_mismatch",
+     "detail": "Allen Morris Sales"
+    }
+   ],
+   "seconds": 32.09
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:allenmorris.com:allenmorris",
+     "reason": "merge:duplicate",
+     "detail": "li:allenmorris.com:ACwAAAOrkcEBdFl0QKN-ZN_Nf4Feg7kugWREfMY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:allenmorris.com:ACwAAAOrkcEBdFl0QKN-ZN_Nf4Feg7kugWREfMY",
+     "reason": "merge:name_variant",
+     "detail": "W Allen Morris (web:allenmorris.com:allenmorris)"
+    },
+    {
+     "id": "web:allenmorris.com:yazmin-gil",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/yazmin-gil-2676303"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000894,
+  "total_usd": 0.1119,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.1119,
+  "usd_per_person": 0.0373
+ },
+ "timings": {
+  "total_seconds": 99.602,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.654,
+   "linkedin": 12.224,
+   "website": 54.62,
+   "extract": 0.013,
+   "label": 32.09,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-allenmorris-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-allenmorris-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1119,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000453,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "allenmorris.com",
+    "record_id": "e5616bfa-952a-4c28-b0f6-beab1642b929",
+    "identity": {
+     "attio_name": "Allen Morris, Commercial and Multi-Family Real Estate Leader",
+     "site_name": "Allen Morris, Commercial and Multi-Family Real Estate Leader",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-allen-morris-company",
+     "linkedin": "https://www.linkedin.com/company/the-allen-morris-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://allenmorris.com/team/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,378 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-atriummanagement-com",
+ "label": "loop-oct09-b18-find-atriummanagement-com",
+ "started": "2026-10-09T16:21:33Z",
+ "ended": "2026-10-09T16:23:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.781
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:atriummanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:atriummanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.632
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:atriummanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 54.674
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.261
+  },
+  {
+   "name": "label",
+   "arrived": 40,
+   "passed": 25,
+   "stopped": [
+    {
+     "id": "li:atriummanagement.com:ACwAADFALSsBn69wdnBD0PAuLbIGt5fvcqGswOA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:atriummanagement.com:ACwAAE8fMeEBUl0_h8A_rPpz1bpOhibQR8nUtp4",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:atriummanagement.com:ACwAACYadLQBgrgDxQA-l3XZAMIc0iLhLYGZfZM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:atriummanagement.com:ACwAAA7hqUEBBnWxNVnsZpkauYu5IqqDq-hU4vI",
+     "reason": "label:not_target",
+     "detail": "Area Property Manager"
+    },
+    {
+     "id": "li:atriummanagement.com:ACwAACB_PPgBjB5Iu2vRNwyZ12umgJr_kWBlEXs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:atriummanagement.com:alexander-spock",
+     "reason": "label:not_target",
+     "detail": "Development Coordinator"
+    },
+    {
+     "id": "web:atriummanagement.com:alyssa-amodeo",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:atriummanagement.com:ana-lugo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:atriummanagement.com:bernabe-bernsoriano",
+     "reason": "label:not_target",
+     "detail": "Property Manager | Atrium"
+    },
+    {
+     "id": "web:atriummanagement.com:brittney-livingston",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:atriummanagement.com:candace-fudgeperez",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:atriummanagement.com:clarie-dacey",
+     "reason": "label:not_target",
+     "detail": "Office Administrator"
+    },
+    {
+     "id": "web:atriummanagement.com:chris-lewis",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:atriummanagement.com:dalila-cerezo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:atriummanagement.com:emma-maury",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:atriummanagement.com:ACwAABmbG4MB6a9Dp0A-bdCMR2q9XnN8Xe_zV_w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:atriummanagement.com:ACwAAE-HV9YBwydAHJKa0_sCrFyuEtSiD2u0760",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:atriummanagement.com:ACwAADLJWOoBrE2QOs7rHb09YO_PTqXKqVM6wj0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:atriummanagement.com:ACwAAEtzqIYBD-M_ixH3KUytK4iT5YVMCqxXyNU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:atriummanagement.com:ACwAADoLoiwB9wFFTwv-r7ec6NivOQdFg73KxAo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:atriummanagement.com:ACwAAF3MkJsBDqrwojA1MslO2faD9nFStbOdFZs",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:atriummanagement.com:adam-wonus",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:atriummanagement.com:mike-krause",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:atriummanagement.com:alex-odescalchi",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 23.639
+  },
+  {
+   "name": "merge",
+   "arrived": 25,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "web:atriummanagement.com:mike-krause",
+     "reason": "merge:duplicate",
+     "detail": "li:atriummanagement.com:ACwAABmbG4MB6a9Dp0A-bdCMR2q9XnN8Xe_zV_w"
+    },
+    {
+     "id": "web:atriummanagement.com:adam-wonus",
+     "reason": "merge:duplicate",
+     "detail": "li:atriummanagement.com:ACwAAAB-gO8BBe29Q3UNX0pSdiZ7LLjgKGG95R8"
+    },
+    {
+     "id": "li:atriummanagement.com:ACwAAFJ_HxEB68C2AAxNwle9iRkd3nv0V8r457k",
+     "reason": "merge:duplicate",
+     "detail": "li:atriummanagement.com:ACwAAArQY4cBAffB3RCvknHd6pleNtaIvR128a8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:atriummanagement.com:ACwAAFJ_HxEB68C2AAxNwle9iRkd3nv0V8r457k",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:atriummanagement.com:ACwAAArQY4cBAffB3RCvknHd6pleNtaIvR128a8"
+    },
+    {
+     "id": "li:atriummanagement.com:ACwAABmbG4MB6a9Dp0A-bdCMR2q9XnN8Xe_zV_w",
+     "reason": "merge:name_variant",
+     "detail": "Mike Krause (web:atriummanagement.com:mike-krause)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.152,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001051,
+  "total_usd": 0.1531,
+  "accounts_searched": 1,
+  "people": 22,
+  "usd_per_account": 0.1531,
+  "usd_per_person": 0.007
+ },
+ "timings": {
+  "total_seconds": 92.988,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.781,
+   "linkedin": 12.632,
+   "website": 54.674,
+   "extract": 0.261,
+   "label": 23.639,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-atriummanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-atriummanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1531,
+   "by_kind": {
+    "persona_profile": 0.152,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000351,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "atriummanagement.com",
+    "record_id": "4a217458-e101-4a93-923e-d14e03496e99",
+    "identity": {
+     "attio_name": "Atrium Management Company",
+     "site_name": "Atrium Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/atriummgmt",
+     "linkedin": "https://www.linkedin.com/company/atriummgmt",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 22
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.atriummanagement.com/our-team"
+    ],
+    "people_found": 22,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 5,
+     "Leasing agent": 15
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 5,
+   "Leasing agent": 15
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 19,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

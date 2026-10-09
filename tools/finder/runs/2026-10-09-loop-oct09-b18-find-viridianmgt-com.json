@@ -1,0 +1,268 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-viridianmgt-com",
+ "label": "loop-oct09-b18-find-viridianmgt-com",
+ "started": "2026-10-09T16:21:41Z",
+ "ended": "2026-10-09T16:22:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.884
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:viridianmgt.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:viridianmgt.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.645
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:viridianmgt.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:viridianmgt.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:viridianmgt.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 7.709
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:viridianmgt.com:ACwAABPQr3UBEW1xDHAGw5nNBRxuAxpW-Lmh0-0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:viridianmgt.com:ACwAABDae6wB8_FYwFW78j_buAwZOrSjN1cP2iE",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Operations"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:viridianmgt.com:ACwAABPQr3UBEW1xDHAGw5nNBRxuAxpW-Lmh0-0",
+     "reason": "label:company_mismatch",
+     "detail": "Just Management "
+    },
+    {
+     "id": "li:viridianmgt.com:ACwAAASqKl0B0q5FnhDWXfMFd5CMJeEJozaJeN8",
+     "reason": "label:company_mismatch",
+     "detail": "Viridian Management Group"
+    },
+    {
+     "id": "li:viridianmgt.com:ACwAAASqKl0B0q5FnhDWXfMFd5CMJeEJozaJeN8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:viridianmgt.com:ACwAAANZ9PEB3c2CaxO65XTRfd0TzqXA8Z_pBRw",
+     "reason": "label:company_mismatch",
+     "detail": "Viridian Management Group, LLC"
+    },
+    {
+     "id": "li:viridianmgt.com:ACwAAANZ9PEB3c2CaxO65XTRfd0TzqXA8Z_pBRw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 4.857
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.007,
+  "llm_usd": 7.9e-05,
+  "total_usd": 0.0631,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0631,
+  "usd_per_person": 0.0316
+ },
+ "timings": {
+  "total_seconds": 25.098,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.884,
+   "linkedin": 11.645,
+   "website": 7.709,
+   "extract": 0.0,
+   "label": 4.857,
+   "merge": 0.003,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-viridianmgt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-viridianmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0631,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "exa_search": 0.007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 7.9e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "viridianmgt.com",
+    "record_id": "4a90e189-94d2-4fb1-af7b-d7eb72c6264f",
+    "identity": {
+     "attio_name": "Viridian Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/viridian-management",
+     "linkedin": "https://www.linkedin.com/company/viridian-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

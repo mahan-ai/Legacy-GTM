@@ -1,0 +1,101 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "68293013-f50f-4054-9b23-6732cf717323",
+      "domain": "monticelloproperties.com",
+      "name": "Monticello Asset Management",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.rivercrestwaco.com/apartments/tx/waco/floor-plans",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed (A1) at RiverCrest Apartments",
+        "address_full": "66 Daughtrey Ave, Waco, TX 76706",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rivercrestwaco.com/apartments/tx/waco/floor-plans",
+        "still_live_on_feed": true,
+        "attribution": "RiverCrest Apartments (66 Daughtrey Ave, Waco, TX) is shown as 'Managed By: Monticello Properties' on rentable.co's aggregator listing (7 units currently available), and Waco, TX is one of the community cities listed on monticelloproperties.com/our-communities. The community's own site is rivercrestwaco.com."
+      },
+      "evidence": "monticelloproperties.com/our-communities lists a Waco, TX community among Monticello's Texas portfolio; rentable.co shows RiverCrest Apartments, 66 Daughtrey Ave, Waco, TX as 'Managed By: Monticello Properties' with 7 units available now (A1-A5, B1-B2); the community's own site rivercrestwaco.com/apartments/tx/waco/floor-plans confirms the same live floor plans.",
+      "unknowns": "monticelloproperties.com/our-communities is a JS single-page app that could not be read directly to cross-check the full roster of ~16 Texas communities, so the Waco match relied on a third-party aggregator's 'Managed By' tag rather than the firm's own site. No per-unit days-on-market figure exists for an apartment-community operator, so category is no_days by rule, not from a failed days search. A same-named 'Monticello West' senior-living community in Dallas (monticellowestlcs.com, A Place for Mom) was checked and excluded — it is an unrelated LCS senior-living operator, not Monticello Asset Management."
+    },
+    {
+      "account_id": "a895bcdf-58f0-434d-bc02-fd07fd244582",
+      "domain": "specializedpropertymanagementorlando.com",
+      "name": "Specialized Property Management Orlando",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Fetched specializedpropertymanagementorlando.com/search-rentals/ directly (122 W. Pine St, Ste 351, Orlando, FL 32801; Main 407-682-3355) — the page is JS-driven and returned only static company text, no listing data, via both curl and Exa fetch. Searched for an AppFolio/Rentvine/Buildium feed tied to this specific firm.",
+      "unknowns": "No confirmed live feed of Specialized Property Management Orlando's own was found. Two AppFolio feeds surfaced in search (orlando.appfolio.com/listings/listings and atriummanagement.appfolio.com/listings/listings) but their apply links/branding point to 'Orlando Real Estate Property Management' (orlandorealestatepropertymanagement.findigs.com) and to Atrium Management respectively — neither name nor address matches Specialized Property Management Orlando, so both were excluded as different firms rather than attributed. Could not rule out a listing widget hidden behind JS that neither curl nor the Exa fetch rendered."
+    },
+    {
+      "account_id": "25c80a18-5f93-48c3-b328-98f7b124b922",
+      "domain": "somliving.com",
+      "name": "South Oxford Management",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://livegrandscape.com/floorplans/blaze/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Blaze studio at Live Grandscape",
+        "address_full": "5750 Grandscape Blvd, The Colony, TX 75056",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://livegrandscape.com/floorplans/blaze/",
+        "still_live_on_feed": true,
+        "attribution": "somliving.com's homepage names 'Live Grandscape, The Colony, TX' as its Featured Community; livegrandscape.com is that community's own site, with its own floor-plan availability pages (Blaze has 2 units: #0722 available now, #0934 available Nov 17)."
+      },
+      "evidence": "somliving.com (South Oxford Management) homepage shows 'Featured Community... LIVE GRANDSCAPE, THE COLONY, TX'. livegrandscape.com/floorplans/blaze/ shows 2 available studio units; other floor plans on the same site (Maverick_1: 1, Garret: 3, Plano: 1, Roy: 4) add up to 11 available units checked across the community today.",
+      "unknowns": "somliving.com/search/ (the firm's full community directory) is a JS single-page app that returned no community list on fetch, so attribution relies on the homepage's named 'Featured Community' rather than a full roster read. As an apartment-community operator, no per-unit days-on-market figure exists, so category is no_days by rule."
+    },
+    {
+      "account_id": "030f48c6-33c8-4050-8732-2781bd96a028",
+      "domain": "realpropertymanagementcolorado.com",
+      "name": "Real Property Management Colorado",
+      "listing_model": "per-address",
+      "live_listings": 13,
+      "feed_url": "https://www.showmojo.com/61b3005046/listings/mapsearch",
+      "category": "with_days",
+      "listing": {
+        "name": "2000 Irving St",
+        "address_full": "2000 Irving St, Denver, CO 98211 (Zillow: Denver, CO 80211)",
+        "days": 52,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-17",
+        "source_url": "https://www.zillow.com/homes/2000-Irving-St-Denver,-CO-80204_rb/",
+        "still_live_on_feed": true,
+        "attribution": "2000 Irving St appears on Real Property Management Colorado's own ShowMojo feed (showmojo.com/61b3005046/listings/mapsearch, page titled 'Real Property Management Colorado') with the matching address, description, and www.303rent.com / RPM Colorado branding; Zillow's rental listing for the same address shows the identical remodel description and rent history."
+      },
+      "evidence": "ShowMojo feed titled 'Real Property Management Colorado' lists 2000 Irving St, Denver, CO at $3,200/mo (price dropped from $3,500 listed 8/17/2026 to $3,300 on 9/14, then $3,200 on 9/30). Zillow's Price History for the same address shows the latest 'Listed for rent' event on 8/17/2026 (Zillow resolves the address to zip 80211, not 80204 used in the URL) — 52 days before today, 2026-10-08.",
+      "unknowns": "Checked only 3 of the ~13 listings visible on the ShowMojo feed for days signals (budget-limited): 1415 N Raleigh St was listed 5/21/2026 on Zillow (140+ days — excluded as too old, never picked despite being the oldest on the feed), and 3401 Vrain St resolved on Zillow to an unrelated for-sale match. Did not confirm 2000 Irving St is the single oldest under-70-day listing among all ~13 — it is the oldest one verified within budget."
+    },
+    {
+      "account_id": "37c0f268-4246-4332-b20e-18e56ca2fef7",
+      "domain": "quorumrealestate.com",
+      "name": "Quorum Real Estate & Property Management Inc.",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://quorumrealestate.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "2111 Nob Hill Ave N #2111A",
+        "address_full": "2111-13 Nob Hill Ave N #2111A, Seattle, WA 98109",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://quorumrealestate.appfolio.com/listings/detail/1c7be6c1-4094-435e-938d-67d289ca9a01",
+        "still_live_on_feed": true,
+        "attribution": "Listed today on Quorum's own AppFolio feed at quorumrealestate.appfolio.com/listings (exact address match, listing_id 36, lowest among non-checked IDs); quorumrealestate.com links to an '/appfolio-login' page confirming the firm uses AppFolio."
+      },
+      "evidence": "quorumrealestate.appfolio.com/listings currently shows 14 live Seattle-area rental units. Checked the three lowest listing_id (oldest-looking) units on Zillow for a days figure: #1 (1800 Taylor Ave N #110) resolved to a different, sold unit (#3) with no rental price history; #10 (1315 NE 47th St #A) resolved to the wrong city entirely (Doylestown, PA); #36 (2111A Nob Hill Ave N) matched the exact address but Zillow showed only an Estimated Rent, no Price History/days data.",
+      "unknowns": "No explicit days figure (Zillow/MLS/Zumper/HotPads) could be obtained for any Quorum listing within the 3 addresses checked (budget-limited to 6 Exa calls); other unit listing_ids (198, 243, 292, 293, 341, 342, 344, 345, 346, 347) were not individually dated. 2111A Nob Hill is picked as the oldest attributable live listing checked, filed as no_days since no source gave a days number."
+    }
+  ]
+}

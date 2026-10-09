@@ -1,0 +1,258 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-millerchicagorealestate-com",
+ "label": "research-oct09-find-millerchicagorealestate-com",
+ "started": "2026-10-09T12:36:10Z",
+ "ended": "2026-10-09T12:37:43Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.569
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:millerchicagorealestate.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:millerchicagorealestate.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.636
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 61.26
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "xr:millerchicagorealestate.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Ashley / Broker Assistant"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.025
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:millerchicagorealestate.com:chris-pezza",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:millerchicagorealestate.com:marisa-trzebny",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:millerchicagorealestate.com:amanda-woods",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:millerchicagorealestate.com:ACwAAAxQjaMBW6Bp-nYA1iH06-LHqKifFYBWAIc",
+     "reason": "label:company_mismatch",
+     "detail": "Miller Chicago"
+    },
+    {
+     "id": "li:millerchicagorealestate.com:ACwAAAxQjaMBW6Bp-nYA1iH06-LHqKifFYBWAIc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.134
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:millerchicagorealestate.com:andrea-miller",
+     "reason": "merge:duplicate",
+     "detail": "li:millerchicagorealestate.com:ACwAAAxQjaMBW6Bp-nYA1iH06-LHqKifFYBWAIc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0008,
+  "total_usd": 0.0528,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0528,
+  "usd_per_person": 0.0176
+ },
+ "timings": {
+  "total_seconds": 86.624,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.569,
+   "linkedin": 11.636,
+   "website": 61.26,
+   "extract": 0.025,
+   "label": 10.134,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-millerchicagorealestate-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-millerchicagorealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0528,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000156,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "millerchicagorealestate.com",
+    "record_id": "e1aed4d9-954d-4e5d-930a-a77dd8a9a8cb",
+    "identity": {
+     "attio_name": "Miller Chicago Real Estate",
+     "site_name": "Miller Chicago Real Estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/miller-chicago-real-estate",
+     "linkedin": "https://www.linkedin.com/company/miller-chicago-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.millerchicagorealestate.com/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

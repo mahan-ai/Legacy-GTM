@@ -1,0 +1,300 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-sunworldgroup-com",
+ "label": "research-oct09b-find-sunworldgroup-com",
+ "started": "2026-10-09T13:38:32Z",
+ "ended": "2026-10-09T13:39:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.409
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:sunworldgroup.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:sunworldgroup.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:sunworldgroup.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:sunworldgroup.com:E:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:sunworldgroup.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:sunworldgroup.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:sunworldgroup.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:sunworldgroup.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/the-sunworld-group-inc. -> https://www.linkedin.com/company/the-sunworld-group-inc"
+    }
+   ],
+   "seconds": 20.799
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:sunworldgroup.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 38.602
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.014
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:sunworldgroup.com:ACwAADTawQYBqfE72yQXUFPPBT0bAdZOs9JSNl0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sunworldgroup.com:john-doe",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sunworldgroup.com:ACwAADTawQYBqfE72yQXUFPPBT0bAdZOs9JSNl0",
+     "reason": "label:company_mismatch",
+     "detail": "The SunWorld Group Inc."
+    },
+    {
+     "id": "li:sunworldgroup.com:ACwAAA_F8v8BDdoVO3LyE73AuZjxA9_Fk6u6w3U",
+     "reason": "label:company_mismatch",
+     "detail": "The SunWorld Group Inc."
+    },
+    {
+     "id": "li:sunworldgroup.com:ACwAAA_F8v8BDdoVO3LyE73AuZjxA9_Fk6u6w3U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:sunworldgroup.com:jane-smith",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.762
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:sunworldgroup.com:ACwAAA_F8v8BDdoVO3LyE73AuZjxA9_Fk6u6w3U",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA_F8v8BDdoVO3LyE73AuZjxA9_Fk6u6w3U -> https://www.linkedin.com/in/lena-alsteen-b6775a74"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000614,
+  "total_usd": 0.0956,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0956,
+  "usd_per_person": 0.0478
+ },
+ "timings": {
+  "total_seconds": 73.586,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.409,
+   "linkedin": 20.799,
+   "website": 38.602,
+   "extract": 0.014,
+   "label": 12.762,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-sunworldgroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-sunworldgroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0956,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000154,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sunworldgroup.com",
+    "record_id": "22bff310-01e7-499d-86f1-dab38aff9495",
+    "identity": {
+     "attio_name": "SunWorld Group Property Management",
+     "site_name": "SunWorld Group Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-sunworld-group-inc.",
+     "linkedin": "https://www.linkedin.com/company/the-sunworld-group-inc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/the-sunworld-group-inc. -> https://www.linkedin.com/company/the-sunworld-group-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.sunworldgroup.com/our-team"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "sunworldgroup.com",
+     "old": "https://www.linkedin.com/company/the-sunworld-group-inc.",
+     "new": "https://www.linkedin.com/company/the-sunworld-group-inc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

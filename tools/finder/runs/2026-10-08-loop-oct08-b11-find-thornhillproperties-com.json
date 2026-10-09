@@ -1,0 +1,446 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-thornhillproperties-com",
+ "label": "loop-oct08-b11-find-thornhillproperties-com",
+ "started": "2026-10-08T21:45:18Z",
+ "ended": "2026-10-08T21:46:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.062
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:thornhillproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.943
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:thornhillproperties.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 51.068
+  },
+  {
+   "name": "extract",
+   "arrived": 26,
+   "passed": 26,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:thornhillproperties.com:10",
+     "reason": "extract:site_email",
+     "detail": "msobetsky@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:11",
+     "reason": "extract:site_email",
+     "detail": "cjankauskas@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:12",
+     "reason": "extract:site_email",
+     "detail": "klaughlin@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:13",
+     "reason": "extract:site_email",
+     "detail": "bvogel@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:14",
+     "reason": "extract:site_email",
+     "detail": "kquintanal@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:15",
+     "reason": "extract:site_email",
+     "detail": "dwaicker@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:17",
+     "reason": "extract:site_email",
+     "detail": "kteta@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:18",
+     "reason": "extract:site_email",
+     "detail": "lavgerinos@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:19",
+     "reason": "extract:site_email",
+     "detail": "jpeak@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:20",
+     "reason": "extract:site_email",
+     "detail": "kdial@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:21",
+     "reason": "extract:site_email",
+     "detail": "jstewart@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:22",
+     "reason": "extract:site_email",
+     "detail": "hbrewer@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:23",
+     "reason": "extract:site_email",
+     "detail": "bnorris@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:24",
+     "reason": "extract:site_email",
+     "detail": "hhathaway@thornhillproperties.com"
+    },
+    {
+     "id": "xr:thornhillproperties.com:25",
+     "reason": "extract:site_email",
+     "detail": "lpanos@thornhillproperties.com"
+    }
+   ],
+   "seconds": 0.159
+  },
+  {
+   "name": "label",
+   "arrived": 32,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:thornhillproperties.com:ACwAAGNHFxgB7XDsEpP4DHP-NEIGAwbOENojr-Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thornhillproperties.com:rita-dore",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:thornhillproperties.com:josh-mandela",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:thornhillproperties.com:blake-hoskins",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:thornhillproperties.com:latisha-battle",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thornhillproperties.com:brendan-oreilly",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thornhillproperties.com:peter-githongo",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:thornhillproperties.com:allyson-dove",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:thornhillproperties.com:luis-lopez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thornhillproperties.com:angie-gavin",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:thornhillproperties.com:marcus-sobetsky",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thornhillproperties.com:cara-jankauskas",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:thornhillproperties.com:kim-laughlin",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:thornhillproperties.com:beth-vogel",
+     "reason": "label:not_target",
+     "detail": "Property Management Coordinator"
+    },
+    {
+     "id": "web:thornhillproperties.com:kathy-quintanal",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:thornhillproperties.com:denise-waicker",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:thornhillproperties.com:lacey-avgerinos",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:thornhillproperties.com:jason-peak",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:thornhillproperties.com:kathleen-dial",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:thornhillproperties.com:joy-stewart",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thornhillproperties.com:brandon-norris",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thornhillproperties.com:ACwAACLLK1kBQv_boLea6bYuxLXqyBEYqo5k2mo",
+     "reason": "label:company_mismatch",
+     "detail": "Thornhill Properties Inc."
+    },
+    {
+     "id": "li:thornhillproperties.com:ACwAACLLK1kBQv_boLea6bYuxLXqyBEYqo5k2mo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thornhillproperties.com:ACwAADDIq5EBCDj6ztAQeh4NEz-ASRekT4U-_Y0",
+     "reason": "label:company_mismatch",
+     "detail": "Thornhill Properties Inc."
+    },
+    {
+     "id": "li:thornhillproperties.com:ACwAADDIq5EBCDj6ztAQeh4NEz-ASRekT4U-_Y0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.07
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:thornhillproperties.com:louis-panos",
+     "reason": "merge:duplicate",
+     "detail": "li:thornhillproperties.com:ACwAAASskgsBGeG19kSgMUSmLs7OIGF6lK829_4"
+    },
+    {
+     "id": "web:thornhillproperties.com:hunter-brewer",
+     "reason": "merge:duplicate",
+     "detail": "li:thornhillproperties.com:ACwAADDIq5EBCDj6ztAQeh4NEz-ASRekT4U-_Y0"
+    },
+    {
+     "id": "web:thornhillproperties.com:michael-mackay",
+     "reason": "merge:duplicate",
+     "detail": "li:thornhillproperties.com:ACwAABSQQsYB_jYzTt1q6oqwxEbohHKI8X2-MRQ"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001081,
+  "total_usd": 0.0651,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0651,
+  "usd_per_person": 0.0081
+ },
+ "timings": {
+  "total_seconds": 93.303,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 6.062,
+   "linkedin": 13.943,
+   "website": 51.068,
+   "extract": 0.159,
+   "label": 22.07,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-thornhillproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-thornhillproperties-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-thornhillproperties-com-site-email-facts.json",
+  "site_emails": 4,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0651,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000392,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "thornhillproperties.com",
+    "record_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+    "identity": {
+     "attio_name": "Thornhill Properties Incorporated",
+     "site_name": "Thornhill Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/thornhill-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/thornhill-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/thornhill-properties-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.thornhillproperties.com/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 3,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

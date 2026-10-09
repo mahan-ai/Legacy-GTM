@@ -1,0 +1,627 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-foresidemanagement-com",
+ "label": "loop-oct09-b17-find-foresidemanagement-com",
+ "started": "2026-10-09T16:19:33Z",
+ "ended": "2026-10-09T16:21:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.834
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:foresidemanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:foresidemanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:foresidemanagement.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.79
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 96.672
+  },
+  {
+   "name": "extract",
+   "arrived": 39,
+   "passed": 39,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:foresidemanagement.com:0",
+     "reason": "extract:site_email",
+     "detail": "jeff@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:1",
+     "reason": "extract:site_email",
+     "detail": "kirsten@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:2",
+     "reason": "extract:site_email",
+     "detail": "naomi@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:3",
+     "reason": "extract:site_email",
+     "detail": "dsanborn@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:4",
+     "reason": "extract:site_email",
+     "detail": "emaki@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:5",
+     "reason": "extract:site_email",
+     "detail": "hespey@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:6",
+     "reason": "extract:site_email",
+     "detail": "kgoodwin@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:7",
+     "reason": "extract:site_email",
+     "detail": "pfitzgerald@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:8",
+     "reason": "extract:site_email",
+     "detail": "mburdick@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:9",
+     "reason": "extract:site_email",
+     "detail": "ehein@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:10",
+     "reason": "extract:site_email",
+     "detail": "bbenfield@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:11",
+     "reason": "extract:site_email",
+     "detail": "tcolon@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:12",
+     "reason": "extract:site_email",
+     "detail": "lmerrick@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:13",
+     "reason": "extract:site_email",
+     "detail": "blamontagne@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:14",
+     "reason": "extract:site_email",
+     "detail": "ctetreau@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:15",
+     "reason": "extract:site_email",
+     "detail": "rbrann@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:16",
+     "reason": "extract:site_email",
+     "detail": "cthibeault@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:17",
+     "reason": "extract:site_email",
+     "detail": "amcmanus@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:18",
+     "reason": "extract:site_email",
+     "detail": "tcornell@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:19",
+     "reason": "extract:site_email",
+     "detail": "alambert@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:20",
+     "reason": "extract:site_email",
+     "detail": "rfaley@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:21",
+     "reason": "extract:site_email",
+     "detail": "rkrause@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:22",
+     "reason": "extract:site_email",
+     "detail": "bmichaud@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:23",
+     "reason": "extract:site_email",
+     "detail": "tgraham@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:24",
+     "reason": "extract:site_email",
+     "detail": "echase@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:25",
+     "reason": "extract:site_email",
+     "detail": "mpinkham@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:26",
+     "reason": "extract:site_email",
+     "detail": "jleonard@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:27",
+     "reason": "extract:site_email",
+     "detail": "asuarez@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:28",
+     "reason": "extract:site_email",
+     "detail": "onyirabahire@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:29",
+     "reason": "extract:site_email",
+     "detail": "mclinch@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:30",
+     "reason": "extract:site_email",
+     "detail": "mmcdaniel@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:31",
+     "reason": "extract:site_email",
+     "detail": "smoore@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:32",
+     "reason": "extract:site_email",
+     "detail": "dviger@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:33",
+     "reason": "extract:site_email",
+     "detail": "dmorgan@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:34",
+     "reason": "extract:site_email",
+     "detail": "mtrumble@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:35",
+     "reason": "extract:site_email",
+     "detail": "mgardner@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:36",
+     "reason": "extract:site_email",
+     "detail": "aberube@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:37",
+     "reason": "extract:site_email",
+     "detail": "jsavage@foresidemanagement.com"
+    },
+    {
+     "id": "xr:foresidemanagement.com:38",
+     "reason": "extract:site_email",
+     "detail": "kklauss@foresidemanagement.com"
+    }
+   ],
+   "seconds": 0.254
+  },
+  {
+   "name": "label",
+   "arrived": 40,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:foresidemanagement.com:kirsten-martin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foresidemanagement.com:donald-sanborn",
+     "reason": "label:not_target",
+     "detail": "CMCA, AMS- Senior Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:emily-maki",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:heidi-espey",
+     "reason": "label:not_target",
+     "detail": "CMCA, AMS \u2013 Senior Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:karen-goodwin",
+     "reason": "label:not_target",
+     "detail": "CMCA \u2013 Senior Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:peter-fitzgerald",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:megan-burdick",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:emily-hein",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:brian-benfield",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:teresa-colon",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:laura-merrick",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:brandon-lamontagne",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:cody-tetreau",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:ron-brann",
+     "reason": "label:not_target",
+     "detail": "CMCA, CAM -Senior Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:colleen-thibeault",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:annie-mcmanus",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:theresa-cornell",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:anna-lambert",
+     "reason": "label:not_target",
+     "detail": "COS \u2013 Senior Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:ryan-faley",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:regina-krause",
+     "reason": "label:not_target",
+     "detail": "LSW \u2013 Residental Services Coordinator"
+    },
+    {
+     "id": "web:foresidemanagement.com:beth-michaud",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:foresidemanagement.com:tammy-graham",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:eric-chase",
+     "reason": "label:not_target",
+     "detail": "-Senior Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:marlea-pinkham",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:jack-leonard",
+     "reason": "label:not_target",
+     "detail": "Assisant Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:andrea-suarez",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:odette-nyirabahire",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:michelle-clinch",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:foresidemanagement.com:michael-mcdaniel",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:foresidemanagement.com:stephanie-moore",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:foresidemanagement.com:deanna-viger",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foresidemanagement.com:dandre-morgan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foresidemanagement.com:mike-trumble",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foresidemanagement.com:michaela-gardner",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:alanna-berube",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:foresidemanagement.com:jon-savage",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:foresidemanagement.com:karyn-klauss",
+     "reason": "label:not_target",
+     "detail": "Service Administrator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:foresidemanagement.com:jeff-martin",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:foresidemanagement.com:naomi-gardner",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.499
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:foresidemanagement.com:jeff-martin",
+     "reason": "merge:duplicate",
+     "detail": "li:foresidemanagement.com:ACwAAAXwqggBlHFSTI6hmvW-LAJj5BH3t19l4fE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:foresidemanagement.com:ACwAAAXwqggBlHFSTI6hmvW-LAJj5BH3t19l4fE",
+     "reason": "merge:name_variant",
+     "detail": "Jeff Martin (web:foresidemanagement.com:jeff-martin)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.054,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001294,
+  "total_usd": 0.0553,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0553,
+  "usd_per_person": 0.0277
+ },
+ "timings": {
+  "total_seconds": 127.049,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.834,
+   "linkedin": 11.79,
+   "website": 96.672,
+   "extract": 0.254,
+   "label": 15.499,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-foresidemanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-foresidemanagement-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-foresidemanagement-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0553,
+   "by_kind": {
+    "persona_profile": 0.054,
+    "llm_extract": 0.0011,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000219,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "foresidemanagement.com",
+    "record_id": "35a6458f-fb5b-4fb4-9ca7-4767dddaa6f1",
+    "identity": {
+     "attio_name": "Foreside Real Estate Management",
+     "site_name": "Foreside Real Estate Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/foreside-real-estate-management",
+     "linkedin": "https://www.linkedin.com/company/foreside-real-estate-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.foresidemanagement.com/about-foreside-property-management-maine/our-team-maine-property-management/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

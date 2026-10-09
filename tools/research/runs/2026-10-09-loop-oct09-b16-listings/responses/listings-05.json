@@ -1,0 +1,49 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "3211ef23-ba73-47ba-a78c-99b13715d17f",
+      "domain": "murnproperties.com",
+      "name": "Murn Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://murnproperties.com/portfolios/the-zenith/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio (S1) at The Zenith",
+        "address_full": "511 W Pratt St, Baltimore, MD 21201",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://zenithapts.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "murnproperties.com/portfolios/the-zenith/ names zenithapts.com as this community's own leasing site, matching address 511 W Pratt St, Baltimore MD 21201."
+      },
+      "evidence": "murnproperties.com/portfolios/ lists Murn's managed communities; The Zenith (511 W Pratt St, Baltimore, MD 21201, high-rise, 191 units) links out to its own leasing site zenithapts.com. zenithapts.com/floorplans shows live pricing for multiple floor plans today (e.g. 'S1 Studio 1 bath 587 sq. ft. Starting at $1,600'), confirming availability; as an apartment-community operator there is no per-unit days-on-market figure.",
+      "unknowns": "zenithapts.com's floor-plan page lists starting prices for multiple plans without per-unit 'available now' dates, so could not confirm which specific unit number is open today or how long it's been vacant. Other Murn communities (Park at Winterset, Poplar Glen) were found but not checked for availability within budget."
+    },
+    {
+      "account_id": "341595dd-2e2f-4508-b61b-d1fccd93c764",
+      "domain": "heldproperties.com",
+      "name": "Held Properties, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.heldproperties.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 205 at White Magnolia",
+        "address_full": "17720 W Magnolia Blvd, Encino, CA 91316",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://homefinder.com/rentals/details/17720-Magnolia-Blvd_Encino_CA_91316_M25524-18888",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "heldproperties.com/apartments/ lists this property (17720 W Magnolia Blvd, Encino) in Held's own portfolio, naming it 'Developed by Held Properties, Inc. and Yarmouth HFP, LLC'; third-party listing sites (Homefinder, Highrises, Rentable) show the same address/community currently marketing an available unit."
+      },
+      "evidence": "heldproperties.com/apartments/ lists two properties in Held's current portfolio: 17720 W Magnolia Blvd, Encino, CA (White Magnolia) and 4421 Murietta Ave, Sherman Oaks, CA (Santorini Villas). Held's own property pages describe both as 50-unit and 24-unit communities respectively but carry no live availability widget. Checking third-party rental aggregators: Homefinder shows White Magnolia 'Unit 205 currently available' at $3,204/mo, and Apartments.com shows Santorini Villas with 1 available unit in each of its two floor plans ('Unit 05' and 'Unit 15', availability 'Now'). As an apartment-community operator there is no per-unit days-on-market figure, so category is no_days; picking White Magnolia since it is listed first in Held's own portfolio page.",
+      "unknowns": "heldproperties.com's own pages for these communities do not embed a live availability feed, so confirmation of the specific open unit relies on third-party aggregators (Homefinder/Apartments.com) rather than Held's own site directly; could not verify a days-on-market figure for either community since apartment-community listings carry none."
+    }
+  ]
+}

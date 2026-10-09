@@ -1,0 +1,452 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-reisinvest-com",
+ "label": "loop-oct09-b18-find-reisinvest-com",
+ "started": "2026-10-09T16:23:08Z",
+ "ended": "2026-10-09T16:25:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.195
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:reisinvest.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:reisinvest.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.587
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 71.515
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:reisinvest.com:0",
+     "reason": "extract:site_email",
+     "detail": "debbia@reisinvest.com"
+    },
+    {
+     "id": "xr:reisinvest.com:4",
+     "reason": "extract:site_email",
+     "detail": "adrienner@reisinvest.com"
+    },
+    {
+     "id": "xr:reisinvest.com:5",
+     "reason": "extract:site_email",
+     "detail": "darria@reisinvest.com"
+    },
+    {
+     "id": "xr:reisinvest.com:6",
+     "reason": "extract:site_email",
+     "detail": "aprill@reisinvest.com"
+    }
+   ],
+   "seconds": 0.018
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:reisinvest.com:ACwAAAC1j9QBDP_wU2ZmnbfeiUAnErJI6pgdC1A",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAALPe1YB9fx9oaed3qziMFp4Q5k07LBVhBM",
+     "reason": "label:not_target",
+     "detail": "Senior Technology Research Engineer"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAEQeScBvz5HiLmyhoBS98LwmMvvmLpUqjM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAKgCAUBdcMZoh0sPImKuA7RGv72wa8zYiM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAVliAoBgmX7E1x5c-rVxAjwtsw3n4szrQg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAUihHMBcE7wWCIcCWH0kEMOnIEL4zgEDJg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAJDzRcBvXcYnhirqESd0eNdsOYvjmF8-Zw",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent/Investment Consultant"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAJnkVYBQ6TgTlMDnB0-I8fosK2tWp78zBE",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAA4unwQBG72dvAMLT0HWr6nXDN0gmwNz2xE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAmr9ZgBTGx1EauQJOQo5Qp25b1OHUxKAWM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAw0m_8BSL9sGOGr1lPghzVk5vPVwxKX87g",
+     "reason": "label:not_target",
+     "detail": "Administrator"
+    },
+    {
+     "id": "web:reisinvest.com:chad-anderson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:reisinvest.com:don-campbell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:reisinvest.com:adrienne-ray",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:reisinvest.com:darria-murphy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:reisinvest.com:april-lanier",
+     "reason": "label:not_target",
+     "detail": "Lead Admin., Asst. Bookkeeper, Asst. Office Manager"
+    },
+    {
+     "id": "web:reisinvest.com:peg-zahler",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:reisinvest.com:ACwAAAK4nVMBoObC91h6AjGxeQmSQUrsiUTDQfY",
+     "reason": "label:company_mismatch",
+     "detail": "Real Estate Investment"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAK4nVMBoObC91h6AjGxeQmSQUrsiUTDQfY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAASU76IByMcWZpOLFxc_QX_HWBubPe6ab0s",
+     "reason": "label:company_mismatch",
+     "detail": "Real Estate Investment Services Corporation"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAASU76IByMcWZpOLFxc_QX_HWBubPe6ab0s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAeU_FcBfczwkMGTSdjbkKdSUxERMvBaOyE",
+     "reason": "label:company_mismatch",
+     "detail": "Real Estate Solution & Investment Services"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAeU_FcBfczwkMGTSdjbkKdSUxERMvBaOyE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAEQeScBvz5HiLmyhoBS98LwmMvvmLpUqjM",
+     "reason": "label:company_mismatch",
+     "detail": "Hudson Community Incubator"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAABKyykMBqp0004MKAMbS2RHe2nHPb3ArDVQ",
+     "reason": "label:company_mismatch",
+     "detail": "Real Estate Investment "
+    },
+    {
+     "id": "li:reisinvest.com:ACwAABKyykMBqp0004MKAMbS2RHe2nHPb3ArDVQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAHPfqgBehttPvaGhBdJAZrkT-25igjfBQ8",
+     "reason": "label:company_mismatch",
+     "detail": "The Agency Real Estate Investment Services"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAHPfqgBehttPvaGhBdJAZrkT-25igjfBQ8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAUUj_kBsjEOQgGRfObOZRZQ8O2daOSdSoE",
+     "reason": "label:company_mismatch",
+     "detail": "Real Estate Investment Management Services, Inc."
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAUUj_kBsjEOQgGRfObOZRZQ8O2daOSdSoE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAVliAoBgmX7E1x5c-rVxAjwtsw3n4szrQg",
+     "reason": "label:company_mismatch",
+     "detail": "CommUNITY Restoration Foundation Center"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAACwsa1oB2HhApCLJjnFU7vlqfW_ChdrCZD4",
+     "reason": "label:company_mismatch",
+     "detail": "Real Estate Investment Educational Services, LLC"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAACwsa1oB2HhApCLJjnFU7vlqfW_ChdrCZD4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAAq2DgBGDOyu7Fns-LZCx6mvsLsyzn9a1k",
+     "reason": "label:company_mismatch",
+     "detail": "Investment Real Estate Services"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAAq2DgBGDOyu7Fns-LZCx6mvsLsyzn9a1k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAUihHMBcE7wWCIcCWH0kEMOnIEL4zgEDJg",
+     "reason": "label:company_mismatch",
+     "detail": "Peace Power Press LLC"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAJnkVYBQ6TgTlMDnB0-I8fosK2tWp78zBE",
+     "reason": "label:company_mismatch",
+     "detail": "Self-employed"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAA4unwQBG72dvAMLT0HWr6nXDN0gmwNz2xE",
+     "reason": "label:company_mismatch",
+     "detail": "42 Park Mall Holdings"
+    },
+    {
+     "id": "li:reisinvest.com:ACwAAAmr9ZgBTGx1EauQJOQo5Qp25b1OHUxKAWM",
+     "reason": "label:company_mismatch",
+     "detail": "Village Associates Real Estate"
+    },
+    {
+     "id": "web:reisinvest.com:debbi-anderson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:reisinvest.com:denny-anderson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 38.268
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:reisinvest.com:debbi-anderson",
+     "reason": "merge:duplicate",
+     "detail": "li:reisinvest.com:ACwAAAONnqkBOBeqWzFmJ3R9-9Q7GU8PtS8qiHE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.14,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001227,
+  "total_usd": 0.1412,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.1412,
+  "usd_per_person": 0.0094
+ },
+ "timings": {
+  "total_seconds": 124.583,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.195,
+   "linkedin": 13.587,
+   "website": 71.515,
+   "extract": 0.018,
+   "label": 38.268,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-reisinvest-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-reisinvest-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-reisinvest-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1412,
+   "by_kind": {
+    "persona_profile": 0.14,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 22,
+    "distinct_rows": 22,
+    "batches": 1,
+    "answered": 22,
+    "retried": 0,
+    "usd": 0.000602,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "reisinvest.com",
+    "record_id": "432c9901-fb8c-4575-ab33-5e2716de70d0",
+    "identity": {
+     "attio_name": "Real Estate Investment Services",
+     "site_name": "Real Estate Investment Services",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/reisinvest",
+     "linkedin": "https://www.linkedin.com/company/reisinvest",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'reisinvest'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 20
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://reisinvest.com/meet-our-brokers/"
+    ],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 15
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 15
+  },
+  "found_via_counts": {
+   "linkedin": 13,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

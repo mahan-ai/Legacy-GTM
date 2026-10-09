@@ -1,0 +1,322 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-westendmgt-com",
+ "label": "research-oct09b-find-westendmgt-com",
+ "started": "2026-10-09T13:42:02Z",
+ "ended": "2026-10-09T13:43:26Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.523
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:westendmgt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:westendmgt.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.435
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:westendmgt.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 51.413
+  },
+  {
+   "name": "extract",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.1
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "li:westendmgt.com:ACwAAAH495AB9BR5ecV7mUnEoFyFcqLdm_lev34",
+     "reason": "label:not_target",
+     "detail": "Leasing Coordinator / Realtor"
+    },
+    {
+     "id": "web:westendmgt.com:lisa-platt",
+     "reason": "label:not_target",
+     "detail": "Director of Finance and Operations"
+    },
+    {
+     "id": "web:westendmgt.com:erica-switzer",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Operations"
+    },
+    {
+     "id": "web:westendmgt.com:alyssa-belch",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:westendmgt.com:mirian-ramosserrano",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:westendmgt.com:katelyn-keller",
+     "reason": "label:not_target",
+     "detail": "Office and Accounting Coordinator II"
+    },
+    {
+     "id": "web:westendmgt.com:stephanie-abele",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:westendmgt.com:jennifer-guentz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:westendmgt.com:mandy-hughes",
+     "reason": "label:not_target",
+     "detail": "Property Manager - Austin Portfolio"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:westendmgt.com:ACwAAAKZfKEB9rDubAnjrlM_XPrwglQTKnZ6XLo",
+     "reason": "label:company_mismatch",
+     "detail": "West End Management & Leasing"
+    },
+    {
+     "id": "li:westendmgt.com:ACwAAAKZfKEB9rDubAnjrlM_XPrwglQTKnZ6XLo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.566
+  },
+  {
+   "name": "merge",
+   "arrived": 22,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:westendmgt.com:ACwAAAP1LUUB03u9tKz_E8HZMGmfElqgUvhiNfU",
+     "reason": "merge:duplicate",
+     "detail": "li:westendmgt.com:ACwAAAowRBEBJTImAxq_40ArLuNPEVyVTEtSXkc"
+    },
+    {
+     "id": "web:westendmgt.com:seth-reeder",
+     "reason": "merge:duplicate",
+     "detail": "li:westendmgt.com:ACwAAAF5yKgByHkvarwjpPv_3XECkIrr9zQPFrg"
+    },
+    {
+     "id": "web:westendmgt.com:kim-brown",
+     "reason": "merge:duplicate",
+     "detail": "li:westendmgt.com:ACwAAARuUroBUUf-XiVmO1HtOkKeL-aF6bENyCo"
+    },
+    {
+     "id": "web:westendmgt.com:dan-goldstein",
+     "reason": "merge:duplicate",
+     "detail": "li:westendmgt.com:ACwAAAJ0XBABnRNAxB09loIxqfRH3QEJtHcWcIE"
+    },
+    {
+     "id": "web:westendmgt.com:gina-laux",
+     "reason": "merge:duplicate",
+     "detail": "li:westendmgt.com:ACwAAAl8K24BkEqONSHBVLXfKRoVk4WA-tYCk0U"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:westendmgt.com:ACwAAAP1LUUB03u9tKz_E8HZMGmfElqgUvhiNfU",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:westendmgt.com:ACwAAAowRBEBJTImAxq_40ArLuNPEVyVTEtSXkc"
+    },
+    {
+     "id": "li:westendmgt.com:ACwAAARuUroBUUf-XiVmO1HtOkKeL-aF6bENyCo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAARuUroBUUf-XiVmO1HtOkKeL-aF6bENyCo -> https://www.linkedin.com/in/soldfastbykim"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.076,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000917,
+  "total_usd": 0.0769,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.0769,
+  "usd_per_person": 0.0045
+ },
+ "timings": {
+  "total_seconds": 82.039,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.523,
+   "linkedin": 11.435,
+   "website": 51.413,
+   "extract": 0.1,
+   "label": 17.566,
+   "merge": 0.002,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-westendmgt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-westendmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0769,
+   "by_kind": {
+    "persona_profile": 0.076,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000227,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "westendmgt.com",
+    "record_id": "e47f25e8-cf45-49ab-bee7-d8a5ca5d1205",
+    "identity": {
+     "attio_name": "West End Management And Leasing Services",
+     "site_name": "West End Management And Leasing",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/west-end-management-and-leasing-services-inc.",
+     "linkedin": "https://www.linkedin.com/company/west-end-management-and-leasing-services-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/west-end-management-and-leasing-services",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.westendmgt.com/about"
+    ],
+    "people_found": 17,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 4,
+   "website": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

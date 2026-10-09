@@ -1,0 +1,295 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-bosshardtpm-com",
+ "label": "loop-oct09-b18-find-bosshardtpm-com",
+ "started": "2026-10-09T16:23:04Z",
+ "ended": "2026-10-09T16:24:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.473
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:bosshardtpm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:bosshardtpm.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.464
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:bosshardtpm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 81.179
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:bosshardtpm.com:4",
+     "reason": "extract:site_email",
+     "detail": "laneacurl@bosshardtpm.com"
+    }
+   ],
+   "seconds": 0.034
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:bosshardtpm.com:ACwAABJ3_lsBBe4xYjiDFHHvIHR-GFoka4_Y2BY",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:bosshardtpm.com:ACwAADrkSGUB4hw3-fMjX_R9SuNfkzJkfoLft-A",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:bosshardtpm.com:alyssa-whitlock",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF PROPERTY MANAGEMENT & BUSINESS DEVELOPMENT"
+    },
+    {
+     "id": "web:bosshardtpm.com:kelly-burch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bosshardtpm.com:lanea-curl",
+     "reason": "label:not_target",
+     "detail": "CRICKET CLUB II PROPERTY MANAGER"
+    },
+    {
+     "id": "web:bosshardtpm.com:ashland-hoyt",
+     "reason": "label:not_target",
+     "detail": "NW PORTFOLIO MANAGER"
+    },
+    {
+     "id": "web:bosshardtpm.com:heather-gonzalez",
+     "reason": "label:not_target",
+     "detail": "CORPORATE ASSISTANT"
+    },
+    {
+     "id": "web:bosshardtpm.com:leslie-wood",
+     "reason": "label:not_target",
+     "detail": "OFFICE MANAGER, BOOKKEEPER"
+    },
+    {
+     "id": "web:bosshardtpm.com:brittany-green",
+     "reason": "label:not_target",
+     "detail": "Ocala Property Manager"
+    },
+    {
+     "id": "web:bosshardtpm.com:arnell-corbin",
+     "reason": "label:not_target",
+     "detail": "SW Portfolio Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bosshardtpm.com:ACwAAAARfAsB5cW4u1aYmfF4gHHMjz4otabjNTE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.049
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:bosshardtpm.com:garry-griffin",
+     "reason": "merge:duplicate",
+     "detail": "li:bosshardtpm.com:ACwAAALxAYABMm8y1J-1nZLgIKsoIeH2141Cfvc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.074,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000817,
+  "total_usd": 0.0748,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0748,
+  "usd_per_person": 0.015
+ },
+ "timings": {
+  "total_seconds": 103.199,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.473,
+   "linkedin": 12.464,
+   "website": 81.179,
+   "extract": 0.034,
+   "label": 6.049,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-bosshardtpm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-bosshardtpm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0748,
+   "by_kind": {
+    "persona_profile": 0.074,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 9.7e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bosshardtpm.com",
+    "record_id": "417175f1-e815-48b4-ace1-6abc297e5d49",
+    "identity": {
+     "attio_name": "Bosshardt Property Management",
+     "site_name": "Bosshardt Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bosshardt-property-management-llc",
+     "linkedin": "https://www.linkedin.com/company/bosshardt-property-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.bosshardtpm.com/who-we-are/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "website": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

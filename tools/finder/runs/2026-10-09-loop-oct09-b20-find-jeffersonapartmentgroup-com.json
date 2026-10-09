@@ -1,0 +1,349 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-jeffersonapartmentgroup-com",
+ "label": "loop-oct09-b20-find-jeffersonapartmentgroup-com",
+ "started": "2026-10-09T16:28:57Z",
+ "ended": "2026-10-09T16:30:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.773
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:jeffersonapartmentgroup.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 27.514
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:jeffersonapartmentgroup.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 28.178
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.044
+  },
+  {
+   "name": "label",
+   "arrived": 52,
+   "passed": 42,
+   "stopped": [
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAAIfCnABI8HhS-7W9OQl98kXkAtu0S0IsEs",
+     "reason": "label:title_noise",
+     "detail": "Vice President, Development Partner"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAAXPE7IBY7A7Hue80FAgQyp3EZzrTGedS9A",
+     "reason": "label:not_target",
+     "detail": "Regional Director of Development"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAEavG0sB0h536aO2KMV3rFc7kZGno9TbiAc",
+     "reason": "label:title_noise",
+     "detail": "Vice President, Area Development Partner"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAFzCFZwBqKGltqLlKsnLtBnRTKPpkL8cpO8",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Development"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAACfeYEB65Di37S3obpcvuzMZ79NEOcYeJE",
+     "reason": "label:not_target",
+     "detail": "Vice President, Marketing"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAACAX5cEBbdTo2RCXKbzd05geC7Y0q7gGBXI",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAAbEe5UBAydF_uR7kGuUzvls0ZKx175ObUs",
+     "reason": "label:not_target",
+     "detail": "Vice President, Construction"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAABRUgPEB5AnDgRPHsHQ9pFFW2JIlMEKZu3M",
+     "reason": "label:not_target",
+     "detail": "Director of Development, Vice-President"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAABSIIYkBopeRN3W6EGwFu8QjRP-V_mpdYfw",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAA4yVIYB72fP6uBiZetiipjWFGy7UEtrzls",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAD2n8aIBp4aqwZ5n00NVqqcK_kFMT421cnA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAAIH8O4BL681nh7wEuJuy1zKZORZeWdj4hY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAAJ_ObEBv9BY82AjyAp-kEymaj_cwaOtt_g",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAAQMIN0B47dUg-VCcntXWDaf8JZ9w3VNQGk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAAJqBuwBvLDfYGQE-3Wm_98KqDb-NCiOhlE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAA0xPfkBIntOfgEnz_iyixATL13JWG3WT1s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAAHSWvMB-jwSgDgcf5EjI5rGrlq8N1qPZVw",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:jeffersonapartmentgroup.com:bob-timmins",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 34.674
+  },
+  {
+   "name": "merge",
+   "arrived": 42,
+   "passed": 38,
+   "stopped": [
+    {
+     "id": "web:jeffersonapartmentgroup.com:james-duncan",
+     "reason": "merge:duplicate",
+     "detail": "li:jeffersonapartmentgroup.com:ACwAAAMeiIcBn04Wr9gmIqQsS3CCkcLAJmu8IuU"
+    },
+    {
+     "id": "web:jeffersonapartmentgroup.com:jim-butz",
+     "reason": "merge:duplicate",
+     "detail": "li:jeffersonapartmentgroup.com:ACwAAAZEMsIBwHRIfD0KToWV82WMbjAP5s_JWnI"
+    },
+    {
+     "id": "web:jeffersonapartmentgroup.com:greg-lamb",
+     "reason": "merge:duplicate",
+     "detail": "li:jeffersonapartmentgroup.com:ACwAAAMUGm0BclwM4yERaAOWPLEiKY8YwraRaoI"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAD3YdtwBmcL3290k9-neL5jk3WwvOB1jvmE",
+     "reason": "merge:duplicate",
+     "detail": "li:jeffersonapartmentgroup.com:ACwAACFAZwcBQloTPHTkrqROzFjFQzk0XpppZFg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAD3YdtwBmcL3290k9-neL5jk3WwvOB1jvmE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:jeffersonapartmentgroup.com:ACwAACFAZwcBQloTPHTkrqROzFjFQzk0XpppZFg"
+    },
+    {
+     "id": "li:jeffersonapartmentgroup.com:ACwAAAZEMsIBwHRIfD0KToWV82WMbjAP5s_JWnI",
+     "reason": "merge:name_variant",
+     "detail": "Jim Butz (web:jeffersonapartmentgroup.com:jim-butz)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.236,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000909,
+  "total_usd": 0.2369,
+  "accounts_searched": 1,
+  "people": 38,
+  "usd_per_account": 0.2369,
+  "usd_per_person": 0.0062
+ },
+ "timings": {
+  "total_seconds": 91.184,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.773,
+   "linkedin": 27.514,
+   "website": 28.178,
+   "extract": 0.044,
+   "label": 34.674,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-jeffersonapartmentgroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-jeffersonapartmentgroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2369,
+   "by_kind": {
+    "persona_profile": 0.236,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000468,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jeffersonapartmentgroup.com",
+    "record_id": "666e83d1-d21e-4b37-a3e0-bb368b9a6e01",
+    "identity": {
+     "attio_name": "Jefferson Apartment Group",
+     "site_name": "Jefferson Apartment Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/jefferson-apartment-group",
+     "linkedin": "https://www.linkedin.com/company/jefferson-apartment-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 28
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://jeffersonapartmentgroup.com/leadership/"
+    ],
+    "people_found": 38,
+    "by_persona": {
+     "C-suite": 10,
+     "Head of operations": 1,
+     "Leasing manager": 3,
+     "Leasing agent": 24
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 10,
+   "Head of operations": 1,
+   "Leasing manager": 3,
+   "Leasing agent": 24
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 1,
+   "linkedin": 34
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

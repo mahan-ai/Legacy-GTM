@@ -1,0 +1,392 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-walnutcapital-com",
+ "label": "loop-oct09-b16-find-walnutcapital-com",
+ "started": "2026-10-09T12:02:59Z",
+ "ended": "2026-10-09T12:04:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.223
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.637
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:walnutcapital.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:walnutcapital.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 61.354
+  },
+  {
+   "name": "extract",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.041
+  },
+  {
+   "name": "label",
+   "arrived": 46,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "li:walnutcapital.com:ACwAAFRGwXUBwzj9IKvxbJebSHspycqn3YgUg_k",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:walnutcapital.com:karen-rocco",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Finance"
+    },
+    {
+     "id": "web:walnutcapital.com:kelsey-anderson",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:walnutcapital.com:madison-blinn",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing & Brand Experience"
+    },
+    {
+     "id": "web:walnutcapital.com:leslie-ackles",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:walnutcapital.com:mikaela-artnak",
+     "reason": "label:not_target",
+     "detail": "Residential Marketing Intern"
+    },
+    {
+     "id": "web:walnutcapital.com:amanda-weaver",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:walnutcapital.com:kate-batkoaffolder",
+     "reason": "label:not_target",
+     "detail": "Property Coordinator"
+    },
+    {
+     "id": "web:walnutcapital.com:josh-brown",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:walnutcapital.com:andrew-burke",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:walnutcapital.com:demetrius-gibson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:walnutcapital.com:kevin-hanner",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:walnutcapital.com:adam-meister",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:walnutcapital.com:ryan-muscia",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:walnutcapital.com:alyssa-richardson",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:walnutcapital.com:grace-papa",
+     "reason": "label:not_target",
+     "detail": "Commercial Marketing Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:walnutcapital.com:ACwAAAYYXN0BaUfCTLM1iRDD7jLPVbsN1NAKBoA",
+     "reason": "label:company_mismatch",
+     "detail": "Walnut Capital Management Inc"
+    },
+    {
+     "id": "li:walnutcapital.com:ACwAAAYYXN0BaUfCTLM1iRDD7jLPVbsN1NAKBoA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:walnutcapital.com:ACwAAAioAywB5iJgvgG0dbyddAWAKe9ZZQwQk44",
+     "reason": "label:company_mismatch",
+     "detail": "Walnut Capital Management"
+    },
+    {
+     "id": "li:walnutcapital.com:ACwAAAioAywB5iJgvgG0dbyddAWAKe9ZZQwQk44",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:walnutcapital.com:ACwAAAKG36gB8zDrcAF_Ev62Mj54Sm343Zp-ZdA",
+     "reason": "label:company_mismatch",
+     "detail": "Walnut Capital Management"
+    },
+    {
+     "id": "li:walnutcapital.com:ACwAAAKG36gB8zDrcAF_Ev62Mj54Sm343Zp-ZdA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:walnutcapital.com:gregg-perelman",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:walnutcapital.com:todd-reidbord",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.906
+  },
+  {
+   "name": "merge",
+   "arrived": 30,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:walnutcapital.com:ACwAAC0wlC4BQZBb2kR4NjU6PMmKVEziDC1IWuM",
+     "reason": "merge:duplicate",
+     "detail": "li:walnutcapital.com:ACwAAAYYXN0BaUfCTLM1iRDD7jLPVbsN1NAKBoA"
+    },
+    {
+     "id": "web:walnutcapital.com:michael-goldstein",
+     "reason": "merge:duplicate",
+     "detail": "li:walnutcapital.com:ACwAAAYYXN0BaUfCTLM1iRDD7jLPVbsN1NAKBoA"
+    },
+    {
+     "id": "web:walnutcapital.com:gregg-perelman",
+     "reason": "merge:duplicate",
+     "detail": "li:walnutcapital.com:ACwAAAL3-ggB4bj9wHgpLuAwDHTwkh7VnT513pU"
+    },
+    {
+     "id": "web:walnutcapital.com:alissa-panichella",
+     "reason": "merge:duplicate",
+     "detail": "li:walnutcapital.com:ACwAABRQPJoBDVzFl_g3XYXFsgPglQiNzimf5ik"
+    },
+    {
+     "id": "web:walnutcapital.com:kaitlyn-otoole",
+     "reason": "merge:duplicate",
+     "detail": "li:walnutcapital.com:ACwAAAI9E8cBl5U_B7a5n1rdGxET0SY7HJBVypc"
+    },
+    {
+     "id": "web:walnutcapital.com:todd-reidbord",
+     "reason": "merge:duplicate",
+     "detail": "li:walnutcapital.com:ACwAAAGv9oIBURZL7nmjp9OAEiyAOPqg8sVWxEg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:walnutcapital.com:ACwAAC0wlC4BQZBb2kR4NjU6PMmKVEziDC1IWuM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:walnutcapital.com:ACwAAAYYXN0BaUfCTLM1iRDD7jLPVbsN1NAKBoA"
+    },
+    {
+     "id": "li:walnutcapital.com:ACwAABRQPJoBDVzFl_g3XYXFsgPglQiNzimf5ik",
+     "reason": "merge:persona_conflict",
+     "detail": "Head of leasing vs Head of operations"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.14,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000907,
+  "total_usd": 0.1479,
+  "accounts_searched": 1,
+  "people": 24,
+  "usd_per_account": 0.1479,
+  "usd_per_person": 0.0062
+ },
+ "timings": {
+  "total_seconds": 90.163,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.223,
+   "linkedin": 11.637,
+   "website": 61.354,
+   "extract": 0.041,
+   "label": 14.906,
+   "merge": 0.002,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-walnutcapital-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-walnutcapital-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1479,
+   "by_kind": {
+    "persona_profile": 0.14,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000227,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "walnutcapital.com",
+    "record_id": "355bbb20-792c-4aaa-8261-6d83c96c8853",
+    "identity": {
+     "attio_name": "Walnut Capital",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/walnut-capital",
+     "linkedin": "https://www.linkedin.com/company/walnut-capital",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 16
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.walnutcapital.com/staff",
+     "https://www.walnutcapital.com/staff?search=1&search_category=5"
+    ],
+    "people_found": 24,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 13
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 13
+  },
+  "found_via_counts": {
+   "linkedin": 18,
+   "linkedin, website": 5,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

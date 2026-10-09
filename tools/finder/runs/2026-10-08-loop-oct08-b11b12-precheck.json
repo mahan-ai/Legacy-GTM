@@ -1,0 +1,649 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11b12-precheck",
+ "label": "loop-oct08-b11b12-precheck",
+ "started": "2026-10-08T21:37:00Z",
+ "ended": "2026-10-08T21:40:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 74,
+   "passed": 74,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 74,
+   "passed": 73,
+   "stopped": [
+    {
+     "id": "acct:mgmtpmi.com",
+     "reason": "identity:unverified",
+     "detail": "site: Property Management, Inc; neither the attio name nor a site name shares a word with 'mgmtpmi'"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:purepm.co",
+     "reason": "identity:name_fix",
+     "detail": "None -> PURE Property Management Company"
+    },
+    {
+     "id": "acct:aquilacommercial.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> AQUILA Commercial"
+    },
+    {
+     "id": "acct:jawoodmanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> JA Wood Management"
+    },
+    {
+     "id": "acct:wpirealestate.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> WPI Real Estate"
+    },
+    {
+     "id": "acct:newagere.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> New Age Real Estate"
+    },
+    {
+     "id": "acct:relisto.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> ReLISTO"
+    },
+    {
+     "id": "acct:eglproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> EGL Properties"
+    },
+    {
+     "id": "acct:castlerockrealty.org",
+     "reason": "identity:name_fix",
+     "detail": "None -> Castle Rock Realty"
+    },
+    {
+     "id": "acct:markrent.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Mark Brower Properties, LLC"
+    },
+    {
+     "id": "acct:aldirealestate.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Aldi Real Estate"
+    },
+    {
+     "id": "acct:pelicanmgt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Pelican Property Management"
+    },
+    {
+     "id": "acct:chamberstheory.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Chambers Theory"
+    }
+   ],
+   "seconds": 11.42
+  },
+  {
+   "name": "icp",
+   "arrived": 73,
+   "passed": 64,
+   "stopped": [
+    {
+     "id": "acct:aquilacommercial.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"AQUILA is an Austin, TX-based commercial real estate firm\""
+    },
+    {
+     "id": "acct:berkeleypartners.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"generating value in light industrial real estate\""
+    },
+    {
+     "id": "acct:younanproperties.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Younan Properties Inc. is a commercial real estate investment & management company\""
+    },
+    {
+     "id": "acct:castlerockrealty.org",
+     "reason": "icp:out_not_pm",
+     "detail": "\"Information about Real Estate properties to buy or sell in Los Angeles.\""
+    },
+    {
+     "id": "acct:aldirealestate.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Commercial Real Estate INVESTMENT, DEVELOPMENT, LEASING AND MANAGEMENT\""
+    },
+    {
+     "id": "acct:reliancemgmt.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Our property portfolio predominately consists of industrial space and a handful of office and retail spaces.\""
+    },
+    {
+     "id": "acct:jaypaul.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Welcome to the new workplace.\""
+    },
+    {
+     "id": "acct:gallinadev.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Gallina Development provides flexible commercial facilities in prime locations at competitive prices.\""
+    },
+    {
+     "id": "acct:apfproperties.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"fully integrated real estate investment firm\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:northpacificproperties.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:purepm.co",
+     "reason": "icp:in_icp",
+     "detail": "\"the nation\u2019s largest third-party property management company for single-family rental (SFR) properties.\""
+    },
+    {
+     "id": "acct:stoagroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Stoa Group designs, builds, and operates communities throughout the Gulf Coast.\""
+    },
+    {
+     "id": "acct:almarealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartments for rent in Long Island City NY.\""
+    },
+    {
+     "id": "acct:grandpeaks.com",
+     "reason": "icp:in_icp",
+     "detail": "\"asset management of apartment communities\""
+    },
+    {
+     "id": "acct:humphreymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"A full-service, residential property management firm committed to creating and enhancing thriving apartment communities.\""
+    },
+    {
+     "id": "acct:thekregroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"15,000+ Apartment Units\""
+    },
+    {
+     "id": "acct:nordblom.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:langnelson.com",
+     "reason": "icp:in_icp",
+     "detail": "\"rental communities\""
+    },
+    {
+     "id": "acct:thehamiltoncompany.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Great Boston, MA Apartments for Rent.\""
+    },
+    {
+     "id": "acct:relatedbeal.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Luxury Rentals\""
+    },
+    {
+     "id": "acct:mgrmgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing commercial rental properties, single-family residential properties, apartment complexes or homeowner\u2019s associations.\""
+    },
+    {
+     "id": "acct:legacyresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"acquisition, operation and development of workforce multifamily housing throughout Florida\""
+    },
+    {
+     "id": "acct:blantonturner.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manage multifamily, office, retail, mixed-use, and student housing properties\""
+    },
+    {
+     "id": "acct:caritasmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Resident and Commercial building Management\""
+    },
+    {
+     "id": "acct:dawnhomes.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Explore 40+ professionally managed apartment communities across New York, Massachusetts, Connecticut & New Hampshire.\""
+    },
+    {
+     "id": "acct:zidans.com",
+     "reason": "icp:in_icp",
+     "detail": "\"owning and managing 20+ apartment communities\""
+    },
+    {
+     "id": "acct:mosserco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Mosser leases historic and beautiful apartments in lively and vibrant neighborhoods throughout San Francisco, Oakland, and Los Angeles.\""
+    },
+    {
+     "id": "acct:bannerapartments.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Quality Residential Rentals\""
+    },
+    {
+     "id": "acct:trinitysf.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Fully-furnished or unfurnished 1, 2, 3 bedrooms & studio apartments in SF's best neighbourhoods.\""
+    },
+    {
+     "id": "acct:abcmgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"ABC Management is a full-service multifamily property management company that both self manages and provides third-party management services.\""
+    },
+    {
+     "id": "acct:amgnevada.com",
+     "reason": "icp:in_icp",
+     "detail": "\"provides Las Vegas apartment property management\""
+    },
+    {
+     "id": "acct:hornigcompanies.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Find your new home with us.\""
+    },
+    {
+     "id": "acct:chinburg.com",
+     "reason": "icp:in_icp",
+     "detail": "\"commercial and residential rentals, and property management.\""
+    },
+    {
+     "id": "acct:albanymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Professionally Managed Apartments and Office Spaces\""
+    },
+    {
+     "id": "acct:tablerockres.com",
+     "reason": "icp:in_icp",
+     "detail": "\"successfully manage a wide range of multifamily communities, including conventional market-rate, affordable Tax Credit, student, and senior living properties.\""
+    },
+    {
+     "id": "acct:monroegroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Monroe Group manages 100+ properties with over 10,000 apartment homes\""
+    },
+    {
+     "id": "acct:natdev.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Multifamily\""
+    },
+    {
+     "id": "acct:syringaproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Syringa Property Management manages multifamily housing communities throughout the Western United States.\""
+    },
+    {
+     "id": "acct:incoreresidential.com",
+     "reason": "icp:unclear",
+     "detail": "in_icp without a quote on the page ('multifamily communities Incore manages')"
+    },
+    {
+     "id": "acct:alexanderforrest.com",
+     "reason": "icp:in_icp",
+     "detail": "\"leading multifamily property services company\""
+    },
+    {
+     "id": "acct:mondayre.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Monday Properties manages its real estate assets\""
+    },
+    {
+     "id": "acct:pacificcontinentalrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartment Property Management\""
+    },
+    {
+     "id": "acct:jawoodmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartment Rentals\""
+    },
+    {
+     "id": "acct:wpirealestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:newagere.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing investment properties\""
+    },
+    {
+     "id": "acct:relisto.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property management and leasing services tailored to owners.\""
+    },
+    {
+     "id": "acct:eglproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"EGL Properties provides residential property management services throughout the greater Los Angeles area\""
+    },
+    {
+     "id": "acct:markrent.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Trusted Greater Phoenix property management\""
+    },
+    {
+     "id": "acct:rarealty.net",
+     "reason": "icp:in_icp",
+     "detail": "\"managed or leased over 4,000 homes.\""
+    },
+    {
+     "id": "acct:pelicanmgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Multi-Family\""
+    },
+    {
+     "id": "acct:chamberstheory.com",
+     "reason": "icp:in_icp",
+     "detail": "\"securing reliable, long-term tenants efficiently.\""
+    },
+    {
+     "id": "acct:mcneeley.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing residential properties in Oregon for over 50 years!\""
+    },
+    {
+     "id": "acct:thornhillproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:keenermanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"owns and operates more than 2,000 apartments\""
+    },
+    {
+     "id": "acct:youngdevelopmentinc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Since 1984, Young Development has built, managed and maintained some of Western New York\u2019s finest apartment complexes, senior living communities and commercial properties.\""
+    },
+    {
+     "id": "acct:patricianmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"own, or manage for others 19 multi-family entities totaling in excess of 3,500 rental units.\""
+    },
+    {
+     "id": "acct:rubinoffcompany.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multi-family residential, condominium and single family communities\""
+    },
+    {
+     "id": "acct:stoltzusa.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:harboreast.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartments\""
+    },
+    {
+     "id": "acct:wflrealestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Our holdings include retail, office, luxury and residential properties.\""
+    },
+    {
+     "id": "acct:rockwellmgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"apartment homes, condominiums, and single family homes for rent.\""
+    },
+    {
+     "id": "acct:bvwpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing over 8,000 homes, condos, associations, and an expanding portfolio of vacation rental homes\""
+    },
+    {
+     "id": "acct:shamcomanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"quality residential living experience for each of our tenants\""
+    },
+    {
+     "id": "acct:townwestrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"own, operate and manage a significant real estate portfolio of commercial real estate in Arizona including approximately 2 million square feet of commercial/retail/office property, multi-family reside\""
+    },
+    {
+     "id": "acct:sunpropertygroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartments\""
+    },
+    {
+     "id": "acct:perryguestco.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:rosettiproperties.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:pembrokerealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartment Property Management\""
+    },
+    {
+     "id": "acct:faithproperty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we provide reliable HOA management and rental property services.\""
+    },
+    {
+     "id": "acct:bdg.net",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:trihill.com",
+     "reason": "icp:in_icp",
+     "detail": "\"acquisition, management, development and leasing of multifamily, mixed-use and student housing properties\""
+    },
+    {
+     "id": "acct:dabcomgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management company\""
+    },
+    {
+     "id": "acct:marcuspartners.com",
+     "reason": "icp:in_icp",
+     "detail": "\"investment, development, and management in knowledge-based East Coast markets.\""
+    }
+   ],
+   "seconds": 157.367
+  }
+ ],
+ "cost": {
+  "total_usd": 0.014076,
+  "llm_usd": 0.014076,
+  "accounts": 74
+ },
+ "timings": {
+  "total_seconds": 168.787,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 11.42,
+   "icp": 157.367
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11b12-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 61,
+    "write": 12,
+    "unverified": 1
+   },
+   "linkedin_actions": {
+    "keep": 74
+   },
+   "name_changes": [
+    {
+     "domain": "purepm.co",
+     "old": null,
+     "new": "PURE Property Management Company",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "aquilacommercial.com",
+     "old": null,
+     "new": "AQUILA Commercial",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "jawoodmanagement.com",
+     "old": null,
+     "new": "JA Wood Management",
+     "source": "title"
+    },
+    {
+     "domain": "wpirealestate.com",
+     "old": null,
+     "new": "WPI Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "newagere.com",
+     "old": null,
+     "new": "New Age Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "relisto.com",
+     "old": null,
+     "new": "ReLISTO",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "eglproperties.com",
+     "old": null,
+     "new": "EGL Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "castlerockrealty.org",
+     "old": null,
+     "new": "Castle Rock Realty",
+     "source": "title"
+    },
+    {
+     "domain": "markrent.com",
+     "old": null,
+     "new": "Mark Brower Properties, LLC",
+     "source": "json_ld"
+    },
+    {
+     "domain": "aldirealestate.com",
+     "old": null,
+     "new": "Aldi Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "pelicanmgt.com",
+     "old": null,
+     "new": "Pelican Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "chamberstheory.com",
+     "old": null,
+     "new": "Chambers Theory",
+     "source": "json_ld"
+    }
+   ],
+   "binned": [
+    {
+     "domain": "mgmtpmi.com",
+     "attio_name": "Property Management",
+     "site_name": "Property Management, Inc",
+     "detail": "neither the attio name nor a site name shares a word with 'mgmtpmi'"
+    }
+   ],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 57,
+    "site_name": 12,
+    "none": 1,
+    "site": 4
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 70,
+   "verdicts": {
+    "in_icp": 57,
+    "out_commercial": 7,
+    "unclear": 4,
+    "out_not_pm": 2
+   },
+   "not_asked": {
+    "no text": 3
+   },
+   "out": [
+    {
+     "domain": "aquilacommercial.com",
+     "verdict": "out_commercial",
+     "evidence": "AQUILA is an Austin, TX-based commercial real estate firm"
+    },
+    {
+     "domain": "berkeleypartners.com",
+     "verdict": "out_commercial",
+     "evidence": "generating value in light industrial real estate"
+    },
+    {
+     "domain": "younanproperties.com",
+     "verdict": "out_commercial",
+     "evidence": "Younan Properties Inc. is a commercial real estate investment & management company"
+    },
+    {
+     "domain": "castlerockrealty.org",
+     "verdict": "out_not_pm",
+     "evidence": "Information about Real Estate properties to buy or sell in Los Angeles."
+    },
+    {
+     "domain": "aldirealestate.com",
+     "verdict": "out_commercial",
+     "evidence": "Commercial Real Estate INVESTMENT, DEVELOPMENT, LEASING AND MANAGEMENT"
+    },
+    {
+     "domain": "reliancemgmt.com",
+     "verdict": "out_commercial",
+     "evidence": "Our property portfolio predominately consists of industrial space and a handful of office and retail spaces."
+    },
+    {
+     "domain": "jaypaul.com",
+     "verdict": "out_commercial",
+     "evidence": "Welcome to the new workplace."
+    },
+    {
+     "domain": "gallinadev.com",
+     "verdict": "out_commercial",
+     "evidence": "Gallina Development provides flexible commercial facilities in prime locations at competitive prices."
+    },
+    {
+     "domain": "apfproperties.com",
+     "verdict": "out_not_pm",
+     "evidence": "fully integrated real estate investment firm"
+    }
+   ],
+   "usd": 0.014076,
+   "cap_usd": 0.5
+  }
+ }
+}

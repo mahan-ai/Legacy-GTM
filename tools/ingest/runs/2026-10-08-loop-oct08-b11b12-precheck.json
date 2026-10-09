@@ -1,0 +1,474 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-08-loop-oct08-b11b12-precheck",
+ "label": "loop-oct08-b11b12-precheck",
+ "started": "2026-10-08T21:41:00Z",
+ "ended": "2026-10-08T21:41:27Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "identity",
+   "input": "identity",
+   "arrived": 74,
+   "passed": 67,
+   "stopped": [
+    {
+     "id": "acct:0",
+     "reason": "identity:nothing_to_write",
+     "detail": "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:8",
+     "reason": "identity:nothing_to_write",
+     "detail": "038c1549-1b57-47e4-b31a-1b4c9238f655 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:33",
+     "reason": "identity:nothing_to_write",
+     "detail": "19c616a2-0bca-4a03-a100-a232b440a71e name keep, linkedin keep"
+    },
+    {
+     "id": "acct:55",
+     "reason": "identity:nothing_to_write",
+     "detail": "04f959c2-8979-46bc-86fa-ded1836701ba name keep, linkedin keep"
+    },
+    {
+     "id": "acct:63",
+     "reason": "identity:nothing_to_write",
+     "detail": "0a70e11d-8314-4b63-8fa8-2ca0f4508052 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:65",
+     "reason": "identity:nothing_to_write",
+     "detail": "0ca465c3-7e67-4c65-a083-9dc9213ea5ad name keep, linkedin keep"
+    },
+    {
+     "id": "acct:68",
+     "reason": "identity:nothing_to_write",
+     "detail": "0e2c9d1e-2f95-46ca-8c8c-b47ec86ff100 name keep, linkedin keep"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:1",
+     "reason": "identity:name_fixed",
+     "detail": "0c686f08-c309-4e24-8a4f-52c8c2261186 purepm.co -> PURE Property Management Company"
+    },
+    {
+     "id": "acct:1",
+     "reason": "identity:icp_set",
+     "detail": "0c686f08-c309-4e24-8a4f-52c8c2261186 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:2",
+     "reason": "identity:name_fixed",
+     "detail": "730d9ed3-7f21-442e-bb94-e37c2cdb2d30 aquilacommercial.com -> AQUILA Commercial"
+    },
+    {
+     "id": "acct:2",
+     "reason": "identity:icp_set",
+     "detail": "730d9ed3-7f21-442e-bb94-e37c2cdb2d30 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:3",
+     "reason": "identity:icp_set",
+     "detail": "0046c7ea-a054-4f38-a066-6542c099ab00 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:4",
+     "reason": "identity:icp_set",
+     "detail": "008b34c2-abb1-45a0-86c8-04eab851705e icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:5",
+     "reason": "identity:icp_set",
+     "detail": "00e79579-48e3-4713-bb7a-901c988a45a6 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:6",
+     "reason": "identity:icp_set",
+     "detail": "030540aa-d9e0-4774-8357-224792a68c78 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:7",
+     "reason": "identity:icp_set",
+     "detail": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:9",
+     "reason": "identity:icp_set",
+     "detail": "0395345a-9c26-4264-af18-2697891db283 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:10",
+     "reason": "identity:icp_set",
+     "detail": "04cc0a5d-063c-48d7-af60-0aab50b45206 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:11",
+     "reason": "identity:icp_set",
+     "detail": "0566b845-f221-4f10-94f2-eaa6e5895241 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:12",
+     "reason": "identity:icp_set",
+     "detail": "075b9726-179d-4fd8-93a8-962e84aadffb icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:13",
+     "reason": "identity:icp_set",
+     "detail": "0818a492-bedc-4b34-b214-3be929e32500 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:14",
+     "reason": "identity:icp_set",
+     "detail": "09281b99-687c-4258-80e1-182c3ad8ffd2 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:15",
+     "reason": "identity:icp_set",
+     "detail": "099cbda4-1c7c-49cf-8f3a-25453910fb0b icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:16",
+     "reason": "identity:icp_set",
+     "detail": "09bdf63d-245c-47ff-9910-25964041f334 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:17",
+     "reason": "identity:icp_set",
+     "detail": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:18",
+     "reason": "identity:icp_set",
+     "detail": "0b6216cf-9cb9-4c37-9bef-2736d4b955bc icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:19",
+     "reason": "identity:binned",
+     "detail": "0b6ffa3e-0583-4309-a368-4396aab866c8 icp_status - -> Unreachable"
+    },
+    {
+     "id": "acct:20",
+     "reason": "identity:icp_set",
+     "detail": "0d423ac8-6c2d-4661-add8-675b9f45d623 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:21",
+     "reason": "identity:icp_set",
+     "detail": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:22",
+     "reason": "identity:icp_set",
+     "detail": "0ebf6ce4-bbae-4138-9647-166c434f14ad icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:23",
+     "reason": "identity:icp_set",
+     "detail": "0ef34d61-fa49-43fd-b663-e3e291106953 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:24",
+     "reason": "identity:icp_set",
+     "detail": "1161112f-d447-4f59-b35f-41a92b5d949c icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:25",
+     "reason": "identity:icp_set",
+     "detail": "116e3f32-656a-47c0-9b1e-df4847580157 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:26",
+     "reason": "identity:icp_set",
+     "detail": "12111953-43a4-44fe-a459-2c6558440123 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:27",
+     "reason": "identity:icp_set",
+     "detail": "121e3a11-7694-4536-925d-fc2ea15e9ba8 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:28",
+     "reason": "identity:icp_set",
+     "detail": "14fc8651-2da4-4994-9bef-1983ea34689f icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:29",
+     "reason": "identity:icp_set",
+     "detail": "1750ac96-85bd-43d4-b492-1bd7361f30a5 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:30",
+     "reason": "identity:icp_set",
+     "detail": "179bbd61-18dd-4f4c-8d9a-79bb06a006ee icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:31",
+     "reason": "identity:icp_set",
+     "detail": "18868dfd-f6a9-497d-ace3-e8652e0ff923 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:32",
+     "reason": "identity:icp_set",
+     "detail": "19330eb9-0c96-47f6-be3d-f544c731fc96 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:34",
+     "reason": "identity:icp_set",
+     "detail": "1a20c4b6-f17d-4254-853b-0f2fd11e0216 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:35",
+     "reason": "identity:icp_set",
+     "detail": "1b7be3ca-6395-4fd1-9e6f-6559710e23a6 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:36",
+     "reason": "identity:icp_set",
+     "detail": "5c869a2d-71ab-490b-917f-6acb2cca1d83 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:37",
+     "reason": "identity:name_fixed",
+     "detail": "20c9f206-7b6e-444a-a0ee-a05b5f8a2a83 jawoodmanagement.com -> JA Wood Management"
+    },
+    {
+     "id": "acct:37",
+     "reason": "identity:icp_set",
+     "detail": "20c9f206-7b6e-444a-a0ee-a05b5f8a2a83 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:38",
+     "reason": "identity:name_fixed",
+     "detail": "25dca1fb-0b91-4114-a366-3fed485d5ced wpirealestate.com -> WPI Real Estate"
+    },
+    {
+     "id": "acct:38",
+     "reason": "identity:icp_set",
+     "detail": "25dca1fb-0b91-4114-a366-3fed485d5ced icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:39",
+     "reason": "identity:name_fixed",
+     "detail": "6be4cef2-8bc9-4242-a6fc-65ed72e37d0c newagere.com -> New Age Real Estate"
+    },
+    {
+     "id": "acct:39",
+     "reason": "identity:icp_set",
+     "detail": "6be4cef2-8bc9-4242-a6fc-65ed72e37d0c icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:40",
+     "reason": "identity:name_fixed",
+     "detail": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef relisto.com -> ReLISTO"
+    },
+    {
+     "id": "acct:40",
+     "reason": "identity:icp_set",
+     "detail": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:41",
+     "reason": "identity:name_fixed",
+     "detail": "1475dc35-8efc-49c5-9482-9e445dc716a2 eglproperties.com -> EGL Properties"
+    },
+    {
+     "id": "acct:41",
+     "reason": "identity:icp_set",
+     "detail": "1475dc35-8efc-49c5-9482-9e445dc716a2 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:42",
+     "reason": "identity:name_fixed",
+     "detail": "0bea1fc1-9b47-4b7c-be79-638ba163fb6f castlerockrealty.org -> Castle Rock Realty"
+    },
+    {
+     "id": "acct:42",
+     "reason": "identity:icp_set",
+     "detail": "0bea1fc1-9b47-4b7c-be79-638ba163fb6f icp_status - -> Out - Not PM (out_not_pm)"
+    },
+    {
+     "id": "acct:43",
+     "reason": "identity:name_fixed",
+     "detail": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a markrent.com -> Mark Brower Properties, LLC"
+    },
+    {
+     "id": "acct:43",
+     "reason": "identity:icp_set",
+     "detail": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:44",
+     "reason": "identity:icp_set",
+     "detail": "0505c26e-9b19-4124-b76f-e43cc60b8039 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:45",
+     "reason": "identity:name_fixed",
+     "detail": "27522976-eb16-46e7-a8cd-a7c179eed108 aldirealestate.com -> Aldi Real Estate"
+    },
+    {
+     "id": "acct:45",
+     "reason": "identity:icp_set",
+     "detail": "27522976-eb16-46e7-a8cd-a7c179eed108 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:46",
+     "reason": "identity:name_fixed",
+     "detail": "3d95559d-d444-400b-a859-6082965b9397 pelicanmgt.com -> Pelican Property Management"
+    },
+    {
+     "id": "acct:46",
+     "reason": "identity:icp_set",
+     "detail": "3d95559d-d444-400b-a859-6082965b9397 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:47",
+     "reason": "identity:name_fixed",
+     "detail": "c1ea8321-a184-413d-87a5-ca58990942b0 chamberstheory.com -> Chambers Theory"
+    },
+    {
+     "id": "acct:47",
+     "reason": "identity:icp_set",
+     "detail": "c1ea8321-a184-413d-87a5-ca58990942b0 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:48",
+     "reason": "identity:icp_set",
+     "detail": "078f273f-9aee-405e-9dd1-dff7b5af2b8b icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:49",
+     "reason": "identity:icp_set",
+     "detail": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:50",
+     "reason": "identity:icp_set",
+     "detail": "023e3ea3-38df-4e2b-97a7-6fe544f9b92b icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:51",
+     "reason": "identity:icp_set",
+     "detail": "02ecda9c-6d9a-4abd-8a3a-dfce71db39e5 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:52",
+     "reason": "identity:icp_set",
+     "detail": "041b5c5b-7f85-49a2-b710-72c3aad816e5 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:53",
+     "reason": "identity:icp_set",
+     "detail": "041dbd65-d453-4ece-926e-b9d967048fba icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:54",
+     "reason": "identity:icp_set",
+     "detail": "043179d4-eb0d-4f1c-b6ae-d69442b7a3f9 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:56",
+     "reason": "identity:icp_set",
+     "detail": "068be004-0927-43d6-8142-f469d8b816f2 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:57",
+     "reason": "identity:icp_set",
+     "detail": "07f8248d-fcb3-406b-8d45-5667bdf28936 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:58",
+     "reason": "identity:icp_set",
+     "detail": "0825a007-5f4a-4060-a645-b679c1dc15da icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:59",
+     "reason": "identity:icp_set",
+     "detail": "0835ce1e-3054-4100-9704-650ecec7f9c9 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:60",
+     "reason": "identity:icp_set",
+     "detail": "09ca7a9e-509a-4426-81c3-e0a27ed77cfc icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:61",
+     "reason": "identity:icp_set",
+     "detail": "0a1b96b8-90db-435f-bf63-7ee2e3c58aec icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:62",
+     "reason": "identity:icp_set",
+     "detail": "0a6f5187-1a91-4326-b0cc-5eeebb287083 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:64",
+     "reason": "identity:icp_set",
+     "detail": "0c0aca27-481f-482e-a312-0526b18e9f20 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:66",
+     "reason": "identity:icp_set",
+     "detail": "0dc8265f-bb97-4868-a130-d6ed876b861e icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:67",
+     "reason": "identity:icp_set",
+     "detail": "0dd27823-4b1a-42ae-818d-626c3eb97bed icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:69",
+     "reason": "identity:icp_set",
+     "detail": "0e3a7305-19a9-4063-91a0-c2dc1bd2410b icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:70",
+     "reason": "identity:icp_set",
+     "detail": "0ed68b77-db23-43c6-873c-47d119e9e5bc icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:71",
+     "reason": "identity:icp_set",
+     "detail": "104abb49-42f2-4548-b4c3-5cee1ad5e8cd icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:72",
+     "reason": "identity:icp_set",
+     "detail": "110b9c14-805a-40b4-9b6a-eb60b3db885a icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:73",
+     "reason": "identity:icp_set",
+     "detail": "111c664d-de12-4ea4-a749-7a966188d334 icp_status - -> Out - Not PM (out_not_pm)"
+    }
+   ],
+   "seconds": 27.444
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 27.444,
+  "by_stage": {
+   "identity": 27.444
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity": {
+   "accounts": 74,
+   "written": 67,
+   "names_fixed": 12,
+   "linkedins_fixed": 0,
+   "binned": 1,
+   "icp_set": 66,
+   "stale": 0,
+   "by_reason": {
+    "identity:nothing_to_write": 7
+   }
+  }
+ }
+}

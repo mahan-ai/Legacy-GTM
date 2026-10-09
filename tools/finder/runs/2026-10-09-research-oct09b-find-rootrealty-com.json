@@ -1,0 +1,322 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-rootrealty-com",
+ "label": "research-oct09b-find-rootrealty-com",
+ "started": "2026-10-09T13:31:18Z",
+ "ended": "2026-10-09T13:33:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.061
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:rootrealty.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rootrealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rootrealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rootrealty.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rootrealty.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:rootrealty.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/root-realty -> https://www.linkedin.com/company/root-property"
+    }
+   ],
+   "seconds": 27.453
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 56.792
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.02
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:rootrealty.com:danny-sider",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rootrealty.com:ACwAAAF2pPEBKT_XKpDJkGaYJZGAcFOb1RfK_Xw",
+     "reason": "label:company_mismatch",
+     "detail": "Root Realty Group LLC"
+    },
+    {
+     "id": "li:rootrealty.com:ACwAAAF2pPEBKT_XKpDJkGaYJZGAcFOb1RfK_Xw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rootrealty.com:ACwAAAHSjfwBEpMHmKNkQFvW6jGb4QR8CtG-E-Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rootrealty.com:ACwAAAIkm7sBzdKw8zoRYm2t6y52KsB_IjUY1jo",
+     "reason": "label:company_mismatch",
+     "detail": "Root Realty"
+    },
+    {
+     "id": "li:rootrealty.com:ACwAAAIkm7sBzdKw8zoRYm2t6y52KsB_IjUY1jo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rootrealty.com:ACwAAA2rOJ0BKYDL6WRfUnF7gN_TUpXqrwgRG60",
+     "reason": "label:company_mismatch",
+     "detail": "Root Realty, Inc"
+    },
+    {
+     "id": "li:rootrealty.com:ACwAAA2rOJ0BKYDL6WRfUnF7gN_TUpXqrwgRG60",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rootrealty.com:ACwAADdPVzMBADxCfbhMGs-fgNqcns6i-HrZVUY",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:rootrealty.com:michael-root",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:rootrealty.com:joseph-root",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.226
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:rootrealty.com:michael-root",
+     "reason": "merge:duplicate",
+     "detail": "li:rootrealty.com:ACwAAAHSjfwBEpMHmKNkQFvW6jGb4QR8CtG-E-Q"
+    },
+    {
+     "id": "web:rootrealty.com:joseph-root",
+     "reason": "merge:duplicate",
+     "detail": "li:rootrealty.com:ACwAAAAMFasBErT-2bVSCmXfBk-2g1cZ0xOo3ro"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rootrealty.com:ACwAAAHSjfwBEpMHmKNkQFvW6jGb4QR8CtG-E-Q",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHSjfwBEpMHmKNkQFvW6jGb4QR8CtG-E-Q -> https://www.linkedin.com/in/mike-root-88751568"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000852,
+  "total_usd": 0.1119,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.1119,
+  "usd_per_person": 0.0186
+ },
+ "timings": {
+  "total_seconds": 109.553,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.061,
+   "linkedin": 27.453,
+   "website": 56.792,
+   "extract": 0.02,
+   "label": 23.226,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rootrealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rootrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1119,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000318,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rootrealty.com",
+    "record_id": "c90983f5-0751-4153-96cf-eca50b594747",
+    "identity": {
+     "attio_name": "Root Property Group",
+     "site_name": "Root Property Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/root-realty",
+     "linkedin": "https://www.linkedin.com/company/root-property",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/root-realty -> https://www.linkedin.com/company/root-property",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rootrealty.com/who-we-are/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "rootrealty.com",
+     "old": "https://www.linkedin.com/company/root-realty",
+     "new": "https://www.linkedin.com/company/root-property",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

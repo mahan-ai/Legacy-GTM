@@ -1,0 +1,61 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "1ffb4bc7-9f14-4e52-8828-6983e5fd2a62",
+      "domain": "sns-management.com",
+      "name": "SNS Management",
+      "listing_model": "apartment-community",
+      "live_listings": 14,
+      "feed_url": "https://www.sns-management.com/available-apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 3-bedroom townhome at North Pointe",
+        "address_full": "9388 Triangle Dr., Hamilton, OH 45011",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.sns-management.com/available-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on SNS Management's own available-apartments page, which names each community (North Pointe, Monroe Terrace, Woodmere, etc.) alongside SNS's rent and available-date figures."
+      },
+      "evidence": "SNS Management (sns-management.com) is a Cincinnati-area apartment-community operator with ~2,000 units. Its own available-apartments page lists ~14 live unit postings across named communities (North Pointe, Monroe Terrace, South Terrace, Woodmere, Ashgrove, Auburn Park, Forest Meadows, Summit Crossing, Southland Greens, Augusta Square, Savannah Heights, Pennington) with rents and future 'Available' move-in dates, but no listed/days-on-market figure.",
+      "unknowns": "The page shows forward-looking 'Available <date>' move-in dates, not a listed date or days-on-market count, so no sourced days figure exists; this is consistent with the apartment-community model where no per-unit days signal applies."
+    },
+    {
+      "account_id": "202f82e7-5c91-4d70-893a-545fc391c807",
+      "domain": "arcinvestments.com",
+      "name": "ARC Investments",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "ARC Investments (arcinvestments.com) manages manufactured-home communities and self-storage facilities in FL, MI, NM and other states. Its 'Homes Available' pages (e.g., Bayshore Village, Riviera Estates, Sugar Mill) advertise manufactured homes FOR SALE within its communities, sold via licensed realtors or private owners, not rental listings of ARC's own.",
+      "unknowns": "Could not confirm whether any ARC-managed community home is available to rent directly from ARC rather than for sale; none was found in the pages checked (homes/68, homes/94, homes/101, and the communities index)."
+    },
+    {
+      "account_id": "207c9959-76bc-4fa4-ad3a-96996c2ce08b",
+      "domain": "choice-ny.com",
+      "name": "Choice New York Companies",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "http://choice.realtymx.com/index.cfm?cat=118&page=searchArea",
+      "category": "no_days",
+      "listing": {
+        "name": "88 Linden Blvd #8D",
+        "address_full": "88 Linden Blvd #8D, Brooklyn, NY 11226",
+        "days": 21,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-18",
+        "source_url": "https://www.zillow.com/homes/88-Linden-Boulevard-Brooklyn,-NY-11226_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on choice.realtymx.com (Choice New York's rental listings site, ID #3479) with agent Rodolfo Perez at rodolfo.perez@homebychoicenyc.com -- Home By Choice is Choice New York Companies' brokerage/leasing division per choicenewyork.com."
+      },
+      "evidence": "choice-ny.com redirects to choicenewyork.com ('Choice New York Companies'), confirmed by a StreetEasy listing contact at eladen@choice-ny.com. Choice New York's leasing arm (Home By Choice) runs choice.realtymx.com, listing individual Brooklyn rental units. Checked 3 of the 5 current Brooklyn rentals on Zillow: 732 Halsey St #PH listed 9/22/2026 (17 days), 393 Weirfield St #705 listed 9/26/2026 (13 days), and 88 Linden Blvd #8D listed 9/18/2026 (21 days) -- all under 30 days.",
+      "unknowns": "All 3 dated listings checked are under 30 days, so per the hard rule (under 30 = no_days) none qualifies for with_days; the days figure for 88 Linden Blvd #8D is reported for transparency even though the category is no_days. Did not check the remaining 2 of 5 current Brooklyn rentals (732 Halsey St #2, 88 Linden Blvd #3H) or any listings outside Brooklyn due to the Exa-call budget, so an older (30-69 day) listing may exist elsewhere in Choice New York's feed."
+    }
+  ]
+}

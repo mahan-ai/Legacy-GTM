@@ -1,0 +1,311 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-clearworthresidential-com",
+ "label": "research-oct09-find-clearworthresidential-com",
+ "started": "2026-10-09T12:22:14Z",
+ "ended": "2026-10-09T12:23:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.962
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:clearworthresidential.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.556
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.186
+  },
+  {
+   "name": "extract",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.044
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:clearworthresidential.com:ACwAAF8jXDUBaF7OleTDPBFRuMGi7XGDgTg7hsA",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:clearworthresidential.com:ACwAAAmRia0Bo1wBsRPGtn-mrfU7lWuU4Z607sI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:clearworthresidential.com:karil-rogers",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President \u2013 Accounting and Support Services"
+    },
+    {
+     "id": "web:clearworthresidential.com:kevin-gregory",
+     "reason": "label:not_target",
+     "detail": "Director of Revenue and Marketing"
+    },
+    {
+     "id": "web:clearworthresidential.com:rolanda-cooper",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:clearworthresidential.com:courtneay-freeman",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing & Design"
+    },
+    {
+     "id": "web:clearworthresidential.com:jose-turcios",
+     "reason": "label:not_target",
+     "detail": "Property Accounting"
+    },
+    {
+     "id": "web:clearworthresidential.com:andrea-dornbusch",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:clearworthresidential.com:ali-muniz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:clearworthresidential.com:ralph-fragoza",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Director"
+    },
+    {
+     "id": "web:clearworthresidential.com:gary-gilmore",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:clearworthresidential.com:nosa-ojo",
+     "reason": "label:not_target",
+     "detail": "Construction Accountant"
+    },
+    {
+     "id": "web:clearworthresidential.com:christina-boyd",
+     "reason": "label:not_target",
+     "detail": "Renovation Accountant"
+    }
+   ],
+   "flags": [],
+   "seconds": 18.709
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:clearworthresidential.com:misty-simons",
+     "reason": "merge:duplicate",
+     "detail": "li:clearworthresidential.com:ACwAAAMU3Z0BLXDUpTKOEcyCh6OnwOByqrBFUDA"
+    },
+    {
+     "id": "web:clearworthresidential.com:carla-jackson",
+     "reason": "merge:duplicate",
+     "detail": "li:clearworthresidential.com:ACwAAB5CJpABGD9KrOcfFvob4GWsihZZ8kIyxbk"
+    },
+    {
+     "id": "web:clearworthresidential.com:lauren-brown",
+     "reason": "merge:duplicate",
+     "detail": "li:clearworthresidential.com:ACwAABhhxaQBvMYcSHbEYbTN2Hvg3E9Xi0EZGiU"
+    },
+    {
+     "id": "web:clearworthresidential.com:hollie-baker",
+     "reason": "merge:duplicate",
+     "detail": "li:clearworthresidential.com:ACwAAArWZJsB8jxglF9WotqvcCpbyMDIyfJSbJk"
+    },
+    {
+     "id": "web:clearworthresidential.com:lauren-allen",
+     "reason": "merge:duplicate",
+     "detail": "li:clearworthresidential.com:ACwAAFc0H1wBYYL3lPnkukJ2G6MiDWGgeAN-Wak"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.096,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000774,
+  "total_usd": 0.0968,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.0968,
+  "usd_per_person": 0.0065
+ },
+ "timings": {
+  "total_seconds": 73.458,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.962,
+   "linkedin": 11.556,
+   "website": 42.186,
+   "extract": 0.044,
+   "label": 18.709,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-clearworthresidential-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-clearworthresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0968,
+   "by_kind": {
+    "persona_profile": 0.096,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000216,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "clearworthresidential.com",
+    "record_id": "c3cc56f5-6649-43fa-a2b4-99fb1ac675de",
+    "identity": {
+     "attio_name": "ClearWorth Residential",
+     "site_name": "Clearworth Residental",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/clearworth-residential",
+     "linkedin": "https://www.linkedin.com/company/clearworth-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 8
+     },
+     "O": {
+      "status": "passed",
+      "people": 5
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://clearworthresidential.com/who-we-are/"
+    ],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 7,
+     "Leasing manager": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 7,
+   "Leasing manager": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 5,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

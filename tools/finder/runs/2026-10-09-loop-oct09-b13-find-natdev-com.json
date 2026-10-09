@@ -1,0 +1,576 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-natdev-com",
+ "label": "loop-oct09-b13-find-natdev-com",
+ "started": "2026-10-09T12:11:22Z",
+ "ended": "2026-10-09T12:13:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.733
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:natdev.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 32.827
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 59.803
+  },
+  {
+   "name": "extract",
+   "arrived": 33,
+   "passed": 33,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.032
+  },
+  {
+   "name": "label",
+   "arrived": 82,
+   "passed": 39,
+   "stopped": [
+    {
+     "id": "li:natdev.com:ACwAABA6Y0cB7aN8WIt6XNPLS5k803MQvJBMUYk",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:natdev.com:ACwAABNJJwoBD-b_xRTxSl5ZeENTNk6pdGXreFo",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:natdev.com:ACwAABb6MUgBkPETaJ7WoJ3PcfaaY0MQ3HTui0g",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAH_h9QBC_CwCF4NmXApdhdK4qIhlrAEWtA",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President & Director of Asset Management"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAdlv5oBdLGIoDbXQuHjDP9O1hgNY6zv2LM",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "li:natdev.com:ACwAAADyIEcBd7qXZPl9uFoURqwJVWEs3IfJEvs",
+     "reason": "label:not_target",
+     "detail": "Vice President, Marketing & Communications"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAFFn7ABBXdkmWIbKFHjSEIUrM_D6L2AyUs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAA9xgQBQQQYj9Pqh6BN-hRpc1YhJ2L2IAY",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Commercial Property Management and Director of Corporate Responsibility"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAKwqaMB-RfXhnpjrPxs1MrubwayACelnBs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:natdev.com:ACwAAA4yGQcBrthEy6PSbulLKK-FgaU-PoaLinE",
+     "reason": "label:not_target",
+     "detail": "Vice President - Investments"
+    },
+    {
+     "id": "li:natdev.com:ACwAAADbQXEBBSDRqeeLZ5pJx7pUTY07KTh1OEA",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Asset Management"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAw9IcoB7x-n7DKQDDZkXMAarkjgIme7n8U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAPMzsUBT0b04c1RhwESOR1ESsiNJek1PKQ",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Development"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAlWFwwBnpimf_E0X__iz5Z3uXJE3ICGgHQ",
+     "reason": "label:not_target",
+     "detail": "Vice President, Human Resources"
+    },
+    {
+     "id": "li:natdev.com:ACwAABQzh64Bn0JonrzydtYLkxqAh3q0LGDH4LQ",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAF9XAoB7j2ZjsIQTGV-x1txsuiX8MFYTLI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAHz3kABJL75sGsnmBMdPuAx-hyLEZsztq0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Cash Management at National Development"
+    },
+    {
+     "id": "li:natdev.com:ACwAABff6FUBiRX__kZ67YntE6S5Q-pAVr8mz4Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAMeSgIBrF217v8ehbe-0qKDvrCy8FI8RjA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAD89IoBPgbLWcmpJEOKp7yXHL2mU1Yjbu0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAM7Y04B90E6avkmv6oBQCM7nQ1Xuh21oGY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:natdev.com:ACwAAFmJ_wQBgyMaNYwATn0SFT-QTmiMj3G_HH0",
+     "reason": "label:not_target",
+     "detail": "Vice President-Finance & Accounting"
+    },
+    {
+     "id": "web:natdev.com:diane-breed",
+     "reason": "label:not_target",
+     "detail": "SVP Human Resources"
+    },
+    {
+     "id": "web:natdev.com:jessica-buonopane",
+     "reason": "label:not_target",
+     "detail": "SVP, Multifamily Property Management"
+    },
+    {
+     "id": "web:natdev.com:erika-clarke",
+     "reason": "label:not_target",
+     "detail": "SVP, Commercial Property Management"
+    },
+    {
+     "id": "web:natdev.com:maura-moffatt",
+     "reason": "label:not_target",
+     "detail": "SVP, Director of Asset Management"
+    },
+    {
+     "id": "web:natdev.com:linda-swain",
+     "reason": "label:not_target",
+     "detail": "SVP, Marketing and Communications"
+    },
+    {
+     "id": "web:natdev.com:connor-beaumont",
+     "reason": "label:not_target",
+     "detail": "VP, Investments"
+    },
+    {
+     "id": "web:natdev.com:laura-campbell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:natdev.com:monique-cedrone",
+     "reason": "label:not_target",
+     "detail": "VP, Finance and Accounting"
+    },
+    {
+     "id": "web:natdev.com:kate-childs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:natdev.com:nicole-ferreira",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:natdev.com:scott-fleming",
+     "reason": "label:not_target",
+     "detail": "VP, Accounting and Tax"
+    },
+    {
+     "id": "web:natdev.com:marc-forchielli",
+     "reason": "label:not_target",
+     "detail": "SVP, Asset Management"
+    },
+    {
+     "id": "web:natdev.com:michelle-guarino",
+     "reason": "label:not_target",
+     "detail": "VP, Human Resources"
+    },
+    {
+     "id": "web:natdev.com:billy-kennedy",
+     "reason": "label:not_target",
+     "detail": "VP, Asset Management"
+    },
+    {
+     "id": "web:natdev.com:cameron-lawson",
+     "reason": "label:not_target",
+     "detail": "VP, Investments"
+    },
+    {
+     "id": "web:natdev.com:naomi-mayeux",
+     "reason": "label:not_target",
+     "detail": "SVP, Development"
+    },
+    {
+     "id": "web:natdev.com:ryan-murphy",
+     "reason": "label:not_target",
+     "detail": "VP, Development"
+    },
+    {
+     "id": "web:natdev.com:michael-robertson",
+     "reason": "label:not_target",
+     "detail": "VP, Accounting"
+    },
+    {
+     "id": "web:natdev.com:matthew-savarese",
+     "reason": "label:not_target",
+     "detail": "VP, Development"
+    },
+    {
+     "id": "web:natdev.com:jocelyn-wozny",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:natdev.com:michael-zabowsky",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:natdev.com:ACwAACLeNjIB9dTDrym2x70xZOf0qMgqRn-6ros",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:natdev.com:ACwAAFZE8VIBdw9U2fdsZT13vIj2oY6e9USYZUQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:natdev.com:ACwAAADwqFgB4UAXe11T_vLlxTITOTOEWOF8j10",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:natdev.com:ACwAACxGu-UB-I-AWfgSuO1gm8AlSaGVwE6ziYE",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAExgMoBDerk3YJND7Ht-OUxx5gqGQyPuMg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAQj_EABdAuALgU75NfKRKaB6OxhQIUUIcA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:natdev.com:ACwAABNCVwkBFiga1lW379W2S2z36fNmf2napwg",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:natdev.com:ACwAAACsCY4BZknSFKlFa3WbPhXczC3XECSCVaE",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAaBa9ABR0MnSWAWTwHMxdnssw1K8SiKJ1A",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:natdev.com:ACwAABr9tXAB0KLZQO88d739hrEBX8BkklK_MAU",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:natdev.com:haley-barrar",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:natdev.com:bryan-clancy",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:natdev.com:pat-mcaneny",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:natdev.com:kevin-sullivan",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:natdev.com:jack-oneil",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:natdev.com:ted-tye",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 34.204
+  },
+  {
+   "name": "merge",
+   "arrived": 39,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "web:natdev.com:ed-marsteiner",
+     "reason": "merge:duplicate",
+     "detail": "li:natdev.com:ACwAAAAU1ycBpF9GTvEeMv8BJu7n-Qrshky61H4"
+    },
+    {
+     "id": "web:natdev.com:ted-tye",
+     "reason": "merge:duplicate",
+     "detail": "li:natdev.com:ACwAAFZE8VIBdw9U2fdsZT13vIj2oY6e9USYZUQ"
+    },
+    {
+     "id": "web:natdev.com:charlie-rollins",
+     "reason": "merge:duplicate",
+     "detail": "li:natdev.com:ACwAAAKDPHQBIp7iXBQ5WAJGaQfIR5FuIoRTUR0"
+    },
+    {
+     "id": "web:natdev.com:brian-kavoogian",
+     "reason": "merge:duplicate",
+     "detail": "li:natdev.com:ACwAABeq9BsBKyAqvT-zxB_GM_2WOn7GDXm2h_g"
+    },
+    {
+     "id": "web:natdev.com:andrew-gallinaro",
+     "reason": "merge:duplicate",
+     "detail": "li:natdev.com:ACwAAACPAGoBY7anBbOW2p_roiVwPGhcOr1Wr-A"
+    },
+    {
+     "id": "web:natdev.com:haley-barrar",
+     "reason": "merge:duplicate",
+     "detail": "li:natdev.com:ACwAAADwqFgB4UAXe11T_vLlxTITOTOEWOF8j10"
+    },
+    {
+     "id": "web:natdev.com:pat-mcaneny",
+     "reason": "merge:duplicate",
+     "detail": "li:natdev.com:ACwAAAuSl0ABx72O64eTjFbnE47quanoXH2Ovxs"
+    },
+    {
+     "id": "web:natdev.com:bryan-clancy",
+     "reason": "merge:duplicate",
+     "detail": "li:natdev.com:ACwAAAExgMoBDerk3YJND7Ht-OUxx5gqGQyPuMg"
+    },
+    {
+     "id": "web:natdev.com:kevin-sullivan",
+     "reason": "merge:duplicate",
+     "detail": "li:natdev.com:ACwAAAQj_EABdAuALgU75NfKRKaB6OxhQIUUIcA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:natdev.com:ACwAAAAU1ycBpF9GTvEeMv8BJu7n-Qrshky61H4",
+     "reason": "merge:name_variant",
+     "detail": "Ed Marsteiner (web:natdev.com:ed-marsteiner)"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAuSl0ABx72O64eTjFbnE47quanoXH2Ovxs",
+     "reason": "merge:name_variant",
+     "detail": "Pat McAneny (web:natdev.com:pat-mcaneny)"
+    },
+    {
+     "id": "li:natdev.com:ACwAAAKDPHQBIp7iXBQ5WAJGaQfIR5FuIoRTUR0",
+     "reason": "merge:name_variant",
+     "detail": "Charlie Rollins (web:natdev.com:charlie-rollins)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.24,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001175,
+  "total_usd": 0.2412,
+  "accounts_searched": 1,
+  "people": 30,
+  "usd_per_account": 0.2412,
+  "usd_per_person": 0.008
+ },
+ "timings": {
+  "total_seconds": 127.6,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.733,
+   "linkedin": 32.827,
+   "website": 59.803,
+   "extract": 0.032,
+   "label": 34.204,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-natdev-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-natdev-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2412,
+   "by_kind": {
+    "persona_profile": 0.24,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 24,
+    "distinct_rows": 24,
+    "batches": 1,
+    "answered": 24,
+    "retried": 0,
+    "usd": 0.000494,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "natdev.com",
+    "record_id": "18868dfd-f6a9-497d-ace3-e8652e0ff923",
+    "identity": {
+     "attio_name": "National Development",
+     "site_name": "National Development",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/national-development",
+     "linkedin": "https://www.linkedin.com/company/national-development",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'natdev'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 13
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 29
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://natdev.com/team/"
+    ],
+    "people_found": 30,
+    "by_persona": {
+     "C-suite": 18,
+     "Leasing manager": 6,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 18,
+   "Leasing manager": 6,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 18,
+   "website": 3,
+   "linkedin, website": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

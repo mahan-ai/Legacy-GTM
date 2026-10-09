@@ -1,0 +1,459 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-mcbrealestate-com",
+ "label": "loop-oct09-b13-find-mcbrealestate-com",
+ "started": "2026-10-09T12:03:55Z",
+ "ended": "2026-10-09T12:05:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.27
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:mcbrealestate.com:O",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:mcbrealestate.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.6
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:mcbrealestate.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:mcbrealestate.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 60.19
+  },
+  {
+   "name": "extract",
+   "arrived": 28,
+   "passed": 28,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:mcbrealestate.com:25",
+     "reason": "extract:site_email",
+     "detail": "dtaub@mcbrealestate.com"
+    }
+   ],
+   "seconds": 0.034
+  },
+  {
+   "name": "label",
+   "arrived": 53,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:mcbrealestate.com:ACwAAAE0i6gByP2KMrLImbo14y-yBTNCcPHaPrE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAAGmaOBQBEfzxPn2ucbLjoLeRCWE5mpJBPsA",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAADK6BTMBNx3qjOLwyxk0b5zRo0i488_8gdg",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAAAnFuxYB2UzsehqVxll4k5I8NDNL0HeqvzE",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Acquisitions"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAAA9Y-tIBYItOjfmBnH1rJuXlPla7CJameEU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAAADILUEBh7l8WTTfKgVcXBFxr42LQaNe4JU",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Multifamily Development"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAAAVNPkMBR1QtM_tWsCz5t8_9jM74-047Hgs",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Development & Structured Finance"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAAALpukgB40YtdRcwaC89xEYOILtNGNz1A5E",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAAAOVCVIB06mEzjx1cP8jJiBy8Q82V7t1tsE",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development, MCB Harborplace"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAAAANU1ABMHS7CEswYw5mzdEM7-B5xeB3wVE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAAAHtzuAB9YTKaTog1xOxb6BY1PqF5bAHK8Y",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Head of Acquisitions"
+    },
+    {
+     "id": "web:mcbrealestate.com:ryan-bailey",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director & General Counsel"
+    },
+    {
+     "id": "web:mcbrealestate.com:don-brenneman",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Head of Acquisitions"
+    },
+    {
+     "id": "web:mcbrealestate.com:amy-bonitz",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Community Development"
+    },
+    {
+     "id": "web:mcbrealestate.com:stacy-duncan",
+     "reason": "label:not_target",
+     "detail": "Director of Information & Technology"
+    },
+    {
+     "id": "web:mcbrealestate.com:david-germakian",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Retail Development"
+    },
+    {
+     "id": "web:mcbrealestate.com:brendan-harman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcbrealestate.com:troy-jiang",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Acquisitions"
+    },
+    {
+     "id": "web:mcbrealestate.com:jamie-lee",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Head of Asset Management"
+    },
+    {
+     "id": "web:mcbrealestate.com:hilary-lyon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcbrealestate.com:jason-maddox",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Retail Asset Management"
+    },
+    {
+     "id": "web:mcbrealestate.com:katherine-pinkard",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Property Management"
+    },
+    {
+     "id": "web:mcbrealestate.com:john-pohlen",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:mcbrealestate.com:patrick-reid",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Construction"
+    },
+    {
+     "id": "web:mcbrealestate.com:daniel-rigaux",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Multifamily Development"
+    },
+    {
+     "id": "web:mcbrealestate.com:theresa-stegman",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Development & Structured Finance"
+    },
+    {
+     "id": "web:mcbrealestate.com:jarnell-swecker",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Marketing"
+    },
+    {
+     "id": "web:mcbrealestate.com:daniel-taub",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Head of Retail"
+    },
+    {
+     "id": "web:mcbrealestate.com:nick-tortorice",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Retail Acquisition"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mcbrealestate.com:ACwAAAxrg_4BG0SRAT7F7s66NbiQLHNcQsJpg78",
+     "reason": "label:company_mismatch",
+     "detail": "MCB Real Estate LLC - Science and Health, LLC"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAAAxrg_4BG0SRAT7F7s66NbiQLHNcQsJpg78",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mcbrealestate.com:will-germain",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mcbrealestate.com:mike-waddell",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mcbrealestate.com:adam-genn",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.434
+  },
+  {
+   "name": "merge",
+   "arrived": 24,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "web:mcbrealestate.com:peter-pinkard",
+     "reason": "merge:duplicate",
+     "detail": "li:mcbrealestate.com:ACwAAAjRmGIB2GoLaV_TSG7uTZcht2NLdpFFtbc"
+    },
+    {
+     "id": "web:mcbrealestate.com:mike-trail",
+     "reason": "merge:duplicate",
+     "detail": "li:mcbrealestate.com:ACwAAAN1TKsBJNB2LLQUcOmQSQPEZOLE1HboDco"
+    },
+    {
+     "id": "web:mcbrealestate.com:jared-stile",
+     "reason": "merge:duplicate",
+     "detail": "li:mcbrealestate.com:ACwAAA4K0Q8Bm1tsYn3inp7XRLgMGaivyjN-N1Q"
+    },
+    {
+     "id": "web:mcbrealestate.com:davidbramble",
+     "reason": "merge:duplicate",
+     "detail": "li:mcbrealestate.com:ACwAAAcd9pcBf2QTBRSR4OY9s1zM05TU5FNywjc"
+    },
+    {
+     "id": "web:mcbrealestate.com:gina-bakerchambers",
+     "reason": "merge:duplicate",
+     "detail": "li:mcbrealestate.com:ACwAAACw0poBvLmArU2rOyJXZJe8eTclZ1-Egqw"
+    },
+    {
+     "id": "web:mcbrealestate.com:erik-ylitalo",
+     "reason": "merge:duplicate",
+     "detail": "li:mcbrealestate.com:ACwAAAF0uJ8B2qJ5qmCbP2H41fLFK60YAv-KAnQ"
+    },
+    {
+     "id": "web:mcbrealestate.com:drew-gorman",
+     "reason": "merge:duplicate",
+     "detail": "li:mcbrealestate.com:ACwAACZYZUQBck5zQDft8y-VwoKYFRtzErV67bw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mcbrealestate.com:ACwAAAcd9pcBf2QTBRSR4OY9s1zM05TU5FNywjc",
+     "reason": "merge:name_variant",
+     "detail": "P David Bramble (web:mcbrealestate.com:davidbramble)"
+    },
+    {
+     "id": "li:mcbrealestate.com:ACwAAAN1TKsBJNB2LLQUcOmQSQPEZOLE1HboDco",
+     "reason": "merge:name_variant",
+     "detail": "Mike Trail (web:mcbrealestate.com:mike-trail)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1615,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001042,
+  "total_usd": 0.1695,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.1695,
+  "usd_per_person": 0.01
+ },
+ "timings": {
+  "total_seconds": 98.529,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.27,
+   "linkedin": 11.6,
+   "website": 60.19,
+   "extract": 0.034,
+   "label": 24.434,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-mcbrealestate-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-mcbrealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1695,
+   "by_kind": {
+    "persona_profile": 0.1615,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000346,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mcbrealestate.com",
+    "record_id": "260e9c9a-43f4-45d4-a363-967618e7b74b",
+    "identity": {
+     "attio_name": "Mcb Real Estate",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mcb-real-estate",
+     "linkedin": "https://www.linkedin.com/company/mcb-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 10
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://mcbrealestate.com/about/"
+    ],
+    "people_found": 17,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of leasing": 7,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of leasing": 7,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 7,
+   "website": 3,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

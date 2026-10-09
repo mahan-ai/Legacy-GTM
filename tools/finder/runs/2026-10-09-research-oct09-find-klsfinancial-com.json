@@ -1,0 +1,239 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-klsfinancial-com",
+ "label": "research-oct09-find-klsfinancial-com",
+ "started": "2026-10-09T12:33:10Z",
+ "ended": "2026-10-09T12:34:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.255
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:klsfinancial.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:klsfinancial.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.647
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.197
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "xr:klsfinancial.com:0",
+     "reason": "extract:title_not_near_name",
+     "detail": "Kim Shapiro / Property Supervisor"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:klsfinancial.com:ACwAADi04IgBFw3IY2cNUzU8PV6DdyzJOdmPj7g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:klsfinancial.com:karen-gavrity",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:klsfinancial.com:ACwAADi04IgBFw3IY2cNUzU8PV6DdyzJOdmPj7g",
+     "reason": "label:company_mismatch",
+     "detail": "MyFridg LLC"
+    }
+   ],
+   "seconds": 4.952
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000488,
+  "total_usd": 0.0525,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0525,
+  "usd_per_person": 0.0262
+ },
+ "timings": {
+  "total_seconds": 61.055,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.255,
+   "linkedin": 11.647,
+   "website": 43.197,
+   "extract": 0.004,
+   "label": 4.952,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-klsfinancial-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-klsfinancial-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0525,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 7.7e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "klsfinancial.com",
+    "record_id": "9532e42b-27e9-44e2-ade4-5ebcd5e02319",
+    "identity": {
+     "attio_name": "KLS Financial",
+     "site_name": "Los Angeles and San Fernando Valley Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/kls-financial",
+     "linkedin": "https://www.linkedin.com/company/kls-financial",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.klsfinancial.com/about"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

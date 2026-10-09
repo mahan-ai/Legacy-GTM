@@ -1,0 +1,818 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-c3-contact",
+ "label": "loop-oct09-b20-c3-contact",
+ "started": "2026-10-09T17:38:37Z",
+ "ended": "2026-10-09T17:43:12Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "fa1aeb14-2548-464a-8a06-93b9be2155bf",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'S': no vendor can match it; not looked up, not stamped"
+    },
+    {
+     "id": "63f05c90-66a0-4052-9d71-da3de591a47f",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'L': no vendor can match it; not looked up, not stamped"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 7,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "72d0f4ce-6e0e-4139-befe-6d1c226644b0",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "8c1faf44-4276-43ea-b5c5-1fc0eda83f09",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "ea758158-dea3-45a9-ba6e-248a4718d4b4",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "dc5264a9-8863-4faf-8ec2-546121096c3e",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "fc11e175-dc66-4eb7-9eff-15264562dea5",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "bc14a39f-f593-4688-b18e-8a596fa49e23",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.179
+  },
+  {
+   "name": "finders",
+   "arrived": 6,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "72d0f4ce-6e0e-4139-befe-6d1c226644b0",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "8c1faf44-4276-43ea-b5c5-1fc0eda83f09",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "ea758158-dea3-45a9-ba6e-248a4718d4b4",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "fc11e175-dc66-4eb7-9eff-15264562dea5",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "bc14a39f-f593-4688-b18e-8a596fa49e23",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 204.535
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "dc5264a9-8863-4faf-8ec2-546121096c3e",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.124
+  },
+  {
+   "name": "refind",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "dc5264a9-8863-4faf-8ec2-546121096c3e",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "dc5264a9-8863-4faf-8ec2-546121096c3e",
+     "reason": "finder:rejected_find",
+     "detail": "icypeas heather@paramountpmg.com: the address vulnv just rejected"
+    },
+    {
+     "id": "dc5264a9-8863-4faf-8ec2-546121096c3e",
+     "reason": "finder:rejected_find",
+     "detail": "enrow heather@paramountpmg.com: the address vulnv just rejected"
+    }
+   ],
+   "seconds": 6.716
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 7,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "8c1faf44-4276-43ea-b5c5-1fc0eda83f09",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "ea758158-dea3-45a9-ba6e-248a4718d4b4",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "72d0f4ce-6e0e-4139-befe-6d1c226644b0",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "dc5264a9-8863-4faf-8ec2-546121096c3e",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid and no later vendor had another"
+    },
+    {
+     "id": "fc11e175-dc66-4eb7-9eff-15264562dea5",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "bc14a39f-f593-4688-b18e-8a596fa49e23",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 3.348
+  },
+  {
+   "name": "write",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.915
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 19.462
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0742,
+  "by_kind": {
+   "catch_all_probe": 0.0181,
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.02,
+   "icypeas_find": 0.019,
+   "enrow_find": 0.017
+  },
+  "found": 1,
+  "usd_per_found": 0.0742
+ },
+ "timings": {
+  "total_seconds": 249.279,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 6.179,
+   "finders": 204.535,
+   "verify": 6.124,
+   "refind": 6.716,
+   "reverify": 0.0,
+   "outcome": 3.348,
+   "write": 2.915,
+   "queue": 19.462
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct09-b20-c3-input.json",
+  "today": "2026-10-09",
+  "rows": [
+   {
+    "record_id": "8c1faf44-4276-43ea-b5c5-1fc0eda83f09",
+    "account_id": "62689504-f962-431c-838a-a6114f84c0b6",
+    "domain": "cpmanagement.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "ea758158-dea3-45a9-ba6e-248a4718d4b4",
+    "account_id": "69caaa17-ddf5-4721-a82b-32452738627d",
+    "domain": "park7group.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "72d0f4ce-6e0e-4139-befe-6d1c226644b0",
+    "account_id": "5fbbefc1-bf43-4df5-869d-5ac6700e8c3d",
+    "domain": "mcwhinney.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "dc5264a9-8863-4faf-8ec2-546121096c3e",
+    "account_id": "5716e704-9e6f-4681-96e0-b74189b6006c",
+    "domain": "paramountpmg.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid and no later vendor had another",
+    "email": "heather@paramountpmg.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.03,
+    "writes": {
+     "contact_checked_at": "2026-10-09",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected heather@paramountpmg.com: the address vulnv just rejected"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected heather@paramountpmg.com: the address vulnv just rejected"
+     }
+    ]
+   },
+   {
+    "record_id": "fa1aeb14-2548-464a-8a06-93b9be2155bf",
+    "account_id": "657273b1-be90-48f1-88c7-cd1fa68eb7a9",
+    "domain": "capitalassetsok.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'S': no vendor can match it; not looked up, not stamped",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "63f05c90-66a0-4052-9d71-da3de591a47f",
+    "account_id": "6914ba64-4cee-4b67-a252-cf6020d4e81f",
+    "domain": "oddodevelopment.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'L': no vendor can match it; not looked up, not stamped",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "fc11e175-dc66-4eb7-9eff-15264562dea5",
+    "account_id": "640393dc-d4d2-42e5-99c5-a21b77b139e1",
+    "domain": "trinitas.ventures",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "bc14a39f-f593-4688-b18e-8a596fa49e23",
+    "account_id": "62689504-f962-431c-838a-a6114f84c0b6",
+    "domain": "cpmanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "35d3295b-77d3-4a3b-817f-c03c3cf07b5f",
+    "account_id": "55d2f7bc-07a8-4e0a-a41c-ff4bdc2e0b01",
+    "domain": "livebanyan.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "joey.wills-mccrary@livebanyan.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "joey.wills-mccrary@livebanyan.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 7,
+   "invalid": 1,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "8c1faf44-4276-43ea-b5c5-1fc0eda83f09",
+   "ea758158-dea3-45a9-ba6e-248a4718d4b4",
+   "72d0f4ce-6e0e-4139-befe-6d1c226644b0",
+   "dc5264a9-8863-4faf-8ec2-546121096c3e",
+   "fa1aeb14-2548-464a-8a06-93b9be2155bf",
+   "63f05c90-66a0-4052-9d71-da3de591a47f",
+   "fc11e175-dc66-4eb7-9eff-15264562dea5",
+   "bc14a39f-f593-4688-b18e-8a596fa49e23"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.9,
+   "spent_usd": 0.0742,
+   "by_kind": {
+    "catch_all_probe": 0.0181,
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.02,
+    "icypeas_find": 0.019,
+    "enrow_find": 0.017
+   }
+  },
+  "catch_all": {
+   "cpmanagement.com": "No",
+   "park7group.com": "No",
+   "mcwhinney.com": "No",
+   "paramountpmg.com": "No",
+   "trinitas.ventures": "No",
+   "livebanyan.com": "No"
+  },
+  "catch_all_control": {
+   "cpmanagement.com": {
+    "addresses": [
+     "httxcaqzukql@cpmanagement.com",
+     "smmllwmhjxrr@cpmanagement.com",
+     "eklstkdrhbzk@cpmanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "park7group.com": {
+    "addresses": [
+     "fwcucazuaxdf@park7group.com",
+     "gkecycunykdr@park7group.com",
+     "tjqkpvrrials@park7group.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "mcwhinney.com": {
+    "addresses": [
+     "rlasjawcrabx@mcwhinney.com",
+     "tluvjgmbloso@mcwhinney.com",
+     "uzvomiujiqhg@mcwhinney.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "paramountpmg.com": {
+    "addresses": [
+     "szgfxnnawrhc@paramountpmg.com",
+     "iezxlxzbegxi@paramountpmg.com",
+     "hplcqyycaopb@paramountpmg.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "trinitas.ventures": {
+    "addresses": [
+     "hgalmjampnja@trinitas.ventures",
+     "yqvvxkjwsdvn@trinitas.ventures",
+     "ytvgziuypgtl@trinitas.ventures"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "livebanyan.com": {
+    "addresses": [
+     "lleitwnulmbo@livebanyan.com",
+     "omzuzfnirrpx@livebanyan.com",
+     "yeiqfssxloqx@livebanyan.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "cpmanagement.com": "firstl",
+   "park7group.com": "flast",
+   "paramountpmg.com": "first",
+   "trinitas.ventures": "flast",
+   "livebanyan.com": "first.last"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 6
+   },
+   "prospeo": {
+    "400 not_found": 6
+   },
+   "anymailfinder": {
+    "200 found": 1,
+    "200 not_found": 5
+   },
+   "icypeas": {
+    "200 found": 1,
+    "200 not_found": 5
+   },
+   "enrow": {
+    "200 found": 1,
+    "200 not_found": 5
+   }
+  },
+  "second_pass": {
+   "picks": 1,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

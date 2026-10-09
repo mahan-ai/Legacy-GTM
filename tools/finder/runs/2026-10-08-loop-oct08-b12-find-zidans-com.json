@@ -1,0 +1,306 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-zidans-com",
+ "label": "loop-oct08-b12-find-zidans-com",
+ "started": "2026-10-08T21:42:15Z",
+ "ended": "2026-10-08T21:43:17Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.187
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:zidans.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 14.028
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:zidans.com",
+     "reason": "website:redirected",
+     "detail": "zidanmgmt.com"
+    }
+   ],
+   "seconds": 28.852
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:zidans.com:ACwAAGt_xSMBXkNxhZWrKe3meBYh9DpxVYKlhvw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zidans.com:ACwAAA6KAOgBPjt4aJrc2lf48akTT-Isbugnqn8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zidans.com:hani-omarzidan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zidans.com:khalid-yaaqbeh",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:zidans.com:mohammed-zidan",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:zidans.com:nic-henderson",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:zidans.com:amad-memon",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:zidans.com:ACwAACjVRtkB5Fnb_Wo02ifHCOQubcT8MFf40xI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zidans.com:ACwAAAKdy0ABcxPRuLyoBvhwSpETyZ54SHEeJQM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zidans.com:ACwAAAcRAkAB1TOLtwof9IMiuzveCbiroIEzLBo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:zidans.com:ACwAADlyLsYB-b2S8xZkNyGBtNJ7ALCctb1EPy4",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "web:zidans.com:salma-qaddourah",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:zidans.com:ammar-zidan",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.323
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "web:zidans.com:ammar-zidan",
+     "reason": "merge:duplicate",
+     "detail": "li:zidans.com:ACwAAAKdy0ABcxPRuLyoBvhwSpETyZ54SHEeJQM"
+    },
+    {
+     "id": "web:zidans.com:raed-zidan",
+     "reason": "merge:duplicate",
+     "detail": "li:zidans.com:ACwAAAOw0ywB2f3Wny8jr8ujZV5qygDc9SNexXM"
+    },
+    {
+     "id": "web:zidans.com:john-baker",
+     "reason": "merge:duplicate",
+     "detail": "li:zidans.com:ACwAAAEHM50B_MkTEp0b_6uUvChO0ym4ftEP1P8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.108,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00084,
+  "total_usd": 0.1088,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.1088,
+  "usd_per_person": 0.0064
+ },
+ "timings": {
+  "total_seconds": 61.404,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.187,
+   "linkedin": 14.028,
+   "website": 28.852,
+   "extract": 0.013,
+   "label": 18.323,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-zidans-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-zidans-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.1088,
+   "by_kind": {
+    "persona_profile": 0.108,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.00039,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "zidans.com",
+    "record_id": "0b6216cf-9cb9-4c37-9bef-2736d4b955bc",
+    "identity": {
+     "attio_name": "Zidan Management Group",
+     "site_name": "Zidan",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/zidanmgmt",
+     "linkedin": "https://www.linkedin.com/company/zidanmgmt",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 11
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.zidanmgmt.com/team"
+    ],
+    "people_found": 17,
+    "by_persona": {
+     "C-suite": 6,
+     "Leasing manager": 1,
+     "Leasing agent": 10
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Leasing manager": 1,
+   "Leasing agent": 10
+  },
+  "found_via_counts": {
+   "linkedin": 12,
+   "linkedin, website": 3,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

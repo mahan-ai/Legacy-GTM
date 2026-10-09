@@ -1,0 +1,288 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-adaracommunities-com",
+ "label": "loop-oct09-b17-find-adaracommunities-com",
+ "started": "2026-10-09T16:17:47Z",
+ "ended": "2026-10-09T16:19:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.581
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:adaracommunities.com:L",
+     "reason": "linkedin:capped",
+     "detail": "50 items"
+    },
+    {
+     "id": "pull:adaracommunities.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 59.505
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:adaracommunities.com",
+     "reason": "website:redirected",
+     "detail": "adaraliving.com"
+    },
+    {
+     "id": "site:adaracommunities.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 19.261
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 56,
+   "passed": 52,
+   "stopped": [
+    {
+     "id": "li:adaracommunities.com:ACwAACmly-4B8iqHiGSN9R1t1zEcMS-nPCzLiVE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAAC_TzzIB5evYH9JHYDL3HmT3WpdBsWqN-OI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAAB53xg4B-oxmAZWA8KM-KYUNkEi558_jGMg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAAA7h_yoBmjcHETuB9GeVtxkCZuhC0bHYQ9E",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:adaracommunities.com:ACwAAA6tO84Bq0Gpyv-72gepts124QC7iSdzv0Q",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAAAC4fVkBmL4QaY6NlKoDKbugqA8V4YezY1w",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:adaracommunities.com:brent-bunger",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 23.472
+  },
+  {
+   "name": "merge",
+   "arrived": 52,
+   "passed": 50,
+   "stopped": [
+    {
+     "id": "li:adaracommunities.com:ACwAACSrT8kBEENMQkxv1dTnlJbKpmF2CQnSGQo",
+     "reason": "merge:duplicate",
+     "detail": "li:adaracommunities.com:ACwAAExgsF4B-oNyIrvZ4_xTia_lSH7fuoMkrAQ"
+    },
+    {
+     "id": "web:adaracommunities.com:brent-bunger",
+     "reason": "merge:duplicate",
+     "detail": "li:adaracommunities.com:ACwAAAC4fVkBmL4QaY6NlKoDKbugqA8V4YezY1w"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:adaracommunities.com:ACwAACSrT8kBEENMQkxv1dTnlJbKpmF2CQnSGQo",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:adaracommunities.com:ACwAAExgsF4B-oNyIrvZ4_xTia_lSH7fuoMkrAQ"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.268,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000516,
+  "total_usd": 0.2685,
+  "accounts_searched": 1,
+  "people": 50,
+  "usd_per_account": 0.2685,
+  "usd_per_person": 0.0054
+ },
+ "timings": {
+  "total_seconds": 103.822,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.581,
+   "linkedin": 59.505,
+   "website": 19.261,
+   "extract": 0.002,
+   "label": 23.472,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-adaracommunities-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-adaracommunities-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2685,
+   "by_kind": {
+    "persona_profile": 0.268,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000335,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "adaracommunities.com",
+    "record_id": "40c12829-acbb-4d11-bd02-590855fac5a9",
+    "identity": {
+     "attio_name": "Adara Communities",
+     "site_name": "Adara Communities",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/1918307",
+     "linkedin": "https://www.linkedin.com/company/1918307",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 50
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://adaraliving.com/about/executive-team/"
+    ],
+    "people_found": 50,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing manager": 19,
+     "Leasing agent": 29
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing manager": 19,
+   "Leasing agent": 29
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 49
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

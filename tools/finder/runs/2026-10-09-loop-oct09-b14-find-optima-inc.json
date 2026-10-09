@@ -1,0 +1,390 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b14-find-optima-inc",
+ "label": "loop-oct09-b14-find-optima-inc",
+ "started": "2026-10-09T12:02:51Z",
+ "ended": "2026-10-09T12:04:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.989
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.602
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 79.329
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "xr:optima.inc:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Tarryn / People Experience Recruiter"
+    },
+    {
+     "id": "xr:optima.inc:4",
+     "reason": "extract:duplicate",
+     "detail": "David Hovey Sr., FAIA / Co-Founder and Chief Executive Officer"
+    },
+    {
+     "id": "xr:optima.inc:6",
+     "reason": "extract:duplicate",
+     "detail": "David Hovey Jr., AIA / President, Chief Operating Officer and Principal Architect"
+    },
+    {
+     "id": "xr:optima.inc:15",
+     "reason": "extract:duplicate",
+     "detail": "Ali Burnham / Vice President"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.043
+  },
+  {
+   "name": "label",
+   "arrived": 37,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "li:optima.inc:ACwAABWlZ18B1Ru8lOS8F5zGJqrNG8OgwJMXVmk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:optima.inc:ACwAAAE8DVEBw8nfcRXhabbhFd5s-9Fz0EFTehA",
+     "reason": "label:not_target",
+     "detail": "Leasing/Sales Consultant"
+    },
+    {
+     "id": "li:optima.inc:ACwAAAPQ0l8Bc2pWcGLfcd5Ze_PMAzHTxRDOQMM",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Construction"
+    },
+    {
+     "id": "li:optima.inc:ACwAAAVXAVMBz3V9asSXb88_6DXJjMa5uTZAB_o",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to CEO"
+    },
+    {
+     "id": "web:optima.inc:amanda-johnson",
+     "reason": "label:not_target",
+     "detail": "Marketing Associate"
+    },
+    {
+     "id": "web:optima.inc:ali-burnham",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:optima.inc:mike-schwerzler",
+     "reason": "label:not_target",
+     "detail": "General Superintendent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:optima.inc:ACwAACnn9dYBkXvUBG0f8KjH7gixVLkUYzBHUjw",
+     "reason": "label:company_mismatch",
+     "detail": "Optima Realty Inc."
+    },
+    {
+     "id": "li:optima.inc:ACwAACnn9dYBkXvUBG0f8KjH7gixVLkUYzBHUjw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:optima.inc:ACwAABlCICoBqtTQS9trwvL4w75sCMSPUihD0fo",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:optima.inc:ACwAAC4xOXEBA_2k6rhUok5CPX-DgBnDOsXaEaE",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:optima.inc:ACwAAAF7UU0BvFluj8SrxPYNrxiUKYPk-n27v4g",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:optima.inc:ACwAAAHoTDABZNlRDOPYcIKm71kAcnOc4RWx634",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:optima.inc:ACwAAAIYGtYBCJwjwZoYqxTvVdLJfFvcwNZwd4w",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:optima.inc:ACwAABXWl6UBa0udwD_b9QHttXUONlIvcmzv6Hs",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:optima.inc:ACwAAAAlhEwBohXN_tnIkQH_2Hp5kY22jkNrq8Y",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:optima.inc:david-hovey",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:optima.inc:eileen-sheehanhovey",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:optima.inc:thaddeus-lenick",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:optima.inc:matt-cison",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:optima.inc:jennifer-oppenheimer",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:optima.inc:karl-schneider",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:optima.inc:mark-riehle",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:optima.inc:matt-mcguire",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:optima.inc:peter-foerster",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 29.537
+  },
+  {
+   "name": "merge",
+   "arrived": 30,
+   "passed": 26,
+   "stopped": [
+    {
+     "id": "web:optima.inc:matt-mcguire",
+     "reason": "merge:duplicate",
+     "detail": "li:optima.inc:ACwAAAFOXqoBqzTxyNCnoCyYMtuOrIsnaj2DGZw"
+    },
+    {
+     "id": "web:optima.inc:matt-cison",
+     "reason": "merge:duplicate",
+     "detail": "li:optima.inc:ACwAAC4xOXEBA_2k6rhUok5CPX-DgBnDOsXaEaE"
+    },
+    {
+     "id": "web:optima.inc:thaddeus-lenick",
+     "reason": "merge:duplicate",
+     "detail": "li:optima.inc:ACwAAAHoTDABZNlRDOPYcIKm71kAcnOc4RWx634"
+    },
+    {
+     "id": "web:optima.inc:jennifer-oppenheimer",
+     "reason": "merge:duplicate",
+     "detail": "li:optima.inc:ACwAABXWl6UBa0udwD_b9QHttXUONlIvcmzv6Hs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:optima.inc:ACwAAC4xOXEBA_2k6rhUok5CPX-DgBnDOsXaEaE",
+     "reason": "merge:name_variant",
+     "detail": "Matt Cison (web:optima.inc:matt-cison)"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.136,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001175,
+  "total_usd": 0.1372,
+  "accounts_searched": 1,
+  "people": 26,
+  "usd_per_account": 0.1372,
+  "usd_per_person": 0.0053
+ },
+ "timings": {
+  "total_seconds": 122.502,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.989,
+   "linkedin": 11.602,
+   "website": 79.329,
+   "extract": 0.043,
+   "label": 29.537,
+   "merge": 0.002,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-optima-inc-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-optima-inc-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1372,
+   "by_kind": {
+    "persona_profile": 0.136,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000398,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "optima.inc",
+    "record_id": "2d6493ad-68db-4d2d-9382-047306b4c09c",
+    "identity": {
+     "attio_name": "Optima",
+     "site_name": "Optima",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/optima-inc.-glencoe",
+     "linkedin": "https://www.linkedin.com/company/optima-inc.-glencoe",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 10
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.optima.inc/about-us/our-leadership/",
+     "https://www.optima.inc/optima-dchglobal/about/",
+     "https://www.optima.inc/team-member-spotlight-amanda-johnson/"
+    ],
+    "people_found": 26,
+    "by_persona": {
+     "C-suite": 16,
+     "Head of operations": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 16,
+   "Head of operations": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 16,
+   "website": 6,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

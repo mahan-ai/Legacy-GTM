@@ -1,0 +1,380 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-irgens-com",
+ "label": "loop-oct09-b17-find-irgens-com",
+ "started": "2026-10-09T16:17:47Z",
+ "ended": "2026-10-09T16:19:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.323
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:irgens.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.685
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.574
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:irgens.com:ACwAAC_Q7GoBqmjy8NH848MgzORC3Y8EcB0yD5s",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:irgens.com:ACwAAABgh1QBsO6dO5o5fvpHcxJ_sh9JcwZFfB0",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:irgens.com:ACwAAApSucYB11_guEPJur0OTWYqstk5ykZ_nu4",
+     "reason": "label:not_target",
+     "detail": "Director, Facility Operations & Maintenance Services"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAPOVYMBnaG9AbRfdZi2iApQF-4uuam_tqQ",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:irgens.com:ACwAAALGFKIBFamoXsd9aSxWKQlignIylzbBGs4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAB5a0UB8JUgDawXlYi5Zxhk09pIo3Vd0PY",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "li:irgens.com:ACwAABC_xZcBEw9rPUSy6cnDj8PMaZCEEnL-dtI",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAQKFx8BSFznf7HlSuyliht8Kg35J98wdS0",
+     "reason": "label:not_target",
+     "detail": "Vice President \u2013 Finance & Accounting"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAla1Z0BHwW1KhoKC4HKC1IjnvtNyr_9Euc",
+     "reason": "label:not_target",
+     "detail": "Vice President \u2013 Asset Management"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAEZNb8B88QJwyg_kcjDjx2nSFglg1en0l0",
+     "reason": "label:not_target",
+     "detail": "Vice President Marketing"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAO3BPkBCnGrMWO_YK9rYDdupSe0f-GMfuM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAFobDsBHvNbgs7Nua7Tm92P3rXSCpwnBN8",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAKnXBEBnWCpev0KKaX3sCR-4oFd4BJhckI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAKv1X0Bsr_NeWN1vA5hkVTiU4DNVjXSPXM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAFs118BsC7YTE0-3rLwdmuXu-ZSQGYcahk",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAAKH74B0zAmCjAlSHE8smksGHfOZI_wWcs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:irgens.com:ACwAAFVk7BwBOjHrj87g2HgvP4-3SMyMybxVm_0",
+     "reason": "label:not_target",
+     "detail": "Vice President Marketing"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAHRY5IBBaAxBPL0YM0DW7h5hRH2WLL8BlE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAO3YQMBOrRwjVA6cAt68yDdX9Bu0pHaVBY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:irgens.com:duane-nolde",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Real Estate Finance"
+    },
+    {
+     "id": "web:irgens.com:thomas-irgens",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:irgens.com:ACwAAAFe6jYB2fSY8Pr0vdtsTQuBPMadqz8Twyw",
+     "reason": "label:company_mismatch",
+     "detail": "Irgens Consulting"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAFe6jYB2fSY8Pr0vdtsTQuBPMadqz8Twyw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:irgens.com:ACwAAC_Q7GoBqmjy8NH848MgzORC3Y8EcB0yD5s",
+     "reason": "label:company_mismatch",
+     "detail": "Irgens Farms and mineral service"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAw7MrMBizydsp1xsYzHFxLy01Gi7PEqZ-k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAsPxd4B_EskB-c4BVYYE-YqJVyleGK-fGg",
+     "reason": "label:company_mismatch",
+     "detail": "Irgens Partners, LLC"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAsPxd4B_EskB-c4BVYYE-YqJVyleGK-fGg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:irgens.com:ACwAAAHRY5IBBaAxBPL0YM0DW7h5hRH2WLL8BlE",
+     "reason": "label:company_mismatch",
+     "detail": "Irgens Development"
+    },
+    {
+     "id": "web:irgens.com:mark-irgens",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 31.305
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:irgens.com:mark-irgens",
+     "reason": "merge:duplicate",
+     "detail": "li:irgens.com:ACwAAAsPxd4B_EskB-c4BVYYE-YqJVyleGK-fGg"
+    },
+    {
+     "id": "li:irgens.com:ACwAAFyu9SYBnd8Hx3CMc3toqG4_myqmAXthc6c",
+     "reason": "merge:duplicate",
+     "detail": "li:irgens.com:ACwAAAFidAwBcCjzwfDnST34w36Ly8EFCHiy8Ik"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:irgens.com:ACwAAFyu9SYBnd8Hx3CMc3toqG4_myqmAXthc6c",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:irgens.com:ACwAAAFidAwBcCjzwfDnST34w36Ly8EFCHiy8Ik"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.164,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000704,
+  "total_usd": 0.1647,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.1647,
+  "usd_per_person": 0.0206
+ },
+ "timings": {
+  "total_seconds": 70.894,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.323,
+   "linkedin": 11.685,
+   "website": 26.574,
+   "extract": 0.006,
+   "label": 31.305,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-irgens-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-irgens-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1647,
+   "by_kind": {
+    "persona_profile": 0.164,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000489,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "irgens.com",
+    "record_id": "471a1587-360f-4d67-8c03-e0089a085b22",
+    "identity": {
+     "attio_name": "Irgens",
+     "site_name": "Irgens",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/irgens",
+     "linkedin": "https://www.linkedin.com/company/irgens",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/275924",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://irgens.com/leadership/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 2,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 2,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 7,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

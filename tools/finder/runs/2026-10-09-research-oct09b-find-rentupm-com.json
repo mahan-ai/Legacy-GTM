@@ -1,0 +1,427 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-rentupm-com",
+ "label": "research-oct09b-find-rentupm-com",
+ "started": "2026-10-09T13:30:11Z",
+ "ended": "2026-10-09T13:31:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.634
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:rentupm.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rentupm.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rentupm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rentupm.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:rentupm.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/united-properties-of-west-michigan -> https://www.linkedin.com/company/united-properties-of-west-mi"
+    }
+   ],
+   "seconds": 24.179
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rentupm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 49.213
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:rentupm.com:0",
+     "reason": "extract:site_email",
+     "detail": "eden@rentupm.com"
+    },
+    {
+     "id": "xr:rentupm.com:1",
+     "reason": "extract:site_email",
+     "detail": "david@rentupm.com"
+    },
+    {
+     "id": "xr:rentupm.com:2",
+     "reason": "extract:site_email",
+     "detail": "tiffany@rentupm.com"
+    },
+    {
+     "id": "xr:rentupm.com:5",
+     "reason": "extract:site_email",
+     "detail": "cristina@rentupm.com"
+    },
+    {
+     "id": "xr:rentupm.com:11",
+     "reason": "extract:site_email",
+     "detail": "chrisg@rentupm.com"
+    },
+    {
+     "id": "xr:rentupm.com:15",
+     "reason": "extract:site_email",
+     "detail": "enriquev@rentupm.com"
+    }
+   ],
+   "seconds": 0.333
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:rentupm.com:ACwAAD5xMJUBRInmXrMW8YcvG6_MesftwnLKiqM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentupm.com:ACwAAAFreeYBouIL3ekZjBsHrVI-ql1yGlPPxaM",
+     "reason": "label:not_target",
+     "detail": "Director of Client Relations and Business Development"
+    },
+    {
+     "id": "web:rentupm.com:eden-solorzano",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:rentupm.com:david-klein",
+     "reason": "label:not_target",
+     "detail": "Director of Client Relations and Business Development"
+    },
+    {
+     "id": "web:rentupm.com:tiffany-bergy",
+     "reason": "label:not_target",
+     "detail": "Assistant Director"
+    },
+    {
+     "id": "web:rentupm.com:denise-alcantar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentupm.com:cristina-herrerias",
+     "reason": "label:not_target",
+     "detail": "Accounting & Billing Team Supervisor"
+    },
+    {
+     "id": "web:rentupm.com:rick-garcia",
+     "reason": "label:not_target",
+     "detail": "Assistant Accounts Receivable Specialist"
+    },
+    {
+     "id": "web:rentupm.com:harriet-moore",
+     "reason": "label:not_target",
+     "detail": "Accounting & Billing Specialist"
+    },
+    {
+     "id": "web:rentupm.com:diego-zarco",
+     "reason": "label:not_target",
+     "detail": "Inspection Repair Coordinator"
+    },
+    {
+     "id": "web:rentupm.com:paulina-gonzalez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentupm.com:jessica-morelos",
+     "reason": "label:not_target",
+     "detail": "Accounting & Billing Specialist"
+    },
+    {
+     "id": "web:rentupm.com:chris-good",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentupm.com:jeanette-najera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentupm.com:stephanie-udell",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "web:rentupm.com:fiona-steele",
+     "reason": "label:not_target",
+     "detail": "Accounting & Billing Specialist"
+    },
+    {
+     "id": "web:rentupm.com:enrique-vergarahenry",
+     "reason": "label:not_target",
+     "detail": "Lead Coordinator"
+    },
+    {
+     "id": "web:rentupm.com:ryan-roscoe",
+     "reason": "label:not_target",
+     "detail": "Quality & Maintenance Support Specialist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentupm.com:ACwAABTbX7cBTYESTjN2jDSZdDqmeybf40DudV0",
+     "reason": "label:company_mismatch",
+     "detail": "United Properties of West Michigan"
+    },
+    {
+     "id": "li:rentupm.com:ACwAABTbX7cBTYESTjN2jDSZdDqmeybf40DudV0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentupm.com:ACwAACnA82YBhyWp2dY_6bdS2nZhSBkuyew4yHE",
+     "reason": "label:company_mismatch",
+     "detail": "United Properties of West Michigan"
+    },
+    {
+     "id": "li:rentupm.com:ACwAACnA82YBhyWp2dY_6bdS2nZhSBkuyew4yHE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentupm.com:ACwAAC_yyEYBXU7UyobIlx1IcyJAhJzYOBlRtkI",
+     "reason": "label:company_mismatch",
+     "detail": "United Properties of West Michigan"
+    },
+    {
+     "id": "li:rentupm.com:ACwAAC_yyEYBXU7UyobIlx1IcyJAhJzYOBlRtkI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentupm.com:ACwAABUXB2IBgho6HV5wT0HvkGV3CkVSjyAPU58",
+     "reason": "label:company_mismatch",
+     "detail": "United Properties of West Michigan"
+    },
+    {
+     "id": "li:rentupm.com:ACwAABUXB2IBgho6HV5wT0HvkGV3CkVSjyAPU58",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.9
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:rentupm.com:tim-vandentoorn",
+     "reason": "merge:duplicate",
+     "detail": "li:rentupm.com:ACwAACnA82YBhyWp2dY_6bdS2nZhSBkuyew4yHE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentupm.com:ACwAACnA82YBhyWp2dY_6bdS2nZhSBkuyew4yHE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACnA82YBhyWp2dY_6bdS2nZhSBkuyew4yHE -> https://www.linkedin.com/in/timothy-vandentoorn-84723099"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001071,
+  "total_usd": 0.1121,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.1121,
+  "usd_per_person": 0.0224
+ },
+ "timings": {
+  "total_seconds": 98.26,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.634,
+   "linkedin": 24.179,
+   "website": 49.213,
+   "extract": 0.333,
+   "label": 23.9,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rentupm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rentupm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1121,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "exa_company": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000321,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentupm.com",
+    "record_id": "1ed74fa3-1490-4575-9ed2-c11317aaa848",
+    "identity": {
+     "attio_name": "United Properties",
+     "site_name": "United Properties of West Michigan",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/united-properties-of-west-michigan",
+     "linkedin": "https://www.linkedin.com/company/united-properties-of-west-mi",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'rentupm'; the site's og_site_name carries it; repair: exa https://www.linkedin.com/company/united-properties-of-west-michigan -> https://www.linkedin.com/company/united-properties-of-west-mi",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rentupm.com/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "rentupm.com",
+     "old": "https://www.linkedin.com/company/united-properties-of-west-michigan",
+     "new": "https://www.linkedin.com/company/united-properties-of-west-mi",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

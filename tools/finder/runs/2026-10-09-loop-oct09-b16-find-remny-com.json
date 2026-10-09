@@ -1,0 +1,259 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-remny-com",
+ "label": "loop-oct09-b16-find-remny-com",
+ "started": "2026-10-09T12:06:48Z",
+ "ended": "2026-10-09T12:08:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.16
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:remny.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:remny.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.569
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:remny.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 40.303
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.01
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:remny.com:ACwAAERCIqEBR1HXIEcfFmCCi1yOy5cyq8eAdm4",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:remny.com:ACwAADEcWLYBhiHVRm4x-VxEo847oXEVIKF5BYA",
+     "reason": "label:not_target",
+     "detail": "Portfolio Leasing Administrator "
+    },
+    {
+     "id": "li:remny.com:ACwAAAThEmUB1BXkmDXnX-RcZgnUuzTiAAgjr1c",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Finance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:remny.com:ACwAADdxu8MB-9FSyxGPswp1zeJb19XfVyfONWU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:remny.com:ACwAAAZ8eUUBjEaf0ZkudClR0cgqoOCywxZLnPk",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:remny.com:rick-elezi",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.316
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000681,
+  "total_usd": 0.0647,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0647,
+  "usd_per_person": 0.0162
+ },
+ "timings": {
+  "total_seconds": 69.359,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.16,
+   "linkedin": 11.569,
+   "website": 40.303,
+   "extract": 0.01,
+   "label": 15.316,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-remny-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-remny-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0647,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000188,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "remny.com",
+    "record_id": "27b387d3-faca-42b3-9ee7-76ea8cfe9d6a",
+    "identity": {
+     "attio_name": "R.e.m. Residential",
+     "site_name": "R.E.M. Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/r-e-m-residential",
+     "linkedin": "https://www.linkedin.com/company/r-e-m-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://remny.com/about-rem/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

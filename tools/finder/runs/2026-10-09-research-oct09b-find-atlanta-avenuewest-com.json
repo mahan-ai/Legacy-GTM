@@ -1,0 +1,230 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-atlanta-avenuewest-com",
+ "label": "research-oct09b-find-atlanta-avenuewest-com",
+ "started": "2026-10-09T13:20:36Z",
+ "ended": "2026-10-09T13:21:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.873
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:atlanta.avenuewest.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:atlanta.avenuewest.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:atlanta.avenuewest.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:atlanta.avenuewest.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:atlanta.avenuewest.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/avenuewest-corporate-housing -> https://www.linkedin.com/company/876765"
+    }
+   ],
+   "seconds": 23.741
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:atlanta.avenuewest.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 28.301
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.116,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00016,
+  "total_usd": 0.1162,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.1162,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 52.915,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.873,
+   "linkedin": 23.741,
+   "website": 28.301,
+   "extract": 0.0,
+   "label": 0.0,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": false,
+ "unbalanced": [
+  "label: arrived 4 != passed 0 + stopped 0; unaccounted (4) ['li:atlanta.avenuewest.com:ACwAAAQuRRQBcr_c7HCdcy1nze-eTwJG3y2CC0Y', 'li:atlanta.avenuewest.com:ACwAAAO6TCkBZek2JJ4eTQI4IaDykDcoQUGK1iE', 'li:atlanta.avenuewest.com:ACwAAAcbn3wBk3HXzEEpUYQhNRKnAs7zMNVXQ1o', 'li:atlanta.avenuewest.com:ACwAAABocCEBvXQ1c2TyxIKRpqO_c9ncP69ooXA']; phantom (0) []",
+  "label: row li:atlanta.avenuewest.com:ACwAAAcbn3wBk3HXzEEpUYQhNRKnAs7zMNVXQ1o arrived twice"
+ ],
+ "report": {
+  "people_csv": null,
+  "accounts_csv": null,
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1162,
+   "by_kind": {
+    "persona_profile": 0.116,
+    "llm_extract": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {},
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "atlanta.avenuewest.com",
+    "record_id": "3a289d7d-29af-41bf-ae87-3af02de7a097",
+    "identity": {
+     "attio_name": "AvenueWest Atlanta",
+     "site_name": "AvenueWest Atlanta",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/avenuewest-corporate-housing",
+     "linkedin": "https://www.linkedin.com/company/876765",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/876765; repair: homepage https://www.linkedin.com/company/avenuewest-corporate-housing -> https://www.linkedin.com/company/876765",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "atlanta.avenuewest.com",
+     "old": "https://www.linkedin.com/company/avenuewest-corporate-housing",
+     "new": "https://www.linkedin.com/company/876765",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

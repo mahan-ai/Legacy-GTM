@@ -1,0 +1,275 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b14-find-fairwaymanagement-com",
+ "label": "loop-oct09-b14-find-fairwaymanagement-com",
+ "started": "2026-10-09T12:02:51Z",
+ "ended": "2026-10-09T12:03:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.097
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:fairwaymanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.599
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.948
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:fairwaymanagement.com:ACwAABI69VIBpebT_XmLllVHB0M4MaIanrk90V8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fairwaymanagement.com:ACwAAA88xBMB8YBRdjMQh0XXhoL-osEXq8XCNW8",
+     "reason": "label:not_target",
+     "detail": "Leasing/Property Manager & Realtor"
+    },
+    {
+     "id": "li:fairwaymanagement.com:ACwAAAhbV-wB0_70E7hW_u-zX-U9Nx0R5X7Syms",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fairwaymanagement.com:ACwAAAlewhQB3U3UU4BGabqgQOLu92ghZNaEz4k",
+     "reason": "label:not_target",
+     "detail": "Leasing/Property Manager"
+    },
+    {
+     "id": "li:fairwaymanagement.com:ACwAADuVvt0BtcIwW6T_Dy_G1uLUp8UiO55F_R4",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:fairwaymanagement.com:ACwAADqCfaEBxCDYOH7Wie-Qqh-HOzG-o_vIlNI",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:fairwaymanagement.com:melissa-hahn",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fairwaymanagement.com:ACwAAAdbfz0B0OhJ1w7RTiJWa1dL2vmCET2UkWk",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:fairwaymanagement.com:ACwAAAvYwrABbQZYbEFfDbX41RXOCYSul0qiczo",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:fairwaymanagement.com:ACwAAANj_1gB7Cvaw-43FZS-8DN94gaQhKHcO2g",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:fairwaymanagement.com:ACwAACwAXbMBAPGxFvWsevc186X6lTMa_wsEvJA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 31.258
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1215,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000617,
+  "total_usd": 0.1221,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.1221,
+  "usd_per_person": 0.0087
+ },
+ "timings": {
+  "total_seconds": 64.91,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.097,
+   "linkedin": 11.599,
+   "website": 21.948,
+   "extract": 0.007,
+   "label": 31.258,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-fairwaymanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-fairwaymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1221,
+   "by_kind": {
+    "persona_profile": 0.1215,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000375,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fairwaymanagement.com",
+    "record_id": "2ba5397f-1044-4bea-85f9-42293c994198",
+    "identity": {
+     "attio_name": "Fairway Management",
+     "site_name": "Fairway Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/fairway-management-inc",
+     "linkedin": "https://www.linkedin.com/company/fairway-management-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 10
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://fairwaymanagement.com/about/"
+    ],
+    "people_found": 14,
+    "by_persona": {
+     "Head of leasing": 1,
+     "Head of operations": 6,
+     "Leasing manager": 4,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of leasing": 1,
+   "Head of operations": 6,
+   "Leasing manager": 4,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin": 12
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,105 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "119c4e11-5a35-4c3d-9f75-74aa310b7fd0",
+      "domain": "premrentals.com",
+      "name": "Professional Real Estate Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://professionalremgmt.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "224 W Queen St",
+        "address_full": "224 W Queen St, Hampton, VA 23669",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://professionalremgmt.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on professionalremgmt.appfolio.com/listings, the AppFolio feed linked from premrentals.com (href to professionalremgmt.appfolio.com found on the firm's homepage); rentalsource.com independently confirms it was 'advertised by Professional Real Estate Management on September 23, 2026.'"
+      },
+      "evidence": "professionalremgmt.appfolio.com/listings (curl, 2026-10-09) shows exactly one active listing: 224 W Queen St #224A, Hampton, VA, $1,950/mo, 1bd/1.5ba, 1,100 sqft. rentalsource.com independently dates it 'advertised... on September 23, 2026' — 16 days before today (2026-10-09), which is under the 30-day with_days floor, so this is reported as no_days per the rule. Zumper and HotPads mirror the same listing but show only rent-trend tables / a stale 'Listed Jan 23' counter, not a usable days figure.",
+      "unknowns": "Could not get a Zillow rental page for this address (the _rb URL resolved to Charleston, SC). No second live listing exists on the firm's feed to compare."
+    },
+    {
+      "account_id": "1269843a-575b-4e94-bec1-9762a81040dd",
+      "domain": "trioproperties.com",
+      "name": "Trio Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 23,
+      "feed_url": "https://trioproperties.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Studio at The Shelton Grove",
+        "address_full": "Shelton, CT",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://thesheltongrove.com/floor-plans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Shelton Grove, Shelton CT, is listed on trioproperties.com/communities/ as one of Trio Properties' managed communities; thesheltongrove.com/floor-plans (its own site) advertises 'Studios and 2 Bedroom Lofts Available' as of 2026-10-09."
+      },
+      "evidence": "trioproperties.com/communities/ (fetched 2026-10-09) lists 23 apartment communities across CT, NY and FL. The Shelton Grove's own site (thesheltongrove.com/floor-plans) is actively advertising available studios and 2-bed lofts. Overland Crossing (overlandcrossingapts.com) and Greyson West (greysonwesthartford.com) are both still pre-leasing ('Now Open for Tours' / 'Tours Coming Soon'), so neither is a live residential listing yet.",
+      "unknowns": "No per-unit days-on-market signal exists for any Trio Properties community (apartment-community operator); did not check all 23 communities individually."
+    },
+    {
+      "account_id": "127a2df4-13b7-4f7b-80b7-670c02c0a5bc",
+      "domain": "combinedproperties.com",
+      "name": "Combined Properties, Inc",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.combinedproperties.com/live/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Dexter 1-bed at 160 Pleasant Street Apartments",
+        "address_full": "160 Pleasant St, Malden, MA 02148",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/160-pleasant-street-apartments-malden-ma/t7792fc/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "160 Pleasant Street Apartments is one of two residential communities listed on combinedproperties.com/live/ ('160 Pleasant Street' and 'exchange street apartments'), both described as developed by Combined Properties; apartments.com's listing for the same address shows the Dexter floor plan (unit 16507) available now."
+      },
+      "evidence": "combinedproperties.com/live/ (fetched 2026-10-09) lists only two residential communities it developed and manages: 160 Pleasant Street Apartments (206 units, Malden MA) and Exchange Street Apartments (210 units, Malden MA). 160 Pleasant Street Apartments' own site (160pleasant.com/residences/) and its apartments.com page both show multiple floor plans with units available now, e.g. Dexter (1bd/1ba, unit 16507, $2,660, available now).",
+      "unknowns": "Could not confirm whether Exchange Street Apartments currently has open units (not checked individually); no per-unit days-on-market figure exists for this apartment-community operator."
+    },
+    {
+      "account_id": "14eb18b4-0a7b-48cb-8c91-186860461254",
+      "domain": "sanzari.com",
+      "name": "Alfred Sanzari Enterprises, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://sanzari.com/availabilities-residential/",
+      "category": "none",
+      "listing": null,
+      "evidence": "sanzari.com/availabilities-residential/ (Exa search result, 2026-10-09) states: 'Sorry, we don't have any leasing spaces that are available at the moment. Please check back later as we update our listings periodically.' The firm's residential portfolio (Greenway Village, Nottingham Manor, and others) is listed on sanzari.com/residential/ but none currently show open units.",
+      "unknowns": "Could not individually re-check every residential property page (Greenway Village, Nottingham Manor, Zephyr Ridge) beyond the firm's own 'Availabilities Residential' aggregator, which reported zero open listings."
+    },
+    {
+      "account_id": "154460e2-7c82-4500-be23-aba6fe80a528",
+      "domain": "nustyle.net",
+      "name": "Nustyle",
+      "listing_model": "apartment-community",
+      "live_listings": 191,
+      "feed_url": "https://nustyledevelopment.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the available unit at Atlas Apartments",
+        "address_full": "2929 California Plaza, Omaha, NE 68131",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://nustyledevelopment.appfolio.com/listings/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "2929 California Plaza is Atlas Apartments, listed on nustyle.net's own 'Apartments' page ('Atlas Apartments, 2929 California Plaza, OMAHA, $1,190 - $3,365'); the unit-level listing (e.g. unit 2112, $1,095) appears on nustyledevelopment.appfolio.com/listings/listings, the firm's AppFolio feed."
+      },
+      "evidence": "nustyledevelopment.appfolio.com/listings/listings (curl, 2026-10-09) shows 191 unique active unit listings spread across ~10 Omaha, NE apartment buildings Nustyle developed and manages (NICO, Rochester Lofts, TipTop Lofts, The Slate, The Flats on Howard, Breakers, The Wire, The Highline, Atlas, The Bank, The Duo — all named on nustyle.net's homepage). These are whole apartment communities/buildings, so no per-unit days-on-market figure exists; all listings show only move-in-ready 'Available' status, no listed date.",
+      "unknowns": "No days-on-market signal is available for apartment-community inventory; did not individually verify every one of the 191 unit listings or confirm which specific unit at Atlas Apartments is still open as of today beyond the feed snapshot."
+    }
+  ]
+}

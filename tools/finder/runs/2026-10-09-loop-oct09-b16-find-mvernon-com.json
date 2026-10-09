@@ -1,0 +1,306 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-mvernon-com",
+ "label": "loop-oct09-b16-find-mvernon-com",
+ "started": "2026-10-09T12:06:52Z",
+ "ended": "2026-10-09T12:08:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.197
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:mvernon.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:mvernon.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.536
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.287
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.018
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:mvernon.com:ACwAAAYmqMkBhBcNdCpjVSl6a-a5NJGFgvfYFWc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mvernon.com:ACwAAATcfuABTVhFWAo6dXBl67CY4K50qVG70JE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mvernon.com:bruce-percelay",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:mvernon.com:stacey-maciel",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:mvernon.com:danielle-lazarz",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mvernon.com:matthew-heimbegner",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mvernon.com:david-espinoza",
+     "reason": "label:not_target",
+     "detail": "Senior Maintenance Technician"
+    },
+    {
+     "id": "web:mvernon.com:paul-jadusingh",
+     "reason": "label:not_target",
+     "detail": "Senior Maintenance Technician"
+    },
+    {
+     "id": "web:mvernon.com:bryan-kingsbury",
+     "reason": "label:not_target",
+     "detail": "Senior Maintenance Technician"
+    },
+    {
+     "id": "web:mvernon.com:conor-odonohoe",
+     "reason": "label:not_target",
+     "detail": "Senior Maintenance Technician"
+    },
+    {
+     "id": "web:mvernon.com:eric-burns",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:mvernon.com:angel-negron",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:mvernon.com:alan-vasquez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:mvernon.com:katherine-harrington",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:mvernon.com:liza-hayes",
+     "reason": "label:title_noise",
+     "detail": "Assistant to Bruce Percelay"
+    },
+    {
+     "id": "web:mvernon.com:dedric-beverly",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mvernon.com:ACwAAAKqEEEB82bhkVmF5_3TWqKrdio7P_weHHk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.074
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000737,
+  "total_usd": 0.0727,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0727,
+  "usd_per_person": 0.0242
+ },
+ "timings": {
+  "total_seconds": 70.112,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.197,
+   "linkedin": 11.536,
+   "website": 39.287,
+   "extract": 0.018,
+   "label": 19.074,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-mvernon-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-mvernon-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0727,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000246,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mvernon.com",
+    "record_id": "295a9898-2a48-48bc-967b-c6d5341f0f21",
+    "identity": {
+     "attio_name": "Mount Vernon Company",
+     "site_name": "The Mount Vernon Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-mount-vernon-company",
+     "linkedin": "https://www.linkedin.com/company/the-mount-vernon-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://mvernon.com/about-us/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

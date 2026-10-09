@@ -1,0 +1,257 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-almarealty-com",
+ "label": "loop-oct08-b11-find-almarealty-com",
+ "started": "2026-10-08T21:42:08Z",
+ "ended": "2026-10-08T21:42:38Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.397
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:almarealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.541
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:almarealty.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:almarealty.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 14.895
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:almarealty.com:ACwAAGuImWYBY7wHxgcKO3eysJZKkM2EqK2U_28",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:almarealty.com:ACwAAFnKrt4Bxphvwg5st5F6HpYPBoos8sG5rr0",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:almarealty.com:ACwAADJl1GABpHIX03meEx_m8HhfwT78ryGjt68",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:almarealty.com:ACwAAELpoRIBAHW_7KNX6zexd5j5XtW_TnCUTRA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 2.729
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:almarealty.com:ACwAAAS6wdsBumOf8V_dn6zKa-rHJ1rJgi1apYM",
+     "reason": "merge:duplicate",
+     "detail": "li:almarealty.com:ACwAAA4MgvQB5iMy2SE1rYlNJhRVJdtEjMyNtnI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:almarealty.com:ACwAAAS6wdsBumOf8V_dn6zKa-rHJ1rJgi1apYM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:almarealty.com:ACwAAA4MgvQB5iMy2SE1rYlNJhRVJdtEjMyNtnI"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.08,
+  "exa_usd": 0.007,
+  "llm_usd": 4.9e-05,
+  "total_usd": 0.087,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.087,
+  "usd_per_person": 0.0145
+ },
+ "timings": {
+  "total_seconds": 29.562,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.397,
+   "linkedin": 11.541,
+   "website": 14.895,
+   "extract": 0.0,
+   "label": 2.729,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-almarealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-almarealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.087,
+   "by_kind": {
+    "persona_profile": 0.08,
+    "exa_search": 0.007,
+    "llm_persona": 0.0
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 4.9e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "almarealty.com",
+    "record_id": "008b34c2-abb1-45a0-86c8-04eab851705e",
+    "identity": {
+     "attio_name": "Alma Realty",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/alma-realty-corp",
+     "linkedin": "https://www.linkedin.com/company/alma-realty-corp",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-trinitysf-com",
+ "label": "loop-oct08-b12-find-trinitysf-com",
+ "started": "2026-10-08T21:43:17Z",
+ "ended": "2026-10-08T21:44:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.815
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:trinitysf.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.531
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.948
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:trinitysf.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Javier / All-Star Facilities Manager"
+    },
+    {
+     "id": "xr:trinitysf.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Walt / Executive Managing Director"
+    },
+    {
+     "id": "xr:trinitysf.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "James / CFO"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:trinitysf.com:ACwAABNNfp8BAB7X46rThQb380z-kFlwGaw_PGU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAA4_lMABWS1nlLhJTagUO1DroJuuzDANxZ8",
+     "reason": "label:not_target",
+     "detail": "Assitant Property Manager"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAAcfM5ABr1hp1IIDJERBZ1jeQ4uMsC2rU0M",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:trinitysf.com:ACwAABNNfp8BAB7X46rThQb380z-kFlwGaw_PGU",
+     "reason": "label:company_mismatch",
+     "detail": "Trinity S.F. Bay Tours"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAALpiEgBGZsDCo9cU8kfP0jy3rrgnl12BRA",
+     "reason": "label:company_mismatch",
+     "detail": "SF Trinity Enterprises, LLC"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAALpiEgBGZsDCo9cU8kfP0jy3rrgnl12BRA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAAMet9EBSzYj5xmBTuPMCY0PQgUrZ-3xpPM",
+     "reason": "label:company_mismatch",
+     "detail": "Trinity Management Services"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAAMet9EBSzYj5xmBTuPMCY0PQgUrZ-3xpPM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAAVbf5EBNTwzbcpI3FAtcQw9e2xGSb0NmM8",
+     "reason": "label:company_mismatch",
+     "detail": "Trinity Management Services"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAAVbf5EBNTwzbcpI3FAtcQw9e2xGSb0NmM8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAAaR-yQBdEpuZHPenoNvkDvtqWHBmmRMyNw",
+     "reason": "label:company_mismatch",
+     "detail": "Trinity Management Services"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAAaR-yQBdEpuZHPenoNvkDvtqWHBmmRMyNw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAA4vP4oBDcBwCC9dOQC7ho6Lap3hU2iQ0X4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAAmNJtYBit2bm0ZhRiHlnzHLv_79AS1QP_c",
+     "reason": "label:company_mismatch",
+     "detail": "Trinity Management"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAAmNJtYBit2bm0ZhRiHlnzHLv_79AS1QP_c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAACwczYBywuy86xTbACeS2wSr2Ii0pXNCv8",
+     "reason": "label:company_mismatch",
+     "detail": "Trinity Management Services"
+    },
+    {
+     "id": "li:trinitysf.com:ACwAAACwczYBywuy86xTbACeS2wSr2Ii0pXNCv8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.549
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.08,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000787,
+  "total_usd": 0.0808,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0808,
+  "usd_per_person": 0.0115
+ },
+ "timings": {
+  "total_seconds": 77.843,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.815,
+   "linkedin": 12.531,
+   "website": 39.948,
+   "extract": 0.0,
+   "label": 23.549,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-trinitysf-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-trinitysf-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0808,
+   "by_kind": {
+    "persona_profile": 0.08,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000455,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "trinitysf.com",
+    "record_id": "0ebf6ce4-bbae-4138-9647-166c434f14ad",
+    "identity": {
+     "attio_name": "Trinity Sf",
+     "site_name": "TrinitySF",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/trinity-sf",
+     "linkedin": "https://www.linkedin.com/company/trinity-sf",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 7
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

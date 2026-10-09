@@ -1,0 +1,284 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-savoyproperties-com",
+ "label": "research-oct09b-find-savoyproperties-com",
+ "started": "2026-10-09T13:33:51Z",
+ "ended": "2026-10-09T13:34:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.698
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:savoyproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:savoyproperties.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.482
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.638
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:savoyproperties.com:thomas-weiler",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR, ACQUISITIONS & DISPOSITIONS"
+    },
+    {
+     "id": "web:savoyproperties.com:ben-friedman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:savoyproperties.com:maddison-scoggins",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR, PROPERTY MANAGEMENT"
+    },
+    {
+     "id": "web:savoyproperties.com:krysta-owings",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:savoyproperties.com:matt-gambrell",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR, ACQUISITIONS & DEVELOPMENT"
+    },
+    {
+     "id": "web:savoyproperties.com:matt-chicoineau",
+     "reason": "label:not_target",
+     "detail": "MAINTENANCE & CONSTRUCTION"
+    },
+    {
+     "id": "web:savoyproperties.com:mark-anderson",
+     "reason": "label:not_target",
+     "detail": "MAINTENANCE & CONSTRUCTION"
+    },
+    {
+     "id": "web:savoyproperties.com:melissa-elli",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:savoyproperties.com:john-pennington",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.687
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:savoyproperties.com:michael-denckhoff",
+     "reason": "merge:duplicate",
+     "detail": "li:savoyproperties.com:ACwAAAIsa28BCwDyhdNd69r0AL13fliR4d7AS3Q"
+    },
+    {
+     "id": "web:savoyproperties.com:kristin-morris",
+     "reason": "merge:duplicate",
+     "detail": "li:savoyproperties.com:ACwAAAG7NvsBH9I4wa-5QRnIo8QiBsS_D1MU90A"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:savoyproperties.com:ACwAAAkP_ckBNcop1vqgXGPwDt50OsCH8oMa-p4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAkP_ckBNcop1vqgXGPwDt50OsCH8oMa-p4 -> https://www.linkedin.com/in/maddison-scoggins-9a1b0342"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000624,
+  "total_usd": 0.0606,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0606,
+  "usd_per_person": 0.0087
+ },
+ "timings": {
+  "total_seconds": 60.519,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.698,
+   "linkedin": 11.482,
+   "website": 37.638,
+   "extract": 0.013,
+   "label": 10.687,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-savoyproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-savoyproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0606,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000162,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "savoyproperties.com",
+    "record_id": "ad0a0def-d5d2-43a9-a69d-309340b8b78a",
+    "identity": {
+     "attio_name": "Savoy Properties",
+     "site_name": "Savoy",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/savoy-properties",
+     "linkedin": "https://www.linkedin.com/company/savoy-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.savoyproperties.com/team"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

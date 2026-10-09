@@ -1,0 +1,278 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-rpmtoday-com",
+ "label": "research-oct09b-find-rpmtoday-com",
+ "started": "2026-10-09T13:33:09Z",
+ "ended": "2026-10-09T13:33:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.254
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:rpmtoday.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rpmtoday.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.252
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rpmtoday.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 30.283
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.065
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:rpmtoday.com:caitlin-schweyen",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:rpmtoday.com:dekota-bramsche",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmtoday.com:britt-hill",
+     "reason": "label:not_target",
+     "detail": "Executive Property Manager"
+    },
+    {
+     "id": "web:rpmtoday.com:rachelle-teh",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "web:rpmtoday.com:bayley-mudge",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "web:rpmtoday.com:abby-hires",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:rpmtoday.com:travis-kipp",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:rpmtoday.com:huda-ali",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    }
+   ],
+   "flags": [],
+   "seconds": 4.336
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:rpmtoday.com:lee-rushton",
+     "reason": "merge:duplicate",
+     "detail": "li:rpmtoday.com:ACwAAAQ1uroBq6LgHUQr7bPIPRAB_0xk-N37N1g"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rpmtoday.com:ACwAAAQ1uroBq6LgHUQr7bPIPRAB_0xk-N37N1g",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAQ1uroBq6LgHUQr7bPIPRAB_0xk-N37N1g -> https://www.linkedin.com/in/lee-rushton-a767a11b"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.048,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000544,
+  "total_usd": 0.0485,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0485,
+  "usd_per_person": 0.0243
+ },
+ "timings": {
+  "total_seconds": 41.19,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.254,
+   "linkedin": 6.252,
+   "website": 30.283,
+   "extract": 0.065,
+   "label": 4.336,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rpmtoday-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rpmtoday-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0485,
+   "by_kind": {
+    "persona_profile": 0.048,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 6.3e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rpmtoday.com",
+    "record_id": "b2d51b03-269f-4067-ad90-8cef81485485",
+    "identity": {
+     "attio_name": "Real Property Management Today",
+     "site_name": "Real Property Management Today",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/real-property-management-today",
+     "linkedin": "https://www.linkedin.com/company/real-property-management-today",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rpmtoday.com/about"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "6b8422a7-fe52-45ea-8b14-3ac804c3b11d",
+      "domain": "circlepointhomes.com",
+      "name": "Circle Point Homes",
+      "listing_model": "per-address",
+      "live_listings": 6,
+      "feed_url": "https://www.showmetherent.com/company/details/Circle-Point-Homes-Property-Management-Inc/c9c9971b-3b0d-11e9-8c9e-1866da72afcc",
+      "category": "no_days",
+      "listing": {
+        "name": "1323 Boren Ave #611",
+        "address_full": "1323 Boren Ave APT 611, Seattle, WA 98101",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/1323-Boren-Ave-APT-611-Seattle,-WA-98101_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on Circle Point Homes Property Management Inc's own company page on ShowMeTheRent (its rental-listing/screening feed), matching unit, price and studio layout."
+      },
+      "evidence": "Circle Point Homes' feed on ShowMeTheRent (its rental listing platform) lists 1323 Boren Ave APT 611, Seattle WA 98101 as a live $1,600/mo studio; Zillow's price history for that exact unit shows the latest 'Listed for rent' event on 9/11/2026, which is 27 days before today (2026-10-08) — under the 30-day floor for with_days, so it is reported as no_days with the day count withheld per the field rule. Other units on the same feed were checked and excluded: 8352 and 8354 Wabash Ave S were both last 'Listed for rent' 4/20/2026 (~171 days, over the 70-day cutoff); 108 5th Ave S #301 resolves on Zillow to an active for-sale MLS condo listing, not a rental; 3459/3455 23rd Ave W is off-market on Zillow; 9135 184th St SW was listed for rent more recently (10/4/2026, 4 days) so it is not the oldest qualifying listing.",
+      "unknowns": "Could not confirm whether 108 5th Ave S #301 has a separate active rental listing elsewhere (Zillow only shows a for-sale MLS record for it under this address), so it was excluded rather than counted as a dateable rental. The ShowMeTheRent page excerpt may not show every unit on Circle Point's full feed, so live_listings (6) could undercount."
+    }
+  ]
+}

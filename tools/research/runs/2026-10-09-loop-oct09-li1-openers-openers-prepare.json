@@ -1,0 +1,59 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-09-loop-oct09-li1-openers-openers-prepare",
+ "label": "loop-oct09-li1-openers-openers-prepare",
+ "started": "2026-10-09T12:27:56Z",
+ "ended": "2026-10-09T12:27:56Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "adc843a5-f6b6-4cf4-acea-3b76e45ee572",
+     "reason": "openers:no_listing",
+     "detail": "row 1 (stevensrentals.com): listing_category missing or expired"
+    },
+    {
+     "id": "78a80b03-4f45-480d-9f7f-cc8e5fced626",
+     "reason": "openers:no_listing",
+     "detail": "row 2 (purepm.co): listing_category none"
+    },
+    {
+     "id": "a6a15274-1722-451d-85e3-4bc741490fc3",
+     "reason": "openers:not_sales",
+     "detail": "row 3 (purepm.co): lane content"
+    },
+    {
+     "id": "7ddfdf57-b204-44ba-8155-5caffa74dc1c",
+     "reason": "openers:no_listing",
+     "detail": "row 4 (purepm.co): listing_category none"
+    },
+    {
+     "id": "3aaa1d62-6f61-48e9-9071-e2a1b4c691b7",
+     "reason": "openers:no_listing",
+     "detail": "row 5 (livingbode.com): listing_category missing or expired"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "openers": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-09-loop-oct09-li1-openers",
+  "today": "2026-10-09",
+  "source": "tools/planner/runs/2026-10-09-loop-oct09-li1-final-plan.json",
+  "prompts": []
+ }
+}

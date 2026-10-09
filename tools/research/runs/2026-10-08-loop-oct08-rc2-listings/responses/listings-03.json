@@ -1,0 +1,68 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "c475ed7a-ba48-4487-9752-768d8d72fa90",
+      "domain": "palm3realty.com",
+      "name": "Palm 3 Realty",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://palm3propertymanagement.managebuilding.com/Resident/public/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "3024 Robert Oliver Ave",
+        "address_full": "3024 Robert Oliver Ave, Fernandina Beach, FL 32034",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/3024-Robert-Oliver-Avenue-Fernandina-Beach,-FL-32034_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on Palm 3 Realty's own Buildium rentals feed (palm3propertymanagement.managebuilding.com/Resident/public/rentals, listing id 96333); the listing contact phone (904-321-4001) and email (palm3office1@palmrealty.comcastbiz.net) match Palm 3 Realty's own office contact."
+      },
+      "evidence": "Palm 3 Realty's Buildium feed lists exactly 3 live rentals (ids 95173, 95421, 96333): 85041 Patricia Ct (Zillow latest 'Listed for rent' 7/10/2026 = 90 days, excluded as 70+), 86007 Sand Hickory Trl (latest 'Listed for rent' 7/29/2026 = 71 days, excluded as 70+), and 3024 Robert Oliver Ave (Zillow's latest 'Listed for rent' row is 10/8/2026 itself, i.e. 0 days old today). 3024 Robert Oliver Ave is therefore the only one of the three under 70 days, but its day count is under the 30-day reporting floor, so it is reported as no_days per the method (name the listing only).",
+      "unknowns": "No listing in Palm 3 Realty's 3-unit feed falls in the 30-69 day with_days window today: the other two are already 70+ days (90 and 71) and this one was just (re)listed today with no 30+ day history to report."
+    },
+    {
+      "account_id": "0cea6b0a-2d1b-4bb9-8b7e-0509581bf05f",
+      "domain": "ptmproperties.com",
+      "name": "Personal Touch Property Management",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://ptmproperties.com/vacancies/",
+      "category": "with_days",
+      "listing": {
+        "name": "702 21st St S #3",
+        "address_full": "702 21st St S #3, Fargo, ND 58103",
+        "days": 64,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-05",
+        "source_url": "https://www.zillow.com/homes/702-21st-St-S-APT-3-Fargo,-ND-58103_rb/",
+        "still_live_on_feed": true,
+        "attribution": "PTM embeds a RentEngine widget (rentengine.io/c/personaltouchpm) at ptmproperties.com/vacancies; the identical unit description and photos are syndicated on RentalSource/PadMapper/Jasnia, each explicitly labeled 'Managed by Personal Touch Property Management' / 'RentEngine'."
+      },
+      "evidence": "ptmproperties.com/vacancies embeds PTM's own RentEngine feed (rentengine.io/c/personaltouchpm), which could not be rendered directly (blocked behind a Vercel checkpoint for curl; Exa fetch timed out), so live units were cross-checked via RentalSource/PadMapper/Jasnia mirrors of that same feed, each of which names PTM as manager. Checked the 7 oldest-looking live units on Zillow: 804 Norwalk-equivalent n/a; relevant results were 702 21st St S #3 (Zillow latest 'Listed for rent' 8/5/2026 = 64 days, picked), 407 5th St E (9/15/2026 = 23 days, too new), 718 18th St S (9/1/2026 = 37 days, younger than the pick), 517 12th Ave N #6 and 3237 17th Ave S #101 (both show 'Off market' on Zillow, not currently live), and 3079 22nd St S (resolved to a for-sale Zillow page, no rental listing found).",
+      "unknowns": "Could not load PTM's RentEngine widget directly to get an exact live count or confirm every unit still on today's feed; the 5-unit count and liveness are inferred from third-party mirrors (RentalSource/PadMapper/Jasnia) rather than a direct read of ptmproperties.com/vacancies."
+    },
+    {
+      "account_id": "477d5b78-0010-4e88-8473-83cccd1ea71d",
+      "domain": "fyve.com",
+      "name": "Intempus Realty",
+      "listing_model": "per-address",
+      "live_listings": 12,
+      "feed_url": "https://intempuspropertymanagement.com/rentals/",
+      "category": "with_days",
+      "listing": {
+        "name": "821 Melpark Ct",
+        "address_full": "821 Melpark Ct, Nashville, TN 37204",
+        "days": 58,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-11",
+        "source_url": "https://www.zillow.com/homes/821-Melpark-Court-Nashville,-TN-37204_rb/",
+        "still_live_on_feed": true,
+        "attribution": "The Zillow rental listing's own description reads 'Selling or Renting your home with the Intempus Realty, EXCLUSIVE, UNMATCHED, 277 Point, Compound, & Hybrid, Marketing Systems...'; the identical address/price/description is syndicated on RentalSource under 'Intempus Realty - Nashville' (feed updated 2026-10-08, 12 live rentals)."
+      },
+      "evidence": "fyve.com fully redirects to intempuspropertymanagement.com (site title 'Top Rated Property Management Company I Intempus Realty, Inc.'); Intempus Property Management acquired FYVE Realty's TN/OH/SC/GA markets effective 2025-01-31 (EIN Presswire release). Intempus's own /rentals/ page renders 'No result' via both curl and Exa fetch (its Propertyware/listing widget is JS-driven and did not populate), so live listings were sourced from RentalSource's 'Intempus Realty - Nashville' feed (12 rentals, updated today). Checked 9 of its live units on Zillow for the oldest under-70 pick: 821 Melpark Ct (listed 8/11/2026 = 58 days, picked), 804 Norwalk Dr (7/27/2026 = 73 days, excluded, 70+), 2716 Herman St #C (7/28/2026 = 72 days, excluded, 70+), 415 Shoshone Pl (7/15/2026 = 85 days, excluded, 70+), 8124 Devens Dr (stale listing from 2025, excluded), 3119 Boulder Park Dr (9/21/2026 = 17 days), 1761 Witt Way Dr (9/16/2026 = 22 days), 2110 Acklen Ave #106 (9/25/2026 = 21 days), and 910 Shelby Ave #105 (too new, 6-day Zillow counter, no dated row).",
+      "unknowns": "Intempus/FYVE operates across 9 states (CA, NV, FL, GA, IN, OH, SC, TN, VA) through several Propertyware tenants; only the Nashville, TN branch's feed was sampled given the per-account Exa budget, so live_listings (12) and the pick reflect that one branch, not a company-wide census."
+    }
+  ]
+}

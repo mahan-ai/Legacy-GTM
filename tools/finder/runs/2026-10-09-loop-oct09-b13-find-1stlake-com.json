@@ -1,0 +1,276 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-1stlake-com",
+ "label": "loop-oct09-b13-find-1stlake-com",
+ "started": "2026-10-09T12:04:56Z",
+ "ended": "2026-10-09T12:06:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.41
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:1stlake.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.736
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:1stlake.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 70.925
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:1stlake.com:ACwAAA7QxqoBATx5aOqxGMDjMcHKNeKkUKxJdG4",
+     "reason": "label:not_target",
+     "detail": "Destination Wedding and Corporate Event Designer and Coordinator"
+    },
+    {
+     "id": "li:1stlake.com:ACwAAAJpMgUBtarc8JW8qk1c6MXWcmkqhN8vJf4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:1stlake.com:ACwAAAVDjwsB6nqYkNJw4mHDBE_kxE4TqG0pwEU",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:1stlake.com:ACwAAACj3y4BXix3b3cy-d3eulA8epglTsblTKo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:1stlake.com:ACwAAFoXJzwBZKUWsjlEXlP1KkEAyrFm3zxyuyE",
+     "reason": "label:not_target",
+     "detail": "Vice President Marketing"
+    },
+    {
+     "id": "li:1stlake.com:ACwAACGDdsgB3Eah_XrMQ5YkrYKNGdZkdoNCHgY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:1stlake.com:ACwAAC3t0oQBr-0-rf-0PW8Ef6dR4b0XBjpatsI",
+     "reason": "label:not_target",
+     "detail": "hvac/maintenance"
+    },
+    {
+     "id": "li:1stlake.com:ACwAACkN4fYB9PAKs1np9LdwdZAPq5aHhmmDagY",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:1stlake.com:ACwAAD3zqvsBfRL902XXieDKQ9cFjLKyW4gNJqw",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:1stlake.com:ACwAAASAliQBGB1XmsRdBCzAxVxJpIseKldrAJQ",
+     "reason": "label:company_mismatch",
+     "detail": "1stLake"
+    },
+    {
+     "id": "li:1stlake.com:ACwAAASAliQBGB1XmsRdBCzAxVxJpIseKldrAJQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.72
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.14,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000426,
+  "total_usd": 0.1404,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.1404,
+  "usd_per_person": 0.0094
+ },
+ "timings": {
+  "total_seconds": 103.791,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.41,
+   "linkedin": 11.736,
+   "website": 70.925,
+   "extract": 0.0,
+   "label": 18.72,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-1stlake-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-1stlake-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1404,
+   "by_kind": {
+    "persona_profile": 0.14,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000226,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "1stlake.com",
+    "record_id": "28adf9c9-5606-4144-a1dc-a3028e89e639",
+    "identity": {
+     "attio_name": "1st Lake Properties",
+     "site_name": "1st Lake",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/1st-lake-properties-inc-",
+     "linkedin": "https://www.linkedin.com/company/1st-lake-properties-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 15
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing agent": 13
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing agent": 13
+  },
+  "found_via_counts": {
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

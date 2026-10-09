@@ -1,0 +1,322 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-richmondpropertymanagement-net",
+ "label": "loop-oct09-b19-find-richmondpropertymanagement-net",
+ "started": "2026-10-09T16:26:22Z",
+ "ended": "2026-10-09T16:27:26Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.363
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:richmondpropertymanagement.net:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.466
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:richmondpropertymanagement.net",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 44.831
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.028
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:richmondpropertymanagement.net:ACwAAA7HqIwBey-fUH8Cd7koN3PNQ5bQ8oG6D0A",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:richmondpropertymanagement.net:ACwAABzbtoQBJzSrTZgNUoyeagfByGag7FANw3s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:richmondpropertymanagement.net:ACwAAB3kkcgBoryPlnvu60M7zvRgKofVrGKfSuw",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:richmondpropertymanagement.net:ACwAABVegZ4B1HCkgYd47jE3DldpNWQCY7zX738",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Chief Executive Officer"
+    },
+    {
+     "id": "web:richmondpropertymanagement.net:chris-johnson",
+     "reason": "label:not_target",
+     "detail": "Director of Sales"
+    },
+    {
+     "id": "web:richmondpropertymanagement.net:tucker-fitzhugh",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:richmondpropertymanagement.net:verna-hilairelee",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:richmondpropertymanagement.net:brandy-elliott",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:richmondpropertymanagement.net:karl-comin",
+     "reason": "label:not_target",
+     "detail": "Maintenance Specialist"
+    },
+    {
+     "id": "web:richmondpropertymanagement.net:gregg-belcher",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:richmondpropertymanagement.net:bryan-cox",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:richmondpropertymanagement.net:ACwAABPtpyoBouyOptlEmW8JKzGsvb2ZLhjVve0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:richmondpropertymanagement.net:ACwAAA7HqIwBey-fUH8Cd7koN3PNQ5bQ8oG6D0A",
+     "reason": "label:company_mismatch",
+     "detail": "Wapiti Property Solutions"
+    },
+    {
+     "id": "li:richmondpropertymanagement.net:ACwAABzbtoQBJzSrTZgNUoyeagfByGag7FANw3s",
+     "reason": "label:company_mismatch",
+     "detail": "Lee Management Solutions Inc."
+    },
+    {
+     "id": "li:richmondpropertymanagement.net:ACwAAAmInx8BfBwFN1Xs2HZsb1Pg0OpEDlvuVNw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 5.78
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:richmondpropertymanagement.net:ACwAAAh1z24BiOf8ghyB4UqU1wRyTjqhiA-Lsr8",
+     "reason": "merge:duplicate",
+     "detail": "li:richmondpropertymanagement.net:ACwAAAiWMx0Bw0nLSA8JpeRCuEy_nTPDAEU7vgA"
+    },
+    {
+     "id": "web:richmondpropertymanagement.net:stephen-glover",
+     "reason": "merge:duplicate",
+     "detail": "li:richmondpropertymanagement.net:ACwAAAmInx8BfBwFN1Xs2HZsb1Pg0OpEDlvuVNw"
+    },
+    {
+     "id": "web:richmondpropertymanagement.net:gina-hill",
+     "reason": "merge:duplicate",
+     "detail": "li:richmondpropertymanagement.net:ACwAAC_okRYBBj-wBFXszs-FKxQFQ_4ltpVvogM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:richmondpropertymanagement.net:ACwAAAh1z24BiOf8ghyB4UqU1wRyTjqhiA-Lsr8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:richmondpropertymanagement.net:ACwAAAiWMx0Bw0nLSA8JpeRCuEy_nTPDAEU7vgA"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000634,
+  "total_usd": 0.1051,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1051,
+  "usd_per_person": 0.0096
+ },
+ "timings": {
+  "total_seconds": 63.469,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.363,
+   "linkedin": 11.466,
+   "website": 44.831,
+   "extract": 0.028,
+   "label": 5.78,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-richmondpropertymanagement-net-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-richmondpropertymanagement-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1051,
+   "by_kind": {
+    "persona_profile": 0.1045,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 9.4e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "richmondpropertymanagement.net",
+    "record_id": "4cfe3293-9f8e-4e3a-9b39-772e639693c5",
+    "identity": {
+     "attio_name": "Peak Property Management",
+     "site_name": "Peak Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/joinpeakpm",
+     "linkedin": "https://www.linkedin.com/company/joinpeakpm",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'richmondpropertymanagement'; the site's title carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.richmondpropertymanagement.net/about"
+    ],
+    "people_found": 11,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "linkedin, website": 2,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

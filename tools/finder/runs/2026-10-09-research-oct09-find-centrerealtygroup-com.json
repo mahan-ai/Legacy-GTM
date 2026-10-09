@@ -1,0 +1,436 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-centrerealtygroup-com",
+ "label": "research-oct09-find-centrerealtygroup-com",
+ "started": "2026-10-09T12:20:56Z",
+ "ended": "2026-10-09T12:22:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.351
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:centrerealtygroup.com:O",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:centrerealtygroup.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.581
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 49.826
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 41,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "li:centrerealtygroup.com:ACwAABuFMAMBFfDQDShSqwL-O1Jk-h7mDuEREN4",
+     "reason": "label:not_target",
+     "detail": "Real Estate Salesperson, Sales & Leasing"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAABX8mO4BFph38JKblN81APoTCXRcUFLK98k",
+     "reason": "label:not_target",
+     "detail": "Commercial & Residential Sales & Leasing Real Estate Agent"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAD8kTREBwwD2l9XRXmFh1pRJEQd15kBDX1Q",
+     "reason": "label:not_target",
+     "detail": "Sales| Leasing | Rentals"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAABICNbcB4oAbD_lsfql7gQKuPv0OFb1Eb88",
+     "reason": "label:not_target",
+     "detail": "Rental Sales Agent"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAA5HbzkBpPeZgGj5WOqeVDIbdSV9yuQIcxQ",
+     "reason": "label:not_target",
+     "detail": "Sales Manager"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAADjSFz0BD-kiPA1t6OGg1R-c7iRu9GBBRLk",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAN-RSMBaMUBjuOfmTFSWxpxPa4ELuPQO0o",
+     "reason": "label:not_target",
+     "detail": "Residential Sales and Leasing"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAxaD_kBXS-cdkHlWIhFZYyKHhQZEe7iWUM",
+     "reason": "label:not_target",
+     "detail": "Director of Growth and Development"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAcbz_gBOcq00jJRdLR0X7RYnXngi9ftSyU",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAFZlxJoB4tC1BORPyUrI_M9z_bKYXd-Ht6k",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAB7f4RcBvJzosJ5aBfbuBmhyEEZQA4XgAfo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAABkJYwIBJJV5_75cw7RkPaPB1pnek1gEmeM",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAB3i2gIBMfHBVswGz6dbFWLFWrQETZD7ny4",
+     "reason": "label:not_target",
+     "detail": "Vice President Sales"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAABSkkMgBX3BScrnMkfNIeZP9LTFHDOJn1Gg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:centrerealtygroup.com:sky-oliveira",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:centrerealtygroup.com:mary-annfigoni",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:centrerealtygroup.com:isa-mustafa",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:centrerealtygroup.com:tom-slayton",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAZR2nkBDbwv1RwO8GyTUkdfqkZXsSOvtI0",
+     "reason": "label:company_mismatch",
+     "detail": "Centre Realty Group"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAZR2nkBDbwv1RwO8GyTUkdfqkZXsSOvtI0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAATj6wgBIiNOFG8QUFuoVLOSUCVaIPeV96E",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAVijmoBCPEcnWDziFY-hbrNPnCAIEcrzAM",
+     "reason": "label:company_mismatch",
+     "detail": "Centre Realty Group"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAVijmoBCPEcnWDziFY-hbrNPnCAIEcrzAM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAO-cgUB8FlJSpvfOJSQNLV8DjEGfmYtlo8",
+     "reason": "label:company_mismatch",
+     "detail": "Centre Realty Group"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAO-cgUB8FlJSpvfOJSQNLV8DjEGfmYtlo8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAcsBf0B0aoJW9JeZt0fpuOW6g8udaUg_2Y",
+     "reason": "label:company_mismatch",
+     "detail": "Centre Realty Group"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAcsBf0B0aoJW9JeZt0fpuOW6g8udaUg_2Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAiZNvIBCur-9eoNc0s5oyVcoJQZvrFzplM",
+     "reason": "label:company_mismatch",
+     "detail": "Centre Realty Group"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAiZNvIBCur-9eoNc0s5oyVcoJQZvrFzplM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAOBSysBI2b_MDC9fP5OcIeskUHM0IUGbMY",
+     "reason": "label:company_mismatch",
+     "detail": "Centre Realty Group"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAOBSysBI2b_MDC9fP5OcIeskUHM0IUGbMY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAzSqy0BzA6mHKUjWe1jfgPQQgoyCOAwiME",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAADQMW3oBNAZ_EoGiDPraqmN2qTnHprJ4jw4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAAAlUYBYi4crvBuZbLKjTN_E9hiR6iL8Js",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:centrerealtygroup.com:adam-taffel",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:centrerealtygroup.com:roberto-oliveira",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 29.007
+  },
+  {
+   "name": "merge",
+   "arrived": 23,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "web:centrerealtygroup.com:jack-foster",
+     "reason": "merge:duplicate",
+     "detail": "li:centrerealtygroup.com:ACwAAAHKeVQBlJLt896_do-ds1HBIbbKLnBZvkw"
+    },
+    {
+     "id": "web:centrerealtygroup.com:adam-taffel",
+     "reason": "merge:duplicate",
+     "detail": "li:centrerealtygroup.com:ACwAAAZR2nkBDbwv1RwO8GyTUkdfqkZXsSOvtI0"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAACAqLUMB7eDcCrULzcq7wCdjuLjvFuFPKYk",
+     "reason": "merge:duplicate",
+     "detail": "li:centrerealtygroup.com:ACwAAAKKvGwBqXwAik_uYgM329vbYfiI7VMQNDg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:centrerealtygroup.com:ACwAACAqLUMB7eDcCrULzcq7wCdjuLjvFuFPKYk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:centrerealtygroup.com:ACwAAAKKvGwBqXwAik_uYgM329vbYfiI7VMQNDg"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAKKvGwBqXwAik_uYgM329vbYfiI7VMQNDg",
+     "reason": "merge:persona_conflict",
+     "detail": "Leasing manager vs Leasing agent"
+    },
+    {
+     "id": "li:centrerealtygroup.com:ACwAAAHKeVQBlJLt896_do-ds1HBIbbKLnBZvkw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHKeVQBlJLt896_do-ds1HBIbbKLnBZvkw -> https://www.linkedin.com/in/jackfostercrg"
+    }
+   ],
+   "seconds": 0.003
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.188,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000854,
+  "total_usd": 0.1889,
+  "accounts_searched": 1,
+  "people": 20,
+  "usd_per_account": 0.1889,
+  "usd_per_person": 0.0094
+ },
+ "timings": {
+  "total_seconds": 91.78,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.351,
+   "linkedin": 11.581,
+   "website": 49.826,
+   "extract": 0.012,
+   "label": 29.007,
+   "merge": 0.003,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-centrerealtygroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-centrerealtygroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1889,
+   "by_kind": {
+    "persona_profile": 0.188,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000414,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "centrerealtygroup.com",
+    "record_id": "98676de3-0d99-40e2-be70-55a5a4787dd5",
+    "identity": {
+     "attio_name": "Centre Realty Group (crg)",
+     "site_name": "Centre Realty Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/centre-realty-group",
+     "linkedin": "https://www.linkedin.com/company/centre-realty-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 22
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.centrerealtygroup.com/our-team/"
+    ],
+    "people_found": 20,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 3,
+     "Leasing agent": 15
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 3,
+   "Leasing agent": 15
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 17,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

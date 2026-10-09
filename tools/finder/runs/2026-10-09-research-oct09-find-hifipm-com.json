@@ -1,0 +1,239 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-hifipm-com",
+ "label": "research-oct09-find-hifipm-com",
+ "started": "2026-10-09T12:29:07Z",
+ "ended": "2026-10-09T12:30:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.549
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "pull:hifipm.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:hifipm.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:hifipm.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:hifipm.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/high-fidelity-property-management -> https://www.linkedin.com/company/high-fidelity-realty"
+    }
+   ],
+   "seconds": 24.816
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:hifipm.com",
+     "reason": "website:redirected",
+     "detail": "highfidelityrealty.com"
+    }
+   ],
+   "seconds": 41.078
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:hifipm.com:0",
+     "reason": "extract:site_email",
+     "detail": "john@hifipm.com"
+    },
+    {
+     "id": "xr:hifipm.com:1",
+     "reason": "extract:site_email",
+     "detail": "mark@hifipm.com"
+    }
+   ],
+   "seconds": 0.043
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1385,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000644,
+  "total_usd": 0.1461,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.1461,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 66.486,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.549,
+   "linkedin": 24.816,
+   "website": 41.078,
+   "extract": 0.043,
+   "label": 0.0,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": false,
+ "unbalanced": [
+  "label: arrived 5 != passed 0 + stopped 0; unaccounted (5) ['li:hifipm.com:ACwAAADfp1ABqbj1ALdPn_Oq5Av8FpJHJgRisNM', 'li:hifipm.com:ACwAAACzhW4Bvh09mE8xM70E56Vq8ypb5G9GmL4', 'li:hifipm.com:ACwAABZBsD4ByH1WnK-yQsysYObi30u4P64a7SE', 'li:hifipm.com:ACwAAANOFvUBIJ3gkmEe1ExNoYXIFGIftK3e_Uc', 'li:hifipm.com:ACwAAAEyArQBv99dXg7kRYsLpTg5QaUTwPVW8x8']; phantom (0) []",
+  "label: row li:hifipm.com:ACwAAACzhW4Bvh09mE8xM70E56Vq8ypb5G9GmL4 arrived twice"
+ ],
+ "report": {
+  "people_csv": null,
+  "accounts_csv": null,
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1461,
+   "by_kind": {
+    "persona_profile": 0.1385,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {},
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hifipm.com",
+    "record_id": "c77b8208-2278-438b-bf70-3f205bc80841",
+    "identity": {
+     "attio_name": "High Fidelity Realty",
+     "site_name": "High Fidelity Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/high-fidelity-property-management",
+     "linkedin": "https://www.linkedin.com/company/high-fidelity-realty",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'hifipm'; the site's og_site_name carries it; repair: exa https://www.linkedin.com/company/high-fidelity-property-management -> https://www.linkedin.com/company/high-fidelity-realty",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://highfidelityrealty.com/team/"
+    ],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "hifipm.com",
+     "old": "https://www.linkedin.com/company/high-fidelity-property-management",
+     "new": "https://www.linkedin.com/company/high-fidelity-realty",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-urbanswcapital-com",
+ "label": "research-oct09b-find-urbanswcapital-com",
+ "started": "2026-10-09T13:41:19Z",
+ "ended": "2026-10-09T13:42:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.094
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:urbanswcapital.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:urbanswcapital.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:urbanswcapital.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:urbanswcapital.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:urbanswcapital.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/citicommercial-group -> https://www.linkedin.com/company/urban-southwest-capital"
+    },
+    {
+     "id": "pull:urbanswcapital.com:X:r",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 24.016
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 27.158
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:urbanswcapital.com:ACwAACoTq8IB3mDkul2TKyftCUMdclGBGTO1oRk",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:urbanswcapital.com:ACwAADSsb4QBY4ePU1FLBwvt4foleCoqZsaFagk",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:urbanswcapital.com:ACwAAADXXEABEsbTURzzaYhtkTyY8tK7acBNfns",
+     "reason": "label:company_mismatch",
+     "detail": "Urban Southwest Capital"
+    },
+    {
+     "id": "li:urbanswcapital.com:ACwAAADXXEABEsbTURzzaYhtkTyY8tK7acBNfns",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:urbanswcapital.com:ACwAAAp_BUYBLYYAYUsEr-G3VUy2P81TwXO9Qk0",
+     "reason": "label:company_mismatch",
+     "detail": "Urban Southwest Capital"
+    },
+    {
+     "id": "li:urbanswcapital.com:ACwAAAp_BUYBLYYAYUsEr-G3VUy2P81TwXO9Qk0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:urbanswcapital.com:ACwAACNBzRABGPl8PY961u7x7nMMJw0zeVGuxPU",
+     "reason": "label:company_mismatch",
+     "detail": "Urban Southwest Capital"
+    },
+    {
+     "id": "li:urbanswcapital.com:ACwAACNBzRABGPl8PY961u7x7nMMJw0zeVGuxPU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:urbanswcapital.com:ACwAACZoIFsBCHQd86VLNj52VxMAowu1FsNU-hU",
+     "reason": "label:company_mismatch",
+     "detail": "Urban Southwest Capital"
+    },
+    {
+     "id": "li:urbanswcapital.com:ACwAACZoIFsBCHQd86VLNj52VxMAowu1FsNU-hU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:urbanswcapital.com:ACwAACrIWwsBHgFUiyNjrmrKKhmbGEIbZ3Gyt8Q",
+     "reason": "label:company_mismatch",
+     "detail": "Urban Southwest Capital"
+    },
+    {
+     "id": "li:urbanswcapital.com:ACwAACrIWwsBHgFUiyNjrmrKKhmbGEIbZ3Gyt8Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:urbanswcapital.com:ben-weil",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:urbanswcapital.com:julian-blum",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.572
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:urbanswcapital.com:ben-weil",
+     "reason": "merge:duplicate",
+     "detail": "li:urbanswcapital.com:ACwAAAp_BUYBLYYAYUsEr-G3VUy2P81TwXO9Qk0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:urbanswcapital.com:ACwAAAp_BUYBLYYAYUsEr-G3VUy2P81TwXO9Qk0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAp_BUYBLYYAYUsEr-G3VUy2P81TwXO9Qk0 -> https://www.linkedin.com/in/ben-weil-8b2b834a"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.112,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000551,
+  "total_usd": 0.1196,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.1196,
+  "usd_per_person": 0.0199
+ },
+ "timings": {
+  "total_seconds": 72.845,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.094,
+   "linkedin": 24.016,
+   "website": 27.158,
+   "extract": 0.004,
+   "label": 20.572,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-urbanswcapital-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-urbanswcapital-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1196,
+   "by_kind": {
+    "persona_profile": 0.112,
+    "exa_company": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000278,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "urbanswcapital.com",
+    "record_id": "95a58c8f-3f0b-4c8e-8110-c89aab10a989",
+    "identity": {
+     "attio_name": "Urban Southwest Capital - Multifamily Management",
+     "site_name": "Urban Southwest Capital",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/citicommercial-group",
+     "linkedin": "https://www.linkedin.com/company/urban-southwest-capital",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/citicommercial-group -> https://www.linkedin.com/company/urban-southwest-capital",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.urbanswcapital.com/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "urbanswcapital.com",
+     "old": "https://www.linkedin.com/company/citicommercial-group",
+     "new": "https://www.linkedin.com/company/urban-southwest-capital",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1,
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

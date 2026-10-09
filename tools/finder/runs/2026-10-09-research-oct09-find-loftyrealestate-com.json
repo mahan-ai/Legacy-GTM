@@ -1,0 +1,269 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-loftyrealestate-com",
+ "label": "research-oct09-find-loftyrealestate-com",
+ "started": "2026-10-09T12:34:15Z",
+ "ended": "2026-10-09T12:36:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.145
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:loftyrealestate.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:loftyrealestate.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.541
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 54.678
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:loftyrealestate.com:0",
+     "reason": "extract:site_email",
+     "detail": "anthony@loftyrealestate.com"
+    },
+    {
+     "id": "xr:loftyrealestate.com:1",
+     "reason": "extract:site_email",
+     "detail": "tracy@loftyrealestate.com"
+    },
+    {
+     "id": "xr:loftyrealestate.com:2",
+     "reason": "extract:site_email",
+     "detail": "mike@loftyrealestate.com"
+    },
+    {
+     "id": "xr:loftyrealestate.com:3",
+     "reason": "extract:site_email",
+     "detail": "sidrah@loftyrealestate.com"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:loftyrealestate.com:ACwAAAl5RYcBudx30m17fdXxgOdWOpTOu-cJHj4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:loftyrealestate.com:ACwAABDgcAQBVSoG6r1Nstj95XWNhc9LRM_7EtI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:loftyrealestate.com:tracy-collins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:loftyrealestate.com:mike-padua",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:loftyrealestate.com:sidrah-atiq",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 61.277
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:loftyrealestate.com:anthony-zammitt",
+     "reason": "merge:duplicate",
+     "detail": "li:loftyrealestate.com:ACwAAAEdi2IBz2ny3DGt3hPr02lNpNjRRuux0zg"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000911,
+  "total_usd": 0.0529,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0529,
+  "usd_per_person": 0.0529
+ },
+ "timings": {
+  "total_seconds": 130.643,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.145,
+   "linkedin": 11.541,
+   "website": 54.678,
+   "extract": 0.001,
+   "label": 61.277,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-loftyrealestate-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-loftyrealestate-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-loftyrealestate-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0529,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000679,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "loftyrealestate.com",
+    "record_id": "6e5c071e-c237-4f9b-9f9d-5ab044005c0c",
+    "identity": {
+     "attio_name": "Lofty Real Estate",
+     "site_name": "Lofty Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lofty-real-estate",
+     "linkedin": "https://www.linkedin.com/company/lofty-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.loftyrealestate.com/agents/"
+    ],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

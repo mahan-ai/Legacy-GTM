@@ -1,0 +1,342 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-primepropertypm-com",
+ "label": "research-oct09b-find-primepropertypm-com",
+ "started": "2026-10-09T13:20:36Z",
+ "ended": "2026-10-09T13:22:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.372
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:primepropertypm.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:primepropertypm.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/primepropertypm)"
+    }
+   ],
+   "seconds": 14.031
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:primepropertypm.com",
+     "reason": "website:redirected",
+     "detail": "primepmcorp.com"
+    },
+    {
+     "id": "site:primepropertypm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 52.243
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.04
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:primepropertypm.com:ACwAADiWX6IBrX1ZLFGf3NUizsVXUInEU1Gd5dw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:primepropertypm.com:ACwAACblIj0BDv4y5e1as_xMbwYryRJFjcruDCY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:primepropertypm.com:jaime-sanford",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:primepropertypm.com:sean-costner",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:primepropertypm.com:micelia-vega",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:primepropertypm.com:crystal-kirby",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:primepropertypm.com:javier-diaz",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:primepropertypm.com:louise-ong",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Association Manager"
+    },
+    {
+     "id": "web:primepropertypm.com:steph-enriquez",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Association Manager"
+    },
+    {
+     "id": "web:primepropertypm.com:brian-gutierrez",
+     "reason": "label:not_target",
+     "detail": "Business Development & Sales Leader"
+    },
+    {
+     "id": "web:primepropertypm.com:kennie-fleming",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:primepropertypm.com:ACwAAAF1xq4B1a8MX-1wlbK6ZHb4VmdeVEwais0",
+     "reason": "label:company_mismatch",
+     "detail": "prime property"
+    },
+    {
+     "id": "li:primepropertypm.com:ACwAAAF1xq4B1a8MX-1wlbK6ZHb4VmdeVEwais0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:primepropertypm.com:ACwAABfDmVoB8c9qBpK3S8k1qDfWoyoW4wQhR6g",
+     "reason": "label:company_mismatch",
+     "detail": "Prime Property Group I, Inc."
+    },
+    {
+     "id": "li:primepropertypm.com:ACwAABfDmVoB8c9qBpK3S8k1qDfWoyoW4wQhR6g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:primepropertypm.com:ACwAABY65DUBzBdM_s9-mpxl2chESANt_el-1_s",
+     "reason": "label:company_mismatch",
+     "detail": "Prime Property Group, Inc."
+    },
+    {
+     "id": "li:primepropertypm.com:ACwAABY65DUBzBdM_s9-mpxl2chESANt_el-1_s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:primepropertypm.com:ACwAADiWX6IBrX1ZLFGf3NUizsVXUInEU1Gd5dw",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Property Management"
+    },
+    {
+     "id": "li:primepropertypm.com:ACwAACblIj0BDv4y5e1as_xMbwYryRJFjcruDCY",
+     "reason": "label:company_mismatch",
+     "detail": "JBC Enterprises "
+    }
+   ],
+   "seconds": 17.36
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:primepropertypm.com:carlos-veliz",
+     "reason": "merge:duplicate",
+     "detail": "li:primepropertypm.com:ACwAABY65DUBzBdM_s9-mpxl2chESANt_el-1_s"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:primepropertypm.com:briana-kessler",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/briana-kessler-8b0405157"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000916,
+  "total_usd": 0.0679,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0679,
+  "usd_per_person": 0.0136
+ },
+ "timings": {
+  "total_seconds": 85.046,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.372,
+   "linkedin": 14.031,
+   "website": 52.243,
+   "extract": 0.04,
+   "label": 17.36,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-primepropertypm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-primepropertypm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0679,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000264,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "primepropertypm.com",
+    "record_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+    "identity": {
+     "attio_name": "Prime Property Management Corporate",
+     "site_name": "Prime Property Management Corporate, Inc.",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/primepropertypm",
+     "linkedin": "https://www.linkedin.com/company/primepropertypm",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/primepropertypm)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.primepmcorp.com/meet-the-team.html"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

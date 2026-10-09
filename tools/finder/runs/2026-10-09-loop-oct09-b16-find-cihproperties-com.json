@@ -1,0 +1,264 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-cihproperties-com",
+ "label": "loop-oct09-b16-find-cihproperties-com",
+ "started": "2026-10-09T12:03:54Z",
+ "ended": "2026-10-09T12:04:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.432
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:cihproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:cihproperties.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.423
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cihproperties.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:cihproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 34.48
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:cihproperties.com:ACwAACwR7igBiSM1hNTUX-o5ZUJic7STRkzeAEU",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "web:cihproperties.com:zachary-huke",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 15.401
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:cihproperties.com:ACwAABfGkvcBO2qxQXpnuJG8GYUQwz951A24jwo",
+     "reason": "merge:duplicate",
+     "detail": "li:cihproperties.com:ACwAAFdB6TsB8zPsx5drrSX2lSnK1SvbMX_5CrQ"
+    },
+    {
+     "id": "web:cihproperties.com:kevin-omalley",
+     "reason": "merge:duplicate",
+     "detail": "li:cihproperties.com:ACwAAFdB6TsB8zPsx5drrSX2lSnK1SvbMX_5CrQ"
+    },
+    {
+     "id": "web:cihproperties.com:michael-huke",
+     "reason": "merge:duplicate",
+     "detail": "li:cihproperties.com:ACwAAAglGgQB2QtpLJ5_wqn6xpmHALgSizXSa70"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cihproperties.com:ACwAABfGkvcBO2qxQXpnuJG8GYUQwz951A24jwo",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:cihproperties.com:ACwAAFdB6TsB8zPsx5drrSX2lSnK1SvbMX_5CrQ"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000405,
+  "total_usd": 0.0674,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0674,
+  "usd_per_person": 0.0225
+ },
+ "timings": {
+  "total_seconds": 62.74,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.432,
+   "linkedin": 11.423,
+   "website": 34.48,
+   "extract": 0.004,
+   "label": 15.401,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-cihproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-cihproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0674,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.00018,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cihproperties.com",
+    "record_id": "3b0a8538-a927-4529-a6a2-12d5a655d081",
+    "identity": {
+     "attio_name": "Cih Properties",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cih-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/cih-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cihproperties.com/experience/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

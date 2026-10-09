@@ -1,0 +1,257 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-havenpm-com",
+ "label": "loop-oct09-b16-find-havenpm-com",
+ "started": "2026-10-09T12:06:19Z",
+ "ended": "2026-10-09T12:07:24Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.178
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:havenpm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.582
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:havenpm.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 37.88
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:havenpm.com:ACwAAFvB1D0B55_foGCBKmCndpqjTDy3VRt-ygA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:havenpm.com:ACwAAAF7HrgBN1uq3ylMdgA66QsXgZKtacSYqx0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:havenpm.com:ryan-beck",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:havenpm.com:ACwAACc5yl0BBNAcjZ-OcKWhK8iYwskZcsxlrgI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:havenpm.com:ACwAAA2e_lABKTJxviZPW6QFwHhDTAJX8o9vmE4",
+     "reason": "label:company_mismatch",
+     "detail": "Haven Property Management"
+    },
+    {
+     "id": "li:havenpm.com:ACwAAA2e_lABKTJxviZPW6QFwHhDTAJX8o9vmE4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:havenpm.com:ACwAAAF7HrgBN1uq3ylMdgA66QsXgZKtacSYqx0",
+     "reason": "label:company_mismatch",
+     "detail": "Haven Property Managers & Advisors (formerly Countryside)"
+    }
+   ],
+   "seconds": 13.542
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000563,
+  "total_usd": 0.0636,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0636,
+  "usd_per_person": 0.0159
+ },
+ "timings": {
+  "total_seconds": 64.186,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.178,
+   "linkedin": 12.582,
+   "website": 37.88,
+   "extract": 0.003,
+   "label": 13.542,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-havenpm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-havenpm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0636,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000195,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "havenpm.com",
+    "record_id": "27069c5c-ba7a-480d-8b37-4507aa5d1520",
+    "identity": {
+     "attio_name": "Haven Property Managers & Advisors",
+     "site_name": "HPMA, LLC* Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/haven-property-management",
+     "linkedin": "https://www.linkedin.com/company/haven-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.havenpm.com/Employee-Directory.aspx",
+     "https://www.havenpm.com/Employee-Directory/Ryan-Beck?empId=7330"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

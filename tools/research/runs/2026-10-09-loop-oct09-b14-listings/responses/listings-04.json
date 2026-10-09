@@ -1,0 +1,115 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "199799df-88ad-47ac-91e9-a27ebc5f553f",
+      "domain": "rio-realestate.com",
+      "name": "RIO Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://showmojo.com/83166f201c/listings/mapsearch",
+      "category": "no_days",
+      "listing": {
+        "name": "975 N Washington St",
+        "address_full": "975 N Washington St - 17, Denver, CO 80203",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.showmojo.com/l/44c71af0ed/975-n-washington-st-17-denver-co-80203",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The ShowMojo listing page lists RIO Real Estate's own agent contact (Ashley B., abench@rio-realestate.com) and appears on RIO's own ShowMojo map-search listings page checked today."
+      },
+      "evidence": "RIO Real Estate's own ShowMojo listings portal (showmojo.com/83166f201c/listings/mapsearch) shows ~14 active Denver-area units today, all marked 'Available now'. One address (1180 Colorado Blvd #26, Denver, CO 80206 / cross-listed at 1160 Colorado Blvd) carries a HotPads page reading 'Listed Mar 6' -- computed against today (2026-10-09) that is 70+ days, so it was excluded per the under-70-days rule. No other RIO listing had a dated days signal from Zillow/MLS/Zumper/HotPads, so 975 N Washington St (2BR, $1,095/mo, available now) was used as a no_days pick.",
+      "unknowns": "Could not get an explicit 30-69 day days-on-market figure for any currently-live RIO listing; Zillow pages for the checked addresses (975 N Washington St, 1121 N Ogden St) returned no price-history/listed-for-rent data."
+    },
+    {
+      "account_id": "1a1c8728-265c-4b40-bef0-55cdaa92a0f8",
+      "domain": "khproperties.com",
+      "name": "KH Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.khproperties.com/apartment-communities",
+      "category": "no_days",
+      "listing": {
+        "name": "5255 Manhattan Road",
+        "address_full": "5255 Manhattan Road, Jackson, MS 39206",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.khproperties.com/listings/detail/4d64335b-7472-4065-8b45-004ec52af537",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "khproperties.com's own listings-detail page advertises this community directly, under KH Properties branding and contact info (customerservice@khproperties.com)."
+      },
+      "evidence": "khproperties.com (checked today) has live listings-detail pages for 5255 Manhattan Road, Jackson MS 39206 (renovated 1-4BR apartments) and 3875 South I-55, Jackson MS 39212 (1-2BR townhomes), both advertising a move-in special. KH Properties owns/operates apartment communities (not per-unit listings) across MO, IL, MS and SC per its FAQ page.",
+      "unknowns": "No per-unit days-on-market figure exists; apartment-community operator so no_days applies regardless."
+    },
+    {
+      "account_id": "1d42d9ee-48dc-4868-b700-34300db659e3",
+      "domain": "daladgroup.com",
+      "name": "Dalad Group",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://www.daladgroup.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "Tinnerman Lofts",
+        "address_full": "2048 Fulton Road, Cleveland, OH 44113",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.daladgroup.com/listing/spectrum/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Dalad Group's own property-listing page markets Tinnerman Lofts directly under the Dalad Group brand, Contract Type: 'For Rent'."
+      },
+      "evidence": "daladgroup.com/properties/ (checked today) features Tinnerman Lofts (51 apartments, 2048 Fulton Road, Cleveland OH) marked 'For Rent' on Dalad's own property-listing page. Dalad also lists commercial/industrial space (e.g. Rockside Center III) and Worthington Yards (98-unit mixed-use), but no per-unit days data was available for any of them.",
+      "unknowns": "No explicit days-on-market or listed-date figure found for Tinnerman Lofts or Worthington Yards on Dalad's own site or any third-party aggregator checked."
+    },
+    {
+      "account_id": "1d8a2201-ac6b-408a-a8c7-53877203093c",
+      "domain": "sciotomanagementgroup.com",
+      "name": "Scioto Management Group",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://sciotomanagementgroup.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "Stratford Park Apartment Homes",
+        "address_full": "28 Sterling Ridge Dr, Delaware, OH 43015",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://sciotomanagementgroup.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "sciotomanagementgroup.com's own homepage and /communities/ page list Stratford Park Apartment Homes as one of SMG's managed garden-apartment communities (80 units, 1-2BR, built 2000)."
+      },
+      "evidence": "sciotomanagementgroup.com/communities/ (checked today) lists 5 managed Columbus-area communities: Stratford Park Apartment Homes, The Cove at Cooper Lakes, Chantry Village Apartment Homes, Charter Club Apartments, and Sheffield Manor Apartment Homes. A separately-found 'Scioto Townhomes' (755 Canonby Pl, Columbus, OH, on apartments.com/managebuilding.com) is NOT on SMG's own communities list and was excluded as a likely name collision (coincidental 'Scioto' name, not SMG's property).",
+      "unknowns": "No third-party aggregator (Zillow/Apartments.com/Zumper/HotPads) listing was found for Stratford Park or SMG's other named communities to independently confirm current unit-level availability or get a days figure; relying on SMG's own site listing it as a current community today."
+    },
+    {
+      "account_id": "1dd7cfb4-f3e0-4f2e-b2d2-18ef4094921e",
+      "domain": "procopiocompanies.com",
+      "name": "The Procopio Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://procopiocompanies.com/portfolio",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed (Unit 1302) at Vesa",
+        "address_full": "339 Boston Post Road E, Marlborough, MA 01752",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://livevesa.com/check-apartment-availability-marlborough-apartments-at-vesa/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Banker & Tradesman (trade press, 2025-08-03) confirms Procopio Companies owns Vesa and that Bria, Procopio's own property-management division, operates the complex; livevesa.com is Vesa's official leasing site, live and showing real-time availability today."
+      },
+      "evidence": "procopiocompanies.com/portfolio lists Vesa among Procopio's projects. Banker & Tradesman's 'Hot Property: Vesa' article names Procopio as owner and Bria (Procopio's management arm) as operator -- distinguishing it from projects where Procopio was only the builder/construction manager for a third-party owner (e.g. Needhams Landing, Amara list a separate 'Construction Manager' role). livevesa.com (checked today) shows Unit 1302 (2BR/2BA, $3,699/mo) as the only unit of that floor plan available.",
+      "unknowns": "No explicit days-on-market figure (listed date) found for Vesa's units; apartment-community operator so no_days applies regardless. Did not verify live-management status for Procopio's other portfolio properties beyond Vesa."
+    }
+  ]
+}

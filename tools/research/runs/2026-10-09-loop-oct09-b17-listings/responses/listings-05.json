@@ -1,0 +1,61 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "3b1a0099-fef8-4c46-bc02-a0b53fd6a44b",
+      "domain": "paolinoproperties.com",
+      "name": "Paolino Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://paolinoproperties.com/listings/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Paolino Properties (Providence, RI) is a diversified landlord: ~75 commercial properties, 8 residential properties (Case-Mead Lofts, The Studley Building, Vanderbilt Residences per its Portfolio page), 3 hotels, and shopping centers. Its own /listings/ page (curl, then checked for JS-rendered content) returned no listing items at all — only nav/footer/contact boilerplate, meaning listings are not exposed as static/crawlable content and no live vacancy could be confirmed.",
+      "unknowns": "Whether any of the 8 residential properties (Case-Mead Lofts, Studley Building apartments, Vanderbilt Residences) currently has an open unit was not determinable — the listings page is JS-driven and returned empty content within budget, and no separate leasing-portal link was found."
+    },
+    {
+      "account_id": "3b1dead6-e1ce-4d4d-91ac-cafbde889a53",
+      "domain": "altusproperties.com",
+      "name": "Altus Properties",
+      "listing_model": "mixed",
+      "live_listings": 4,
+      "feed_url": "https://altusproperties.com/portfolio/",
+      "category": "no_days",
+      "listing": {
+        "name": "Grand Flats",
+        "address_full": "Tower Grove, St. Louis, MO",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://altusproperties.com/properties/grandflats/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on altusproperties.com's own property page (altusproperties.com/properties/grandflats/), described as 'Grand Flats offers studio, one, and two bedroom apartments in the vibrant Tower Grove neighborhood.'"
+      },
+      "evidence": "Altus Properties (St. Louis, MO) has a mixed portfolio: multifamily apartment communities (Metropolitan Flats - 212 units, Grand Flats, The Vue at Creve Coeur - 182 units) plus retail/commercial assets (Creve Coeur Pavilion, Lakeside Shoppes at Questover). The multifamily properties are each marketed on the firm's own property pages with 'Property Type: Multifamily'; no per-unit days-on-market exist for this community-leasing model.",
+      "unknowns": "Current specific floor-plan vacancy at Grand Flats or the other multifamily assets was not confirmed within budget."
+    },
+    {
+      "account_id": "3bfb87fe-61a7-4ae4-b9db-5d57defe220f",
+      "domain": "dwell-communities.com",
+      "name": "Dwell Communities",
+      "listing_model": "mixed",
+      "live_listings": 102,
+      "feed_url": "https://fiftyeightplace.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the unit at Hollywood",
+        "address_full": "1620 Hollywood Rd, Atlanta, GA 30318",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://fiftyeightplace.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "dwellcommunities.com's own homepage links its resident/leasing sign-in to fiftyeightplace.appfolio.com. That AppFolio feed's addresses (1620 Hollywood Rd, 1073 Hollywood Rd, 1090 Hollywood Rd, 385 Holly St NW, all Atlanta GA 30318) match the 'Hollywood' community named on dwellcommunities.com/hollywood."
+      },
+      "evidence": "Dwell Communities (dwellcommunities.com) manages scattered-site apartment buildings branded as communities (Hollywood, The View, Westside-3). Its AppFolio feed (fiftyeightplace.appfolio.com/listings) shows 102 live unit listings today across Atlanta GA, Marietta GA, Decatur GA, East Point GA and Texarkana AR addresses, each with photos and address/unit numbers, but the page does not expose a listed-date or days-on-market figure per listing via the static feed.",
+      "unknowns": "Attempted to date two Hollywood Rd units via Zillow (1620 Hollywood Rd #834 and 1073 Hollywood Rd #H5); both URLs resolved to unrelated cities (Lindenhurst NY and Henrico VA), so no Zillow rental page could be confirmed for either address within the 2-URL-attempt budget. No per-unit listed-date was found elsewhere (no MLS/Zumper/HotPads match attempted for these addresses given remaining budget). Could not verify whether some of the 102 AppFolio listings belong to buildings outside the three named Dwell Communities (Hollywood/The View/Westside-3), e.g. the Texarkana AR and Decatur GA addresses, versus a shared/misattributed AppFolio tenant account."
+    }
+  ]
+}

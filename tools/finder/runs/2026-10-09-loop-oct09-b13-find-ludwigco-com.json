@@ -1,0 +1,435 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-ludwigco-com",
+ "label": "loop-oct09-b13-find-ludwigco-com",
+ "started": "2026-10-09T12:02:39Z",
+ "ended": "2026-10-09T12:04:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.522
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:ludwigco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.534
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 94.129
+  },
+  {
+   "name": "extract",
+   "arrived": 43,
+   "passed": 43,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.03
+  },
+  {
+   "name": "label",
+   "arrived": 55,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:ludwigco.com:ACwAAEexNjgBhidOJu06Eg8ePbfQ1q0_T-jMYHQ",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:ludwigco.com:ACwAAFOJAGsBcvQqK83pN4-xqe9iI3PWJjxTFs4",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ludwigco.com:geralyn-finlayson",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:ludwigco.com:donna-martorano",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:rose-wellington",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:ludwigco.com:tom-wojtas",
+     "reason": "label:not_target",
+     "detail": "Director of Regional Maintenance"
+    },
+    {
+     "id": "web:ludwigco.com:amber-germann",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:ludwigco.com:zenita-monroe",
+     "reason": "label:not_target",
+     "detail": "Asst. Director of Compliance"
+    },
+    {
+     "id": "web:ludwigco.com:carlisha-cabrera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:catherine-brunner",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:ramona-woodards",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:dan-fulkerth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:jessie-leon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:paul-fitch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:jose-garciaarrieta",
+     "reason": "label:not_target",
+     "detail": "REAC Specialist/ Maintenance Tech"
+    },
+    {
+     "id": "web:ludwigco.com:jeff-bessert",
+     "reason": "label:not_target",
+     "detail": "REAC Specialist/ Maintenance Tech"
+    },
+    {
+     "id": "web:ludwigco.com:james-conley",
+     "reason": "label:not_target",
+     "detail": "REAC Specialist/ Maintenance Tech"
+    },
+    {
+     "id": "web:ludwigco.com:veronica-helgesen",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ludwigco.com:teena-hill",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ludwigco.com:kristina-crawford",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ludwigco.com:yolanda-lee",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ludwigco.com:michelle-mcgill",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ludwigco.com:andrea-list",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ludwigco.com:cori-durch",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ludwigco.com:marva-lee",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ludwigco.com:michelle-hart",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ludwigco.com:colisha-williams",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ludwigco.com:david-peterson",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:ludwigco.com:joey-greenlee",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:ludwigco.com:sam-wahlers",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:ludwigco.com:lori-miller",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:ludwigco.com:pricilla-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:ludwigco.com:leticia-brown",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:ludwigco.com:sandy-flesch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:teresa-schoff",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:kelly-lee",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:jessica-arredondo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:valerie-estrada",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:erika-horocheno",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ludwigco.com:catrina-copenharve",
+     "reason": "label:not_target",
+     "detail": "Office Administrator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ludwigco.com:ACwAAA8oZTQBecX4K0srzOZyimJ2wyw-hxW-k58",
+     "reason": "label:company_mismatch",
+     "detail": "The ludwig company"
+    },
+    {
+     "id": "li:ludwigco.com:ACwAAA8oZTQBecX4K0srzOZyimJ2wyw-hxW-k58",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.852
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:ludwigco.com:jay-blair",
+     "reason": "merge:duplicate",
+     "detail": "li:ludwigco.com:ACwAAAzU5CYB4_yz6Hm-diUF6xIRbk9j9xPJqks"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000999,
+  "total_usd": 0.089,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.089,
+  "usd_per_person": 0.0064
+ },
+ "timings": {
+  "total_seconds": 132.067,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.522,
+   "linkedin": 11.534,
+   "website": 94.129,
+   "extract": 0.03,
+   "label": 23.852,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-ludwigco-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-ludwigco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.089,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000318,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ludwigco.com",
+    "record_id": "24d8e625-f851-4493-913e-6e8e3791e893",
+    "identity": {
+     "attio_name": "Ludwig And Company",
+     "site_name": "Ludwig Co",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ludwig-and-company",
+     "linkedin": "https://www.linkedin.com/company/ludwig-and-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 7
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.ludwigco.com/who-we-are/"
+    ],
+    "people_found": 14,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing manager": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing manager": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 9,
+   "linkedin, website": 1,
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

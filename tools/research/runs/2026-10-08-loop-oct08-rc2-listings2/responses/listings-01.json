@@ -1,0 +1,50 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+      "domain": "connectonepropertymanagement.com",
+      "name": "J&D Property Management",
+      "listing_model": "per-address",
+      "live_listings": 27,
+      "feed_url": "https://janddmanagement.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "4521 55th St Unit 22",
+        "address_full": "4521 55th St, Unit 22, San Diego, CA 92115",
+        "days": 48,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-21",
+        "source_url": "https://www.zillow.com/homes/4521-55th-St-22-San-Diego,-CA-92115_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow listing text states 'Professionally Managed by J&D Management'; the same address (4521 55TH STREET, #22, SAN DIEGO, CA 92115) appears in J&D's own AppFolio feed at janddmanagement.appfolio.com/listings."
+      },
+      "evidence": "connectonepropertymanagement.com redirects to jdpropmgmt.com/connectone/ with the message 'Connect One is now a part of J&D Property Management'; J&D's AppFolio feed (janddmanagement.appfolio.com/listings) lists 27 unique per-address units including 4521 55th St #22. That unit's Zillow price history shows the latest 'Listed for rent' event on 8/21/2026, which is 48 days before today (10/8/2026) and under the 70-day cutoff. A nearby candidate, 4251 College Ave, was last listed 7/23/2026 (77 days) and was excluded for being 70+ days.",
+      "unknowns": "Connect One Property Management no longer operates as a standalone brand (merged into J&D Property Management), so this feed reflects the combined current entity rather than a separately-branded Connect One feed. Checked 17 of 27 addresses on the feed against Zillow within the Exa budget; the remaining 10 (mostly Salt Lake City/Eagle Mountain, UT and a few San Diego-area units) were not checked, so a slightly older or younger sub-70-day listing may exist among them. 2140 Alpine Blvd, Alpine, CA 91901 resolved to the wrong Zillow page (Kansas City, MO) on the first attempt and was not retried."
+    },
+    {
+      "account_id": "06c17cd1-9682-4f66-b482-7347cf944977",
+      "domain": "tpw.com",
+      "name": "TPW Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://tpw.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "tpw.com's own site links to tpw.appfolio.com (tenant/owner portal), identifying tpw.appfolio.com as TPW Management's AppFolio tenant. Fetching https://tpw.appfolio.com/listings returns 'No vacancies found matching your search criteria. We currently have no available properties for rent.'",
+      "unknowns": "Did not find any other listing platform (Buildium, ShowMojo, Rentvine, etc.) linked from tpw.com; the AppFolio feed is the only one identified and it is empty today."
+    },
+    {
+      "account_id": "32815b88-88e4-4f07-851c-f3678ef7a69c",
+      "domain": "kearny.com",
+      "name": "Kearny Real Estate Company",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "kearny.com's own homepage title and content describe Kearny Real Estate Company as 'a vertically integrated operating company specializing in the acquisition, development, asset management and property management of office, industrial and land assets in Southern California.' Its team and projects pages (kearny.com/team/, kearny.com/projects/, kearny.com/all-projects/, kearny.com/acquisition-criteria/) describe only office, industrial, R&D, land, and retail assets — no residential rental units or apartment communities.",
+      "unknowns": "Did not find any residential rental listing, apartment community, or per-address feed for Kearny; the firm appears to be a commercial/industrial real estate operator with no residential rental portfolio of its own."
+    }
+  ]
+}

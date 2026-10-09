@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-northpacificproperties-com",
+ "label": "loop-oct08-b11-find-northpacificproperties-com",
+ "started": "2026-10-08T21:42:08Z",
+ "ended": "2026-10-08T21:42:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.506
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:northpacificproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 7.222
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:northpacificproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 27.555
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:northpacificproperties.com:0",
+     "reason": "extract:site_email",
+     "detail": "jfant@northpacificproperties.com"
+    }
+   ],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:northpacificproperties.com:ACwAACCCYa8BxjTDj2zI2Byiv88z_6IR4BtE6Bg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:northpacificproperties.com:nevena-vrachovska",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:northpacificproperties.com:reilly-holmes",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:northpacificproperties.com:ACwAAAES_34B_TvAlRhof5VcyZTtbFSZsBoOtas",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:northpacificproperties.com:ACwAAADBB8AB_gJHYpbHCVS1PMWsJWETpRoqr-o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.932
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:northpacificproperties.com:ashley-wiley",
+     "reason": "merge:duplicate",
+     "detail": "li:northpacificproperties.com:ACwAACzihvEBquAgGa95jfnkqYkFcRpvRTsJCKc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:northpacificproperties.com:ACwAACzihvEBquAgGa95jfnkqYkFcRpvRTsJCKc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACzihvEBquAgGa95jfnkqYkFcRpvRTsJCKc -> https://www.linkedin.com/in/ashley-wiley-a69238190"
+    },
+    {
+     "id": "web:northpacificproperties.com:joshua-fant",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/jfant"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000666,
+  "total_usd": 0.0717,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0717,
+  "usd_per_person": 0.008
+ },
+ "timings": {
+  "total_seconds": 48.22,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.506,
+   "linkedin": 7.222,
+   "website": 27.555,
+   "extract": 0.004,
+   "label": 12.932,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-northpacificproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-northpacificproperties-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-northpacificproperties-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0717,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000229,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "northpacificproperties.com",
+    "record_id": "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1",
+    "identity": {
+     "attio_name": "North Pacific Properties",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/north-pacific-properties",
+     "linkedin": "https://www.linkedin.com/company/north-pacific-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://northpacificproperties.com/our-team"
+    ],
+    "people_found": 9,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 4,
+   "linkedin": 4,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,71 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "19330eb9-0c96-47f6-be3d-f544c731fc96",
+      "domain": "syringaproperties.com",
+      "name": "Syringa Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 60,
+      "feed_url": "https://syringaproperties.com/communities/idaho/",
+      "category": "no_days",
+      "listing": {
+        "name": "a unit at Falcons Landing Apartments",
+        "address_full": "1355 SW Caracara Ave, Mountain Home, ID 83647",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://falconslandingapts.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Falcons Landing's own site lists contact as falconslanding@syringaproperties.com and the corporate phone 208.336.4610 matches Syringa Property Management's corporate office; a third-party credit page (leaphousing.org) also lists Syringa Property Management as a project partner and gives the same phone for leasing inquiries."
+      },
+      "evidence": "syringaproperties.com/communities/idaho lists 60+ multifamily communities managed by Syringa Property Management (apartment-community operator, no per-unit days data exists); falconslandingapts.com states 'Now leasing beautiful modern apartments in Mountain Home, Idaho' with no explicit days-on-market figure, fetched today 2026-10-09. A same-named 'Syringa Village' apartment community in Boise, ID was checked and excluded: highrises.com shows it is actually managed by OnPoint Property Management, not Syringa Properties (name collision).",
+      "unknowns": "No explicit listed-date or days-on-market number exists for Falcons Landing or any other Syringa community; apartment-community operators of this kind don't publish per-unit MLS/Zillow listings, so a with_days figure could not be sourced within the call budget."
+    },
+    {
+      "account_id": "1301b09b-bedc-4492-8048-9bccb2b8a044",
+      "domain": "urbancoastproperties.com",
+      "name": "Urban Coast Properties",
+      "listing_model": "mixed",
+      "live_listings": 250,
+      "feed_url": "https://urbancoastproperties.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "253 10th Ave, Unit 532",
+        "address_full": "253 10th Ave, Unit 532, San Diego, CA 92101",
+        "days": 38,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-01",
+        "source_url": "https://www.zillow.com/homes/253-10th-Ave-UNIT-532-San-Diego,-CA-92101_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listing description ends 'Professionally Managed by: Urban Coast Properties DRE: 02010392' on the Zillow rental page; the unit (253 10th Ave Unit 532) also appears as a live listing-item on urbancoastproperties.appfolio.com/listings."
+      },
+      "evidence": "Zillow price history for 253 10th Ave Unit 532, San Diego CA 92101 shows the latest 'Listed for rent' event on 9/1/2026 at $2,450 (a later 9/4/2026 row is only a price change on the same listing, not a relist); today is 2026-10-09, so days = 38. Page fetched via Exa on 2026-10-09; confirmed residential (1 bed/1 bath condo-style apartment) and attributed to Urban Coast Properties in the listing copy.",
+      "unknowns": "The firm's AppFolio feed has roughly 250 distinct live listing IDs mixing single addresses and multi-unit buildings (e.g. 2881 4th Avenue, 806 27th Street, 3180 Imperial Avenue, 635 C Street); only a sample of the lowest (oldest-looking) listing IDs were checked on Zillow within the per-account Exa call budget, so an older-but-still-under-70-day listing may exist among the unchecked units."
+    },
+    {
+      "account_id": "13b01f94-2dac-4fbe-b2f5-e37639276bca",
+      "domain": "nodelparks.com",
+      "name": "Nodel Parks",
+      "listing_model": "apartment-community",
+      "live_listings": 61,
+      "feed_url": "https://www.nodelparks.com/westwood",
+      "category": "no_days",
+      "listing": {
+        "name": "a home at Westwood",
+        "address_full": "2300 Charleston Hwy, Cayce, SC 29033",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.nodelparks.com/westwood",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Page is published on the firm's own domain (nodelparks.com/westwood) under its 'Manufacturing Housing Communities' site structure and explicitly invites applicants to rent a home at the Westwood community."
+      },
+      "evidence": "Nodel Parks LLC is a manufactured-housing community operator (nodelparks.com lists 60+ named communities across many states, each with its own page under the main domain, e.g. /westwood, /bedford-hills, /creek-valley). The Westwood community page (fetched 2026-10-09) reads: 'If you are looking for a NEW or like-new MOBILE HOME to RENT TO OWN or BUY, contact us now! We have great specials on three bedroom, two bath homes,' confirming a live residential rental offer with no per-unit address or listed date, consistent with the apartment-community no_days rule.",
+      "unknowns": "No individual home address, unit number, or listed/available date is published for any Nodel Parks community; the company's marketing pages are generic community-level copy, so no with_days figure could be sourced. Could not confirm within budget whether any single community currently has zero vacancies (i.e., whether 'none' would be more accurate for any specific park)."
+    }
+  ]
+}

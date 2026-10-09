@@ -1,0 +1,278 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-crpropertyservices-com",
+ "label": "research-oct09-find-crpropertyservices-com",
+ "started": "2026-10-09T12:23:34Z",
+ "ended": "2026-10-09T12:24:38Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.984
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:crpropertyservices.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:crpropertyservices.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.538
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.937
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:crpropertyservices.com:chantelle-humphreys",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae Social Media and Marketing Manager"
+    },
+    {
+     "id": "web:crpropertyservices.com:tanya-escareno",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae Property Manager"
+    },
+    {
+     "id": "web:crpropertyservices.com:dayane-castillo",
+     "reason": "label:not_target",
+     "detail": "Asst Property Manager, HOA Manager"
+    },
+    {
+     "id": "web:crpropertyservices.com:nick-delgadillo",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:crpropertyservices.com:josue-eddiedelgadillo",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:crpropertyservices.com:kathleen-wolff",
+     "reason": "label:not_target",
+     "detail": "Realtor, Sedona Branch Manager"
+    },
+    {
+     "id": "web:crpropertyservices.com:mary-west",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae Residential Leasing & Sales"
+    },
+    {
+     "id": "web:crpropertyservices.com:zack-humphreys",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:crpropertyservices.com:ACwAAB-3vNkB61h5B4AtoKGGaZsKDLW7ZtE4pAc",
+     "reason": "label:company_mismatch",
+     "detail": "CR Property Solutions"
+    },
+    {
+     "id": "li:crpropertyservices.com:ACwAAB-3vNkB61h5B4AtoKGGaZsKDLW7ZtE4pAc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.044
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:crpropertyservices.com:jeff-jenson",
+     "reason": "merge:duplicate",
+     "detail": "li:crpropertyservices.com:ACwAAFZomcABpp7ts3IjSwXSFEe_EonLD7maOvI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000654,
+  "total_usd": 0.0527,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0527,
+  "usd_per_person": 0.0132
+ },
+ "timings": {
+  "total_seconds": 62.524,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.984,
+   "linkedin": 11.538,
+   "website": 39.937,
+   "extract": 0.021,
+   "label": 10.044,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-crpropertyservices-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-crpropertyservices-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0527,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000144,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "crpropertyservices.com",
+    "record_id": "af1ffa22-4c79-466a-93f8-5403b0284878",
+    "identity": {
+     "attio_name": "CR Property Services, Inc.",
+     "site_name": "CR Property Services, Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cr-property-services",
+     "linkedin": "https://www.linkedin.com/company/cr-property-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.crpropertyservices.com/about-us"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

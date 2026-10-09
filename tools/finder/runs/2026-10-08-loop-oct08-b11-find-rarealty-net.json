@@ -1,0 +1,282 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-rarealty-net",
+ "label": "loop-oct08-b11-find-rarealty-net",
+ "started": "2026-10-08T21:44:21Z",
+ "ended": "2026-10-08T21:45:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.869
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:rarealty.net:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rarealty.net:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.96
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rarealty.net",
+     "reason": "website:redirected",
+     "detail": "robinsonpropertymanagement.net"
+    },
+    {
+     "id": "site:rarealty.net",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 37.55
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:rarealty.net:ACwAAAP83nIBo15qWu0X75pKm058RmD8jGvy94E",
+     "reason": "label:not_target",
+     "detail": "Community Association Manager & Realtor"
+    },
+    {
+     "id": "web:rarealty.net:john-doe",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rarealty.net:ACwAAAh1bEwBfcBJUKV7QscBcnx9p9pb9fy4Rng",
+     "reason": "label:company_mismatch",
+     "detail": "Robinson Realty & Property Management, Inc."
+    },
+    {
+     "id": "li:rarealty.net:ACwAAAh1bEwBfcBJUKV7QscBcnx9p9pb9fy4Rng",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:rarealty.net:jane-smith",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.61
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:rarealty.net:ACwAAA8Qx2IBKUvENdvYuvO0Hu_DfmaUvxCtnW0",
+     "reason": "merge:duplicate",
+     "detail": "li:rarealty.net:ACwAAAHeeiQBfm0sEPrlw2yIaKT5IBA4CBi068k"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rarealty.net:ACwAAA8Qx2IBKUvENdvYuvO0Hu_DfmaUvxCtnW0",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rarealty.net:ACwAAAHeeiQBfm0sEPrlw2yIaKT5IBA4CBi068k"
+    },
+    {
+     "id": "li:rarealty.net:ACwAAAHeeiQBfm0sEPrlw2yIaKT5IBA4CBi068k",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHeeiQBfm0sEPrlw2yIaKT5IBA4CBi068k -> https://www.linkedin.com/in/michael-robinson-830602a"
+    },
+    {
+     "id": "li:rarealty.net:ACwAAAh1bEwBfcBJUKV7QscBcnx9p9pb9fy4Rng",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAh1bEwBfcBJUKV7QscBcnx9p9pb9fy4Rng -> https://www.linkedin.com/in/paige-robinson-8106393b"
+    },
+    {
+     "id": "li:rarealty.net:ACwAAAL6q5IBF5jwg4WdLHBNUMjMX2OVWrFojeA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAL6q5IBF5jwg4WdLHBNUMjMX2OVWrFojeA -> https://www.linkedin.com/in/saghi-robinson-b828a414"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000583,
+  "total_usd": 0.0706,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0706,
+  "usd_per_person": 0.0176
+ },
+ "timings": {
+  "total_seconds": 59.997,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.869,
+   "linkedin": 11.96,
+   "website": 37.55,
+   "extract": 0.008,
+   "label": 7.61,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-rarealty-net-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-rarealty-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0706,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.00012,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rarealty.net",
+    "record_id": "0505c26e-9b19-4124-b76f-e43cc60b8039",
+    "identity": {
+     "attio_name": "Robinson Realty & Management",
+     "site_name": "Robinson Realty & Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/robinson-property-management",
+     "linkedin": "https://www.linkedin.com/company/robinson-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'rarealty'; the site's title carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.robinsonpropertymanagement.net/our-team"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

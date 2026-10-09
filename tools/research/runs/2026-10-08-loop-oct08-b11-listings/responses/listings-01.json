@@ -1,0 +1,110 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "0c686f08-c309-4e24-8a4f-52c8c2261186",
+      "domain": "purepm.co",
+      "name": "PURE Property Management",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://tx.purepm.co/",
+      "category": "no_days",
+      "listing": {
+        "name": "10712 Sunday Dr",
+        "address_full": "10712 Sunday Dr, Austin, TX 78747",
+        "days": 5,
+        "days_signal": "other",
+        "listed_date": "2026-10-03",
+        "source_url": "https://www.rentalsource.com/details/10712-sunday-dr-austin-tx-84505430/",
+        "still_live_on_feed": true,
+        "attribution": "RentalSource states 'Managed by: PURE Property Management of Texas - Austin Office'; tx.purepm.co is PURE Property Management's Texas regional site (purepm.co network)."
+      },
+      "evidence": "Five current PURE PM of Texas - Austin Office listings found via Rentler/RentalSource, all marked 'Available Now' (10712 Sunday Dr, 1104 Kensington Castle Trl, 2208 Cornfield Dr #B, 2204 Cornfield Dr #A, 304 McClendon Dr); only 10712 Sunday Dr carries an explicit source date (advertised Oct 3, 2026, i.e. 5 days before today), which is under the 30-day floor for with_days.",
+      "unknowns": "Could not directly crawl tx.purepm.co's own listings/available-rentals page (CRAWL_NOT_FOUND via Exa fetch), so could not confirm whether an older (30-69 day) listing exists on their own site; did not check PURE PM's other ~22 state sites within the call budget; no Zillow rental page checked for this address specifically (RentalSource/Rentler used instead since PURE PM explicitly states it does not accept Zillow applications)."
+    },
+    {
+      "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+      "domain": "stoagroup.com",
+      "name": "Stoa Group",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://www.stoagroup.com/communities",
+      "category": "no_days",
+      "listing": {
+        "name": "The Waters at Heritage",
+        "address_full": "609 St. Francis Pky, Gonzales, LA 70737",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/stoa-group/dvc9hdl/",
+        "still_live_on_feed": true,
+        "attribution": "stoagroup.com's own site lists The Waters at Heritage (Year Built 2023, no 'Year Sold' tag) among its current communities, and Apartments.com's dedicated 'Stoa Group' PMC page confirms it as part of Stoa's current 11-community, 3,070-unit portfolio with live 1-3BR pricing ($1,327-$1,902)."
+      },
+      "evidence": "stoagroup.com homepage/communities page lists Stoa's current portfolio including The Waters at Heritage; many other Stoa-built communities (e.g. Silver Oaks, Sweetwater, The Heights) are explicitly tagged 'Year Sold' on stoagroup.com, meaning Stoa no longer manages them, but The Waters at Heritage carries no such sold tag.",
+      "unknowns": "Could not reach a specific unit-level 'available now' confirmation on the community's own leasing site within the call budget; Stoa is an apartment-community operator so no per-unit days exist."
+    },
+    {
+      "account_id": "008b34c2-abb1-45a0-86c8-04eab851705e",
+      "domain": "almarealty.com",
+      "name": "Alma Realty Corp",
+      "listing_model": "apartment-community",
+      "live_listings": 6,
+      "feed_url": "https://streeteasy.com/building/vordonia-towers",
+      "category": "no_days",
+      "listing": {
+        "name": "Vordonia Towers",
+        "address_full": "34-46 Vernon Blvd, Astoria, NY 11106",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://streeteasy.com/building/vordonia-towers",
+        "still_live_on_feed": true,
+        "attribution": "StreetEasy's Vordonia Towers building page and a Compass unit listing both state 'Brought to you by Alma Realty' / Developer: Alma Realty."
+      },
+      "evidence": "StreetEasy's Vordonia Towers building page lists multiple units marked 'Available: Now' (#402E, #E518, #E809, #W1505, #E907, #W1201), each attributed to Alma Realty. Alma's own almarealty.com/properties page lists no searchable inventory of its own; two other Alma buildings checked directly (Alma West, Alma East on Apartments.com) currently show 'Not Available'.",
+      "unknowns": "almarealty.com itself has no public listings feed to verify against directly; no explicit days-on-market figure found for any current Vordonia Towers unit (a prior, already-rented 2021 unit showed 'Days on Market: 54' on Compass, but that is not a current listing); did not check Zillow/MLS for other Alma buildings within the call budget."
+    },
+    {
+      "account_id": "00e79579-48e3-4713-bb7a-901c988a45a6",
+      "domain": "grandpeaks.com",
+      "name": "Grand Peaks",
+      "listing_model": "apartment-community",
+      "live_listings": 39,
+      "feed_url": "https://www.liveatwalkerlanding.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Walker Landing",
+        "address_full": "2205 S Racine Way, Aurora, CO 80014",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.sunny.com/co/aurora/walker-landing",
+        "still_live_on_feed": true,
+        "attribution": "The applicant-rights disclosure on Walker Landing's own listing text explicitly names 'Grand Peaks Property Management' as the leasing entity; liveatwalkerlanding.com is the community's official branded site."
+      },
+      "evidence": "Walker Landing (2205 S Racine Way, Aurora, CO), one of Grand Peaks' 39 active assets, shows multiple current 2-bed (B1/B2/B3) units available now or in the coming weeks across Apartments.com, Realtor.com, and Sunny.com (the latter timestamped 'last updated about 2 hours ago'), all referencing Grand Peaks Property Management.",
+      "unknowns": "No explicit days-on-market figure found for a specific unit (listing pages show only move-in dates, not a sourced 'days listed' count); grandpeaks.com's own corporate site shows no per-unit leasing data directly — it links out to each community's own branded site."
+    },
+    {
+      "account_id": "030540aa-d9e0-4774-8357-224792a68c78",
+      "domain": "humphreymanagement.com",
+      "name": "Humphrey Management",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://humphreymanagement.com/community/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at 300 North Apartments",
+        "address_full": "300 N Warwick Ave, Baltimore, MD 21223",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.affordablehousing.com/baltimore-md/300-north-apartments-493222/",
+        "still_live_on_feed": true,
+        "attribution": "300 North Apartments is listed as one of 4 'Featured Communities' on humphreymanagement.com's own homepage."
+      },
+      "evidence": "humphreymanagement.com's homepage features '300 North Apartments' as a Featured Community; its own site (300northapartments.com) and an AffordableHousing.com listing both show Studio/1/2/3-bedroom units marked 'Available Now' as of today, with the 2BR unit at $1,297/mo.",
+      "unknowns": "No explicit days-on-market figure found for any Humphrey Management unit (community sites show only 'Available Now', not a dated listing); this is income-restricted affordable housing, so availability is confirmed but not necessarily market-rate; did not check all 10 archived communities for an older, more specific dated listing within the call budget."
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-raineypm-com",
+ "label": "research-oct09b-find-raineypm-com",
+ "started": "2026-10-09T13:22:04Z",
+ "ended": "2026-10-09T13:23:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.559
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.301
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.449
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:raineypm.com:ACwAAEUuQyEBKhiDsWcu1xGLnHJ9-BIh99I7dvU",
+     "reason": "label:not_target",
+     "detail": "Leasing office administrator "
+    },
+    {
+     "id": "li:raineypm.com:ACwAADbQjzUB-0aMY846V_3YyaD-kdqx1mKzh5A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:raineypm.com:breana-wentz",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "web:raineypm.com:john-sanner",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:raineypm.com:sue-philips",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:raineypm.com:janaina-deoliveirafreitas",
+     "reason": "label:not_target",
+     "detail": "Onboarding and Support Coordinator"
+    },
+    {
+     "id": "web:raineypm.com:brittany-ahn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:raineypm.com:ana-villareal",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:raineypm.com:ellen-waldrop",
+     "reason": "label:not_target",
+     "detail": "Regional Manager \u2013 Texas"
+    },
+    {
+     "id": "web:raineypm.com:samantha-castillo",
+     "reason": "label:not_target",
+     "detail": "Regional Manager \u2013 Texas"
+    },
+    {
+     "id": "web:raineypm.com:rosalien-melchor",
+     "reason": "label:not_target",
+     "detail": "Regional Manager \u2013 California"
+    },
+    {
+     "id": "web:raineypm.com:sheeba-ubadi",
+     "reason": "label:not_target",
+     "detail": "Regional Manager \u2013 California"
+    },
+    {
+     "id": "web:raineypm.com:luke-alexander",
+     "reason": "label:not_target",
+     "detail": "Regional Ops & Maintenance Manager \u2013 Florida"
+    },
+    {
+     "id": "web:raineypm.com:milton-galvez",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor \u2013 Texas"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:raineypm.com:ACwAAFSVdW8BVWRCgnE53h_lp9qs6BETcBjgZ80",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:raineypm.com:ACwAADRAMaMB2qZHQFv3-2LBS5jsVA6chqpiR5k",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:raineypm.com:ACwAADKMSdcBM6rvPir-mnbUZVTKqk1OspJoCBg",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:raineypm.com:jeremy-homol",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:raineypm.com:dameon-cutrer",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 20.958
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:raineypm.com:sheila-greene",
+     "reason": "merge:duplicate",
+     "detail": "li:raineypm.com:ACwAACmPQ8sBWzOoHjYew5p0mzDWi99iDEJrdds"
+    },
+    {
+     "id": "web:raineypm.com:christine-word",
+     "reason": "merge:duplicate",
+     "detail": "li:raineypm.com:ACwAAEYUZbYBnuoM3glHonsY71FpjodSX7A_JKo"
+    },
+    {
+     "id": "web:raineypm.com:jeremy-homol",
+     "reason": "merge:duplicate",
+     "detail": "li:raineypm.com:ACwAADRAMaMB2qZHQFv3-2LBS5jsVA6chqpiR5k"
+    },
+    {
+     "id": "web:raineypm.com:dameon-cutrer",
+     "reason": "merge:duplicate",
+     "detail": "li:raineypm.com:ACwAADKMSdcBM6rvPir-mnbUZVTKqk1OspJoCBg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:raineypm.com:ACwAAFSVdW8BVWRCgnE53h_lp9qs6BETcBjgZ80",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAFSVdW8BVWRCgnE53h_lp9qs6BETcBjgZ80 -> https://www.linkedin.com/in/jenni-u-57b2b7337"
+    },
+    {
+     "id": "li:raineypm.com:ACwAAEYUZbYBnuoM3glHonsY71FpjodSX7A_JKo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAEYUZbYBnuoM3glHonsY71FpjodSX7A_JKo -> https://www.linkedin.com/in/christine-word-21a906289"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000684,
+  "total_usd": 0.0727,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0727,
+  "usd_per_person": 0.0121
+ },
+ "timings": {
+  "total_seconds": 68.289,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.559,
+   "linkedin": 11.301,
+   "website": 34.449,
+   "extract": 0.021,
+   "label": 20.958,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-raineypm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-raineypm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0727,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.00034,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "raineypm.com",
+    "record_id": "0057c748-e367-422e-b796-e3a55731d9fb",
+    "identity": {
+     "attio_name": "Rainey Property Management",
+     "site_name": "Rainey Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/raineypm",
+     "linkedin": "https://www.linkedin.com/company/raineypm",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.raineypm.com/meet-our-team"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 3,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 3,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

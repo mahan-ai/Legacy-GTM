@@ -1,0 +1,398 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-birchstoneresidential-com",
+ "label": "loop-oct09-b19-find-birchstoneresidential-com",
+ "started": "2026-10-09T16:25:39Z",
+ "ended": "2026-10-09T16:26:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.557
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:birchstoneresidential.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.472
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:birchstoneresidential.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 31.177
+  },
+  {
+   "name": "extract",
+   "arrived": 28,
+   "passed": 28,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.137
+  },
+  {
+   "name": "label",
+   "arrived": 60,
+   "passed": 32,
+   "stopped": [
+    {
+     "id": "li:birchstoneresidential.com:ACwAAD6WhOwBYJH1sx_Nb1qpRhGjv7FBRx2XRqY",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the President"
+    },
+    {
+     "id": "li:birchstoneresidential.com:ACwAABn9XFgBV574FfNiN33a6v_Vg3QTJ1R4R4o",
+     "reason": "label:title_noise",
+     "detail": "Talent Acquisition Partner"
+    },
+    {
+     "id": "li:birchstoneresidential.com:ACwAAABH86MB3TsjmMxCZbqd8mWTlEZuorx7fds",
+     "reason": "label:not_target",
+     "detail": "Vice President, People Support"
+    },
+    {
+     "id": "li:birchstoneresidential.com:ACwAAATNbKwBXBTXx8yGwksYrm7Bk_e7bdjCIMI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:birchstoneresidential.com:ACwAAAF4iioBisazgmn3NWcxRNGxuwZSAv7ZfC4",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "li:birchstoneresidential.com:ACwAAAdVZMIBLB6Sv4_IvFBioawkfmFTYxJefKU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction & Facilities"
+    },
+    {
+     "id": "web:birchstoneresidential.com:sean-sabia",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Asset Management"
+    },
+    {
+     "id": "web:birchstoneresidential.com:shane-fleniken",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "web:birchstoneresidential.com:francesco-cima",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:birchstoneresidential.com:jack-paccione",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:birchstoneresidential.com:amedeo-hasson",
+     "reason": "label:not_target",
+     "detail": "Analyst, Acquisitions"
+    },
+    {
+     "id": "web:birchstoneresidential.com:melissa-million",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "web:birchstoneresidential.com:julie-ly",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:birchstoneresidential.com:kevin-sheridan",
+     "reason": "label:not_target",
+     "detail": "Director of Finance & Accounting"
+    },
+    {
+     "id": "web:birchstoneresidential.com:tenzing-tsayong",
+     "reason": "label:not_target",
+     "detail": "Senior Associate, Accounting"
+    },
+    {
+     "id": "web:birchstoneresidential.com:jen-livingston",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:birchstoneresidential.com:mark-pietrogiacomo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:birchstoneresidential.com:lauren-tarpley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:birchstoneresidential.com:jake-lindahl",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:birchstoneresidential.com:nicole-zdeb",
+     "reason": "label:not_target",
+     "detail": "Vice President of People Support"
+    },
+    {
+     "id": "web:birchstoneresidential.com:mike-chen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:birchstoneresidential.com:savannah-king",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:birchstoneresidential.com:abraham-munoz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:birchstoneresidential.com:tomeka-smith",
+     "reason": "label:title_noise",
+     "detail": "People Support Business Partner"
+    },
+    {
+     "id": "web:birchstoneresidential.com:austin-jones",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction and Facilities"
+    },
+    {
+     "id": "web:birchstoneresidential.com:nick-orton",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:birchstoneresidential.com:lasha-anthony",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:birchstoneresidential.com:noelle-bui",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:birchstoneresidential.com:ACwAAELD61ABP9yIPSfd9YxIVE8tF3FkYfnMQtI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.849
+  },
+  {
+   "name": "merge",
+   "arrived": 32,
+   "passed": 27,
+   "stopped": [
+    {
+     "id": "web:birchstoneresidential.com:tracey-whitson",
+     "reason": "merge:duplicate",
+     "detail": "li:birchstoneresidential.com:ACwAAAHSzQoBV_qc3HnQkOtSkS0tiSR3hg9pjFI"
+    },
+    {
+     "id": "web:birchstoneresidential.com:frank-roessler",
+     "reason": "merge:duplicate",
+     "detail": "li:birchstoneresidential.com:ACwAAAFS4j8BnfviNJZQwIx0Q1lag93wolBoBj8"
+    },
+    {
+     "id": "web:birchstoneresidential.com:rebecca-haag",
+     "reason": "merge:duplicate",
+     "detail": "li:birchstoneresidential.com:ACwAAAYxZ08BwKCH5LBcWfUIep9vGSdnzyQvWCw"
+    },
+    {
+     "id": "web:birchstoneresidential.com:amanda-otey",
+     "reason": "merge:duplicate",
+     "detail": "li:birchstoneresidential.com:ACwAAA3lLfAByvNV47afPKIc7dp72LzIVx91K8k"
+    },
+    {
+     "id": "web:birchstoneresidential.com:melanie-stiles",
+     "reason": "merge:duplicate",
+     "detail": "li:birchstoneresidential.com:ACwAAAFT6_sBCsbcyCx5j_nJOfu0VIiPLHWCZe4"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.18,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000883,
+  "total_usd": 0.1809,
+  "accounts_searched": 1,
+  "people": 27,
+  "usd_per_account": 0.1809,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 63.193,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.557,
+   "linkedin": 12.472,
+   "website": 31.177,
+   "extract": 0.137,
+   "label": 18.849,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-birchstoneresidential-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-birchstoneresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1809,
+   "by_kind": {
+    "persona_profile": 0.18,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000352,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "birchstoneresidential.com",
+    "record_id": "59e0c3f3-c87c-4a19-b0c7-784177578a04",
+    "identity": {
+     "attio_name": "Birchstone Residential",
+     "site_name": "Birchstone Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/birchstoneresidential",
+     "linkedin": "https://www.linkedin.com/company/birchstoneresidential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 20
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://birchstoneresidential.com/about/"
+    ],
+    "people_found": 27,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 19
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 19
+  },
+  "found_via_counts": {
+   "linkedin, website": 5,
+   "linkedin": 21,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

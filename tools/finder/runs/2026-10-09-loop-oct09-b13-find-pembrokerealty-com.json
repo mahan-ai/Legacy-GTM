@@ -1,0 +1,357 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-pembrokerealty-com",
+ "label": "loop-oct09-b13-find-pembrokerealty-com",
+ "started": "2026-10-09T12:13:19Z",
+ "ended": "2026-10-09T12:14:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.307
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:pembrokerealty.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.648
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 60.824
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "xr:pembrokerealty.com:5",
+     "reason": "extract:title_not_on_page",
+     "detail": "Travis Bode / Vice President of Development and General Manager of Pembroke Square"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:pembrokerealty.com:3",
+     "reason": "extract:site_email",
+     "detail": "dguerrero@pembrokerealty.com"
+    }
+   ],
+   "seconds": 0.045
+  },
+  {
+   "name": "label",
+   "arrived": 28,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:pembrokerealty.com:ACwAAARWkNYBv_jPUGBlBXZHurxUkHpruzjJw9E",
+     "reason": "label:not_target",
+     "detail": "Sales & Leasing Associate"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAAAx_btEBae1zYXu_B4T2qWNXQWdDbA5vfnQ",
+     "reason": "label:not_target",
+     "detail": "VP Construction"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAACHtUBcBolT99ZG03RmO3ymnirbHVyMyZT8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development/General Manager"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAABQvC3IBXaBbuAjM13YSYmvmILUM-dD6wiU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAAALL62MBzR5dKLV-WC-NK9uRNbKPwJ5l9sM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAAEsJQv4BUXAyzJl0Z6WLDmbsQjcABBD0VMA",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management and Facilities"
+    },
+    {
+     "id": "web:pembrokerealty.com:fred-napolitano",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:pembrokerealty.com:richard-olivieri",
+     "reason": "label:board_or_advisor",
+     "detail": "Vice Chairman"
+    },
+    {
+     "id": "web:pembrokerealty.com:cole-werkheiser",
+     "reason": "label:not_target",
+     "detail": "Senior Associate for Leasing and Sales"
+    },
+    {
+     "id": "web:pembrokerealty.com:shonna-sullivan",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Property Manager"
+    },
+    {
+     "id": "web:pembrokerealty.com:eddie-sanchez",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management and Facilities"
+    },
+    {
+     "id": "web:pembrokerealty.com:pam-terry",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:pembrokerealty.com:mandy-camillucci",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pembrokerealty.com:dan-haddock",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pembrokerealty.com:ACwAAABSF98BlMDGaq2TWa6NLbZDR0yONPENtA0",
+     "reason": "label:company_mismatch",
+     "detail": "Pembroke Commercial Realty, LLC"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAAABSF98BlMDGaq2TWa6NLbZDR0yONPENtA0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAAATbH-IBvb5uD9W48capcUMu3CRK0Ve-v70",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAABJIuSABsufwYXZoms7JI1HsipywbXdr1_U",
+     "reason": "label:company_mismatch",
+     "detail": "Pembroke Commercial Realty, LLC"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAABJIuSABsufwYXZoms7JI1HsipywbXdr1_U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAACWeZF4Bl-_uNuSEnyc8czT91a_CSFphiG8",
+     "reason": "label:company_mismatch",
+     "detail": "Pembroke Commercial Realty, LLC"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAACWeZF4Bl-_uNuSEnyc8czT91a_CSFphiG8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAAB8KKaYBg1f-t9FgE-Bt97tbuKcV50a-Xh4",
+     "reason": "label:company_mismatch",
+     "detail": "Pembroke Commercial Realty, LLC"
+    },
+    {
+     "id": "li:pembrokerealty.com:ACwAAB8KKaYBg1f-t9FgE-Bt97tbuKcV50a-Xh4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:pembrokerealty.com:karen-thompson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.085
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:pembrokerealty.com:ramsay-smith",
+     "reason": "merge:duplicate",
+     "detail": "li:pembrokerealty.com:ACwAAABSF98BlMDGaq2TWa6NLbZDR0yONPENtA0"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.108,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001024,
+  "total_usd": 0.109,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.109,
+  "usd_per_person": 0.0084
+ },
+ "timings": {
+  "total_seconds": 97.909,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.307,
+   "linkedin": 11.648,
+   "website": 60.824,
+   "extract": 0.045,
+   "label": 23.085,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-pembrokerealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-pembrokerealty-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-pembrokerealty-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.109,
+   "by_kind": {
+    "persona_profile": 0.108,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000299,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pembrokerealty.com",
+    "record_id": "0dc8265f-bb97-4868-a130-d6ed876b861e",
+    "identity": {
+     "attio_name": "Pembroke Realty Group",
+     "site_name": "Pembroke Realty Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pembroke-commercial-realty-llc",
+     "linkedin": "https://www.linkedin.com/company/pembroke-commercial-realty-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.pembrokerealty.com/about-us/team/"
+    ],
+    "people_found": 13,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 3,
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

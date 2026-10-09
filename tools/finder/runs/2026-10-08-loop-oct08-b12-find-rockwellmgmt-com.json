@@ -1,0 +1,290 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-rockwellmgmt-com",
+ "label": "loop-oct08-b12-find-rockwellmgmt-com",
+ "started": "2026-10-08T21:44:56Z",
+ "ended": "2026-10-08T21:45:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.281
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:rockwellmgmt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.748
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.645
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:rockwellmgmt.com:ACwAAAH4xJcBDuFwU_qfkLsXSP_JA_oX7ccUiS8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction Services"
+    },
+    {
+     "id": "web:rockwellmgmt.com:rebecca-carpentier",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rockwellmgmt.com:debra-williams",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:rockwellmgmt.com:dee-hatchett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rockwellmgmt.com:genevieve-martinez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rockwellmgmt.com:isaac-mirwis",
+     "reason": "label:not_target",
+     "detail": "Senior Commercial Property Manager"
+    },
+    {
+     "id": "web:rockwellmgmt.com:shawn-daniel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rockwellmgmt.com:adam-villareal",
+     "reason": "label:not_target",
+     "detail": "Facilities Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rockwellmgmt.com:ACwAAAEo_LMBvaGTn-NsJn_LCiEQKi2erl8UINU",
+     "reason": "label:company_mismatch",
+     "detail": "Rockwell Management Corporation"
+    },
+    {
+     "id": "li:rockwellmgmt.com:ACwAAAEo_LMBvaGTn-NsJn_LCiEQKi2erl8UINU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:rockwellmgmt.com:etan-mirwis",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.266
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:rockwellmgmt.com:ken-thurmond",
+     "reason": "merge:duplicate",
+     "detail": "li:rockwellmgmt.com:ACwAAAKiz5kBRHPpzP1jNWRwy67SwIBhTGTbRrk"
+    },
+    {
+     "id": "web:rockwellmgmt.com:etan-mirwis",
+     "reason": "merge:duplicate",
+     "detail": "li:rockwellmgmt.com:ACwAAAEo_LMBvaGTn-NsJn_LCiEQKi2erl8UINU"
+    },
+    {
+     "id": "web:rockwellmgmt.com:matt-evans",
+     "reason": "merge:duplicate",
+     "detail": "li:rockwellmgmt.com:ACwAAAg8egEBI3xpBV5eXeIcX_rOSKu0dn8plXs"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00054,
+  "total_usd": 0.0645,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0645,
+  "usd_per_person": 0.0108
+ },
+ "timings": {
+  "total_seconds": 48.946,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.281,
+   "linkedin": 13.748,
+   "website": 28.645,
+   "extract": 0.005,
+   "label": 6.266,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-rockwellmgmt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-rockwellmgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0645,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000133,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rockwellmgmt.com",
+    "record_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+    "identity": {
+     "attio_name": "Rockwell Management",
+     "site_name": "Rockwell Management Corporation",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rockwell-management-corp",
+     "linkedin": "https://www.linkedin.com/company/rockwell-management-corp",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rockwellmgmt.com/about-rockwell-management/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

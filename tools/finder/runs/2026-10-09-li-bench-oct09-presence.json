@@ -1,0 +1,948 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-li-bench-oct09-presence",
+ "label": "li-bench-oct09-presence",
+ "started": "2026-10-09T11:50:37Z",
+ "ended": "2026-10-09T11:56:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "presence",
+   "arrived": 178,
+   "passed": 178,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "5653b6d1-c1ee-4823-82a0-b928c2d89de9",
+     "reason": "presence:profile_missing",
+     "detail": "profile not returned by the scraper"
+    }
+   ],
+   "seconds": 325.263
+  }
+ ],
+ "cost": {
+  "cap_usd": 1.5,
+  "spent_usd": 0.8138,
+  "by_kind": {
+   "presence_profile": 0.708,
+   "presence_post": 0.0518,
+   "presence_comment": 0.054
+  },
+  "total_usd": 0.8138
+ },
+ "timings": {
+  "total_seconds": 325.263,
+  "by_stage": {
+   "presence": 325.263
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "needed_file": "tools/planner/runs/2026-10-09-li-bench-presence-needed.json",
+  "today": "2026-10-09",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-li-bench-oct09-presence-facts.json",
+  "verdicts": {
+   "strong": 73,
+   "weak": 83,
+   "left": 22
+  },
+  "cached": 0,
+  "read": 178,
+  "activity_read": 88,
+  "rows": [
+   {
+    "record_id": "833b28d1-77ce-4eca-8263-ad8c9406c476",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "f265eb50-c2fd-4de6-b95b-65f351d99ecb",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "156bf34e-88e2-4927-b271-f224151aba8e",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "450a115d-f4a4-41b4-a9ef-b1424f997ec9",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "d77b8c77-21f3-40f0-9120-d58f494fddac",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "a1963594-697f-4bcb-a314-738b35da0b5d",
+    "verdict": "left",
+    "why": "current company: Highwater Equity"
+   },
+   {
+    "record_id": "aefa9877-7cd4-4892-93e6-d9a58e39d82a",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "c090cdb2-a5e0-4286-97d7-d1da5b160b7d",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "2384f2ed-4b6b-4929-b97e-6f825bf023a1",
+    "verdict": "left",
+    "why": "current company: Fine Foundation"
+   },
+   {
+    "record_id": "0ea1f7e8-abc5-4892-afdd-24f675945485",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "2b4de31a-ff19-4116-af63-56887bc47623",
+    "verdict": "left",
+    "why": "current company: PTC Consulting LLC"
+   },
+   {
+    "record_id": "e97e60a2-45e9-4dd0-84c6-e2b124eba093",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "573cf177-2179-42d0-8284-0a80717371f6",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "d11d8c2d-90e9-4050-8cb6-5f72e6988496",
+    "verdict": "left",
+    "why": "current company: Institute of Real Estate Management (IREM)"
+   },
+   {
+    "record_id": "04eeb2b8-afce-4e0b-8381-20fd74feb325",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "c7828890-00b3-4c1e-8cf3-03c356fcf5d4",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "65a8aea8-4e82-4f5f-859d-676f20f82027",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "69877326-a42f-413a-9e00-18407f22e746",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "4e8a1373-2393-4fcf-bac0-a663a1573d83",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "92f3db64-5e6a-4c36-97a6-419ccbfcf9ba",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "d6422a0e-de68-463a-98ef-ba2b3a0615d7",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "dd6eb4f4-cdf0-434a-8a52-639852836794",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "f700d7bc-bb84-48c7-9d2c-dc2d558b950c",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "26e75e12-77f8-4047-8f5d-4a4a9446c646",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "6b02e744-b8b9-48c4-802a-ee5bddf24abc",
+    "verdict": "left",
+    "why": "current company: Ace River Capital"
+   },
+   {
+    "record_id": "3609394f-bba1-4caa-956d-ab868b12a484",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "f1e08a50-b43a-4297-a656-f2590e2b78fb",
+    "verdict": "left",
+    "why": "current company: Octillion LLC / Self Employed"
+   },
+   {
+    "record_id": "aec6e0db-cfd3-4c3e-bcb6-1dbb875c054f",
+    "verdict": "left",
+    "why": "current company: Oregon Area Food Pantry"
+   },
+   {
+    "record_id": "11d2f3da-ca15-4bf1-90ca-517150c0bee3",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "de80f15a-c8c1-4036-93d4-7f790c9f56b7",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "821096c2-0039-4c39-82aa-5cee15afdc7d",
+    "verdict": "left",
+    "why": "current company: 3650 Capital"
+   },
+   {
+    "record_id": "ed5693a2-948a-4cd7-8294-b8a4626be653",
+    "verdict": "left",
+    "why": "current company: 3650 REIT"
+   },
+   {
+    "record_id": "0ddde00c-ac04-49da-a192-ce15f44f0ba0",
+    "verdict": "left",
+    "why": "current company: Franklin Square Management"
+   },
+   {
+    "record_id": "e3d72b14-e9b1-48be-91b9-b89b02c47f04",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "64825df5-5dcc-46ff-9f1e-d9f0ce5efea1",
+    "verdict": "left",
+    "why": "current company: Hawks Property Management"
+   },
+   {
+    "record_id": "2f42b8ff-0dc9-4736-9f6e-85ab928d09c4",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "85dba6be-e5c2-4b4c-86a5-79f69b6f2f92",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "5904f0ce-0853-4ee3-9672-0cd28e9eab04",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "346a1af9-89c0-4481-9881-4bce6ecec331",
+    "verdict": "left",
+    "why": "current company: Independence Realty Trust Inc."
+   },
+   {
+    "record_id": "37b09b27-fdc1-407e-82c7-74918e3e3021",
+    "verdict": "left",
+    "why": "current company: Independence Realty Trust Inc."
+   },
+   {
+    "record_id": "3be4a44b-3896-4062-88a1-e76148327749",
+    "verdict": "left",
+    "why": "current company: Independence Realty Trust Inc."
+   },
+   {
+    "record_id": "60a5e78b-38d3-431f-b68c-d31fca245ac1",
+    "verdict": "left",
+    "why": "current company: Independence Realty Trust Inc."
+   },
+   {
+    "record_id": "ed86d09d-1ba5-4c52-bdf3-a85fa3eeb92d",
+    "verdict": "left",
+    "why": "current company: Livmark Communities"
+   },
+   {
+    "record_id": "edd8b027-8a14-4e78-bea4-49004422c777",
+    "verdict": "left",
+    "why": "current company: Independence Realty Trust Inc."
+   },
+   {
+    "record_id": "f5c91c97-7c5f-40bc-b3cd-7acec8f90293",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "92a51963-1840-4f79-b675-08ac91b0eaef",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "c9177862-4495-4798-b461-68dd758585b0",
+    "verdict": "left",
+    "why": "current company: Decron Properties Corp."
+   },
+   {
+    "record_id": "3c022f2e-c429-44c3-a096-5ba981fdf334",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "fa65a700-e7a8-42d5-9718-69a093faf228",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "5d3f9d1a-d002-4d28-9aff-31576ad7c827",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "b597007a-4c4a-4c84-8175-25d18e55def9",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "08a2d093-8e55-4eb1-8783-f9ff79b938ec",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "59d45ff0-647b-4957-953f-9c0234118803",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "a337e320-1d53-4811-88b2-34c284838004",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "a946e111-7e01-42a3-b657-9267b6ed9cb5",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "d02b7259-ba83-4acf-a2f3-a25678f9800f",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "fc8e79dd-3e79-4c59-8eae-75849df5ae02",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "3c238fb3-15f4-43ac-8f98-8883a0f19435",
+    "verdict": "left",
+    "why": "current company: Workman Success Systems"
+   },
+   {
+    "record_id": "511c1c3a-0bbf-43ad-8694-e54fe2296710",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "a97d4b39-1e8e-4810-a35f-290d503c6a9d",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "6fdd0685-90ce-4c42-a213-238f76649544",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "0559fd5f-3c41-4ed6-bb6f-4cfdf1e0eb72",
+    "verdict": "left",
+    "why": "current company: Able Green Solar Company"
+   },
+   {
+    "record_id": "fa36ed13-3a45-4b27-b9f2-0f534e8adebb",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "8472d76e-d879-4363-bd3f-511855e361e7",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "90673f42-9f27-47af-bb24-fb0fe48f5748",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "be15ea6c-f3e4-48a1-a01b-34e1240f664d",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "76819edd-c28c-4862-b22a-55820c30a8e5",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "4fe15cc7-2a2b-48d9-8ae9-be63291782a5",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "f1d5cab8-faa4-4436-80c6-b39a97f532f7",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "29bb0735-d95a-4563-ae1d-5772ed5a81c1",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "99393173-9438-43f1-a270-7716bd329a05",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "e121ebd9-a246-452f-af35-3e02a6a3dd2f",
+    "verdict": "left",
+    "why": "current company: DMR Consulting Group"
+   },
+   {
+    "record_id": "05e50ae9-2614-4815-a60b-6fa95eb823e1",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "4455c43e-6d07-400d-8512-a2000b308376",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "5653b6d1-c1ee-4823-82a0-b928c2d89de9",
+    "verdict": "weak",
+    "why": "profile not returned by the scraper"
+   },
+   {
+    "record_id": "9ca799ff-0d58-4f67-87da-48367dac5618",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "a8caaf50-c241-4678-beeb-696dd1bdef8c",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "b95f41d6-c23b-4207-8f0e-eac529089e89",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "c66503df-8171-487d-ae3e-e62ec28287b8",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "d5e78124-52b6-4dbf-9397-5b684b0fa6a4",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "939b0520-510f-43d9-90e6-f318dfcd325c",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "38fcd905-1d11-45d5-97f1-072fdac5aaa4",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "c300f4da-184f-43cd-8b15-9fb6132532a4",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "76fdee2d-4b02-4f40-9127-97e06d77d0dc",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "428a1945-6d6b-4ca5-913b-1175c6bb89fa",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "71ef8a8c-b10d-4e2a-973e-9450d07bac18",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "2e6734ac-9f35-4744-a4f8-f10b85094c58",
+    "verdict": "left",
+    "why": "current company: MVC"
+   },
+   {
+    "record_id": "47e557ce-777f-4522-9be7-6533a92db5a8",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "5ea1ed47-35bb-4647-b11a-d327d2c72d5d",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "cc771f29-3dc1-4510-9bcb-eb9882150c13",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "682c7f03-4e25-4e79-9c49-8f7da2e88525",
+    "verdict": "strong",
+    "why": "still at the account, posted in the last 90 days"
+   },
+   {
+    "record_id": "df598448-af22-4974-998a-51c72c6f7a21",
+    "verdict": "strong",
+    "why": "still at the account, posted in the last 90 days"
+   },
+   {
+    "record_id": "731e0751-770f-425e-aee9-6acc48d1a35c",
+    "verdict": "strong",
+    "why": "still at the account, posted in the last 90 days"
+   },
+   {
+    "record_id": "975266b2-89d3-4fd9-be3c-82b870248411",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "b362ddf0-9c70-4aca-9bbb-25778d9f8478",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "737e7b83-1734-4e35-81f4-9dfbc46b63c6",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "bb2aafe9-188a-47f5-9a33-13af4bc5f30c",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "6a520497-ba2b-43cd-b068-6f480aa63a2d",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "9cb357fc-3e33-417b-8cb7-70251a2d19cb",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "3632c83a-ca96-4323-9782-62e632e054b3",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "9e78c829-3dd3-459a-ac3e-a4114296a995",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "35dc851b-44f4-4d60-8998-9814425c78d2",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "4a992a5f-57b1-494b-86a9-dd51c5d4f78a",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "ec14f206-b8cc-4e38-991c-0c32bcf3f52d",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "744735a0-2c96-415d-a793-73472db479b0",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "52346a4a-fcdd-4ffd-be86-9690e96210ac",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "4e64f6c1-c2fb-4f77-866c-c97d8858f13b",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "55181f91-b9b4-452d-b7f7-74b33dbad7cb",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "8c46f454-fd25-4a78-bfc5-8663121f54ec",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "f08864ec-f60e-4a52-9986-a98fc3ab56bd",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "f130d0bf-064b-4579-b2ef-2a7e32c834d9",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "263fe0c7-f092-4e0c-8b24-583986ee8cab",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "27e2e991-8220-4e4f-809d-d4f69afd211e",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "a932bb32-437f-4087-a013-647cf4febb0a",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "d0e1c8de-2369-4470-9590-e7edfd533393",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "bb4e9da1-77f0-48fb-a384-0fbe51eafda5",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "bb453341-6bb0-49ad-b1e8-1ed2792c9410",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "3b1f874f-9e11-4931-8e5c-bd83b0c233cb",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "832feb49-5936-4971-bc8a-ecc1b65ba77a",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "a3e8de26-a85c-419b-9ee5-682cb466fd92",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "43135dde-87b5-4c58-b956-bdbe88a12b54",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "cbe4765b-0645-450d-a944-830fcce6bd40",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "a632b2c1-e479-409b-9bfe-70c45bd43516",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "5763fdf3-5b0d-4c06-bcad-0d3b567bf4c2",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "ed962116-9174-47d1-b5f8-241acd07523b",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "3ddd558b-22ce-4f80-b46a-d8ce2a46eba0",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "504f4e8b-6294-466b-ab1c-3b262eed2b9c",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "2938cf7b-17cb-4bd4-9b2f-45562c5ae9ea",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "2c1ecb76-a969-4068-aa31-27a6682da1bf",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "19e29d5b-72c0-4730-8c4c-5bae0ccdc969",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "336249ba-b18d-47e5-a8cb-15aeb0964124",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "10746552-b3a3-41a0-8849-0fef1e014f30",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "82e0c41c-c239-47e6-ad20-1e59871558ab",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "1a91a7e1-7b41-44b1-9cf7-e26ea6a31b2c",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "70a1735d-530b-4149-8c47-a98cf070c25e",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "25afc144-8f23-4331-ae3d-f8f6318562ae",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "b6f4e1b0-5b22-4cf9-9634-4a58fc274af1",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "0b174d87-90c8-4a72-9caf-8a10c687713f",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "c512fb5c-9a44-4c52-b421-690b968b71e5",
+    "verdict": "strong",
+    "why": "still at the account, commented in the last 90 days"
+   },
+   {
+    "record_id": "e9abece6-c0c8-4376-b096-32386e89de76",
+    "verdict": "strong",
+    "why": "still at the account, commented in the last 90 days"
+   },
+   {
+    "record_id": "4cb81d12-016c-4837-a794-f24baa134906",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "73bf415c-85d6-436d-878d-4103ae57a488",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "d7c4ba18-967d-4b32-9263-1a34e623cefc",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "a7901173-b464-477a-a853-f66de15185f7",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "0b54743b-5bff-4be0-9189-313f3942f78b",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "d743b12b-c562-4b4c-a9fc-834226be0fb3",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "e0597e80-7939-4ca2-98db-e9b2582653b6",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "927e4b6b-a309-4a4c-949b-06573319feac",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "f26592ba-2ff8-438c-946a-71084dd5dc8a",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "f8ddf4fc-2d02-4465-96c7-3c60b535255c",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "48ac8b5f-d4db-4495-877e-46bb6e40de67",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "29661c60-9708-4b2b-8b4f-bad449556a5a",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "1d3611f0-787e-4476-ba29-4f7232270ab7",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "ebbcad1f-f114-4b4f-861b-91d0a5c062ae",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "7086c8ba-5320-4486-8220-06944e6538f5",
+    "verdict": "strong",
+    "why": "still at the account, commented in the last 90 days"
+   },
+   {
+    "record_id": "ea0cf729-c231-40d2-87ce-3f42dd964ab5",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "692a3ab4-2087-4f44-9aea-2a882062aa40",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "18b23d84-b942-432c-a921-c3133c1dddeb",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "9fb1fd43-ecff-404c-bd27-638f90516a3e",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "15664fd1-b29c-44f8-a082-f2ab883078c1",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "23073b9b-1915-4a52-85db-4418ee86ead6",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "23110caa-50fb-41e1-9d0d-52a8d46595b7",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "3210a85d-27dc-45d7-863d-1032b870fde3",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "769e3f51-9be7-458a-b85e-c911890a7c23",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "943bc5e8-3a30-4c5d-9b87-9488e0e0d919",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "b525a821-0213-4f61-b2e6-760fb9b74d70",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "dedf166b-2fb2-4744-85e7-a419fd7f597b",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "e88b379c-1f8c-47bf-8649-5cdfd6343f62",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "f1f56bb3-18fc-43b6-95ec-7749d93d7346",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "4b3b7e14-86b2-439c-acc7-2de084a101a9",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "925c4fd6-5255-4ef7-b502-0fa7bbcbd080",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "9ab96948-d32e-4e4a-b124-cab4dccb624c",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "a8994fcc-bcb2-4c2a-91a1-73689b71dc65",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "23488951-76e2-4a86-b223-d064f1ec5f21",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "41e8e452-af65-42de-b13f-654baf54ebf6",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "2b5356b9-9ba5-4c49-99c0-86e0920b4e05",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "f3a3c3fa-77fe-4de6-9a71-b0b7de28c882",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   }
+  ],
+  "failed_profile_run": false
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b14-find-pickeringandco-com",
+ "label": "loop-oct09-b14-find-pickeringandco-com",
+ "started": "2026-10-09T12:06:08Z",
+ "ended": "2026-10-09T12:07:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.057
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:pickeringandco.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:pickeringandco.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 6.509
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.429
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:pickeringandco.com:ACwAAAOXrs4BH1357grJf1UHcf9K65NuMejlTlk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:pickeringandco.com:ACwAAAI9-u0Bfyypm-n4NAPMJnZkwbeQVmbHlHs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pickeringandco.com:ken-baucom",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pickeringandco.com:julie-smith",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President & Human Resources Manager"
+    },
+    {
+     "id": "web:pickeringandco.com:christina-wyatt",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:pickeringandco.com:glenn-henzel",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Operations"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pickeringandco.com:ACwAAAdoYGkBamJJgPcmvyAdJzCHH6GKYk0tHWQ",
+     "reason": "label:company_mismatch",
+     "detail": "Pickering and Company"
+    },
+    {
+     "id": "li:pickeringandco.com:ACwAAAdoYGkBamJJgPcmvyAdJzCHH6GKYk0tHWQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pickeringandco.com:ACwAAAOXrs4BH1357grJf1UHcf9K65NuMejlTlk",
+     "reason": "label:company_mismatch",
+     "detail": "Blackwater Development Group, LLC"
+    },
+    {
+     "id": "li:pickeringandco.com:ACwAAAjLJc8BkcD-1mEDXhWAlNIXZGVE0aKu1pA",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:pickeringandco.com:tami-burton",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 25.045
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:pickeringandco.com:annette-pickering",
+     "reason": "merge:duplicate",
+     "detail": "li:pickeringandco.com:ACwAAAdoYGkBamJJgPcmvyAdJzCHH6GKYk0tHWQ"
+    },
+    {
+     "id": "web:pickeringandco.com:tami-burton",
+     "reason": "merge:duplicate",
+     "detail": "li:pickeringandco.com:ACwAAAjLJc8BkcD-1mEDXhWAlNIXZGVE0aKu1pA"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000565,
+  "total_usd": 0.0606,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0606,
+  "usd_per_person": 0.0303
+ },
+ "timings": {
+  "total_seconds": 64.047,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.057,
+   "linkedin": 6.509,
+   "website": 31.429,
+   "extract": 0.007,
+   "label": 25.045,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-pickeringandco-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-pickeringandco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0606,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000339,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pickeringandco.com",
+    "record_id": "25d42387-a324-4b13-a947-815a852a45bb",
+    "identity": {
+     "attio_name": "Pickering & Company",
+     "site_name": "NC & SC Real Estate and Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pickering-&-company-inc-",
+     "linkedin": "https://www.linkedin.com/company/pickering-&-company-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.pickeringandco.com/team"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-buckinghams-com",
+ "label": "research-oct09-find-buckinghams-com",
+ "started": "2026-10-09T12:20:11Z",
+ "ended": "2026-10-09T12:21:23Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.408
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:buckinghams.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:buckinghams.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:buckinghams.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.518
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.774
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:buckinghams.com:0",
+     "reason": "extract:site_email",
+     "detail": "geoff@buckinghams.com"
+    },
+    {
+     "id": "xr:buckinghams.com:1",
+     "reason": "extract:site_email",
+     "detail": "alex@buckinghams.com"
+    },
+    {
+     "id": "xr:buckinghams.com:2",
+     "reason": "extract:site_email",
+     "detail": "lesley@buckinghams.com"
+    },
+    {
+     "id": "xr:buckinghams.com:3",
+     "reason": "extract:site_email",
+     "detail": "amanda@buckinghams.com"
+    },
+    {
+     "id": "xr:buckinghams.com:4",
+     "reason": "extract:site_email",
+     "detail": "mandy@buckinghams.com"
+    },
+    {
+     "id": "xr:buckinghams.com:5",
+     "reason": "extract:site_email",
+     "detail": "melanie@buckinghams.com"
+    },
+    {
+     "id": "xr:buckinghams.com:6",
+     "reason": "extract:site_email",
+     "detail": "chris@buckinghams.com"
+    },
+    {
+     "id": "xr:buckinghams.com:7",
+     "reason": "extract:site_email",
+     "detail": "elliott@buckinghams.com"
+    }
+   ],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:buckinghams.com:amanda-eldridge",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:buckinghams.com:mandy-lauchlan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buckinghams.com:melanie-burgoyne",
+     "reason": "label:not_target",
+     "detail": "Property Management Assistant"
+    },
+    {
+     "id": "web:buckinghams.com:chris-pennock",
+     "reason": "label:not_target",
+     "detail": "Sales Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:buckinghams.com:ACwAAAOXuXMBMBBBbFIMd-rc0zqfyGa9gvzmuCI",
+     "reason": "label:company_mismatch",
+     "detail": "Buckinghams Estate Agents"
+    },
+    {
+     "id": "li:buckinghams.com:ACwAAAOXuXMBMBBBbFIMd-rc0zqfyGa9gvzmuCI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:buckinghams.com:geoff-burgoyne",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:buckinghams.com:alex-juddery",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:buckinghams.com:lesley-tuck",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:buckinghams.com:elliott-daniel",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 19.097
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:buckinghams.com:geoff-burgoyne",
+     "reason": "merge:duplicate",
+     "detail": "li:buckinghams.com:ACwAAAfOpn4BfIyIL4gEd14RY3AUrkXcGwKT8SY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:buckinghams.com:ACwAAAOXuXMBMBBBbFIMd-rc0zqfyGa9gvzmuCI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAOXuXMBMBBBbFIMd-rc0zqfyGa9gvzmuCI -> https://www.linkedin.com/in/nicky-morris-49722918"
+    },
+    {
+     "id": "li:buckinghams.com:ACwAAAfOpn4BfIyIL4gEd14RY3AUrkXcGwKT8SY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAfOpn4BfIyIL4gEd14RY3AUrkXcGwKT8SY -> https://www.linkedin.com/in/geoff-burgoyne-7baa4837"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000578,
+  "total_usd": 0.0526,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0526,
+  "usd_per_person": 0.0088
+ },
+ "timings": {
+  "total_seconds": 68.802,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.408,
+   "linkedin": 11.518,
+   "website": 37.774,
+   "extract": 0.004,
+   "label": 19.097,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-buckinghams-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-buckinghams-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-buckinghams-com-site-email-facts.json",
+  "site_emails": 4,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0526,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000278,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "buckinghams.com",
+    "record_id": "0057f687-96c3-45da-9d8f-6132e489a4a3",
+    "identity": {
+     "attio_name": "Buckinghams",
+     "site_name": "Buckinghams",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/buckinghams",
+     "linkedin": "https://www.linkedin.com/company/buckinghams",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.buckinghams.com/about/meet-the-team/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

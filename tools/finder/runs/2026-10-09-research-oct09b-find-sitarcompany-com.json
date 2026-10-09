@@ -1,0 +1,282 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-sitarcompany-com",
+ "label": "research-oct09b-find-sitarcompany-com",
+ "started": "2026-10-09T13:35:36Z",
+ "ended": "2026-10-09T13:37:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.827
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:sitarcompany.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:sitarcompany.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "4 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 6.337
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 59.483
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "xr:sitarcompany.com:1",
+     "reason": "extract:duplicate",
+     "detail": "William Sitar Jr. / Esq."
+    }
+   ],
+   "flags": [],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:sitarcompany.com:ACwAACwMIQoBIqR4Jnwm_kKkyal4vrgIbL9UJ4I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:sitarcompany.com:ACwAAADuTSoBinE5kvOowvzJ2FRbFfEk3KsNFio",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:sitarcompany.com:ACwAAAUZ_aQBrhQktyO5lwjGKOX-VWyP_Vphw7E",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:sitarcompany.com:ACwAAA6tICYBw1wQiSK90rzL9tSbgF_FTW6GLfc",
+     "reason": "label:not_target",
+     "detail": "Sales Agent"
+    },
+    {
+     "id": "li:sitarcompany.com:ACwAAAgwkwoBffLr-4JPpHu1cqDxo3qTfUB5HdE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:sitarcompany.com:ACwAAAjEpscBPPknvecbOoVlKGYNVT_2CDABslw",
+     "reason": "label:not_target",
+     "detail": "vice president investments"
+    },
+    {
+     "id": "web:sitarcompany.com:suzanne-crosby",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sitarcompany.com:ACwAAC9S97cBzRooJ_id7T_ylErJIzXKmnLnjAo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 25.175
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:sitarcompany.com:william-sitar",
+     "reason": "merge:duplicate",
+     "detail": "li:sitarcompany.com:ACwAAAjKuGEBQXPto6oEsGfWeAJgxqDclcPx5-s"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sitarcompany.com:ACwAAAjKuGEBQXPto6oEsGfWeAJgxqDclcPx5-s",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAjKuGEBQXPto6oEsGfWeAJgxqDclcPx5-s -> https://www.linkedin.com/in/william-sitar-jr-72039b5a"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.092,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001059,
+  "total_usd": 0.0931,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0931,
+  "usd_per_person": 0.031
+ },
+ "timings": {
+  "total_seconds": 91.835,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.827,
+   "linkedin": 6.337,
+   "website": 59.483,
+   "extract": 0.012,
+   "label": 25.175,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-sitarcompany-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-sitarcompany-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0931,
+   "by_kind": {
+    "persona_profile": 0.092,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000381,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sitarcompany.com",
+    "record_id": "bc875e07-6a6b-4029-8448-915a0087c5dc",
+    "identity": {
+     "attio_name": "Sitar Realty Company",
+     "site_name": "Sitar Realty Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sitar-realty-company",
+     "linkedin": "https://www.linkedin.com/company/sitar-realty-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://sitarcompany.com/about-us/professionals/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

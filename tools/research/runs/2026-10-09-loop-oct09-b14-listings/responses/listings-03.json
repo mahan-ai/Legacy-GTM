@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "28645c85-f025-4694-a335-a8f9df2fa423",
+      "domain": "suttoncos.com",
+      "name": "Sutton Real Estate",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://suttoncos.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "Camillus Mills",
+        "address_full": "54 Genesee Street, Camillus, NY 13031",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://suttoncos.com/apartments/camillus-mills/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Sutton Real Estate's own apartments page (suttoncos.com/apartments/) and its own property page, which shows 'Available from now' status for the community."
+      },
+      "evidence": "Sutton Real Estate's own apartments page lists ~20 managed apartment communities with no per-unit days data; Camillus Mills' own page on suttoncos.com shows 'Available from now' and links an Available Units PDF.",
+      "unknowns": "No explicit days-on-market figure exists for this apartment-community operator; exact current unit/floor plan was not itemized beyond the community-level availability note (the Available Units file is a PDF, not checked)."
+    },
+    {
+      "account_id": "28adf9c9-5606-4144-a1dc-a3028e89e639",
+      "domain": "1stlake.com",
+      "name": "1st Lake Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 20,
+      "feed_url": "https://1stlake.com/apartment-specials",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Alluvia",
+        "address_full": "3655 Loyola Drive, Kenner, LA 70065",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://1stlake.com/apartment-specials",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on 1st Lake's own Apartment Specials page (1stlake.com/apartment-specials), which marks Alluvia 'Available Now' with a 1 BR price starting at $1,695."
+      },
+      "evidence": "1st Lake's own Apartment Specials page lists 20 of its own communities as 'Available Now', including Alluvia at 3655 Loyola Drive, Kenner, LA with a 1 BR floor plan available.",
+      "unknowns": "No days-on-market figure exists for apartment communities; exact unit number within Alluvia is not itemized on the specials page."
+    },
+    {
+      "account_id": "16b82584-fee8-4ffb-8802-fa2715b64514",
+      "domain": "bonavistamgmt.com",
+      "name": "Bonavista Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://bonavistamgmt.com/map/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 308 at 4400 Alaska Apartments",
+        "address_full": "4400 SW Alaska St, Seattle, WA 98116",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://hotpads.com/4400-alaska-seattle-wa-98116-24ae53r/pad",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "4400 Alaska Apartments appears on Bonavista Management's own managed-properties map (bonavistamgmt.com/map/); the HotPads listing for the building states it is 'managed by Bonavista Management, LLC' with verified listings syndicated from RentCafe, and shows unit 308 available now."
+      },
+      "evidence": "Bonavista's own site (bonavistamgmt.com/map/) lists 4400 Alaska Apartments among its ~50 managed buildings but shows no unit-level availability itself; HotPads, pulling the RentCafe feed, shows unit 308 at $1,699 'Available Now' and names Bonavista Management, LLC as manager.",
+      "unknowns": "Bonavista's own website does not expose live unit-level availability directly, so 'still on the firm's own feed today' could not be checked on bonavistamgmt.com itself; confirmed instead via the HotPads/RentCafe syndication of the same managed building. No days-on-market figure exists for apartment communities."
+    },
+    {
+      "account_id": "17744cd7-0d7d-4c5c-a7c2-44d6a847d847",
+      "domain": "cmanagement.net",
+      "name": "Colonial Property Management LLC",
+      "listing_model": "mixed",
+      "live_listings": 13,
+      "feed_url": "https://www.cmanagement.net/capitol-park",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed unit at 2617 E Johnson St",
+        "address_full": "2617 E Johnson St, Madison, WI 53704",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.cmanagement.net/capitol-park",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Colonial Property Management's own Capitol Park availability page (cmanagement.net/capitol-park), where the available unit code '(2617-E)' matches the Capitol Park portfolio property at 2617 E Johnson St, Madison, WI."
+      },
+      "evidence": "Colonial Property Management's own Capitol Park page lists several available studio/1BD/2BD units by unit code (e.g. '2 Bed $1,399 (2617-E)') across its portfolio of small Madison-area buildings, with no listed-date or days-on-market figure shown; no Zillow rental listing, MLS list date, or Zumper/HotPads page was found for the matching address (1316 Randall Ct, a nearby portfolio address, shows as an off-market owned home on Zillow with no rental history).",
+      "unknowns": "No explicit days-on-market figure could be found for Colonial's listings on Zillow, MLS mirrors, Zumper, or HotPads; the company runs its own leasing pages per property/portfolio (Capitol Park, Randall Park, Oakview) rather than a single central feed, so not every portfolio page was checked."
+    },
+    {
+      "account_id": "189d22f3-4cff-4a2b-9066-74dd92e01858",
+      "domain": "willoughbyrealty.com",
+      "name": "Willoughby Realty",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://willoughbyrealty.com/rental-search/",
+      "category": "no_days",
+      "listing": {
+        "name": "1718 E Street NE",
+        "address_full": "1718 E Street NE, Washington, DC 20002",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://willoughbyrealty.com/rental-search/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Willoughby Realty's own Rental Search page (willoughbyrealty.com/rental-search/) as '1 Bedroom in Kingman Park' at this exact address."
+      },
+      "evidence": "Willoughby Realty's own Rental Search page lists 5 current rentals by address; 1718 E Street NE, Washington, DC 20002 appears there as '1 Bedroom in Kingman Park'. Zillow's page for this address shows it off-market with no rental price history, so no days-on-market figure exists.",
+      "unknowns": "No explicit days-on-market figure could be found for any of Willoughby's 5 listed rentals via Zillow (no rental history/price history found for the checked addresses), MLS mirrors, Zumper, or HotPads."
+    }
+  ]
+}

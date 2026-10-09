@@ -1,0 +1,661 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-mcwhinney-com",
+ "label": "loop-oct09-b20-find-mcwhinney-com",
+ "started": "2026-10-09T16:28:01Z",
+ "ended": "2026-10-09T16:30:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.682
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:mcwhinney.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 39.035
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:mcwhinney.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:mcwhinney.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 43.253
+  },
+  {
+   "name": "extract",
+   "arrived": 31,
+   "passed": 31,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.023
+  },
+  {
+   "name": "label",
+   "arrived": 89,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:mcwhinney.com:ACwAAAC3J8YB2PFhv0P8couKWpvYltDrBbHqh_8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABZrnD0BcucgCJbKQmVpsnr_CN-l7pCHsOI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAACttmksBSt9nToivQ2DcA4sTA1YNXwcp6WI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAEtpckBJVyN8IljOYfkI6bVtK0yzG3DpPw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABgsQx8Bb8E3j5hvsyLJvjhh1UBBdYO_VNo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAABaH80BAolCOaI4Tbt7egk3GWkJ-XZwUkc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAQ7TNEBKZ1lLQApqA7GV-bqSUlau-s8k0Y",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAAIz5kBmuNKLyJrvCaM7Xlm31kZ67GLAPs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABgLTSwBI0dSH394aJ5uhyVZ_OpWXQGuUWg",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABbgApEBWoaOOIaKMqwkuNkEJk5hg2kI_Mg",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAFhG3MBLlaiIV5nddi5bh5SKlRp-bIKbEw",
+     "reason": "label:not_target",
+     "detail": "Legal Operations Manager at McWhinney"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABhJHRsB61sFB17zF9iRDCGL-Aq_hTr0W6Q",
+     "reason": "label:not_target",
+     "detail": "Director of Legal Operations"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAIHmJ0BoGQnV9v-kybZqsQC-_tUqQiFX8w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAF89v0BEnJ4MHvI7c7XE9-AoPaBP6hmWWE",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing & Communications"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAFFp88BjqR3uaWtnT4aaUjy3JEaevjMbb0",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Hospitality Development"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABcTITcBaZN4Jl28fNU99MjfAr-uq7vYA-0",
+     "reason": "label:not_target",
+     "detail": "Vice President, Design and Construction - Hospitality"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAB5xRcBC2N2YcowG2OisokWXNVkpx_-bq8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAADI68JgBc9ckyypwnoEhSI5-MKcfhtP1FCk",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABfpTW8Bgw1Dk4HJQfHPeSi7b1C0P8s51ic",
+     "reason": "label:not_target",
+     "detail": "Director- Asset Management- Commercial"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAr4CAcB81SkykO3rnrl3qotZ8mF1y7WCSE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAABw1l8BktMneieF1hFJKXctXcZV2Te1TW8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing & Communications, Master Planned Communities"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABIkHZEBi4dkX2dd49WckURuf-_rHI-Y-bw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management, Multifamily"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAACJ0lXUBmkqU7ZGkvjIHKeHNmg_JYu9Fjvk",
+     "reason": "label:title_noise",
+     "detail": "Senior Human Resources Business Partner"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAIbhzIBleKs1omEqHGWIpyrvWTdRuG5gbY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAHTd0EBl_uufqNp8rqwLtiFqcHYB9ZGknk",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, People Services"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAA1Cv3wB2LJjR5lB0uzgrgo1ZiwRqJTqhj0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAARpF1kBRh-5fJPFaqirb5w9CgBo_u1OLPU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABL_uuMByMF5SLaKiOLJM-i12bEIG3gD3So",
+     "reason": "label:not_target",
+     "detail": "Vice President of Commercial + Mixed-use Development"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAHTb_oBOIJZJ-Gy0VxRDQMx-gMbn-S6PVU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAALfowYBRR_3podw07Nej1q5j6uJJwurhn0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAdqL8kB6LBAy29q3ZiN4KfTYCfrPAjsS0E",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting, Family Office"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAABqvqsBTleMWYJZjmuIct5qSMWfynrhwLM",
+     "reason": "label:not_target",
+     "detail": "Vice President, Land Development"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAALj60cBS2BvyP13rOB1v0j34XqUv8-TDtc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management - Hospitality"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAD6sY6QB-h6rmVLlu0JtJPmzI31MxOqvQNw",
+     "reason": "label:not_target",
+     "detail": "Vice President Corporate Accounting and Finance"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAngJR0B6QLnG7IMRsXfVpQZ0CaqT-_foGc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAADwAVdwBH-SGvMU-rYcoGljvXVh1gLCkg8Q",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAFTvRNYB3vPP5qKFXYlTnHEYnPDvjJy9TqU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Design & Construction"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAD_SOcBkaD6UHi-2fKgU__VsRjYqyk7WJA",
+     "reason": "label:not_target",
+     "detail": "Vice President, Marketing"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAACcDUHUBRUPi7ss3ExC5gDmghr6DHlc5PT8",
+     "reason": "label:not_current",
+     "detail": "Retired"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABVK95cBhFv9gJX8pEkKfG4idvxfRPj44iw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAADAEs_UBbiLaUeDEeyDdtWz161sCX-2oqX4",
+     "reason": "label:not_target",
+     "detail": "SVP of Finance "
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAun4BMBC3KjIsVF5mdt2NRqvOtqc2ybUa4",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Design + Construction - Hospitality"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAhczF0B_qJp9giKyPp2VbzRx05C_f65C5Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAbVm60B1lFpC0uSwiluo1IEp7ytFr5sINM",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Design & Construction"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABkaC9MBm_3SDSaCShl0_VdleT5T3szHYAE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAABRETABKYEljwI-nsNqcKts5QQNV79wQr0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcwhinney.com:ali-kaiser",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcwhinney.com:marshall-johnston",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Asset Management"
+    },
+    {
+     "id": "web:mcwhinney.com:jason-cruce",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Hospitality Development"
+    },
+    {
+     "id": "web:mcwhinney.com:josh-kane",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcwhinney.com:david-allard",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Accounting & Finance"
+    },
+    {
+     "id": "web:mcwhinney.com:kyle-harris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcwhinney.com:dani-sassower",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcwhinney.com:tawnya-deherrera",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of People Services"
+    },
+    {
+     "id": "web:mcwhinney.com:layne-hirsch",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Private Capital"
+    },
+    {
+     "id": "web:mcwhinney.com:tim-slater",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Acquisitions"
+    },
+    {
+     "id": "web:mcwhinney.com:jacey-mcdaniel",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing & Communications"
+    },
+    {
+     "id": "web:mcwhinney.com:liz-agbuya",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcwhinney.com:adrienne-devore",
+     "reason": "label:not_target",
+     "detail": "SVP, Marketing & Communications"
+    },
+    {
+     "id": "web:mcwhinney.com:anneke-haggarty",
+     "reason": "label:not_target",
+     "detail": "Sr. Director, Hospitality Investments"
+    },
+    {
+     "id": "web:mcwhinney.com:ashley-keyes",
+     "reason": "label:not_target",
+     "detail": "Vice President, Finance"
+    },
+    {
+     "id": "web:mcwhinney.com:chad-oconnor",
+     "reason": "label:not_target",
+     "detail": "VP Acquisitions and Development"
+    },
+    {
+     "id": "web:mcwhinney.com:diana-gross",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcwhinney.com:griffin-barlow",
+     "reason": "label:not_target",
+     "detail": "Senior Financial Analyst"
+    },
+    {
+     "id": "web:mcwhinney.com:madeline-kane",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:mcwhinney.com:megan-ott",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcwhinney.com:pam-averitt",
+     "reason": "label:not_target",
+     "detail": "Vice President, Marketing & Communications \u2013Master Planned Communities"
+    },
+    {
+     "id": "web:mcwhinney.com:paula-chavarria",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcwhinney.com:stephen-dennis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mcwhinney.com:todd-parker",
+     "reason": "label:not_target",
+     "detail": "VP, Mixed Use Development"
+    },
+    {
+     "id": "web:mcwhinney.com:tucker-isgrig",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mcwhinney.com:ACwAAAJWvaUBJscQC4cgHHAD_jcF7uuMv_xaSsw",
+     "reason": "label:company_mismatch",
+     "detail": "Douglass McCarthy & McWhinney, Inc."
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAJWvaUBJscQC4cgHHAD_jcF7uuMv_xaSsw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABZrnD0BcucgCJbKQmVpsnr_CN-l7pCHsOI",
+     "reason": "label:company_mismatch",
+     "detail": "Realberry"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAEtpckBJVyN8IljOYfkI6bVtK0yzG3DpPw",
+     "reason": "label:company_mismatch",
+     "detail": "Realberry"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABgsQx8Bb8E3j5hvsyLJvjhh1UBBdYO_VNo",
+     "reason": "label:company_mismatch",
+     "detail": "Realberry"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAABaH80BAolCOaI4Tbt7egk3GWkJ-XZwUkc",
+     "reason": "label:company_mismatch",
+     "detail": "Realberry"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAQ7TNEBKZ1lLQApqA7GV-bqSUlau-s8k0Y",
+     "reason": "label:company_mismatch",
+     "detail": "McWhinney Irrigation Services Pty Ltd"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAAIz5kBmuNKLyJrvCaM7Xlm31kZ67GLAPs",
+     "reason": "label:company_mismatch",
+     "detail": "Realberry"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABMcCyMBlnB9rmOiehm62XlP39TkcprKAQI",
+     "reason": "label:company_mismatch",
+     "detail": "The Trails at Timberline McWhinney"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAABMcCyMBlnB9rmOiehm62XlP39TkcprKAQI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAAHiwxcBDT1QVQ1NFAdpNSMtUGUzTBh0qok",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAASVbYABT9OPmzDmyuAMKE5Y4IPnMrLYa5E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mcwhinney.com:ACwAAABRETABKYEljwI-nsNqcKts5QQNV79wQr0",
+     "reason": "label:company_mismatch",
+     "detail": "1780 House"
+    },
+    {
+     "id": "web:mcwhinney.com:steve-drew",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 31.033
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "web:mcwhinney.com:troy-mcwhinney",
+     "reason": "merge:duplicate",
+     "detail": "li:mcwhinney.com:ACwAAAErgzgByRKthPK3bFCv_ivy27cdDaXyH14"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.276,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001245,
+  "total_usd": 0.2842,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.2842,
+  "usd_per_person": 0.0167
+ },
+ "timings": {
+  "total_seconds": 114.031,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.682,
+   "linkedin": 39.035,
+   "website": 43.253,
+   "extract": 0.023,
+   "label": 31.033,
+   "merge": 0.005,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-mcwhinney-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-mcwhinney-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2842,
+   "by_kind": {
+    "persona_profile": 0.276,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 35,
+    "distinct_rows": 35,
+    "batches": 1,
+    "answered": 35,
+    "retried": 0,
+    "usd": 0.000609,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mcwhinney.com",
+    "record_id": "5fbbefc1-bf43-4df5-869d-5ac6700e8c3d",
+    "identity": {
+     "attio_name": "Mcwhinney",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mcwhinney",
+     "linkedin": "https://www.linkedin.com/company/mcwhinney",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 11
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 40
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://mcwhinney.com/news/mcwhinney-strengthens-core-leadership-team-with-14-key-promotions/",
+     "https://mcwhinney.com/our-story/our-team/"
+    ],
+    "people_found": 17,
+    "by_persona": {
+     "C-suite": 13,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 13,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "website": 5,
+   "linkedin, website": 1,
+   "linkedin": 11
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

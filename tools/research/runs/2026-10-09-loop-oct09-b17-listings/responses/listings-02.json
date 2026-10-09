@@ -1,0 +1,95 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "46026edb-cf04-4b49-ab97-c3dc2e9b4429",
+      "domain": "mmprop.com",
+      "name": "MM Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "mmprop.com/properties/ lists mostly Class-A office towers (TC Energy Center, 5555 San Felipe, Comerica Bank Tower, International Plaza III) plus a handful of multifamily assets (Waterscape Apartments in Kirkland WA, 2411 Washington Avenue and Alden Landing in Houston, Andalusian Gate). Several multifamily names are flagged '(now Bell Lighthouse Pointe)' / '(now The Fuse at Park Row)' meaning they've been rebranded/sold to other operators. Checked mmprop.com/properties/, mmprop.com/waterscape-apartments/, and mmprop.com/2411-washington-avenue/: all are static info/marketing pages with no availability counts, floor-plan pricing, or an apply/lease-now flow.",
+      "unknowns": "Whether Waterscape Apartments, 2411 Washington Avenue, Alden Landing, or Andalusian Gate have any public per-unit leasing page (e.g. a separate leasing microsite like livingatwaterscape.com, which turned out to be an unrelated same-named property in Fairfield, not MM Properties' Kirkland WA asset) was not found within budget."
+    },
+    {
+      "account_id": "467ce667-92e4-4013-b80c-91c5760541f6",
+      "domain": "mmgapts.com",
+      "name": "Metropolitan Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 6,
+      "feed_url": "https://mmgapts.com/central-pennsylvania/",
+      "category": "no_days",
+      "listing": {
+        "name": "Reserve at Rock Creek",
+        "address_full": "1115 York Rd, Gettysburg, PA 17325",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://mmgapts.com/central-pennsylvania/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on mmgapts.com's own Central Pennsylvania communities page with marketing copy 'NOW LEASING – Discover elevated living at our brand-new luxury apartments in Gettysburg...' and address 1115 York Road, Gettysburg, PA 17325."
+      },
+      "evidence": "Metropolitan Companies (mmgapts.com) is an apartment-community operator (Reading/Berks County, Lehigh Valley, Central PA regions). Its own site lists active communities with 'NOW LEASING' copy, e.g. Reserve at Rock Creek (Gettysburg), Reserve at River's Edge (Harrisburg), Reserve at Palmer Pointe (Easton). No per-unit days-on-market numbers exist since leasing is managed via RentCafe (link to rentcafe.com found on the homepage), not per-address Zillow/MLS listings.",
+      "unknowns": "Exact current vacancy count per community; whether any specific floor plan/unit is open today versus the community simply still accepting pre-leasing."
+    },
+    {
+      "account_id": "471a1587-360f-4d67-8c03-e0089a085b22",
+      "domain": "irgens.com",
+      "name": "Irgens",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://irgens.com/availability/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Irgens (Milwaukee, WI) is a commercial real estate developer/manager. Its Availability page (irgens.com/availability/) and individual property pages (Innovation One, 175 Patrick Boulevard, Gateway West Commerce Center, Oakwood Center) all advertise office/medical-office/industrial square footage available for lease, not residential units.",
+      "unknowns": "None — confirmed commercial-only via the firm's own availability and property pages."
+    },
+    {
+      "account_id": "47496e76-ec40-466d-b736-9e4c2946d417",
+      "domain": "karyamanagement.com",
+      "name": "KPM Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 26,
+      "feed_url": "https://karyamanagement.com/apartment-search/",
+      "category": "no_days",
+      "listing": {
+        "name": "Providence at Baytown",
+        "address_full": null,
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://karyamanagement.com/contact/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed under 'Communities We Manage' on karyamanagement.com/contact/, which the site states is operated by KPM Property Management, LLC (also doing business as 'Karya Property Management')."
+      },
+      "evidence": "KPM Property Management (karyamanagement.com, Houston, TX) is a multifamily apartment-community operator managing 26 named communities (Providence at Baytown, Marina Club, Bay Oaks, Brickyard Flats, etc.) through its apartment-search portal. No per-unit addresses or days-on-market exist in this model.",
+      "unknowns": "Which specific community currently has an open/vacant unit today; no per-unit vacancy or floor-plan availability was surfaced within budget."
+    },
+    {
+      "account_id": "475ead2b-8af1-4d7f-82a5-d399ea2e89cd",
+      "domain": "riedman.com",
+      "name": "Riedman",
+      "listing_model": "apartment-community",
+      "live_listings": 15,
+      "feed_url": "https://riedman.com/city/rochester-ny/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Neisner",
+        "address_full": "Rochester, NY",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://riedman.com/city/rochester-ny/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Named and described on riedman.com's own Rochester, NY city page: 'Enjoy vibrant downtown living in Rochester's East End at The Neisner.'"
+      },
+      "evidence": "Riedman (riedman.com) operates apartment communities across NY and PA (Erie, Rochester, Geneseo, Fairview, etc.), listed by city on its own site. No per-unit addresses or Zillow-style days-on-market apply to this community-leasing model.",
+      "unknowns": "Current specific-unit vacancy at The Neisner or any other Riedman community was not confirmed within budget."
+    }
+  ]
+}

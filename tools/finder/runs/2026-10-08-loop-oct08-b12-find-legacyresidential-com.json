@@ -1,0 +1,283 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-legacyresidential-com",
+ "label": "loop-oct08-b12-find-legacyresidential-com",
+ "started": "2026-10-08T21:42:15Z",
+ "ended": "2026-10-08T21:43:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.763
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 22.672
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.775
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:legacyresidential.com:ACwAAF1XFSQBda676iTMCnfJno2OokL_G7EqYPM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyresidential.com:ACwAAAS2YakBB7FuJjVrHLTGiswB4QNk2EGebgw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing"
+    },
+    {
+     "id": "li:legacyresidential.com:ACwAABMQEQEBmxLV9PncSPc58N7KPv4MTEpnBBc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyresidential.com:ACwAAAZxnMQBheUjJ1nSfHlL6RNJH1WI4xBKN9U",
+     "reason": "label:not_target",
+     "detail": "Vice President of Operations and Compliance"
+    },
+    {
+     "id": "li:legacyresidential.com:ACwAAARE4BUBzDDMYM5H-HomALX88HpSg7pXtr8",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:legacyresidential.com:ACwAAAcoqigBC0M3ItWrSU2T4GnihznM5QP6GPA",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:legacyresidential.com:ACwAAERi-WkBOUneUJNpTmJuptyIxRWk_UP1Q4A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyresidential.com:ACwAADhGNKgBYb19vrWSkMHfaUh6ZSJ-TEDgIQw",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Residential Group (formerly CFH Group)"
+    },
+    {
+     "id": "li:legacyresidential.com:ACwAADhGNKgBYb19vrWSkMHfaUh6ZSJ-TEDgIQw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyresidential.com:ACwAADcRMnEBs4Lzc2y25q6n8YzAVUMTgAjBHdE",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Residential Group (formerly CFH Group)"
+    },
+    {
+     "id": "li:legacyresidential.com:ACwAADcRMnEBs4Lzc2y25q6n8YzAVUMTgAjBHdE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyresidential.com:ACwAACz8gQUB5XFdUnfxH1FaPeZ4PNbLxAqLjnc",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Residential Group (formerly CFH Group)"
+    },
+    {
+     "id": "li:legacyresidential.com:ACwAACz8gQUB5XFdUnfxH1FaPeZ4PNbLxAqLjnc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.563
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:legacyresidential.com:tom-cabrerizo",
+     "reason": "merge:duplicate",
+     "detail": "li:legacyresidential.com:ACwAAFBB0OsBqP4sRKP-MXMktNuC5ayZgCswZmE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.096,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000492,
+  "total_usd": 0.0965,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0965,
+  "usd_per_person": 0.0121
+ },
+ "timings": {
+  "total_seconds": 78.775,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.763,
+   "linkedin": 22.672,
+   "website": 37.775,
+   "extract": 0.002,
+   "label": 15.563,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-legacyresidential-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-legacyresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0965,
+   "by_kind": {
+    "persona_profile": 0.096,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000293,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "legacyresidential.com",
+    "record_id": "09281b99-687c-4258-80e1-182c3ad8ffd2",
+    "identity": {
+     "attio_name": "Legacy Residential Group",
+     "site_name": "Legacy Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/legacy-residential-group",
+     "linkedin": "https://www.linkedin.com/company/legacy-residential-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.legacyresidential.com/company/about-us/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

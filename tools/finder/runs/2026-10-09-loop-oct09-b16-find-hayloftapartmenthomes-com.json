@@ -1,0 +1,255 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-hayloftapartmenthomes-com",
+ "label": "loop-oct09-b16-find-hayloftapartmenthomes-com",
+ "started": "2026-10-09T12:04:33Z",
+ "ended": "2026-10-09T12:05:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.266
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:hayloftapartmenthomes.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:hayloftapartmenthomes.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.535
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:hayloftapartmenthomes.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:hayloftapartmenthomes.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 3.993
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:hayloftapartmenthomes.com:ACwAAA8oGYsBFpKAPIYf8hTk0WSOqzCI_AfRDYw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hayloftapartmenthomes.com:ACwAABVDuLABJr3ojq8Kt9dpDJ0lTZlPMAkpvEI",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hayloftapartmenthomes.com:ACwAAAiPqewBIexI2TQ5gNXMnDMS8ce9tek8Xr8",
+     "reason": "label:company_mismatch",
+     "detail": "Hayloft Property Manaement"
+    },
+    {
+     "id": "li:hayloftapartmenthomes.com:ACwAAAiPqewBIexI2TQ5gNXMnDMS8ce9tek8Xr8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hayloftapartmenthomes.com:ACwAAA8oGYsBFpKAPIYf8hTk0WSOqzCI_AfRDYw",
+     "reason": "label:company_mismatch",
+     "detail": "Hayloft property estates"
+    }
+   ],
+   "seconds": 13.945
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000177,
+  "total_usd": 0.0712,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0712,
+  "usd_per_person": 0.0178
+ },
+ "timings": {
+  "total_seconds": 29.739,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.266,
+   "linkedin": 11.535,
+   "website": 3.993,
+   "extract": 0.0,
+   "label": 13.945,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-hayloftapartmenthomes-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-hayloftapartmenthomes-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0712,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000177,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "hayloftapartmenthomes.com",
+    "record_id": "3e7c3f77-7fb1-47a8-b1fd-01bf8432067d",
+    "identity": {
+     "attio_name": "Hayloft Property Management Company",
+     "site_name": "Hayloft Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hayloft-property-management-inc",
+     "linkedin": "https://www.linkedin.com/company/hayloft-property-management-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

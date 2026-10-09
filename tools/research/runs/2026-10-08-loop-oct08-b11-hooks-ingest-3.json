@@ -1,0 +1,70 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-08-loop-oct08-b11-hooks-ingest-3",
+ "label": "loop-oct08-b11-hooks-ingest",
+ "started": "2026-10-08T22:53:36Z",
+ "ended": "2026-10-08T22:53:36Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "judge",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "4a95025f-c268-46d9-8a9a-5b5ab4efe906",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "4a95025f-c268-46d9-8a9a-5b5ab4efe906",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "d1e6484a-245a-4072-8c7b-4853e12be2b0",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "d1e6484a-245a-4072-8c7b-4853e12be2b0",
+     "reason": "judge:model_reject",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {
+  "exa_searches": 20,
+  "exa_usd": 0.14,
+  "exa_usd_by_person": {
+   "2b58f076-24a3-4ec7-b44f-7df85fad5879": 0.014,
+   "d1e6484a-245a-4072-8c7b-4853e12be2b0": 0.021,
+   "74f3a8fa-cb0e-420f-9c9f-b4d2b03ddaf6": 0.014,
+   "9068ba1a-6a9d-4a5f-8d00-f3f58ccd8d52": 0.021,
+   "13e07895-e270-4677-9272-68806dfe8e3d": 0.014,
+   "22a2ce71-aca3-42f4-a43b-cebec082ee90": 0.014,
+   "6e951e55-8912-4275-855b-7c69503890e3": 0.014,
+   "302e1712-63a2-439b-b797-cebcc6a62887": 0.014,
+   "4a95025f-c268-46d9-8a9a-5b5ab4efe906": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.0156
+ },
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "judge": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "judged": 9
+  },
+  "dig_list": []
+ }
+}

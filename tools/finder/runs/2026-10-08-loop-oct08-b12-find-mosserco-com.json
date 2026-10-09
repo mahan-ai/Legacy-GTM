@@ -1,0 +1,257 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-mosserco-com",
+ "label": "loop-oct08-b12-find-mosserco-com",
+ "started": "2026-10-08T21:42:15Z",
+ "ended": "2026-10-08T21:44:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.698
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.032
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:mosserco.com",
+     "reason": "website:redirected",
+     "detail": "mosserliving.com"
+    }
+   ],
+   "seconds": 76.689
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.015
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:mosserco.com:ACwAAEUS7ocBaShCfvFitIItxoRbyX9Q1hbzv3M",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mosserco.com:ACwAACxGY3IBG4Sl6vKMHS3Frxn7sfksyyyJS_c",
+     "reason": "label:not_target",
+     "detail": "Director of Construction Operations"
+    },
+    {
+     "id": "li:mosserco.com:ACwAAAQuSr4BsvgSxO6_5MLh1LZR_vt4AluOaBg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mosserco.com:ACwAAAD6cEUBR31gKczO4TKiiORm4TnuqKZZ68A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mosserco.com:ACwAAAHACB4BRkgwt4MnfXwJ92dfapa1EPE33vs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mosserco.com:david-paulwasserman",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.355
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:mosserco.com:neveo-mosser",
+     "reason": "merge:duplicate",
+     "detail": "li:mosserco.com:ACwAAAIoA7cBi3IwxcWppePu8lgl9FoKzXjaTPw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000852,
+  "total_usd": 0.1049,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.1049,
+  "usd_per_person": 0.0075
+ },
+ "timings": {
+  "total_seconds": 116.79,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.698,
+   "linkedin": 25.032,
+   "website": 76.689,
+   "extract": 0.015,
+   "label": 13.355,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-mosserco-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-mosserco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.1049,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000235,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mosserco.com",
+    "record_id": "0d423ac8-6c2d-4661-add8-675b9f45d623",
+    "identity": {
+     "attio_name": "Mosser Companies",
+     "site_name": "Mosser Living",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mosser-companies",
+     "linkedin": "https://www.linkedin.com/company/mosser-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mosserliving.com/about/"
+    ],
+    "people_found": 14,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 12,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

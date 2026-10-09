@@ -1,0 +1,233 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-dezerproperties-com",
+ "label": "research-oct09-find-dezerproperties-com",
+ "started": "2026-10-09T12:24:38Z",
+ "ended": "2026-10-09T12:25:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.869
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:dezerproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.479
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.3
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:dezerproperties.com:ACwAAAeSjBkBvSJRxJjx9fFDi68GoxqG8I8Y1_E",
+     "reason": "label:not_target",
+     "detail": "Director of Construction/Director of Operations"
+    },
+    {
+     "id": "li:dezerproperties.com:ACwAAADhg8QBqoErrGQ5oUHdTzXptnB-uszoaUM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dezerproperties.com:ACwAAACYWLkBcPHpI6_KDeKdZv4qLAefpZiKplg",
+     "reason": "label:not_target",
+     "detail": "Director Of Accounting And Finance"
+    },
+    {
+     "id": "li:dezerproperties.com:ACwAAAKivZkBSB8MW_KLflLiHnnlYU99krUhLWc",
+     "reason": "label:not_target",
+     "detail": "International Sales Specialist"
+    }
+   ],
+   "flags": [],
+   "seconds": 16.019
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000442,
+  "total_usd": 0.0704,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0704,
+  "usd_per_person": 0.0352
+ },
+ "timings": {
+  "total_seconds": 51.668,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.869,
+   "linkedin": 11.479,
+   "website": 23.3,
+   "extract": 0.001,
+   "label": 16.019,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-dezerproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-dezerproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0704,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000194,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dezerproperties.com",
+    "record_id": "5aefa37c-dce1-4241-8edc-fb888ceeab7b",
+    "identity": {
+     "attio_name": "Dezer Properties",
+     "site_name": "Dezer Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dezer-properties-co",
+     "linkedin": "https://www.linkedin.com/company/dezer-properties-co",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://dezerproperties.com/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

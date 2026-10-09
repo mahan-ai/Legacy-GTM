@@ -1,0 +1,388 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-stonehengenyc-com",
+ "label": "loop-oct09-b20-find-stonehengenyc-com",
+ "started": "2026-10-09T16:29:29Z",
+ "ended": "2026-10-09T16:30:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.578
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:stonehengenyc.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:stonehengenyc.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.461
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.143
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.039
+  },
+  {
+   "name": "label",
+   "arrived": 35,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "li:stonehengenyc.com:ACwAAAeo5PEBH_VtSyxj1q_edqn_GknpbLwJhiw",
+     "reason": "label:not_target",
+     "detail": "Project Coordinator"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAA3Pp7MBWJsVVMRzmzFRtLnV2dyu46WjgBw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAACd1ZpEBB0n5Fl_3a3XocdZtqfUm-UMMY_g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAE2ALJMB92_Mztrvu1XOcFqf6h_JodjTzps",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAy8kCMB_K1TXtGPl948z4h6J39MRnd1Tao",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAADy81DgBn9YBCLEOjfyPJhpvQaI5x6_gZYo",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAtEP_8B-U5kJ1clmaOC8-QYrNqkVIBd_oE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonehengenyc.com:crystal-contreras",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:stonehengenyc.com:sinead-leavy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonehengenyc.com:jordan-scalere",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:stonehengenyc.com:marlene-lapsina",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonehengenyc.com:nicy-cedeno",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonehengenyc.com:giselle-diaz",
+     "reason": "label:not_target",
+     "detail": "Director, Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stonehengenyc.com:ACwAAAxIg4YBQDWGR1gIuoDtTFfthYKnXmdRalw",
+     "reason": "label:company_mismatch",
+     "detail": "Stonehenge Management LLC"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAxIg4YBQDWGR1gIuoDtTFfthYKnXmdRalw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAJZ0kgBBqQCY8mF_ISPFDi2elFGZkZjtEE",
+     "reason": "label:company_mismatch",
+     "detail": "Stonehenge Management LLC"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAJZ0kgBBqQCY8mF_ISPFDi2elFGZkZjtEE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAA3Pp7MBWJsVVMRzmzFRtLnV2dyu46WjgBw",
+     "reason": "label:company_mismatch",
+     "detail": "stonehenge Financial Group,LLC"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAvUfxsBnCct0dhYuINAB-khRAot4zfqw-A",
+     "reason": "label:company_mismatch",
+     "detail": "Stonehenge Management Group"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAvUfxsBnCct0dhYuINAB-khRAot4zfqw-A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAACd1ZpEBB0n5Fl_3a3XocdZtqfUm-UMMY_g",
+     "reason": "label:company_mismatch",
+     "detail": "Stonehenge Production NYC"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAJYujkBFnlOqgRKl30DEmEtZFoZJ9ioSuY",
+     "reason": "label:company_mismatch",
+     "detail": "Stonehenge Management Company"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAJYujkBFnlOqgRKl30DEmEtZFoZJ9ioSuY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAF2aDoB90uPFrCfcIXJ8IFBW2HCXd8ZI3k",
+     "reason": "label:company_mismatch",
+     "detail": "Stonehenge management"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAF2aDoB90uPFrCfcIXJ8IFBW2HCXd8ZI3k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAa65_0BVl4WQjdsG1MBAjlrAGcTIwCLIk4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAWXFw8BZ3iEHuiA4AWCZHoW_7U2M-hc76A",
+     "reason": "label:company_mismatch",
+     "detail": "Stonehenge Management"
+    },
+    {
+     "id": "li:stonehengenyc.com:ACwAAAWXFw8BZ3iEHuiA4AWCZHoW_7U2M-hc76A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:stonehengenyc.com:richard-cohen",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.418
+  },
+  {
+   "name": "merge",
+   "arrived": 22,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "web:stonehengenyc.com:adam-grushko",
+     "reason": "merge:duplicate",
+     "detail": "li:stonehengenyc.com:ACwAAAxIg4YBQDWGR1gIuoDtTFfthYKnXmdRalw"
+    },
+    {
+     "id": "web:stonehengenyc.com:mark-shepelskiy",
+     "reason": "merge:duplicate",
+     "detail": "li:stonehengenyc.com:ACwAAAFzmCEB7Xp3wAqnq93zYSVybU6LvE8ZAug"
+    },
+    {
+     "id": "web:stonehengenyc.com:brett-solomon",
+     "reason": "merge:duplicate",
+     "detail": "li:stonehengenyc.com:ACwAAAvtQtEBGipSMT_2d8YwArPl2d-nFa3GJDo"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.14,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001006,
+  "total_usd": 0.141,
+  "accounts_searched": 1,
+  "people": 19,
+  "usd_per_account": 0.141,
+  "usd_per_person": 0.0074
+ },
+ "timings": {
+  "total_seconds": 71.639,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.578,
+   "linkedin": 11.461,
+   "website": 32.143,
+   "extract": 0.039,
+   "label": 27.418,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-stonehengenyc-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-stonehengenyc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.141,
+   "by_kind": {
+    "persona_profile": 0.14,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000507,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "stonehengenyc.com",
+    "record_id": "685c803d-8da1-4cc8-9481-65b295e22ddc",
+    "identity": {
+     "attio_name": "Stonehenge Nyc",
+     "site_name": "Stonehenge NYC",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stonehengenyc",
+     "linkedin": "https://www.linkedin.com/company/stonehengenyc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 15
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.stonehengenyc.com/about-us"
+    ],
+    "people_found": 19,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 4,
+     "Leasing manager": 3,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of leasing": 4,
+   "Leasing manager": 3,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 13,
+   "website": 3,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

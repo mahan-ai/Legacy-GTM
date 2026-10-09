@@ -1,0 +1,115 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "57b05829-e2bd-4a1f-b156-2abd51d74825",
+      "domain": "mayfairmgt.com",
+      "name": "Mayfair Management Group",
+      "listing_model": "apartment-community",
+      "live_listings": 37,
+      "feed_url": "https://www.apartments.com/pmc/mayfair-management-group/g5jkmrx/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Meadow",
+        "address_full": "6220 Daniel Alexander Way, Austin, TX 78744",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/mayfair-management-group/g5jkmrx/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Meadow appears on Apartments.com's Mayfair Management Group PMC page (37 communities, 5,482 units, 21 cities, Texas/Louisiana), consistent with mayfairmgt.com describing Mayfair as a Dallas-based multifamily manager with ~16,000 units."
+      },
+      "evidence": "mayfairmgt.com/search/ is Mayfair's own live property-search portal (filterable by city/bedrooms/price) but is JS-rendered and did not return listing cards via fetch; Apartments.com's PMC page for Mayfair Management Group shows The Meadow, 6220 Daniel Alexander Way, Austin, TX 78744, 1-4 Beds from $1,150, as one of 37 currently active communities.",
+      "unknowns": "Could not render mayfairmgt.com/search/'s JS widget directly to confirm The Meadow on Mayfair's own site today. No per-unit days-on-market signal exists for Mayfair's communities (it is an apartment-community operator)."
+    },
+    {
+      "account_id": "580ebafd-3f7b-414d-935e-b6e183f3ffbe",
+      "domain": "cagan.com",
+      "name": "Cagan Management Group",
+      "listing_model": "apartment-community",
+      "live_listings": 17,
+      "feed_url": "https://www.cagan.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "The Lofts at Cagan Crossings",
+        "address_full": "16554 Cagan Crossings Blvd., Suite 1, Clermont, FL 34714",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.cagan.com/searchlisting",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed today on cagan.com/searchlisting, Cagan Management Group's own RentCafe-powered listing feed, and also shown on cagan.com/fl/clermont/apartments as part of the Cagan Crossings cluster Cagan manages in Clermont, FL."
+      },
+      "evidence": "cagan.com/searchlisting (RentCafe, Cagan's own site) lists at least 17 open apartment communities today including The Lofts at Cagan Crossings (1-2 bd, 864-1,368 sq ft, $1,350-$1,765/mo, phone +1 352-242-0555).",
+      "unknowns": "No per-unit days-on-market figure available; Cagan is an apartment-community operator, so no per-unit day signal is expected. Cagan also manages commercial/office space (cagan.com/find-your-home), which is excluded as non-residential."
+    },
+    {
+      "account_id": "5827d958-fe09-41be-aa79-8bbc11199c95",
+      "domain": "pillarproperties.com",
+      "name": "Pillar Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://www.pillarproperties.com/operations",
+      "category": "no_days",
+      "listing": {
+        "name": "the Open One A4 floor plan at The Verge",
+        "address_full": "109 S Division St, Auburn, WA 98001",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.realtor.com/rentals/details/109-S-Division-St_Auburn_WA_98001_M92734-46832",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Realtor.com's listing for The Verge (109 S Division St, Auburn, WA) states 'Managed By Pillar Properties' and shows the Open One A4 floor plan with 3 units available from today; The Verge also appears on pillarproperties.com/operations and pillarproperties.com's home page with the same address and unit count (226 apartments)."
+      },
+      "evidence": "pillarproperties.com/operations lists The Verge (and 9 other Seattle-area communities: The Meyden, The Lyric, The Wave, The 101, The Nolo, The Century, The Corydon, The Maverick, The Lex) as Pillar's managed communities; Realtor.com confirms Pillar Properties as the manager and shows live floor-plan availability at The Verge today.",
+      "unknowns": "pillarproperties.info (Springfield, MO) and pillarpropmgmt.com (Council Bluffs, IA) are unrelated same-named firms and were excluded as name collisions. No per-unit days-on-market figure exists for Pillar's communities (apartment-community operator)."
+    },
+    {
+      "account_id": "59e0c3f3-c87c-4a19-b0c7-784177578a04",
+      "domain": "birchstoneresidential.com",
+      "name": "Birchstone Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 3,
+      "feed_url": "https://birchstoneresidential.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the A2 Classic and Upgraded Interiors floor plan at Birchstone Northlake",
+        "address_full": "13900 Chadwick Parkway, Northlake, TX",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/birchstone-northlake-roanoke-tx/98k3l67/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Birchstone Northlake is featured on birchstoneresidential.com's home page community list; its Apartments.com listing shows 4 available A2 Classic and Upgraded Interiors units today (Unit 03-0322, 05-0528, 11-1128, 03-0338), and the community's own site birchstonenorthlake.com independently confirms the same community in Northlake, TX."
+      },
+      "evidence": "birchstoneresidential.com features Birchstone Waterleigh, Birchstone Northlake, and Birchstone Cedar Ridge as live communities; Birchstone is the in-house property manager for Ashcroft Capital's multifamily portfolio (per birchstoneresidential.com/ashcroft-capital/).",
+      "unknowns": "Exact ZIP for Birchstone Northlake (Northlake vs. Roanoke, TX naming) not independently confirmed beyond the Apartments.com URL slug. No per-unit days-on-market figure exists (apartment-community operator)."
+    },
+    {
+      "account_id": "5d47d6cd-946f-4aa6-bee7-75ee08d91199",
+      "domain": "syncoproperties.com",
+      "name": "Synco Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://www.apartments.com/pmc/synco-properties/f3tg0ds/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Colony",
+        "address_full": "4220 Colony Plaza Dr, Charlotte, NC 28211",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/synco-properties/f3tg0ds/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Colony Apartments appears both on syncoproperties.com/portfolio (Synco's own portfolio page, Charlotte, NC) and on Apartments.com's Synco Properties PMC page with the matching name, city, and unit price range, confirming it is one of Synco's own managed communities."
+      },
+      "evidence": "Apartments.com's Synco Properties PMC page lists 11 communities / 2,731 units across 9 NC cities, including The Colony (4220 Colony Plaza Dr, Charlotte, NC, 1-3 Beds $1,689-$4,049), Loxley Chase Apartments (Winston-Salem), Ellington Farms (Wilmington), and Pointe at Wimbledon (Greenville) -- all names that also appear on syncoproperties.com/portfolio.",
+      "unknowns": "syncproperties.appfolio.com (note: missing the letter 'o') surfaced in search but lists unrelated Chicago-area single-family homes -- this is a different, unaffiliated company and was excluded as a name collision, not Synco Properties' own feed. No per-unit days-on-market figure exists for Synco's communities (apartment-community operator)."
+    }
+  ]
+}

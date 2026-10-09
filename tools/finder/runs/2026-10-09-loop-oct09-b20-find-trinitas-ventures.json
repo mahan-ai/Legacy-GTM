@@ -1,0 +1,463 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-trinitas-ventures",
+ "label": "loop-oct09-b20-find-trinitas-ventures",
+ "started": "2026-10-09T16:28:38Z",
+ "ended": "2026-10-09T16:30:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.642
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:trinitas.ventures:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 13.475
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 53.268
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.026
+  },
+  {
+   "name": "label",
+   "arrived": 51,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:trinitas.ventures:ACwAAAErQxsBtTezH960M7UNFZJP3RUqQ2LBImI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAEmsd0BCwCfFVC1xs3qtb7zt4lm3er-8xg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAADPeVIBUl3eU9FamOX1Mf7PpAFUdFIFO1w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAAL9ewBw03CusxniaA0rUcwg1tJR8tXbNY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAAhCwIB8rg0bAPK6rtGhuU1PuVbMNNRE6s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAFrhuqsBKhFF3Fkyw4cHOBJrKAYa1zxiRw4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAEkif-4B9tV4CD7dSwnwu3WpEK5orCd1KD0",
+     "reason": "label:not_target",
+     "detail": "Community Assistant"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAGfUlkBQ9DxOcs66TFNvRXtDlX4cKTLAM0",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development Operations"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAEOcEABeNB0rX0U6N72QRk5ODna8AnAp10",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Mixed-Use Development"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAUaWbwBIFtiOu4i5xMSdJymbKKjXUYyids",
+     "reason": "label:not_target",
+     "detail": "Vice President, Finance & Accounting"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAJ7m30BNzur0uMRJUIm74THvS_FfADuzI8",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Portfolio Strategy & Talent"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAFegq0BG4VrPDK-XhgOJ4MDQXckZ09kdEM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAjtDZABD2j97x2vhZfa70o-J4t_cw1tifU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAABk04cABpDOhYW7rsMRGNiQaBFuqycuo7rU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAB1rar8BX-UaLwA_Hirv-_ylSCxoFKp4phY",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management & Underwriting"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAETcQEB8156vVy_BbcEvw9BSLwf603HqLg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAGiKZIBzDnSgusAaKOo_igyG9QauufVHvk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAQL1z0BBOJzDl8khwdaU8P8HZGA-hLMmso",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Marketing"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAWKAoEB3M4truYPxeLkzel_7ChF3nReg5o",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development Acquisitions"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAFBhDsgBB8zm2XQP8c0tB9Xy0127LZDMdiM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAT0Tt4B4WEX44ClyHG3sIFgR7V77zrYXfc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAACpcwoBu30AgzR9eUfZK2P0sHZ86EI6TMo",
+     "reason": "label:not_target",
+     "detail": "Vice President, Mixed-Use Development"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAX_MMgBz2GfHdxARK_-7NrGVMrRMdCnFEc",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:trinitas.ventures:chris-king",
+     "reason": "label:not_target",
+     "detail": "EVP, Development Operations & Construction"
+    },
+    {
+     "id": "web:trinitas.ventures:aaron-bartels",
+     "reason": "label:not_target",
+     "detail": "EVP, Mixed-Use Development"
+    },
+    {
+     "id": "web:trinitas.ventures:brad-bennett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trinitas.ventures:patrick-filice",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trinitas.ventures:julia-sponseller",
+     "reason": "label:not_target",
+     "detail": "EVP, Portfolio Strategy & Talent"
+    },
+    {
+     "id": "web:trinitas.ventures:eric-wojak",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trinitas.ventures:brett-hill",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trinitas.ventures:allison-schlarb",
+     "reason": "label:not_target",
+     "detail": "SVP, Marketing"
+    },
+    {
+     "id": "web:trinitas.ventures:william-swiderski",
+     "reason": "label:not_target",
+     "detail": "SVP, Accounting, Financial Planning and Analysis, & Tax"
+    },
+    {
+     "id": "web:trinitas.ventures:kyle-couch",
+     "reason": "label:not_target",
+     "detail": "VP, Accounting & Finance"
+    },
+    {
+     "id": "web:trinitas.ventures:mike-klein",
+     "reason": "label:not_target",
+     "detail": "VP, Development Acquisitions"
+    },
+    {
+     "id": "web:trinitas.ventures:hardik-patel",
+     "reason": "label:not_target",
+     "detail": "VP, Pre-Construction"
+    },
+    {
+     "id": "web:trinitas.ventures:andy-wishart",
+     "reason": "label:not_target",
+     "detail": "VP, Construction"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:trinitas.ventures:ACwAAAErQxsBtTezH960M7UNFZJP3RUqQ2LBImI",
+     "reason": "label:company_mismatch",
+     "detail": "Trinitas Financial Partners, LLC"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAEmsd0BCwCfFVC1xs3qtb7zt4lm3er-8xg",
+     "reason": "label:company_mismatch",
+     "detail": "Trinitas groep"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAADPeVIBUl3eU9FamOX1Mf7PpAFUdFIFO1w",
+     "reason": "label:company_mismatch",
+     "detail": "Trinitas Consulting"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAAL9ewBw03CusxniaA0rUcwg1tJR8tXbNY",
+     "reason": "label:company_mismatch",
+     "detail": "trinitas"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAADhnbQBqNUNeKkEfB78Ry22Gwp5EDUQkWU",
+     "reason": "label:company_mismatch",
+     "detail": "Trinitas"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAADhnbQBqNUNeKkEfB78Ry22Gwp5EDUQkWU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAE020EBamlsuyyaYwozuRs7b31g00bWB4Y",
+     "reason": "label:company_mismatch",
+     "detail": "Trinitas"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAAAE020EBamlsuyyaYwozuRs7b31g00bWB4Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAADRSzxgB_WJWOVQyT3r3ZIpvFfuDDvmMBl4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAACxF9rgBuc8MrsTsN6Tn-vYmww5i4o1QQYw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:trinitas.ventures:ACwAADelltwBWstpvBrfSFD1Jid3BjPwLR8xDwA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 33.593
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:trinitas.ventures:loren-king",
+     "reason": "merge:duplicate",
+     "detail": "li:trinitas.ventures:ACwAAAE020EBamlsuyyaYwozuRs7b31g00bWB4Y"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.192,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001087,
+  "total_usd": 0.1931,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.1931,
+  "usd_per_person": 0.0138
+ },
+ "timings": {
+  "total_seconds": 102.004,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.642,
+   "linkedin": 13.475,
+   "website": 53.268,
+   "extract": 0.026,
+   "label": 33.593,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-trinitas-ventures-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-trinitas-ventures-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1931,
+   "by_kind": {
+    "persona_profile": 0.192,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 19,
+    "distinct_rows": 19,
+    "batches": 1,
+    "answered": 19,
+    "retried": 0,
+    "usd": 0.000484,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "trinitas.ventures",
+    "record_id": "640393dc-d4d2-42e5-99c5-a21b77b139e1",
+    "identity": {
+     "attio_name": "Trinitas Ventures",
+     "site_name": "Trinitas Ventures",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/trinitas",
+     "linkedin": "https://www.linkedin.com/company/trinitas",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 9
+     },
+     "L": {
+      "status": "passed",
+      "people": 11
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.trinitas.ventures/who-we-are/"
+    ],
+    "people_found": 14,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 13,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

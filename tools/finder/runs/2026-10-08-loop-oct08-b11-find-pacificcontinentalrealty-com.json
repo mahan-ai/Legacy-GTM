@@ -1,0 +1,277 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-pacificcontinentalrealty-com",
+ "label": "loop-oct08-b11-find-pacificcontinentalrealty-com",
+ "started": "2026-10-08T21:43:08Z",
+ "ended": "2026-10-08T21:44:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.713
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:pacificcontinentalrealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:pacificcontinentalrealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.674
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.268
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:pacificcontinentalrealty.com:holli-abelson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pacificcontinentalrealty.com:pete-wasley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pacificcontinentalrealty.com:frank-youngblood",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pacificcontinentalrealty.com:ACwAAAWWqboBMP8se0M8Wm24_yraKOu3KBxr0YU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:pacificcontinentalrealty.com:ken-mann",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:pacificcontinentalrealty.com:scott-walker",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:pacificcontinentalrealty.com:heather-baker",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 8.731
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:pacificcontinentalrealty.com:ryan-martin",
+     "reason": "merge:duplicate",
+     "detail": "li:pacificcontinentalrealty.com:ACwAAAEzbt4BnR3k0J9KuRVUURssha4MT3ZGUdc"
+    },
+    {
+     "id": "web:pacificcontinentalrealty.com:kc-coonc",
+     "reason": "merge:duplicate",
+     "detail": "li:pacificcontinentalrealty.com:ACwAAAWWqboBMP8se0M8Wm24_yraKOu3KBxr0YU"
+    },
+    {
+     "id": "web:pacificcontinentalrealty.com:jim-bjerke",
+     "reason": "merge:duplicate",
+     "detail": "li:pacificcontinentalrealty.com:ACwAAALG7l0BXY3ZPeSMAjsNTOfgN1BoEPeiQy0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pacificcontinentalrealty.com:ACwAAAEzbt4BnR3k0J9KuRVUURssha4MT3ZGUdc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAEzbt4BnR3k0J9KuRVUURssha4MT3ZGUdc -> https://www.linkedin.com/in/bellinghamagent"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000758,
+  "total_usd": 0.0568,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0568,
+  "usd_per_person": 0.0081
+ },
+ "timings": {
+  "total_seconds": 64.405,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.713,
+   "linkedin": 11.674,
+   "website": 42.268,
+   "extract": 0.019,
+   "label": 8.731,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-pacificcontinentalrealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-pacificcontinentalrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0568,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000153,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pacificcontinentalrealty.com",
+    "record_id": "5c869a2d-71ab-490b-917f-6acb2cca1d83",
+    "identity": {
+     "attio_name": "Pacific Continental Realty",
+     "site_name": "Pacific Continental Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pacific-continental-realty-llc",
+     "linkedin": "https://www.linkedin.com/company/pacific-continental-realty-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.pacificcontinentalrealty.com/about-us/"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 7
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 1,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

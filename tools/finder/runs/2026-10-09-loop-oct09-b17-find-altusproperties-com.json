@@ -1,0 +1,306 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-altusproperties-com",
+ "label": "loop-oct09-b17-find-altusproperties-com",
+ "started": "2026-10-09T16:20:30Z",
+ "ended": "2026-10-09T16:21:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.183
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:altusproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:altusproperties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.705
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.874
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.056
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:altusproperties.com:jason-kleiman",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Capital Markets"
+    },
+    {
+     "id": "web:altusproperties.com:sarah-mansholt",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Property Management"
+    },
+    {
+     "id": "web:altusproperties.com:gordy-stofer",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Investments"
+    },
+    {
+     "id": "web:altusproperties.com:ralph-dacey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:altusproperties.com:rebecca-kappel",
+     "reason": "label:not_target",
+     "detail": "Director, Marketing"
+    },
+    {
+     "id": "web:altusproperties.com:chad-mehlman",
+     "reason": "label:not_target",
+     "detail": "Director, Investments"
+    },
+    {
+     "id": "web:altusproperties.com:tom-powers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:altusproperties.com:thomas-schnabel",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:altusproperties.com:mark-venturella",
+     "reason": "label:not_target",
+     "detail": "Director, Design & Construction"
+    },
+    {
+     "id": "web:altusproperties.com:justin-wing",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:altusproperties.com:ACwAAAP1P1MBOjqbt2rEILxseQcN9DzXo7V_hJ4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.789
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:altusproperties.com:robert-johnson",
+     "reason": "merge:duplicate",
+     "detail": "li:altusproperties.com:ACwAAAEWkyoBm0uiPF2BRUJr2tGycAxidJWHDmw"
+    },
+    {
+     "id": "web:altusproperties.com:peter-gray",
+     "reason": "merge:duplicate",
+     "detail": "li:altusproperties.com:ACwAAABIj5kBcLYEQRT371U1ehGv7LwLQJw2xN4"
+    },
+    {
+     "id": "web:altusproperties.com:alex-borchert",
+     "reason": "merge:duplicate",
+     "detail": "li:altusproperties.com:ACwAABpPo88BJucamaOFsqZc_0cMN9d0PgQe4Nw"
+    },
+    {
+     "id": "web:altusproperties.com:craig-markway",
+     "reason": "merge:duplicate",
+     "detail": "li:altusproperties.com:ACwAAAP1P1MBOjqbt2rEILxseQcN9DzXo7V_hJ4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:altusproperties.com:ACwAAAEWkyoBm0uiPF2BRUJr2tGycAxidJWHDmw",
+     "reason": "merge:name_variant",
+     "detail": "Robert Johnson (web:altusproperties.com:robert-johnson)"
+    },
+    {
+     "id": "li:altusproperties.com:ACwAAAP1P1MBOjqbt2rEILxseQcN9DzXo7V_hJ4",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of leasing"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000749,
+  "total_usd": 0.0607,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0607,
+  "usd_per_person": 0.0152
+ },
+ "timings": {
+  "total_seconds": 61.607,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.183,
+   "linkedin": 11.705,
+   "website": 33.874,
+   "extract": 0.056,
+   "label": 15.789,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-altusproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-altusproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0607,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000218,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "altusproperties.com",
+    "record_id": "3b1dead6-e1ce-4d4d-91ac-cafbde889a53",
+    "identity": {
+     "attio_name": "Altus Properties",
+     "site_name": "Altus Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/altus-properties",
+     "linkedin": "https://www.linkedin.com/company/altus-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://altusproperties.com/about/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,105 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "2d6493ad-68db-4d2d-9382-047306b4c09c",
+      "domain": "optima.inc",
+      "name": "Optima, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 13,
+      "feed_url": "https://www.optimasignature.com/floor-plans/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Tower 13, Optima Signature",
+        "address_full": "220 E Illinois St, Chicago, IL 60611",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/optima-signature-chicago-il/nvzb1qq/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Optima Signature is one of Optima, Inc.'s own in-house managed communities (per Optima's 2021 press release naming it as a property it manages and leases directly). Its own leasing site optimasignature.com/floor-plans lists current floor plans, and the apartments.com syndication of the same community shows 13 floor plan types marked 'Available Now' as of 2026-10-09."
+      },
+      "evidence": "optimasignature.com's own floor-plans page and its apartments.com listing (nvzb1qq) both show multiple studio/1BR/2BR/3BR units marked 'Available Now', e.g. Tower 13 studio $2,469-$4,337.",
+      "unknowns": "No per-unit days-on-market figure exists for this apartment-community operator (expected for this model). Did not separately check Optima's other communities (Optima Lakeview, Optima Kierland Apartments, Optima Sonoran Village) for comparison given budget."
+    },
+    {
+      "account_id": "2e8569d8-ae97-4782-9f1b-5550d4243bad",
+      "domain": "valcapgroup.com",
+      "name": "The ValCap Group, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.moongroveapartments.com/content/available-apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "the Hemlock floor plan at Moon Grove Apartments",
+        "address_full": "916 Beaver Grade Road, Moon Township, PA 15108",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.moongroveapartments.com/floorplans/one-bedroom/the-hemlock",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Moon Grove Apartments is listed on ValCap Group's own Assets page (valcapgroup.com/assets, acquisition date 02/2019) as a current ValCap-owned/managed community. Moon Grove's own leasing site (moongroveapartments.com) shows this as a live, bookable unit as of 2026-10-09."
+      },
+      "evidence": "valcapgroup.com/assets lists Moon Grove Apartments, 916 Beaver Grade Rd, Moon Township PA as a current asset; moongroveapartments.com's own floorplans pages show several live units (The Morning Dove, The Sycamore, The Hemlock unit 06610 at $1,385) with specific future availability dates, confirming the feed is current.",
+      "unknowns": "No days-on-market figure exists for this apartment-community portfolio (expected for this model). Did not check ValCap's other ~25 listed assets for additional availability given budget."
+    },
+    {
+      "account_id": "2fb8f67c-4fb2-4d1f-ba87-e172351259e9",
+      "domain": "odinproperties.com",
+      "name": "Odin Properties",
+      "listing_model": "mixed",
+      "live_listings": 70,
+      "feed_url": "https://apartments.odinproperties.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "4712 Leiper Street",
+        "address_full": "4712 Leiper Street, Philadelphia, PA 19124",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://apartments.odinproperties.com/apartments/pa/philadelphia/4712-leiper-street/default",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "4712 Leiper Street appears on Odin's own RENTCafe search-listing feed at apartments.odinproperties.com, branded 'Odin Management', with its own leasing page and phone number."
+      },
+      "evidence": "Odin's own RENTCafe feed (apartments.odinproperties.com/searchlisting) lists dozens of properties, both named apartment communities (e.g. Magnolia Park, Copeland Village) and individually addressed small buildings (e.g. 4712 Leiper Street, showing 4 available 1BR/1BA units at $1,087+/mo as of 2026-10-09).",
+      "unknowns": "No explicit days-on-market figure found for any Odin listing. Given the portfolio's size (60-70+ properties across many states) and the budget, did not run Zillow/MLS checks on the individually-addressed buildings to see if any carry a dated days-on-market signal."
+    },
+    {
+      "account_id": "304e8246-35c2-4080-9def-54bdc99f6d0f",
+      "domain": "westminstercompany.com",
+      "name": "The Westminster Company",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://westminstercompany.com/properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Checked Westminster's own properties-search page (59 properties total) and sampled Hillcrest Apartments, Meadow Oaks Apartments, and Cambridge Apartments (Greenwood, SC): all are Section-8/HUD-subsidized or elderly/disabled affordable-housing communities requiring a formal subsidized-housing application (confirmed via Westminster's own 'Rental Application-Rural Development' PDF), not open-market listings with live, biddable availability.",
+      "unknowns": "Did not individually check all 59 properties for a rare market-rate exception. Note: a market-rate 'Cambridge Apartments' found at 6801 Chesterbrook Ct, Raleigh, NC (cambridgeapartmentsnc.net) is a different, unrelated property with the same name, not part of Westminster's own feed (Westminster's own Cambridge Apartments is the senior subsidized property in Greenwood, SC)."
+    },
+    {
+      "account_id": "308b6bd3-4c2f-4f9c-b055-1fe29eb71792",
+      "domain": "ginkgores.com",
+      "name": "Ginkgo Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 8,
+      "feed_url": "https://auroraflats-apts.com/Floor-plans.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Aurora",
+        "address_full": "1425 Eastcrest Drive, Charlotte, NC 28205",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.forrent.com/nc/charlotte/aurora/4dkq62l",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Aurora's own leasing site (auroraflats-apts.com) states the community is 'Owned By' Ginkgo Residential, and Aurora is listed among Ginkgo's own communities on ginkgores.com/communities."
+      },
+      "evidence": "auroraflats-apts.com/Floor-plans.aspx (Aurora's own leasing site) shows an active 'Lease Now, Save Big!' promotion and floor-plan listings; the syndicated forrent.com listing for the same community shows multiple floor plans with '3 Rentals Available' / '7 Rentals Available' units as of its last scrape.",
+      "unknowns": "No days-on-market figure exists for this apartment-community operator (expected for this model). Did not check Ginkgo's other ~45 communities for comparison given budget."
+    }
+  ]
+}

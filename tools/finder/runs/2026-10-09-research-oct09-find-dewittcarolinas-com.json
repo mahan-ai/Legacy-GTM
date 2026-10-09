@@ -1,0 +1,291 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-dewittcarolinas-com",
+ "label": "research-oct09-find-dewittcarolinas-com",
+ "started": "2026-10-09T12:24:27Z",
+ "ended": "2026-10-09T12:25:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.208
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:dewittcarolinas.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:dewittcarolinas.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.423
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 29.639
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:dewittcarolinas.com:0",
+     "reason": "extract:site_email",
+     "detail": "connor.saieed@dewittcarolinas.com"
+    },
+    {
+     "id": "xr:dewittcarolinas.com:1",
+     "reason": "extract:site_email",
+     "detail": "jenni.soccorso@dewittcarolinas.com"
+    },
+    {
+     "id": "xr:dewittcarolinas.com:2",
+     "reason": "extract:site_email",
+     "detail": "todd.saieed@dewittcarolinas.com"
+    },
+    {
+     "id": "xr:dewittcarolinas.com:3",
+     "reason": "extract:site_email",
+     "detail": "steven.beattie@dewittcarolinas.com"
+    },
+    {
+     "id": "xr:dewittcarolinas.com:4",
+     "reason": "extract:site_email",
+     "detail": "casey.pernell@dewittcarolinas.com"
+    },
+    {
+     "id": "xr:dewittcarolinas.com:5",
+     "reason": "extract:site_email",
+     "detail": "chris.russell@dewittcarolinas.com"
+    }
+   ],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:dewittcarolinas.com:ACwAAABwqS8BJl6S4fOgcUtEarFAg166HT_ar8A",
+     "reason": "label:not_target",
+     "detail": "Vice President, Accounting"
+    },
+    {
+     "id": "li:dewittcarolinas.com:ACwAAGe8GPIBGQru31W7-SY5wNFOsrnO7qcemDQ",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Development"
+    },
+    {
+     "id": "web:dewittcarolinas.com:connor-saieed",
+     "reason": "label:not_target",
+     "detail": "Assistant Development Manager"
+    },
+    {
+     "id": "web:dewittcarolinas.com:jenni-soccorso",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dewittcarolinas.com:chris-russell",
+     "reason": "label:not_target",
+     "detail": "Facilities Technician"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:dewittcarolinas.com:steven-beattie",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:dewittcarolinas.com:casey-pernell",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 28.209
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:dewittcarolinas.com:todd-saieed",
+     "reason": "merge:duplicate",
+     "detail": "li:dewittcarolinas.com:ACwAAAIVYC4BqlurUUsEaumvB2iYAQv40kEdGjw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000718,
+  "total_usd": 0.0527,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0527,
+  "usd_per_person": 0.0176
+ },
+ "timings": {
+  "total_seconds": 69.488,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.208,
+   "linkedin": 11.423,
+   "website": 29.639,
+   "extract": 0.009,
+   "label": 28.209,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-dewittcarolinas-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-dewittcarolinas-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-dewittcarolinas-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0527,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000341,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dewittcarolinas.com",
+    "record_id": "b8495b8b-894c-47a1-ad51-2d5a0119dec0",
+    "identity": {
+     "attio_name": "Dewitt Carolinas, Inc.",
+     "site_name": "Dewitt Carolinas",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dewitt-carolinas-inc.",
+     "linkedin": "https://www.linkedin.com/company/dewitt-carolinas-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/dewitt-carolinas-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://dewittcarolinas.com/contact/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

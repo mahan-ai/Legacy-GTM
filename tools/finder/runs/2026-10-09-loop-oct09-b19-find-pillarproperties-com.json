@@ -1,0 +1,284 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-pillarproperties-com",
+ "label": "loop-oct09-b19-find-pillarproperties-com",
+ "started": "2026-10-09T16:25:26Z",
+ "ended": "2026-10-09T16:26:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.285
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:pillarproperties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.511
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 19.674
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:pillarproperties.com:ACwAAAARw0QBrebXN9z8FmQK1mC1brfjcYkrxZs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:pillarproperties.com:ACwAADrbSycB-DKOXTfGfA3Kieim_Wu4A4VHQig",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:pillarproperties.com:ACwAAB08Yn0Be3THA6OI_oz_QfLktoJS6PEb_FA",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Development & Plant Operations"
+    },
+    {
+     "id": "li:pillarproperties.com:ACwAAAGxQqcBIkCu8uFdpy9jqxF7RxanHdy01dw",
+     "reason": "label:not_target",
+     "detail": "Director of Real Estate Legal Services"
+    },
+    {
+     "id": "li:pillarproperties.com:ACwAAABO_cUB564N1bnqcSw10tr6LpennL9stBM",
+     "reason": "label:not_target",
+     "detail": "Vice President - Controller"
+    },
+    {
+     "id": "li:pillarproperties.com:ACwAAAI1PTEBm3n2fA0KqjaxnZgvxtOq1JA65DY",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "li:pillarproperties.com:ACwAAAoEdQ8BQquMmLRX6vDFI6MStXB_4Z6WbpM",
+     "reason": "label:not_target",
+     "detail": "Business Accountant"
+    },
+    {
+     "id": "web:pillarproperties.com:cole-wright",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman, R.D. Merrill Company"
+    },
+    {
+     "id": "web:pillarproperties.com:scott-haines",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development and Plant Operations"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pillarproperties.com:ACwAAAARw0QBrebXN9z8FmQK1mC1brfjcYkrxZs",
+     "reason": "label:company_mismatch",
+     "detail": "Barrelling Tide Distillery"
+    },
+    {
+     "id": "web:pillarproperties.com:joe-polito",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.535
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:pillarproperties.com:joe-polito",
+     "reason": "merge:duplicate",
+     "detail": "li:pillarproperties.com:ACwAAACfd2oBN2phUOLd4HwSmFUi3J_iswuTj9U"
+    },
+    {
+     "id": "web:pillarproperties.com:diana-norbury",
+     "reason": "merge:duplicate",
+     "detail": "li:pillarproperties.com:ACwAAAGlNzcB00lBwmN1ONv71SMzACOUiGjUwuo"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.116,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000532,
+  "total_usd": 0.1165,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.1165,
+  "usd_per_person": 0.0117
+ },
+ "timings": {
+  "total_seconds": 43.013,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.285,
+   "linkedin": 11.511,
+   "website": 19.674,
+   "extract": 0.008,
+   "label": 11.535,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-pillarproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-pillarproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1165,
+   "by_kind": {
+    "persona_profile": 0.116,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000162,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pillarproperties.com",
+    "record_id": "5827d958-fe09-41be-aa79-8bbc11199c95",
+    "identity": {
+     "attio_name": "Pillar Properties",
+     "site_name": "Pillar Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pillar-properties",
+     "linkedin": "https://www.linkedin.com/company/pillar-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.pillarproperties.com/executive-team"
+    ],
+    "people_found": 10,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 8,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-solil-com",
+ "label": "research-oct09b-find-solil-com",
+ "started": "2026-10-09T13:36:09Z",
+ "ended": "2026-10-09T13:36:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.312
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:solil.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.196
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:solil.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:solil.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 10.927
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:solil.com:ACwAACiJlwwBsO6lmG93_lEOu3K_hgAT1txza4M",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:solil.com:ACwAAAHrFV4B4T0BTO3nCoXTpOd7A-6pQfG5zOQ",
+     "reason": "label:not_target",
+     "detail": "VP, Finance and Operations"
+    },
+    {
+     "id": "li:solil.com:ACwAAALaiecBUT7P9lWNbfojdvOYNT-8k9g1T4k",
+     "reason": "label:not_target",
+     "detail": "Head of Accounting and Operations"
+    },
+    {
+     "id": "li:solil.com:ACwAAAKV4I0Br_BEqGWF86jHMfHXipqzlT2ZXIM",
+     "reason": "label:not_target",
+     "detail": "Superintendent & Fire Safety Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:solil.com:ACwAABqWhy4Bkj3D_cNw6kfRqwofzkunk4D1yXM",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 4.579
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.007,
+  "llm_usd": 4.7e-05,
+  "total_usd": 0.079,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.079,
+  "usd_per_person": 0.0198
+ },
+ "timings": {
+  "total_seconds": 23.014,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.312,
+   "linkedin": 6.196,
+   "website": 10.927,
+   "extract": 0.0,
+   "label": 4.579,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-solil-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-solil-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.079,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "exa_search": 0.007,
+    "llm_persona": 0.0
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 4.7e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "solil.com",
+    "record_id": "29669e29-671e-4b5a-928a-30f3475831da",
+    "identity": {
+     "attio_name": "Solil Management",
+     "site_name": "Solil Management, LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/solil-management-llc",
+     "linkedin": "https://www.linkedin.com/company/solil-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 4,
+    "by_persona": {
+     "Head of leasing": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of leasing": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-humphreymanagement-com",
+ "label": "loop-oct08-b11-find-humphreymanagement-com",
+ "started": "2026-10-08T21:42:08Z",
+ "ended": "2026-10-08T21:43:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.693
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:humphreymanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.611
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.387
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.046
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:humphreymanagement.com:ACwAAAyCFxsBrL4clD0y77E7XHL_xe-R0jG4yaI",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:humphreymanagement.com:ACwAAAjGIwgBw9G0rW9rPvhfZW1rlm16-Cfi_0s",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "li:humphreymanagement.com:ACwAAAPBhtIBUei3q_waQgoBPJA-JyaEcU_Pf1g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:humphreymanagement.com:ACwAAEyvfq0Bloe0XU3NCi-fShAybcUCnsjF6G4",
+     "reason": "label:not_target",
+     "detail": "Vice President, People & Culture (HR)"
+    },
+    {
+     "id": "li:humphreymanagement.com:ACwAAAn-qvgBd6Awz7WlNjreRzuq6r2WPm3NTOE",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "li:humphreymanagement.com:ACwAAAHWzBsBYc2s49jgxzptUKzD7q07sgkAWSg",
+     "reason": "label:not_target",
+     "detail": "Vice President, Human Resources"
+    },
+    {
+     "id": "web:humphreymanagement.com:waqas-hussain",
+     "reason": "label:not_target",
+     "detail": "Vice President of People & Culture"
+    },
+    {
+     "id": "web:humphreymanagement.com:jamillah-rice",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:humphreymanagement.com:michelle-burlin",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:humphreymanagement.com:shawn-sterling",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager"
+    },
+    {
+     "id": "web:humphreymanagement.com:shawn-broughton",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:humphreymanagement.com:robert-couffer",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Services"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:humphreymanagement.com:ACwAAAXm1WEBdL2rkTjrc-vP8T_Ks7Dc5yGD1rk",
+     "reason": "label:company_mismatch",
+     "detail": "Humphrey Management, LLC DBA Benton Communities"
+    },
+    {
+     "id": "li:humphreymanagement.com:ACwAAAXm1WEBdL2rkTjrc-vP8T_Ks7Dc5yGD1rk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:humphreymanagement.com:ACwAABKe4_QBD-0_siyS-81eo1O5i_tYsEy-agU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 5.62
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:humphreymanagement.com:sheri-mcgowan",
+     "reason": "merge:duplicate",
+     "detail": "li:humphreymanagement.com:ACwAAAXm1WEBdL2rkTjrc-vP8T_Ks7Dc5yGD1rk"
+    },
+    {
+     "id": "li:humphreymanagement.com:ACwAAA2CzFIBjSjLLz2b1Zufwmq9q4KfekDQ3Zk",
+     "reason": "merge:duplicate",
+     "detail": "li:humphreymanagement.com:ACwAAA6EmJAB07yPwxYFRg3zLJ5vr8EIQGXw-Ak"
+    },
+    {
+     "id": "web:humphreymanagement.com:michelle-devastey",
+     "reason": "merge:duplicate",
+     "detail": "li:humphreymanagement.com:ACwAAAgT9mEBYrtjzAEDrv4f7Agr8XAWVw8PtQw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:humphreymanagement.com:ACwAAA2CzFIBjSjLLz2b1Zufwmq9q4KfekDQ3Zk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:humphreymanagement.com:ACwAAA6EmJAB07yPwxYFRg3zLJ5vr8EIQGXw-Ak"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.116,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000689,
+  "total_usd": 0.1167,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.1167,
+  "usd_per_person": 0.0117
+ },
+ "timings": {
+  "total_seconds": 59.358,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.693,
+   "linkedin": 11.611,
+   "website": 40.387,
+   "extract": 0.046,
+   "label": 5.62,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-humphreymanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-humphreymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.1167,
+   "by_kind": {
+    "persona_profile": 0.116,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000105,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "humphreymanagement.com",
+    "record_id": "030540aa-d9e0-4774-8357-224792a68c78",
+    "identity": {
+     "attio_name": "Humphrey Management",
+     "site_name": "Humphrey Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/humphrey-management",
+     "linkedin": "https://www.linkedin.com/company/humphrey-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 8
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://humphreymanagement.com/about-us/"
+    ],
+    "people_found": 10,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 2,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,83 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "e45a93a0-477a-40a8-b2d5-451823bc17a2",
+      "domain": "liveatmagnolia.com",
+      "name": "Magnolia Property Company",
+      "listing_model": "apartment-community",
+      "live_listings": 9,
+      "feed_url": "https://www.liveatmagnolia.com/homes",
+      "category": "no_days",
+      "listing": {
+        "name": "6418 Maple",
+        "address_full": "6418 Maple Ave, Dallas, TX",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.liveatmagnolia.com/homes/tx/dallas/6418-maple/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on Magnolia Property Company's own homes/area directory (liveatmagnolia.com), with its own community page showing available bed/unit types."
+      },
+      "evidence": "liveatmagnolia.com is Magnolia Property Company's own site; its /homes directory lists ~9 live apartment communities across Austin, Dallas, Fort Worth and Houston, each with its own page showing floor plans and bed counts (e.g. 6418 Maple in Dallas). No per-unit days-on-market figures exist for these community pages, consistent with the apartment-community model.",
+      "unknowns": "No explicit days-on-market number could be sourced for any individual unit; per the method, apartment-community operators get no_days with the most specific open thing named."
+    },
+    {
+      "account_id": "0fa95634-6467-4576-a4cb-c0e5720641ff",
+      "domain": "nexuspropertymanagement.com",
+      "name": "Nexus Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "nexuspropertymanagement.com is a national property-management FRANCHISE brand site. Its /forrent page (checked via Exa search) and per-office /leasing and /services pages (e.g. Natick MA, Fall River MA, Hamden CT, Worcester MA) describe only a lead-capture process ('fill out the form... we will contact you if it matches your criteria') with no public addresses, prices, or unit listings anywhere on the domain.",
+      "unknowns": "Could not find any live listing with an address on this domain; individual local franchise offices may have their own listings elsewhere, but nothing is attributable to nexuspropertymanagement.com itself."
+    },
+    {
+      "account_id": "24659897-a52b-446c-afe3-06ed077a3167",
+      "domain": "thectgroupllc.com",
+      "name": "The CT Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "thectgroupllc.com (The CT Group, DC-area, est. 1981) manages affordable/subsidized multifamily housing (LIHTC, HOME, CDBG, HUD) per its /about-us and /leasing-compliance pages. Its /portfolio-references page lists managed communities (Eastgate Townhomes, Buckingham Village, Sandpiper Village, etc.) with no availability, pricing, or application links -- consistent with subsidized-waitlist properties, not open-market live listings.",
+      "unknowns": "Did not check every portfolio property's own site individually; site navigation (about-us, careers, our-experience, our-team, portfolio-references, cart) contains no leasing/availability section at all, so nothing attributable was found."
+    },
+    {
+      "account_id": "7378cb94-cfc4-4381-8267-f1d0595f5b8d",
+      "domain": "chicagoapartmentfinders.com",
+      "name": "Chicago Apartment Finders",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Chicago Apartment Finders is a free apartment-locator/brokerage service (confirmed via company history and third-party descriptions), not a property manager with its own rental stock. It pulls listings from many landlords' buildings and is paid commission by the landlord when a renter signs -- a feed of other parties' listings, not its own.",
+      "unknowns": "No listing on the site is attributable to Chicago Apartment Finders itself as the managing/leasing firm."
+    },
+    {
+      "account_id": "1bf905f4-7352-4ead-bd28-1c26c2ff3b18",
+      "domain": "birchstonecapital.com",
+      "name": "Birchstone Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://birchstoneresidential.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Birchstone Cedar Ridge",
+        "address_full": "6165 Ridge Center Dr, Dallas, TX",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/dallas-tx/birchstone-cedar-ridge/CkBVQ9/",
+        "still_live_on_feed": true,
+        "attribution": "birchstonecapital.com redirects to ashcroftcapital.com, whose /property-management page states Birchstone Residential is Ashcroft Capital's in-house property manager; Birchstone Residential's own site (birchstoneresidential.com) lists Birchstone Cedar Ridge as a managed community, and Cedar Ridge's own listing page (Zillow apartments) shows 10+ available units under the Birchstone Cedar Ridge name/branding."
+      },
+      "evidence": "birchstonecapital.com is Ashcroft Capital's domain; Ashcroft's own /property-management page names Birchstone Residential as its in-house, exclusive property manager (not a third party), and birchstoneresidential.com lists its own portfolio of communities (Birchstone Waterleigh, Birchstone Northlake, Birchstone Cedar Ridge, etc.) each with live availability pages. This is a per-unit apartment-community feed with no per-unit days-on-market data published.",
+      "unknowns": "No explicit days-on-market figure found for any unit; per the apartment-community rule this is no_days by design. Did not independently verify every one of the ~10+ communities is still live today beyond Cedar Ridge and Northlake."
+    }
+  ]
+}

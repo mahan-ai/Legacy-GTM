@@ -1,0 +1,319 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-pacificcrestre-com",
+ "label": "loop-oct09-b20-find-pacificcrestre-com",
+ "started": "2026-10-09T16:31:09Z",
+ "ended": "2026-10-09T16:32:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.384
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:pacificcrestre.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.55
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:pacificcrestre.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 61.434
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.272
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:pacificcrestre.com:ACwAAAhmCGkBtKFHJxFDiYe-cq5YpdLMXpQjWU0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing"
+    },
+    {
+     "id": "li:pacificcrestre.com:ACwAABuZPg8BCajXJGDrEQvrr1UjvtdaDPLKajM",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "web:pacificcrestre.com:rea-rivera",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing"
+    },
+    {
+     "id": "web:pacificcrestre.com:nigel-romeijn",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager"
+    },
+    {
+     "id": "web:pacificcrestre.com:alfred-anderson",
+     "reason": "label:not_target",
+     "detail": "Director of Investment Sales"
+    },
+    {
+     "id": "web:pacificcrestre.com:amy-beedon",
+     "reason": "label:not_target",
+     "detail": "Director of Property Accounting"
+    },
+    {
+     "id": "web:pacificcrestre.com:aurora-iadanza",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pacificcrestre.com:joy-campbell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pacificcrestre.com:eric-balaban",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pacificcrestre.com:alan-wileman",
+     "reason": "label:not_target",
+     "detail": "Investment Sales Associate"
+    },
+    {
+     "id": "web:pacificcrestre.com:isabelle-lopez",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:pacificcrestre.com:keina-ishiyama",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:pacificcrestre.com:sydney-shaw",
+     "reason": "label:not_target",
+     "detail": "HR / Training Coordinator"
+    },
+    {
+     "id": "web:pacificcrestre.com:susan-zhao",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pacificcrestre.com:ACwAAAwz-zwBwWhA0LNIfaM73AOnqvQ9Ghs6ZhQ",
+     "reason": "label:company_mismatch",
+     "detail": "Pacific Crest Real Estate Advisors"
+    },
+    {
+     "id": "li:pacificcrestre.com:ACwAAAwz-zwBwWhA0LNIfaM73AOnqvQ9Ghs6ZhQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:pacificcrestre.com:angie-bentler",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.396
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:pacificcrestre.com:lauren-piper",
+     "reason": "merge:duplicate",
+     "detail": "li:pacificcrestre.com:ACwAAAntsQEB7wmeKuAZ_YWKToQDo3aopvXWvCs"
+    },
+    {
+     "id": "web:pacificcrestre.com:john-stoner",
+     "reason": "merge:duplicate",
+     "detail": "li:pacificcrestre.com:ACwAAAH7-_4BPtdntATIofwflcaydUCQT_TIzZk"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.084,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000715,
+  "total_usd": 0.0847,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0847,
+  "usd_per_person": 0.0169
+ },
+ "timings": {
+  "total_seconds": 82.036,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.384,
+   "linkedin": 11.55,
+   "website": 61.434,
+   "extract": 0.272,
+   "label": 6.396,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-pacificcrestre-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-pacificcrestre-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0847,
+   "by_kind": {
+    "persona_profile": 0.084,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000118,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pacificcrestre.com",
+    "record_id": "6a8e497f-6c86-407a-b150-a185b4a2219d",
+    "identity": {
+     "attio_name": "Pacific Crest Real Estate",
+     "site_name": "Pacific Crest Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pacific-crest-property-management",
+     "linkedin": "https://www.linkedin.com/company/pacific-crest-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://pacificcrestre.com/leadership-team/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 1,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

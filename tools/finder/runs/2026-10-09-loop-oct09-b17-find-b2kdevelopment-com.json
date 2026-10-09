@@ -1,0 +1,476 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-b2kdevelopment-com",
+ "label": "loop-oct09-b17-find-b2kdevelopment-com",
+ "started": "2026-10-09T16:20:10Z",
+ "ended": "2026-10-09T16:21:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.264
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:b2kdevelopment.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.871
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 58.912
+  },
+  {
+   "name": "extract",
+   "arrived": 42,
+   "passed": 42,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.402
+  },
+  {
+   "name": "label",
+   "arrived": 55,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:b2kdevelopment.com:ACwAAAEOBsQBR-G87SP15R0C_V11J-h9HxXExXI",
+     "reason": "label:not_current",
+     "detail": "CFO Emeritus"
+    },
+    {
+     "id": "li:b2kdevelopment.com:ACwAAANSBgcBG-1n88D3r2yGFwvUAY5_6ltQEmg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing"
+    },
+    {
+     "id": "li:b2kdevelopment.com:ACwAADBOrzMBTsJpywTkyHwYh9c1wYz9QYjQo1g",
+     "reason": "label:not_target",
+     "detail": "Project Engineer"
+    },
+    {
+     "id": "li:b2kdevelopment.com:ACwAABembZwBK-EiuByBEiaJhAeXx8KGxfmgGxo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:jan-burman",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:b2kdevelopment.com:craig-masheb",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:nicholas-cappadora",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:jessica-colabella",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:joshua-edwards",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:adam-hayes",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:b2kdevelopment.com:thomas-erendits",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:b2kdevelopment.com:catarina-dias",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:b2kdevelopment.com:elizabeth-albanese",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager"
+    },
+    {
+     "id": "web:b2kdevelopment.com:winnie-muscatella",
+     "reason": "label:not_target",
+     "detail": "Office Administrator"
+    },
+    {
+     "id": "web:b2kdevelopment.com:laurie-perri",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:b2kdevelopment.com:ellen-antonucci",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales & Marketing"
+    },
+    {
+     "id": "web:b2kdevelopment.com:collin-gabriel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:debra-mcaleese",
+     "reason": "label:not_target",
+     "detail": "Options Sales Manager"
+    },
+    {
+     "id": "web:b2kdevelopment.com:meladie-daly",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:b2kdevelopment.com:zachary-mansour",
+     "reason": "label:not_target",
+     "detail": "Director of Residential Sales"
+    },
+    {
+     "id": "web:b2kdevelopment.com:nick-masem",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction & Operations"
+    },
+    {
+     "id": "web:b2kdevelopment.com:peter-wicik",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:annette-alfieri",
+     "reason": "label:not_target",
+     "detail": "Controller, Construction"
+    },
+    {
+     "id": "web:b2kdevelopment.com:diane-ambrosio",
+     "reason": "label:title_noise",
+     "detail": "Assistant Project Manager/Executive Assistant"
+    },
+    {
+     "id": "web:b2kdevelopment.com:jason-delucia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:patrick-brennan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:arsen-duverger",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:brandon-solomon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:abigail-neugebauer",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing"
+    },
+    {
+     "id": "web:b2kdevelopment.com:amanda-elshiekh",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Marketing and Communications"
+    },
+    {
+     "id": "web:b2kdevelopment.com:samantha-fischgrund",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:kristen-celender",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources, Ultimate Care"
+    },
+    {
+     "id": "web:b2kdevelopment.com:mark-paretti",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:shawn-philp",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:jacques-preval",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:maureen-scalesi",
+     "reason": "label:not_target",
+     "detail": "Vice President of Quality & Compliance, Ultimate Care"
+    },
+    {
+     "id": "web:b2kdevelopment.com:kyra-sosnow",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:jennifer-tauber",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:b2kdevelopment.com:brian-white",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:b2kdevelopment.com:ACwAAAcYzEIB-UDmHQ93KUJzqYk6MKrFufr_We4",
+     "reason": "label:company_mismatch",
+     "detail": "B2K Development (Formally Engel Burman)"
+    },
+    {
+     "id": "li:b2kdevelopment.com:ACwAAAcYzEIB-UDmHQ93KUJzqYk6MKrFufr_We4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:b2kdevelopment.com:ACwAABkaVF0BVuAeurSWHUAoqxXI0irkkHQhtgI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:b2kdevelopment.com:jon-weiss",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:b2kdevelopment.com:amy-silvamagalhaes",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:b2kdevelopment.com:eileen-rainer",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.995
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:b2kdevelopment.com:krishna-grego",
+     "reason": "merge:duplicate",
+     "detail": "li:b2kdevelopment.com:ACwAAAcYzEIB-UDmHQ93KUJzqYk6MKrFufr_We4"
+    },
+    {
+     "id": "web:b2kdevelopment.com:steven-krieger",
+     "reason": "merge:duplicate",
+     "detail": "li:b2kdevelopment.com:ACwAAChmkH0BCnQpyQW1xiiwGNzs9arkpVK7f88"
+    },
+    {
+     "id": "web:b2kdevelopment.com:jon-weiss",
+     "reason": "merge:duplicate",
+     "detail": "li:b2kdevelopment.com:ACwAABkaVF0BVuAeurSWHUAoqxXI0irkkHQhtgI"
+    },
+    {
+     "id": "li:b2kdevelopment.com:ACwAAAL5bLkBzGoLYCJCNtfhpOEHsE0wQpfbjjc",
+     "reason": "merge:duplicate",
+     "detail": "li:b2kdevelopment.com:ACwAAE7eZr4BSqtpgf0NvP1BtQNeJxmO4D9PuCo"
+    },
+    {
+     "id": "web:b2kdevelopment.com:david-burman",
+     "reason": "merge:duplicate",
+     "detail": "li:b2kdevelopment.com:ACwAAE7eZr4BSqtpgf0NvP1BtQNeJxmO4D9PuCo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:b2kdevelopment.com:ACwAAAL5bLkBzGoLYCJCNtfhpOEHsE0wQpfbjjc",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:b2kdevelopment.com:ACwAAE7eZr4BSqtpgf0NvP1BtQNeJxmO4D9PuCo"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.096,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001469,
+  "total_usd": 0.0975,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0975,
+  "usd_per_person": 0.0089
+ },
+ "timings": {
+  "total_seconds": 100.445,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.264,
+   "linkedin": 11.871,
+   "website": 58.912,
+   "extract": 0.402,
+   "label": 28.995,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-b2kdevelopment-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-b2kdevelopment-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0975,
+   "by_kind": {
+    "persona_profile": 0.096,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 21,
+    "distinct_rows": 21,
+    "batches": 1,
+    "answered": 21,
+    "retried": 0,
+    "usd": 0.000504,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "b2kdevelopment.com",
+    "record_id": "38e695ee-e4f3-431c-8fc5-4b480382540f",
+    "identity": {
+     "attio_name": "B2k Development",
+     "site_name": "B2K Development",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/b2k-development",
+     "linkedin": "https://www.linkedin.com/company/b2k-development",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://b2kdevelopment.com/leadership/"
+    ],
+    "people_found": 11,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 2,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 2,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 3,
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

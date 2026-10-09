@@ -1,0 +1,262 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-arbuilding-com",
+ "label": "loop-oct09-b16-find-arbuilding-com",
+ "started": "2026-10-09T12:04:17Z",
+ "ended": "2026-10-09T12:07:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.998
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:arbuilding.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:arbuilding.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 49.844
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:arbuilding.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:arbuilding.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:arbuilding.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 152.529
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:arbuilding.com:ACwAAAJWhrQBS5Dhf4XhBize068EfWn1jSThDTA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:arbuilding.com:ACwAAAxK09gBRydA18X5hURmpvBFc9-luTupw3U",
+     "reason": "label:not_target",
+     "detail": "Maintenance Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:arbuilding.com:ACwAAAdWsyMBLYsDukJenp0OFDmw_j70SG7UkYo",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:arbuilding.com:ACwAACqoCwUBY9q7HIqc31So_wP6gHeTKwi9xqE",
+     "reason": "label:company_mismatch",
+     "detail": "A.R. Building Company"
+    },
+    {
+     "id": "li:arbuilding.com:ACwAACqoCwUBY9q7HIqc31So_wP6gHeTKwi9xqE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.013
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000196,
+  "total_usd": 0.0702,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0702,
+  "usd_per_person": 0.0351
+ },
+ "timings": {
+  "total_seconds": 218.384,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.998,
+   "linkedin": 49.844,
+   "website": 152.529,
+   "extract": 0.0,
+   "label": 15.013,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-arbuilding-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-arbuilding-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0702,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000196,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "arbuilding.com",
+    "record_id": "3c9c8a87-2082-47e7-a40f-483b1881383c",
+    "identity": {
+     "attio_name": "Ar Building Company",
+     "site_name": "A.R. Building Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/a.r.-building-company",
+     "linkedin": "https://www.linkedin.com/company/a.r.-building-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

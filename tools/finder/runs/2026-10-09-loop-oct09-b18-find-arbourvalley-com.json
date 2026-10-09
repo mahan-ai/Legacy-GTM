@@ -1,0 +1,280 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-arbourvalley-com",
+ "label": "loop-oct09-b18-find-arbourvalley-com",
+ "started": "2026-10-09T16:22:36Z",
+ "ended": "2026-10-09T16:23:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.315
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:arbourvalley.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.714
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.662
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "xr:arbourvalley.com:8",
+     "reason": "extract:duplicate",
+     "detail": "Eddie Gillenwater / VP Business Development"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:arbourvalley.com:ACwAADHUTwYBVQKZT-q36OVisv7xnUf4uxYX3zM",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:arbourvalley.com:ACwAAAIPtgcBmi_zaVbaMBNhkKyj1h_oTxpZmRM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:arbourvalley.com:eddie-gillenwater",
+     "reason": "label:not_target",
+     "detail": "VP Business Development"
+    },
+    {
+     "id": "web:arbourvalley.com:lynn-miskell",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:arbourvalley.com:rob-hediger",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:arbourvalley.com:debra-kinder",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:arbourvalley.com:jonas-woolbright",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:arbourvalley.com:ACwAAEktFOYB5jXryHQA13Iwx8_wEqYcYv7kbNI",
+     "reason": "label:company_mismatch",
+     "detail": "Arbour Valley Development"
+    },
+    {
+     "id": "li:arbourvalley.com:ACwAAEktFOYB5jXryHQA13Iwx8_wEqYcYv7kbNI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.302
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:arbourvalley.com:sam-johnston",
+     "reason": "merge:duplicate",
+     "detail": "li:arbourvalley.com:ACwAAAJm_W4Bni8gchZ1Z8PvRmKGhQgheln0ofg"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000807,
+  "total_usd": 0.0688,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0688,
+  "usd_per_person": 0.0063
+ },
+ "timings": {
+  "total_seconds": 76.015,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.315,
+   "linkedin": 12.714,
+   "website": 41.662,
+   "extract": 0.021,
+   "label": 20.302,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-arbourvalley-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-arbourvalley-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0688,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000304,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "arbourvalley.com",
+    "record_id": "3ed84f68-9196-4ace-be18-7b002e77b235",
+    "identity": {
+     "attio_name": "Arbour Valley Communities",
+     "site_name": "Arbour Valley Communities",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/arbour-valley-development",
+     "linkedin": "https://www.linkedin.com/company/arbour-valley-development",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.arbourvalley.com/capabilities/asset-management/",
+     "https://www.arbourvalley.com/capabilities/property-management/",
+     "https://www.arbourvalley.com/team/"
+    ],
+    "people_found": 11,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 6,
+   "linkedin, website": 1,
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

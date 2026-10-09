@@ -1,0 +1,91 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-08-loop-oct08-rc3-openers-openers-prepare",
+ "label": "loop-oct08-rc3-openers-openers-prepare",
+ "started": "2026-10-08T22:23:40Z",
+ "ended": "2026-10-08T22:23:40Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 18,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "19044aa2-73b2-4a01-b506-c2029ac35801",
+     "reason": "openers:not_sales",
+     "detail": "row 1 (detpro.com): lane content"
+    },
+    {
+     "id": "728678cf-48ea-48c7-b44f-380090c29d47",
+     "reason": "openers:held",
+     "detail": "row 2 (dynastymgmt.com): pick is held"
+    },
+    {
+     "id": "73f00ef2-b5ab-47a0-aba6-55527b8015ee",
+     "reason": "openers:held",
+     "detail": "row 3 (raleighproperty.management): pick is held"
+    },
+    {
+     "id": "570f3cab-6f5a-413a-8974-014da49f3c7f",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (wishtan.com): lane content"
+    },
+    {
+     "id": "064df9a6-9ba7-49f4-9ff7-54f49274c1db",
+     "reason": "openers:not_sales",
+     "detail": "row 7 (raleighproperty.management): lane content"
+    },
+    {
+     "id": "26b99b32-1044-4160-9852-85d99bfdfbc7",
+     "reason": "openers:not_sales",
+     "detail": "row 8 (hispanichousingdevelopment.com): lane content"
+    },
+    {
+     "id": "416e28ab-1faf-49d9-b39a-fd01f87f5b1f",
+     "reason": "openers:held",
+     "detail": "row 9 (heritageproperties.com): pick is held"
+    },
+    {
+     "id": "2f8a0049-6a6f-43c6-a467-7c63b06d1a45",
+     "reason": "openers:held",
+     "detail": "row 11 (monticelloproperties.com): pick is held"
+    },
+    {
+     "id": "1b87735d-f61f-42ad-9271-e0735b385b65",
+     "reason": "openers:not_sales",
+     "detail": "row 14 (realpropertymanagementcolorado.com): lane content"
+    },
+    {
+     "id": "31a068bf-b451-44e6-b5b5-d5ff0ed194d2",
+     "reason": "openers:not_sales",
+     "detail": "row 17 (allenmorris.com): lane podcast"
+    },
+    {
+     "id": "ebbd3396-583c-4629-89bf-6df19adceebd",
+     "reason": "openers:held",
+     "detail": "row 18 (realtyresourcesmanagement.com): pick is held"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-08-loop-oct08-rc3-openers",
+  "today": "2026-10-08",
+  "source": "tools/planner/runs/2026-10-06-loop-oct08-rc3-final-plan.json",
+  "prompts": [
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-08-loop-oct08-rc3-openers/prompts/openers-01.md"
+  ]
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-nustyle-net",
+ "label": "loop-oct09-b13-find-nustyle-net",
+ "started": "2026-10-09T12:15:52Z",
+ "ended": "2026-10-09T12:16:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.362
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:nustyle.net:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:nustyle.net:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/nustyle-development)"
+    }
+   ],
+   "seconds": 12.869
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:nustyle.net",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:nustyle.net",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 5.732
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:nustyle.net:ACwAABSfGswB1oOL5ah9PZoJIW2g3MMtDdznifk",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nustyle.net:ACwAACCojpoBP_i6Gvsyanq-ZU0pvmMNKRIyPsg",
+     "reason": "label:company_mismatch",
+     "detail": "Nustyle Ent"
+    },
+    {
+     "id": "li:nustyle.net:ACwAACCojpoBP_i6Gvsyanq-ZU0pvmMNKRIyPsg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nustyle.net:ACwAADA_mPQBHfz2OTn7ohg1WNclH6OYQ354fHs",
+     "reason": "label:company_mismatch",
+     "detail": "Nustyle Development Corporation "
+    },
+    {
+     "id": "li:nustyle.net:ACwAADA_mPQBHfz2OTn7ohg1WNclH6OYQ354fHs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nustyle.net:ACwAAC95i08BGnlWtEy0OtrtpsTc_oMnOWV9XXg",
+     "reason": "label:company_mismatch",
+     "detail": "Nustyle Development Corporation "
+    },
+    {
+     "id": "li:nustyle.net:ACwAAC95i08BGnlWtEy0OtrtpsTc_oMnOWV9XXg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nustyle.net:ACwAAE3dnCIB7tItGdYhhWt1RQIpyHY50MOjnD4",
+     "reason": "label:company_mismatch",
+     "detail": "Nustyle Development Corporation "
+    },
+    {
+     "id": "li:nustyle.net:ACwAAE3dnCIB7tItGdYhhWt1RQIpyHY50MOjnD4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nustyle.net:ACwAAC852E8B-h9FZqNqQMp3UH4VInnapp10k64",
+     "reason": "label:company_mismatch",
+     "detail": "Nustyle Development Corporation "
+    },
+    {
+     "id": "li:nustyle.net:ACwAAC852E8B-h9FZqNqQMp3UH4VInnapp10k64",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nustyle.net:ACwAAE16NzQB-HoW7p-ohcn8gt8Y28VtJ6Z4QKU",
+     "reason": "label:company_mismatch",
+     "detail": "Nustyle Development Corporation"
+    },
+    {
+     "id": "li:nustyle.net:ACwAAE16NzQB-HoW7p-ohcn8gt8Y28VtJ6Z4QKU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nustyle.net:ACwAACPpLnEBxYgDaII_yIJ9m8-MXmbOAOd3DQ4",
+     "reason": "label:company_mismatch",
+     "detail": "Nustyle Development Corporation "
+    },
+    {
+     "id": "li:nustyle.net:ACwAACPpLnEBxYgDaII_yIJ9m8-MXmbOAOd3DQ4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nustyle.net:ACwAADHDSTkBT6V9Y8tymmdJjuC753vELKyEJMw",
+     "reason": "label:company_mismatch",
+     "detail": "Nustyle Development Corporation "
+    },
+    {
+     "id": "li:nustyle.net:ACwAADHDSTkBT6V9Y8tymmdJjuC753vELKyEJMw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nustyle.net:ACwAABSfGswB1oOL5ah9PZoJIW2g3MMtDdznifk",
+     "reason": "label:company_mismatch",
+     "detail": "KelCon"
+    }
+   ],
+   "seconds": 15.461
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0855,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000227,
+  "total_usd": 0.0997,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0997,
+  "usd_per_person": 0.0125
+ },
+ "timings": {
+  "total_seconds": 34.424,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.362,
+   "linkedin": 12.869,
+   "website": 5.732,
+   "extract": 0.0,
+   "label": 15.461,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-nustyle-net-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-nustyle-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0997,
+   "by_kind": {
+    "persona_profile": 0.0855,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000227,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "nustyle.net",
+    "record_id": "154460e2-7c82-4500-be23-aba6fe80a528",
+    "identity": {
+     "attio_name": "Nustyle Development",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nustyle-development",
+     "linkedin": "https://www.linkedin.com/company/nustyle-development",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/nustyle-development)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

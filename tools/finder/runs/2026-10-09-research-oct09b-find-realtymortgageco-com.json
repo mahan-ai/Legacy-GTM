@@ -1,0 +1,319 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-realtymortgageco-com",
+ "label": "research-oct09b-find-realtymortgageco-com",
+ "started": "2026-10-09T13:23:31Z",
+ "ended": "2026-10-09T13:27:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.153
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:realtymortgageco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.489
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 58.69
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "xr:realtymortgageco.com:2",
+     "reason": "extract:duplicate",
+     "detail": "Harold D. Rider / Chairman Emeritus"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.038
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:realtymortgageco.com:ACwAADVfxBoBBC9hd4NvJgAVVjSrgeyCMnkZMYk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:realtymortgageco.com:ACwAAAaBLyABbnsnSB_dJ_DqWeyZfmqHCNUzeFo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:realtymortgageco.com:ACwAAEnae3wBGuq08cij5oEiVtWcN3G_zUjr6u8",
+     "reason": "label:not_target",
+     "detail": "Maintenance Engineer"
+    },
+    {
+     "id": "web:realtymortgageco.com:anna-cebulak",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtymortgageco.com:mary-francissen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtymortgageco.com:aggie-jaworski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtymortgageco.com:sonya-ivory",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtymortgageco.com:tashena-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtymortgageco.com:fred-velasquez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtymortgageco.com:stephen-ragalie",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtymortgageco.com:margarita-guzman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtymortgageco.com:kim-longston",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:realtymortgageco.com:patrick-schaffer",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:realtymortgageco.com:ACwAAAJKzBABLxn6l6qUzndGxnaUTVvtJ2EPw10",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:realtymortgageco.com:ACwAAAaBLyABbnsnSB_dJ_DqWeyZfmqHCNUzeFo",
+     "reason": "label:company_mismatch",
+     "detail": "Realty & Mortgage Topics Dot Com"
+    }
+   ],
+   "seconds": 19.615
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:realtymortgageco.com:ACwAAAJKzBABLxn6l6qUzndGxnaUTVvtJ2EPw10",
+     "reason": "merge:duplicate",
+     "detail": "li:realtymortgageco.com:ACwAAAMZ-wgBcxgv0W0g-Q1j-DBATKeHPL5QS1k"
+    },
+    {
+     "id": "web:realtymortgageco.com:harold-rider",
+     "reason": "merge:duplicate",
+     "detail": "li:realtymortgageco.com:ACwAAAMZ-wgBcxgv0W0g-Q1j-DBATKeHPL5QS1k"
+    },
+    {
+     "id": "web:realtymortgageco.com:hugh-rider",
+     "reason": "merge:duplicate",
+     "detail": "li:realtymortgageco.com:ACwAAAK05BcB8o5XioQ7jX0cGs0AO2G6LL2SNhg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:realtymortgageco.com:ACwAAAJKzBABLxn6l6qUzndGxnaUTVvtJ2EPw10",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:realtymortgageco.com:ACwAAAMZ-wgBcxgv0W0g-Q1j-DBATKeHPL5QS1k"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000701,
+  "total_usd": 0.0887,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0887,
+  "usd_per_person": 0.0111
+ },
+ "timings": {
+  "total_seconds": 89.986,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.153,
+   "linkedin": 11.489,
+   "website": 58.69,
+   "extract": 0.038,
+   "label": 19.615,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-realtymortgageco-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-realtymortgageco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0887,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000306,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "realtymortgageco.com",
+    "record_id": "79d86002-c9e5-4824-8831-e412eff2f173",
+    "identity": {
+     "attio_name": "Realty & Mortgage",
+     "site_name": "Realty & Mortgage Co.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/realty-&-mortgage-co.",
+     "linkedin": "https://www.linkedin.com/company/realty-&-mortgage-co.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://realtymortgageco.com/team/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

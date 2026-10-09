@@ -1,0 +1,518 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-dakotacommercial-com",
+ "label": "research-oct09-find-dakotacommercial-com",
+ "started": "2026-10-09T12:23:57Z",
+ "ended": "2026-10-09T12:25:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.756
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:dakotacommercial.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.418
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 64.23
+  },
+  {
+   "name": "extract",
+   "arrived": 39,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "xr:dakotacommercial.com:14",
+     "reason": "extract:duplicate",
+     "detail": "Logan Houghton / Agent | Grand Forks Office | Commercial & Residential Sales"
+    },
+    {
+     "id": "xr:dakotacommercial.com:19",
+     "reason": "extract:incomplete_name",
+     "detail": "Nicole / Administrative Specialist"
+    },
+    {
+     "id": "xr:dakotacommercial.com:20",
+     "reason": "extract:incomplete_name",
+     "detail": "Tammy / Property Manager-Fieldhouse at Memorial Village"
+    },
+    {
+     "id": "xr:dakotacommercial.com:21",
+     "reason": "extract:incomplete_name",
+     "detail": "Andrea / Property Manager - Hyslop at Memorial Village"
+    },
+    {
+     "id": "xr:dakotacommercial.com:22",
+     "reason": "extract:incomplete_name",
+     "detail": "Suzanne / Property Manager - Campus Place"
+    },
+    {
+     "id": "xr:dakotacommercial.com:23",
+     "reason": "extract:incomplete_name",
+     "detail": "Heather / Property Manager - Parkwood Senior Living 55+"
+    },
+    {
+     "id": "xr:dakotacommercial.com:24",
+     "reason": "extract:incomplete_name",
+     "detail": "Emma / Property Manager"
+    },
+    {
+     "id": "xr:dakotacommercial.com:25",
+     "reason": "extract:incomplete_name",
+     "detail": "Corrine / Property Manager"
+    },
+    {
+     "id": "xr:dakotacommercial.com:26",
+     "reason": "extract:incomplete_name",
+     "detail": "Allison / Property Manager"
+    },
+    {
+     "id": "xr:dakotacommercial.com:27",
+     "reason": "extract:incomplete_name",
+     "detail": "Coby / Property Manager Assistant - Campus Place"
+    },
+    {
+     "id": "xr:dakotacommercial.com:28",
+     "reason": "extract:incomplete_name",
+     "detail": "Bre / Property Management Assistant - Parkwood Senior Living 55+"
+    },
+    {
+     "id": "xr:dakotacommercial.com:29",
+     "reason": "extract:incomplete_name",
+     "detail": "Chloe / Leasing Specialist - Fieldhouse at Memorial Village"
+    },
+    {
+     "id": "xr:dakotacommercial.com:30",
+     "reason": "extract:incomplete_name",
+     "detail": "Jim / Maintenance Supervisor"
+    },
+    {
+     "id": "xr:dakotacommercial.com:31",
+     "reason": "extract:incomplete_name",
+     "detail": "Robert / Maintenance Technician"
+    },
+    {
+     "id": "xr:dakotacommercial.com:32",
+     "reason": "extract:incomplete_name",
+     "detail": "Lacy / Maintenance Technician"
+    },
+    {
+     "id": "xr:dakotacommercial.com:33",
+     "reason": "extract:incomplete_name",
+     "detail": "Lee / Maintenance Technician"
+    },
+    {
+     "id": "xr:dakotacommercial.com:34",
+     "reason": "extract:incomplete_name",
+     "detail": "April / Maintenance Technician"
+    },
+    {
+     "id": "xr:dakotacommercial.com:35",
+     "reason": "extract:incomplete_name",
+     "detail": "Allen / Maintenance Technician"
+    },
+    {
+     "id": "xr:dakotacommercial.com:36",
+     "reason": "extract:incomplete_name",
+     "detail": "Taylor / Maintenance Technician"
+    },
+    {
+     "id": "xr:dakotacommercial.com:37",
+     "reason": "extract:incomplete_name",
+     "detail": "Chad / Maintenance Technician - Parkwood Senior Living 55+"
+    },
+    {
+     "id": "xr:dakotacommercial.com:38",
+     "reason": "extract:incomplete_name",
+     "detail": "Davis / Preventative Maintenance Technician"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:dakotacommercial.com:0",
+     "reason": "extract:site_email",
+     "detail": "kritterman@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:1",
+     "reason": "extract:site_email",
+     "detail": "ddunham@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:2",
+     "reason": "extract:site_email",
+     "detail": "critterman@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:4",
+     "reason": "extract:site_email",
+     "detail": "mwoinarowicz@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:5",
+     "reason": "extract:site_email",
+     "detail": "cwifall@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:6",
+     "reason": "extract:site_email",
+     "detail": "lhoughton@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:7",
+     "reason": "extract:site_email",
+     "detail": "cregan@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:8",
+     "reason": "extract:site_email",
+     "detail": "neal@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:11",
+     "reason": "extract:site_email",
+     "detail": "lclemetson@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:12",
+     "reason": "extract:site_email",
+     "detail": "jritterman@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:13",
+     "reason": "extract:site_email",
+     "detail": "lmclean@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:15",
+     "reason": "extract:site_email",
+     "detail": "ckuhn@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:16",
+     "reason": "extract:site_email",
+     "detail": "ksimmons@dakotacommercial.com"
+    },
+    {
+     "id": "xr:dakotacommercial.com:17",
+     "reason": "extract:site_email",
+     "detail": "ikraemer@dakotacommercial.com"
+    }
+   ],
+   "seconds": 0.058
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:dakotacommercial.com:ACwAABxOJIoBIT8crMFGb1HFrujv701HMUdiP_8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dakotacommercial.com:courtney-ritterman",
+     "reason": "label:not_target",
+     "detail": "Executive Property Manager"
+    },
+    {
+     "id": "web:dakotacommercial.com:holly-vansantenknipe",
+     "reason": "label:not_target",
+     "detail": "Executive Administrator | Realtor"
+    },
+    {
+     "id": "web:dakotacommercial.com:michelle-woinarowicz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dakotacommercial.com:charlene-wifall",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:dakotacommercial.com:logan-houghton",
+     "reason": "label:not_target",
+     "detail": "Property Management Accountant"
+    },
+    {
+     "id": "web:dakotacommercial.com:curtis-regan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dakotacommercial.com:neal-beitelspacher",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dakotacommercial.com:duane-wages",
+     "reason": "label:not_target",
+     "detail": "Agent | Grand Forks Office | Commercial & Residential Sales"
+    },
+    {
+     "id": "web:dakotacommercial.com:jerry-youngberg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dakotacommercial.com:lauren-clemetson",
+     "reason": "label:not_target",
+     "detail": "Agent | Grand Forks Office | Commercial & Residential Sales"
+    },
+    {
+     "id": "web:dakotacommercial.com:jake-ritterman",
+     "reason": "label:not_target",
+     "detail": "Agent | Grand Forks Office | Commercial & Residential Sales"
+    },
+    {
+     "id": "web:dakotacommercial.com:liza-mclean",
+     "reason": "label:not_target",
+     "detail": "Agent | Grand Forks Office | Commercial & Residential Sales"
+    },
+    {
+     "id": "web:dakotacommercial.com:chelsie-kuhn",
+     "reason": "label:not_target",
+     "detail": "Agent | Grand Forks Office | Commercial & Residential Sales"
+    },
+    {
+     "id": "web:dakotacommercial.com:kylie-simmons",
+     "reason": "label:not_target",
+     "detail": "Agent | Grand Forks Office | Commercial & Residential Sales"
+    },
+    {
+     "id": "web:dakotacommercial.com:isabelle-kraemer",
+     "reason": "label:not_target",
+     "detail": "Agent | Grand Forks Office | Commercial & Residential Sales"
+    },
+    {
+     "id": "web:dakotacommercial.com:kyle-anderson",
+     "reason": "label:not_target",
+     "detail": "Agent | Grand Forks Office | Commercial Sales"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dakotacommercial.com:ACwAAAY2mMgBSdN7OST0dLrsG_ai6yIotr15BYU",
+     "reason": "label:company_mismatch",
+     "detail": "Dakota Commercial Services"
+    },
+    {
+     "id": "li:dakotacommercial.com:ACwAAAY2mMgBSdN7OST0dLrsG_ai6yIotr15BYU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.448
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:dakotacommercial.com:kevin-ritterman",
+     "reason": "merge:duplicate",
+     "detail": "li:dakotacommercial.com:ACwAACNcaW4BwYsa2GaNS7z_8OBRdFQUTmg7ql8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dakotacommercial.com:ACwAACNcaW4BwYsa2GaNS7z_8OBRdFQUTmg7ql8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACNcaW4BwYsa2GaNS7z_8OBRdFQUTmg7ql8 -> https://www.linkedin.com/in/kevin-ritterman-262124390"
+    },
+    {
+     "id": "li:dakotacommercial.com:ACwAABA_9J4BzJVvteCWEzjMUol_bZ2R_6oyZdU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABA_9J4BzJVvteCWEzjMUol_bZ2R_6oyZdU -> https://www.linkedin.com/in/dakota-commercial-1ba37677"
+    },
+    {
+     "id": "li:dakotacommercial.com:ACwAABn1ASkBxUB1-NHiAtsHQYUv_buZvNYIMmk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABn1ASkBxUB1-NHiAtsHQYUv_buZvNYIMmk -> https://www.linkedin.com/in/mikayla-grunseth-b49a15101"
+    },
+    {
+     "id": "li:dakotacommercial.com:ACwAAAY2mMgBSdN7OST0dLrsG_ai6yIotr15BYU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAY2mMgBSdN7OST0dLrsG_ai6yIotr15BYU -> https://www.linkedin.com/in/nita-illsley-a34ab02a"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001178,
+  "total_usd": 0.0692,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0692,
+  "usd_per_person": 0.0099
+ },
+ "timings": {
+  "total_seconds": 99.911,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.756,
+   "linkedin": 11.418,
+   "website": 64.23,
+   "extract": 0.058,
+   "label": 22.448,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-dakotacommercial-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-dakotacommercial-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-dakotacommercial-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0692,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000299,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dakotacommercial.com",
+    "record_id": "0a9b27ce-24b3-4b7d-a35f-2c29704daf9c",
+    "identity": {
+     "attio_name": "Dakota Commercial",
+     "site_name": "Dakota Commercial",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dakota-commercial",
+     "linkedin": "https://www.linkedin.com/company/dakota-commercial",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.dakotacommercial.com/contact/about-us/"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

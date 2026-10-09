@@ -1,0 +1,223 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-08-loop-oct08-rc3-review",
+ "label": "loop-oct08-rc3-review",
+ "started": "2026-10-08T22:31:40Z",
+ "ended": "2026-10-08T22:31:58Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 18,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "19044aa2-73b2-4a01-b506-c2029ac35801",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "570f3cab-6f5a-413a-8974-014da49f3c7f",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "064df9a6-9ba7-49f4-9ff7-54f49274c1db",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "26b99b32-1044-4160-9852-85d99bfdfbc7",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "2f8a0049-6a6f-43c6-a467-7c63b06d1a45",
+     "reason": "review:missing_variable",
+     "detail": "2f8a0049-6a6f-43c6-a467-7c63b06d1a45 outreach_hook"
+    },
+    {
+     "id": "1b87735d-f61f-42ad-9271-e0735b385b65",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "ebbd3396-583c-4629-89bf-6df19adceebd",
+     "reason": "review:missing_variable",
+     "detail": "ebbd3396-583c-4629-89bf-6df19adceebd outreach_hook"
+    }
+   ],
+   "flags": [
+    {
+     "id": "31a068bf-b451-44e6-b5b5-d5ff0ed194d2",
+     "reason": "review:unchanged",
+     "detail": "31a068bf-b451-44e6-b5b5-d5ff0ed194d2 kept approved"
+    }
+   ],
+   "seconds": 18.104
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 18.104,
+  "by_stage": {
+   "review": 18.104
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 18,
+   "rendered": 11,
+   "written": 10,
+   "unchanged": 1,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_personalized": 5,
+    "review:missing_variable": 2
+   },
+   "renders": [
+    {
+     "record_id": "728678cf-48ea-48c7-b44f-380090c29d47",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Michael, i was on chatgpt asking about longtime charlotte property managers and it pointed me to your real estate pros episode. Pretty cool how much of it came down to integrity. Want to go deeper on building a business that lasts on my podcast?\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Michael, i was on chatgpt asking about longtime charlotte property managers and it pointed me to your real estate pros episode. Pretty cool how much of it came down to integrity. Want to go deeper on building a business that lasts on my podcast?\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "73f00ef2-b5ab-47a0-aba6-55527b8015ee",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Kyle, your success journey episode came up when i was looking for property management owners to learn from. Starting the firm because you couldn't find the right manager for your own rentals is the kind of thinking i want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Kyle, your success journey episode came up when i was looking for property management owners to learn from. Starting the firm because you couldn't find the right manager for your own rentals is the kind of thinking i want in my corner.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "979d0761-5241-4112-a184-ebdf953e43a3",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "10976 Snowdon St",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 10976 Snowdon St\n\nHi Gregory,\n\nSince early September, 10976 Snowdon St has been up for rent out in Parker.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 10976 Snowdon St\n\nHi Gregory,\n\nSince early September, 10976 Snowdon St has been up for rent out in Parker.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "b696f49a-2fa5-4dca-a8f4-d0773ba37257",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "Chimney Park",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: Chimney Park\n\nHi Jaimi,\n\nChimney Park has 31 apartments around a wooded courtyard on Bluebonnet Lane, right in Zilker.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: Chimney Park\n\nHi Jaimi,\n\nChimney Park has 31 apartments around a wooded courtyard on Bluebonnet Lane, right in Zilker.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "416e28ab-1faf-49d9-b39a-fd01f87f5b1f",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi George, i was googling mississippi property management owners and an ole miss story came up about your family's gift to keep top professors at the business school. I would love for you to talk about holding on to your best people on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi George, i was googling mississippi property management owners and an ole miss story came up about your family's gift to keep top professors at the business school. I would love for you to talk about holding on to your best people on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "64222448-bc1c-4ec4-a02c-92dec7a991b3",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the Blaze studio at Live Grandscape",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the Blaze studio at Live Grandscape\n\nHi Antionette,\n\nThe Blaze studio at Live Grandscape is up for rent over in The Colony.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: the Blaze studio at Live Grandscape\n\nHi Antionette,\n\nThe Blaze studio at Live Grandscape is up for rent over in The Colony.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "b63e40bc-5c1a-4cec-addb-cdc5a445828e",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the Blaze studio at Live Grandscape",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: the Blaze studio at Live Grandscape\n\nHi Beverly,\n\nOne unit of the Blaze studio at Live Grandscape is ready now, and a second opens up in mid November.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the Blaze studio at Live Grandscape\n\nHi Beverly,\n\nOne unit of the Blaze studio at Live Grandscape is ready now, and a second opens up in mid November.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "ee7a6a8d-025c-4f7e-84f3-567f857f7076",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "2111 Nob Hill Ave N #2111A",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 2111 Nob Hill Ave N #2111A\n\nHi Felix,\n\nThere's a three bedroom open now at 2111 Nob Hill Ave N #2111A in Queen Anne, with water, sewer and garbage in the rent.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 2111 Nob Hill Ave N #2111A\n\nHi Felix,\n\nThere's a three bedroom open now at 2111 Nob Hill Ave N #2111A in Queen Anne, with water, sewer and garbage in the rent.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "713ee954-4924-43fd-bbbc-dd5a61c3e962",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "817 S. Oak Park Ave, Unit C2",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 817 S. Oak Park Ave, Unit C2\n\nHi Amy,\n\n817 S. Oak Park Ave, Unit C2 went up for rent at the start of September, a big studio steps from the Blue Line.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 817 S. Oak Park Ave, Unit C2\n\nHi Amy,\n\n817 S. Oak Park Ave, Unit C2 went up for rent at the start of September, a big studio steps from the Blue Line.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "d8ca80e2-698f-4160-991a-40fab2a057fc",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1196 Channel Drop Loop",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-10"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 1196 Channel Drop Loop\n\nHi Erin,\n\nThe rent on 1196 Channel Drop Loop in Zebulon came down to $2,095 in early October. It's been up since early August.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 1196 Channel Drop Loop\n\nHi Erin,\n\nThe rent on 1196 Channel Drop Loop in Zebulon came down to $2,095 in early October. It's been up since early August.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "31a068bf-b451-44e6-b5b5-d5ff0ed194d2",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "approved",
+     "status_after": "approved",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Yazmin, i was looking for guests who've spent decades at one company, and an old linkedin post came up about the values you saw in the founder when you interviewed there. I would love for you to talk about carrying a culture forward on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Yazmin, i was looking for guests who've spent decades at one company, and an old linkedin post came up about the values you saw in the founder when you interviewed there. I would love for you to talk about carrying a culture forward on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

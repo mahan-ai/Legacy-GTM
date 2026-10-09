@@ -1,0 +1,280 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-gotpi-org",
+ "label": "research-oct09-find-gotpi-org",
+ "started": "2026-10-09T12:28:25Z",
+ "ended": "2026-10-09T12:29:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.534
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:gotpi.org:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.518
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 53.033
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:gotpi.org:tatyana-ochoa",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "web:gotpi.org:lori-connor",
+     "reason": "label:not_target",
+     "detail": "Human Resources Administrator"
+    },
+    {
+     "id": "web:gotpi.org:erik-zamora",
+     "reason": "label:not_target",
+     "detail": "Manager - Property Accounting & Finance"
+    },
+    {
+     "id": "web:gotpi.org:jennifer-spatz",
+     "reason": "label:not_target",
+     "detail": "Operations Manager\u200e"
+    },
+    {
+     "id": "web:gotpi.org:erika-hill",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gotpi.org:esther-perez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gotpi.org:jennifer-linares",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gotpi.org:lorri-rivas",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:gotpi.org:ACwAAF40z-gByX8LHTCGls4Fvd9sMEaR-YZxGDc",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:gotpi.org:darlesa-brown",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 20.059
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:gotpi.org:hugh-jacobs",
+     "reason": "merge:duplicate",
+     "detail": "li:gotpi.org:ACwAAAIkhDsBK4b4uQUNkSusVvePlqVJRr8FV7U"
+    },
+    {
+     "id": "web:gotpi.org:jamie-williamson",
+     "reason": "merge:duplicate",
+     "detail": "li:gotpi.org:ACwAABMRstQBvU5OQkb8KpbfRni3ZDeeJ8bJDPY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000793,
+  "total_usd": 0.0648,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0648,
+  "usd_per_person": 0.0081
+ },
+ "timings": {
+  "total_seconds": 86.153,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.534,
+   "linkedin": 11.518,
+   "website": 53.033,
+   "extract": 0.009,
+   "label": 20.059,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-gotpi-org-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-gotpi-org-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0648,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000267,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "gotpi.org",
+    "record_id": "98d4a639-7c1b-42e7-a067-e92b1ba92e66",
+    "identity": {
+     "attio_name": "Tpi Management",
+     "site_name": "TPI Management Services, LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/tpimanagement",
+     "linkedin": "https://www.linkedin.com/company/tpimanagement",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://gotpi.org/our-team/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 3,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

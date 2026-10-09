@@ -1,0 +1,396 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-goebelrealty-com",
+ "label": "research-oct09-find-goebelrealty-com",
+ "started": "2026-10-09T12:27:45Z",
+ "ended": "2026-10-09T12:29:17Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.842
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:goebelrealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.463
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.924
+  },
+  {
+   "name": "extract",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 35,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:goebelrealty.com:ACwAABK9gh0B7vKaWXEnpskgBg1LrQmunIgVCpU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:goebelrealty.com:ACwAABkqTpsBXQXuIotNSdM7FY5DfGPUJGJK6Eg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:goebelrealty.com:ACwAABNqHiYBVfPjtlPN24zUVQ1R0OtEJ92hCew",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:goebelrealty.com:ACwAAARFzZoB1Ngo2bzuijBzKwNsxh4feHT5Feg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goebelrealty.com:brandon-czoer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goebelrealty.com:michele-rogers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goebelrealty.com:marlin-goebel",
+     "reason": "label:not_current",
+     "detail": "Founder & President Emeritus"
+    },
+    {
+     "id": "web:goebelrealty.com:jennifer",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:goebelrealty.com:courtney",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:goebelrealty.com:andrea",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goebelrealty.com:denny-stevenson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goebelrealty.com:christy",
+     "reason": "label:not_target",
+     "detail": "Diamond Valley Apartments Property Manager"
+    },
+    {
+     "id": "web:goebelrealty.com:dedra",
+     "reason": "label:not_target",
+     "detail": "Scattered Site Property Manager"
+    },
+    {
+     "id": "web:goebelrealty.com:amanda",
+     "reason": "label:not_target",
+     "detail": "McCurdy of Evansville Property Manager"
+    },
+    {
+     "id": "web:goebelrealty.com:jessie-brumley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goebelrealty.com:cassidy-goebel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goebelrealty.com:brian",
+     "reason": "label:not_target",
+     "detail": "Kenzi Estates Maintenance"
+    },
+    {
+     "id": "web:goebelrealty.com:mikel",
+     "reason": "label:not_target",
+     "detail": "Diamond Valley Apartments Maintenance"
+    },
+    {
+     "id": "web:goebelrealty.com:josh",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:goebelrealty.com:bob-jones",
+     "reason": "label:not_target",
+     "detail": "The McCurdy Evansville - Maintenance"
+    },
+    {
+     "id": "web:goebelrealty.com:brittany-russell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goebelrealty.com:greg",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:goebelrealty.com:dana-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goebelrealty.com:kayla-bonger",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goebelrealty.com:austin-loveless",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goebelrealty.com:conner-jarrell",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:goebelrealty.com:ACwAABK9gh0B7vKaWXEnpskgBg1LrQmunIgVCpU",
+     "reason": "label:company_mismatch",
+     "detail": "Goebel Farms"
+    },
+    {
+     "id": "li:goebelrealty.com:ACwAAAYNklcBqEUIfOnskULO2c0_bo3k8gHWouY",
+     "reason": "label:company_mismatch",
+     "detail": "goebel commercial Realty"
+    },
+    {
+     "id": "li:goebelrealty.com:ACwAAAYNklcBqEUIfOnskULO2c0_bo3k8gHWouY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:goebelrealty.com:kevin-goebel",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 36.761
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:goebelrealty.com:kevin-goebel",
+     "reason": "merge:duplicate",
+     "detail": "li:goebelrealty.com:ACwAAA93zR4BhxdXFcI8oJ2CwYGBTKeiNXxGW9M"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:goebelrealty.com:ACwAAA93zR4BhxdXFcI8oJ2CwYGBTKeiNXxGW9M",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA93zR4BhxdXFcI8oJ2CwYGBTKeiNXxGW9M -> https://www.linkedin.com/in/kevin-goebel-166aab72"
+    },
+    {
+     "id": "li:goebelrealty.com:ACwAAAlKDq0B9h_JgmHeiLIpdTCEVAEy-TlpbAk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAlKDq0B9h_JgmHeiLIpdTCEVAEy-TlpbAk -> https://www.linkedin.com/in/marlin-goebel-03923a44"
+    },
+    {
+     "id": "li:goebelrealty.com:ACwAAAYNklcBqEUIfOnskULO2c0_bo3k8gHWouY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAYNklcBqEUIfOnskULO2c0_bo3k8gHWouY -> https://www.linkedin.com/in/aimee-eble-b330142a"
+    },
+    {
+     "id": "li:goebelrealty.com:ACwAAD2pdmgBC2AQTt20SvPYO6jisI33tS9Yqc4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAD2pdmgBC2AQTt20SvPYO6jisI33tS9Yqc4 -> https://www.linkedin.com/in/cassidygoebel"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.09,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001018,
+  "total_usd": 0.091,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.091,
+  "usd_per_person": 0.0114
+ },
+ "timings": {
+  "total_seconds": 89.997,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.842,
+   "linkedin": 11.463,
+   "website": 40.924,
+   "extract": 0.007,
+   "label": 36.761,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-goebelrealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-goebelrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.091,
+   "by_kind": {
+    "persona_profile": 0.09,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000512,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "goebelrealty.com",
+    "record_id": "0b498061-a595-4812-bcfb-f044c3c6280d",
+    "identity": {
+     "attio_name": "Goebel Realty",
+     "site_name": "Goebel Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/goebel-commercial-realty-inc.",
+     "linkedin": "https://www.linkedin.com/company/goebel-commercial-realty-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.goebelrealty.com/about/our-team/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 5,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

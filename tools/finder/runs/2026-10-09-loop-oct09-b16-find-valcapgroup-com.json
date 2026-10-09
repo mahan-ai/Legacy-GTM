@@ -1,0 +1,276 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-valcapgroup-com",
+ "label": "loop-oct09-b16-find-valcapgroup-com",
+ "started": "2026-10-09T12:03:28Z",
+ "ended": "2026-10-09T12:05:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.86
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.09
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.886
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 26,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:valcapgroup.com:ACwAABkgLesB531QdRvASHizzI39Y9-kTR5q7ZQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:valcapgroup.com:ACwAABYr86QBlijpB7BhWLJlYR-CcoJNwfrisfk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:valcapgroup.com:ACwAAGYcFKMBjJvUlnrSX2k2ic7tow1-IgQHeIQ",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:valcapgroup.com:erik-fishman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:valcapgroup.com:nick-trajcevski",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "web:valcapgroup.com:debbie-chatman",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:valcapgroup.com:doron-berger",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:valcapgroup.com:john-parducci",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:valcapgroup.com:tiffany-good",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:valcapgroup.com:ACwAAC1GjQ8BPYWR4LMP9bOdaTjyROMXgU3fCFM",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:valcapgroup.com:ACwAABYr86QBlijpB7BhWLJlYR-CcoJNwfrisfk",
+     "reason": "label:company_mismatch",
+     "detail": "Samarra Remodeling"
+    }
+   ],
+   "seconds": 28.069
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "web:valcapgroup.com:richard-fishman",
+     "reason": "merge:duplicate",
+     "detail": "li:valcapgroup.com:ACwAAADMkQMBWDoT2cm3xo8NFA6hv5rm3z4pwho"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.112,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000608,
+  "total_usd": 0.1126,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.1126,
+  "usd_per_person": 0.007
+ },
+ "timings": {
+  "total_seconds": 90.926,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.86,
+   "linkedin": 38.09,
+   "website": 23.886,
+   "extract": 0.021,
+   "label": 28.069,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-valcapgroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-valcapgroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1126,
+   "by_kind": {
+    "persona_profile": 0.112,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.00037,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "valcapgroup.com",
+    "record_id": "2e8569d8-ae97-4782-9f1b-5550d4243bad",
+    "identity": {
+     "attio_name": "The Valcap Group",
+     "site_name": "The ValCap Group, LLC",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-valcap-group-llc",
+     "linkedin": "https://www.linkedin.com/company/the-valcap-group-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 11
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://valcapgroup.com/team/"
+    ],
+    "people_found": 16,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2,
+     "Leasing manager": 3,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2,
+   "Leasing manager": 3,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 14,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

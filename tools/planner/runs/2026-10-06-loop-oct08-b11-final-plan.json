@@ -1,0 +1,2765 @@
+{
+ "date": "2026-10-06",
+ "accounts_requested": 25,
+ "accounts_suggested": 170,
+ "cohort_path": "tools/planner/runs/2026-10-06-loop-oct08-b11-cohort.txt",
+ "cohort_ids": [
+  "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1",
+  "0c686f08-c309-4e24-8a4f-52c8c2261186",
+  "0046c7ea-a054-4f38-a066-6542c099ab00",
+  "008b34c2-abb1-45a0-86c8-04eab851705e",
+  "00e79579-48e3-4713-bb7a-901c988a45a6",
+  "030540aa-d9e0-4774-8357-224792a68c78",
+  "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+  "038c1549-1b57-47e4-b31a-1b4c9238f655",
+  "0395345a-9c26-4264-af18-2697891db283",
+  "04cc0a5d-063c-48d7-af60-0aab50b45206",
+  "075b9726-179d-4fd8-93a8-962e84aadffb",
+  "0818a492-bedc-4b34-b214-3be929e32500",
+  "5c869a2d-71ab-490b-917f-6acb2cca1d83",
+  "20c9f206-7b6e-444a-a0ee-a05b5f8a2a83",
+  "25dca1fb-0b91-4114-a366-3fed485d5ced",
+  "6be4cef2-8bc9-4242-a6fc-65ed72e37d0c",
+  "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+  "1475dc35-8efc-49c5-9482-9e445dc716a2",
+  "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+  "0505c26e-9b19-4124-b76f-e43cc60b8039",
+  "3d95559d-d444-400b-a859-6082965b9397",
+  "c1ea8321-a184-413d-87a5-ca58990942b0",
+  "078f273f-9aee-405e-9dd1-dff7b5af2b8b",
+  "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+  "023e3ea3-38df-4e2b-97a7-6fe544f9b92b"
+ ],
+ "what_if_live": false,
+ "what_if_rows": [],
+ "max_per_level": 1,
+ "max_per_level_source": "rules_tab",
+ "size_split": {
+  "targets": null,
+  "picked": {
+   "51-250": 12,
+   "11-50": 12
+  },
+  "short": []
+ },
+ "daily_totals": {
+  "Email": {
+   "channel": "Email",
+   "label": "Total",
+   "planned": 440,
+   "executed": 0,
+   "remaining": 440,
+   "row": 7,
+   "source": "total_row"
+  },
+  "LinkedIn": {
+   "channel": "LinkedIn",
+   "label": "LinkedIn total",
+   "planned": 0,
+   "executed": 0,
+   "remaining": 0,
+   "row": 14,
+   "source": "total_row"
+  }
+ },
+ "allocation": {
+  "groups": [
+   {
+    "persona": "C-suite",
+    "row_ids": [
+     2,
+     4,
+     5,
+     6
+    ],
+    "size": 19,
+    "rows": [
+     {
+      "row": 2,
+      "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "status": "Live",
+      "share": 50.0,
+      "quota": 9,
+      "assigned": 9
+     },
+     {
+      "row": 4,
+      "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 4,
+      "assigned": 4
+     },
+     {
+      "row": 5,
+      "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 4,
+      "assigned": 4
+     },
+     {
+      "row": 6,
+      "name": "content/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 2,
+      "assigned": 2
+     }
+    ]
+   },
+   {
+    "persona": "Head of leasing",
+    "row_ids": [
+     7,
+     8
+    ],
+    "size": 2,
+    "rows": [
+     {
+      "row": 7,
+      "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "status": "Live",
+      "share": 90.0,
+      "quota": 2,
+      "assigned": 2
+     },
+     {
+      "row": 8,
+      "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 0,
+      "assigned": 0
+     }
+    ]
+   },
+   {
+    "persona": "Head of operations",
+    "row_ids": [
+     7,
+     8
+    ],
+    "size": 7,
+    "rows": [
+     {
+      "row": 7,
+      "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "status": "Live",
+      "share": 90.0,
+      "quota": 6,
+      "assigned": 6
+     },
+     {
+      "row": 8,
+      "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 1,
+      "assigned": 1
+     }
+    ]
+   },
+   {
+    "persona": "Leasing manager",
+    "row_ids": [
+     9,
+     10
+    ],
+    "size": 5,
+    "rows": [
+     {
+      "row": 9,
+      "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "status": "Live",
+      "share": 70.0,
+      "quota": 4,
+      "assigned": 4
+     },
+     {
+      "row": 10,
+      "name": "content/Leasing/L2/Manager/11-250/advice",
+      "status": "Live",
+      "share": 30.0,
+      "quota": 1,
+      "assigned": 1
+     }
+    ]
+   },
+   {
+    "persona": "Leasing agent",
+    "row_ids": [
+     11,
+     12
+    ],
+    "size": 14,
+    "rows": [
+     {
+      "row": 11,
+      "name": "sales/Leasing/L1/Agent/11-250/intro",
+      "status": "Live",
+      "share": 70.0,
+      "quota": 10,
+      "assigned": 10
+     },
+     {
+      "row": 12,
+      "name": "content/Leasing/L1/Agent/11-250/advice",
+      "status": "Live",
+      "share": 30.0,
+      "quota": 4,
+      "assigned": 4
+     }
+    ]
+   }
+  ],
+  "channels": {
+   "Email": {
+    "remaining": 440,
+    "assigned_live": 46,
+    "kept": 46,
+    "trimmed": 0
+   },
+   "LinkedIn": {
+    "remaining": 0,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   }
+  },
+  "walk": {
+   "facts": true,
+   "fell_back": 0,
+   "no_row_fits": 1,
+   "facts_pending": 0,
+   "landed": [
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status": "Live",
+     "count": 9
+    },
+    {
+     "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status": "Live",
+     "count": 4
+    },
+    {
+     "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 4
+    },
+    {
+     "head": "content/Leasing/L4/C-suite/11-250/advice",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status": "Live",
+     "count": 8
+    },
+    {
+     "head": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "row": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status": "Live",
+     "count": 4
+    },
+    {
+     "head": "content/Leasing/L2/Manager/11-250/advice",
+     "row": "content/Leasing/L2/Manager/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "sales/Leasing/L1/Agent/11-250/intro",
+     "row": "sales/Leasing/L1/Agent/11-250/intro",
+     "status": "Live",
+     "count": 9
+    },
+    {
+     "head": "content/Leasing/L1/Agent/11-250/advice",
+     "row": "content/Leasing/L1/Agent/11-250/advice",
+     "status": "Live",
+     "count": 4
+    }
+   ]
+  },
+  "channel_split": {
+   "linkedin_remaining": 0,
+   "linkedin_rows_fit": 0,
+   "capable": 0,
+   "lookup_failed_capable": 0,
+   "presence": {
+    "strong": 0,
+    "weak": 0,
+    "left": 0,
+    "none": 0
+   },
+   "chosen": {
+    "Email": 47,
+    "LinkedIn": 0
+   },
+   "picks": {
+    "Email": 46,
+    "LinkedIn": 0
+   },
+   "presence_needed": 0
+  },
+  "l3_first_name": {
+   "0046c7ea-a054-4f38-a066-6542c099ab00": "Kristin",
+   "008b34c2-abb1-45a0-86c8-04eab851705e": "whoever runs leasing",
+   "00e79579-48e3-4713-bb7a-901c988a45a6": "Recia",
+   "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d": "Hunter",
+   "023e3ea3-38df-4e2b-97a7-6fe544f9b92b": "whoever runs leasing",
+   "030540aa-d9e0-4774-8357-224792a68c78": "Frank",
+   "0357b17a-521a-4eec-8d3f-76eccfb5f2e2": "Peter",
+   "038c1549-1b57-47e4-b31a-1b4c9238f655": "Maureen",
+   "0395345a-9c26-4264-af18-2697891db283": "whoever runs leasing",
+   "04cc0a5d-063c-48d7-af60-0aab50b45206": "Laura",
+   "0505c26e-9b19-4124-b76f-e43cc60b8039": "whoever runs leasing",
+   "075b9726-179d-4fd8-93a8-962e84aadffb": "Catherine",
+   "078f273f-9aee-405e-9dd1-dff7b5af2b8b": "whoever runs leasing",
+   "0818a492-bedc-4b34-b214-3be929e32500": "whoever runs leasing",
+   "0c686f08-c309-4e24-8a4f-52c8c2261186": "whoever runs leasing",
+   "1475dc35-8efc-49c5-9482-9e445dc716a2": "whoever runs leasing",
+   "20c9f206-7b6e-444a-a0ee-a05b5f8a2a83": "whoever runs leasing",
+   "25dca1fb-0b91-4114-a366-3fed485d5ced": "whoever runs leasing",
+   "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1": "Ashley",
+   "3d95559d-d444-400b-a859-6082965b9397": "whoever runs leasing",
+   "5c869a2d-71ab-490b-917f-6acb2cca1d83": "whoever runs leasing",
+   "b4be1b2f-db1a-4102-b39c-6cdfccf614ef": "whoever runs leasing",
+   "c1ea8321-a184-413d-87a5-ca58990942b0": "Taylor",
+   "d1335f9a-6f92-47dd-8153-eb2e4ce1466a": "Richard"
+  }
+ },
+ "demand": [
+  {
+   "lane": "podcast",
+   "label": "Podcast",
+   "planned": 60,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship",
+   "planned": 60,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales",
+   "planned": 260,
+   "executed": 0
+  },
+  {
+   "lane": "content",
+   "label": "Content",
+   "planned": 60,
+   "executed": 0
+  },
+  {
+   "lane": null,
+   "label": "Podcast LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  },
+  {
+   "lane": null,
+   "label": "Mentorship LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  },
+  {
+   "lane": null,
+   "label": "Sales LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  },
+  {
+   "lane": null,
+   "label": "Content LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  }
+ ],
+ "accounts": [
+  {
+   "record_id": "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1",
+   "name": "North Pacific Properties",
+   "domain": "northpacificproperties.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-07-19",
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 7,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "0c686f08-c309-4e24-8a4f-52c8c2261186",
+   "name": "PURE Property Management Company",
+   "domain": "purepm.co",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-07-30",
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L1"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+   "name": "Stoa Group",
+   "domain": "stoagroup.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 23,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "008b34c2-abb1-45a0-86c8-04eab851705e",
+   "name": "Alma Realty",
+   "domain": "almarealty.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L1",
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "00e79579-48e3-4713-bb7a-901c988a45a6",
+   "name": "Grand Peaks",
+   "domain": "grandpeaks.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 24,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "030540aa-d9e0-4774-8357-224792a68c78",
+   "name": "Humphrey Management",
+   "domain": "humphreymanagement.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 5,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+   "name": "Kre Group",
+   "domain": "thekregroup.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 5,
+   "distinct_slices": 0,
+   "fillable": 4,
+   "bank_candidates": 18,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+   "name": "Nordblom Company",
+   "domain": "nordblom.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 5,
+   "distinct_slices": 0,
+   "fillable": 4,
+   "bank_candidates": 14,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "0395345a-9c26-4264-af18-2697891db283",
+   "name": "Lang Nelson Associates",
+   "domain": "langnelson.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L1"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+   "name": "The Hamilton Company",
+   "domain": "thehamiltoncompany.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 5,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "075b9726-179d-4fd8-93a8-962e84aadffb",
+   "name": "Related Beal",
+   "domain": "relatedbeal.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L3"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "0818a492-bedc-4b34-b214-3be929e32500",
+   "name": "Mgr Property Management",
+   "domain": "mgrmgmt.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "5c869a2d-71ab-490b-917f-6acb2cca1d83",
+   "name": "Pacific Continental Realty",
+   "domain": "pacificcontinentalrealty.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Commercial / Retail",
+    "Residential - Multifamily"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-06-15",
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 7,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "20c9f206-7b6e-444a-a0ee-a05b5f8a2a83",
+   "name": "JA Wood Management",
+   "domain": "jawoodmanagement.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-06-25",
+   "benched_emailable": 2,
+   "distinct_slices": 2,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "25dca1fb-0b91-4114-a366-3fed485d5ced",
+   "name": "WPI Real Estate",
+   "domain": "wpirealestate.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-06-25",
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+   "name": "ReLISTO",
+   "domain": "relisto.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Residential - Multifamily"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-06-25",
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 8,
+   "levels_with_candidates": [
+    "L1",
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "1475dc35-8efc-49c5-9482-9e445dc716a2",
+   "name": "EGL Properties",
+   "domain": "eglproperties.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-06-29",
+   "benched_emailable": 2,
+   "distinct_slices": 2,
+   "fillable": 1,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+   "name": "Mark Brower Properties, LLC",
+   "domain": "markrent.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Residential - Single Family",
+    "Residential - Multifamily"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-07-05",
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "0505c26e-9b19-4124-b76f-e43cc60b8039",
+   "name": "Robinson Realty & Management",
+   "domain": "rarealty.net",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Residential - Single Family"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-07-19",
+   "benched_emailable": 1,
+   "distinct_slices": 1,
+   "fillable": 0,
+   "bank_candidates": 0,
+   "levels_with_candidates": [],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "3d95559d-d444-400b-a859-6082965b9397",
+   "name": "Pelican Property Management",
+   "domain": "pelicanmgt.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Residential - Multifamily",
+    "Commercial / Retail"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-07-28",
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L1"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "c1ea8321-a184-413d-87a5-ca58990942b0",
+   "name": "Chambers Theory",
+   "domain": "chamberstheory.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-07-30",
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 5,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "078f273f-9aee-405e-9dd1-dff7b5af2b8b",
+   "name": "Jim Mcneeley Real Estate & Property Management",
+   "domain": "mcneeley.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-09-12",
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+   "name": "Thornhill Properties Incorporated",
+   "domain": "thornhillproperties.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 5,
+   "distinct_slices": 0,
+   "fillable": 4,
+   "bank_candidates": 6,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  },
+  {
+   "record_id": "023e3ea3-38df-4e2b-97a7-6fe544f9b92b",
+   "name": "Keener Management",
+   "domain": "keenermanagement.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-08"
+  }
+ ],
+ "picks": [
+  {
+   "slice_derived": true,
+   "record_id": "14ac4d63-f962-4d70-867b-09ea9224866d",
+   "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+   "name": "Murray Kushner",
+   "email": "mk@thekregroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaall5uabex6nlrydl1d2xxvywv3q8jpbgqw",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thekregroup.com",
+   "job_title": "Owner",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "18 Park"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "2b58f076-24a3-4ec7-b44f-7df85fad5879",
+   "account_id": "5c869a2d-71ab-490b-917f-6acb2cca1d83",
+   "name": "Ryan Martin",
+   "email": "ryan@pacificcontinentalrealty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Commercial / Retail",
+    "Residential - Multifamily"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/bellinghamagent",
+   "tried_use_cases": [
+    "pm company list"
+   ],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "pacificcontinentalrealty.com",
+   "job_title": "Broker, Co-Owner",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Commercial / Retail+Residential - Multifamily / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "d1e6484a-245a-4072-8c7b-4853e12be2b0",
+   "account_id": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+   "name": "Mark Brower",
+   "email": "mark@markrent.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Residential - Single Family",
+    "Residential - Multifamily"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/markbrower",
+   "tried_use_cases": [
+    "pm company list"
+   ],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "markrent.com",
+   "job_title": "Owner",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Residential - Multifamily+Residential - Single Family / 11-50 / C-suite / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "ec16c302-2cc2-4e3a-99a7-c0a99d652aef",
+   "account_id": "25dca1fb-0b91-4114-a366-3fed485d5ced",
+   "name": "Vivian Wu",
+   "email": "sywu@wpirealestate.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/shiao-yen-wu-1689a54",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "title",
+   "company_domain": "wpirealestate.com",
+   "job_title": "Owner",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "2152 N 112th St Unit 308"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / PM - General / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "d4396f52-4fe9-4b0d-a855-7d168f27523e",
+   "account_id": "00e79579-48e3-4713-bb7a-901c988a45a6",
+   "name": "Rhonda Campbell",
+   "email": "rcampbell@grandpeaks.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaa7sk0kb2sxrsk1mk-c7v0vu1h6kzkmiryg",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "grandpeaks.com",
+   "job_title": "Senior Vice President Operations",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "the 2-bed at Walker Landing"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "4887f7ec-ddca-47aa-ade5-20bd3a64a95d",
+   "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+   "name": "Jesse Szteinbaum",
+   "email": "jszteinbaum@thekregroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaabsnepibsac_vjkzpr6k4v3bqip1ayennhg",
+   "tried_use_cases": [],
+   "campaign_row": 9,
+   "campaign_ids": [
+    "4091654"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thekregroup.com",
+   "job_title": "Regional Leasing Manager",
+   "head_row": 9,
+   "vars": {
+    "listing_name": "18 Park"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "61328577-11ce-4579-8f13-fb529bcdc29f",
+   "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+   "name": "Dimos Vazakas",
+   "email": "dvazakas@thehamiltoncompany.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L2/content",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaabi6ziibnag4-sz0l79xkg9jxspz9ep-hke",
+   "tried_use_cases": [],
+   "campaign_row": 10,
+   "campaign_ids": [
+    "4091656"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thehamiltoncompany.com",
+   "job_title": "Residential Leasing Manager",
+   "head_row": 10,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "bf6a1abf-e52f-4f84-ba9e-3c34d86fd1ee",
+   "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+   "name": "Molly Woodland",
+   "email": "mwoodland@nordblom.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/m-lily-woodland-40634240",
+   "tried_use_cases": [],
+   "campaign_row": 9,
+   "campaign_ids": [
+    "4091654"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "nordblom.com",
+   "job_title": "Senior Commercial Property & Leasing Manager",
+   "head_row": 9,
+   "vars": {
+    "listing_name": "the A1 1-bedroom at Linea Cambridge"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "e9f944d0-4a2c-48b8-8caf-b310e95dad62",
+   "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+   "name": "Michael MacKay",
+   "email": "mmackay@thornhillproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaabsqqsyb_jyztt1q6oqwxebohhki8x2-mrq",
+   "tried_use_cases": [],
+   "campaign_row": 9,
+   "campaign_ids": [
+    "4091654"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thornhillproperties.com",
+   "job_title": "Residential Leasing Manager",
+   "head_row": 9,
+   "vars": {
+    "listing_name": "a 1-bed at St. James Place Apartments"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "0bed0c1c-66f4-4109-a877-3cec62ba5514",
+   "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+   "name": "Allison Tuminello",
+   "email": "atuminello@stoagroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaae2gjqybl9hocel8sppipnckmrtuf_ffxhy",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "stoagroup.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "The Waters at Heritage"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1a2f7c3c-812f-452f-9c83-bd432dae7d5c",
+   "account_id": "00e79579-48e3-4713-bb7a-901c988a45a6",
+   "name": "Justin Buckli",
+   "email": "jbuckli@grandpeaks.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaab5z3jebyydek3vqqek7sbow5uhir00v1l0",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "grandpeaks.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "22383b47-1858-4ec8-8d9c-1a0febb2c922",
+   "account_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+   "name": "Elizabeth Kim",
+   "email": "liz@relisto.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Residential - Multifamily"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaacjef0bl22l0pnnzi4jfnokancuf2b3_ms",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "relisto.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "369 S 20th St"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Residential - Multifamily / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "33451696-37db-4fd8-a863-e49bae3eaa02",
+   "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+   "name": "WIlliam Demers",
+   "email": "wdemers@nordblom.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaao8j-ib9szkedb3r9052lf-_cdxcznxzc4",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "nordblom.com",
+   "job_title": "Leasing Consultant, Nightingale",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "the A1 1-bedroom at Linea Cambridge"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "ccd772b3-e7cc-4844-966e-ca9ee0a3f73e",
+   "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+   "name": "Hal Hathaway",
+   "email": "hhathaway@thornhillproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thornhillproperties.com",
+   "job_title": "Senior Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "a 1-bed at St. James Place Apartments"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "11a5a5b7-be7e-4a24-bab9-beb8a6bdc7b2",
+   "account_id": "b4be1b2f-db1a-4102-b39c-6cdfccf614ef",
+   "name": "Eric Baird",
+   "email": "eric@relisto.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L4/sales",
+   "function": "Leasing",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Residential - Multifamily"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ebaird",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "relisto.com",
+   "job_title": "Co-founder, Managing Director",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "369 S 20th St"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Residential - Multifamily / 11-50 / Owner/Founder / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "3f4e75e6-d5e4-4cce-9daa-4a91ca1a174d",
+   "account_id": "0818a492-bedc-4b34-b214-3be929e32500",
+   "name": "Michael Rademaker",
+   "email": "mrademaker@mgrmgmt.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaac2xpd4bz9sq4jme2_wq1xceqpwwwaqg-4u",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "mgrmgmt.com",
+   "job_title": "Founder",
+   "head_row": 6,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "ab62e70c-e82f-4870-a735-cf9117be0ba7",
+   "account_id": "c1ea8321-a184-413d-87a5-ca58990942b0",
+   "name": "Shannon Coble",
+   "email": "shannon@chamberstheory.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaabmw53cbdvbjc0nxezwjx3tkacxgyb5ni8i",
+   "tried_use_cases": [],
+   "campaign_row": 9,
+   "campaign_ids": [
+    "4091654"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "chamberstheory.com",
+   "job_title": "Leasing Team Lead, Realtor",
+   "head_row": 9,
+   "vars": {
+    "listing_name": "900 3rd St SE"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / PM - General / 11-50 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "38265462-da08-41d5-9c94-e43cc1aa2057",
+   "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+   "name": "Chasity Contant",
+   "email": "ccontant@thekregroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaadcog78bypqnxhcndvjv5bvkngke1ttqqdc",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thekregroup.com",
+   "job_title": "Leasing Agent",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "3dd58d7e-d614-4ff4-b284-abe674d2debe",
+   "account_id": "008b34c2-abb1-45a0-86c8-04eab851705e",
+   "name": "Konstantinos Dakis",
+   "email": "kdakis@almarealty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaadhkh6kbuvpb7do05njv21_hid027tlum-o",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "almarealty.com",
+   "job_title": "Leasing Agent",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "Vordonia Towers"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "611e634b-0cff-4912-8294-82907a112380",
+   "account_id": "0395345a-9c26-4264-af18-2697891db283",
+   "name": "Susan Kaufenberg",
+   "email": "sue@lanel.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaap4qwabkik7a0wupinffgxk23vdwpoeiko",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "langnelson.com",
+   "job_title": "Leasing Agent",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "Cedarwood"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "624b37fb-af67-4994-9955-63b0329c6b63",
+   "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+   "name": "Jameson Brown",
+   "email": "jbrown@thehamiltoncompany.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaacjixtubvhn_co7ovt0mm8v4lcwmy2g7rzq",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thehamiltoncompany.com",
+   "job_title": "Chairman and CEO",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "160 East Berkeley Street"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / C-suite / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": false,
+   "record_id": "74f3a8fa-cb0e-420f-9c9f-b4d2b03ddaf6",
+   "account_id": "20c9f206-7b6e-444a-a0ee-a05b5f8a2a83",
+   "name": "Thomas Wood",
+   "email": "twood@jawoodmanagement.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/tomwoodsocial",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "jawoodmanagement.com",
+   "job_title": "CEO",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / PM - General / 11-50 / C-suite / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "9068ba1a-6a9d-4a5f-8d00-f3f58ccd8d52",
+   "account_id": "c1ea8321-a184-413d-87a5-ca58990942b0",
+   "name": "Tommy Chambers",
+   "email": "tommy@chamberstheory.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/chamberstheory",
+   "tried_use_cases": [
+    "commercial pm list"
+   ],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "chamberstheory.com",
+   "job_title": "\ud83c\udfe1 Real Estate With Intelligence\ud83d\udca1 \ud83d\udee1\ufe0fCEO",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / PM - General / 11-50 / C-suite / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "b37d2c84-e986-4222-8331-89306f471876",
+   "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+   "name": "Toby Easterly",
+   "email": "teasterly@stoagroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaacgdtqqbjkvtckq35icqmwmuozsfxvdftnc",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "stoagroup.com",
+   "job_title": "CEO",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "The Waters at Heritage"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / C-suite / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "cc7b7aa2-6ea9-47ca-8ec2-5fae99180068",
+   "account_id": "1475dc35-8efc-49c5-9482-9e445dc716a2",
+   "name": "Michelle Vaakil",
+   "email": "michelle@eglproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/michelle-vaakil-7bb0451b",
+   "tried_use_cases": [
+    "commercial pm list"
+   ],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "eglproperties.com",
+   "job_title": "CEO",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "22018 Dumetz Rd"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / PM - General / 11-50 / C-suite / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1b0d7bc6-5b7d-406b-a87d-81dc4b3240a8",
+   "account_id": "c1ea8321-a184-413d-87a5-ca58990942b0",
+   "name": "Allie Andrews",
+   "email": "aandrews@chamberstheory.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaac4vrcobt9srlj-oxqx_dnehtosyz79pkli",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "chamberstheory.com",
+   "job_title": "Leasing Specialist",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / PM - General / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "a6a15274-1722-451d-85e3-4bc741490fc3",
+   "account_id": "0c686f08-c309-4e24-8a4f-52c8c2261186",
+   "name": "Lizette Edeza",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaafpnpb8br067kebhktq1qvvlccm2s3w8t24",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "purepm.co",
+   "job_title": "Senior Leasing Specialist",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "10712 Sunday Dr"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / PM - General / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "13e07895-e270-4677-9272-68806dfe8e3d",
+   "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+   "name": "Louis G Panos",
+   "email": "lpanos@thornhillproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaasskgsbgeg19ksgmusmls7oigf6lk829_4",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thornhillproperties.com",
+   "job_title": "Chief Executive Officer",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / C-suite / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "5dc41f36-d94a-457f-a94d-b1ff6457232d",
+   "account_id": "030540aa-d9e0-4774-8357-224792a68c78",
+   "name": "Suzannah Wyatt",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaad2eyaebwtfi_6lg9xacptjepuenzzwycbc",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "humphreymanagement.com",
+   "job_title": "Leasing Professional",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "22a2ce71-aca3-42f4-a43b-cebec082ee90",
+   "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+   "name": "Ogden Hunnewell",
+   "email": "ohunnewell@nordblom.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaaeu0_qbg903ejsmxg_eodckj7nogdyi7kc",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "nordblom.com",
+   "job_title": "Executive Vice President / Partner",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / VP/Director / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "dc4aed74-e869-4346-99ed-31f81f4aa1fc",
+   "account_id": "00e79579-48e3-4713-bb7a-901c988a45a6",
+   "name": "Chris Manley",
+   "email": "cmanley@grandpeaks.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaabguvaebbivm_gnwfqiqiglemeeudnjpnuc",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "grandpeaks.com",
+   "job_title": "President",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "the 2-bed at Walker Landing"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "3bcda8b8-2293-4b13-9a9a-1405e472df32",
+   "account_id": "075b9726-179d-4fd8-93a8-962e84aadffb",
+   "name": "Catherine Hennigan",
+   "email": "chennigan@relatedbeal.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaabl9_ub4ipmhtq5hg_j8d0h14ci40xnxpm",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "relatedbeal.com",
+   "job_title": "Vice President / Director of Operations",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "the 1-bedroom at One Back Bay"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "49a09864-2413-439f-8d9d-28d680b6754c",
+   "account_id": "030540aa-d9e0-4774-8357-224792a68c78",
+   "name": "Michelle DeVastey",
+   "email": "mdevastey@hrehllc.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaagt9mebyrtjzaedrv4f7agr8xawvw8ptqw",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "humphreymanagement.com",
+   "job_title": "Vice President of Operations",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "the 2-bed at 300 North Apartments"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "aa566767-69de-4604-b85c-759f26beb09b",
+   "account_id": "04cc0a5d-063c-48d7-af60-0aab50b45206",
+   "name": "Andrew Bloch",
+   "email": "abloch@thehamiltoncompany.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaak6umkbv1xbqjwqwqffj3kl9wcqcf5cw3w",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thehamiltoncompany.com",
+   "job_title": "Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "160 East Berkeley Street"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "cce34c7f-e3e7-487e-a5bf-c5ad6f3e9939",
+   "account_id": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+   "name": "Ronald Pada-on",
+   "email": "ronald@markrent.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Residential - Single Family",
+    "Residential - Multifamily"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaadpxqjwbkvorn_ay9m_ono5bco6un9rlwd0",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "markrent.com",
+   "job_title": "Application Specialist",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "20865 E Shetland St"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Residential - Multifamily+Residential - Single Family / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "5918076d-3154-41e9-abe0-17217ca3091c",
+   "account_id": "0357b17a-521a-4eec-8d3f-76eccfb5f2e2",
+   "name": "Peter Wisniewski",
+   "email": "pwisniewski@thekregroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L3/sales",
+   "function": "Leasing",
+   "level": "L3",
+   "persona": "Head of leasing",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaak53hqbx2mmzef-axyycoylpsqrwej3niw",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thekregroup.com",
+   "job_title": "Director of Leasing",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "18 Park"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / VP/Director / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "d10953dc-9166-473e-abe2-f767cfb7a2c6",
+   "account_id": "d1335f9a-6f92-47dd-8153-eb2e4ce1466a",
+   "name": "Richard Shoap",
+   "email": "richard@markrent.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Residential - Single Family",
+    "Residential - Multifamily"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "markrent.com",
+   "job_title": "Director of Operations",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "20865 E Shetland St"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Residential - Multifamily+Residential - Single Family / 11-50 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "cea0745b-7a0f-4897-ad90-ab3439495cc6",
+   "account_id": "038c1549-1b57-47e4-b31a-1b4c9238f655",
+   "name": "Maureen Harrington",
+   "email": "mharrington@nordblom.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Leasing/L3/sales",
+   "function": "Leasing",
+   "level": "L3",
+   "persona": "Head of leasing",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaa-uk8cbvkuwsz_5_etpet4fay6fatipuz0",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "nordblom.com",
+   "job_title": "Leasing Director",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "the A1 1-bedroom at Linea Cambridge"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / VP/Director / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "058d8299-4dc5-4660-9796-a9504695c337",
+   "account_id": "023e3ea3-38df-4e2b-97a7-6fe544f9b92b",
+   "name": "Alison Sowers",
+   "email": "asowers@keenermanagement.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/alison-sowers-b522117",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "keenermanagement.com",
+   "job_title": "Principal",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "The Asher #203"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 11-50 / VP/Director / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "d696fdee-8fdb-47a4-b34c-8dd9ad344177",
+   "account_id": "078f273f-9aee-405e-9dd1-dff7b5af2b8b",
+   "name": "John Delong",
+   "email": "john@mcneeley.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/john-delong-95a48b5",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "mcneeley.com",
+   "job_title": "Principal Real Estate Broker & Property Manager",
+   "head_row": 6,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / VP/Director / Property Management / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "33744b44-0a95-4d8c-90f6-d8d1db8bafbb",
+   "account_id": "0046c7ea-a054-4f38-a066-6542c099ab00",
+   "name": "Ashley Calmes",
+   "email": "acalmes@stoagroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaenkitsb4mjujnsiqx7ydoq-sitmj0hv9hw",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "stoagroup.com",
+   "job_title": "Director of Property Operations Louisiana & Mississippi",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "The Waters at Heritage"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "6e951e55-8912-4275-855b-7c69503890e3",
+   "account_id": "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1",
+   "name": "Ashley Wiley",
+   "email": "ashley@northpacificproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L3/podcast",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ashley-wiley-a69238190",
+   "tried_use_cases": [],
+   "campaign_row": 8,
+   "campaign_ids": [
+    "4091652"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "northpacificproperties.com",
+   "job_title": "Director of Business Operations",
+   "head_row": 8,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / PM - General / 51-250 / VP/Director / Operations / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "f4975bff-9f6b-4988-96ab-d5a6a3d91810",
+   "account_id": "0164b247-ec24-4d8d-b8d8-9ef76c7ad50d",
+   "name": "Katie Teta",
+   "email": "kteta@thornhillproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "thornhillproperties.com",
+   "job_title": "Director of Multifamily Operations",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "a 1-bed at St. James Place Apartments"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1e197bcd-f666-4f30-9953-4ee3326f6e23",
+   "account_id": "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1",
+   "name": "Cynthia Freeman",
+   "email": "cynthia@northpacificproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/cynthia-dickert-a282a04",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "northpacificproperties.com",
+   "job_title": "Designated Broker",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "20031 6th Ave NE"
+   },
+   "vars_expire": "2026-10-10",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / PM - General / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "302e1712-63a2-439b-b797-cebcc6a62887",
+   "account_id": "008b34c2-abb1-45a0-86c8-04eab851705e",
+   "name": "Abraham Philip",
+   "email": "aphilip@almarealty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaa4mgvqb5imy2se1rylnjhrvjdtejmyntni",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "almarealty.com",
+   "job_title": "Chief Financial Officer",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / C-suite / Finance / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "4a95025f-c268-46d9-8a9a-5b5ab4efe906",
+   "account_id": "030540aa-d9e0-4774-8357-224792a68c78",
+   "name": "Sheri McGowan",
+   "email": "smcgowan@hrehllc.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-08",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaaxm1webdl2rktjrc-vp8t_ks7dc5ygd1rk",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "humphreymanagement.com",
+   "job_title": "Chief Financial Officer",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 51-250 / C-suite / Finance / no-track",
+   "hold": true,
+   "queued": true
+  }
+ ],
+ "routing_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-routing.json",
+ "research_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-research.json",
+ "refill_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-refill.json",
+ "contact_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-loop-oct08-b11-final2-contact.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-08-loop-oct08-b11-listings-facts.json",
+  "tools/research/runs/2026-10-08-loop-oct08-b11-listings2-facts.json"
+ ],
+ "facts_needed_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-loop-oct08-b11-final2-facts-needed.json",
+ "presence_needed_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-loop-oct08-b11-final2-presence-needed.json"
+}

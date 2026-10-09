@@ -1,0 +1,51 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "47a61f74-b93c-4ced-8adb-ab2a4c48ae3a",
+      "domain": "monarchrealtygroup.com",
+      "name": "Monarch Realty Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://monarchrealtygroup.managebuilding.com/Resident/public/rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "Monarch Realty Group's own Buildium-hosted rentals page (monarchrealtygroup.managebuilding.com/Resident/public/rentals) states today: 'There are no available rentals at this time. Please check back again later.' The firm's main site (monarchrealtygroup.com) is a marketing/about site with no listings feed of its own.",
+      "unknowns": "Could not confirm whether any rentals existed very recently and were just leased; checked only the firm's own Buildium feed, no secondary feed was found for this firm."
+    },
+    {
+      "account_id": "4a7041e3-2dda-470a-aeac-9f51e446b316",
+      "domain": "chestnutholdings.com",
+      "name": "Chestnut Holdings",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://portal.chestnutholdings.com/floorplans",
+      "category": "none",
+      "listing": null,
+      "evidence": "Chestnut Holdings (chestnutholdings.com, Bronx NY) is a hands-on owner-manager of multifamily buildings across NYC. Its own resident portal floor-plans page (portal.chestnutholdings.com/floorplans) shows only a generic placeholder unit marked 'Contact for Availability' / 'Rent: Call for details' with no specific address, unit, or price -- not a live dated listing. A sampled Chestnut-managed building on Apartments.com (The Chestnut, 2700 Grand Concourse) shows 'Check Back Soon for Upcoming Availability' / 'Not Available' for its only unit type.",
+      "unknowns": "Did not check every individual Chestnut-managed building (the firm manages many NYC properties); only the firm's own portal and one sampled third-party listing were checked, both showing no live, dated, specific-unit availability."
+    },
+    {
+      "account_id": "4b983eec-14d7-4372-bf8a-adaac306cdde",
+      "domain": "propertyadvantage.com",
+      "name": "Property Advantage Company",
+      "listing_model": "per-address",
+      "live_listings": 10,
+      "feed_url": "https://propertyadvantage.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "7010 Casa Lane #05",
+        "address_full": "7010 Casa Lane #05, Lemon Grove, CA 91945",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://propertyadvantage.appfolio.com/listings/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Property Advantage's own AppFolio listings feed (propertyadvantage.appfolio.com/listings/listings) with full description, rent $1,995/mo, and matches the identical property also shown on propertyadvantage.com/available-rentals/."
+      },
+      "evidence": "Property Advantage Company (propertyadvantage.com, Carlsbad CA) runs its own AppFolio listings feed with ~10 live residential units today, e.g. 7010 Casa Lane #05, Lemon Grove CA ($1,995/mo, 2bd/1.5ba townhome, 'Available Now'). Checked this address on Zillow (zillow.com/homes/7010-Casa-Lane-05-Lemon-Grove,-CA-91945_rb/); the page shows only a Zestimate/home-value view with no active for-rent listing or price history, so no days figure was sourceable. One listing (2462 Torrejon Place, Carlsbad) was explicitly excluded per the site's own note: 'LISTING IS NOT ACTIVE - Internal Purposes ONLY'.",
+      "unknowns": "No listed-date or days-on-market signal found via Zillow for 7010 Casa Lane #05 within budget; did not check MLS mirrors/Zumper/HotPads for this or the other ~9 live addresses, so cannot confirm which is truly the oldest."
+    }
+  ]
+}

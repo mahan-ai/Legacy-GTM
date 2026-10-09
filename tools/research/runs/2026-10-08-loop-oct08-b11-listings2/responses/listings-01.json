@@ -1,0 +1,47 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1",
+      "domain": "northpacificproperties.com",
+      "name": "North Pacific Properties",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://northpacificpm.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "20031 6th Ave NE",
+        "address_full": "20031 6th Ave NE, Shoreline, WA 98155",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://northpacificpm.appfolio.com/listings",
+        "still_live_on_feed": true,
+        "attribution": "Appears on North Pacific Properties' own AppFolio feed (northpacificpm.appfolio.com/listings); contact is karen@northpacificproperties.com per the listing description, matching the account domain."
+      },
+      "evidence": "Fetched northpacificpm.appfolio.com/listings directly on 2026-10-08 and confirmed 14 live listings, all per-address homes/units (no apartment-community feed). Checked Zillow (via Exa fetch, ZIP-qualified URLs) for the 6 oldest-looking candidates (20031 6th Ave NE Shoreline 98155, 12022 32nd Ave NE Unit B Seattle 98125, 2821 14th Ave W Unit 5 Seattle 98119, 8116 Linden Ave N Seattle 98103, 2231 Franklin Ave E 301 Seattle 98102, 406 NE 80th St Seattle 98115): each resolved to an 'Off market'/sale page or the wrong listing type, not a current Zillow rental price history. HotPads showed 20031 6th Ave NE as 'Listed Feb 3 ... taken off the market on 04/28/26' -- a prior, already-ended rental cycle, not the current live listing. Zumper's page for 20031 6th Ave NE (single-family) carries no 'Days on market' stat (that field only appears on Zumper's multi-unit building pages). No MLS mirror (Redfin/eXp/Coldwell Banker/Realtor.com) turned up a List Date for any of the checked addresses.",
+      "unknowns": "No sourced days-on-market or list-date signal could be found for any North Pacific listing after checking Zillow, HotPads, Zumper and MLS mirrors for 6 candidates (within the per-account Exa budget); 20031 6th Ave NE is confirmed live on the firm's own feed today but its current listing age is unverified, so it is reported as no_days rather than guessed."
+    },
+    {
+      "account_id": "1475dc35-8efc-49c5-9482-9e445dc716a2",
+      "domain": "eglproperties.com",
+      "name": "EGL Properties",
+      "listing_model": "per-address",
+      "live_listings": 50,
+      "feed_url": "https://eglproperties.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "22018 Dumetz Rd",
+        "address_full": "22018 Dumetz Rd, Woodland Hills, CA 91364",
+        "days": 30,
+        "days_signal": "mls_list_date",
+        "listed_date": "2026-09-08",
+        "source_url": "https://ashkongroup.com/ca/woodland-hills/22018-dumetz-rd/",
+        "still_live_on_feed": true,
+        "attribution": "Listed by Leslie Melgar of EGL Properties Incorporated (per RentHop's listing agent/office field, MLS #26985483) and currently live on eglproperties.appfolio.com/listings/listings (fetched 2026-10-08)."
+      },
+      "evidence": "Fetched eglproperties.appfolio.com/listings/listings directly on 2026-10-08; it shows dozens of live per-address units/homes (no apartment-community feed) plus a couple of non-residential garage/parking spaces (excluded from consideration as not residential rentals). Zillow's page for 22018 Dumetz Rd showed only a truncated price-change history (no visible 'Listed for rent' row), so days were confirmed instead via MLS mirrors: exprealty.com shows 'List Date: Sep 8, 2026' and 'Days Active: 9' (as of its own cache date), and ashkongroup.com (MLS #26985483) shows the CRMLS 'Added to Database: September 08, 2026' event, matching willisallen.com's CRMLS history ('9/8/2026 Added to Database'). Today (2026-10-08) minus 2026-09-08 = 30 days, which is the oldest dated candidate found among EGL's listings (5433 N Cartwright Ave, North Hollywood was also checked on Zillow and found newer: 'Listed for rent' 9/11/2026 = 27 days, under the 30-day floor).",
+      "unknowns": "Did not individually date every one of EGL's ~50 live listings within the per-account Exa budget; it is possible an older-but-undated listing exists, but 22018 Dumetz Rd is the oldest listing with a confirmed, sourced days figure in the 30-69 window found during this pass."
+    }
+  ]
+}

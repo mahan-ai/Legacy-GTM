@@ -1,0 +1,83 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "d8025bfc-49f5-44f4-ac00-7788b002f9af",
+      "domain": "raleighproperty.management",
+      "name": "KRS Property Management North Carolina",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://www.raleighproperty.management/_system/listings/2849/1196-Channel-Drop-Loop-Zebulon-NC-27595-US",
+      "category": "with_days",
+      "listing": {
+        "name": "1196 Channel Drop Loop",
+        "address_full": "1196 Channel Drop Loop, Zebulon, NC 27597",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-06",
+        "source_url": "https://www.zillow.com/homes/1196-Channel-Drop-Loop-Zebulon,-NC-27595_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listing page at raleighproperty.management/_system/listings/2849/1196-Channel-Drop-Loop-Zebulon-NC-27595-US (KRS's own site, under KRS's Raleigh office contact info) describes the same property, price history and description text as the Zillow rental listing for the same address."
+      },
+      "evidence": "KRS Property Management's own listing feed (found via site search, pattern raleighproperty.management/_system/listings/<id>/<address>) shows 1196 Channel Drop Loop, Zebulon NC 27597 for rent ($2,095/mo after a 10/7/2026 price cut); Zillow's price history for the same address shows 'Listed for rent' on 8/6/2026, which is 63 days before today (10/8/2026). Also checked 555 Hacksaw Trl Raleigh (listed 9/16/2026, 22 days), 5059 Avenida Del Sol Dr Raleigh (listed 6/24/2026, ~106 days, excluded as 70+), 6920 Dawnalia Ct Raleigh (listed 9/30/2026, 8 days), and 4921 Hollenden Dr #303 Raleigh (listed 9/1/2026, 37 days) — Channel Drop Loop was the oldest attributable listing still under 70 days.",
+      "unknowns": "The raleighproperty.management site's static 'Featured Properties' page shows 5 properties that are actually in Richmond/Hampton Roads VA (boilerplate shared across KRS's regional sites, not Raleigh), so those were excluded from consideration. Did not exhaustively enumerate every live listing on KRS's Raleigh/Zebulon feed beyond the 5 surfaced by search; a slightly older qualifying listing may exist that was not found."
+    },
+    {
+      "account_id": "255648ae-5ee9-4c64-a1d1-821fca1fa91b",
+      "domain": "dynastymgmt.com",
+      "name": "M&M Realty Network, LLC",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.dynastymgmt.com/charlotte-homes-for-rent",
+      "category": "none",
+      "listing": null,
+      "evidence": "Checked dynastymgmt.com's 'Homes For Rent' page (the firm's designated rental-search page) via curl and via Exa fetch; both show only application/qualification criteria text and a search widget, with no listing-item content or addresses rendered. The firm's Propertyware tenant portal links (app.propertyware.com/pw/portals/dynastypropertymanagementsalesllc and /mmrealtynetwork) are JS-rendered apps that returned no static content to fetch.",
+      "unknowns": "Could not confirm whether the Propertyware-backed search widget currently has any live units, since its content loads via client-side JS that neither curl nor the Exa fetch rendered. No listing addresses were found through search either."
+    },
+    {
+      "account_id": "0049fe24-e412-4f73-a135-861b29e08dd8",
+      "domain": "mmpropmgt.com",
+      "name": "M & M Property Management Inc.",
+      "listing_model": "per-address",
+      "live_listings": 17,
+      "feed_url": "https://mandmproperty.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "817 S. Oak Park Ave, Unit C2",
+        "address_full": "817 S Oak Park Ave, Unit C2, Oak Park, IL 60304",
+        "days": 35,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-03",
+        "source_url": "https://www.zillow.com/homes/817-S-Oak-Park-Ave-Unit-C2-Oak-Park,-IL-60304_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address, unit, city and price ($1,325) match the listing-item on M & M Property Management's own AppFolio feed (mandmproperty.appfolio.com/listings), which was reached from mmpropmgt.com's 'Vacancies' page AppFolio branding and is scoped to Oak Park/Forest Park, IL — matching M & M Property Management Inc.'s service area (Oak Park, IL, per mmpropmgt.com)."
+      },
+      "evidence": "mmpropmgt.com's /vacancies page is AppFolio-powered (AppFolio script/logo present); its actual public feed is at mandmproperty.appfolio.com/listings (verified: 17 live listing-items, all in Oak Park/Forest Park, IL, matching the firm's address at 506 S Wesley Ave, Oak Park, IL). Note: a similarly-named 'mmpropertymanagement.appfolio.com' feed exists but lists Sarasota/Bradenton/Lakewood Ranch FL properties — a different, unrelated firm, excluded per name-collision rule. Zillow price history for 817 S Oak Park Ave Unit C2 shows 'Listed for rent' 9/3/2026 = 35 days before today (10/8/2026). Also checked 432 Clinton Ave Unit B1 (listed 6/26/2026, 104 days, excluded as 70+); 907 S Clinton Ave #3S, 1116 Washington Blvd #104, 447 S Kenilworth Ave #3B, and 439 S Kenilworth Ave #G were all 'Off market' / no current Zillow rental data despite appearing live on the firm's own feed.",
+      "unknowns": "Did not check Zillow days for all 17 listings on the feed (budget-limited); an older qualifying (30-69 day) listing may exist among the ones not checked. For the 'Off market' Zillow addresses, could not get an independent days figure even though they appear live on the firm's own feed."
+    },
+    {
+      "account_id": "794ed8df-6c28-496a-9039-26598a9dc62e",
+      "domain": "hispanichousingdevelopment.com",
+      "name": "Hispanic Housing Development Corporation",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.hispanichousingdevelopment.com/properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "hispanichousingdevelopment.com/properties/ lists dozens of affordable-housing apartment buildings across Chicago and the suburbs but directs visitors to a 'Current Waitlist and Available Properties (PDF)' rather than any live per-unit or per-community listing with an open/available marker; this is a subsidized-waitlist nonprofit housing developer, matching the 'none' definition directly.",
+      "unknowns": "Did not open the linked waitlist PDF (not a web page Exa/curl could fetch as HTML) to confirm whether any property is currently marked open on it."
+    },
+    {
+      "account_id": "091b71da-e316-4403-ab13-07445430237e",
+      "domain": "realtyresourcesmanagement.com",
+      "name": "Realty Resources Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.realtyresourcesmanagement.com/our-communities",
+      "category": "none",
+      "listing": null,
+      "evidence": "realtyresourcesmanagement.com lists ~80 apartment communities (Family Housing, Elderly Housing, Assisted Living) across Maine, New Hampshire, Massachusetts and Vermont via state directory pages (e.g. /maine), but none of the community pages show any current vacancy, open unit, or availability marker — only name, town and housing type. This is subsidized/affordable and assisted-living housing with no self-service live-listing feed found.",
+      "unknowns": "Did not individually open all ~80 community sub-pages; a specific community could have its own vacancy notice not surfaced by the directory pages checked."
+    }
+  ]
+}

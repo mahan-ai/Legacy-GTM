@@ -1,0 +1,305 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-rinehartproperties-com",
+ "label": "research-oct09b-find-rinehartproperties-com",
+ "started": "2026-10-09T13:30:36Z",
+ "ended": "2026-10-09T13:31:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.666
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:rinehartproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rinehartproperties.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.524
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rinehartproperties.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 45.88
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:rinehartproperties.com:1",
+     "reason": "extract:site_email",
+     "detail": "craig.mciver@rinehartproperties.com"
+    },
+    {
+     "id": "xr:rinehartproperties.com:4",
+     "reason": "extract:site_email",
+     "detail": "pernease.harrison@rinehartproperties.com"
+    },
+    {
+     "id": "xr:rinehartproperties.com:5",
+     "reason": "extract:site_email",
+     "detail": "devin.cherry@rinehartproperties.com"
+    },
+    {
+     "id": "xr:rinehartproperties.com:6",
+     "reason": "extract:site_email",
+     "detail": "briaa.adams@rinehartproperties.com"
+    }
+   ],
+   "seconds": 0.061
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:rinehartproperties.com:ACwAAEY69VsBbY3lh5Jbs7AOD1sbeL4qzFSKL-Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:rinehartproperties.com:priscilla-ford",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:rinehartproperties.com:brittney-galloway",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rinehartproperties.com:pernease-harrison",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:rinehartproperties.com:devin-cherry",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:rinehartproperties.com:peggy-patterson",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    },
+    {
+     "id": "web:rinehartproperties.com:chris-delavega",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rinehartproperties.com:ACwAAEY69VsBbY3lh5Jbs7AOD1sbeL4qzFSKL-Y",
+     "reason": "label:company_mismatch",
+     "detail": "Rinehart Property Solutions LLC"
+    },
+    {
+     "id": "web:rinehartproperties.com:jay-rinehart",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:rinehartproperties.com:craig-mciver",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:rinehartproperties.com:briaa-adams",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 20.123
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.058,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000831,
+  "total_usd": 0.0588,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0588,
+  "usd_per_person": 0.0147
+ },
+ "timings": {
+  "total_seconds": 79.255,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.666,
+   "linkedin": 11.524,
+   "website": 45.88,
+   "extract": 0.061,
+   "label": 20.123,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rinehartproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rinehartproperties-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-rinehartproperties-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0588,
+   "by_kind": {
+    "persona_profile": 0.058,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000311,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rinehartproperties.com",
+    "record_id": "4216a815-78b3-45d0-a251-b29e1bc3df97",
+    "identity": {
+     "attio_name": "Rinehart Property Management",
+     "site_name": "Rinehart Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rinehart-property-management",
+     "linkedin": "https://www.linkedin.com/company/rinehart-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rinehartproperties.com/about"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 2,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 2,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

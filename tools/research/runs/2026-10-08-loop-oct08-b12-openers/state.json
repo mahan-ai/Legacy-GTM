@@ -1,0 +1,1714 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-08-loop-oct08-b12-openers",
+ "label": "loop-oct08-b12-openers",
+ "started": "2026-10-08T22:42:31Z",
+ "today": "2026-10-08",
+ "source": "tools/planner/runs/2026-10-06-loop-oct08-b12-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-08-loop-oct08-b12-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "5e941dc7-bc9c-4839-b6cc-3aa6d5fcc442": {
+   "record_id": "5e941dc7-bc9c-4839-b6cc-3aa6d5fcc442",
+   "account_id": "0d423ac8-6c2d-4661-add8-675b9f45d623",
+   "first_name": "Deborah",
+   "job_title": "Part Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "mosserco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1074 Union",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0d423ac8-6c2d-4661-add8-675b9f45d623",
+     "domain": "mosserco.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; mosserco.com redirects to mosserliving.com ('Mosser Living'), whose San Francisco apartments page links to /apartments/1074-union/ at 1074 Union St, San Francisco, CA 94133, showing an 'Available' unit and apply link."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0d423ac8-6c2d-4661-add8-675b9f45d623",
+     "domain": "mosserco.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "1074 Union",
+     "source_url": "https://www.mosserliving.com/apartments/1074-union/",
+     "evidence": "mosserco.com redirects to mosserliving.com, which lists 1074 Union as one of its own San Francisco apartment buildings with an 'Available' unit noted and an online application link. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1074",
+    "94133"
+   ],
+   "body": ""
+  },
+  "f26d96eb-3914-45ee-9559-eb7085c95412": {
+   "record_id": "f26d96eb-3914-45ee-9559-eb7085c95412",
+   "account_id": "121e3a11-7694-4536-925d-fc2ea15e9ba8",
+   "first_name": "Eric",
+   "job_title": "Owner and Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "chinburg.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Jagger Mill",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "121e3a11-7694-4536-925d-fc2ea15e9ba8",
+     "domain": "chinburg.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Chinburg Properties' own rental-properties page (fetched 2026-10-08) explicitly tags Jagger Mill in Sanford, Maine as 'Now Leasing' among its ~20 managed residential mill communities in NH/Maine. The dedicated 'Residential Rental Availabilities' page exists but its per-unit availability list did not render in a static fetch (likely JS-loaded), so no per-unit days figure was available."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "121e3a11-7694-4536-925d-fc2ea15e9ba8",
+     "domain": "chinburg.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Jagger Mill",
+     "source_url": "https://chinburg.com/properties/rental-properties/",
+     "evidence": "Listed on chinburg.com's own Residential Properties for Rent page, tagged 'Now Leasing: Jagger Mill' among Chinburg's in-house managed mill-conversion communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "20",
+    "2026"
+   ],
+   "body": ""
+  },
+  "3ec1b0ef-47d1-407e-be29-191718d3bfcc": {
+   "record_id": "3ec1b0ef-47d1-407e-be29-191718d3bfcc",
+   "account_id": "099cbda4-1c7c-49cf-8f3a-25453910fb0b",
+   "first_name": "Odessa",
+   "job_title": "Regional Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "blantonturner.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Studio at The Cobb",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "099cbda4-1c7c-49cf-8f3a-25453910fb0b",
+     "domain": "blantonturner.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; blantonturner.com/multi-family-properties/ links to cobbapartments.com and rookapartments.com; cobbapartments.com's footer explicitly states 'Managed by Blanton Turner', and its floor-plans page lists Studio units."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "099cbda4-1c7c-49cf-8f3a-25453910fb0b",
+     "domain": "blantonturner.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the Studio at The Cobb",
+     "source_url": "https://cobbapartments.com/floor-plans/",
+     "evidence": "cobbapartments.com footer reads 'Developed by Unico / Managed by Blanton Turner', and blantonturner.com/multi-family-properties/ links directly to cobbapartments.com as one of its managed properties. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [],
+   "body": ""
+  },
+  "6cedc6c8-1f09-4382-8702-7f0abb7585b9": {
+   "record_id": "6cedc6c8-1f09-4382-8702-7f0abb7585b9",
+   "account_id": "04f959c2-8979-46bc-86fa-ded1836701ba",
+   "first_name": "Micheala",
+   "job_title": "Regional Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "stoltzusa.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Weston Lakeside Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "04f959c2-8979-46bc-86fa-ded1836701ba",
+     "domain": "stoltzusa.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; stoltzapartmenthomes.com (Stoltz Management, the operating platform for Stoltz Real Estate Partners / stoltzusa.com) currently lists 4 open communities: Lofts at Weston Lakeside, Weston Lakeside Apartments, Apartments at The Arboretum (all Cary, NC), and The Stahlman (Nashville, TN), each inviting tours today. This is an apartment-community operator, so no per-unit days-on-market figures exist."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "04f959c2-8979-46bc-86fa-ded1836701ba",
+     "domain": "stoltzusa.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Weston Lakeside Apartments",
+     "source_url": "https://www.stoltzapartmenthomes.com/",
+     "evidence": "Listed directly on Stoltz Management's own RENTCafe portfolio page (stoltzapartmenthomes.com) as one of 'Our Properties' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4"
+   ],
+   "body": ""
+  },
+  "77700a0d-0a98-4bb0-a2f3-3f8be5ede894": {
+   "record_id": "77700a0d-0a98-4bb0-a2f3-3f8be5ede894",
+   "account_id": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83",
+   "first_name": "Marci",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "bannerapartments.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Audere Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83",
+     "domain": "bannerapartments.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Banner Property Management's Communities page (fetched 2026-10-08) lists 19 apartment communities it manages, including Audere Apartments in Phoenix, AZ. Banner operates as an apartment-community manager, not a per-address leasing agent, so no per-unit days-on-market figures exist on the firm's own site."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83",
+     "domain": "bannerapartments.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Audere Apartments",
+     "source_url": "https://www.bannerapartments.com/communities/",
+     "evidence": "Listed on bannerapartments.com's own Communities page (Banner Property Management's managed-community portfolio). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "19",
+    "2026"
+   ],
+   "body": ""
+  },
+  "a0b14f14-d6a5-47c9-b483-b6b6d301e890": {
+   "record_id": "a0b14f14-d6a5-47c9-b483-b6b6d301e890",
+   "account_id": "121e3a11-7694-4536-925d-fc2ea15e9ba8",
+   "first_name": "Jacob",
+   "job_title": "Commercial Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "chinburg.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Jagger Mill",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "121e3a11-7694-4536-925d-fc2ea15e9ba8",
+     "domain": "chinburg.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Chinburg Properties' own rental-properties page (fetched 2026-10-08) explicitly tags Jagger Mill in Sanford, Maine as 'Now Leasing' among its ~20 managed residential mill communities in NH/Maine. The dedicated 'Residential Rental Availabilities' page exists but its per-unit availability list did not render in a static fetch (likely JS-loaded), so no per-unit days figure was available."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "121e3a11-7694-4536-925d-fc2ea15e9ba8",
+     "domain": "chinburg.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Jagger Mill",
+     "source_url": "https://chinburg.com/properties/rental-properties/",
+     "evidence": "Listed on chinburg.com's own Residential Properties for Rent page, tagged 'Now Leasing: Jagger Mill' among Chinburg's in-house managed mill-conversion communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "20",
+    "2026"
+   ],
+   "body": ""
+  },
+  "009a0afa-a07a-4ff4-ba4d-0fdafd623e09": {
+   "record_id": "009a0afa-a07a-4ff4-ba4d-0fdafd623e09",
+   "account_id": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83",
+   "first_name": "Thalia",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "bannerapartments.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Audere Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83",
+     "domain": "bannerapartments.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Banner Property Management's Communities page (fetched 2026-10-08) lists 19 apartment communities it manages, including Audere Apartments in Phoenix, AZ. Banner operates as an apartment-community manager, not a per-address leasing agent, so no per-unit days-on-market figures exist on the firm's own site."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83",
+     "domain": "bannerapartments.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Audere Apartments",
+     "source_url": "https://www.bannerapartments.com/communities/",
+     "evidence": "Listed on bannerapartments.com's own Communities page (Banner Property Management's managed-community portfolio). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "19",
+    "2026"
+   ],
+   "body": ""
+  },
+  "59d7b6e2-0893-4d27-9055-4d92c42df3b0": {
+   "record_id": "59d7b6e2-0893-4d27-9055-4d92c42df3b0",
+   "account_id": "0b6216cf-9cb9-4c37-9bef-2736d4b955bc",
+   "first_name": "Kevonna",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "zidans.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Barton Farms Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0b6216cf-9cb9-4c37-9bef-2736d4b955bc",
+     "domain": "zidans.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; zidans.com redirects to zidanmgmt.com, whose contact email is info@zidans.com; zidanmgmt.com/community lists 21 communities including Barton Farms Apartments (Greenwood, IN, 262 units)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0b6216cf-9cb9-4c37-9bef-2736d4b955bc",
+     "domain": "zidans.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Barton Farms Apartments",
+     "source_url": "https://www.zidanmgmt.com/community",
+     "evidence": "Barton Farms Apartments appears on zidanmgmt.com/community, the firm's own communities page (zidanmgmt.com is the site behind the zidans.com domain; contact email is info@zidans.com). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "21",
+    "262"
+   ],
+   "body": ""
+  },
+  "66948393-f1f5-4bcc-b4bc-6f937c8dd908": {
+   "record_id": "66948393-f1f5-4bcc-b4bc-6f937c8dd908",
+   "account_id": "09281b99-687c-4258-80e1-182c3ad8ffd2",
+   "first_name": "Michael",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "legacyresidential.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Legacy at Hollywood",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "09281b99-687c-4258-80e1-182c3ad8ffd2",
+     "domain": "legacyresidential.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; legacyresidential.com/communities/ lists ~30 Legacy-branded communities including Legacy at Hollywood; apartments.com/pmc/legacy-residential-group/h8sxvr0/ shows Legacy at Hollywood at 4150 Davie Road Ext, Hollywood, FL 33024, 2 Beds, $2,310, attributed to Legacy Residential Group."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "09281b99-687c-4258-80e1-182c3ad8ffd2",
+     "domain": "legacyresidential.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the 2-bed at Legacy at Hollywood",
+     "source_url": "https://www.apartments.com/pmc/legacy-residential-group/h8sxvr0/",
+     "evidence": "Legacy at Hollywood appears on legacyresidential.com/communities/ (the firm's own community list) and on the Apartments.com page explicitly attributed to Legacy Residential Group (15 communities, 2,997 units). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "2",
+    "8",
+    "15",
+    "30",
+    "310",
+    "997",
+    "4150",
+    "33024"
+   ],
+   "body": ""
+  },
+  "73f4dcbd-32f9-4c22-a631-59e3220a8c03": {
+   "record_id": "73f4dcbd-32f9-4c22-a631-59e3220a8c03",
+   "account_id": "099cbda4-1c7c-49cf-8f3a-25453910fb0b",
+   "first_name": "Shinel",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "blantonturner.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Studio at The Cobb",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "099cbda4-1c7c-49cf-8f3a-25453910fb0b",
+     "domain": "blantonturner.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; blantonturner.com/multi-family-properties/ links to cobbapartments.com and rookapartments.com; cobbapartments.com's footer explicitly states 'Managed by Blanton Turner', and its floor-plans page lists Studio units."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "099cbda4-1c7c-49cf-8f3a-25453910fb0b",
+     "domain": "blantonturner.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the Studio at The Cobb",
+     "source_url": "https://cobbapartments.com/floor-plans/",
+     "evidence": "cobbapartments.com footer reads 'Developed by Unico / Managed by Blanton Turner', and blantonturner.com/multi-family-properties/ links directly to cobbapartments.com as one of its managed properties. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [],
+   "body": ""
+  },
+  "5284f3ca-3beb-4d63-856c-00edea18e096": {
+   "record_id": "5284f3ca-3beb-4d63-856c-00edea18e096",
+   "account_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+   "first_name": "Bridget",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "dawnhomes.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Loudon House",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+     "domain": "dawnhomes.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; dawnhomes.com's homepage ('Apartment Communities in NY, MA, CT & NH | Dawn Homes') lists Loudon House, 6 Schuyler Rd, Loudonville, NY 12211, among nearly 40 Dawn Homes Management communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+     "domain": "dawnhomes.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Loudon House",
+     "source_url": "https://dawnhomes.com/",
+     "evidence": "Loudon House is listed directly on dawnhomes.com's own homepage as one of Dawn Homes Management's communities, with its address and unit mix. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "6",
+    "40",
+    "12211"
+   ],
+   "body": ""
+  },
+  "d05923b8-7392-4020-bbac-d7ef6aab77b3": {
+   "record_id": "d05923b8-7392-4020-bbac-d7ef6aab77b3",
+   "account_id": "09281b99-687c-4258-80e1-182c3ad8ffd2",
+   "first_name": "Tom",
+   "job_title": "founder and CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "legacyresidential.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Legacy at Hollywood",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "09281b99-687c-4258-80e1-182c3ad8ffd2",
+     "domain": "legacyresidential.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; legacyresidential.com/communities/ lists ~30 Legacy-branded communities including Legacy at Hollywood; apartments.com/pmc/legacy-residential-group/h8sxvr0/ shows Legacy at Hollywood at 4150 Davie Road Ext, Hollywood, FL 33024, 2 Beds, $2,310, attributed to Legacy Residential Group."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "09281b99-687c-4258-80e1-182c3ad8ffd2",
+     "domain": "legacyresidential.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the 2-bed at Legacy at Hollywood",
+     "source_url": "https://www.apartments.com/pmc/legacy-residential-group/h8sxvr0/",
+     "evidence": "Legacy at Hollywood appears on legacyresidential.com/communities/ (the firm's own community list) and on the Apartments.com page explicitly attributed to Legacy Residential Group (15 communities, 2,997 units). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "2",
+    "8",
+    "15",
+    "30",
+    "310",
+    "997",
+    "4150",
+    "33024"
+   ],
+   "body": ""
+  },
+  "04304f8b-e758-4019-9373-ef84ea2bd817": {
+   "record_id": "04304f8b-e758-4019-9373-ef84ea2bd817",
+   "account_id": "0d423ac8-6c2d-4661-add8-675b9f45d623",
+   "first_name": "Win",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "mosserco.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1074 Union",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0d423ac8-6c2d-4661-add8-675b9f45d623",
+     "domain": "mosserco.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; mosserco.com redirects to mosserliving.com ('Mosser Living'), whose San Francisco apartments page links to /apartments/1074-union/ at 1074 Union St, San Francisco, CA 94133, showing an 'Available' unit and apply link."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0d423ac8-6c2d-4661-add8-675b9f45d623",
+     "domain": "mosserco.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "1074 Union",
+     "source_url": "https://www.mosserliving.com/apartments/1074-union/",
+     "evidence": "mosserco.com redirects to mosserliving.com, which lists 1074 Union as one of its own San Francisco apartment buildings with an 'Available' unit noted and an online application link. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1074",
+    "94133"
+   ],
+   "body": ""
+  },
+  "4216ed84-c850-4f94-98ee-cbb0e5c4e3cb": {
+   "record_id": "4216ed84-c850-4f94-98ee-cbb0e5c4e3cb",
+   "account_id": "1161112f-d447-4f59-b35f-41a92b5d949c",
+   "first_name": "Isabella",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "amgnevada.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "9520 Aspen Glow Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1161112f-d447-4f59-b35f-41a92b5d949c",
+     "domain": "amgnevada.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; AMG's own AppFolio feed (adgrealty.appfolio.com/listings, fetched 2026-10-08) carries ~25 live single-family/condo rental listings, including 9520 Aspen Glow Dr, Las Vegas, NV 89134, marked available now. No listed-date is shown on the feed itself."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1161112f-d447-4f59-b35f-41a92b5d949c",
+     "domain": "amgnevada.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "9520 Aspen Glow Dr",
+     "source_url": "https://adgrealty.appfolio.com/listings",
+     "evidence": "Listed live on adgrealty.appfolio.com/listings, the AppFolio rental-listings feed for Advanced Management Group (AMG Nevada); marked 'Showings Available Now'. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "25",
+    "2026",
+    "9520",
+    "89134"
+   ],
+   "body": ""
+  },
+  "a9e9aac8-c9db-4a6f-bbf2-90827f2528ce": {
+   "record_id": "a9e9aac8-c9db-4a6f-bbf2-90827f2528ce",
+   "account_id": "041b5c5b-7f85-49a2-b710-72c3aad816e5",
+   "first_name": "Courtney",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "patricianmanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Patrician",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "041b5c5b-7f85-49a2-b710-72c3aad816e5",
+     "domain": "patricianmanagement.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Patrician Management's own site (patricianmanagement.com/properties-home) describes 19 multi-family entities (~3,500 units) it owns/manages in LA/GA/AL/FL/MO; Apartments.com's company page lists 16 communities under Patrician Management, LLC. The Patrician (5000 Claycut Rd, Baton Rouge) is confirmed on Realtor.com as 'Managed By Patrician Management' with multiple open floor plans ('Contact for availability'). This is an apartment-community operator, so no per-unit days-on-market figures exist."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "041b5c5b-7f85-49a2-b710-72c3aad816e5",
+     "domain": "patricianmanagement.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "The Patrician",
+     "source_url": "https://www.realtor.com/rentals/details/5000-Claycut-Rd_Baton-Rouge_LA_70806_M76650-41961",
+     "evidence": "Realtor.com rental listing page explicitly lists 'Managed By Patrician Management' for this community, matching patricianmanagement.com's portfolio of Baton Rouge apartment communities"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "16",
+    "19",
+    "500",
+    "5000"
+   ],
+   "body": ""
+  },
+  "1dedda54-7f6f-431a-aece-41b6db2fadf0": {
+   "record_id": "1dedda54-7f6f-431a-aece-41b6db2fadf0",
+   "account_id": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83",
+   "first_name": "Milton",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "bannerapartments.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Audere Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83",
+     "domain": "bannerapartments.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Banner Property Management's Communities page (fetched 2026-10-08) lists 19 apartment communities it manages, including Audere Apartments in Phoenix, AZ. Banner operates as an apartment-community manager, not a per-address leasing agent, so no per-unit days-on-market figures exist on the firm's own site."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83",
+     "domain": "bannerapartments.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Audere Apartments",
+     "source_url": "https://www.bannerapartments.com/communities/",
+     "evidence": "Listed on bannerapartments.com's own Communities page (Banner Property Management's managed-community portfolio). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "19",
+    "2026"
+   ],
+   "body": ""
+  },
+  "f28cff81-d879-4420-9c96-a262f4f3191a": {
+   "record_id": "f28cff81-d879-4420-9c96-a262f4f3191a",
+   "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+   "first_name": "Teresa",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "rockwellmgmt.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "7834 Oakington Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+     "domain": "rockwellmgmt.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; rockwellmgmt.com/homes-for-rent-in-houston/ links to northfieldliving.com as Rockwell Management's rental division; northfieldliving.com/rent-a-home/ currently lists 7834 Oakington Drive, Houston, TX 77071 under 'Homes with Upcoming Availability'. NOTE: the Houston-based rockwellmgmt.com (this account's firm) is a separate company from the Utah-based property manager at rockwell.appfolio.com (Draper/Sandy/SLC listings) -- that AppFolio feed was excluded as a name collision per rockwellmgmt.com's own Houston address and phone (713-957-8993)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+     "domain": "rockwellmgmt.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "7834 Oakington Drive",
+     "source_url": "https://www.northfieldliving.com/rent-a-home/7834-oakington-drive/",
+     "evidence": "rockwellmgmt.com/homes-for-rent-in-houston/ identifies Northfield Living as 'Rockwell Management's division of professionally managed condominiums and rental homes'; northfieldliving.com/rent-a-home/ lists 7834 Oakington Drive as the only home with upcoming availability as of 2026-10-08. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "713",
+    "957",
+    "2026",
+    "7834",
+    "8993",
+    "77071"
+   ],
+   "body": ""
+  },
+  "cb278369-3168-454d-bb29-1de58df2101a": {
+   "record_id": "cb278369-3168-454d-bb29-1de58df2101a",
+   "account_id": "068be004-0927-43d6-8142-f469d8b816f2",
+   "first_name": "Kira",
+   "job_title": "Leasing & Special Projects Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "harboreast.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Promenade at Harbor East",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "068be004-0927-43d6-8142-f469d8b816f2",
+     "domain": "harboreast.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Harbor East Management Group's own site (harboreast.com/apartments/) lists exactly 3 residential communities: Liberty Apartments (1301 Aliceanna St), Spinnaker Bay (707 S. President St), and The Promenade (1001 Aliceanna St). ApartmentList shows The Promenade with 9 units currently available (studio-2BR, $2,232-$3,352/mo, 'prices last verified... 34 minutes ago'). This is an apartment-community operator, so no per-unit days-on-market figures exist."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "068be004-0927-43d6-8142-f469d8b816f2",
+     "domain": "harboreast.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "The Promenade at Harbor East",
+     "source_url": "https://www.apartmentlist.com/md/baltimore/the-promenade-at-harbor-east",
+     "evidence": "Listed as one of harboreast.com's 3 'Apartments' (The Promenade, 1001 Aliceanna Street) on the firm's own site; ApartmentList confirms 9 units currently available there Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "9",
+    "34",
+    "232",
+    "352",
+    "707",
+    "1001",
+    "1301"
+   ],
+   "body": ""
+  },
+  "02b3c47e-e2cd-4b57-bacd-d3eb4c3ee709": {
+   "record_id": "02b3c47e-e2cd-4b57-bacd-d3eb4c3ee709",
+   "account_id": "1161112f-d447-4f59-b35f-41a92b5d949c",
+   "first_name": "Bret",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "amgnevada.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "9520 Aspen Glow Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1161112f-d447-4f59-b35f-41a92b5d949c",
+     "domain": "amgnevada.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; AMG's own AppFolio feed (adgrealty.appfolio.com/listings, fetched 2026-10-08) carries ~25 live single-family/condo rental listings, including 9520 Aspen Glow Dr, Las Vegas, NV 89134, marked available now. No listed-date is shown on the feed itself."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1161112f-d447-4f59-b35f-41a92b5d949c",
+     "domain": "amgnevada.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "9520 Aspen Glow Dr",
+     "source_url": "https://adgrealty.appfolio.com/listings",
+     "evidence": "Listed live on adgrealty.appfolio.com/listings, the AppFolio rental-listings feed for Advanced Management Group (AMG Nevada); marked 'Showings Available Now'. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "25",
+    "2026",
+    "9520",
+    "89134"
+   ],
+   "body": ""
+  },
+  "e9aed26c-eccd-4c11-bb38-d7bc99ab2014": {
+   "record_id": "e9aed26c-eccd-4c11-bb38-d7bc99ab2014",
+   "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+   "first_name": "Etan",
+   "job_title": "President, CPM, CAPS",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rockwellmgmt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "7834 Oakington Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+     "domain": "rockwellmgmt.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; rockwellmgmt.com/homes-for-rent-in-houston/ links to northfieldliving.com as Rockwell Management's rental division; northfieldliving.com/rent-a-home/ currently lists 7834 Oakington Drive, Houston, TX 77071 under 'Homes with Upcoming Availability'. NOTE: the Houston-based rockwellmgmt.com (this account's firm) is a separate company from the Utah-based property manager at rockwell.appfolio.com (Draper/Sandy/SLC listings) -- that AppFolio feed was excluded as a name collision per rockwellmgmt.com's own Houston address and phone (713-957-8993)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0825a007-5f4a-4060-a645-b679c1dc15da",
+     "domain": "rockwellmgmt.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "7834 Oakington Drive",
+     "source_url": "https://www.northfieldliving.com/rent-a-home/7834-oakington-drive/",
+     "evidence": "rockwellmgmt.com/homes-for-rent-in-houston/ identifies Northfield Living as 'Rockwell Management's division of professionally managed condominiums and rental homes'; northfieldliving.com/rent-a-home/ lists 7834 Oakington Drive as the only home with upcoming availability as of 2026-10-08. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "713",
+    "957",
+    "2026",
+    "7834",
+    "8993",
+    "77071"
+   ],
+   "body": ""
+  },
+  "2eaff225-885b-4ec8-9667-4f97d1753720": {
+   "record_id": "2eaff225-885b-4ec8-9667-4f97d1753720",
+   "account_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+   "first_name": "Naomi",
+   "job_title": "Vice President of Operations and Investor Relations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "dawnhomes.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Loudon House",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+     "domain": "dawnhomes.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; dawnhomes.com's homepage ('Apartment Communities in NY, MA, CT & NH | Dawn Homes') lists Loudon House, 6 Schuyler Rd, Loudonville, NY 12211, among nearly 40 Dawn Homes Management communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+     "domain": "dawnhomes.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Loudon House",
+     "source_url": "https://dawnhomes.com/",
+     "evidence": "Loudon House is listed directly on dawnhomes.com's own homepage as one of Dawn Homes Management's communities, with its address and unit mix. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "6",
+    "40",
+    "12211"
+   ],
+   "body": ""
+  },
+  "384ab5de-9f14-4d9a-9373-7bb8a48d7fee": {
+   "record_id": "384ab5de-9f14-4d9a-9373-7bb8a48d7fee",
+   "account_id": "043179d4-eb0d-4f1c-b6ae-d69442b7a3f9",
+   "first_name": "Briana",
+   "job_title": "Vice President, Director of Community Management",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "rubinoffcompany.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "a unit at One Fifty One First Side",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "043179d4-eb0d-4f1c-b6ae-d69442b7a3f9",
+     "domain": "rubinoffcompany.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; rubinoffcompany.com's own site has no public listings page (only service/portfolio descriptions); it states Rubinoff manages >1,500 residential units in Pittsburgh, specializing in condominium and single-family communities. Apartments.com shows One Fifty One First Side (151 Fort Pitt Blvd, Pittsburgh, PA 15222), a condo building with 3 available units, explicitly managed by 'The Rubinoff Company'. Checked Zillow for this address: it shows an 'Off market' status with no for-rent listing or price history, so no explicit days signal."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "043179d4-eb0d-4f1c-b6ae-d69442b7a3f9",
+     "domain": "rubinoffcompany.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "a unit at One Fifty One First Side",
+     "source_url": "https://www.apartments.com/building/one-fifty-one-first-side-pittsburgh-pa/qve708z/",
+     "evidence": "Apartments.com building page lists 'The Rubinoff Company' as Property Manager for One Fifty One First Side, with 3 available units shown Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "151",
+    "500",
+    "15222"
+   ],
+   "body": ""
+  },
+  "4f4ec61d-2fa1-4b04-b2fc-b5b4f087d508": {
+   "record_id": "4f4ec61d-2fa1-4b04-b2fc-b5b4f087d508",
+   "account_id": "0ca465c3-7e67-4c65-a083-9dc9213ea5ad",
+   "first_name": "Sacha",
+   "job_title": "Vice President of Property Managment",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "rosettiproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Fowler Square",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0ca465c3-7e67-4c65-a083-9dc9213ea5ad",
+     "domain": "rosettiproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Rosetti Properties' own site (fetched 2026-10-08) lists 14 apartment communities in the NY Capital Region, including Fowler Square in Queensbury, NY, with a dedicated leasing phone and email. Rosetti operates as an apartment-community manager (communities only, no per-unit dated listings), so no explicit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0ca465c3-7e67-4c65-a083-9dc9213ea5ad",
+     "domain": "rosettiproperties.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Fowler Square",
+     "source_url": "https://www.rosettiproperties.com/apartments/",
+     "evidence": "Listed on rosettiproperties.com's own Residential Properties page as one of Rosetti's 14 managed Capital Region NY apartment communities, with its own leasing phone/email. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "14",
+    "2026"
+   ],
+   "body": ""
+  },
+  "d46e7b93-07cd-4197-af5c-6108e8f6df9f": {
+   "record_id": "d46e7b93-07cd-4197-af5c-6108e8f6df9f",
+   "account_id": "068be004-0927-43d6-8142-f469d8b816f2",
+   "first_name": "Scott",
+   "job_title": "Vice President Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "harboreast.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Promenade at Harbor East",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "068be004-0927-43d6-8142-f469d8b816f2",
+     "domain": "harboreast.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Harbor East Management Group's own site (harboreast.com/apartments/) lists exactly 3 residential communities: Liberty Apartments (1301 Aliceanna St), Spinnaker Bay (707 S. President St), and The Promenade (1001 Aliceanna St). ApartmentList shows The Promenade with 9 units currently available (studio-2BR, $2,232-$3,352/mo, 'prices last verified... 34 minutes ago'). This is an apartment-community operator, so no per-unit days-on-market figures exist."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "068be004-0927-43d6-8142-f469d8b816f2",
+     "domain": "harboreast.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "The Promenade at Harbor East",
+     "source_url": "https://www.apartmentlist.com/md/baltimore/the-promenade-at-harbor-east",
+     "evidence": "Listed as one of harboreast.com's 3 'Apartments' (The Promenade, 1001 Aliceanna Street) on the firm's own site; ApartmentList confirms 9 units currently available there Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "9",
+    "34",
+    "232",
+    "352",
+    "707",
+    "1001",
+    "1301"
+   ],
+   "body": ""
+  },
+  "e6e11f5d-d5c3-4819-ab6f-b92bf52e9ab7": {
+   "record_id": "e6e11f5d-d5c3-4819-ab6f-b92bf52e9ab7",
+   "account_id": "1161112f-d447-4f59-b35f-41a92b5d949c",
+   "first_name": "Matt",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "amgnevada.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "9520 Aspen Glow Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1161112f-d447-4f59-b35f-41a92b5d949c",
+     "domain": "amgnevada.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; AMG's own AppFolio feed (adgrealty.appfolio.com/listings, fetched 2026-10-08) carries ~25 live single-family/condo rental listings, including 9520 Aspen Glow Dr, Las Vegas, NV 89134, marked available now. No listed-date is shown on the feed itself."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1161112f-d447-4f59-b35f-41a92b5d949c",
+     "domain": "amgnevada.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "9520 Aspen Glow Dr",
+     "source_url": "https://adgrealty.appfolio.com/listings",
+     "evidence": "Listed live on adgrealty.appfolio.com/listings, the AppFolio rental-listings feed for Advanced Management Group (AMG Nevada); marked 'Showings Available Now'. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "25",
+    "2026",
+    "9520",
+    "89134"
+   ],
+   "body": ""
+  },
+  "e18de5ae-f792-4b6c-b73c-8e3392d6541a": {
+   "record_id": "e18de5ae-f792-4b6c-b73c-8e3392d6541a",
+   "account_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+   "first_name": "Jessie",
+   "job_title": "Chief Operating Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "dawnhomes.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Loudon House",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+     "domain": "dawnhomes.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; dawnhomes.com's homepage ('Apartment Communities in NY, MA, CT & NH | Dawn Homes') lists Loudon House, 6 Schuyler Rd, Loudonville, NY 12211, among nearly 40 Dawn Homes Management communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+     "domain": "dawnhomes.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Loudon House",
+     "source_url": "https://dawnhomes.com/",
+     "evidence": "Loudon House is listed directly on dawnhomes.com's own homepage as one of Dawn Homes Management's communities, with its address and unit mix. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "6",
+    "40",
+    "12211"
+   ],
+   "body": ""
+  },
+  "c19dafeb-81c0-4c5d-83a2-807d42948d4a": {
+   "record_id": "c19dafeb-81c0-4c5d-83a2-807d42948d4a",
+   "account_id": "09281b99-687c-4258-80e1-182c3ad8ffd2",
+   "first_name": "Jeanette",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "legacyresidential.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Legacy at Hollywood",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "09281b99-687c-4258-80e1-182c3ad8ffd2",
+     "domain": "legacyresidential.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; legacyresidential.com/communities/ lists ~30 Legacy-branded communities including Legacy at Hollywood; apartments.com/pmc/legacy-residential-group/h8sxvr0/ shows Legacy at Hollywood at 4150 Davie Road Ext, Hollywood, FL 33024, 2 Beds, $2,310, attributed to Legacy Residential Group."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "09281b99-687c-4258-80e1-182c3ad8ffd2",
+     "domain": "legacyresidential.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the 2-bed at Legacy at Hollywood",
+     "source_url": "https://www.apartments.com/pmc/legacy-residential-group/h8sxvr0/",
+     "evidence": "Legacy at Hollywood appears on legacyresidential.com/communities/ (the firm's own community list) and on the Apartments.com page explicitly attributed to Legacy Residential Group (15 communities, 2,997 units). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "2",
+    "8",
+    "15",
+    "30",
+    "310",
+    "997",
+    "4150",
+    "33024"
+   ],
+   "body": ""
+  },
+  "f057814d-d1b1-407a-8318-a20df63d2ea4": {
+   "record_id": "f057814d-d1b1-407a-8318-a20df63d2ea4",
+   "account_id": "0d423ac8-6c2d-4661-add8-675b9f45d623",
+   "first_name": "Melissa",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "mosserco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1074 Union",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0d423ac8-6c2d-4661-add8-675b9f45d623",
+     "domain": "mosserco.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; mosserco.com redirects to mosserliving.com ('Mosser Living'), whose San Francisco apartments page links to /apartments/1074-union/ at 1074 Union St, San Francisco, CA 94133, showing an 'Available' unit and apply link."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0d423ac8-6c2d-4661-add8-675b9f45d623",
+     "domain": "mosserco.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "1074 Union",
+     "source_url": "https://www.mosserliving.com/apartments/1074-union/",
+     "evidence": "mosserco.com redirects to mosserliving.com, which lists 1074 Union as one of its own San Francisco apartment buildings with an 'Available' unit noted and an online application link. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1074",
+    "94133"
+   ],
+   "body": ""
+  },
+  "f0890a21-6781-4e09-a95d-408239ee103f": {
+   "record_id": "f0890a21-6781-4e09-a95d-408239ee103f",
+   "account_id": "0a70e11d-8314-4b63-8fa8-2ca0f4508052",
+   "first_name": "Shelby",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "perryguestco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Studio at 4907 Bryan St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0a70e11d-8314-4b63-8fa8-2ca0f4508052",
+     "domain": "perryguestco.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; perryguestco.com itself resolves to a GoDaddy parking page; the firm's working sites are perryguest.com and management.perryguest.com/for-rent/ (Texas office, 2517 Thomas Ave, Dallas), and staff emails use @perryguestco.com (per perryguest.prospectportal.com/our-team). Apartments.com's Perry Guest Company PMC page lists 4907 Bryan St, Dallas, TX 75206, Studio, $1,695-$1,995."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0a70e11d-8314-4b63-8fa8-2ca0f4508052",
+     "domain": "perryguestco.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the Studio at 4907 Bryan St",
+     "source_url": "https://www.apartments.com/pmc/perry-guest-company/h3hydb3/",
+     "evidence": "perryguestco.com is a parked domain; the real site is management.perryguest.com / perryguest.com, whose staff use @perryguestco.com email addresses. Apartments.com's PMC page for 'Perry Guest Company' (16 communities, 784 units, Dallas, TX) lists 4907 Bryan St with a Studio available. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "16",
+    "695",
+    "784",
+    "995",
+    "2517",
+    "4907",
+    "75206"
+   ],
+   "body": ""
+  },
+  "e110d173-83c0-4120-8f25-e15f81592d55": {
+   "record_id": "e110d173-83c0-4120-8f25-e15f81592d55",
+   "account_id": "0a70e11d-8314-4b63-8fa8-2ca0f4508052",
+   "first_name": "Jason",
+   "job_title": "Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "perryguestco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Studio at 4907 Bryan St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0a70e11d-8314-4b63-8fa8-2ca0f4508052",
+     "domain": "perryguestco.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; perryguestco.com itself resolves to a GoDaddy parking page; the firm's working sites are perryguest.com and management.perryguest.com/for-rent/ (Texas office, 2517 Thomas Ave, Dallas), and staff emails use @perryguestco.com (per perryguest.prospectportal.com/our-team). Apartments.com's Perry Guest Company PMC page lists 4907 Bryan St, Dallas, TX 75206, Studio, $1,695-$1,995."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0a70e11d-8314-4b63-8fa8-2ca0f4508052",
+     "domain": "perryguestco.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the Studio at 4907 Bryan St",
+     "source_url": "https://www.apartments.com/pmc/perry-guest-company/h3hydb3/",
+     "evidence": "perryguestco.com is a parked domain; the real site is management.perryguest.com / perryguest.com, whose staff use @perryguestco.com email addresses. Apartments.com's PMC page for 'Perry Guest Company' (16 communities, 784 units, Dallas, TX) lists 4907 Bryan St with a Studio available. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "16",
+    "695",
+    "784",
+    "995",
+    "2517",
+    "4907",
+    "75206"
+   ],
+   "body": ""
+  },
+  "bb49ce93-8736-4c16-b6c8-8906fe52555f": {
+   "record_id": "bb49ce93-8736-4c16-b6c8-8906fe52555f",
+   "account_id": "121e3a11-7694-4536-925d-fc2ea15e9ba8",
+   "first_name": "Dave",
+   "job_title": "Director of Field Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "chinburg.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Jagger Mill",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "121e3a11-7694-4536-925d-fc2ea15e9ba8",
+     "domain": "chinburg.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Chinburg Properties' own rental-properties page (fetched 2026-10-08) explicitly tags Jagger Mill in Sanford, Maine as 'Now Leasing' among its ~20 managed residential mill communities in NH/Maine. The dedicated 'Residential Rental Availabilities' page exists but its per-unit availability list did not render in a static fetch (likely JS-loaded), so no per-unit days figure was available."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "121e3a11-7694-4536-925d-fc2ea15e9ba8",
+     "domain": "chinburg.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Jagger Mill",
+     "source_url": "https://chinburg.com/properties/rental-properties/",
+     "evidence": "Listed on chinburg.com's own Residential Properties for Rent page, tagged 'Now Leasing: Jagger Mill' among Chinburg's in-house managed mill-conversion communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "08",
+    "10",
+    "20",
+    "2026"
+   ],
+   "body": ""
+  },
+  "c9c7239f-af31-4c83-9b0d-07437d967ff3": {
+   "record_id": "c9c7239f-af31-4c83-9b0d-07437d967ff3",
+   "account_id": "04f959c2-8979-46bc-86fa-ded1836701ba",
+   "first_name": "Rebecca",
+   "job_title": "Director of Multifamily Property Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "stoltzusa.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Weston Lakeside Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "04f959c2-8979-46bc-86fa-ded1836701ba",
+     "domain": "stoltzusa.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; stoltzapartmenthomes.com (Stoltz Management, the operating platform for Stoltz Real Estate Partners / stoltzusa.com) currently lists 4 open communities: Lofts at Weston Lakeside, Weston Lakeside Apartments, Apartments at The Arboretum (all Cary, NC), and The Stahlman (Nashville, TN), each inviting tours today. This is an apartment-community operator, so no per-unit days-on-market figures exist."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "04f959c2-8979-46bc-86fa-ded1836701ba",
+     "domain": "stoltzusa.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Weston Lakeside Apartments",
+     "source_url": "https://www.stoltzapartmenthomes.com/",
+     "evidence": "Listed directly on Stoltz Management's own RENTCafe portfolio page (stoltzapartmenthomes.com) as one of 'Our Properties' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "5e941dc7-bc9c-4839-b6cc-3aa6d5fcc442",
+    "f26d96eb-3914-45ee-9559-eb7085c95412",
+    "3ec1b0ef-47d1-407e-be29-191718d3bfcc",
+    "6cedc6c8-1f09-4382-8702-7f0abb7585b9",
+    "77700a0d-0a98-4bb0-a2f3-3f8be5ede894",
+    "a0b14f14-d6a5-47c9-b483-b6b6d301e890",
+    "009a0afa-a07a-4ff4-ba4d-0fdafd623e09",
+    "59d7b6e2-0893-4d27-9055-4d92c42df3b0",
+    "66948393-f1f5-4bcc-b4bc-6f937c8dd908",
+    "73f4dcbd-32f9-4c22-a631-59e3220a8c03"
+   ],
+   [
+    "5284f3ca-3beb-4d63-856c-00edea18e096",
+    "d05923b8-7392-4020-bbac-d7ef6aab77b3",
+    "04304f8b-e758-4019-9373-ef84ea2bd817",
+    "4216ed84-c850-4f94-98ee-cbb0e5c4e3cb",
+    "a9e9aac8-c9db-4a6f-bbf2-90827f2528ce",
+    "1dedda54-7f6f-431a-aece-41b6db2fadf0",
+    "f28cff81-d879-4420-9c96-a262f4f3191a",
+    "cb278369-3168-454d-bb29-1de58df2101a",
+    "02b3c47e-e2cd-4b57-bacd-d3eb4c3ee709",
+    "e9aed26c-eccd-4c11-bb38-d7bc99ab2014"
+   ],
+   [
+    "2eaff225-885b-4ec8-9667-4f97d1753720",
+    "384ab5de-9f14-4d9a-9373-7bb8a48d7fee",
+    "4f4ec61d-2fa1-4b04-b2fc-b5b4f087d508",
+    "d46e7b93-07cd-4197-af5c-6108e8f6df9f",
+    "e6e11f5d-d5c3-4819-ab6f-b92bf52e9ab7",
+    "e18de5ae-f792-4b6c-b73c-8e3392d6541a",
+    "c19dafeb-81c0-4c5d-83a2-807d42948d4a",
+    "f057814d-d1b1-407a-8318-a20df63d2ea4",
+    "f0890a21-6781-4e09-a95d-408239ee103f",
+    "e110d173-83c0-4120-8f25-e15f81592d55"
+   ],
+   [
+    "bb49ce93-8736-4c16-b6c8-8906fe52555f",
+    "c9c7239f-af31-4c83-9b0d-07437d967ff3"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "6aa0ecce-3a1e-44f4-9a4d-0a379bcf9438",
+   "reason": "openers:held",
+   "detail": "row 2 (patricianmanagement.com): pick is held"
+  },
+  {
+   "id": "9fd5672a-315c-4936-bf7f-39be239851aa",
+   "reason": "openers:held",
+   "detail": "row 3 (zidans.com): pick is held"
+  },
+  {
+   "id": "c9b4a974-0275-413c-8d5a-93eba94e9de3",
+   "reason": "openers:not_sales",
+   "detail": "row 4 (sunpropertygroup.com): lane content"
+  },
+  {
+   "id": "57d876c5-3d16-4e90-a2ad-69c2ec94b28e",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (mosserco.com): lane content"
+  },
+  {
+   "id": "27a5642b-72f7-4261-9d16-cc9a8b3d3bbe",
+   "reason": "openers:not_sales",
+   "detail": "row 12 (stoltzusa.com): lane content"
+  },
+  {
+   "id": "7ec3e464-2182-4b57-8b0b-1ebb3c730c5d",
+   "reason": "openers:not_sales",
+   "detail": "row 16 (trinitysf.com): lane content"
+  },
+  {
+   "id": "3f6f1b63-0276-428b-828d-1b680cf4a001",
+   "reason": "openers:not_sales",
+   "detail": "row 18 (rubinoffcompany.com): lane content"
+  },
+  {
+   "id": "f837ac6c-4952-45d8-8660-73dbc87030a9",
+   "reason": "openers:held",
+   "detail": "row 20 (townwestrealty.com): pick is held"
+  },
+  {
+   "id": "c159410d-e936-4e95-9953-8eb59dddc768",
+   "reason": "openers:not_sales",
+   "detail": "row 22 (bvwpm.com): lane content"
+  },
+  {
+   "id": "b8f02db2-e982-4dd8-9e7e-c49333812156",
+   "reason": "openers:not_sales",
+   "detail": "row 25 (abcmgt.com): lane content"
+  },
+  {
+   "id": "02c0812a-ccc8-400d-968e-fb1dda52c561",
+   "reason": "openers:held",
+   "detail": "row 26 (rosettiproperties.com): pick is held"
+  },
+  {
+   "id": "019486f7-756f-47de-8d50-d6357d5eac32",
+   "reason": "openers:not_sales",
+   "detail": "row 29 (zidans.com): lane content"
+  },
+  {
+   "id": "44079509-4278-4627-8426-e21b84e945c5",
+   "reason": "openers:held",
+   "detail": "row 32 (bvwpm.com): pick is held"
+  },
+  {
+   "id": "a58ab943-5140-48fc-a18f-e3e84c4565dc",
+   "reason": "openers:held",
+   "detail": "row 33 (abcmgt.com): pick is held"
+  },
+  {
+   "id": "abcadebe-9fbb-4a10-824f-5d72a2e55774",
+   "reason": "openers:not_sales",
+   "detail": "row 34 (caritasmanagement.com): lane content"
+  },
+  {
+   "id": "fbf6a7f4-80ee-45b5-ba89-5f282e4abb64",
+   "reason": "openers:not_sales",
+   "detail": "row 36 (harboreast.com): lane content"
+  },
+  {
+   "id": "3ab98621-02c8-4781-981c-642c290ffe50",
+   "reason": "openers:held",
+   "detail": "row 43 (shamcomanagement.com): pick is held"
+  },
+  {
+   "id": "15e1e734-92b7-42cc-b33a-ce39b436c197",
+   "reason": "openers:held",
+   "detail": "row 44 (caritasmanagement.com): pick is held"
+  },
+  {
+   "id": "20ab26ef-0bca-4266-9400-9d9adac18ecf",
+   "reason": "openers:held",
+   "detail": "row 48 (blantonturner.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-08T22:58:22Z"
+}

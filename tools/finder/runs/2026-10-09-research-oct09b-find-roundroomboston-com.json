@@ -1,0 +1,316 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-roundroomboston-com",
+ "label": "research-oct09b-find-roundroomboston-com",
+ "started": "2026-10-09T13:31:52Z",
+ "ended": "2026-10-09T13:33:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.246
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:roundroomboston.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:roundroomboston.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/round-room)"
+    }
+   ],
+   "seconds": 12.851
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:roundroomboston.com",
+     "reason": "website:fetch_errors",
+     "detail": "11"
+    },
+    {
+     "id": "site:roundroomboston.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 48.785
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:roundroomboston.com:3",
+     "reason": "extract:site_email",
+     "detail": "alain@roundroomboston.com"
+    },
+    {
+     "id": "xr:roundroomboston.com:4",
+     "reason": "extract:site_email",
+     "detail": "lauren@roundroomboston.com"
+    },
+    {
+     "id": "xr:roundroomboston.com:5",
+     "reason": "extract:site_email",
+     "detail": "steve@roundroomboston.com"
+    },
+    {
+     "id": "xr:roundroomboston.com:6",
+     "reason": "extract:site_email",
+     "detail": "gabriel@roundroomboston.com"
+    }
+   ],
+   "seconds": 0.036
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:roundroomboston.com:ACwAACegetMBFzd331wlEaEbro-aCvg1GUKw2hA",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:roundroomboston.com:ACwAAAZfP-wBuV4JAwcB3akOMDj-XAl9_KkpVyQ",
+     "reason": "label:company_mismatch",
+     "detail": "Round Room"
+    },
+    {
+     "id": "li:roundroomboston.com:ACwAAAZfP-wBuV4JAwcB3akOMDj-XAl9_KkpVyQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:roundroomboston.com:ACwAABC6nVwBDzXiXSET7a3aE5pTl8x_VbPSezA",
+     "reason": "label:company_mismatch",
+     "detail": "Round Room"
+    },
+    {
+     "id": "li:roundroomboston.com:ACwAABC6nVwBDzXiXSET7a3aE5pTl8x_VbPSezA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:roundroomboston.com:ACwAAAVcblcBnaXmlLfNAL0US-Degam6YAcbTEw",
+     "reason": "label:company_mismatch",
+     "detail": "Round Room"
+    },
+    {
+     "id": "li:roundroomboston.com:ACwAAAVcblcBnaXmlLfNAL0US-Degam6YAcbTEw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:roundroomboston.com:tommy-alexander",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:roundroomboston.com:michael-chen",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.039
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:roundroomboston.com:zachary-chapline",
+     "reason": "merge:duplicate",
+     "detail": "li:roundroomboston.com:ACwAAAZfP-wBuV4JAwcB3akOMDj-XAl9_KkpVyQ"
+    },
+    {
+     "id": "web:roundroomboston.com:tommy-alexander",
+     "reason": "merge:duplicate",
+     "detail": "li:roundroomboston.com:ACwAABC6nVwBDzXiXSET7a3aE5pTl8x_VbPSezA"
+    },
+    {
+     "id": "web:roundroomboston.com:lauren-santilli",
+     "reason": "merge:duplicate",
+     "detail": "li:roundroomboston.com:ACwAAAVcblcBnaXmlLfNAL0US-Degam6YAcbTEw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00099,
+  "total_usd": 0.064,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.064,
+  "usd_per_person": 0.0091
+ },
+ "timings": {
+  "total_seconds": 75.957,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.246,
+   "linkedin": 12.851,
+   "website": 48.785,
+   "extract": 0.036,
+   "label": 13.039,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-roundroomboston-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-roundroomboston-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-roundroomboston-com-site-email-facts.json",
+  "site_emails": 4,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.064,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "exa_company": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000211,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "roundroomboston.com",
+    "record_id": "62fd91af-7d0f-47c8-95a7-04a9ae890b12",
+    "identity": {
+     "attio_name": "Round Room Management",
+     "site_name": "Round Room Boston",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/round-room",
+     "linkedin": "https://www.linkedin.com/company/round-room",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/round-room)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://roundroomboston.com/meet-the-team/"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

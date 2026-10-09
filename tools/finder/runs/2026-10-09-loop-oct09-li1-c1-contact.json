@@ -1,0 +1,208 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-li1-c1-contact",
+ "label": "loop-oct09-li1-c1-contact",
+ "started": "2026-10-09T12:25:37Z",
+ "ended": "2026-10-09T12:26:12Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "a6a15274-1722-451d-85e3-4bc741490fc3",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    }
+   ],
+   "seconds": 11.586
+  },
+  {
+   "name": "finders",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.182
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.387
+  },
+  {
+   "name": "write",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.35
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.694
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0001,
+  "by_kind": {
+   "verify": 0.0001
+  },
+  "found": 1,
+  "usd_per_found": 0.0001
+ },
+ "timings": {
+  "total_seconds": 27.199,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 11.586,
+   "finders": 0.0,
+   "verify": 6.182,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.387,
+   "write": 0.35,
+   "queue": 8.694
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-09-loop-oct09-li1-f1-contact.json",
+  "today": "2026-10-09",
+  "rows": [
+   {
+    "record_id": "a6a15274-1722-451d-85e3-4bc741490fc3",
+    "account_id": "0c686f08-c309-4e24-8a4f-52c8c2261186",
+    "domain": "purepm.co",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ledeza@purepm.co",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "ledeza@purepm.co"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-09"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 0,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0001,
+   "by_kind": {
+    "verify": 0.0001
+   }
+  },
+  "catch_all": {
+   "purepm.co": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [
+   {
+    "domain": "purepm.co",
+    "record_id": "0c686f08-c309-4e24-8a4f-52c8c2261186",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "purepm.co": "flast"
+  },
+  "vendor_http_status": {},
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

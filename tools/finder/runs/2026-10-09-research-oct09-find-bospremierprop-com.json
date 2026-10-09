@@ -1,0 +1,283 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-bospremierprop-com",
+ "label": "research-oct09-find-bospremierprop-com",
+ "started": "2026-10-09T12:20:09Z",
+ "ended": "2026-10-09T12:21:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.709
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:bospremierprop.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:bospremierprop.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:bospremierprop.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.586
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:bospremierprop.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 41.714
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:bospremierprop.com:1",
+     "reason": "extract:site_email",
+     "detail": "jared@bospremierprop.com"
+    },
+    {
+     "id": "xr:bospremierprop.com:2",
+     "reason": "extract:site_email",
+     "detail": "steve@bospremierprop.com"
+    },
+    {
+     "id": "xr:bospremierprop.com:3",
+     "reason": "extract:site_email",
+     "detail": "nicole@bospremierprop.com"
+    },
+    {
+     "id": "xr:bospremierprop.com:4",
+     "reason": "extract:site_email",
+     "detail": "maria@bospremierprop.com"
+    },
+    {
+     "id": "xr:bospremierprop.com:5",
+     "reason": "extract:site_email",
+     "detail": "erin@bospremierprop.com"
+    }
+   ],
+   "seconds": 0.063
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:bospremierprop.com:nicole-boniface",
+     "reason": "label:not_target",
+     "detail": "Agent"
+    },
+    {
+     "id": "web:bospremierprop.com:erin-bryan",
+     "reason": "label:not_target",
+     "detail": "Admin Assistant"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:bospremierprop.com:philip-ragusa",
+     "reason": "merge:duplicate",
+     "detail": "li:bospremierprop.com:ACwAAAF8wu8BhChlsW0puzuf5gMMlGjiPc7cC3o"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bospremierprop.com:ACwAAAF8wu8BhChlsW0puzuf5gMMlGjiPc7cC3o",
+     "reason": "merge:name_variant",
+     "detail": "Philip Ragusa (web:bospremierprop.com:philip-ragusa)"
+    },
+    {
+     "id": "li:bospremierprop.com:ACwAAAF8wu8BhChlsW0puzuf5gMMlGjiPc7cC3o",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAF8wu8BhChlsW0puzuf5gMMlGjiPc7cC3o -> https://www.linkedin.com/in/phil-ragusa-8934348"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.044,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000537,
+  "total_usd": 0.0445,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0445,
+  "usd_per_person": 0.0111
+ },
+ "timings": {
+  "total_seconds": 54.074,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.709,
+   "linkedin": 11.586,
+   "website": 41.714,
+   "extract": 0.063,
+   "label": 0.002,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-bospremierprop-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-bospremierprop-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-bospremierprop-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0445,
+   "by_kind": {
+    "persona_profile": 0.044,
+    "llm_extract": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bospremierprop.com",
+    "record_id": "052fdfd1-ad48-4843-a3d2-363d4d9d9b4e",
+    "identity": {
+     "attio_name": "Boston Premier Properties",
+     "site_name": "Boston Premier Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/boston-premier-properties",
+     "linkedin": "https://www.linkedin.com/company/boston-premier-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'bospremierprop'; the site's title carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://bospremierprop.com/agents/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

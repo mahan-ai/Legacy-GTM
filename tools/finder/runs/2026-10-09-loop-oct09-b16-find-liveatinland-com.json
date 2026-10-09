@@ -1,0 +1,288 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-liveatinland-com",
+ "label": "loop-oct09-b16-find-liveatinland-com",
+ "started": "2026-10-09T12:06:26Z",
+ "ended": "2026-10-09T12:07:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.267
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:liveatinland.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:liveatinland.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:liveatinland.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.572
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:liveatinland.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:liveatinland.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 67.974
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 25,
+   "stopped": [
+    {
+     "id": "li:liveatinland.com:ACwAAA9fDCwBPF3vB1eFyrPGRAFDnpHRXDP5D0U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:liveatinland.com:ACwAAFnKm9MBECCf5muSHaX3PTwKAUVc9hQ17Kg",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:liveatinland.com:ACwAAERg8gMBRiomAxlUiEQdF7oTLpuh_M46eD4",
+     "reason": "label:company_mismatch",
+     "detail": "Inland Residential Real-estate Group"
+    },
+    {
+     "id": "li:liveatinland.com:ACwAAERg8gMBRiomAxlUiEQdF7oTLpuh_M46eD4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 9.352
+  },
+  {
+   "name": "merge",
+   "arrived": 25,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "li:liveatinland.com:ACwAAEzpWO8ByrR-tETxG-D7X7wCfpzrf57R5OU",
+     "reason": "merge:duplicate",
+     "detail": "li:liveatinland.com:ACwAAF39350BB_hhELNNNj7MCMk1J_2qTg13K8k"
+    },
+    {
+     "id": "li:liveatinland.com:ACwAADgziW8B2VV0yRrLK52wasF-iTzhzqy-OQg",
+     "reason": "merge:duplicate",
+     "detail": "li:liveatinland.com:ACwAAFioJ-8BgvSJ9GChUzMG3ZIWiUJhjaeagqM"
+    },
+    {
+     "id": "li:liveatinland.com:ACwAAF088-wBMpePF5Xr10W5UpBQFJbkpOgZHfY",
+     "reason": "merge:duplicate",
+     "detail": "li:liveatinland.com:ACwAAGETDasBinsWKUuxQBjqH_hIfusRVphoSF8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:liveatinland.com:ACwAAEzpWO8ByrR-tETxG-D7X7wCfpzrf57R5OU",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:liveatinland.com:ACwAAF39350BB_hhELNNNj7MCMk1J_2qTg13K8k"
+    },
+    {
+     "id": "li:liveatinland.com:ACwAADgziW8B2VV0yRrLK52wasF-iTzhzqy-OQg",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:liveatinland.com:ACwAAFioJ-8BgvSJ9GChUzMG3ZIWiUJhjaeagqM"
+    },
+    {
+     "id": "li:liveatinland.com:ACwAAF088-wBMpePF5Xr10W5UpBQFJbkpOgZHfY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:liveatinland.com:ACwAAGETDasBinsWKUuxQBjqH_hIfusRVphoSF8"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.152,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000412,
+  "total_usd": 0.1524,
+  "accounts_searched": 1,
+  "people": 22,
+  "usd_per_account": 0.1524,
+  "usd_per_person": 0.0069
+ },
+ "timings": {
+  "total_seconds": 90.166,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.267,
+   "linkedin": 11.572,
+   "website": 67.974,
+   "extract": 0.0,
+   "label": 9.352,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-liveatinland-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-liveatinland-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1524,
+   "by_kind": {
+    "persona_profile": 0.152,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000125,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "liveatinland.com",
+    "record_id": "2f90615a-4f2b-4736-bb38-7e9b3f03ffea",
+    "identity": {
+     "attio_name": "Inland Residential Real Estate Services",
+     "site_name": "Inland Residential",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/inland-residential-real-estate-services-llc",
+     "linkedin": "https://www.linkedin.com/company/inland-residential-real-estate-services-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 25
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 22,
+    "by_persona": {
+     "Leasing manager": 4,
+     "Leasing agent": 18
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Leasing manager": 4,
+   "Leasing agent": 18
+  },
+  "found_via_counts": {
+   "linkedin": 22
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

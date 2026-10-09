@@ -1,0 +1,374 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-macphersons-com",
+ "label": "loop-oct09-b20-find-macphersons-com",
+ "started": "2026-10-09T16:30:25Z",
+ "ended": "2026-10-09T16:31:49Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.214
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:macphersons.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:macphersons.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.682
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:macphersons.com",
+     "reason": "website:redirected",
+     "detail": "macphersonspm.com"
+    },
+    {
+     "id": "site:macphersons.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 53.347
+  },
+  {
+   "name": "extract",
+   "arrived": 27,
+   "passed": 27,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.965
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:macphersons.com:ACwAADuyL8sBMfCl7zplZw7qcIe2hV7R11zIXgg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:macphersons.com:ACwAAAM0yzsBWR5dfKyrGK1UHBYYJwQJuTFKlo4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:macphersons.com:alex-wilhelm",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:macphersons.com:anna-stearns",
+     "reason": "label:not_target",
+     "detail": "Office Communications Coordinator"
+    },
+    {
+     "id": "web:macphersons.com:ben-endicott",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:macphersons.com:carol-kempton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:macphersons.com:crystal-bettelon",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant Supervisor"
+    },
+    {
+     "id": "web:macphersons.com:danielle-daybeddard",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:macphersons.com:farrah-glenn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:macphersons.com:heather-medina",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:macphersons.com:jasmine-riley",
+     "reason": "label:not_target",
+     "detail": "Transition Coordinator"
+    },
+    {
+     "id": "web:macphersons.com:jennifer-figueroa",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:macphersons.com:jennifer-snow",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:macphersons.com:keifer-grimm",
+     "reason": "label:not_target",
+     "detail": "Multi-Family Asset Property Manager"
+    },
+    {
+     "id": "web:macphersons.com:kristian-diankov",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:macphersons.com:laura-hargitt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:macphersons.com:lena-guevara",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:macphersons.com:maxwell-sinclair",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:macphersons.com:michelle-miller",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager, HOA Division"
+    },
+    {
+     "id": "web:macphersons.com:naeemah-muhammad",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:macphersons.com:nicholas-begley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:macphersons.com:nui-keu",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:macphersons.com:ritchie-tiotuico",
+     "reason": "label:not_target",
+     "detail": "General Ledger Accountant"
+    },
+    {
+     "id": "web:macphersons.com:sofia-shabalova",
+     "reason": "label:not_target",
+     "detail": "Accounting Clerk"
+    },
+    {
+     "id": "web:macphersons.com:travis-anderson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:macphersons.com:tuesday-kelly",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:macphersons.com:ACwAAAM0yzsBWR5dfKyrGK1UHBYYJwQJuTFKlo4",
+     "reason": "label:company_mismatch",
+     "detail": "Prudential MacPherson's Real Estate"
+    }
+   ],
+   "seconds": 15.166
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:macphersons.com:kyle-moore",
+     "reason": "merge:duplicate",
+     "detail": "li:macphersons.com:ACwAAGhYjqMBvLwkjUvjuVHt2MuJ_mF6zBw6efU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000942,
+  "total_usd": 0.0569,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0569,
+  "usd_per_person": 0.0142
+ },
+ "timings": {
+  "total_seconds": 82.375,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.214,
+   "linkedin": 11.682,
+   "website": 53.347,
+   "extract": 0.965,
+   "label": 15.166,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-macphersons-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-macphersons-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0569,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000248,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "macphersons.com",
+    "record_id": "56b2dfd0-6323-4a31-83dd-0ae4f9b30a68",
+    "identity": {
+     "attio_name": "Macpherson's Real Estate Services",
+     "site_name": "MacPherson\u2019s Real Estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/macpherson's-property-management",
+     "linkedin": "https://www.linkedin.com/company/macpherson's-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/3225509",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.macphersonspm.com/about"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,279 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-simoncompanies-com",
+ "label": "loop-oct09-b18-find-simoncompanies-com",
+ "started": "2026-10-09T16:22:27Z",
+ "ended": "2026-10-09T16:23:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.205
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:simoncompanies.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.526
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:simoncompanies.com",
+     "reason": "website:fetch_errors",
+     "detail": "13"
+    },
+    {
+     "id": "site:simoncompanies.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 33.938
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "xr:simoncompanies.com:4",
+     "reason": "extract:duplicate",
+     "detail": "John G. Snyder / Managing Partner and Chief Executive Officer"
+    },
+    {
+     "id": "xr:simoncompanies.com:5",
+     "reason": "extract:duplicate",
+     "detail": "Christopher E. Mellen, CPM, ARM / Senior Vice President"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:simoncompanies.com:ACwAAAGirCUB5DnUfCQdgwfAPXXES8c6xucb0xc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:simoncompanies.com:ACwAAAHyJFUB02WS_VXZ2ibFDzMS7NKtALrNQm8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simoncompanies.com:christopher-mellen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:simoncompanies.com:debra-doulette",
+     "reason": "label:not_target",
+     "detail": "Director of Finance and Accounting"
+    },
+    {
+     "id": "web:simoncompanies.com:tony-susi",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:simoncompanies.com:ACwAAAQdpDoBs4dftgdtbUdAxBwUNnIUYdi3AaU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 13.423
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:simoncompanies.com:john-snyder",
+     "reason": "merge:duplicate",
+     "detail": "li:simoncompanies.com:ACwAAAUpWUIBhcAEly1nTEN2bgne3wGJV-bKYRw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000683,
+  "total_usd": 0.0797,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0797,
+  "usd_per_person": 0.0133
+ },
+ "timings": {
+  "total_seconds": 60.101,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.205,
+   "linkedin": 12.526,
+   "website": 33.938,
+   "extract": 0.009,
+   "label": 13.423,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-simoncompanies-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-simoncompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0797,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000225,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "simoncompanies.com",
+    "record_id": "4eaaf319-c2ef-4275-9339-6ab4aca582e6",
+    "identity": {
+     "attio_name": "The Simon Companies, Lp",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-simon-companies-lp",
+     "linkedin": "https://www.linkedin.com/company/the-simon-companies-lp",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.simoncompanies.com/our-company/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

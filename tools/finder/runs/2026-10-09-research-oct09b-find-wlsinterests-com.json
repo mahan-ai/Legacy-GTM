@@ -1,0 +1,311 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-wlsinterests-com",
+ "label": "research-oct09b-find-wlsinterests-com",
+ "started": "2026-10-09T13:43:11Z",
+ "ended": "2026-10-09T13:44:26Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.62
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:wlsinterests.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wlsinterests.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wlsinterests.com:E:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wlsinterests.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wlsinterests.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wlsinterests.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:wlsinterests.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:wlsinterests.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/wls-interests-inc. -> https://www.linkedin.com/company/wls-interests-inc"
+    }
+   ],
+   "seconds": 24.928
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.944
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.041
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:wlsinterests.com:ACwAAEj72mwByBQfv0oNPrI7rBKwi6Rrf657TFs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wlsinterests.com:sandra-silvaperez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wlsinterests.com:chandler-ledesma",
+     "reason": "label:not_target",
+     "detail": "Creative Designer & Social Media Coordinator"
+    },
+    {
+     "id": "web:wlsinterests.com:erica-pawlak",
+     "reason": "label:not_target",
+     "detail": "accounting manager"
+    },
+    {
+     "id": "web:wlsinterests.com:daisy-covarrubias",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:wlsinterests.com:jasmine-padilla",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:wlsinterests.com:traii-mcelveen",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wlsinterests.com:ACwAABVzdGkBb7MTRhGQuR9b1fTdz9Rr25_s6B0",
+     "reason": "label:company_mismatch",
+     "detail": "WLS Interests Inc."
+    },
+    {
+     "id": "li:wlsinterests.com:ACwAABVzdGkBb7MTRhGQuR9b1fTdz9Rr25_s6B0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.289
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:wlsinterests.com:stacy-meza",
+     "reason": "merge:duplicate",
+     "detail": "li:wlsinterests.com:ACwAABVzdGkBb7MTRhGQuR9b1fTdz9Rr25_s6B0"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1005,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000708,
+  "total_usd": 0.1082,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.1082,
+  "usd_per_person": 0.0541
+ },
+ "timings": {
+  "total_seconds": 73.822,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.62,
+   "linkedin": 24.928,
+   "website": 32.944,
+   "extract": 0.041,
+   "label": 15.289,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-wlsinterests-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-wlsinterests-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1082,
+   "by_kind": {
+    "persona_profile": 0.1005,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000191,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wlsinterests.com",
+    "record_id": "a9158637-71e3-4642-b9a2-a626b34cedad",
+    "identity": {
+     "attio_name": "W.L.S. Interests, Inc.",
+     "site_name": "WLS Interests",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/wls-interests-inc.",
+     "linkedin": "https://www.linkedin.com/company/wls-interests-inc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/wls-interests-inc. -> https://www.linkedin.com/company/wls-interests-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://wlsinterests.com/about"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "wlsinterests.com",
+     "old": "https://www.linkedin.com/company/wls-interests-inc.",
+     "new": "https://www.linkedin.com/company/wls-interests-inc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

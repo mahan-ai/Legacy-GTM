@@ -1,0 +1,264 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-carmelres-com",
+ "label": "research-oct09-find-carmelres-com",
+ "started": "2026-10-09T12:20:47Z",
+ "ended": "2026-10-09T12:22:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.167
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:carmelres.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:carmelres.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:carmelres.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:carmelres.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:carmelres.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:carmelres.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:carmelres.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:carmelres.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/carmel-rare-earth-solutions -> https://www.linkedin.com/company/carmel-property-management-llc"
+    }
+   ],
+   "seconds": 24.818
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:carmelres.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 77.717
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:carmelres.com:ACwAABBwaYcBY8QI0dW25uD4E0JWo_A1Fh2bkUI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABBwaYcBY8QI0dW25uD4E0JWo_A1Fh2bkUI -> https://www.linkedin.com/in/yitz-horowitz-b1b44778"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.084,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000333,
+  "total_usd": 0.0913,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0913,
+  "usd_per_person": 0.0913
+ },
+ "timings": {
+  "total_seconds": 106.707,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.167,
+   "linkedin": 24.818,
+   "website": 77.717,
+   "extract": 0.0,
+   "label": 0.005,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-carmelres-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-carmelres-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0913,
+   "by_kind": {
+    "persona_profile": 0.084,
+    "exa_company": 0.007,
+    "llm_extract": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "carmelres.com",
+    "record_id": "4a59b7c2-3abd-42a9-99f9-8fa98ecd07ff",
+    "identity": {
+     "attio_name": "Carmel Property Management",
+     "site_name": "Carmel Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/carmel-rare-earth-solutions",
+     "linkedin": "https://www.linkedin.com/company/carmel-property-management-llc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/carmel-rare-earth-solutions -> https://www.linkedin.com/company/carmel-property-management-llc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "carmelres.com",
+     "old": "https://www.linkedin.com/company/carmel-rare-earth-solutions",
+     "new": "https://www.linkedin.com/company/carmel-property-management-llc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,285 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-ranchrealty-com",
+ "label": "research-oct09b-find-ranchrealty-com",
+ "started": "2026-10-09T13:22:33Z",
+ "ended": "2026-10-09T13:30:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.895
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:ranchrealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ranchrealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:ranchrealty.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/ranch-realty)"
+    }
+   ],
+   "seconds": 13.497
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 66.263
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.038
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:ranchrealty.com:ACwAABLvg80BToMb5sa7otfPlI-_Oi7pdlPcqLM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ranchrealty.com:ACwAABVcIy0Bm1__-exQpfNlohf7otDPIcsKSqY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ranchrealty.com:reinhard-aberer",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ranchrealty.com:ACwAAAgl4NUBFxqs2fZwfUTFRbTy-UyWJ69RrAE",
+     "reason": "label:company_mismatch",
+     "detail": "Ranch Realty"
+    },
+    {
+     "id": "li:ranchrealty.com:ACwAAAgl4NUBFxqs2fZwfUTFRbTy-UyWJ69RrAE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ranchrealty.com:ACwAAAQ90y4BRCywGKB_TzIHi2UUzrot1KReIwg",
+     "reason": "label:company_mismatch",
+     "detail": "Ranch Realty"
+    },
+    {
+     "id": "li:ranchrealty.com:ACwAAAQ90y4BRCywGKB_TzIHi2UUzrot1KReIwg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:ranchrealty.com:leo-berg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 159.861
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:ranchrealty.com:mike-berg",
+     "reason": "merge:duplicate",
+     "detail": "li:ranchrealty.com:ACwAAAgl4NUBFxqs2fZwfUTFRbTy-UyWJ69RrAE"
+    },
+    {
+     "id": "web:ranchrealty.com:leo-berg",
+     "reason": "merge:duplicate",
+     "detail": "li:ranchrealty.com:ACwAAAQ90y4BRCywGKB_TzIHi2UUzrot1KReIwg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ranchrealty.com:ACwAAAgl4NUBFxqs2fZwfUTFRbTy-UyWJ69RrAE",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Leasing agent"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000975,
+  "total_usd": 0.064,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.064,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 242.555,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.895,
+   "linkedin": 13.497,
+   "website": 66.263,
+   "extract": 0.038,
+   "label": 159.861,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-ranchrealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-ranchrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.064,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000333,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ranchrealty.com",
+    "record_id": "ebf81351-5b99-4ffe-b8e3-2bce35d85afb",
+    "identity": {
+     "attio_name": "Ranch Realty & Ranch Realty Property Management",
+     "site_name": "Ranch Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ranch-realty",
+     "linkedin": "https://www.linkedin.com/company/ranch-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/ranch-realty)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ranchrealty.com/about-us"
+    ],
+    "people_found": 11,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

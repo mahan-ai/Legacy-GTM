@@ -1,0 +1,608 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-marcuspartners-com",
+ "label": "loop-oct09-b13-find-marcuspartners-com",
+ "started": "2026-10-09T12:14:27Z",
+ "ended": "2026-10-09T12:16:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.133
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:marcuspartners.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.685
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 60.145
+  },
+  {
+   "name": "extract",
+   "arrived": 52,
+   "passed": 52,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.018
+  },
+  {
+   "name": "label",
+   "arrived": 77,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "li:marcuspartners.com:ACwAABf_WfkBM-s-3vn_56VPCnaft3v1wejc0_0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAACjjRcBisf9bOkcf7ZLIaRSFAs3S4nVY8k",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAmtTysBpOHqOg3aSLu9i3rbzJWL4z3_ai0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAABHN7VsB94KWCmXZYvI2if2wBzO-moEtQbE",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President Compliance & Operations"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAZp7WsBYEN4tmUzwwmvfS0ZWAltWYKKRyc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAVPoUgBM88CJFEUPdcZyyVZMOFVWLgPVjI",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Investments"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAABE4mGMBcRCK91J7K6CwHFXNOMKv4LsE2Ls",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAjx8jcBVrOUwaOQ7CA8ArwYv5oS2XM25xU",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAS8aHoBnLyB8QkfqERHZ53dPRRoNjg9_k0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAARDgi8BqW0E1-hZZ51TVLfbjy7zsXh_VWU",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Asset Management"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAJdbMoB-ayzw1sauBqFHwmjz3sN_VHaDF4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAACdLJkBMPJyu2-9WL06SagJY3TE_eQCnTc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAoj7BQBpWizuYUTQRpI_HX_-AMMAN1awV0",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President, Investor Relations"
+    },
+    {
+     "id": "web:marcuspartners.com:david-fiore",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Advisor"
+    },
+    {
+     "id": "web:marcuspartners.com:david-hooke",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Advisor"
+    },
+    {
+     "id": "web:marcuspartners.com:casey-barber",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Investments"
+    },
+    {
+     "id": "web:marcuspartners.com:tommy-chase",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcuspartners.com:chris-cormier",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcuspartners.com:jack-ingham",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President, Investments"
+    },
+    {
+     "id": "web:marcuspartners.com:chris-legocki",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Investments"
+    },
+    {
+     "id": "web:marcuspartners.com:todd-minerley",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Investments"
+    },
+    {
+     "id": "web:marcuspartners.com:will-ryan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcuspartners.com:alex-schaefer",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Investments"
+    },
+    {
+     "id": "web:marcuspartners.com:danielle-blake",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:marcuspartners.com:jim-cowdrick",
+     "reason": "label:not_target",
+     "detail": "Senior Manager, Construction"
+    },
+    {
+     "id": "web:marcuspartners.com:brandon-fritz",
+     "reason": "label:not_target",
+     "detail": "Vice President, Construction"
+    },
+    {
+     "id": "web:marcuspartners.com:kurt-grusmark",
+     "reason": "label:not_target",
+     "detail": "Senior Manager, Construction"
+    },
+    {
+     "id": "web:marcuspartners.com:andrew-mackin",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:marcuspartners.com:michael-scannell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcuspartners.com:bill-fenn",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Asset Management"
+    },
+    {
+     "id": "web:marcuspartners.com:michael-ferrucci",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Asset Management"
+    },
+    {
+     "id": "web:marcuspartners.com:stephanie-helmdunbar",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:marcuspartners.com:sheila-meader",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:marcuspartners.com:douglas-nevins",
+     "reason": "label:not_target",
+     "detail": "Assistant Property and Asset Manager"
+    },
+    {
+     "id": "web:marcuspartners.com:stephanie-rahnama",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:marcuspartners.com:ian-schrager",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcuspartners.com:paul-stromberg",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Asset Management"
+    },
+    {
+     "id": "web:marcuspartners.com:caitlin-walker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcuspartners.com:alyssa-abrams",
+     "reason": "label:not_target",
+     "detail": "Property Accountant & Accounts Receivable Manager"
+    },
+    {
+     "id": "web:marcuspartners.com:rachel-bernstein",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President, Compliance & Operations"
+    },
+    {
+     "id": "web:marcuspartners.com:george-boquet",
+     "reason": "label:not_target",
+     "detail": "Fund Controller"
+    },
+    {
+     "id": "web:marcuspartners.com:kathryn-goodof",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcuspartners.com:tony-johnson",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:marcuspartners.com:maggie-lamping",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:marcuspartners.com:alina-minkova",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcuspartners.com:tj-ohare",
+     "reason": "label:not_target",
+     "detail": "Fund Controller"
+    },
+    {
+     "id": "web:marcuspartners.com:dan-okeefe",
+     "reason": "label:not_target",
+     "detail": "Head of Accounting"
+    },
+    {
+     "id": "web:marcuspartners.com:shail-shah",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcuspartners.com:raffi-terpanjian",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:marcuspartners.com:mike-tilley",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:marcuspartners.com:jennifer-waters",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:marcuspartners.com:eric-webb",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcuspartners.com:avery-gibson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcuspartners.com:curran-mcvey",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President, Investor Relations"
+    },
+    {
+     "id": "web:marcuspartners.com:jessica-omara",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:marcuspartners.com:ACwAAAJ1M8YBJPVjZSzsM8MFLXmcYCwjOp3RHng",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAADNph8BWHyIQX2GdJhFk-4CO16_IUbz1Zk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAB3TzhMBqoRRdI8X5251TcuN8UAw3t2XMqs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAPMBOQBgYRKUmwtHixWZ_Lj7yID47YoUto",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAK_idMBnc3mfWT0miAip9E5tkpxYiKWnx4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAHT5ScBiaht0tHOlj6u8c0Ljr23YKy6p1A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAACjjRcBisf9bOkcf7ZLIaRSFAs3S4nVY8k",
+     "reason": "label:company_mismatch",
+     "detail": "Coaching Toward Clarity"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAmtTysBpOHqOg3aSLu9i3rbzJWL4z3_ai0",
+     "reason": "label:company_mismatch",
+     "detail": "Marcus Media Partners, LLC"
+    },
+    {
+     "id": "li:marcuspartners.com:ACwAAAKJ8RIBP7Lid5NC9BEyQ4C5T_b1ezxqXtQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:marcuspartners.com:josh-berman",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:marcuspartners.com:john-busby",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:marcuspartners.com:peter-cameron",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:marcuspartners.com:andrew-dolinsky",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:marcuspartners.com:gwen-leurini",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:marcuspartners.com:william-mcavoy",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:marcuspartners.com:levi-reilly",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:marcuspartners.com:patrick-sousa",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 48.971
+  },
+  {
+   "name": "merge",
+   "arrived": 22,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "web:marcuspartners.com:peter-cameron",
+     "reason": "merge:duplicate",
+     "detail": "li:marcuspartners.com:ACwAAADNph8BWHyIQX2GdJhFk-4CO16_IUbz1Zk"
+    },
+    {
+     "id": "web:marcuspartners.com:levi-reilly",
+     "reason": "merge:duplicate",
+     "detail": "li:marcuspartners.com:ACwAAAPMBOQBgYRKUmwtHixWZ_Lj7yID47YoUto"
+    },
+    {
+     "id": "web:marcuspartners.com:ryan-mcdonough",
+     "reason": "merge:duplicate",
+     "detail": "li:marcuspartners.com:ACwAAAFkJ8ABjfeTqp0IeH8pC9b17UaHUYmKq4s"
+    },
+    {
+     "id": "web:marcuspartners.com:andrew-dolinsky",
+     "reason": "merge:duplicate",
+     "detail": "li:marcuspartners.com:ACwAAAK_idMBnc3mfWT0miAip9E5tkpxYiKWnx4"
+    },
+    {
+     "id": "web:marcuspartners.com:patrick-sousa",
+     "reason": "merge:duplicate",
+     "detail": "li:marcuspartners.com:ACwAAAHT5ScBiaht0tHOlj6u8c0Ljr23YKy6p1A"
+    },
+    {
+     "id": "web:marcuspartners.com:josh-berman",
+     "reason": "merge:duplicate",
+     "detail": "li:marcuspartners.com:ACwAAAKJ8RIBP7Lid5NC9BEyQ4C5T_b1ezxqXtQ"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.144,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001709,
+  "total_usd": 0.1457,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.1457,
+  "usd_per_person": 0.0091
+ },
+ "timings": {
+  "total_seconds": 120.953,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.133,
+   "linkedin": 11.685,
+   "website": 60.145,
+   "extract": 0.018,
+   "label": 48.971,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-marcuspartners-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-marcuspartners-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1457,
+   "by_kind": {
+    "persona_profile": 0.144,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0008
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 29,
+    "distinct_rows": 29,
+    "batches": 1,
+    "answered": 29,
+    "retried": 0,
+    "usd": 0.00078,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "marcuspartners.com",
+    "record_id": "110b9c14-805a-40b4-9b6a-eb60b3db885a",
+    "identity": {
+     "attio_name": "Marcus Partners",
+     "site_name": "Marcus Partners",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/marcus-partners",
+     "linkedin": "https://www.linkedin.com/company/marcus-partners",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 12
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://marcuspartners.com/team"
+    ],
+    "people_found": 16,
+    "by_persona": {
+     "C-suite": 15,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 15,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "website": 4,
+   "linkedin, website": 6,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

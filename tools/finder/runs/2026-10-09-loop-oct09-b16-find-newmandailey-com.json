@@ -1,0 +1,508 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-newmandailey-com",
+ "label": "loop-oct09-b16-find-newmandailey-com",
+ "started": "2026-10-09T12:02:59Z",
+ "ended": "2026-10-09T12:04:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.506
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:newmandailey.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:newmandailey.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.613
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 55.284
+  },
+  {
+   "name": "extract",
+   "arrived": 54,
+   "passed": 54,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.086
+  },
+  {
+   "name": "label",
+   "arrived": 58,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:newmandailey.com:kerbi-ancona",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:ryan-coletta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:kate-weathersarmstrong",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:tracy-louthain",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing & Communications"
+    },
+    {
+     "id": "web:newmandailey.com:ella-galey",
+     "reason": "label:title_noise",
+     "detail": "Marketing Executive Assistant"
+    },
+    {
+     "id": "web:newmandailey.com:landra-sanders",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:newmandailey.com:nancy-sports",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    },
+    {
+     "id": "web:newmandailey.com:deborah-sizemore",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:racheal-beach",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:newmandailey.com:yvonne-tillman",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:newmandailey.com:lisa-morgan",
+     "reason": "label:not_target",
+     "detail": "Property Manager, CAM, Realtor\u00ae"
+    },
+    {
+     "id": "web:newmandailey.com:amy-turner",
+     "reason": "label:not_target",
+     "detail": "Property Manager, CAM"
+    },
+    {
+     "id": "web:newmandailey.com:april-springer",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:newmandailey.com:kellie-hudson",
+     "reason": "label:not_target",
+     "detail": "Property Manager, CAM"
+    },
+    {
+     "id": "web:newmandailey.com:lynda-miller",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Hidden Dunes Resort"
+    },
+    {
+     "id": "web:newmandailey.com:shannon-kelly",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:hind-alami",
+     "reason": "label:not_target",
+     "detail": "Innkeeper and Property Manager"
+    },
+    {
+     "id": "web:newmandailey.com:brandy-girvin",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:newmandailey.com:dawn-burke",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:analyn-stanton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:sarah-dugan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:stacy-thompson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:janet-morford",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:vickie-pressley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:miranda-nolan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:eddie-gray",
+     "reason": "label:not_target",
+     "detail": "Housekeeping & Laundry Manager"
+    },
+    {
+     "id": "web:newmandailey.com:carrie-prichard",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager, Housekeeping"
+    },
+    {
+     "id": "web:newmandailey.com:fernando-santana",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:don-brechin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:traceyann-bradford",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:debbie-mandujano",
+     "reason": "label:not_target",
+     "detail": "Property Inspector"
+    },
+    {
+     "id": "web:newmandailey.com:addison-graddy",
+     "reason": "label:not_target",
+     "detail": "Property Inspector"
+    },
+    {
+     "id": "web:newmandailey.com:stephanie-vantassell",
+     "reason": "label:not_target",
+     "detail": "Assistant Innkeeper at the Beachside Inn"
+    },
+    {
+     "id": "web:newmandailey.com:melissa-aiken",
+     "reason": "label:not_target",
+     "detail": "Sales Office Manager & Sales Associate, REALTOR\u00ae"
+    },
+    {
+     "id": "web:newmandailey.com:mac-mcfarland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:jared-laurick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:james-vargas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:faith-austin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:heather-mcdonald",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:anissa-cannon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:randy-bell",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager of Association Management"
+    },
+    {
+     "id": "web:newmandailey.com:kathy-rudicil",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:sharon-ingram",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:newmandailey.com:shane-oreilly",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:newmandailey.com:dan-skidmore",
+     "reason": "label:not_target",
+     "detail": "Presidio Yacht Club Maintenance Manager"
+    },
+    {
+     "id": "web:newmandailey.com:kristina-previto",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:caleb-hockett",
+     "reason": "label:not_target",
+     "detail": "Signature Beach Maintenance Manager"
+    },
+    {
+     "id": "web:newmandailey.com:charles-provenza",
+     "reason": "label:not_target",
+     "detail": "Signature Beach Maintenance Technician"
+    },
+    {
+     "id": "web:newmandailey.com:luis-garcia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:eric-cabrera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmandailey.com:micki-gramm",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:newmandailey.com:amy-taliancich",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager of Association Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:newmandailey.com:ACwAAG6QNHoBQlSplr1KkTqEA_y8wWSXYUv4eRc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:newmandailey.com:jeanne-dailey",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:newmandailey.com:ken-wampler",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 32.606
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:newmandailey.com:jeanne-dailey",
+     "reason": "merge:duplicate",
+     "detail": "li:newmandailey.com:ACwAAAEEWgoBpbwehMYGSdHG9l09DtsK_x_TD44"
+    },
+    {
+     "id": "web:newmandailey.com:ken-wampler",
+     "reason": "merge:duplicate",
+     "detail": "li:newmandailey.com:ACwAAAF-XAkBDmogQACZ00K0ZvAScuoPn4_Ergw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001162,
+  "total_usd": 0.0612,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0612,
+  "usd_per_person": 0.0153
+ },
+ "timings": {
+  "total_seconds": 102.095,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.506,
+   "linkedin": 11.613,
+   "website": 55.284,
+   "extract": 0.086,
+   "label": 32.606,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-newmandailey-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-newmandailey-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0612,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 17,
+    "distinct_rows": 17,
+    "batches": 1,
+    "answered": 17,
+    "retried": 0,
+    "usd": 0.000463,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "newmandailey.com",
+    "record_id": "377718e6-4979-4115-a1a9-30002d320ada",
+    "identity": {
+     "attio_name": "Newman-dailey Resort Properties",
+     "site_name": "Newman-Dailey Resort Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/newman-dailey-resort-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/newman-dailey-resort-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.newmandailey.com/company"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

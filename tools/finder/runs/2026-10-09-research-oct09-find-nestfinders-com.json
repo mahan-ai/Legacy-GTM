@@ -1,0 +1,400 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-nestfinders-com",
+ "label": "research-oct09-find-nestfinders-com",
+ "started": "2026-10-09T12:37:43Z",
+ "ended": "2026-10-09T12:41:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.332
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:nestfinders.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:nestfinders.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.693
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:nestfinders.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 58.222
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:nestfinders.com:1",
+     "reason": "extract:site_email",
+     "detail": "crystal@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:2",
+     "reason": "extract:site_email",
+     "detail": "suzanne@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:3",
+     "reason": "extract:site_email",
+     "detail": "sheri@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:4",
+     "reason": "extract:site_email",
+     "detail": "sabrina@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:5",
+     "reason": "extract:site_email",
+     "detail": "revekka@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:6",
+     "reason": "extract:site_email",
+     "detail": "maria@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:7",
+     "reason": "extract:site_email",
+     "detail": "taylor@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:8",
+     "reason": "extract:site_email",
+     "detail": "allie@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:9",
+     "reason": "extract:site_email",
+     "detail": "sharigalo@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:10",
+     "reason": "extract:site_email",
+     "detail": "denisse@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:11",
+     "reason": "extract:site_email",
+     "detail": "hannah@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:12",
+     "reason": "extract:site_email",
+     "detail": "irish@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:13",
+     "reason": "extract:site_email",
+     "detail": "shiera@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:14",
+     "reason": "extract:site_email",
+     "detail": "kim@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:15",
+     "reason": "extract:site_email",
+     "detail": "annshelle@nestfinders.com"
+    },
+    {
+     "id": "xr:nestfinders.com:16",
+     "reason": "extract:site_email",
+     "detail": "langdon@nestfinders.com"
+    }
+   ],
+   "seconds": 0.083
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:nestfinders.com:ACwAAAcdMikB6qd7NqwstYBHZsNborrxm6cxq6c",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:nestfinders.com:blakely-hughes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nestfinders.com:crystal-imhoff",
+     "reason": "label:not_target",
+     "detail": "Listing Specialist/Onboarding/Marketing"
+    },
+    {
+     "id": "web:nestfinders.com:sabrina-rogers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nestfinders.com:revekka-brukh",
+     "reason": "label:not_target",
+     "detail": "Listing Specialist/Onboarding/Marketing"
+    },
+    {
+     "id": "web:nestfinders.com:maria-rivera",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:nestfinders.com:taylor-salls",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:nestfinders.com:allie-santos",
+     "reason": "label:not_target",
+     "detail": "Assistant Portfolio Manager"
+    },
+    {
+     "id": "web:nestfinders.com:shari-gallow",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:nestfinders.com:denisse-rivera",
+     "reason": "label:not_target",
+     "detail": "Assistant Portfolio Manager"
+    },
+    {
+     "id": "web:nestfinders.com:shiera-finney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nestfinders.com:annshelle-sampson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nestfinders.com:langdon-snell",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nestfinders.com:ACwAABHYXzUB1QC21BVu29l-IZGSdYgg1jW9Nv0",
+     "reason": "label:company_mismatch",
+     "detail": "Nest Finders- Property Management, Rentals, Sales"
+    },
+    {
+     "id": "li:nestfinders.com:ACwAABHYXzUB1QC21BVu29l-IZGSdYgg1jW9Nv0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 160.939
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:nestfinders.com:irish-camaso",
+     "reason": "merge:duplicate",
+     "detail": "li:nestfinders.com:ACwAAFilUV8BqTYosM0zy0uwTTv-YGxKW7xRajQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:nestfinders.com:suzanne-blizzard",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/suzanne-blizzard-9959156a"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000998,
+  "total_usd": 0.057,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.057,
+  "usd_per_person": 0.0071
+ },
+ "timings": {
+  "total_seconds": 232.269,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.332,
+   "linkedin": 11.693,
+   "website": 58.222,
+   "extract": 0.083,
+   "label": 160.939,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-nestfinders-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-nestfinders-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-nestfinders-com-site-email-facts.json",
+  "site_emails": 5,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.057,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000288,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nestfinders.com",
+    "record_id": "84a5d7b9-65c8-4200-8834-6a6ee7eaa9b8",
+    "identity": {
+     "attio_name": "Nest Finders Property Management",
+     "site_name": "Nest Finders Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/jacksonville-rental-finders-inc-",
+     "linkedin": "https://www.linkedin.com/company/jacksonville-rental-finders-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/nestfinders",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.nestfinders.com/about"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 5,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

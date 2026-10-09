@@ -1,0 +1,325 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-cresmanagement-com",
+ "label": "research-oct09-find-cresmanagement-com",
+ "started": "2026-10-09T12:22:40Z",
+ "ended": "2026-10-09T12:23:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.199
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:cresmanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.453
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cresmanagement.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 48.766
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.039
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:cresmanagement.com:ACwAAAL4CR4BUeD5CRcUrVGPxUIpnorT8gbfSfI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAAALtgOYByxDGItV77aLLH1nxyNK_mDc2xjc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAAALtk60BMO2u93AnFzRCPmR-APApn5QHz-w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAABhHv8sBQrkthi7mu4jp7TdpuLj-CQ5_hh8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAAAO3hbUByfPzUqcErYRJt_Cp2oclvuE4uc8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:cresmanagement.com:aaron-parker",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:cresmanagement.com:jeff-miller",
+     "reason": "label:not_target",
+     "detail": "Acquisition Analyst"
+    },
+    {
+     "id": "web:cresmanagement.com:berit-evenstad",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cresmanagement.com:laura-heard",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager TX, IN & MO"
+    },
+    {
+     "id": "web:cresmanagement.com:christina-casebolt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cresmanagement.com:ada-owen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cresmanagement.com:terri-richey",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:cresmanagement.com:maddie-crozier",
+     "reason": "label:not_target",
+     "detail": "Assistant Marketing Director"
+    },
+    {
+     "id": "web:cresmanagement.com:marsha-jones",
+     "reason": "label:not_target",
+     "detail": "Accountant/Utility Specialist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cresmanagement.com:ACwAAAZRD3MBDG3y5Mu2-trVH9LD9nxVr1Pf1mg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 14.912
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:cresmanagement.com:john-stephenson",
+     "reason": "merge:duplicate",
+     "detail": "li:cresmanagement.com:ACwAAAIfRKYBsT5BgBbro9rrINyCqMURZvl3t58"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cresmanagement.com:ACwAABOttoIB_DiKl-C316lO5heVptjJobTrHUw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABOttoIB_DiKl-C316lO5heVptjJobTrHUw -> https://www.linkedin.com/in/judy-mitchell-b1669792"
+    },
+    {
+     "id": "li:cresmanagement.com:ACwAAAIfRKYBsT5BgBbro9rrINyCqMURZvl3t58",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAIfRKYBsT5BgBbro9rrINyCqMURZvl3t58 -> https://www.linkedin.com/in/john-stephenson-b46b0bb"
+    },
+    {
+     "id": "web:cresmanagement.com:whitney-greaves",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/whitney-greaves-312bb662"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000958,
+  "total_usd": 0.112,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.112,
+  "usd_per_person": 0.008
+ },
+ "timings": {
+  "total_seconds": 75.37,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.199,
+   "linkedin": 11.453,
+   "website": 48.766,
+   "extract": 0.039,
+   "label": 14.912,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-cresmanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-cresmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.112,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.00024,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cresmanagement.com",
+    "record_id": "2582c140-4909-4c24-9c12-e4513589d162",
+    "identity": {
+     "attio_name": "CRES Management, LLC",
+     "site_name": "CRES Management, LLC",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cres-management",
+     "linkedin": "https://www.linkedin.com/company/cres-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cresmanagement.com/Employee-Directory.aspx",
+     "https://www.cresmanagement.com/Employee-Directory/John-Stephenson?empId=2560",
+     "https://www.cresmanagement.com/Employee-Directory/Whitney-Greaves?empId=2559"
+    ],
+    "people_found": 14,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 4,
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

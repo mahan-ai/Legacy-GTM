@@ -1,0 +1,365 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-rachuba-com",
+ "label": "loop-oct09-b19-find-rachuba-com",
+ "started": "2026-10-09T16:27:06Z",
+ "ended": "2026-10-09T16:28:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.817
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:rachuba.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rachuba.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.563
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 76.737
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.047
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:rachuba.com:andrea-cohen",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting and Human Resources"
+    },
+    {
+     "id": "web:rachuba.com:tracey-schmidt",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager and Community Manager at Piney Ridge Apartments & Townhomes"
+    },
+    {
+     "id": "web:rachuba.com:joe-ebberts",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rachuba.com:stacey-liberto",
+     "reason": "label:not_target",
+     "detail": "Community Manager at Prospect Hall Apartments"
+    },
+    {
+     "id": "web:rachuba.com:william-billwhitehead",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rachuba.com:kim-schafferman",
+     "reason": "label:not_target",
+     "detail": "Resident Success Coordinator at Prospect Hall Apartments"
+    },
+    {
+     "id": "web:rachuba.com:alison-martin",
+     "reason": "label:not_target",
+     "detail": "Resident Success Coordinator at Prospect Hall Apartments"
+    },
+    {
+     "id": "web:rachuba.com:brittney-johnson",
+     "reason": "label:not_target",
+     "detail": "Resident Success Coordinator at Piney Ridge Apartments & Townhomes"
+    },
+    {
+     "id": "web:rachuba.com:kathy-lowe",
+     "reason": "label:not_target",
+     "detail": "Resident Success Coordinator"
+    },
+    {
+     "id": "web:rachuba.com:michael-mikecrotsley",
+     "reason": "label:not_target",
+     "detail": "Service Technician at Piney Ridge Apartments & Townhomes"
+    },
+    {
+     "id": "web:rachuba.com:hung-mahoneynguyen",
+     "reason": "label:not_target",
+     "detail": "Service Technician at Piney Ridge Apartments & Townhomes"
+    },
+    {
+     "id": "web:rachuba.com:ken-crowe",
+     "reason": "label:not_target",
+     "detail": "Service Technician at Prospect Hall Apartments"
+    },
+    {
+     "id": "web:rachuba.com:devonte-mcpherson",
+     "reason": "label:not_target",
+     "detail": "Service Technician at Piney Ridge Apartments & Townhomes"
+    },
+    {
+     "id": "web:rachuba.com:bryan-perezmarin",
+     "reason": "label:not_target",
+     "detail": "Service Technician at Prospect Hall Apartments"
+    },
+    {
+     "id": "web:rachuba.com:stan-schneider",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:rachuba.com:andrew-sweeney",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rachuba.com:ACwAAACkqF4BI3-60ke4srx-iKP5ZsJ3SOpC6sM",
+     "reason": "label:company_mismatch",
+     "detail": "Rachuba Ent. Inc."
+    },
+    {
+     "id": "li:rachuba.com:ACwAAACkqF4BI3-60ke4srx-iKP5ZsJ3SOpC6sM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rachuba.com:ACwAABIIiJsBesvK9hf3esC18IFbFiLhGqlEjoc",
+     "reason": "label:company_mismatch",
+     "detail": "The Rachuba Group"
+    },
+    {
+     "id": "li:rachuba.com:ACwAABIIiJsBesvK9hf3esC18IFbFiLhGqlEjoc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rachuba.com:ACwAABjEaWMB0hH59w7HDkEfdJUHPdBv0kaSgSg",
+     "reason": "label:company_mismatch",
+     "detail": "Rachuba Management"
+    },
+    {
+     "id": "li:rachuba.com:ACwAABjEaWMB0hH59w7HDkEfdJUHPdBv0kaSgSg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rachuba.com:ACwAAA1SXNMB-8huEf_8gzBiNmdodO-gZHiWINA",
+     "reason": "label:company_mismatch",
+     "detail": "Rachuba Management"
+    },
+    {
+     "id": "li:rachuba.com:ACwAAA1SXNMB-8huEf_8gzBiNmdodO-gZHiWINA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rachuba.com:ACwAAAfROf0Bm6aMS1Zou0FKMLQx57TG5azQieQ",
+     "reason": "label:company_mismatch",
+     "detail": "The Rachuba Group"
+    },
+    {
+     "id": "li:rachuba.com:ACwAAAfROf0Bm6aMS1Zou0FKMLQx57TG5azQieQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.588
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:rachuba.com:ACwAAAfROf0Bm6aMS1Zou0FKMLQx57TG5azQieQ",
+     "reason": "merge:duplicate",
+     "detail": "li:rachuba.com:ACwAAA1SXNMB-8huEf_8gzBiNmdodO-gZHiWINA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rachuba.com:ACwAAAfROf0Bm6aMS1Zou0FKMLQx57TG5azQieQ",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rachuba.com:ACwAAA1SXNMB-8huEf_8gzBiNmdodO-gZHiWINA"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.082,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001048,
+  "total_usd": 0.083,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.083,
+  "usd_per_person": 0.0104
+ },
+ "timings": {
+  "total_seconds": 104.752,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.817,
+   "linkedin": 11.563,
+   "website": 76.737,
+   "extract": 0.047,
+   "label": 14.588,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-rachuba-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-rachuba-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.083,
+   "by_kind": {
+    "persona_profile": 0.082,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000204,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rachuba.com",
+    "record_id": "513eb262-a10c-415b-a4c8-80aa6f7292b8",
+    "identity": {
+     "attio_name": "Rachuba",
+     "site_name": "Rachuba",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-rachuba-group",
+     "linkedin": "https://www.linkedin.com/company/the-rachuba-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rachuba.com/our-team/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

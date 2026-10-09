@@ -1,0 +1,250 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-thenoblecompany-com",
+ "label": "loop-oct09-b17-find-thenoblecompany-com",
+ "started": "2026-10-09T16:19:17Z",
+ "ended": "2026-10-09T16:19:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.086
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:thenoblecompany.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:thenoblecompany.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.592
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:thenoblecompany.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 15.16
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:thenoblecompany.com:ACwAAAMB998B-rrG8D5q7eyvIbHdT9uSxB6AlsQ",
+     "reason": "label:not_target",
+     "detail": "Vice President Development & Real Estate Sales"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thenoblecompany.com:ACwAADO0OvIB0vAAR5QaWQFf08MVcIWkb4cVW2Q",
+     "reason": "label:company_mismatch",
+     "detail": "The Noble Company of SC, LLC"
+    },
+    {
+     "id": "li:thenoblecompany.com:ACwAADO0OvIB0vAAR5QaWQFf08MVcIWkb4cVW2Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thenoblecompany.com:ACwAAGSGJe0BhoGjzZE897_ohgWNAC_tQvcjKMk",
+     "reason": "label:company_mismatch",
+     "detail": "The Noble Company of SC LLC"
+    },
+    {
+     "id": "li:thenoblecompany.com:ACwAAGSGJe0BhoGjzZE897_ohgWNAC_tQvcjKMk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.277
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000304,
+  "total_usd": 0.0563,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0563,
+  "usd_per_person": 0.0282
+ },
+ "timings": {
+  "total_seconds": 36.116,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.086,
+   "linkedin": 12.592,
+   "website": 15.16,
+   "extract": 0.0,
+   "label": 7.277,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-thenoblecompany-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-thenoblecompany-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0563,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000109,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "thenoblecompany.com",
+    "record_id": "357a686b-c9bd-4f42-9ff9-4eb46fe40ad5",
+    "identity": {
+     "attio_name": "The Noble Company Of South Carolina",
+     "site_name": "The Noble Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-noble-company-of-south-carolina",
+     "linkedin": "https://www.linkedin.com/company/the-noble-company-of-south-carolina",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

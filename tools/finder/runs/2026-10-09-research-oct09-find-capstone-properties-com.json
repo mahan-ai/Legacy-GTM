@@ -1,0 +1,296 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-capstone-properties-com",
+ "label": "research-oct09-find-capstone-properties-com",
+ "started": "2026-10-09T12:20:28Z",
+ "ended": "2026-10-09T12:21:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.105
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:capstone-properties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.63
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.986
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:capstone-properties.com:0",
+     "reason": "extract:site_email",
+     "detail": "namper@capstone-properties.com"
+    },
+    {
+     "id": "xr:capstone-properties.com:1",
+     "reason": "extract:site_email",
+     "detail": "cgreenman@capstone-properties.com"
+    }
+   ],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:capstone-properties.com:ACwAABbWOygB63RW834zNeOriCM8YnxfNuFlf7Q",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAABQkJ5oBSN_owPShQUWNzebn3S8U732sBzE",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAJzH0EB2t3zBZxiPdGADjhwehNzoiJhR1A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAACZYxwgBCucEt1Qt8E-KhvC2vlESwRqhG9g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capstone-properties.com:neil-amper",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:capstone-properties.com:ACwAABbWOygB63RW834zNeOriCM8YnxfNuFlf7Q",
+     "reason": "label:company_mismatch",
+     "detail": "Capstone Properties of Lafayette"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAoSs3gBo5X061pedJVJkFYh2xyRCP8F0zw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.095
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:capstone-properties.com:ACwAAE0iYlEBqzAiUy7fCNZK_OlMSJj0TD9SVVQ",
+     "reason": "merge:duplicate",
+     "detail": "li:capstone-properties.com:ACwAAAZPGTEBaEqA2T0_HG4-2Z7fGileaMOiCjU"
+    },
+    {
+     "id": "web:capstone-properties.com:christopher-greenman",
+     "reason": "merge:duplicate",
+     "detail": "li:capstone-properties.com:ACwAAAaqZaABDdPFvazVMqeMAh4h7kz5a3ExXhc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:capstone-properties.com:ACwAAE0iYlEBqzAiUy7fCNZK_OlMSJj0TD9SVVQ",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:capstone-properties.com:ACwAAAZPGTEBaEqA2T0_HG4-2Z7fGileaMOiCjU"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAZPGTEBaEqA2T0_HG4-2Z7fGileaMOiCjU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAZPGTEBaEqA2T0_HG4-2Z7fGileaMOiCjU -> https://www.linkedin.com/in/paul-griesinger-1295462b"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAETsqvsBUauyBTLahuTyCNHcb9r4yFESbv0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAETsqvsBUauyBTLahuTyCNHcb9r4yFESbv0 -> https://www.linkedin.com/in/joanna-boyer-44b31a283"
+    },
+    {
+     "id": "li:capstone-properties.com:ACwAAAWzdogBxUexsPMrbSM4hbQ9yXIfBRQUB7Y",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAWzdogBxUexsPMrbSM4hbQ9yXIfBRQUB7Y -> https://www.linkedin.com/in/jennifer-klemmer-5a004728"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000533,
+  "total_usd": 0.1045,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1045,
+  "usd_per_person": 0.0095
+ },
+ "timings": {
+  "total_seconds": 62.822,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.105,
+   "linkedin": 11.63,
+   "website": 30.986,
+   "extract": 0.005,
+   "label": 20.095,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-capstone-properties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-capstone-properties-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-capstone-properties-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1045,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000262,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "capstone-properties.com",
+    "record_id": "03808639-92aa-4d1f-9bc1-955dabeba271",
+    "identity": {
+     "attio_name": "Capstone Properties",
+     "site_name": "Capstone Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/capstone-properties",
+     "linkedin": "https://www.linkedin.com/company/capstone-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://capstone-properties.com/meet-our-brokers/"
+    ],
+    "people_found": 11,
+    "by_persona": {
+     "C-suite": 9,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 10,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

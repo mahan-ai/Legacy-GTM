@@ -1,0 +1,422 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-blockmultifamily-com",
+ "label": "research-oct09-find-blockmultifamily-com",
+ "started": "2026-10-09T12:20:03Z",
+ "ended": "2026-10-09T12:21:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.301
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:blockmultifamily.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.492
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:blockmultifamily.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:blockmultifamily.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 27.4
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:blockmultifamily.com:0",
+     "reason": "extract:site_email",
+     "detail": "jcharcut@blockmultifamily.com"
+    },
+    {
+     "id": "xr:blockmultifamily.com:1",
+     "reason": "extract:site_email",
+     "detail": "cthompson@blockmultifamily.com"
+    },
+    {
+     "id": "xr:blockmultifamily.com:2",
+     "reason": "extract:site_email",
+     "detail": "cdennis@blockmultifamily.com"
+    },
+    {
+     "id": "xr:blockmultifamily.com:3",
+     "reason": "extract:site_email",
+     "detail": "amccranie@blockmultifamily.com"
+    },
+    {
+     "id": "xr:blockmultifamily.com:5",
+     "reason": "extract:site_email",
+     "detail": "mharris@blockmultifamily.com"
+    },
+    {
+     "id": "xr:blockmultifamily.com:6",
+     "reason": "extract:site_email",
+     "detail": "jfitch@blockmultifamily.com"
+    },
+    {
+     "id": "xr:blockmultifamily.com:7",
+     "reason": "extract:site_email",
+     "detail": "tpsota@blockmultifamily.com"
+    },
+    {
+     "id": "xr:blockmultifamily.com:8",
+     "reason": "extract:site_email",
+     "detail": "knations@blockmultifamily.com"
+    },
+    {
+     "id": "xr:blockmultifamily.com:9",
+     "reason": "extract:site_email",
+     "detail": "sjeudevine@blockmultifamily.com"
+    },
+    {
+     "id": "xr:blockmultifamily.com:10",
+     "reason": "extract:site_email",
+     "detail": "bstephenson@blockmultifamily.com"
+    }
+   ],
+   "seconds": 0.034
+  },
+  {
+   "name": "label",
+   "arrived": 38,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:blockmultifamily.com:ACwAAANgYjQBix42aGS0MvqedP67XIddXeCKiBc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAADJtv2kBnQ6s707tDGvT2OrB4g48nJb0CDU",
+     "reason": "label:title_noise",
+     "detail": "Marketing Administrative Assistant"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAAEmCxL4B4YhXoT1-6DU7bZZB4FgjsAAgACA",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAABFCyR0BTK7tcpX64mXDa-9IfX2eIXCqYUM",
+     "reason": "label:not_target",
+     "detail": "Vice President of Maintenance Operations"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAAAAn6sABtmodszJAxe2eAp_AxNUPirFZlow",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAABROXBABySEq04VryCuetc2XFUl4E6d7L3Q",
+     "reason": "label:not_target",
+     "detail": "Vice President Marketing"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAAAQRxFQB0IAATw9qeC1TxXy7B1qKms-9WVE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAADfbGBcBYztEtH5JvgXo0O7xy0CeXLekOCI",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "web:blockmultifamily.com:chandler-thompson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:blockmultifamily.com:candy-dennis",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:blockmultifamily.com:ali-mccranie",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing"
+    },
+    {
+     "id": "web:blockmultifamily.com:taylor-douglass",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:blockmultifamily.com:melonie-harris",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:blockmultifamily.com:jessica-fitch",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:blockmultifamily.com:tori-psota",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:blockmultifamily.com:karlie-nations",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blockmultifamily.com:shannon-jeudevine",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:blockmultifamily.com:bryan-stephenson",
+     "reason": "label:not_target",
+     "detail": "Vice President of Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:blockmultifamily.com:ACwAAANgYjQBix42aGS0MvqedP67XIddXeCKiBc",
+     "reason": "label:company_mismatch",
+     "detail": "Canyon Run Properties, Inc."
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAAA51yFUBBOtftZARATCTBZoVtgpysFcnDSI",
+     "reason": "label:company_mismatch",
+     "detail": "Block Multifamily Communities"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAAA51yFUBBOtftZARATCTBZoVtgpysFcnDSI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAABKHHO4Bs4hVeufrnfL1x_Ylm8PYZdMjzdw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAAEY_Dm8BuIvB0MbMGJtlZ41FgdItoRrz5ec",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAACRknHwB6Bzguys6NGqOOqOHubb3XG0lt4E",
+     "reason": "label:company_mismatch",
+     "detail": "Block Multifamily Group \u2013 The View on Vivion"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAACRknHwB6Bzguys6NGqOOqOHubb3XG0lt4E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAADtHecgBP2iDQbhyw9DajBb-wVCFv_hncgU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:blockmultifamily.com:ACwAADcTyn4B8wSTak8ky04iOQgm8QGDPEhPk8E",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 20.071
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "web:blockmultifamily.com:jason-charcut",
+     "reason": "merge:duplicate",
+     "detail": "li:blockmultifamily.com:ACwAAAGpMh0BNWjeXwpWdkX0RnGEcGPVr9PULOg"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.152,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000765,
+  "total_usd": 0.1598,
+  "accounts_searched": 1,
+  "people": 19,
+  "usd_per_account": 0.1598,
+  "usd_per_person": 0.0084
+ },
+ "timings": {
+  "total_seconds": 59.298,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.301,
+   "linkedin": 11.492,
+   "website": 27.4,
+   "extract": 0.034,
+   "label": 20.071,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-blockmultifamily-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-blockmultifamily-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-blockmultifamily-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1598,
+   "by_kind": {
+    "persona_profile": 0.152,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000309,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "blockmultifamily.com",
+    "record_id": "3d66ab2c-18fc-4453-9e46-7c0e16de356f",
+    "identity": {
+     "attio_name": "Block Multifamily Group",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/blockmultifamilygroup",
+     "linkedin": "https://www.linkedin.com/company/blockmultifamilygroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 20
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.blockmultifamily.com/managementteam"
+    ],
+    "people_found": 19,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 17
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 17
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 18
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

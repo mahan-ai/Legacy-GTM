@@ -1,0 +1,429 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b11-find-purepm-co",
+ "label": "loop-oct08-b11-find-purepm-co",
+ "started": "2026-10-08T21:42:08Z",
+ "ended": "2026-10-08T21:42:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.167
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:purepm.co:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.804
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:purepm.co",
+     "reason": "website:budget_exceeded",
+     "detail": "llm_extract"
+    }
+   ],
+   "flags": [],
+   "seconds": 12.836
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 39,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:purepm.co:ACwAAAWtNswBLiYC8hyr48pop82SN9pTZN-ybSA",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAACbAUoB4MMBMNEDCs23-yKSi-Dta1xrggA",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAACcGUB0liypt8ESte24fD_D1qTNPsnpQA",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAB6_1qwBWOei1J_C5MBLNZzFgqqOAbJElWc",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAABJCalsBUvKL0zBGpf8maR-AQ2vQLb2v1CA",
+     "reason": "label:not_target",
+     "detail": "Sales Consultant"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAJ0FI8BXlaG31WPLXqSn3yd7mvFHD7vP4w",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAACAEl0UB9KnOJphgc_dIUqT6dY1CBVmFM30",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAC6zP-gB6DryHEVldSWsEW4loS20N0WGYfA",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAADiPhfsBMzmN27rDCU0uFlwADLH0GJf1jSA",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "li:purepm.co:ACwAAESOaLoBtD4y2dZJnCApA9TN32kVYf-qaAM",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAILuGQBUEyGmXKu1tJi1NPgDt65d1-U-HE",
+     "reason": "label:not_target",
+     "detail": "Leasing Operations Manager"
+    },
+    {
+     "id": "li:purepm.co:ACwAADFSck4BHF4qQ2bHoSLcTDMMMj6QAN4_y5s",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAD3UjkBcY0hxUPKeDnl7xTMz2eyoYXNkuU",
+     "reason": "label:not_target",
+     "detail": "Director Acquisitions and Operations PURE Property Management"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAziNzkByoicpqqYLUOxcxsvCJy_qGYo3bU",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing Operations"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAABSCcBLzszYgf_ty4ptURWHZv8O5mrsIY",
+     "reason": "label:not_target",
+     "detail": "Vice President Marketing"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAKvECoBGMJPyHHtlfpeyyrgj0UOMO7Q2EA",
+     "reason": "label:not_target",
+     "detail": "Vice President Information Technology"
+    },
+    {
+     "id": "li:purepm.co:ACwAABozm6gBodUtF44FVRlpJO3Ts99sVyrAB60",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAA52_sEBSNU-F4VhfwxzoUt5MnYV7sP0dXU",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAp5WW4BootmThG55rpkI0r-NhaYb43sQK0",
+     "reason": "label:title_noise",
+     "detail": "VP Acquisitions & Partner Relations"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAQyJTABOhxPodUSbgcuh_FAQzBfWUvib5U",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAN2gecB1aFxUbq0omddzHBFv-xo5W0aALQ",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Client Advisor - Residential Investments & Property Management at PURE Property Management"
+    },
+    {
+     "id": "li:purepm.co:ACwAAEDnPG8BFGk3PMI8dLevEock5j_GYPMWcUk",
+     "reason": "label:title_noise",
+     "detail": "Partner Relations Coordinator"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAJpdn4Bm5vOCjN2UBITdqLsyiPrQ2AOihI",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAGasQ4BkSlBj0G8FWxoYqHtkUPnuzauvyw",
+     "reason": "label:not_target",
+     "detail": "Vice President Corporate Development"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAL0eTYBrjdZ8UbHuCPlqnVnyoPjgMimevE",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAA_LNwkBEUDhr1ZMQc-D7b0068ndiTVSK2g",
+     "reason": "label:not_target",
+     "detail": "Principal Engineer"
+    },
+    {
+     "id": "li:purepm.co:ACwAAACZBHoBU7hFuqjCQD_R2x0fsbUYdlwNWH4",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAbO_6QBocKNETpm3mAtIXxohctgg66n6ZM",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAA2zG5gBhxBjuyHJUk7ag6x62rg3Cy4hK5w",
+     "reason": "label:unchecked",
+     "detail": "budget"
+    },
+    {
+     "id": "li:purepm.co:ACwAAGrY82QBEQTtZp2DP412uwP5IV6rIBbz6mQ",
+     "reason": "label:unclassified",
+     "detail": "budget"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:purepm.co:ACwAAAWtNswBLiYC8hyr48pop82SN9pTZN-ybSA",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAACcGUB0liypt8ESte24fD_D1qTNPsnpQA",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:purepm.co:ACwAAB6_1qwBWOei1J_C5MBLNZzFgqqOAbJElWc",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:purepm.co:ACwAAAJ0FI8BXlaG31WPLXqSn3yd7mvFHD7vP4w",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:purepm.co:ACwAAC6zP-gB6DryHEVldSWsEW4loS20N0WGYfA",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:purepm.co:ACwAADFSck4BHF4qQ2bHoSLcTDMMMj6QAN4_y5s",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:purepm.co:ACwAABozm6gBodUtF44FVRlpJO3Ts99sVyrAB60",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:purepm.co:ACwAAA2zG5gBhxBjuyHJUk7ag6x62rg3Cy4hK5w",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    }
+   ],
+   "seconds": 0.003
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:purepm.co",
+     "reason": "result:source_failed",
+     "detail": "website:budget_exceeded"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.2,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0,
+  "total_usd": 0.2,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.2,
+  "usd_per_person": 0.0222
+ },
+ "timings": {
+  "total_seconds": 24.81,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.167,
+   "linkedin": 11.804,
+   "website": 12.836,
+   "extract": 0.0,
+   "label": 0.003,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-purepm-co-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b11-find-purepm-co-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.2,
+   "by_kind": {
+    "persona_profile": 0.2
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 17,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {
+     "budget": 17
+    },
+    "unanswered": {
+     "purepm.co": 18
+    }
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "purepm.co",
+    "record_id": "0c686f08-c309-4e24-8a4f-52c8c2261186",
+    "identity": {
+     "attio_name": "PURE Property Management Company",
+     "site_name": "PURE Property Management Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/purepropertymanagement",
+     "linkedin": "https://www.linkedin.com/company/purepropertymanagement",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 15
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "website:budget_exceeded",
+    "pages": [],
+    "people_found": 9,
+    "by_persona": {
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 9
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "purepm.co",
+    "detail": "website:budget_exceeded",
+    "people_found": 9
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 1,
+   "label_rows": 17,
+   "accounts": [
+    "purepm.co"
+   ]
+  },
+  "fixtures": null
+ }
+}

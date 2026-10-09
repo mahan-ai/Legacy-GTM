@@ -1,0 +1,328 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-bieckmanagement-com",
+ "label": "loop-oct09-b16-find-bieckmanagement-com",
+ "started": "2026-10-09T12:07:21Z",
+ "ended": "2026-10-09T12:08:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.627
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:bieckmanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:bieckmanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.854
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.373
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "xr:bieckmanagement.com:3",
+     "reason": "extract:duplicate",
+     "detail": "Adam Bieck / President"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:bieckmanagement.com:1",
+     "reason": "extract:site_email",
+     "detail": "adam@bieckmanagement.com"
+    },
+    {
+     "id": "xr:bieckmanagement.com:2",
+     "reason": "extract:site_email",
+     "detail": "ken@bieckmanagement.com"
+    },
+    {
+     "id": "xr:bieckmanagement.com:4",
+     "reason": "extract:site_email",
+     "detail": "dennis@bieckmanagement.com"
+    },
+    {
+     "id": "xr:bieckmanagement.com:5",
+     "reason": "extract:site_email",
+     "detail": "jean@bieckmanagement.com"
+    },
+    {
+     "id": "xr:bieckmanagement.com:6",
+     "reason": "extract:site_email",
+     "detail": "becky@bieckmanagement.com"
+    },
+    {
+     "id": "xr:bieckmanagement.com:7",
+     "reason": "extract:site_email",
+     "detail": "evan@bieckmanagement.com"
+    },
+    {
+     "id": "xr:bieckmanagement.com:8",
+     "reason": "extract:site_email",
+     "detail": "jennifer@bieckmanagement.com"
+    },
+    {
+     "id": "xr:bieckmanagement.com:9",
+     "reason": "extract:site_email",
+     "detail": "rhonda@bieckmanagement.com"
+    },
+    {
+     "id": "xr:bieckmanagement.com:10",
+     "reason": "extract:site_email",
+     "detail": "heather@bieckmanagement.com"
+    }
+   ],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:bieckmanagement.com:ACwAAAwQBc0BVGEwXRgqByGtf5ztrcIRCWyfvn4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bieckmanagement.com:dennis-mikulec",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bieckmanagement.com:jean-lockwood",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bieckmanagement.com:becky-davis",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:bieckmanagement.com:evan-schell",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:bieckmanagement.com:jennifer-kanter",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:bieckmanagement.com:rhonda-hedrick",
+     "reason": "label:not_target",
+     "detail": "Asst. Property Manager"
+    },
+    {
+     "id": "web:bieckmanagement.com:heather-fiala",
+     "reason": "label:not_target",
+     "detail": "Asst. Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:bieckmanagement.com:kenneth-bieck",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.615
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:bieckmanagement.com:adam-bieck",
+     "reason": "merge:duplicate",
+     "detail": "li:bieckmanagement.com:ACwAAAGrQfABbGlRYHmd2wFHTKESIpfaIak5QPE"
+    },
+    {
+     "id": "web:bieckmanagement.com:ken-bieck",
+     "reason": "merge:duplicate",
+     "detail": "li:bieckmanagement.com:ACwAAAJq1UwBBLmrCfwRS8VYALKEj32z7Gi-0X4"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000774,
+  "total_usd": 0.0528,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0528,
+  "usd_per_person": 0.0176
+ },
+ "timings": {
+  "total_seconds": 65.477,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.627,
+   "linkedin": 6.854,
+   "website": 34.373,
+   "extract": 0.007,
+   "label": 21.615,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-bieckmanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-bieckmanagement-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-bieckmanagement-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0528,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000267,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bieckmanagement.com",
+    "record_id": "2ffe33b3-1be3-4989-b2e8-71da396d6f63",
+    "identity": {
+     "attio_name": "Bieck Management",
+     "site_name": "Bieck Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bieck-management-inc",
+     "linkedin": "https://www.linkedin.com/company/bieck-management-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://bieckmanagement.com/",
+     "https://bieckmanagement.com/contact-us"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-realwise-com",
+ "label": "research-oct09b-find-realwise-com",
+ "started": "2026-10-09T13:23:48Z",
+ "ended": "2026-10-09T13:27:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.636
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:realwise.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:realwise.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:realwise.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:realwise.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:realwise.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/imperium-llc -> https://www.linkedin.com/company/realwisellc"
+    }
+   ],
+   "seconds": 23.954
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:realwise.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 27.005
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1245,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000156,
+  "total_usd": 0.1317,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.1317,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 51.595,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.636,
+   "linkedin": 23.954,
+   "website": 27.005,
+   "extract": 0.0,
+   "label": 0.0,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": false,
+ "unbalanced": [
+  "label: arrived 2 != passed 0 + stopped 0; unaccounted (2) ['li:realwise.com:ACwAABioc0sBUYAB2P95-cKAaR0avMcwy9JJt7Y', 'li:realwise.com:ACwAAAoUfOgBUW9dk-TQD5sB18xV07NcIXTnt2I']; phantom (0) []",
+  "label: row li:realwise.com:ACwAABioc0sBUYAB2P95-cKAaR0avMcwy9JJt7Y arrived twice"
+ ],
+ "report": {
+  "people_csv": null,
+  "accounts_csv": null,
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.1317,
+   "by_kind": {
+    "persona_profile": 0.1245,
+    "exa_company": 0.007,
+    "llm_extract": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {},
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "realwise.com",
+    "record_id": "1dc8770f-53ff-4ce2-9f32-175600002f86",
+    "identity": {
+     "attio_name": "RealWise Property Management",
+     "site_name": "RealWise, LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/imperium-llc",
+     "linkedin": "https://www.linkedin.com/company/realwisellc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/imperium-llc -> https://www.linkedin.com/company/realwisellc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "realwise.com",
+     "old": "https://www.linkedin.com/company/imperium-llc",
+     "new": "https://www.linkedin.com/company/realwisellc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

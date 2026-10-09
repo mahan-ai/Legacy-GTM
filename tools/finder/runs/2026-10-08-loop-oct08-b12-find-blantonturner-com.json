@@ -1,0 +1,328 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-blantonturner-com",
+ "label": "loop-oct08-b12-find-blantonturner-com",
+ "started": "2026-10-08T21:42:15Z",
+ "ended": "2026-10-08T21:43:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.941
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:blantonturner.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:blantonturner.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.768
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.267
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.032
+  },
+  {
+   "name": "label",
+   "arrived": 43,
+   "passed": 25,
+   "stopped": [
+    {
+     "id": "li:blantonturner.com:ACwAAB-Vs2EBGtHYnqVhyIJXBMTWrGhLa49DN_4",
+     "reason": "label:title_noise",
+     "detail": "Human Resources Business Partner"
+    },
+    {
+     "id": "li:blantonturner.com:ACwAABXSmDcBnGPOHMmjUbW8FHp6t81uTnXrnsw",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:blantonturner.com:ACwAADj9pygBqDT20N3yT-mNefMUXiGb52Pvhq4",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "web:blantonturner.com:barry-blanton",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "web:blantonturner.com:heidi-turner",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "web:blantonturner.com:jesse-anderson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:blantonturner.com:gwen-ha",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:blantonturner.com:beau-haugness",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities and Maintenance"
+    },
+    {
+     "id": "web:blantonturner.com:nils-hostage",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:blantonturner.com:bryan-wilsey",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:blantonturner.com:karli-hoffman",
+     "reason": "label:not_target",
+     "detail": "Senior Portfolio Manager"
+    },
+    {
+     "id": "web:blantonturner.com:dominique-olivina",
+     "reason": "label:not_target",
+     "detail": "Senior Portfolio Manager"
+    },
+    {
+     "id": "web:blantonturner.com:karolina-simons",
+     "reason": "label:not_target",
+     "detail": "Senior Portfolio Manager"
+    },
+    {
+     "id": "web:blantonturner.com:joanna-dallas",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:blantonturner.com:aleisha-hicks",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:blantonturner.com:abby-keate",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:blantonturner.com:cameron-reynolds",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:blantonturner.com:priscilla-umemoto",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:blantonturner.com:ACwAAADXpekBU0WyvUuZm_veL-hYhjyeaRlmIzc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:blantonturner.com:ACwAAAfNGK0B8UCu8C3pKCDi29lDdo2iCn7VFak",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:blantonturner.com:ACwAAC4WVGcBMX99b-YhRA9X6Rstq_lTrripAhw",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 20.088
+  },
+  {
+   "name": "merge",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.156,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000934,
+  "total_usd": 0.1569,
+  "accounts_searched": 1,
+  "people": 25,
+  "usd_per_account": 0.1569,
+  "usd_per_person": 0.0063
+ },
+ "timings": {
+  "total_seconds": 76.096,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.941,
+   "linkedin": 12.768,
+   "website": 42.267,
+   "extract": 0.032,
+   "label": 20.088,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-blantonturner-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-blantonturner-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.1569,
+   "by_kind": {
+    "persona_profile": 0.156,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000353,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "blantonturner.com",
+    "record_id": "099cbda4-1c7c-49cf-8f3a-25453910fb0b",
+    "identity": {
+     "attio_name": "Blanton Turner",
+     "site_name": "Blanton Turner",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/blanton-turner",
+     "linkedin": "https://www.linkedin.com/company/blanton-turner",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 24
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://blantonturner.com/who-we-are/"
+    ],
+    "people_found": 25,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 3,
+     "Leasing agent": 19
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 3,
+   "Leasing agent": 19
+  },
+  "found_via_counts": {
+   "linkedin": 25
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

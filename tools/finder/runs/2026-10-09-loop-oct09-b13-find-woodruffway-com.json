@@ -1,0 +1,486 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-woodruffway-com",
+ "label": "loop-oct09-b13-find-woodruffway-com",
+ "started": "2026-10-09T12:12:58Z",
+ "ended": "2026-10-09T12:14:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.09
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:woodruffway.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:woodruffway.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 33.263
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:woodruffway.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 36.317
+  },
+  {
+   "name": "extract",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.046
+  },
+  {
+   "name": "label",
+   "arrived": 74,
+   "passed": 42,
+   "stopped": [
+    {
+     "id": "li:woodruffway.com:ACwAAAG5v2MBv2dvy7-lDSitxsYt8Qg0D76uwLc",
+     "reason": "label:not_target",
+     "detail": "Property Management Coordinator"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAAZaxmAB35AC7VO15lCBiGrMA708reNS5HE",
+     "reason": "label:not_target",
+     "detail": "Property Management Coordinator"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAACgOd8kBWQc1F4FgrjYhbfATkRkXGSZKBSU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAACRT8kQBda5G5GaksY27Y1_xeFi2xNh7WVA",
+     "reason": "label:not_current",
+     "detail": "Major Retired"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAAhdk_UBWd-xOfvFlXaM9rQVcHAc20HfmcU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAADVC3UBdXmY_YMRYd9pjipXZKBdidvkPqY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAB8Y36ABAOHllhsHoFiXiBjMWidwjJKZSn8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAEakrygBvwaqXiMOucoEYEPoz-3uz1qOaIc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAFgD54kB5ZX27WUyLWOBFXPLB_7k0thhD-c",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAABOIEJIBLdgfZpjc8B1XOFLQcXBeLqCm-1w",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAA5rNjIBEu5XdIocoenKzPGVsNHcVpPk5qs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAB8lDaEB5J_ghHmAr-eBrUJ_2o-E3TVAJu0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAABA3MiEBTY1D5O2PsCQ7pTIQzPDBPAMBiYg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAAML0jgBlSpjQryActZS25hon13zOcGPRKU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:woodruffway.com:tucker-jones",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "web:woodruffway.com:karla-thornton",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "web:woodruffway.com:amanda-ingle",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:woodruffway.com:kevin-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:woodruffway.com:jennifer-woolbright",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:woodruffway.com:lori-beasley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:woodruffway.com:jasmine-tucker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:woodruffway.com:stephanie-zimmerman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:woodruffway.com:nancy-mcclain",
+     "reason": "label:not_target",
+     "detail": "Assistant Regional Director"
+    },
+    {
+     "id": "web:woodruffway.com:amanda-lyles",
+     "reason": "label:not_target",
+     "detail": "Assistant Regional Director"
+    },
+    {
+     "id": "web:woodruffway.com:barbara-griswold",
+     "reason": "label:not_target",
+     "detail": "Corporate Support / Regional Assistant"
+    },
+    {
+     "id": "web:woodruffway.com:dalit-maltba",
+     "reason": "label:not_target",
+     "detail": "Marketing Director / Corporate Support / Regional Assistant"
+    },
+    {
+     "id": "web:woodruffway.com:beth-morrison",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:woodruffway.com:liza-jones",
+     "reason": "label:not_target",
+     "detail": "Digital Marketing Manager"
+    },
+    {
+     "id": "web:woodruffway.com:christi-thomley",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:woodruffway.com:toni-realford",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:woodruffway.com:tara-josey",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:woodruffway.com:peggy-vanhouten",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:woodruffway.com:ACwAACZhqh0BIFtc_fGnh2lJDsiBZ1TR3MIPOlo",
+     "reason": "label:company_mismatch",
+     "detail": "WOODRUFF PROPERTY MANAGEMENT OVER"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAACZhqh0BIFtc_fGnh2lJDsiBZ1TR3MIPOlo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAAG338cBjBtY5tf0f0_0o_s2OoYRnUUo9D8",
+     "reason": "label:company_mismatch",
+     "detail": "Woodruff Properties"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAAG338cBjBtY5tf0f0_0o_s2OoYRnUUo9D8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAABU0_28BOHhdLgci0ipb3jmYd7SrYLvdGlw",
+     "reason": "label:company_mismatch",
+     "detail": "George C. Woodruff Company Inc."
+    },
+    {
+     "id": "li:woodruffway.com:ACwAABU0_28BOHhdLgci0ipb3jmYd7SrYLvdGlw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAADVC3UBdXmY_YMRYd9pjipXZKBdidvkPqY",
+     "reason": "label:company_mismatch",
+     "detail": "Exodus Aircraft"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAB9QvzYB748Qo7M77FNwhZOktijNpqntcMo",
+     "reason": "label:company_mismatch",
+     "detail": "Woodruff Properties"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAB9QvzYB748Qo7M77FNwhZOktijNpqntcMo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAABUBsJAB-D28Dd29O6dnRUe3uZN33hs8Wmo",
+     "reason": "label:company_mismatch",
+     "detail": "Woodruff Properties"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAABUBsJAB-D28Dd29O6dnRUe3uZN33hs8Wmo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAAshsN4B2TGFLq_lnztfzmXQAejfDwbUfm4",
+     "reason": "label:company_mismatch",
+     "detail": "Woodruff Property Management, The Trellis Apartments"
+    },
+    {
+     "id": "li:woodruffway.com:ACwAAAshsN4B2TGFLq_lnztfzmXQAejfDwbUfm4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:woodruffway.com:bruce-jones",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:woodruffway.com:lucy-jones",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 37.287
+  },
+  {
+   "name": "merge",
+   "arrived": 42,
+   "passed": 39,
+   "stopped": [
+    {
+     "id": "li:woodruffway.com:ACwAACos2_sBbMkb6YThv-4XeAtVevPSW6lhNuM",
+     "reason": "merge:duplicate",
+     "detail": "li:woodruffway.com:ACwAACZhqh0BIFtc_fGnh2lJDsiBZ1TR3MIPOlo"
+    },
+    {
+     "id": "web:woodruffway.com:leah-shiver",
+     "reason": "merge:duplicate",
+     "detail": "li:woodruffway.com:ACwAACZhqh0BIFtc_fGnh2lJDsiBZ1TR3MIPOlo"
+    },
+    {
+     "id": "web:woodruffway.com:david-sheppard",
+     "reason": "merge:duplicate",
+     "detail": "li:woodruffway.com:ACwAAARJRJcBxtbi5ex5oJz4OO7ql3XgPHL9hVg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:woodruffway.com:ACwAACos2_sBbMkb6YThv-4XeAtVevPSW6lhNuM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:woodruffway.com:ACwAACZhqh0BIFtc_fGnh2lJDsiBZ1TR3MIPOlo"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.262,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001172,
+  "total_usd": 0.2632,
+  "accounts_searched": 1,
+  "people": 39,
+  "usd_per_account": 0.2632,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 107.005,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.09,
+   "linkedin": 33.263,
+   "website": 36.317,
+   "extract": 0.046,
+   "label": 37.287,
+   "merge": 0.002,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-woodruffway-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-woodruffway-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2632,
+   "by_kind": {
+    "persona_profile": 0.262,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 21,
+    "distinct_rows": 21,
+    "batches": 1,
+    "answered": 21,
+    "retried": 0,
+    "usd": 0.000592,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "woodruffway.com",
+    "record_id": "1f88bea1-362a-4147-a716-8cad5f2d1bbf",
+    "identity": {
+     "attio_name": "Woodruff Property Management Company",
+     "site_name": "The Woodruff Way",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/woodruff-properties",
+     "linkedin": "https://www.linkedin.com/company/woodruff-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 13
+     },
+     "L": {
+      "status": "passed",
+      "people": 37
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://woodruffway.com/about-us/"
+    ],
+    "people_found": 39,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing agent": 32
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing agent": 32
+  },
+  "found_via_counts": {
+   "linkedin": 35,
+   "website": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

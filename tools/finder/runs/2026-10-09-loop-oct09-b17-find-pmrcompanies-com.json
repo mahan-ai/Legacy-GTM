@@ -1,0 +1,321 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b17-find-pmrcompanies-com",
+ "label": "loop-oct09-b17-find-pmrcompanies-com",
+ "started": "2026-10-09T16:17:47Z",
+ "ended": "2026-10-09T16:19:17Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.847
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:pmrcompanies.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:pmrcompanies.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 32.838
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.029
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 40,
+   "passed": 26,
+   "stopped": [
+    {
+     "id": "li:pmrcompanies.com:ACwAAAVP-hoBIJDbXIx6ShiKrBChisNV4FQwJy4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAGBpPqkByfrv5EgycvvZCEoBh4JMkhNveFk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAAXtqS4BsM3mZ70nhclpfLtjAela2pB6V3U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAA3uclQBU-Vtu4iY4cfSgv4zHF0eiSAU79k",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAACZY5UEBCnOCWqJgi51KqYZLADcgXMLjX9Y",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAAtnHpABmrdUtyHkoLbO8rW6d-GB2KB5QYc",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAAnPdMUBH_slLrI-bQhhEpQ9jTtvJ4I1e1Q",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction Management"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAGXSoBMBfeSaHsB_WQaP6t2CcEIRSBjE8V8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAABOJ4v4BU9x8Ne0BowqwwEarDbEcG0N-BbQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAAO5uZQB0knYX1g4jPmUE5R0kZzOjwjQxoc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAABavgYBI7EVkk4Ka27GUKvscWfRJMBzauw",
+     "reason": "label:not_target",
+     "detail": "Vice president -property management-South Region"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAAngHi8B1SaJx2edrwVd0tywDiyh-I-OaTI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAAUyRxwB0zUhoPIWEYFNa7LRHYWAdJxT-9k",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAALIrIsBFXcDKBXgF4Crxj-ylrNouARzLeU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pmrcompanies.com:ACwAAAvYAgsB_L2AeC-wquM5CRc8xMuy02IWvO4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAABY8HyEBa7rd82z4pd24VVUeyktCVhDykYY",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:pmrcompanies.com:ACwAAFTDMT0BUzHx8pt8XTFoimA_sdX_7-yFO9g",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 31.016
+  },
+  {
+   "name": "merge",
+   "arrived": 26,
+   "passed": 25,
+   "stopped": [
+    {
+     "id": "li:pmrcompanies.com:ACwAAFTDMT0BUzHx8pt8XTFoimA_sdX_7-yFO9g",
+     "reason": "merge:duplicate",
+     "detail": "li:pmrcompanies.com:ACwAAGwTIpMBLj1rC1ogf02c8PrRjq1jZcSzBqI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pmrcompanies.com:ACwAAFTDMT0BUzHx8pt8XTFoimA_sdX_7-yFO9g",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:pmrcompanies.com:ACwAAGwTIpMBLj1rC1ogf02c8PrRjq1jZcSzBqI"
+    }
+   ],
+   "seconds": 0.003
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.208,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000652,
+  "total_usd": 0.2087,
+  "accounts_searched": 1,
+  "people": 25,
+  "usd_per_account": 0.2087,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 87.734,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.847,
+   "linkedin": 32.838,
+   "website": 23.029,
+   "extract": 0.001,
+   "label": 31.016,
+   "merge": 0.003,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-pmrcompanies-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b17-find-pmrcompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2087,
+   "by_kind": {
+    "persona_profile": 0.208,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000425,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pmrcompanies.com",
+    "record_id": "42b17a03-76f7-4577-8e34-c866e84b50b8",
+    "identity": {
+     "attio_name": "Pmr Companies",
+     "site_name": "PMR",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pmr-companies",
+     "linkedin": "https://www.linkedin.com/company/pmr-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 26
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://pmrcompanies.com/leadership/"
+    ],
+    "people_found": 25,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 3,
+     "Leasing agent": 20
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 3,
+   "Leasing agent": 20
+  },
+  "found_via_counts": {
+   "linkedin": 24,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

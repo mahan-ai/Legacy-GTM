@@ -1,0 +1,371 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-bvwpm-com",
+ "label": "loop-oct08-b12-find-bvwpm-com",
+ "started": "2026-10-08T21:44:57Z",
+ "ended": "2026-10-08T21:46:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.181
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:bvwpm.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:bvwpm.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:bvwpm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:bvwpm.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:bvwpm.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/bvw-property-management)"
+    }
+   ],
+   "seconds": 19.016
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.915
+  },
+  {
+   "name": "extract",
+   "arrived": 29,
+   "passed": 29,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.023
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:bvwpm.com:lynne-sluiter",
+     "reason": "label:not_target",
+     "detail": "Association Property Manager"
+    },
+    {
+     "id": "web:bvwpm.com:susan-langejans",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bvwpm.com:kylie-summers",
+     "reason": "label:not_target",
+     "detail": "Operations Manager - Vacation Rentals"
+    },
+    {
+     "id": "web:bvwpm.com:tierza-moblo",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:bvwpm.com:allison-kraker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bvwpm.com:jeff-langejans",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:bvwpm.com:simon-moblo",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:bvwpm.com:nic-hurley",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:bvwpm.com:robert-rinard",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:bvwpm.com:mark-kemink",
+     "reason": "label:not_target",
+     "detail": "Revenue, Marketing & Property Management"
+    },
+    {
+     "id": "web:bvwpm.com:melissa-russell",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:bvwpm.com:paula-meredith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bvwpm.com:tirzah-schmuker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bvwpm.com:travis-walters",
+     "reason": "label:not_target",
+     "detail": "Accounting - HOA"
+    },
+    {
+     "id": "web:bvwpm.com:joy-antioho",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bvwpm.com:sheri-holstege",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:bvwpm.com:tim-wood",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:bvwpm.com:ahtziri-herrera",
+     "reason": "label:title_noise",
+     "detail": "HOA Administrative Assistant"
+    },
+    {
+     "id": "web:bvwpm.com:andrew-brown",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:bvwpm.com:bobbie-parks",
+     "reason": "label:not_target",
+     "detail": "Accounting - HOA"
+    },
+    {
+     "id": "web:bvwpm.com:hope-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:bvwpm.com:gabby-raad",
+     "reason": "label:title_noise",
+     "detail": "HOA Administrative Assistant"
+    },
+    {
+     "id": "web:bvwpm.com:lucas-devrou",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:bvwpm.com:tina-miedema",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant/Receptionist"
+    },
+    {
+     "id": "web:bvwpm.com:ayden-schepp",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:bvwpm.com:lisa-smith",
+     "reason": "label:not_target",
+     "detail": "HOA Property Manager"
+    },
+    {
+     "id": "web:bvwpm.com:taylor-boon",
+     "reason": "label:not_target",
+     "detail": "HOA Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.72
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000631,
+  "total_usd": 0.0576,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0576,
+  "usd_per_person": 0.0288
+ },
+ "timings": {
+  "total_seconds": 69.855,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.181,
+   "linkedin": 19.016,
+   "website": 43.915,
+   "extract": 0.023,
+   "label": 6.72,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-bvwpm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-bvwpm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0576,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000131,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bvwpm.com",
+    "record_id": "0835ce1e-3054-4100-9704-650ecec7f9c9",
+    "identity": {
+     "attio_name": "Bvw Property Management",
+     "site_name": "BVW Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bvw-property-management",
+     "linkedin": "https://www.linkedin.com/company/bvw-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/bvw-property-management)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://bvwpm.com/about/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,311 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-greenivypropmgt-com",
+ "label": "research-oct09-find-greenivypropmgt-com",
+ "started": "2026-10-09T12:28:43Z",
+ "ended": "2026-10-09T12:29:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.843
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:greenivypropmgt.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:greenivypropmgt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:greenivypropmgt.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.537
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.589
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:greenivypropmgt.com:0",
+     "reason": "extract:site_email",
+     "detail": "rrantz@greenivypropmgt.com"
+    },
+    {
+     "id": "xr:greenivypropmgt.com:1",
+     "reason": "extract:site_email",
+     "detail": "jburkett@greenivypropmgt.com"
+    },
+    {
+     "id": "xr:greenivypropmgt.com:2",
+     "reason": "extract:site_email",
+     "detail": "kvirgilio@greenivypropmgt.com"
+    },
+    {
+     "id": "xr:greenivypropmgt.com:3",
+     "reason": "extract:site_email",
+     "detail": "klince@greenivypropmgt.com"
+    },
+    {
+     "id": "xr:greenivypropmgt.com:4",
+     "reason": "extract:site_email",
+     "detail": "mgalvan@greenivypropmgt.com"
+    },
+    {
+     "id": "xr:greenivypropmgt.com:6",
+     "reason": "extract:site_email",
+     "detail": "edawson@greenivypropmgt.com"
+    }
+   ],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:greenivypropmgt.com:jeremy-burkett",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:greenivypropmgt.com:karen-virgilio",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:greenivypropmgt.com:kevin-lince",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:greenivypropmgt.com:mike-galvan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:greenivypropmgt.com:samantha-luna",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:greenivypropmgt.com:eirene-dawson",
+     "reason": "label:not_target",
+     "detail": "APM - Tenant Relations / Admin Assistant"
+    },
+    {
+     "id": "web:greenivypropmgt.com:randy-rantz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:greenivypropmgt.com:dana-schwarz",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:greenivypropmgt.com:ACwAAAE4puoBTzoX42o2Brg4zHtSr5Ec7988evc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.977
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:greenivypropmgt.com:russell-rantz",
+     "reason": "merge:duplicate",
+     "detail": "li:greenivypropmgt.com:ACwAAAE4puoBTzoX42o2Brg4zHtSr5Ec7988evc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:greenivypropmgt.com:ACwAAAE4puoBTzoX42o2Brg4zHtSr5Ec7988evc",
+     "reason": "merge:name_variant",
+     "detail": "Russell Rantz (web:greenivypropmgt.com:russell-rantz)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.044,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000677,
+  "total_usd": 0.0447,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0447,
+  "usd_per_person": 0.0447
+ },
+ "timings": {
+  "total_seconds": 66.955,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.843,
+   "linkedin": 11.537,
+   "website": 30.589,
+   "extract": 0.009,
+   "label": 23.977,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-greenivypropmgt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-greenivypropmgt-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-greenivypropmgt-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0447,
+   "by_kind": {
+    "persona_profile": 0.044,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000289,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "greenivypropmgt.com",
+    "record_id": "683965ee-c0cf-446f-9429-985f272ce8fd",
+    "identity": {
+     "attio_name": "Green Ivy Realty & Property Management",
+     "site_name": "Green Ivy Realty & Property Management Inc",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/green-ivy-realty-&-property-management-inc.",
+     "linkedin": "https://www.linkedin.com/company/green-ivy-realty-&-property-management-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://greenivypropmgt.com/about-green-ivy/"
+    ],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

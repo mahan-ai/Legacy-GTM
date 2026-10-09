@@ -1,0 +1,297 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-hobokenofficespace-com",
+ "label": "research-oct09-find-hobokenofficespace-com",
+ "started": "2026-10-09T12:29:46Z",
+ "ended": "2026-10-09T12:30:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.249
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:hobokenofficespace.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:hobokenofficespace.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/maridian-properties)"
+    }
+   ],
+   "seconds": 14.822
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.688
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "xr:hobokenofficespace.com:0",
+     "reason": "extract:title_not_near_name",
+     "detail": "KATHRYN CARBONE / DIRECTOR OF DESIGN"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:hobokenofficespace.com:ACwAADy8qFMBKxb5vA5G49ylUmUWpwOGwsJqUCI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hobokenofficespace.com:ACwAAGDlAEQBFNLS8CGh53YNMezv_gIv4lXPUyg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hobokenofficespace.com:ACwAABCiu2MBRdWZhhGh9Ici0rVHuLKUDjTGZjQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hobokenofficespace.com:ACwAAAcKegEBuxeHVi32dHTSoX9D1sgHcACwgVw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hobokenofficespace.com:ACwAACPqCCkBpOVcOiTKiFFMRIp3D8-PiGmzJbQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hobokenofficespace.com:ACwAABTmJfoBNJe3p_wUZa2yMg4OQQsfRApeF1A",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hobokenofficespace.com:ACwAAArza9sBg8ppaaMqkz0J2yiwPvV0M7-Wd1A",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hobokenofficespace.com:ACwAADy8qFMBKxb5vA5G49ylUmUWpwOGwsJqUCI",
+     "reason": "label:company_mismatch",
+     "detail": "Maridian Properties"
+    },
+    {
+     "id": "li:hobokenofficespace.com:ACwAAGDlAEQBFNLS8CGh53YNMezv_gIv4lXPUyg",
+     "reason": "label:company_mismatch",
+     "detail": "Maridian Properties"
+    },
+    {
+     "id": "li:hobokenofficespace.com:ACwAABCiu2MBRdWZhhGh9Ici0rVHuLKUDjTGZjQ",
+     "reason": "label:company_mismatch",
+     "detail": "Maridian Properties"
+    },
+    {
+     "id": "li:hobokenofficespace.com:ACwAAAcKegEBuxeHVi32dHTSoX9D1sgHcACwgVw",
+     "reason": "label:company_mismatch",
+     "detail": "Maridian Properties"
+    },
+    {
+     "id": "web:hobokenofficespace.com:mario-fini",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:hobokenofficespace.com:louis-carbone",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.555
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "web:hobokenofficespace.com:dian-fini",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/dian-fini-42b57879"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.078,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000794,
+  "total_usd": 0.0858,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0858,
+  "usd_per_person": 0.0215
+ },
+ "timings": {
+  "total_seconds": 71.316,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.249,
+   "linkedin": 14.822,
+   "website": 35.688,
+   "extract": 0.002,
+   "label": 20.555,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-hobokenofficespace-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-hobokenofficespace-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0858,
+   "by_kind": {
+    "persona_profile": 0.078,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000298,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hobokenofficespace.com",
+    "record_id": "05f60c47-bd1c-4a6b-ae77-14174bdfa14b",
+    "identity": {
+     "attio_name": "Hoboken Office Space",
+     "site_name": "Hoboken Office Space",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/maridian-properties",
+     "linkedin": "https://www.linkedin.com/company/maridian-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/maridian-properties)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.hobokenofficespace.com/about-us"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

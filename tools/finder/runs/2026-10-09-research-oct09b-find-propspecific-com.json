@@ -1,0 +1,253 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-propspecific-com",
+ "label": "research-oct09b-find-propspecific-com",
+ "started": "2026-10-09T13:21:32Z",
+ "ended": "2026-10-09T13:22:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.912
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:propspecific.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:propspecific.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.31
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:propspecific.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:propspecific.com",
+     "reason": "website:redirected",
+     "detail": "cedarspringsrealty.com"
+    }
+   ],
+   "seconds": 35.687
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:propspecific.com:ACwAAAVWlnsBoxuHsYxnJnbSy-AKRemivj6ldnA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:propspecific.com:ACwAAAEGikYBRsizsn_b8v4d9MS4SElK6Ryxu40",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:propspecific.com:ACwAAA6tP2EBR7N4jpT5GcWDPkO_PwDT2P_uX0o",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:propspecific.com:ACwAAAVWozUBlym_nUVB_qpx_H4WyIqVW993itk",
+     "reason": "label:company_mismatch",
+     "detail": "Property Specific, LLC"
+    },
+    {
+     "id": "li:propspecific.com:ACwAAAVWozUBlym_nUVB_qpx_H4WyIqVW993itk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 9.985
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.066,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000591,
+  "total_usd": 0.0666,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0666,
+  "usd_per_person": 0.0666
+ },
+ "timings": {
+  "total_seconds": 58.894,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.912,
+   "linkedin": 12.31,
+   "website": 35.687,
+   "extract": 0.0,
+   "label": 9.985,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-propspecific-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-propspecific-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0666,
+   "by_kind": {
+    "persona_profile": 0.066,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000152,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "propspecific.com",
+    "record_id": "9d315c48-e4ea-4a54-a3a0-4504b2d639ab",
+    "identity": {
+     "attio_name": "Property Specific Realty",
+     "site_name": "Cedar Springs Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/property-specific",
+     "linkedin": "https://www.linkedin.com/company/property-specific",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

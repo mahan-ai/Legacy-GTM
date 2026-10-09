@@ -1,0 +1,307 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09-find-mwrealtyla-com",
+ "label": "research-oct09-find-mwrealtyla-com",
+ "started": "2026-10-09T12:37:02Z",
+ "ended": "2026-10-09T12:38:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.137
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:mwrealtyla.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:mwrealtyla.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:mwrealtyla.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:mwrealtyla.com:E:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:mwrealtyla.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:mwrealtyla.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:mwrealtyla.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:mwrealtyla.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/mw-real-estate-group-inc. -> https://www.linkedin.com/company/mw-real-estate-group-inc"
+    }
+   ],
+   "seconds": 23.195
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 49.133
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "xr:mwrealtyla.com:0",
+     "reason": "extract:title_not_near_name",
+     "detail": "Wolf Baschung / President of MW Real Estate"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:mwrealtyla.com:juliana-francisco",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mwrealtyla.com:mohit-jain",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:mwrealtyla.com:michael-meltzer",
+     "reason": "label:not_target",
+     "detail": "Transaction Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mwrealtyla.com:ACwAAABXu64BP7bxrIkFPoBrVfB0cDtaz6aZ92s",
+     "reason": "label:company_mismatch",
+     "detail": "MW Real Estate Group"
+    },
+    {
+     "id": "li:mwrealtyla.com:ACwAAABXu64BP7bxrIkFPoBrVfB0cDtaz6aZ92s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mwrealtyla.com:ACwAABl91yUBEBtRKaaYDswoDI3xDLFCRc_YvWQ",
+     "reason": "label:company_mismatch",
+     "detail": "MW Real Estate Group, Inc."
+    },
+    {
+     "id": "li:mwrealtyla.com:ACwAABl91yUBEBtRKaaYDswoDI3xDLFCRc_YvWQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mwrealtyla.com:ACwAAABD6AAB8kEnyeuKZfj45jAWc_hawYlGoL4",
+     "reason": "label:company_mismatch",
+     "detail": "MW Real Estate Group, Inc."
+    },
+    {
+     "id": "li:mwrealtyla.com:ACwAAABD6AAB8kEnyeuKZfj45jAWc_hawYlGoL4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.824
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.092,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000682,
+  "total_usd": 0.0927,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0927,
+  "usd_per_person": 0.0309
+ },
+ "timings": {
+  "total_seconds": 86.298,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.137,
+   "linkedin": 23.195,
+   "website": 49.133,
+   "extract": 0.009,
+   "label": 11.824,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-mwrealtyla-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09-find-mwrealtyla-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0927,
+   "by_kind": {
+    "persona_profile": 0.092,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000161,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mwrealtyla.com",
+    "record_id": "bad4b62d-ac99-4fa0-a02b-f8d48e609824",
+    "identity": {
+     "attio_name": "MW Real Estate",
+     "site_name": "MW Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mw-real-estate-group-inc.",
+     "linkedin": "https://www.linkedin.com/company/mw-real-estate-group-inc",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/mw-real-estate-group-inc; repair: homepage https://www.linkedin.com/company/mw-real-estate-group-inc. -> https://www.linkedin.com/company/mw-real-estate-group-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://mwrealtyla.com/mw-team/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "mwrealtyla.com",
+     "old": "https://www.linkedin.com/company/mw-real-estate-group-inc.",
+     "new": "https://www.linkedin.com/company/mw-real-estate-group-inc",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

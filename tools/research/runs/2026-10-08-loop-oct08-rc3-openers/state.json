@@ -1,0 +1,525 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-08-loop-oct08-rc3-openers",
+ "label": "loop-oct08-rc3-openers",
+ "started": "2026-10-08T22:23:40Z",
+ "today": "2026-10-08",
+ "source": "tools/planner/runs/2026-10-06-loop-oct08-rc3-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-08-loop-oct08-rc3-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "979d0761-5241-4112-a184-ebdf953e43a3": {
+   "record_id": "979d0761-5241-4112-a184-ebdf953e43a3",
+   "account_id": "c770e922-257e-40db-ad3c-601862702da6",
+   "first_name": "Gregory",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rpmcolo.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "10976 Snowdon St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c770e922-257e-40db-ad3c-601862702da6",
+     "domain": "rpmcolo.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; RentalSource's listing page states it 'was advertised by David Zilberter on September 5, 2026 at 9:27 AM ET, last updated on September 23, 2026' \u2014 a listed date of 2026-09-05, which is 33 days before today (2026-10-08). The same address, rent ($3,299/mo), and RPM Colorado template description were confirmed live today on the firm's ShowMojo feed at showmojo.com/61b3005046/listings/mapsearch."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c770e922-257e-40db-ad3c-601862702da6",
+     "domain": "rpmcolo.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "10976 Snowdon St",
+     "source_url": "https://www.rentalsource.com/details/10976-snowdon-st-parker-co-84330836/",
+     "evidence": "Same address, price ($3,299), bed/bath/sqft, and RPM Colorado description/contact template appear live on the firm's own ShowMojo feed (showmojo.com/61b3005046/listings/mapsearch, 'Parker Home with Mountain Views, EV Charger & Pool - 10976 Snowdon St, Parker, CO'); RentalSource attributes it to agent David Zilberter at Real Property Management Colorado, managed via ShowMojo. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "c770e922-257e-40db-ad3c-601862702da6",
+     "domain": "rpmcolo.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "33",
+     "source_url": "https://www.rentalsource.com/details/10976-snowdon-st-parker-co-84330836/",
+     "evidence": "other; 2026-10-08 minus listed 2026-09-05"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "5",
+    "9",
+    "05",
+    "08",
+    "09",
+    "10",
+    "23",
+    "27",
+    "33",
+    "61",
+    "299",
+    "2026",
+    "10976",
+    "3005046"
+   ],
+   "body": ""
+  },
+  "b696f49a-2fa5-4dca-a8f4-d0773ba37257": {
+   "record_id": "b696f49a-2fa5-4dca-a8f4-d0773ba37257",
+   "account_id": "7a509a05-ca2d-4dbf-8fc5-84ccc9c4067a",
+   "first_name": "Jaimi",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "millerprop.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Chimney Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7a509a05-ca2d-4dbf-8fc5-84ccc9c4067a",
+     "domain": "millerprop.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Miller Properties is an apartment-community operator in Austin, TX with 14 boutique communities listed on its own site (e.g. Chimney Park, 2406 Bluebonnet Ln, a 31-unit community with its own property page inviting tours/leasing). Floor-plan-level availability tables are JS-rendered and did not return content on fetch, so no per-unit days data is retrievable, consistent with the apartment-community category."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7a509a05-ca2d-4dbf-8fc5-84ccc9c4067a",
+     "domain": "millerprop.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "Chimney Park",
+     "source_url": "https://www.millerprop.com/chimney-park",
+     "evidence": "Listed on millerprop.com's own 'Our Properties' page with matching address and the firm's own leasing contact (leasing@millerprop.com, 512-374-0166). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "14",
+    "31",
+    "374",
+    "512",
+    "0166",
+    "2406"
+   ],
+   "body": ""
+  },
+  "64222448-bc1c-4ec4-a02c-92dec7a991b3": {
+   "record_id": "64222448-bc1c-4ec4-a02c-92dec7a991b3",
+   "account_id": "25c80a18-5f93-48c3-b328-98f7b124b922",
+   "first_name": "Antionette",
+   "job_title": "Leasing Professional",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "somliving.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Blaze studio at Live Grandscape",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "25c80a18-5f93-48c3-b328-98f7b124b922",
+     "domain": "somliving.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; somliving.com (South Oxford Management) homepage shows 'Featured Community... LIVE GRANDSCAPE, THE COLONY, TX'. livegrandscape.com/floorplans/blaze/ shows 2 available studio units; other floor plans on the same site (Maverick_1: 1, Garret: 3, Plano: 1, Roy: 4) add up to 11 available units checked across the community today."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "25c80a18-5f93-48c3-b328-98f7b124b922",
+     "domain": "somliving.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the Blaze studio at Live Grandscape",
+     "source_url": "https://livegrandscape.com/floorplans/blaze/",
+     "evidence": "somliving.com's homepage names 'Live Grandscape, The Colony, TX' as its Featured Community; livegrandscape.com is that community's own site, with its own floor-plan availability pages (Blaze has 2 units: #0722 available now, #0934 available Nov 17). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "11",
+    "17",
+    "0722",
+    "0934"
+   ],
+   "body": ""
+  },
+  "b63e40bc-5c1a-4cec-addb-cdc5a445828e": {
+   "record_id": "b63e40bc-5c1a-4cec-addb-cdc5a445828e",
+   "account_id": "25c80a18-5f93-48c3-b328-98f7b124b922",
+   "first_name": "Beverly",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "somliving.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the Blaze studio at Live Grandscape",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "25c80a18-5f93-48c3-b328-98f7b124b922",
+     "domain": "somliving.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; somliving.com (South Oxford Management) homepage shows 'Featured Community... LIVE GRANDSCAPE, THE COLONY, TX'. livegrandscape.com/floorplans/blaze/ shows 2 available studio units; other floor plans on the same site (Maverick_1: 1, Garret: 3, Plano: 1, Roy: 4) add up to 11 available units checked across the community today."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "25c80a18-5f93-48c3-b328-98f7b124b922",
+     "domain": "somliving.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "the Blaze studio at Live Grandscape",
+     "source_url": "https://livegrandscape.com/floorplans/blaze/",
+     "evidence": "somliving.com's homepage names 'Live Grandscape, The Colony, TX' as its Featured Community; livegrandscape.com is that community's own site, with its own floor-plan availability pages (Blaze has 2 units: #0722 available now, #0934 available Nov 17). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "11",
+    "17",
+    "0722",
+    "0934"
+   ],
+   "body": ""
+  },
+  "ee7a6a8d-025c-4f7e-84f3-567f857f7076": {
+   "record_id": "ee7a6a8d-025c-4f7e-84f3-567f857f7076",
+   "account_id": "37c0f268-4246-4332-b20e-18e56ca2fef7",
+   "first_name": "Felix",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "quorumrealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "2111 Nob Hill Ave N #2111A",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "37c0f268-4246-4332-b20e-18e56ca2fef7",
+     "domain": "quorumrealestate.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; quorumrealestate.appfolio.com/listings currently shows 14 live Seattle-area rental units. Checked the three lowest listing_id (oldest-looking) units on Zillow for a days figure: #1 (1800 Taylor Ave N #110) resolved to a different, sold unit (#3) with no rental price history; #10 (1315 NE 47th St #A) resolved to the wrong city entirely (Doylestown, PA); #36 (2111A Nob Hill Ave N) matched the exact address but Zillow showed only an Estimated Rent, no Price History/days data."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "37c0f268-4246-4332-b20e-18e56ca2fef7",
+     "domain": "quorumrealestate.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "2111 Nob Hill Ave N #2111A",
+     "source_url": "https://quorumrealestate.appfolio.com/listings/detail/1c7be6c1-4094-435e-938d-67d289ca9a01",
+     "evidence": "Listed today on Quorum's own AppFolio feed at quorumrealestate.appfolio.com/listings (exact address match, listing_id 36, lowest among non-checked IDs); quorumrealestate.com links to an '/appfolio-login' page confirming the firm uses AppFolio. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "10",
+    "14",
+    "36",
+    "47",
+    "110",
+    "1315",
+    "1800",
+    "2111"
+   ],
+   "body": ""
+  },
+  "713ee954-4924-43fd-bbbc-dd5a61c3e962": {
+   "record_id": "713ee954-4924-43fd-bbbc-dd5a61c3e962",
+   "account_id": "0049fe24-e412-4f73-a135-861b29e08dd8",
+   "first_name": "Amy",
+   "job_title": "Director Of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "mmpropmgt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "817 S. Oak Park Ave, Unit C2",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0049fe24-e412-4f73-a135-861b29e08dd8",
+     "domain": "mmpropmgt.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; mmpropmgt.com's /vacancies page is AppFolio-powered (AppFolio script/logo present); its actual public feed is at mandmproperty.appfolio.com/listings (verified: 17 live listing-items, all in Oak Park/Forest Park, IL, matching the firm's address at 506 S Wesley Ave, Oak Park, IL). Note: a similarly-named 'mmpropertymanagement.appfolio.com' feed exists but lists Sarasota/Bradenton/Lakewood Ranch FL properties \u2014 a different, unrelated firm, excluded per name-collision rule. Zillow price history for 817 S Oak Park Ave Unit C2 shows 'Listed for rent' 9/3/2026 = 35 days before today (10/8/2026). Also checked 432 Clinton Ave Unit B1 (listed 6/26/2026, 104 days, excluded as 70+); 907 S Clinton Ave #3S, 1116 Washington Blvd #104, 447 S Kenilworth Ave #3B, and 439 S Kenilworth Ave #G were all 'Off market' / no current Zillow rental data despite appearing live on the firm's own feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0049fe24-e412-4f73-a135-861b29e08dd8",
+     "domain": "mmpropmgt.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "817 S. Oak Park Ave, Unit C2",
+     "source_url": "https://www.zillow.com/homes/817-S-Oak-Park-Ave-Unit-C2-Oak-Park,-IL-60304_rb/",
+     "evidence": "Address, unit, city and price ($1,325) match the listing-item on M & M Property Management's own AppFolio feed (mandmproperty.appfolio.com/listings), which was reached from mmpropmgt.com's 'Vacancies' page AppFolio branding and is scoped to Oak Park/Forest Park, IL \u2014 matching M & M Property Management Inc.'s service area (Oak Park, IL, per mmpropmgt.com). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "0049fe24-e412-4f73-a135-861b29e08dd8",
+     "domain": "mmpropmgt.com",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "35",
+     "source_url": "https://www.zillow.com/homes/817-S-Oak-Park-Ave-Unit-C2-Oak-Park,-IL-60304_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "6",
+    "8",
+    "9",
+    "03",
+    "08",
+    "09",
+    "10",
+    "17",
+    "26",
+    "35",
+    "70",
+    "104",
+    "325",
+    "432",
+    "439",
+    "447",
+    "506",
+    "817",
+    "907",
+    "1116",
+    "2026"
+   ],
+   "body": ""
+  },
+  "d8ca80e2-698f-4160-991a-40fab2a057fc": {
+   "record_id": "d8ca80e2-698f-4160-991a-40fab2a057fc",
+   "account_id": "d8025bfc-49f5-44f4-ac00-7788b002f9af",
+   "first_name": "Erin",
+   "job_title": "Director of Multi-family Housing",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "raleighproperty.management",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "1196 Channel Drop Loop",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d8025bfc-49f5-44f4-ac00-7788b002f9af",
+     "domain": "raleighproperty.management",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; KRS Property Management's own listing feed (found via site search, pattern raleighproperty.management/_system/listings/<id>/<address>) shows 1196 Channel Drop Loop, Zebulon NC 27597 for rent ($2,095/mo after a 10/7/2026 price cut); Zillow's price history for the same address shows 'Listed for rent' on 8/6/2026, which is 63 days before today (10/8/2026). Also checked 555 Hacksaw Trl Raleigh (listed 9/16/2026, 22 days), 5059 Avenida Del Sol Dr Raleigh (listed 6/24/2026, ~106 days, excluded as 70+), 6920 Dawnalia Ct Raleigh (listed 9/30/2026, 8 days), and 4921 Hollenden Dr #303 Raleigh (listed 9/1/2026, 37 days) \u2014 Channel Drop Loop was the oldest attributable listing still under 70 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d8025bfc-49f5-44f4-ac00-7788b002f9af",
+     "domain": "raleighproperty.management",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_name",
+     "value": "1196 Channel Drop Loop",
+     "source_url": "https://www.zillow.com/homes/1196-Channel-Drop-Loop-Zebulon,-NC-27595_rb/",
+     "evidence": "Listing page at raleighproperty.management/_system/listings/2849/1196-Channel-Drop-Loop-Zebulon-NC-27595-US (KRS's own site, under KRS's Raleigh office contact info) describes the same property, price history and description text as the Zillow rental listing for the same address. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "d8025bfc-49f5-44f4-ac00-7788b002f9af",
+     "domain": "raleighproperty.management",
+     "found_at": "2026-10-08",
+     "expires_at": "2026-10-10",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.zillow.com/homes/1196-Channel-Drop-Loop-Zebulon,-NC-27595_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-06"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "7",
+    "8",
+    "9",
+    "06",
+    "08",
+    "10",
+    "16",
+    "22",
+    "24",
+    "30",
+    "37",
+    "63",
+    "70",
+    "095",
+    "106",
+    "303",
+    "555",
+    "1196",
+    "2026",
+    "2849",
+    "4921",
+    "5059",
+    "6920",
+    "27595",
+    "27597"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "979d0761-5241-4112-a184-ebdf953e43a3",
+    "b696f49a-2fa5-4dca-a8f4-d0773ba37257",
+    "64222448-bc1c-4ec4-a02c-92dec7a991b3",
+    "b63e40bc-5c1a-4cec-addb-cdc5a445828e",
+    "ee7a6a8d-025c-4f7e-84f3-567f857f7076",
+    "713ee954-4924-43fd-bbbc-dd5a61c3e962",
+    "d8ca80e2-698f-4160-991a-40fab2a057fc"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "19044aa2-73b2-4a01-b506-c2029ac35801",
+   "reason": "openers:not_sales",
+   "detail": "row 1 (detpro.com): lane content"
+  },
+  {
+   "id": "728678cf-48ea-48c7-b44f-380090c29d47",
+   "reason": "openers:held",
+   "detail": "row 2 (dynastymgmt.com): pick is held"
+  },
+  {
+   "id": "73f00ef2-b5ab-47a0-aba6-55527b8015ee",
+   "reason": "openers:held",
+   "detail": "row 3 (raleighproperty.management): pick is held"
+  },
+  {
+   "id": "570f3cab-6f5a-413a-8974-014da49f3c7f",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (wishtan.com): lane content"
+  },
+  {
+   "id": "064df9a6-9ba7-49f4-9ff7-54f49274c1db",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (raleighproperty.management): lane content"
+  },
+  {
+   "id": "26b99b32-1044-4160-9852-85d99bfdfbc7",
+   "reason": "openers:not_sales",
+   "detail": "row 8 (hispanichousingdevelopment.com): lane content"
+  },
+  {
+   "id": "416e28ab-1faf-49d9-b39a-fd01f87f5b1f",
+   "reason": "openers:held",
+   "detail": "row 9 (heritageproperties.com): pick is held"
+  },
+  {
+   "id": "2f8a0049-6a6f-43c6-a467-7c63b06d1a45",
+   "reason": "openers:held",
+   "detail": "row 11 (monticelloproperties.com): pick is held"
+  },
+  {
+   "id": "1b87735d-f61f-42ad-9271-e0735b385b65",
+   "reason": "openers:not_sales",
+   "detail": "row 14 (realpropertymanagementcolorado.com): lane content"
+  },
+  {
+   "id": "31a068bf-b451-44e6-b5b5-d5ff0ed194d2",
+   "reason": "openers:not_sales",
+   "detail": "row 17 (allenmorris.com): lane podcast"
+  },
+  {
+   "id": "ebbd3396-583c-4629-89bf-6df19adceebd",
+   "reason": "openers:held",
+   "detail": "row 18 (realtyresourcesmanagement.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-08T22:31:25Z"
+}

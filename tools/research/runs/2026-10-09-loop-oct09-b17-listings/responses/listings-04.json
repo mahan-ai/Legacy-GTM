@@ -1,0 +1,105 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "364297f4-5921-4886-b0d3-69fc17af9616",
+      "domain": "peakpropertygroup.com",
+      "name": "Peak Property Group",
+      "listing_model": "mixed",
+      "live_listings": 4,
+      "feed_url": "https://www.peakpropertygroup.com/availability",
+      "category": "no_days",
+      "listing": {
+        "name": "1482 Summit Street",
+        "address_full": "1482 Summit St, Columbus, OH 43201",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.peakpropertygroup.com/listings/detail/0a38bef0-ac5c-49e3-8718-ac39767eb90d",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on peakpropertygroup.com's own listings/detail page; description states 'Professionally managed by Peak Property Group'"
+      },
+      "evidence": "peakpropertygroup.com/listings/detail/0a38bef0-ac5c-49e3-8718-ac39767eb90d shows 1482 Summit Street, Columbus OH 43201, a 2-bedroom available Fall 2026, explicitly 'Professionally managed by Peak Property Group', checked 2026-10-09. Zillow's rental page for this exact address+ZIP (checked via Exa fetch) shows only a Rent Zestimate with no active listing or price history, so no days-on-market signal exists there.",
+      "unknowns": "No explicit days-on-market number found anywhere for this address (Zillow has no active listing for it). Other addresses seen on the firm's availability page (24 Chittenden, 635 Straight Street, Dimora) were not individually checked for days within the Exa-call budget."
+    },
+    {
+      "account_id": "377d7514-382b-4748-bd11-26dc77230273",
+      "domain": "lisspropertygroup.com",
+      "name": "Liss Property Group, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 18,
+      "feed_url": "https://lisspropertygroup.com/find-an-apartment/",
+      "category": "no_days",
+      "listing": {
+        "name": "Arendell Avenue Apartments",
+        "address_full": "4308 Arendell Avenue, Philadelphia, PA 19114",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.lisspropertygroup.com/apartments/pa/philadelphia/arendell-avenue-apartments/default",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on lisspropertygroup.com's own Find an Apartment page and its RentCafe-powered property page"
+      },
+      "evidence": "lisspropertygroup.com/find-an-apartment/ lists Arendell Avenue Apartments at 4308 Arendell Avenue, Philadelphia PA 19114 among its 18 apartment communities (homepage states 'Choose from one of our 18 apartment communities'); the community's own RentCafe property page shows an available 1-bedroom floor plan, checked 2026-10-09.",
+      "unknowns": "No per-unit days-on-market data exists (apartment-community/RentCafe operator). Floor-plan pricing on the property page is shown as 'Call for pricing', so exact current unit count could not be confirmed."
+    },
+    {
+      "account_id": "388c7da3-ae74-42ca-b4b0-95ccff35fb0f",
+      "domain": "havenpropertymanagement.com",
+      "name": "Haven Property Management",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://havenpropertymanagement.com/rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "5004 Onalaska Loop SE",
+        "address_full": "5004 Onalaska Loop SE, Port Orchard, WA 98367",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/5004-Onalaska-Loop-SE-Port-Orchard,-WA-98367_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address and price ($2,950, unit #3554) match the listing attributed to Haven Property Management on ShowMeTheRent.com's company page for the firm; havenpropertymanagement.com/rentals/ is the firm's own feed page"
+      },
+      "evidence": "ShowMeTheRent.com's Haven Property Management company page lists unit #3554, 5004 Onalaska Loop SE, Port Orchard WA 98367, at $2,950. Zillow's rental page for that exact address+ZIP (checked via Exa fetch) confirms 'Available now' with the latest 'Listed for rent' row dated 9/25/2026 at $2,950 — 14 days as of 2026-10-09, which is under the 30-day with_days threshold, so classified no_days per rule.",
+      "unknowns": "havenpropertymanagement.com/rentals/ did not render its listing widget in a static fetch (JS-driven), so this unit was confirmed via the third-party aggregator match rather than directly on the firm's own page. Two other ShowMeTheRent-listed units were also checked: 12423 63rd Ave E, Puyallup WA 98373 is Off Market on Zillow (no active listing), and 1102 8th St NE #A3, Auburn WA 98002 was listed for rent 10/2/2026 (7 days, also under 30)."
+    },
+    {
+      "account_id": "38e695ee-e4f3-431c-8fc5-4b480382540f",
+      "domain": "b2kdevelopment.com",
+      "name": "B2K Development",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "b2kdevelopment.com's Real Estate Portfolio page (b2kdevelopment.com/real-estate/) lists senior living communities (The Bristal locations, Encore Luxury Living), commercial properties (Quick Chek, TD Bank, Lowe's), and residential developments (The Seasons at..., Sutton Landing at...), but no public 'available units / apply now' rental listings page was found anywhere on the site, checked 2026-10-09.",
+      "unknowns": "Could not confirm whether any B2K-developed residential community publishes its own live rental listing separate from named third-party operators (e.g. 'Ultimate Care Assisted Living Management' handles leasing for senior living properties per the Leadership page). No per-unit availability page exists on b2kdevelopment.com itself."
+    },
+    {
+      "account_id": "3ad0650a-97d1-4412-b3db-c46fbeadf9ed",
+      "domain": "aorealtycorp.com",
+      "name": "AO Realty Corp.",
+      "listing_model": "mixed",
+      "live_listings": 24,
+      "feed_url": "https://aorealtycorp.com/search?view=grid",
+      "category": "no_days",
+      "listing": {
+        "name": "Hilltop Garden Apartments",
+        "address_full": "100 Hilltop Drive, Redding, CA 96003",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://aorealtycorp.com/detail/100-hilltop-drive-redding-CA-96003/817",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on aorealtycorp.com's own Available Properties grid and detail page, with a firm-branded contact (hilltopgarden@aorealtycorp.com)"
+      },
+      "evidence": "aorealtycorp.com/search?view=grid lists 24 available properties across the firm's Property Type filters (Apartment Communities, Affordable Rental Housing, Student Housing Communities, Single Family Homes, Commercial Properties). 100 Hilltop Drive, Redding CA 96003 (Hilltop Garden Apartments) has its own detail page on aorealtycorp.com describing remodeled 2-bedroom floor plans, checked 2026-10-09.",
+      "unknowns": "Portfolio mixes apartment communities, single-family homes, student housing, and commercial space; only this one address was checked in depth within the Exa-call budget, so the oldest listing across the full 24-property grid was not confirmed. Hilltop Garden has no published days-on-market number since it is an apartment community (no_days by rule)."
+    }
+  ]
+}

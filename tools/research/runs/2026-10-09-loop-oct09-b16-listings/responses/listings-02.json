@@ -1,0 +1,105 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "377718e6-4979-4115-a1a9-30002d320ada",
+      "domain": "newmandailey.com",
+      "name": "Newman-Dailey Resort Properties",
+      "listing_model": "per-address",
+      "live_listings": 22,
+      "feed_url": "https://www.newmandaileylongterm.com/availability",
+      "category": "no_days",
+      "listing": {
+        "name": "4000 Dancing Cloud Ct",
+        "address_full": "4000 Dancing Cloud Ct Unit 9, Destin, FL 32541",
+        "days": null,
+        "days_signal": null,
+        "listed_date": "2026-09-18",
+        "source_url": "https://www.zillow.com/homes/4000-Dancing-Cloud-Ct,-Destin,-FL-32541_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Dwellsy's company page for 'Newman Dailey Long Term' (1221 Airport Rd Ste 210, Destin FL) lists 4000 Dancing Cloud Ct, Destin FL as one of its managed active-listing addresses; Zillow shows an active 'Apartment for rent' listing at that address (Unit 9) today."
+      },
+      "evidence": "newmandailey.com's main site links to a separate Long-Term Rental Division (newmandaileylongterm.com) serving Destin/FWB/30A; its Availability page is JS-rendered so could not be scraped directly, but Dwellsy (dwellsy.com/company/38521/newman-dailey-long-term) lists the company managing 372 buildings / 22 active listings including 4000 Dancing Cloud Ct, and Zillow confirms a live for-rent apartment at that address with 'Listed for rent' on 9/18/2026 (21 days as of today, i.e. under the 30-day with_days floor).",
+      "unknowns": "Could not directly browse the firm's own availability widget (JS-rendered) within the Exa-call budget, so could not check for an older (30-69 day) unit elsewhere in their 22 active listings; two other dwellsy-listed addresses either resolved to a for-sale unit (4010 Dancing Cloud Ct) or the wrong city on Zillow (995 Airport Rd) and were excluded."
+    },
+    {
+      "account_id": "39bbbc1f-a14b-4e3d-991e-57f59c346989",
+      "domain": "shindamanagement.com",
+      "name": "Shinda",
+      "listing_model": "per-address",
+      "live_listings": 17,
+      "feed_url": "https://shindamanagement.com/feed/properties",
+      "category": "no_days",
+      "listing": {
+        "name": "126 West 83rd Street",
+        "address_full": "126 West 83rd Street, New York, NY 10024",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://shindamanagement.com/properties/126-west-83-street",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listing page is published directly on shindamanagement.com's own /properties/ feed (schema.org RealEstateListing for Shinda) with a 'Rent: Contact' map marker."
+      },
+      "evidence": "shindamanagement.com/feed/properties is Shinda's own RSS feed of per-address rental listings (NYC addresses in Harlem/Bronx/UWS). 126 West 83rd Street is live on that feed today with geo-coords matching W 83rd St, Manhattan (zip 10024). Checked it on Zillow (zillow.com/homes/126-West-83rd-Street,-New-York,-NY-10024_rb/) but the result returned only a Zestimate/Rent Zestimate for '126 W 83rd St Bsmt 1' with no price history or 'for rent' status, so no verifiable days-on-market signal exists for this address.",
+      "unknowns": "The feed's internal 'datePosted' values (e.g. 2025-10-30, 2025-11-25) are the firm's own CMS publish dates, not a verified Zillow/MLS/Zumper/HotPads days-on-market signal, so they were not used as 'days'. Could not confirm current asking rent or whether this specific unit is still actively being shown (site shows no price, 'Rent: Contact')."
+    },
+    {
+      "account_id": "3b0a8538-a927-4529-a6a2-12d5a655d081",
+      "domain": "cihproperties.com",
+      "name": "CIH Properties, Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "cihproperties.com returns HTTP 503 'Site Currently Unavailable' on every page checked today (homepage and /cornerstone/), so no live listing of theirs could be confirmed. A search turned up search-engine-cached pages (e.g. 'Fairlawn Gardens – CIH Properties, Inc.' at cihproperties.com/cornerstone/) describing CIH as a DC-area affordable-housing manager of 20+ communities with historical 'available now' language, but these are cached/indexed snapshots, not something verifiable live today.",
+      "unknowns": "Whether the 503 is a temporary outage or the site is permanently down; whether any of the ~20 communities named in cached search results (Fairlawn Gardens, Highland Dwellings, Banneker West, Oxon Run View, Wheeler Walk, etc.) currently has a live vacancy, since the firm's own site could not be loaded today."
+    },
+    {
+      "account_id": "3c9c8a87-2082-47e7-a40f-483b1881383c",
+      "domain": "arbuilding.com",
+      "name": "A.R. Building Company",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.arbuilding.com/find-a-home",
+      "category": "no_days",
+      "listing": {
+        "name": "Crossroad Towers Apartments",
+        "address_full": "200 Sophia Ave, Pittsburgh, PA 15236",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.arbuilding.com/find-a-home",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "BBB's business profile for 'A. R. Building Company, Inc.' (arbuilding.com) lists Crossroad Towers Apartments as one of its 52 managed locations."
+      },
+      "evidence": "arbuilding.com's own homepage states 'OVER 10,000 Luxury Apartments, Townhomes and Patio Homes for Rent!' and links to a 'Find a Home' community search (JS-rendered, G5 CMS). BBB's profile for A.R. Building Company, Inc. (same company, Seven Fields PA) lists 52 locations including Crossroad Towers Apartments, confirming the apartment-community operating model; it is a multi-community operator so no per-unit days-on-market exists.",
+      "unknowns": "Could not render arbuilding.com/find-a-home's JS-driven community search to confirm a specific currently-open unit/floor plan at Crossroad Towers or any other named community today, so still_live_on_feed is null and no specific open unit is named beyond the community itself."
+    },
+    {
+      "account_id": "3e7c3f77-7fb1-47a8-b1fd-01bf8432067d",
+      "domain": "hayloftapartmenthomes.com",
+      "name": "Hayloft Apartment Homes",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.hayloftapartmenthomes.com",
+      "category": "no_days",
+      "listing": {
+        "name": "Hayloft Apartment Homes",
+        "address_full": "27124 Grummand Ave, Tea, SD 57064",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.hayloftapartmenthomes.com",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "hayloftapartmenthomes.com is the community's own site (single-property operator); its homepage text includes 'Available' alongside bed/bath/floor-plan content for this address."
+      },
+      "evidence": "hayloftapartmenthomes.com is a single-community Wix site at 27124 Grummand Ave, Tea, SD (confirmed via its own Google Maps link). Its homepage markup contains 'Available' and bed/bath counts for the community; it is a single apartment community, so there is no per-unit days-on-market figure, matching the apartment-community no_days rule.",
+      "unknowns": "The Wix homepage is largely JS-rendered, so the exact floor plan/unit currently marked available (vs. just marketing copy) could not be isolated within budget; using the community name itself per the apartment-community naming rule."
+    }
+  ]
+}

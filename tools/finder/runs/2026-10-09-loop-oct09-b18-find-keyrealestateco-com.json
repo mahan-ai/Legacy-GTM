@@ -1,0 +1,373 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-keyrealestateco-com",
+ "label": "loop-oct09-b18-find-keyrealestateco-com",
+ "started": "2026-10-09T16:21:07Z",
+ "ended": "2026-10-09T16:22:26Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.2
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:keyrealestateco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:keyrealestateco.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "4 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.701
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.135
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.062
+  },
+  {
+   "name": "label",
+   "arrived": 43,
+   "passed": 25,
+   "stopped": [
+    {
+     "id": "li:keyrealestateco.com:ACwAAAE2GLUBqIReFUpHwEmbO_61Ts3vUZ4adE0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:keyrealestateco.com:ACwAABd9k9wBQJWC8tdFUh4YqdwRMYLHkneh5o4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:keyrealestateco.com:ACwAADzp8dwBuUAgTijb-r2Xg_90KipPjqK0EtU",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:keyrealestateco.com:ACwAAET1bKcBU67fqjWgnQ38zIfgErR04RtvkBI",
+     "reason": "label:not_target",
+     "detail": "Leasing Sales Specialist"
+    },
+    {
+     "id": "li:keyrealestateco.com:ACwAAA4lEnIBZO1n3b4eq1U3mJHCP3KpPe16N-g",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:keyrealestateco.com:ACwAABW--70BjYbOr18JDxCdko3t4M6xcG-puX8",
+     "reason": "label:not_target",
+     "detail": "Sales Associate"
+    },
+    {
+     "id": "li:keyrealestateco.com:ACwAADKMyuQBZYoo9eg-kG2d1yYOCzfwyw8uk6U",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:keyrealestateco.com:rory-blossman",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:keyrealestateco.com:jessica-duggan",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:keyrealestateco.com:gary-soileau",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:keyrealestateco.com:caitlin-roniger",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:keyrealestateco.com:latrissia-torres",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing & Communications"
+    },
+    {
+     "id": "web:keyrealestateco.com:alex-meyer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:keyrealestateco.com:chris-centineo",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Manager"
+    },
+    {
+     "id": "web:keyrealestateco.com:lauren-selden",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:keyrealestateco.com:tami-corrington",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:keyrealestateco.com:price-butcher",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:keyrealestateco.com:jennifer-persick",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:keyrealestateco.com:ACwAABIQwOABLl-FEf1EaxH52NjxpcPxCGvwfdY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:keyrealestateco.com:ACwAABd9k9wBQJWC8tdFUh4YqdwRMYLHkneh5o4",
+     "reason": "label:company_mismatch",
+     "detail": "Key Estate Solutions"
+    },
+    {
+     "id": "li:keyrealestateco.com:ACwAAAXop0UBKLbs9fOFSofMYv0_EvHBxKgxCks",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:keyrealestateco.com:ACwAAAHyIP0BYXfSVsg87WglsfHh-LPQfrQI9xk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:keyrealestateco.com:matthew-day",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:keyrealestateco.com:ian-corcoran",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.027
+  },
+  {
+   "name": "merge",
+   "arrived": 25,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "web:keyrealestateco.com:bill-boasberg",
+     "reason": "merge:duplicate",
+     "detail": "li:keyrealestateco.com:ACwAAADM3mAB8dduf2KQ6NpKLc-Sybm9kp-00iY"
+    },
+    {
+     "id": "web:keyrealestateco.com:meranda-bailey",
+     "reason": "merge:duplicate",
+     "detail": "li:keyrealestateco.com:ACwAAA4USdcBBSyzBXUyM5LoxdlpJFB_crVujlA"
+    },
+    {
+     "id": "web:keyrealestateco.com:ian-corcoran",
+     "reason": "merge:duplicate",
+     "detail": "li:keyrealestateco.com:ACwAAAXop0UBKLbs9fOFSofMYv0_EvHBxKgxCks"
+    },
+    {
+     "id": "web:keyrealestateco.com:michael-lang",
+     "reason": "merge:duplicate",
+     "detail": "li:keyrealestateco.com:ACwAAAXRDNMBn_GX9-nUpDTnfCsoY9Rtu-za23s"
+    },
+    {
+     "id": "web:keyrealestateco.com:matthew-day",
+     "reason": "merge:duplicate",
+     "detail": "li:keyrealestateco.com:ACwAAAHyIP0BYXfSVsg87WglsfHh-LPQfrQI9xk"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.16,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000834,
+  "total_usd": 0.1608,
+  "accounts_searched": 1,
+  "people": 20,
+  "usd_per_account": 0.1608,
+  "usd_per_person": 0.008
+ },
+ "timings": {
+  "total_seconds": 78.126,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.2,
+   "linkedin": 11.701,
+   "website": 43.135,
+   "extract": 0.062,
+   "label": 22.027,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-keyrealestateco-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-keyrealestateco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1608,
+   "by_kind": {
+    "persona_profile": 0.16,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000336,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "keyrealestateco.com",
+    "record_id": "492fe308-6a09-4e7f-a204-d80db2d11785",
+    "identity": {
+     "attio_name": "Key Real Estate Company",
+     "site_name": "Key Real Estate Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/key-real-estate-company",
+     "linkedin": "https://www.linkedin.com/company/key-real-estate-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 12
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://keyrealestateco.com/team/"
+    ],
+    "people_found": 20,
+    "by_persona": {
+     "C-suite": 10,
+     "Head of leasing": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 10,
+   "Head of leasing": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 14,
+   "website": 1,
+   "linkedin, website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

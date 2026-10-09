@@ -1,0 +1,273 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-transwest-us",
+ "label": "research-oct09b-find-transwest-us",
+ "started": "2026-10-09T13:39:47Z",
+ "ended": "2026-10-09T13:40:43Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.68
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:transwest.us:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.365
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:transwest.us",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:transwest.us",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 26.215
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:transwest.us:ACwAAA51LYEB3XGa-QmXervEuKr8nC_X_JbXfpI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:transwest.us:ACwAADocm_8BtM0vFua7xDCfU4Mpdn0qUrtqxQA",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:transwest.us:ACwAAAxp2nMB26YNe2Ajs6wNKHs5l7DVlnN7IEE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:transwest.us:ACwAAALNJO8BnRdMszDKTLoPzjFR2QQZQz0LYjs",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management & Finance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:transwest.us:ACwAAD4fatAB5ZznqW7k6J81lGxzuyjnV8_3rMs",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:transwest.us:ACwAAALwN2YBE_WgyoC9tASSZZOWiJL7F2b8hJg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:transwest.us:ACwAAAxp2nMB26YNe2Ajs6wNKHs5l7DVlnN7IEE",
+     "reason": "label:company_mismatch",
+     "detail": "Grade A Glass "
+    }
+   ],
+   "seconds": 14.938
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:transwest.us:ACwAAAGhfoYBk4b980UHy7sOecniJ8nOrp_E6M4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAGhfoYBk4b980UHy7sOecniJ8nOrp_E6M4 -> https://www.linkedin.com/in/mike-hanson-a321b59"
+    },
+    {
+     "id": "li:transwest.us:ACwAABZtW0cB7xZTCKQVzGqjGufj3fDM0bCQnVo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABZtW0cB7xZTCKQVzGqjGufj3fDM0bCQnVo -> https://www.linkedin.com/in/linda-meraz-31b016a6"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000191,
+  "total_usd": 0.0952,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0952,
+  "usd_per_person": 0.0119
+ },
+ "timings": {
+  "total_seconds": 54.199,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.68,
+   "linkedin": 11.365,
+   "website": 26.215,
+   "extract": 0.0,
+   "label": 14.938,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-transwest-us-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-transwest-us-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0952,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000191,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "transwest.us",
+    "record_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+    "identity": {
+     "attio_name": "Transwest Properties, Inc.",
+     "site_name": "Transwest Properties, Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/transwest-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/transwest-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

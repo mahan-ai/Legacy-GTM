@@ -1,0 +1,335 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-livew3-com",
+ "label": "loop-oct09-b18-find-livew3-com",
+ "started": "2026-10-09T16:21:36Z",
+ "ended": "2026-10-09T16:23:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.825
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:livew3.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 38.748
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:livew3.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:livew3.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:livew3.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 16.208
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 49,
+   "passed": 38,
+   "stopped": [
+    {
+     "id": "li:livew3.com:ACwAAAnbFLoBvGmije-SXh8eMS5LSxN39FIhM7w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:livew3.com:ACwAADuF9GgBYqrqaDZ-VACoOngCuXAvTY2snT0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:livew3.com:ACwAAAFtwPABgFJzzfAGZO3SHutYYiLMFhgIM0o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:livew3.com:ACwAADbc9RABbt6VNuGhr-AzvTfg6PLmOIYnSy4",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Owner"
+    },
+    {
+     "id": "li:livew3.com:ACwAAAmwa2gBftAGQPUckUIRmDDa8nJezuxpb6E",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:livew3.com:ACwAAC93VTsBvBxvL6NjWZgE3E5yZMpzhZ3tu1g",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Director"
+    },
+    {
+     "id": "li:livew3.com:ACwAABZ9QeQBTwnKreIv7o7nwjxE0K4CSKRZdBQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:livew3.com:ACwAAAq2OakBqrW-nHzuH6pDavtZh-paHgEV6CA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:livew3.com:ACwAAA-tDH0BhzaKWNmPKK2IOSYDOrrs2cm6ZmI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:livew3.com:ACwAADMQM00BAjff9q7LYc83IGcJGGJluC4_Op8",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:livew3.com:ACwAABe5YUcBP5V5fjK-gSrry1LBiq2beh_D23I",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:livew3.com:ACwAADuF9GgBYqrqaDZ-VACoOngCuXAvTY2snT0",
+     "reason": "label:company_mismatch",
+     "detail": "W3 Construction"
+    },
+    {
+     "id": "li:livew3.com:ACwAAAFtwPABgFJzzfAGZO3SHutYYiLMFhgIM0o",
+     "reason": "label:company_mismatch",
+     "detail": "Smith County Yard Sales"
+    },
+    {
+     "id": "li:livew3.com:ACwAAAmwa2gBftAGQPUckUIRmDDa8nJezuxpb6E",
+     "reason": "label:company_mismatch",
+     "detail": "Western Rim Property Services"
+    },
+    {
+     "id": "li:livew3.com:ACwAABZ9QeQBTwnKreIv7o7nwjxE0K4CSKRZdBQ",
+     "reason": "label:company_mismatch",
+     "detail": "Western Rim Property Services"
+    },
+    {
+     "id": "li:livew3.com:ACwAAAq2OakBqrW-nHzuH6pDavtZh-paHgEV6CA",
+     "reason": "label:company_mismatch",
+     "detail": "Western Rim Property Services"
+    },
+    {
+     "id": "li:livew3.com:ACwAAA-tDH0BhzaKWNmPKK2IOSYDOrrs2cm6ZmI",
+     "reason": "label:company_mismatch",
+     "detail": "Western Rim Property Services"
+    },
+    {
+     "id": "li:livew3.com:ACwAADCex6YBP9rsWDkIY6bhgy3o1jAQGPlvM7M",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 28.782
+  },
+  {
+   "name": "merge",
+   "arrived": 38,
+   "passed": 37,
+   "stopped": [
+    {
+     "id": "li:livew3.com:ACwAAGkBBg4BXQtRN0gMez5SQdGutJD4wm2YF7A",
+     "reason": "merge:duplicate",
+     "detail": "li:livew3.com:ACwAADWkFu4BQNHP09wAEP7MP-489lNCZy6bRsw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:livew3.com:ACwAAGkBBg4BXQtRN0gMez5SQdGutJD4wm2YF7A",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:livew3.com:ACwAADWkFu4BQNHP09wAEP7MP-489lNCZy6bRsw"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.24,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000576,
+  "total_usd": 0.2476,
+  "accounts_searched": 1,
+  "people": 37,
+  "usd_per_account": 0.2476,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 84.564,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.825,
+   "linkedin": 38.748,
+   "website": 16.208,
+   "extract": 0.0,
+   "label": 28.782,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-livew3-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-livew3-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2476,
+   "by_kind": {
+    "persona_profile": 0.24,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000421,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "livew3.com",
+    "record_id": "4a37026f-ea2b-442d-8e85-1d2eb6652e2b",
+    "identity": {
+     "attio_name": "W3 Luxury Living",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/livew3",
+     "linkedin": "https://www.linkedin.com/company/livew3",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 43
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 37,
+    "by_persona": {
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 35
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 35
+  },
+  "found_via_counts": {
+   "linkedin": 37
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

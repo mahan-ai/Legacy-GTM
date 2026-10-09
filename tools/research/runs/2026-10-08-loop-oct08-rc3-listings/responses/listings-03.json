@@ -1,0 +1,83 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "8bea4d09-99ba-4937-8ea5-a50009fbaf99",
+      "domain": "peacepropertiesaz.com",
+      "name": "Peace Properties, LLC",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://peacepropertiesaz.com/FeaturedListings",
+      "category": "none",
+      "listing": null,
+      "evidence": "Checked the two newest-looking MLS numbers surfaced on Peace Properties' own IDX pages: 1201 W Loughlin Dr, Chandler, AZ 85224 (MLS#7053469, www.peacepropertiesaz.com/IDX/...) has a Zillow price-history showing repeated price drops from at least 7/21/2026 through 9/23/2026 (zillow.com/homes/1201-W-Loughlin-Drive-Chandler,-AZ-85224_rb/), putting its latest listed-for-rent date well past 70 days (Zillow's own '86 days on Zillow' counter corroborates this, though we did not rely on it alone). 26247 N 45th Pl, Phoenix, AZ 85050 (MLS#7047871) now resolves on Zillow to a for-sale/Zestimate page with no active rental listing (zillow.com/homes/26247-N-45th-Place-Phoenix,-AZ-85050_rb/), so it is not a live rental today. The other IDX pages found via search (10678 E Le Marche Dr, 3931 E Crest Ln, 2911 E Amber Ridge Way, 22125 N 29th Ave #144) carry much older MLS numbers (65-66 series vs 70 series), consistent with stale cached pages rather than live listings.",
+      "unknowns": "Could not load the firm's live Featured Listings / IDX search results directly (JS-rendered, empty on fetch), so the full current inventory is unconfirmed; only the two candidates found via search were checked against Zillow, and both are disqualified (70+ days or no longer an active rental). A younger live listing may exist that was not surfaced by search."
+    },
+    {
+      "account_id": "1d968d94-2047-41cf-a743-57cd977bfe82",
+      "domain": "detpro.com",
+      "name": "Metro Detroit Property Management",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://www.detpro.com/RealEstate/rental-browse-35.aspx",
+      "category": "none",
+      "listing": null,
+      "evidence": "Checked three listings from Metro Detroit Property Management's own rental-browse feed. 17274 Bentler St APT 46, Detroit, MI 48219 ($825) has a Zillow price history whose latest 'Listed for rent' row is 4/30/2026 (zillow.com/homedetails/17274-Bentler-St-APT-46-Detroit-MI-48219/88694944_zpid/) - about 161 days before today, despite Zillow's '48 days on Zillow' counter (not used per rules). 20415 W 7 Mile Rd #301, Detroit, MI 48219 ($995, listed by Mark Hutter/Metro Detroit Property Management) shows 'Days On Site: 103' on its Coldwell Banker mirror (coldwellhomes.com/for-lease/20415-w-7-mile-road-detroit-mi-48219/id_3418383). 4619 16th St, Detroit, MI 48208 ($1,250, same agent) is already Application Pending as of 8/3/2026 per its Compass MLS history (compass.com/homedetails/4619-16th-St-Detroit-MI-48208/1GCFXZ_pid/), so it is not a live, open rental.",
+      "unknowns": "The firm's feed lists about 20 addresses with prices but no dates; only 3 of the oldest/cheapest-looking were checked within the call budget, and all three are disqualified (70+ days or no longer open). Roughly 17 other addresses on the feed were not individually checked against Zillow/MLS mirrors, so a qualifying under-70-day listing may exist among them."
+    },
+    {
+      "account_id": "1dc69b2c-ec0c-4ede-a04d-6515f0611a34",
+      "domain": "heritageproperties.com",
+      "name": "Heritage Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.heritageproperties.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "Quail Ridge Apartment Homes",
+        "address_full": "4200 Trenton Dr., Bartlett, TN 38135",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.heritageproperties.com/searchlisting",
+        "still_live_on_feed": true,
+        "attribution": "Listed with live bed/bath/sqft ranges and current pricing ($1,300.00-$2,331.00) directly on heritageproperties.com's own RENTCafe property-search feed, which is the firm's own site."
+      },
+      "evidence": "heritageproperties.com is an apartment-community operator (RentCafe-powered searchlisting page) with 17+ communities, each showing live bed/bath ranges and pricing today (e.g. Quail Ridge Apartment Homes, 4200 Trenton Dr., Bartlett, TN 38135, 1-3 beds, $1,300-$2,331). No per-unit days-on-market data exists at this level, consistent with the apartment-community category.",
+      "unknowns": "Did not check every one of Heritage's communities individually for a specific open floor plan or unit; community-level pricing was the most specific live data retrievable within budget."
+    },
+    {
+      "account_id": "7a509a05-ca2d-4dbf-8fc5-84ccc9c4067a",
+      "domain": "millerprop.com",
+      "name": "Miller Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.millerprop.com/chimney-park",
+      "category": "no_days",
+      "listing": {
+        "name": "Chimney Park",
+        "address_full": "2406 Bluebonnet Ln, Austin, TX 78704",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.millerprop.com/chimney-park",
+        "still_live_on_feed": true,
+        "attribution": "Listed on millerprop.com's own 'Our Properties' page with matching address and the firm's own leasing contact (leasing@millerprop.com, 512-374-0166)."
+      },
+      "evidence": "Miller Properties is an apartment-community operator in Austin, TX with 14 boutique communities listed on its own site (e.g. Chimney Park, 2406 Bluebonnet Ln, a 31-unit community with its own property page inviting tours/leasing). Floor-plan-level availability tables are JS-rendered and did not return content on fetch, so no per-unit days data is retrievable, consistent with the apartment-community category.",
+      "unknowns": "Could not confirm a specific open unit or floor plan (the Availability and Floor Plans sections render via JavaScript and returned empty on fetch); the community itself is the most specific open thing confirmed live."
+    },
+    {
+      "account_id": "e5616bfa-952a-4c28-b0f6-beab1642b929",
+      "domain": "allenmorris.com",
+      "name": "Allen Morris",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Allen Morris (The Allen Morris Company) is a commercial/multi-family developer and investor, not a leasing operator with its own rental feed. Its 'Projects - Residential' page (allenmorris.com/projects-residential/) lists developments like Bryn House and Aurea at Highland Park, but these are managed by third parties: Bryn House, Atlanta, GA is managed by RangeWater Real Estate per renterinsights.com/search/Georgia/Atlanta/Bryn-House/ and leases through its own site brynhouseatl.com, not allenmorris.com. 'The Allen' in Kissimmee, FL is managed by Greystar per renterinsights.com/search/Florida/Kissimmee/The-Allen/. No page on allenmorris.com itself offers units for lease or shows availability.",
+      "unknowns": "Only sampled 2 of Allen Morris's ~18 listed residential projects (Bryn House, The Allen) to confirm third-party management; did not check every project individually, so a project directly leased by Allen Morris itself could exist but was not found."
+    }
+  ]
+}

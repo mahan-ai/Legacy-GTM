@@ -1,0 +1,265 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-tablerockres-com",
+ "label": "loop-oct09-b13-find-tablerockres-com",
+ "started": "2026-10-09T12:11:22Z",
+ "ended": "2026-10-09T12:12:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.221
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:tablerockres.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:tablerockres.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.514
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:tablerockres.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:tablerockres.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 6.332
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:tablerockres.com:ACwAAB5K5e0B8bljAnKBVT0lPiH-XKsPWdWs8YA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tablerockres.com:ACwAAAj7b4YB_O7WETP3XEPlExtMnchLvz3UTtQ",
+     "reason": "label:not_target",
+     "detail": "Multi-Site Community Manager"
+    },
+    {
+     "id": "li:tablerockres.com:ACwAAE9RjeYBiDU3W1YxYGTdePQR_NgbtJnHTy0",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:tablerockres.com:ACwAACaS0csBN5QGFz2PXPlMfcU4KHzE9__RP8M",
+     "reason": "label:not_target",
+     "detail": "Maintenance Operations Specialist"
+    },
+    {
+     "id": "li:tablerockres.com:ACwAABjDvXoBYZj9iwv6daI-ufvRs1CUW-wijNQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tablerockres.com:ACwAAFWPVGcBNIoPORKgtsZP03_46gcCDL_1RtU",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "li:tablerockres.com:ACwAAA51tfYBN_Hu31EuCDWqwky-HmeOckxbDEQ",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 18.453
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.092,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000226,
+  "total_usd": 0.0992,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0992,
+  "usd_per_person": 0.0198
+ },
+ "timings": {
+  "total_seconds": 37.52,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.221,
+   "linkedin": 12.514,
+   "website": 6.332,
+   "extract": 0.0,
+   "label": 18.453,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-tablerockres-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-tablerockres-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0992,
+   "by_kind": {
+    "persona_profile": 0.092,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000226,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "tablerockres.com",
+    "record_id": "1750ac96-85bd-43d4-b492-1bd7361f30a5",
+    "identity": {
+     "attio_name": "Tablerock Residential",
+     "site_name": "TableRock Res",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/tablerock-residential",
+     "linkedin": "https://www.linkedin.com/company/tablerock-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 7
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

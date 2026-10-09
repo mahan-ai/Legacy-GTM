@@ -1,0 +1,101 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "0e0afbd2-a4c3-4d64-923d-5f85ca7cbd83",
+      "domain": "bannerapartments.com",
+      "name": "Banner Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 19,
+      "feed_url": "https://www.bannerapartments.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "Audere Apartments",
+        "address_full": "Phoenix, AZ",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.bannerapartments.com/communities/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on bannerapartments.com's own Communities page (Banner Property Management's managed-community portfolio)."
+      },
+      "evidence": "Banner Property Management's Communities page (fetched 2026-10-08) lists 19 apartment communities it manages, including Audere Apartments in Phoenix, AZ. Banner operates as an apartment-community manager, not a per-address leasing agent, so no per-unit days-on-market figures exist on the firm's own site.",
+      "unknowns": "No per-unit or per-floor-plan availability/days data is published on Banner's own pages; could not find a Zillow, MLS, Zumper or HotPads listing attributable to Banner (it is not a single-address landlord). Did not check each of the 19 community sub-sites individually (budget)."
+    },
+    {
+      "account_id": "0ebf6ce4-bbae-4138-9647-166c434f14ad",
+      "domain": "trinitysf.com",
+      "name": "TrinitySF",
+      "listing_model": "apartment-community",
+      "live_listings": 20,
+      "feed_url": "https://www.trinitysf.com/trinity-place/rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "1177 Market Street",
+        "address_full": "1177 Market St., San Francisco, CA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.trinitysf.com/trinity-place/rentals/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on trinitysf.com's own Trinity Place rentals page as one of TrinitySF's managed SoMa buildings."
+      },
+      "evidence": "TrinitySF's own site (fetched 2026-10-08) features 1177 Market Street as one of its ~20 managed SF apartment buildings, each offering studio/1/2/3-bedroom units. TrinitySF is an apartment-community operator (named buildings, not per-unit dated listings), so no explicit days-on-market figure exists.",
+      "unknowns": "No per-unit availability dates published on TrinitySF's own pages; did not find a dated Zillow/MLS/Zumper/HotPads listing attributable to TrinitySF as it does not list single addresses the way a per-address manager does."
+    },
+    {
+      "account_id": "0ef34d61-fa49-43fd-b663-e3e291106953",
+      "domain": "abcmgt.com",
+      "name": "ABC Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://abcmgt.com/properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "ABC Management manages ~5,000 Section 8 / market-rate multifamily units in OH, PA and DC. Its site (fetched 2026-10-08) has a Properties directory (abcmgt.com/properties/) and a near-identical 'listing-category/property' page, but neither shows any current vacancy, available-unit, or 'now leasing' listing — only a static roster of managed buildings with addresses.",
+      "unknowns": "Could not find any live, dated availability posting on ABC Management's own site; this appears to be a subsidized/affordable-housing portfolio without a public 'available now' leasing feed. Did not search third-party sites (Apartments.com, AppFolio-style portals) for an ABC-attributed listing within budget."
+    },
+    {
+      "account_id": "1161112f-d447-4f59-b35f-41a92b5d949c",
+      "domain": "amgnevada.com",
+      "name": "Advanced Management Group",
+      "listing_model": "per-address",
+      "live_listings": 25,
+      "feed_url": "https://adgrealty.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "9520 Aspen Glow Dr",
+        "address_full": "9520 Aspen Glow Dr, Las Vegas, NV 89134",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://adgrealty.appfolio.com/listings",
+        "still_live_on_feed": true,
+        "attribution": "Listed live on adgrealty.appfolio.com/listings, the AppFolio rental-listings feed for Advanced Management Group (AMG Nevada); marked 'Showings Available Now'."
+      },
+      "evidence": "AMG's own AppFolio feed (adgrealty.appfolio.com/listings, fetched 2026-10-08) carries ~25 live single-family/condo rental listings, including 9520 Aspen Glow Dr, Las Vegas, NV 89134, marked available now. No listed-date is shown on the feed itself.",
+      "unknowns": "Tried to date two of the feed's oldest-looking listings (2120 Ramrod Ave #411 and 6800 E Lake Mead Blvd #1008/1080, both carrying stale/expired 'no showings until' dates) on Zillow: the first resolved to Trenton, NJ (wrong city, excluded per rule), the second matched a unit number off by one (#1080 vs #1008) and was a FOR-SALE condo listing, not a rental, so excluded. No with_days figure could be verified within budget."
+    },
+    {
+      "account_id": "121e3a11-7694-4536-925d-fc2ea15e9ba8",
+      "domain": "chinburg.com",
+      "name": "Chinburg Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://chinburg.com/properties/rental-properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "Jagger Mill",
+        "address_full": "Sanford, Maine",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://chinburg.com/properties/rental-properties/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on chinburg.com's own Residential Properties for Rent page, tagged 'Now Leasing: Jagger Mill' among Chinburg's in-house managed mill-conversion communities."
+      },
+      "evidence": "Chinburg Properties' own rental-properties page (fetched 2026-10-08) explicitly tags Jagger Mill in Sanford, Maine as 'Now Leasing' among its ~20 managed residential mill communities in NH/Maine. The dedicated 'Residential Rental Availabilities' page exists but its per-unit availability list did not render in a static fetch (likely JS-loaded), so no per-unit days figure was available.",
+      "unknowns": "Could not retrieve the dynamically-loaded unit-level availability table on chinburg.com/residential-rental-availabilities/, so no specific unit or days-on-market figure for Jagger Mill or any other property could be confirmed."
+    }
+  ]
+}

@@ -1,0 +1,596 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-c3-contact",
+ "label": "loop-oct08-b12-c3-contact",
+ "started": "2026-10-08T22:34:24Z",
+ "ended": "2026-10-08T22:36:45Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 7,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "8064ba22-41e4-40f1-87a3-17538d9d6f48",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "4656867a-180f-4e31-a465-ed28cc6dd87f",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "bb46c04a-a279-40a6-bb81-4477ec6b8ea2",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "01ca4e4e-3c87-4042-93e5-8b5c12ab9358",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "ae8d546c-7168-4bd2-940c-40a6600016bd",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "d1d81768-64ec-4c68-aacd-b0914f54a973",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.478
+  },
+  {
+   "name": "finders",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "4656867a-180f-4e31-a465-ed28cc6dd87f",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "bb46c04a-a279-40a6-bb81-4477ec6b8ea2",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "ae8d546c-7168-4bd2-940c-40a6600016bd",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 111.219
+  },
+  {
+   "name": "verify",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "01ca4e4e-3c87-4042-93e5-8b5c12ab9358",
+     "reason": "verify:invalid",
+     "detail": ""
+    },
+    {
+     "id": "d1d81768-64ec-4c68-aacd-b0914f54a973",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.289
+  },
+  {
+   "name": "outcome",
+   "arrived": 7,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "4656867a-180f-4e31-a465-ed28cc6dd87f",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "bb46c04a-a279-40a6-bb81-4477ec6b8ea2",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "01ca4e4e-3c87-4042-93e5-8b5c12ab9358",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid"
+    },
+    {
+     "id": "ae8d546c-7168-4bd2-940c-40a6600016bd",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "d1d81768-64ec-4c68-aacd-b0914f54a973",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.784
+  },
+  {
+   "name": "write",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.819
+  },
+  {
+   "name": "queue",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.767
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0557,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.0166,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.02,
+   "icypeas_find": 0.019,
+   "enrow_find": 0.0
+  },
+  "found": 2,
+  "usd_per_found": 0.0278
+ },
+ "timings": {
+  "total_seconds": 138.356,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 11.478,
+   "finders": 111.219,
+   "verify": 6.289,
+   "outcome": 0.784,
+   "write": 2.819,
+   "queue": 5.767
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct08-b12-c3-input.json",
+  "today": "2026-10-08",
+  "rows": [
+   {
+    "record_id": "4656867a-180f-4e31-a465-ed28cc6dd87f",
+    "account_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+    "domain": "dawnhomes.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "bb46c04a-a279-40a6-bb81-4477ec6b8ea2",
+    "account_id": "041b5c5b-7f85-49a2-b710-72c3aad816e5",
+    "domain": "patricianmanagement.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "01ca4e4e-3c87-4042-93e5-8b5c12ab9358",
+    "account_id": "1161112f-d447-4f59-b35f-41a92b5d949c",
+    "domain": "amgnevada.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid",
+    "email": "jreyes@amgnevada.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.024,
+    "writes": {
+     "contact_checked_at": "2026-10-08",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "ae8d546c-7168-4bd2-940c-40a6600016bd",
+    "account_id": "0ef34d61-fa49-43fd-b663-e3e291106953",
+    "domain": "abcmgt.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "8064ba22-41e4-40f1-87a3-17538d9d6f48",
+    "account_id": "116e3f32-656a-47c0-9b1e-df4847580157",
+    "domain": "hornigcompanies.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "sarah@hornigcompanies.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "sarah@hornigcompanies.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "d1d81768-64ec-4c68-aacd-b0914f54a973",
+    "account_id": "0a5b21f4-2eb6-43fa-ac58-04d8b89e90c3",
+    "domain": "dawnhomes.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid",
+    "email": "pbreault@dawnhomes.com",
+    "email_source": "icypeas",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.023,
+    "writes": {
+     "contact_checked_at": "2026-10-08",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "FOUND certainty=probable mx=other search=hwioHaEBlLr-R2M_2os2"
+     }
+    ]
+   },
+   {
+    "record_id": "c9c7239f-af31-4c83-9b0d-07437d967ff3",
+    "account_id": "04f959c2-8979-46bc-86fa-ded1836701ba",
+    "domain": "stoltzusa.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4091651"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "rsmith@stoltzusa.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "rsmith@stoltzusa.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-08"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 2,
+   "found_catch_all": 0,
+   "not_found": 3,
+   "invalid": 2,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "4656867a-180f-4e31-a465-ed28cc6dd87f",
+   "bb46c04a-a279-40a6-bb81-4477ec6b8ea2",
+   "01ca4e4e-3c87-4042-93e5-8b5c12ab9358",
+   "ae8d546c-7168-4bd2-940c-40a6600016bd",
+   "d1d81768-64ec-4c68-aacd-b0914f54a973"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.7,
+   "spent_usd": 0.0557,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.02,
+    "icypeas_find": 0.019,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "dawnhomes.com": "No",
+   "patricianmanagement.com": "No",
+   "amgnevada.com": "No",
+   "abcmgt.com": "No",
+   "hornigcompanies.com": "No",
+   "stoltzusa.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {
+   "dawnhomes.com": "flast",
+   "patricianmanagement.com": "flast",
+   "amgnevada.com": "flast",
+   "abcmgt.com": "firstlast",
+   "stoltzusa.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 1,
+    "200 not_found": 5
+   },
+   "prospeo": {
+    "400 not_found": 5
+   },
+   "anymailfinder": {
+    "200 found": 1,
+    "200 not_found": 4
+   },
+   "icypeas": {
+    "200 found": 1,
+    "200 not_found": 3
+   },
+   "enrow": {
+    "200 not_found": 3
+   }
+  }
+ }
+}

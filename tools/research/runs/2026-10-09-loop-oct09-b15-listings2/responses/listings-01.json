@@ -1,0 +1,49 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "2ff9ca15-2bbd-4114-aaf0-680230e8a01e",
+      "domain": "rookwoodproperties.com",
+      "name": "Rookwood Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.rookwoodproperties.com/apartments/Kentucky/Independence/fairway-park-apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Fairway Park Apartments",
+        "address_full": "3941 Richardson Road, Independence, KY 41051",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rookwoodproperties.com/apartments/Kentucky/Independence/fairway-park-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on rookwoodproperties.com's own property page for Fairway Park Apartments (Rookwood's corporate site, RentVision-powered), with the community's address and leasing phone number; floor plan 'Legacy: 2 Bedroom/1.5 Bath Cathedral' shown available."
+      },
+      "evidence": "Apartments.com's Rookwood Properties PMC page confirms the firm operates 22 communities/2,833 units across Ohio and Kentucky (https://www.apartments.com/pmc/rookwood-properties/l1xgt9e/); Rookwood is an apartment-community operator, so no per-unit days-on-market figure exists. Fairway Park Apartments' own page on rookwoodproperties.com, fetched today, lists live floor plans with availability dates (e.g. 'Legacy: 2 Bedroom/1.5 Bath Cathedral' available 8/31/2026), confirming it is still live on the firm's own feed.",
+      "unknowns": "No explicit 'listed date' or days-on-market figure exists for apartment-community floor plans, per the method's no_days rule. Did not check all 22 communities individually; Fairway Park was the first confirmed live listing found on the firm's own site."
+    },
+    {
+      "account_id": "227099f5-1dd8-42d3-9dd1-4692cdce4fc5",
+      "domain": "nickelplateproperties.com",
+      "name": "Nickel Plate Properties & Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.camelliatraceapts.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 3-bed at Camellia Trace Apartments",
+        "address_full": "1201 Camellia Trace Dr, Maryville, TN 37801",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://hotpads.com/camellia-trace-maryville-tn-37801-249a0b6/pad",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "HotPads' listing page explicitly names 'Nickel Plate Properties' as the verified property manager for Camellia Trace, with contact email camelliatrace@nickelplateproperties.com (confirmed via Exa Places lookup) and the community address matching Nickel Plate's own corporate HQ address (1201 Camellia Trace Dr, Maryville, TN) listed on nickelplateproperties.com's Contact page."
+      },
+      "evidence": "Nickel Plate Properties & Management (HQ: 1201 Camellia Trace Dr, Maryville, TN 37801, per nickelplateproperties.com/Contact.aspx) manages multifamily communities across the Southeast, including Bristol Park (Oak Ridge, TN) and Camellia Trace (Maryville, TN); a third-party apartment directory (knoxvilleapartmentguide.com) also lists Camellia Trace Apartments as 'Professionally Managed by Nickel Plate Properties and Management'. HotPads shows Camellia Trace as a Verified listing today with 3 live 3-bed units (#920 avail 6/6/2026, #312 and #205 'Now'), property manager field reading 'Nickel Plate Properties'.",
+      "unknowns": "No explicit listed-date or days-on-market figure exists for apartment-community units, per the method's no_days rule. Bristol Park Apartments (Oak Ridge, TN, also Nickel Plate-managed, confirmed via leasing email bristolpark@nickelplateproperties.com) showed no currently-available floor plans on third-party aggregators (Apartment Finder), so Camellia Trace was used instead as the confirmed live listing."
+    }
+  ]
+}

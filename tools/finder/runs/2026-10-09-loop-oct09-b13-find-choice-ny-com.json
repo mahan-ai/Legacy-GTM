@@ -1,0 +1,362 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-choice-ny-com",
+ "label": "loop-oct09-b13-find-choice-ny-com",
+ "started": "2026-10-09T12:07:08Z",
+ "ended": "2026-10-09T12:08:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.149
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:choice-ny.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:choice-ny.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:choice-ny.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:choice-ny.com:E:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:choice-ny.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/choice-new-york-management-company-llc -> https://www.linkedin.com/company/choice-ny"
+    }
+   ],
+   "seconds": 24.031
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:choice-ny.com",
+     "reason": "website:redirected",
+     "detail": "choicenewyork.com"
+    }
+   ],
+   "seconds": 41.805
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:choice-ny.com:ACwAACBVTBoBpQsoq-q3afHJAxR3VWSRyDBON0I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choice-ny.com:kristina-koci",
+     "reason": "label:not_target",
+     "detail": "Senior VP, Corporate Controller"
+    },
+    {
+     "id": "web:choice-ny.com:robyn-telepun",
+     "reason": "label:not_target",
+     "detail": "Director, Human Resources"
+    },
+    {
+     "id": "web:choice-ny.com:shaun-lue",
+     "reason": "label:not_target",
+     "detail": "Senior VP of Accounting & Portfolio Controller"
+    },
+    {
+     "id": "web:choice-ny.com:dawn-dickstein",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:choice-ny.com:ACwAABBbpz4BrFJEpmbTb_OeYF4WZXJIe5i81Nc",
+     "reason": "label:company_mismatch",
+     "detail": "Choice New York Management Company, LLC"
+    },
+    {
+     "id": "li:choice-ny.com:ACwAABBbpz4BrFJEpmbTb_OeYF4WZXJIe5i81Nc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:choice-ny.com:ACwAADMfV1QBfcg1DyznsKYVvV-k-AFVK-tybtE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:choice-ny.com:ACwAAF0LhfUBDFiNU4HkZ1ag5YiDXk92hPndNGI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:choice-ny.com:ACwAAABKlb8B-3IoQDZ8ozaezbwvWpIBBmKJiZM",
+     "reason": "label:company_mismatch",
+     "detail": "Choice New York Management Company, LLC"
+    },
+    {
+     "id": "li:choice-ny.com:ACwAAABKlb8B-3IoQDZ8ozaezbwvWpIBBmKJiZM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:choice-ny.com:ACwAAACccuoBQ9gLJujI0pH7BetTACXmDQgYXRk",
+     "reason": "label:company_mismatch",
+     "detail": "Choice New York Management Company, LLC"
+    },
+    {
+     "id": "li:choice-ny.com:ACwAAACccuoBQ9gLJujI0pH7BetTACXmDQgYXRk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:choice-ny.com:ACwAAAwRGuoBLKY18xQg_lCVxuxDEMSwJqXBDxs",
+     "reason": "label:company_mismatch",
+     "detail": "Choice NY Companies"
+    },
+    {
+     "id": "li:choice-ny.com:ACwAAAwRGuoBLKY18xQg_lCVxuxDEMSwJqXBDxs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:choice-ny.com:damien-stein",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:choice-ny.com:kevin-kurland",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:choice-ny.com:nicole-hermann",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    }
+   ],
+   "seconds": 25.514
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:choice-ny.com:drew-donovan",
+     "reason": "merge:duplicate",
+     "detail": "li:choice-ny.com:ACwAAATgrjcBlXFHiZIDBMdSFAbQA6mDKOSR3ZY"
+    },
+    {
+     "id": "web:choice-ny.com:adam-lichtenstein",
+     "reason": "merge:duplicate",
+     "detail": "li:choice-ny.com:ACwAAACccuoBQ9gLJujI0pH7BetTACXmDQgYXRk"
+    },
+    {
+     "id": "web:choice-ny.com:damien-stein",
+     "reason": "merge:duplicate",
+     "detail": "li:choice-ny.com:ACwAAAwRGuoBLKY18xQg_lCVxuxDEMSwJqXBDxs"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.152,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001002,
+  "total_usd": 0.16,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.16,
+  "usd_per_person": 0.0107
+ },
+ "timings": {
+  "total_seconds": 91.516,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.149,
+   "linkedin": 24.031,
+   "website": 41.805,
+   "extract": 0.016,
+   "label": 25.514,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-choice-ny-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-choice-ny-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.16,
+   "by_kind": {
+    "persona_profile": 0.152,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000354,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "choice-ny.com",
+    "record_id": "207c9959-76bc-4fa4-ad3a-96996c2ce08b",
+    "identity": {
+     "attio_name": "Choice New York Companies",
+     "site_name": "Choice New York Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/choice-new-york-management-company-llc",
+     "linkedin": "https://www.linkedin.com/company/choice-ny",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/choice-new-york-management-company-llc -> https://www.linkedin.com/company/choice-ny",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 8
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://choicenewyork.com/team"
+    ],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of leasing": 1,
+     "Leasing manager": 6,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "choice-ny.com",
+     "old": "https://www.linkedin.com/company/choice-new-york-management-company-llc",
+     "new": "https://www.linkedin.com/company/choice-ny",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of leasing": 1,
+   "Leasing manager": 6,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 9,
+   "linkedin, website": 3,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

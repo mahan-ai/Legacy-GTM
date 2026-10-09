@@ -1,0 +1,330 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b14-find-midwoodid-com",
+ "label": "loop-oct09-b14-find-midwoodid-com",
+ "started": "2026-10-09T12:02:51Z",
+ "ended": "2026-10-09T12:03:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.208
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:midwoodid.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.8
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:midwoodid.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.061
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 26,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:midwoodid.com:ACwAAADuV08Bnj_d9zkhmJmxzqBRxfhLpAZrnHc",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAABSBtDsBKQex8cLlIXhSKBh84b6d5ZiFzV4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAAA12fLsBXJALmy7dQd0lHUV8tyuru302_Mo",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President, Head of West Coast Operations"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAAARsYPcBbOGeG5sGoTJDnwQaFOztRHaj1Oc",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President, Property Management"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAADyay1MBQIiHq8_Bof1AdHqd_5KT7lR9PkY",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Head of Construction"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAAAYWJIYBTzLNKaM4Fq-ViiK2m13om1G6MJ0",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Director of NY and Boston Development"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAAAU0H_IB-3tk32EbWdjtNaxQ-bZ1DOHlVT0",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Head of Asset Management"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAAAC4yLEBN-B4U5yenRguSMMw9qNwmX8AC9U",
+     "reason": "label:not_target",
+     "detail": "Head of Design, SVP of Development"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAABwkgsoBYjr4DvZodUmqyL34sU-blWMu49E",
+     "reason": "label:not_target",
+     "detail": "Vice President, Investments"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAAAZzfTkBsddhoHJttSrL251X2GojhKJssUE",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Head of West Coast Development"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAADwO_mMBFRXs5Ju3lK1MxJEJX4S3kY6UrXk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAAAJfl9oBTGqOiMDiSpkjr-y72gSNd0wPLds",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAAA8weEIB81H3XWZhxsQkLaBv9PBEof8su-w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAABOmiyIB6BtpR5cujWg6tfm7ar1XNSTh52w",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAAAUlAGcBmm6Lv6T_SBgc4p9Ag6HLAfZ5bFY",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:midwoodid.com:ACwAAAvs5KkBeGPEVt8DHkVu2gMxK4jmhx6PvIU",
+     "reason": "label:company_mismatch",
+     "detail": "Midwood Investment and Development"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAAAvs5KkBeGPEVt8DHkVu2gMxK4jmhx6PvIU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.269
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:midwoodid.com:ACwAAALw60EB-Orz4415z-Su8bmJ3FKnG8TrHBw",
+     "reason": "merge:duplicate",
+     "detail": "li:midwoodid.com:ACwAABTTiWkBZqSsBMbrSYhBDNjrsYbr4nVHHII"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAACR4iO0BSkoWKCDxnskfDzf6nn1KHhS1EXI",
+     "reason": "merge:duplicate",
+     "detail": "li:midwoodid.com:ACwAAAvs5KkBeGPEVt8DHkVu2gMxK4jmhx6PvIU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:midwoodid.com:ACwAAALw60EB-Orz4415z-Su8bmJ3FKnG8TrHBw",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:midwoodid.com:ACwAABTTiWkBZqSsBMbrSYhBDNjrsYbr4nVHHII"
+    },
+    {
+     "id": "li:midwoodid.com:ACwAACR4iO0BSkoWKCDxnskfDzf6nn1KHhS1EXI",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:midwoodid.com:ACwAAAvs5KkBeGPEVt8DHkVu2gMxK4jmhx6PvIU"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.156,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000481,
+  "total_usd": 0.1565,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.1565,
+  "usd_per_person": 0.0174
+ },
+ "timings": {
+  "total_seconds": 51.338,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.208,
+   "linkedin": 11.8,
+   "website": 11.061,
+   "extract": 0.0,
+   "label": 28.269,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-midwoodid-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-midwoodid-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1565,
+   "by_kind": {
+    "persona_profile": 0.156,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000348,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "midwoodid.com",
+    "record_id": "2a00fda2-79c7-483c-8adc-ab338a05adc8",
+    "identity": {
+     "attio_name": "Midwood Investment & Development",
+     "site_name": "Midwood Investment & Development",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/midwood-investment-&-development",
+     "linkedin": "https://www.linkedin.com/company/midwood-investment-&-development",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 9,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

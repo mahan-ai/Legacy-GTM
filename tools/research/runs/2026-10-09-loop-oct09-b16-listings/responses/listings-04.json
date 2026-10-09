@@ -1,0 +1,95 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "2c92ed35-d1c1-429d-a732-188b44982baf",
+      "domain": "wgapts.com",
+      "name": "Walters Apartments (Walters Group)",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.waltersgroupapartments.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Walters Apartments operates 23 affordable (LIHTC/income-restricted) 'Cornerstone' communities across NJ; its site and PDFs (e.g. Cornerstone at Galloway TSP) describe a waitlist/tenant-selection application process rather than open, dated market listings, and the homepage shows community cards with no live availability or pricing.",
+      "unknowns": "Could not verify whether any individual unit is currently open for immediate move-in outside the waitlist process within budget."
+    },
+    {
+      "account_id": "2e4ef12f-9027-42d7-a8b0-0d58342bff01",
+      "domain": "pliskinrealty.com",
+      "name": "Pliskin Realty",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.pliskinrealty.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "Pliskin Realty's own /listings and /listings-base pages (Nassau/Suffolk/NYC) show only commercial space entries sized in square feet (e.g. '6,900 SF', '2,400 SF', '750 SF', '3,100 SF'), consistent with Pliskin's description as 'a full service commercial real estate firm'; no bedroom/bath residential units appear on the feed.",
+      "unknowns": "Pliskin also describes a 'Pliskin Realty Management, LLC' property-management arm and says it owns/manages residential buildings in NYC/Long Island, but no public residential rental listing with an address or availability could be found on its own site within budget."
+    },
+    {
+      "account_id": "2f90615a-4f2b-4736-bb38-7e9b3f03ffea",
+      "domain": "liveatinland.com",
+      "name": "Inland Residential Real Estate Services",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.liveatinland.com/inland-apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "a 1-bed at Motif on Belden",
+        "address_full": "2845 W Belden Ave, Chicago, IL 60647",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.liveatinland.com/inland-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Motif on Belden appears on Inland Residential's own liveatinland.com/inland-apartments page as one of its communities, described as 'Now leasing brand-new apartment homes'"
+      },
+      "evidence": "liveatinland.com/inland-apartments features Motif on Belden (2845 W Belden Ave, Chicago, IL 60647) as 'Now leasing'; a third-party leasing aggregator (yourcrossstreet.com) corroborates 10 available 1-bed units there, e.g. unit 602 at $2,225/mo, studio/1BR community in Logan Square.",
+      "unknowns": "No explicit days-on-market or listed-date exists for this apartment-community operator; could not confirm the exact unit count live on liveatinland.com itself versus the third-party aggregator."
+    },
+    {
+      "account_id": "2f921435-0bad-4b84-b0ea-36e70ef2faa1",
+      "domain": "holstenchicago.com",
+      "name": "Holsten Management (Holsten Real Estate Development)",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.holstenchicago.com/communities/544oak.html",
+      "category": "no_days",
+      "listing": {
+        "name": "544 Oak",
+        "address_full": "544 W. Oak, Chicago, IL 60610",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.holstenchicago.com/communities/544oak.html",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "544 Oak is listed on holstenchicago.com/communities/ as one of Holsten's own managed communities, with the page stating it is 'professionally managed by Holsten Management with a management office on-site'"
+      },
+      "evidence": "holstenchicago.com/communities/544oak.html describes 544 Oak (544 W. Oak, Chicago, IL 60610) as offering spacious 1 and 2 bedroom apartments with unit-type sections and a 'Call for availabilities' prompt, with no income-restriction notice (unlike several of Holsten's other, income-restricted communities, e.g. Larrabee Place/Lawson House).",
+      "unknowns": "No explicit days-on-market or listed-date is published; 'Call for availabilities' confirms the community is market-facing but not a specific dated vacancy."
+    },
+    {
+      "account_id": "2fa3b54e-4456-4916-8e79-392d1fa3a9af",
+      "domain": "cscapartments.com",
+      "name": "CSC Management (Cooper Street Capital)",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.cooperstreetcapital.com/portfolio/",
+      "category": "no_days",
+      "listing": {
+        "name": "Barton Ridge",
+        "address_full": "1501 Kinney Avenue, Austin, TX 78704",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.cooperstreetcapital.com/portfolio/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Barton Ridge appears on Cooper Street Capital's own portfolio page, which is the same operator as cscapartments.com (cscapartments.com's homepage is titled 'CSC Management | Apartment Operations' and lists the same operating cities, e.g. Austin, El Paso, San Antonio)"
+      },
+      "evidence": "cooperstreetcapital.com/portfolio/ lists Barton Ridge (1501 Kinney Avenue, Austin, TX 78704) as 'Newly Renovated Studio, One, and Two-Bedroom Apartments', a residential community in CSC's active Austin market.",
+      "unknowns": "cscapartments.com itself did not expose a per-property listings page within budget; the portfolio/availability detail was sourced from the affiliated cooperstreetcapital.com domain, and no explicit days-on-market or listed-date exists for this apartment-community operator."
+    }
+  ]
+}

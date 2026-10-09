@@ -1,0 +1,1327 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-09-loop-oct09-b18-openers",
+ "label": "loop-oct09-b18-openers",
+ "started": "2026-10-09T17:49:17Z",
+ "today": "2026-10-09",
+ "source": "tools/planner/runs/2026-10-06-loop-oct09-b18-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-09-loop-oct09-b18-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "010eeacb-1793-463d-9262-ad3a8d26e379": {
+   "record_id": "010eeacb-1793-463d-9262-ad3a8d26e379",
+   "account_id": "432c9901-fb8c-4575-ab33-5e2716de70d0",
+   "first_name": "Chad",
+   "job_title": "Owner & Broker",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "reisinvest.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1201 North 4th Street - C",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "432c9901-fb8c-4575-ab33-5e2716de70d0",
+     "domain": "reisinvest.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; REIS runs a separate commercial-leasing arm (office/retail via commercial.reisinvest.com, out of scope as non-residential) alongside residential single-family/townhouse property management; the Fizbo aggregator page lists 15 live Reisinvest residential rentals today, mostly single-family homes and townhouses in the Tacoma/Lakewood, WA area."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "432c9901-fb8c-4575-ab33-5e2716de70d0",
+     "domain": "reisinvest.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "1201 North 4th Street - C",
+     "source_url": "https://fizbo.me/pm/34f7c6ec-1c8a-4993-92ea-db6003d1eb86",
+     "evidence": "Listed on Fizbo's rental aggregator feed explicitly tagged 'via Reisinvest' as the managing company, one of 15 current Reisinvest residential rentals shown for the Lakewood, WA area. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "15",
+    "1201"
+   ],
+   "body": ""
+  },
+  "0a153531-830a-4475-aebd-aca9a5d1bece": {
+   "record_id": "0a153531-830a-4475-aebd-aca9a5d1bece",
+   "account_id": "4a217458-e101-4a93-923e-d14e03496e99",
+   "first_name": "Madison",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "atriummanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Aston Square",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4a217458-e101-4a93-923e-d14e03496e99",
+     "domain": "atriummanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Atrium's AppFolio feed lists dozens of live rentals mixing apartment-community units (Aston Square, Capistrano, Monterrey, La Paloma, The Catalina, The Milk Stacks, Avenues at Winter Springs) with standalone single-family/townhome rentals (e.g. a unit at 5305 N Boulevard, Tampa), confirming a mixed listing model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4a217458-e101-4a93-923e-d14e03496e99",
+     "domain": "atriummanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the 2-bed at Aston Square",
+     "source_url": "https://atriummanagement.appfolio.com/listings/rental_applications/new?listable_uid=724b8e74-6f7d-4232-acc1-ba2daae56238",
+     "evidence": "Appears on Atrium Management's own AppFolio rental-listings feed (atriummanagement.appfolio.com), grouped under its Aston Square community branding with matching rent/description template. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "5305"
+   ],
+   "body": ""
+  },
+  "cb813166-cf15-497a-9434-6a520c461aaf": {
+   "record_id": "cb813166-cf15-497a-9434-6a520c461aaf",
+   "account_id": "417175f1-e815-48b4-ace1-6abc297e5d49",
+   "first_name": "Karen",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "bosshardtpm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "3946 NW 59th Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "417175f1-e815-48b4-ace1-6abc297e5d49",
+     "domain": "bosshardtpm.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 3946 NW 59th Ave shows the latest 'Listed for rent' event on 8/11/2026 at $2,350/mo, followed only by price-change rows (not relists); today (2026-10-09) minus 8/11/2026 = 59 days, inside the 30-69 with_days window."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "417175f1-e815-48b4-ace1-6abc297e5d49",
+     "domain": "bosshardtpm.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "3946 NW 59th Ave",
+     "source_url": "https://www.zillow.com/homes/3946-NW-59th-Ave-Gainesville,-FL-32653_rb/",
+     "evidence": "Matches Bosshardt's own AppFolio listing 'Contemporary Comfort: Open-Concept 3/2 in Millhopper Station' at the same address, same description template (Robinshore-built, Millhopper Station) and same photos. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "417175f1-e815-48b4-ace1-6abc297e5d49",
+     "domain": "bosshardtpm.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_days",
+     "value": "59",
+     "source_url": "https://www.zillow.com/homes/3946-NW-59th-Ave-Gainesville,-FL-32653_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-09 minus listed 2026-08-11"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "8",
+    "08",
+    "09",
+    "10",
+    "11",
+    "30",
+    "59",
+    "69",
+    "350",
+    "2026",
+    "3946"
+   ],
+   "body": ""
+  },
+  "36a25477-602e-4e8a-a7f1-efa39c43e018": {
+   "record_id": "36a25477-602e-4e8a-a7f1-efa39c43e018",
+   "account_id": "4d0d131f-88f6-433e-a275-8e3285cb254b",
+   "first_name": "Shawn",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "towbes.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Patterson Place",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4d0d131f-88f6-433e-a275-8e3285cb254b",
+     "domain": "towbes.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Towbes Group (towbes.com, Goleta CA) manages 1,700+ residential units across Santa Barbara/Santa Maria/Goleta per its Residential page. Its RENTCafe-hosted listing site (testtowbes.reslisting.com) shows four live featured communities today: Villa del Sol, Hancock Terrace, Patterson Place and Siena."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4d0d131f-88f6-433e-a275-8e3285cb254b",
+     "domain": "towbes.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Patterson Place",
+     "source_url": "https://testtowbes.reslisting.com/",
+     "evidence": "Listed as a 'Featured Property' on the Towbes-branded RENTCafe listing site (testtowbes.reslisting.com), and named as a Towbes Residential community on towbes.com/residential/. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "700"
+   ],
+   "body": ""
+  },
+  "f7a6c6aa-65df-4e38-8691-2557d885a302": {
+   "record_id": "f7a6c6aa-65df-4e38-8691-2557d885a302",
+   "account_id": "412f0d37-276d-4c83-a06d-f72d787ce768",
+   "first_name": "Brenda",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "loganpm.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Willowbrook Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "412f0d37-276d-4c83-a06d-f72d787ce768",
+     "domain": "loganpm.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; loganpm.com/properties/ lists 27 managed communities (conventional and affordable multifamily); Willowbrook's own loganpm.com page confirms the address and unit specs, with a leasing phone number."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "412f0d37-276d-4c83-a06d-f72d787ce768",
+     "domain": "loganpm.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Willowbrook Apartments",
+     "source_url": "https://www.loganpm.com/properties/willowbrook/",
+     "evidence": "listed on loganpm.com/properties/ (the firm's own properties directory) with its own page at loganpm.com/properties/willowbrook/ giving the address (110 Bailey Road, Bay Point, CA) and unit-size range (1-3 bed, 1-2 bath, 622-1,125 sq. ft.) Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "27",
+    "110",
+    "125",
+    "622"
+   ],
+   "body": ""
+  },
+  "1655d9f5-7373-424c-8d46-963ef0e9fb10": {
+   "record_id": "1655d9f5-7373-424c-8d46-963ef0e9fb10",
+   "account_id": "492fe308-6a09-4e7f-a204-d80db2d11785",
+   "first_name": "Baylie",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "keyrealestateco.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "American Can Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "492fe308-6a09-4e7f-a204-d80db2d11785",
+     "domain": "keyrealestateco.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; keyrealestateco.com/rental-apartments/ lists roughly 21 apartment communities across LA/GA/TX/TN/MS as the firm's own portfolio; American Can Apartments has its own property page (keyrealestateco.com/property/american-can-apartments/) with a matching street address and contact info."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "492fe308-6a09-4e7f-a204-d80db2d11785",
+     "domain": "keyrealestateco.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "American Can Apartments",
+     "source_url": "https://keyrealestateco.com/property/american-can-apartments/",
+     "evidence": "Listed as one of Key Real Estate Company's own managed communities on keyrealestateco.com/rental-apartments/, with its own property page carrying the firm's address/contact (643 Magazine Street, New Orleans) and phone number. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "21",
+    "643"
+   ],
+   "body": ""
+  },
+  "652a336f-e482-4704-b8e5-7d080442a6d2": {
+   "record_id": "652a336f-e482-4704-b8e5-7d080442a6d2",
+   "account_id": "4a37026f-ea2b-442d-8e85-1d2eb6652e2b",
+   "first_name": "McKena",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "livew3.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the apartment at Towers At Mercer Crossing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4a37026f-ea2b-442d-8e85-1d2eb6652e2b",
+     "domain": "livew3.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; W3 Luxury Living (livew3.com, HQ Grand Prairie/Colleyville TX) owns/manages 30,000+ apartment homes in DFW/Austin/San Antonio/Houston per its About page and LinkedIn profile. HAR.com's apartment search filtered to 'Managed by W3 Luxury Living' returns 14+ live communities with current floor-plan pricing, e.g. Towers At Mercer Crossing in Farmers Branch, TX showing active rent/floor-plan data today."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4a37026f-ea2b-442d-8e85-1d2eb6652e2b",
+     "domain": "livew3.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the apartment at Towers At Mercer Crossing",
+     "source_url": "https://www.har.com/towers-at-mercer-crossing-farmers-branch-tx/apartment_1201C?print=1",
+     "evidence": "HAR.com apartment listing page lists the property as 'Managed by: W3 Luxury Living'; W3 Luxury Living's own site (livew3.com) confirms it operates luxury apartment communities in the Dallas/Fort Worth area including this one. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "14",
+    "30",
+    "000"
+   ],
+   "body": ""
+  },
+  "3a53de48-a0da-4e88-83c3-7fa777ed3abf": {
+   "record_id": "3a53de48-a0da-4e88-83c3-7fa777ed3abf",
+   "account_id": "43750901-1476-49cf-9c6a-01974034be7f",
+   "first_name": "Ameisha",
+   "job_title": "Sales And Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "lpmproperty.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "1062 Delmar Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "43750901-1476-49cf-9c6a-01974034be7f",
+     "domain": "lpmproperty.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; lpmproperty.com's own feed (https://www.lpmproperty.com/memphis-homes-for-rent) lists 1062 Delmar Ave, Memphis, TN 38105 at $675/mo as a live single-family rental. Its Zillow rental page (checked via Exa fetch, ZIP 38105, city confirmed as Memphis) shows the latest Price-history row as 'Listed for rent' on 8/13/2026 at $675 -- 57 days before today (2026-10-09), ignoring Zillow's own 'days on Zillow' counter (which showed 49, a stale/relist artifact). Of the ~21 live listings checked (via Zillow Price History for each, 30-69 day band), this was the oldest attributable one still under 70 days; several others on the feed (e.g. 1043 College St Apt 11 at 78 days, 1016 Peabody Apt 2 at 89 days, 1049 Stonewall St at 88 days, 1455 Wabash Ave at 93 days) had explicit Listed-for-rent dates putting them at 70+ days and were excluded per the rule."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "43750901-1476-49cf-9c6a-01974034be7f",
+     "domain": "lpmproperty.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "1062 Delmar Ave",
+     "source_url": "https://www.zillow.com/homes/1062-Delmar-Ave-Memphis,-TN-38105_rb/",
+     "evidence": "Address, rent ($675/mo) and listing-template style (\"$99 Move in Special\") match the listing on lpmproperty.com/memphis-homes-for-rent exactly; home type single-family residence. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "43750901-1476-49cf-9c6a-01974034be7f",
+     "domain": "lpmproperty.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_days",
+     "value": "57",
+     "source_url": "https://www.zillow.com/homes/1062-Delmar-Ave-Memphis,-TN-38105_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-09 minus listed 2026-08-13"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "8",
+    "08",
+    "09",
+    "10",
+    "11",
+    "13",
+    "21",
+    "30",
+    "49",
+    "57",
+    "69",
+    "70",
+    "78",
+    "88",
+    "89",
+    "93",
+    "99",
+    "675",
+    "1016",
+    "1043",
+    "1049",
+    "1062",
+    "1455",
+    "2026",
+    "38105"
+   ],
+   "body": ""
+  },
+  "9c60923d-b011-47d2-99ec-d401c6125e8c": {
+   "record_id": "9c60923d-b011-47d2-99ec-d401c6125e8c",
+   "account_id": "4b983eec-14d7-4372-bf8a-adaac306cdde",
+   "first_name": "Scott",
+   "job_title": "Co Founder (www.PropADVANTAGE.com)",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "propertyadvantage.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "7010 Casa Lane #05",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4b983eec-14d7-4372-bf8a-adaac306cdde",
+     "domain": "propertyadvantage.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Property Advantage Company (propertyadvantage.com, Carlsbad CA) runs its own AppFolio listings feed with ~10 live residential units today, e.g. 7010 Casa Lane #05, Lemon Grove CA ($1,995/mo, 2bd/1.5ba townhome, 'Available Now'). Checked this address on Zillow (zillow.com/homes/7010-Casa-Lane-05-Lemon-Grove,-CA-91945_rb/); the page shows only a Zestimate/home-value view with no active for-rent listing or price history, so no days figure was sourceable. One listing (2462 Torrejon Place, Carlsbad) was explicitly excluded per the site's own note: 'LISTING IS NOT ACTIVE - Internal Purposes ONLY'."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4b983eec-14d7-4372-bf8a-adaac306cdde",
+     "domain": "propertyadvantage.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "7010 Casa Lane #05",
+     "source_url": "https://propertyadvantage.appfolio.com/listings/listings",
+     "evidence": "Listed directly on Property Advantage's own AppFolio listings feed (propertyadvantage.appfolio.com/listings/listings) with full description, rent $1,995/mo, and matches the identical property also shown on propertyadvantage.com/available-rentals/. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "05",
+    "10",
+    "995",
+    "2462",
+    "7010",
+    "91945"
+   ],
+   "body": ""
+  },
+  "6b8c5302-ebb1-4a5a-bb0a-3e01a1f9b04f": {
+   "record_id": "6b8c5302-ebb1-4a5a-bb0a-3e01a1f9b04f",
+   "account_id": "4d0d131f-88f6-433e-a275-8e3285cb254b",
+   "first_name": "Robert",
+   "job_title": "CEO & General Counsel",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "towbes.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Patterson Place",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4d0d131f-88f6-433e-a275-8e3285cb254b",
+     "domain": "towbes.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Towbes Group (towbes.com, Goleta CA) manages 1,700+ residential units across Santa Barbara/Santa Maria/Goleta per its Residential page. Its RENTCafe-hosted listing site (testtowbes.reslisting.com) shows four live featured communities today: Villa del Sol, Hancock Terrace, Patterson Place and Siena."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4d0d131f-88f6-433e-a275-8e3285cb254b",
+     "domain": "towbes.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Patterson Place",
+     "source_url": "https://testtowbes.reslisting.com/",
+     "evidence": "Listed as a 'Featured Property' on the Towbes-branded RENTCafe listing site (testtowbes.reslisting.com), and named as a Towbes Residential community on towbes.com/residential/. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "700"
+   ],
+   "body": ""
+  },
+  "a207dac1-660b-407f-84f1-f4e0f075cdf8": {
+   "record_id": "a207dac1-660b-407f-84f1-f4e0f075cdf8",
+   "account_id": "44f77372-0c6f-4a9b-8734-745e4acdd5ae",
+   "first_name": "Brittany",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "purerealestatemanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Augusta two-bedroom at Village East of Ada",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "44f77372-0c6f-4a9b-8734-745e4acdd5ae",
+     "domain": "purerealestatemanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Pure's AppFolio feed lists live apartment/townhome availability across several of their named communities (Village East of Ada, Meadowood Townhomes, The Hanover, Preserve Townhomes) with future move-in dates (e.g. 1/11/27, 11/14/26) but no listed-date/days-on-market figures, consistent with an apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "44f77372-0c6f-4a9b-8734-745e4acdd5ae",
+     "domain": "purerealestatemanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "The Augusta two-bedroom at Village East of Ada",
+     "source_url": "https://purerealestate.appfolio.com/listings",
+     "evidence": "Appears on Pure Real Estate Management's own AppFolio listings feed (purerealestate.appfolio.com/listings), branded as part of their Village East of Ada community, matching the description on purerealestatemanagement.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "11",
+    "14",
+    "26",
+    "27"
+   ],
+   "body": ""
+  },
+  "45dd61ef-aa76-4b55-9de0-ab9d6601a95e": {
+   "record_id": "45dd61ef-aa76-4b55-9de0-ab9d6601a95e",
+   "account_id": "4eaaf319-c2ef-4275-9339-6ab4aca582e6",
+   "first_name": "Anastasia",
+   "job_title": "Leasing and Marketing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "simoncompanies.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Towne House Quincy Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4eaaf319-c2ef-4275-9339-6ab4aca582e6",
+     "domain": "simoncompanies.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; simoncompanies.com/residential/ lists 12 residential communities including Towne House Quincy; its own page at simoncompanies.com/residential/towne-house/ confirms the address (151 Sea St, Quincy, MA) and describes available 1- and 2-bedroom units. No unit-level availability dates or prices are published on the firm's own site (Apartments.com's third-party PMC page shows pricing but is not the firm's own feed, so it was not used for attribution)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4eaaf319-c2ef-4275-9339-6ab4aca582e6",
+     "domain": "simoncompanies.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Towne House Quincy Apartments",
+     "source_url": "https://www.simoncompanies.com/residential/towne-house/",
+     "evidence": "listed on simoncompanies.com/residential/ (the firm's own residential portfolio page) and has its own page at simoncompanies.com/residential/towne-house/ describing the 1- and 2-bedroom apartments at 151 Sea St, Quincy, MA Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "12",
+    "151"
+   ],
+   "body": ""
+  },
+  "d8aef5c0-77f2-4ca5-9279-c6488e90a6ce": {
+   "record_id": "d8aef5c0-77f2-4ca5-9279-c6488e90a6ce",
+   "account_id": "5038022b-7692-43b0-8065-5e61553b9e8a",
+   "first_name": "Nicolo",
+   "job_title": "Leasing and Marketing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "betinvestments.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "50 at Granite Run",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5038022b-7692-43b0-8065-5e61553b9e8a",
+     "domain": "betinvestments.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; betinvestments.com/properties/pennsylvania/ lists 15 Pennsylvania apartment communities (50 at Granite Run, 555 Flats, Charleston Greene, Dresher Commons, Dreshertowne, Dublin Terrace, Eleven 33, Huntingdon Woods, Keystone Flats, Lincoln Woods, Newtown Place, Residences at the Promenade, The Edge at West Chester, West End Flats, Wynmere Chase). The 50 at Granite Run detail page confirms the address (50 Middletown Road, Media, PA) and a leasing contact number."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5038022b-7692-43b0-8065-5e61553b9e8a",
+     "domain": "betinvestments.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "50 at Granite Run",
+     "source_url": "https://www.betinvestments.com/properties/pennsylvania/2330-2-2-2-2-4-5-2-2-2-2-2-2/",
+     "evidence": "listed on betinvestments.com/properties/pennsylvania/ (the firm's own property portfolio page) with its own property detail page on betinvestments.com giving the address and a link to the community's own leasing site (50atgraniterun.com) Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "15",
+    "33",
+    "50",
+    "555"
+   ],
+   "body": ""
+  },
+  "02418f78-e9e5-4122-acd5-11d579dad8db": {
+   "record_id": "02418f78-e9e5-4122-acd5-11d579dad8db",
+   "account_id": "3ed84f68-9196-4ace-be18-7b002e77b235",
+   "first_name": "Stephanie",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "arbourvalley.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Hickory Knoll Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3ed84f68-9196-4ace-be18-7b002e77b235",
+     "domain": "arbourvalley.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; arbourvalley.com/communities/ (including page 3 of results) lists multiple managed communities; Hickory Knoll's own arbourvalley.com page confirms the address (200 Hickory Knoll, Homewood, AL) and describes 2- and 3-bedroom apartment homes."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3ed84f68-9196-4ace-be18-7b002e77b235",
+     "domain": "arbourvalley.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Hickory Knoll Apartments",
+     "source_url": "https://www.arbourvalley.com/communities/hickory-knoll/",
+     "evidence": "listed on arbourvalley.com/communities/ (the firm's own communities directory) with its own page at arbourvalley.com/communities/hickory-knoll/ giving the address and a link to the community's own site, hickoryknollapartments.com Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "200"
+   ],
+   "body": ""
+  },
+  "365bb6f7-ba2d-433c-8677-c18e13c7d763": {
+   "record_id": "365bb6f7-ba2d-433c-8677-c18e13c7d763",
+   "account_id": "417175f1-e815-48b4-ace1-6abc297e5d49",
+   "first_name": "Garry",
+   "job_title": "PRESIDENT",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "bosshardtpm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "3946 NW 59th Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "417175f1-e815-48b4-ace1-6abc297e5d49",
+     "domain": "bosshardtpm.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 3946 NW 59th Ave shows the latest 'Listed for rent' event on 8/11/2026 at $2,350/mo, followed only by price-change rows (not relists); today (2026-10-09) minus 8/11/2026 = 59 days, inside the 30-69 with_days window."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "417175f1-e815-48b4-ace1-6abc297e5d49",
+     "domain": "bosshardtpm.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "3946 NW 59th Ave",
+     "source_url": "https://www.zillow.com/homes/3946-NW-59th-Ave-Gainesville,-FL-32653_rb/",
+     "evidence": "Matches Bosshardt's own AppFolio listing 'Contemporary Comfort: Open-Concept 3/2 in Millhopper Station' at the same address, same description template (Robinshore-built, Millhopper Station) and same photos. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "417175f1-e815-48b4-ace1-6abc297e5d49",
+     "domain": "bosshardtpm.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_days",
+     "value": "59",
+     "source_url": "https://www.zillow.com/homes/3946-NW-59th-Ave-Gainesville,-FL-32653_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-09 minus listed 2026-08-11"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "8",
+    "08",
+    "09",
+    "10",
+    "11",
+    "30",
+    "59",
+    "69",
+    "350",
+    "2026",
+    "3946"
+   ],
+   "body": ""
+  },
+  "188af22a-3f12-46f9-a106-71acf84eab62": {
+   "record_id": "188af22a-3f12-46f9-a106-71acf84eab62",
+   "account_id": "4b983eec-14d7-4372-bf8a-adaac306cdde",
+   "first_name": "Erica",
+   "job_title": "Leasing/Real Estate Assistant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "propertyadvantage.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "7010 Casa Lane #05",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4b983eec-14d7-4372-bf8a-adaac306cdde",
+     "domain": "propertyadvantage.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Property Advantage Company (propertyadvantage.com, Carlsbad CA) runs its own AppFolio listings feed with ~10 live residential units today, e.g. 7010 Casa Lane #05, Lemon Grove CA ($1,995/mo, 2bd/1.5ba townhome, 'Available Now'). Checked this address on Zillow (zillow.com/homes/7010-Casa-Lane-05-Lemon-Grove,-CA-91945_rb/); the page shows only a Zestimate/home-value view with no active for-rent listing or price history, so no days figure was sourceable. One listing (2462 Torrejon Place, Carlsbad) was explicitly excluded per the site's own note: 'LISTING IS NOT ACTIVE - Internal Purposes ONLY'."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4b983eec-14d7-4372-bf8a-adaac306cdde",
+     "domain": "propertyadvantage.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "7010 Casa Lane #05",
+     "source_url": "https://propertyadvantage.appfolio.com/listings/listings",
+     "evidence": "Listed directly on Property Advantage's own AppFolio listings feed (propertyadvantage.appfolio.com/listings/listings) with full description, rent $1,995/mo, and matches the identical property also shown on propertyadvantage.com/available-rentals/. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "05",
+    "10",
+    "995",
+    "2462",
+    "7010",
+    "91945"
+   ],
+   "body": ""
+  },
+  "87f6632a-17ac-4b7b-9bdf-26ab3d051ab2": {
+   "record_id": "87f6632a-17ac-4b7b-9bdf-26ab3d051ab2",
+   "account_id": "4a217458-e101-4a93-923e-d14e03496e99",
+   "first_name": "Alex",
+   "job_title": "Leasing Coordinator",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "atriummanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Aston Square",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4a217458-e101-4a93-923e-d14e03496e99",
+     "domain": "atriummanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Atrium's AppFolio feed lists dozens of live rentals mixing apartment-community units (Aston Square, Capistrano, Monterrey, La Paloma, The Catalina, The Milk Stacks, Avenues at Winter Springs) with standalone single-family/townhome rentals (e.g. a unit at 5305 N Boulevard, Tampa), confirming a mixed listing model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4a217458-e101-4a93-923e-d14e03496e99",
+     "domain": "atriummanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the 2-bed at Aston Square",
+     "source_url": "https://atriummanagement.appfolio.com/listings/rental_applications/new?listable_uid=724b8e74-6f7d-4232-acc1-ba2daae56238",
+     "evidence": "Appears on Atrium Management's own AppFolio rental-listings feed (atriummanagement.appfolio.com), grouped under its Aston Square community branding with matching rent/description template. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "5305"
+   ],
+   "body": ""
+  },
+  "9ae5f902-4a38-46f5-b506-2e64ab746049": {
+   "record_id": "9ae5f902-4a38-46f5-b506-2e64ab746049",
+   "account_id": "492fe308-6a09-4e7f-a204-d80db2d11785",
+   "first_name": "Meranda",
+   "job_title": "Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "keyrealestateco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "American Can Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "492fe308-6a09-4e7f-a204-d80db2d11785",
+     "domain": "keyrealestateco.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; keyrealestateco.com/rental-apartments/ lists roughly 21 apartment communities across LA/GA/TX/TN/MS as the firm's own portfolio; American Can Apartments has its own property page (keyrealestateco.com/property/american-can-apartments/) with a matching street address and contact info."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "492fe308-6a09-4e7f-a204-d80db2d11785",
+     "domain": "keyrealestateco.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "American Can Apartments",
+     "source_url": "https://keyrealestateco.com/property/american-can-apartments/",
+     "evidence": "Listed as one of Key Real Estate Company's own managed communities on keyrealestateco.com/rental-apartments/, with its own property page carrying the firm's address/contact (643 Magazine Street, New Orleans) and phone number. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "21",
+    "643"
+   ],
+   "body": ""
+  },
+  "3bc4c7a9-0602-4f89-87e1-bc4cc58eba19": {
+   "record_id": "3bc4c7a9-0602-4f89-87e1-bc4cc58eba19",
+   "account_id": "3ed84f68-9196-4ace-be18-7b002e77b235",
+   "first_name": "Taylor",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "arbourvalley.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Hickory Knoll Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3ed84f68-9196-4ace-be18-7b002e77b235",
+     "domain": "arbourvalley.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; arbourvalley.com/communities/ (including page 3 of results) lists multiple managed communities; Hickory Knoll's own arbourvalley.com page confirms the address (200 Hickory Knoll, Homewood, AL) and describes 2- and 3-bedroom apartment homes."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3ed84f68-9196-4ace-be18-7b002e77b235",
+     "domain": "arbourvalley.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Hickory Knoll Apartments",
+     "source_url": "https://www.arbourvalley.com/communities/hickory-knoll/",
+     "evidence": "listed on arbourvalley.com/communities/ (the firm's own communities directory) with its own page at arbourvalley.com/communities/hickory-knoll/ giving the address and a link to the community's own site, hickoryknollapartments.com Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "200"
+   ],
+   "body": ""
+  },
+  "d774e37c-2c47-4a20-af01-0f70bb49d0b1": {
+   "record_id": "d774e37c-2c47-4a20-af01-0f70bb49d0b1",
+   "account_id": "412f0d37-276d-4c83-a06d-f72d787ce768",
+   "first_name": "Lizbeth",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "loganpm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Willowbrook Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "412f0d37-276d-4c83-a06d-f72d787ce768",
+     "domain": "loganpm.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; loganpm.com/properties/ lists 27 managed communities (conventional and affordable multifamily); Willowbrook's own loganpm.com page confirms the address and unit specs, with a leasing phone number."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "412f0d37-276d-4c83-a06d-f72d787ce768",
+     "domain": "loganpm.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Willowbrook Apartments",
+     "source_url": "https://www.loganpm.com/properties/willowbrook/",
+     "evidence": "listed on loganpm.com/properties/ (the firm's own properties directory) with its own page at loganpm.com/properties/willowbrook/ giving the address (110 Bailey Road, Bay Point, CA) and unit-size range (1-3 bed, 1-2 bath, 622-1,125 sq. ft.) Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "27",
+    "110",
+    "125",
+    "622"
+   ],
+   "body": ""
+  },
+  "a70eeac6-ce25-4351-9215-1256602ad7e1": {
+   "record_id": "a70eeac6-ce25-4351-9215-1256602ad7e1",
+   "account_id": "49d71cb5-cf76-413f-afec-d79d3cb8144c",
+   "first_name": "Janelle",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "quantumresidential.com",
+   "use_case": "sales",
+   "campaign_ids": [
+    "li-sales-l4-luka-note"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Sarang",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "49d71cb5-cf76-413f-afec-d79d3cb8144c",
+     "domain": "quantumresidential.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; quantumresidential.com/property-search/ returns 90 results of communities across the Pacific Northwest; Quantum Residential is an IREM-Accredited Management Organization specializing in multifamily management, so no per-unit days-on-market data is published for any community."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "49d71cb5-cf76-413f-afec-d79d3cb8144c",
+     "domain": "quantumresidential.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Sarang",
+     "source_url": "https://www.quantumresidential.com/property/sarang/",
+     "evidence": "Property page is hosted directly on quantumresidential.com and appears in Quantum Residential's own property-search listing of their managed communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "90"
+   ],
+   "body": ""
+  },
+  "3e45e4ee-671a-48e0-9b42-13d7f00c41d6": {
+   "record_id": "3e45e4ee-671a-48e0-9b42-13d7f00c41d6",
+   "account_id": "4b983eec-14d7-4372-bf8a-adaac306cdde",
+   "first_name": "Micki",
+   "job_title": "General Manager Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "propertyadvantage.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "7010 Casa Lane #05",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4b983eec-14d7-4372-bf8a-adaac306cdde",
+     "domain": "propertyadvantage.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Property Advantage Company (propertyadvantage.com, Carlsbad CA) runs its own AppFolio listings feed with ~10 live residential units today, e.g. 7010 Casa Lane #05, Lemon Grove CA ($1,995/mo, 2bd/1.5ba townhome, 'Available Now'). Checked this address on Zillow (zillow.com/homes/7010-Casa-Lane-05-Lemon-Grove,-CA-91945_rb/); the page shows only a Zestimate/home-value view with no active for-rent listing or price history, so no days figure was sourceable. One listing (2462 Torrejon Place, Carlsbad) was explicitly excluded per the site's own note: 'LISTING IS NOT ACTIVE - Internal Purposes ONLY'."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4b983eec-14d7-4372-bf8a-adaac306cdde",
+     "domain": "propertyadvantage.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "7010 Casa Lane #05",
+     "source_url": "https://propertyadvantage.appfolio.com/listings/listings",
+     "evidence": "Listed directly on Property Advantage's own AppFolio listings feed (propertyadvantage.appfolio.com/listings/listings) with full description, rent $1,995/mo, and matches the identical property also shown on propertyadvantage.com/available-rentals/. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "05",
+    "10",
+    "995",
+    "2462",
+    "7010",
+    "91945"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "010eeacb-1793-463d-9262-ad3a8d26e379",
+    "0a153531-830a-4475-aebd-aca9a5d1bece",
+    "cb813166-cf15-497a-9434-6a520c461aaf",
+    "36a25477-602e-4e8a-a7f1-efa39c43e018",
+    "f7a6c6aa-65df-4e38-8691-2557d885a302",
+    "1655d9f5-7373-424c-8d46-963ef0e9fb10",
+    "652a336f-e482-4704-b8e5-7d080442a6d2",
+    "3a53de48-a0da-4e88-83c3-7fa777ed3abf",
+    "9c60923d-b011-47d2-99ec-d401c6125e8c",
+    "6b8c5302-ebb1-4a5a-bb0a-3e01a1f9b04f"
+   ],
+   [
+    "a207dac1-660b-407f-84f1-f4e0f075cdf8",
+    "45dd61ef-aa76-4b55-9de0-ab9d6601a95e",
+    "d8aef5c0-77f2-4ca5-9279-c6488e90a6ce",
+    "02418f78-e9e5-4122-acd5-11d579dad8db",
+    "365bb6f7-ba2d-433c-8677-c18e13c7d763",
+    "188af22a-3f12-46f9-a106-71acf84eab62",
+    "87f6632a-17ac-4b7b-9bdf-26ab3d051ab2",
+    "9ae5f902-4a38-46f5-b506-2e64ab746049",
+    "3bc4c7a9-0602-4f89-87e1-bc4cc58eba19",
+    "d774e37c-2c47-4a20-af01-0f70bb49d0b1"
+   ],
+   [
+    "a70eeac6-ce25-4351-9215-1256602ad7e1",
+    "3e45e4ee-671a-48e0-9b42-13d7f00c41d6"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "07cd8188-7dda-4715-a7bb-0a1e056e95e9",
+   "reason": "openers:held",
+   "detail": "row 2 (simoncompanies.com): pick is held"
+  },
+  {
+   "id": "38f8bcd4-5fd6-4a6f-9c2c-c60337bcd46b",
+   "reason": "openers:held",
+   "detail": "row 3 (woodburymanagement.com): pick is held"
+  },
+  {
+   "id": "19809bea-4190-4610-96cd-e41b5d469258",
+   "reason": "openers:not_sales",
+   "detail": "row 5 (keyrealestateco.com): lane content"
+  },
+  {
+   "id": "4f635b6e-d0b6-48d7-8b02-f3dbb720c0dc",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (chestnutholdings.com): lane content"
+  },
+  {
+   "id": "b7f0a83b-d45c-4202-92f8-c900bc0c90e3",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (herronpm.com): lane content"
+  },
+  {
+   "id": "f6728fbf-5742-42fb-b8ca-d05508d6b441",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (rcg-llc.com): lane content"
+  },
+  {
+   "id": "e8ea6443-285a-4b72-98be-71102137d554",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (woodburymanagement.com): lane content"
+  },
+  {
+   "id": "76de3f1a-e4b7-471b-8bd2-2ef99f4e5474",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (betinvestments.com): lane content"
+  },
+  {
+   "id": "ccc65c26-b158-47f8-9b97-d6ab3cfd47de",
+   "reason": "openers:no_listing",
+   "detail": "row 18 (viridianmgt.com): listing_category none"
+  },
+  {
+   "id": "b5fb5014-e30e-4b61-8184-d96556689dfe",
+   "reason": "openers:not_sales",
+   "detail": "row 21 (chestnutholdings.com): lane content"
+  },
+  {
+   "id": "dd9a9a19-4c94-456f-af04-cba2a5cf8992",
+   "reason": "openers:not_sales",
+   "detail": "row 24 (lpmproperty.com): lane content"
+  },
+  {
+   "id": "407dcee5-a208-47ae-a16a-20a68b84896c",
+   "reason": "openers:no_listing",
+   "detail": "row 25 (columbia.reit): listing_category none"
+  },
+  {
+   "id": "682c8a42-ae23-431b-99ad-e8a6dbed0ab5",
+   "reason": "openers:not_sales",
+   "detail": "row 26 (rcg-llc.com): lane content"
+  },
+  {
+   "id": "14da5b77-a0b4-48a7-a5ec-90350407f522",
+   "reason": "openers:held",
+   "detail": "row 28 (purerealestatemanagement.com): pick is held"
+  },
+  {
+   "id": "1a0ce890-1a72-488b-8a03-c64421b41922",
+   "reason": "openers:held",
+   "detail": "row 29 (imagineersllc.com): pick is held"
+  },
+  {
+   "id": "440ed05e-cba4-4142-ab30-fd02ff858eaf",
+   "reason": "openers:not_sales",
+   "detail": "row 31 (herronpm.com): lane content"
+  },
+  {
+   "id": "d1948ea7-b52e-4810-addd-066a0071b182",
+   "reason": "openers:held",
+   "detail": "row 32 (loganpm.com): pick is held"
+  },
+  {
+   "id": "fa046abc-c4e9-47d2-9f30-6c2b7575c3c9",
+   "reason": "openers:held",
+   "detail": "row 33 (herronpm.com): pick is held"
+  },
+  {
+   "id": "ce985adc-7c69-41ea-abc5-29a76f69e87e",
+   "reason": "openers:not_sales",
+   "detail": "row 36 (simoncompanies.com): lane content"
+  },
+  {
+   "id": "1ba92a39-d6e3-4b5a-9e22-25a7e9866165",
+   "reason": "openers:no_listing",
+   "detail": "row 37 (banyanstreet.com): listing_category none"
+  },
+  {
+   "id": "242491b6-c28c-46d1-b119-f28344a36db4",
+   "reason": "openers:held",
+   "detail": "row 38 (betinvestments.com): pick is held"
+  },
+  {
+   "id": "cae171de-c428-4402-ba35-2c5d995b3cb4",
+   "reason": "openers:held",
+   "detail": "row 39 (quantumresidential.com): pick is held"
+  },
+  {
+   "id": "7a5a0a33-9c4f-43ff-b83a-609c088bde92",
+   "reason": "openers:held",
+   "detail": "row 40 (keyrealestateco.com): pick is held"
+  },
+  {
+   "id": "a52dca04-4496-4814-beb1-6225710a3176",
+   "reason": "openers:not_sales",
+   "detail": "row 41 (monarchrealtygroup.com): lane content"
+  },
+  {
+   "id": "172561bd-f950-4af7-9bdc-43b1334b971a",
+   "reason": "openers:no_listing",
+   "detail": "row 45 (columbia.reit): listing_category none"
+  },
+  {
+   "id": "79e7578d-c342-4d62-8e48-997c462745e7",
+   "reason": "openers:held",
+   "detail": "row 46 (chestnutholdings.com): pick is held"
+  },
+  {
+   "id": "43e120ca-789f-4b42-8a47-3f0af676d4ff",
+   "reason": "openers:held",
+   "detail": "row 49 (livew3.com): pick is held"
+  },
+  {
+   "id": "0843ed3d-d18c-499b-9893-958bed648e31",
+   "reason": "openers:not_sales",
+   "detail": "row 50 (chestnutholdings.com): lane content"
+  },
+  {
+   "id": "55e6396b-84a2-4a39-be5f-aa10f528305f",
+   "reason": "openers:not_sales",
+   "detail": "row 51 (lpmproperty.com): lane content"
+  }
+ ],
+ "ingested_at": "2026-10-09T18:06:29Z"
+}

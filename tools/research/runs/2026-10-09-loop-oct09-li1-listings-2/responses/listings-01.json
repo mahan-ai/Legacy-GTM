@@ -1,0 +1,17 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "0c686f08-c309-4e24-8a4f-52c8c2261186",
+      "domain": "purepm.co",
+      "name": "PURE Property Management (PURE HomeRiver)",
+      "listing_model": "mixed",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "purepm.co is the national corporate site for PURE Property Management, which merged with HomeRiver Group into 'PURE HomeRiver' (80+ offices, 35+ states, 40,000+ properties per purepm.co homepage and purehomeriver.com). The root domain has no listings page of its own (checked https://purepm.co/, https://purepm.co/find-a-rental/ -- investor/marketing content only, no property search). Actual rentals live on per-state subdomains (e.g. sc.purepm.co, nm.purepm.co, tn.purepm.co, co.purepm.co, tacoma.purepm.co, chico.purepm.co, ok.purepm.co), each branded as a separate 'PURE Property Management of <state>' office. An Exa search cache surfaced sc.purepm.co/columbia-homes-for-rent with ~20 single-family/condo/townhouse listings showing 'Available: MM-DD-YYYY' move-in dates (not listed dates), but those cached snippets carry 2024 dates and could not be re-verified live: direct curl to purepm.co and sc.purepm.co both returned Cloudflare 'Attention Required' / blocked pages, and the account's Exa-call budget (6 calls) was used establishing the corporate structure before a live re-fetch of any subdomain feed could be done.",
+      "unknowns": "Could not confirm any specific listing is live today, could not get a listed/days-on-market number for anything (the SC page showed only 'Available' move-in dates, not listing dates), and could not determine which single subdomain (if any) should count as 'purepm.co's own feed' versus a separately-branded sibling office under the same PURE HomeRiver parent. No Zillow/MLS/Zumper/HotPads check was performed since no specific address was confirmed live. Exhausted the 6-Exa-call budget for this account before a live listings fetch was possible."
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-gobeal-com",
+ "label": "loop-oct09-b19-find-gobeal-com",
+ "started": "2026-10-09T16:24:35Z",
+ "ended": "2026-10-09T16:25:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.835
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:gobeal.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:gobeal.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.525
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.021
+  },
+  {
+   "name": "extract",
+   "arrived": 27,
+   "passed": 27,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:gobeal.com:0",
+     "reason": "extract:site_email",
+     "detail": "sbeal@gobeal.com"
+    },
+    {
+     "id": "xr:gobeal.com:5",
+     "reason": "extract:site_email",
+     "detail": "ciara@gobeal.com"
+    },
+    {
+     "id": "xr:gobeal.com:11",
+     "reason": "extract:site_email",
+     "detail": "imani@gobeal.com"
+    },
+    {
+     "id": "xr:gobeal.com:12",
+     "reason": "extract:site_email",
+     "detail": "michael.slater@gobeal.com"
+    },
+    {
+     "id": "xr:gobeal.com:13",
+     "reason": "extract:site_email",
+     "detail": "jnice@gobeal.com"
+    },
+    {
+     "id": "xr:gobeal.com:14",
+     "reason": "extract:site_email",
+     "detail": "shellie@gobeal.com"
+    },
+    {
+     "id": "xr:gobeal.com:15",
+     "reason": "extract:site_email",
+     "detail": "milo@gobeal.com"
+    },
+    {
+     "id": "xr:gobeal.com:16",
+     "reason": "extract:site_email",
+     "detail": "ashauntis@gobeal.com"
+    }
+   ],
+   "seconds": 0.099
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:gobeal.com:ACwAABLi0H4B7BqneXNZvWu-H0XKqp2I2T9Wumo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:gobeal.com:ACwAAAEikfEB-iYqUEphQ7L9usKmgQGfZUarfVQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:gobeal.com:chris-newsome",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:gobeal.com:ryan-marchand",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gobeal.com:hunter-pizzo",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:gobeal.com:ciara-brannon",
+     "reason": "label:not_target",
+     "detail": "HR Director"
+    },
+    {
+     "id": "web:gobeal.com:geoff-vanthof",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:gobeal.com:landon-mcnaughton",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:gobeal.com:jake-moen",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:gobeal.com:john-neary",
+     "reason": "label:not_target",
+     "detail": "Construction Superintendent"
+    },
+    {
+     "id": "web:gobeal.com:jessica-nice",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:gobeal.com:shellie-east",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:gobeal.com:milo-brooks",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:gobeal.com:ashauntis-koonce",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:gobeal.com:stacy-green",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:gobeal.com:rich-mccauley",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:gobeal.com:dallin-olson",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:gobeal.com:chad-brewer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gobeal.com:terril-cotton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gobeal.com:tamara-vinson",
+     "reason": "label:not_target",
+     "detail": "Investment Sales Associate"
+    },
+    {
+     "id": "web:gobeal.com:andre-kingston",
+     "reason": "label:not_target",
+     "detail": "Investment Sales Associate"
+    },
+    {
+     "id": "web:gobeal.com:logan-wakely",
+     "reason": "label:not_target",
+     "detail": "Investment Sales Associate"
+    },
+    {
+     "id": "web:gobeal.com:eduardo-herrera",
+     "reason": "label:not_target",
+     "detail": "Investment Sales Associate"
+    },
+    {
+     "id": "web:gobeal.com:abby-chase",
+     "reason": "label:not_target",
+     "detail": "Investment Sales Associate"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:gobeal.com:ACwAABLi0H4B7BqneXNZvWu-H0XKqp2I2T9Wumo",
+     "reason": "label:company_mismatch",
+     "detail": "RKL Virtual Management Solutions"
+    },
+    {
+     "id": "li:gobeal.com:ACwAAAEikfEB-iYqUEphQ7L9usKmgQGfZUarfVQ",
+     "reason": "label:company_mismatch",
+     "detail": "JC Beal Construction, LLC."
+    }
+   ],
+   "seconds": 17.239
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:gobeal.com:stewart-beal",
+     "reason": "merge:duplicate",
+     "detail": "li:gobeal.com:ACwAAAD0B3EB2Zh7v4wYLFpmAUU8ItfiQXB-g2g"
+    },
+    {
+     "id": "web:gobeal.com:lance-eisenmann",
+     "reason": "merge:duplicate",
+     "detail": "li:gobeal.com:ACwAAA6wQ_kBupUrnQYskXjL4c44JU-XtKLEyKM"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.092,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000761,
+  "total_usd": 0.0928,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0928,
+  "usd_per_person": 0.0116
+ },
+ "timings": {
+  "total_seconds": 64.719,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.835,
+   "linkedin": 11.525,
+   "website": 35.021,
+   "extract": 0.099,
+   "label": 17.239,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-gobeal-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-gobeal-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-gobeal-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0928,
+   "by_kind": {
+    "persona_profile": 0.092,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000259,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "gobeal.com",
+    "record_id": "50b5b806-ca84-4a97-b763-32ae009cafed",
+    "identity": {
+     "attio_name": "Beal Properties",
+     "site_name": "Beal Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/beal-properties-llc",
+     "linkedin": "https://www.linkedin.com/company/beal-properties-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://gobeal.com/our-team/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 3,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

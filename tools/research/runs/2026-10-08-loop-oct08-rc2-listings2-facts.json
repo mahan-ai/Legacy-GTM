@@ -1,0 +1,61 @@
+{
+ "run_id": "2026-10-08-loop-oct08-rc2-listings2",
+ "generated_at": "2026-10-08T22:24:28Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+   "domain": "connectonepropertymanagement.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; connectonepropertymanagement.com redirects to jdpropmgmt.com/connectone/ with the message 'Connect One is now a part of J&D Property Management'; J&D's AppFolio feed (janddmanagement.appfolio.com/listings) lists 27 unique per-address units including 4521 55th St #22. That unit's Zillow price history shows the latest 'Listed for rent' event on 8/21/2026, which is 48 days before today (10/8/2026) and under the 70-day cutoff. A nearby candidate, 4251 College Ave, was last listed 7/23/2026 (77 days) and was excluded for being 70+ days."
+  },
+  {
+   "scope": "account",
+   "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+   "domain": "connectonepropertymanagement.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_name",
+   "value": "4521 55th St Unit 22",
+   "source_url": "https://www.zillow.com/homes/4521-55th-St-22-San-Diego,-CA-92115_rb/",
+   "evidence": "Zillow listing text states 'Professionally Managed by J&D Management'; the same address (4521 55TH STREET, #22, SAN DIEGO, CA 92115) appears in J&D's own AppFolio feed at janddmanagement.appfolio.com/listings. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+   "domain": "connectonepropertymanagement.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_days",
+   "value": "48",
+   "source_url": "https://www.zillow.com/homes/4521-55th-St-22-San-Diego,-CA-92115_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-08 minus listed 2026-08-21"
+  },
+  {
+   "scope": "account",
+   "account_id": "06c17cd1-9682-4f66-b482-7347cf944977",
+   "domain": "tpw.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; tpw.com's own site links to tpw.appfolio.com (tenant/owner portal), identifying tpw.appfolio.com as TPW Management's AppFolio tenant. Fetching https://tpw.appfolio.com/listings returns 'No vacancies found matching your search criteria. We currently have no available properties for rent.'"
+  },
+  {
+   "scope": "account",
+   "account_id": "32815b88-88e4-4f07-851c-f3678ef7a69c",
+   "domain": "kearny.com",
+   "found_at": "2026-10-08",
+   "expires_at": "2026-10-10",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; kearny.com's own homepage title and content describe Kearny Real Estate Company as 'a vertically integrated operating company specializing in the acquisition, development, asset management and property management of office, industrial and land assets in Southern California.' Its team and projects pages (kearny.com/team/, kearny.com/projects/, kearny.com/all-projects/, kearny.com/acquisition-criteria/) describe only office, industrial, R&D, land, and retail assets \u2014 no residential rental units or apartment communities."
+  }
+ ]
+}

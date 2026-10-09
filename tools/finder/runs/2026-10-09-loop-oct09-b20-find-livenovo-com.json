@@ -1,0 +1,298 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-livenovo-com",
+ "label": "loop-oct09-b20-find-livenovo-com",
+ "started": "2026-10-09T16:30:54Z",
+ "ended": "2026-10-09T16:32:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.115
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:livenovo.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.388
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:livenovo.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 40.001
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.313
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:livenovo.com:ACwAAAG0gZgB9ZciqK6pQJZTu-HPWnd5u4NoPUQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:livenovo.com:michelle-reed",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:livenovo.com:nicole-coates",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:livenovo.com:cianna-dennis",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:livenovo.com:brett-summers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:livenovo.com:jamie-glascott",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:livenovo.com:darryl-shrock",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:livenovo.com:todd-stave",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:livenovo.com:ACwAABty9a4BzV943IZfL44TO4mL49KHlAjBreA",
+     "reason": "label:company_mismatch",
+     "detail": "NOVO Development Corporation"
+    },
+    {
+     "id": "li:livenovo.com:ACwAABty9a4BzV943IZfL44TO4mL49KHlAjBreA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:livenovo.com:ACwAABIj94YBSRxXJPrIYLKgssowQpC0BCimUtY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:livenovo.com:neil-goradia",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.649
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:livenovo.com:greg-selfridge",
+     "reason": "merge:duplicate",
+     "detail": "li:livenovo.com:ACwAAAjaK0UBhq3u5IHJSBcI9IUuZHm6-ahYa_c"
+    },
+    {
+     "id": "web:livenovo.com:neil-goradia",
+     "reason": "merge:duplicate",
+     "detail": "li:livenovo.com:ACwAAAActZ4Bv-sRXLZA5f-vCjQ_6vcu3a59Wak"
+    },
+    {
+     "id": "web:livenovo.com:bruce-hurd",
+     "reason": "merge:duplicate",
+     "detail": "li:livenovo.com:ACwAAAEIiZ0B3-7F5s83p_drbxS_0Z04dgjIuiM"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001005,
+  "total_usd": 0.069,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.069,
+  "usd_per_person": 0.0115
+ },
+ "timings": {
+  "total_seconds": 82.467,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.115,
+   "linkedin": 12.388,
+   "website": 40.001,
+   "extract": 0.313,
+   "label": 27.649,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-livenovo-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-livenovo-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.069,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000386,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "livenovo.com",
+    "record_id": "5a2b958a-2b4a-4f93-bda4-d82763e277e5",
+    "identity": {
+     "attio_name": "Novo Properties",
+     "site_name": "Novo Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/novo-development-corporation",
+     "linkedin": "https://www.linkedin.com/company/novo-development-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://livenovo.com/team-test/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

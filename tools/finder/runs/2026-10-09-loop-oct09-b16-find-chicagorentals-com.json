@@ -1,0 +1,478 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-chicagorentals-com",
+ "label": "loop-oct09-b16-find-chicagorentals-com",
+ "started": "2026-10-09T12:04:31Z",
+ "ended": "2026-10-09T12:06:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.662
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:chicagorentals.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:chicagorentals.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/tlc-management-co)"
+    }
+   ],
+   "seconds": 12.452
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:chicagorentals.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 50.772
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:chicagorentals.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Troy / Leasing Agent"
+    },
+    {
+     "id": "xr:chicagorentals.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Falguni / apartment manager"
+    },
+    {
+     "id": "xr:chicagorentals.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Sally / property manager"
+    },
+    {
+     "id": "xr:chicagorentals.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Tammi / Property Manager"
+    },
+    {
+     "id": "xr:chicagorentals.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Cleavon / manager"
+    },
+    {
+     "id": "xr:chicagorentals.com:5",
+     "reason": "extract:incomplete_name",
+     "detail": "Annette / maintenance supervisor"
+    },
+    {
+     "id": "xr:chicagorentals.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "Ana / manager"
+    },
+    {
+     "id": "xr:chicagorentals.com:7",
+     "reason": "extract:incomplete_name",
+     "detail": "Jacob / project manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.147
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:chicagorentals.com:ACwAAARUDkoBCVfyN6f_Knn58aU1kagPa_Bx6Os",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAABlQCyoBQDvFJWxFWQWzWpUYjReIOqHnPQc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAAH5EEoBNw2fGVVtJIBoljsrbYvGr6L2-LA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAAE07vYBH2S8-DYg6iRyW4c8P1PVgwlEFdU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAADuaFVoBC_Df90a868VUbJTwZn6bogx0VD0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAAHJ03UBsP3GvtXT4UXGE57vaCpnDVbg5uY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAABWkvS8BFIuN2mYe6wmZzc1Hw8Ta7X7kbaA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAEFy7bQBuharASxaPvQi-Sj7-MN0JCciETc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAEHhn5oBUbWjNPyndfTVviC8UUd9xMixU4o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAABmFFHEBHr0s3-rO6FsqsnxP4ISich3BS_k",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAB632OQBHBliG28HgTDKFGXjB4fAPM1caqw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAEv123EBOpkszG75cuCCoMbECoVBmNOu6a4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAACwKaw4B5uI711iBR2shNqOkNO7r9NdYfJU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAFVsJ1EBS3_4hg4SN2WMZK0JgZHHY34WveE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAEqds0YBjVE9SThjM8V5_VhUPV_X8IB7m1E",
+     "reason": "label:not_target",
+     "detail": "Assistant community manager - Leasing "
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAABk6gVQB8pUznmiTTV0vpku55aHUsWsz9NA",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAARb_fwB2y29gXhJNXiUdjoasNomz7JR9MM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAADpRad8BPS5nlNSNiwvVuODgGsB-foIB5X8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAABmft0EB-GquFxwRGDvsiggJivO9EA-j62o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAACLG3akBuwpVDdBxpxXIX7Co_mbsAA3emZ8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAABLMqIMBWQ4AgsdCprDVduZztFQ-wgAxCtE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAAgE_wIBN9kDzn5MGUdYXWDrPXypRme4re8",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAALAWFoB2_EM9Ir-6APaJRpxBRYG5vwKcT0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAA1SqpkBsu7s8jMizVqbfyIL4H2aVxiXTCI",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:chicagorentals.com:ACwAAARUDkoBCVfyN6f_Knn58aU1kagPa_Bx6Os",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co."
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAAH5EEoBNw2fGVVtJIBoljsrbYvGr6L2-LA",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAAE07vYBH2S8-DYg6iRyW4c8P1PVgwlEFdU",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAADuaFVoBC_Df90a868VUbJTwZn6bogx0VD0",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAAHJ03UBsP3GvtXT4UXGE57vaCpnDVbg5uY",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAABWkvS8BFIuN2mYe6wmZzc1Hw8Ta7X7kbaA",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAEFy7bQBuharASxaPvQi-Sj7-MN0JCciETc",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAEHhn5oBUbWjNPyndfTVviC8UUd9xMixU4o",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAABmFFHEBHr0s3-rO6FsqsnxP4ISich3BS_k",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAB632OQBHBliG28HgTDKFGXjB4fAPM1caqw",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAEv123EBOpkszG75cuCCoMbECoVBmNOu6a4",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAACwKaw4B5uI711iBR2shNqOkNO7r9NdYfJU",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAFVsJ1EBS3_4hg4SN2WMZK0JgZHHY34WveE",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAARb_fwB2y29gXhJNXiUdjoasNomz7JR9MM",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAADpRad8BPS5nlNSNiwvVuODgGsB-foIB5X8",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAABmft0EB-GquFxwRGDvsiggJivO9EA-j62o",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAACLG3akBuwpVDdBxpxXIX7Co_mbsAA3emZ8",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAABLMqIMBWQ4AgsdCprDVduZztFQ-wgAxCtE",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAALAWFoB2_EM9Ir-6APaJRpxBRYG5vwKcT0",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    },
+    {
+     "id": "li:chicagorentals.com:ACwAAA1SqpkBsu7s8jMizVqbfyIL4H2aVxiXTCI",
+     "reason": "label:company_mismatch",
+     "detail": "TLC Management Co"
+    }
+   ],
+   "seconds": 33.515
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1495,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001169,
+  "total_usd": 0.1577,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.1577,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 98.548,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.662,
+   "linkedin": 12.452,
+   "website": 50.772,
+   "extract": 0.147,
+   "label": 33.515,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-chicagorentals-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-chicagorentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1577,
+   "by_kind": {
+    "persona_profile": 0.1495,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000427,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "chicagorentals.com",
+    "record_id": "308d3100-46d9-4f0d-a8fa-a2c0b2ca2728",
+    "identity": {
+     "attio_name": "Chicago Rentals",
+     "site_name": "Chicago Rentals",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/tlc-management-co",
+     "linkedin": "https://www.linkedin.com/company/tlc-management-co",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/tlc-management-co)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 16
+     },
+     "O": {
+      "status": "passed",
+      "people": 4
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

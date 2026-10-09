@@ -1,0 +1,1759 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-09-loop-oct09-b17-openers",
+ "label": "loop-oct09-b17-openers",
+ "started": "2026-10-09T17:20:28Z",
+ "today": "2026-10-09",
+ "source": "tools/planner/runs/2026-10-06-loop-oct09-b17-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-09-loop-oct09-b17-listings-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "37297c3b-14c8-419b-b488-34769ac01e53": {
+   "record_id": "37297c3b-14c8-419b-b488-34769ac01e53",
+   "account_id": "467ce667-92e4-4013-b80c-91c5760541f6",
+   "first_name": "Marjorie",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "mmgapts.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Reserve at Rock Creek",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "467ce667-92e4-4013-b80c-91c5760541f6",
+     "domain": "mmgapts.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Metropolitan Companies (mmgapts.com) is an apartment-community operator (Reading/Berks County, Lehigh Valley, Central PA regions). Its own site lists active communities with 'NOW LEASING' copy, e.g. Reserve at Rock Creek (Gettysburg), Reserve at River's Edge (Harrisburg), Reserve at Palmer Pointe (Easton). No per-unit days-on-market numbers exist since leasing is managed via RentCafe (link to rentcafe.com found on the homepage), not per-address Zillow/MLS listings."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "467ce667-92e4-4013-b80c-91c5760541f6",
+     "domain": "mmgapts.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Reserve at Rock Creek",
+     "source_url": "https://mmgapts.com/central-pennsylvania/",
+     "evidence": "Listed on mmgapts.com's own Central Pennsylvania communities page with marketing copy 'NOW LEASING \u2013 Discover elevated living at our brand-new luxury apartments in Gettysburg...' and address 1115 York Road, Gettysburg, PA 17325. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1115",
+    "17325"
+   ],
+   "body": ""
+  },
+  "07f093e0-1f02-4fae-979e-604c08f6540b": {
+   "record_id": "07f093e0-1f02-4fae-979e-604c08f6540b",
+   "account_id": "364297f4-5921-4886-b0d3-69fc17af9616",
+   "first_name": "Maddi",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "peakpropertygroup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1482 Summit Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "364297f4-5921-4886-b0d3-69fc17af9616",
+     "domain": "peakpropertygroup.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; peakpropertygroup.com/listings/detail/0a38bef0-ac5c-49e3-8718-ac39767eb90d shows 1482 Summit Street, Columbus OH 43201, a 2-bedroom available Fall 2026, explicitly 'Professionally managed by Peak Property Group', checked 2026-10-09. Zillow's rental page for this exact address+ZIP (checked via Exa fetch) shows only a Rent Zestimate with no active listing or price history, so no days-on-market signal exists there."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "364297f4-5921-4886-b0d3-69fc17af9616",
+     "domain": "peakpropertygroup.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "1482 Summit Street",
+     "source_url": "https://www.peakpropertygroup.com/listings/detail/0a38bef0-ac5c-49e3-8718-ac39767eb90d",
+     "evidence": "Listed directly on peakpropertygroup.com's own listings/detail page; description states 'Professionally managed by Peak Property Group' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "2",
+    "3",
+    "5",
+    "09",
+    "10",
+    "38",
+    "49",
+    "90",
+    "1482",
+    "2026",
+    "8718",
+    "39767",
+    "43201"
+   ],
+   "body": ""
+  },
+  "27bed75d-b458-453b-a577-102dee918057": {
+   "record_id": "27bed75d-b458-453b-a577-102dee918057",
+   "account_id": "3ad0650a-97d1-4412-b3db-c46fbeadf9ed",
+   "first_name": "Autumn",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "aorealtycorp.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Hilltop Garden Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3ad0650a-97d1-4412-b3db-c46fbeadf9ed",
+     "domain": "aorealtycorp.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; aorealtycorp.com/search?view=grid lists 24 available properties across the firm's Property Type filters (Apartment Communities, Affordable Rental Housing, Student Housing Communities, Single Family Homes, Commercial Properties). 100 Hilltop Drive, Redding CA 96003 (Hilltop Garden Apartments) has its own detail page on aorealtycorp.com describing remodeled 2-bedroom floor plans, checked 2026-10-09."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3ad0650a-97d1-4412-b3db-c46fbeadf9ed",
+     "domain": "aorealtycorp.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Hilltop Garden Apartments",
+     "source_url": "https://aorealtycorp.com/detail/100-hilltop-drive-redding-CA-96003/817",
+     "evidence": "Listed directly on aorealtycorp.com's own Available Properties grid and detail page, with a firm-branded contact (hilltopgarden@aorealtycorp.com) Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "09",
+    "10",
+    "24",
+    "100",
+    "2026",
+    "96003"
+   ],
+   "body": ""
+  },
+  "abd78048-1e9b-4a7f-9782-2983255067a5": {
+   "record_id": "abd78048-1e9b-4a7f-9782-2983255067a5",
+   "account_id": "3bfb87fe-61a7-4ae4-b9db-5d57defe220f",
+   "first_name": "Jaazy",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "dwell-communities.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the unit at Hollywood",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3bfb87fe-61a7-4ae4-b9db-5d57defe220f",
+     "domain": "dwell-communities.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Dwell Communities (dwellcommunities.com) manages scattered-site apartment buildings branded as communities (Hollywood, The View, Westside-3). Its AppFolio feed (fiftyeightplace.appfolio.com/listings) shows 102 live unit listings today across Atlanta GA, Marietta GA, Decatur GA, East Point GA and Texarkana AR addresses, each with photos and address/unit numbers, but the page does not expose a listed-date or days-on-market figure per listing via the static feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3bfb87fe-61a7-4ae4-b9db-5d57defe220f",
+     "domain": "dwell-communities.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the unit at Hollywood",
+     "source_url": "https://fiftyeightplace.appfolio.com/listings",
+     "evidence": "dwellcommunities.com's own homepage links its resident/leasing sign-in to fiftyeightplace.appfolio.com. That AppFolio feed's addresses (1620 Hollywood Rd, 1073 Hollywood Rd, 1090 Hollywood Rd, 385 Holly St NW, all Atlanta GA 30318) match the 'Hollywood' community named on dwellcommunities.com/hollywood. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "102",
+    "385",
+    "1073",
+    "1090",
+    "1620",
+    "30318"
+   ],
+   "body": ""
+  },
+  "01d6cd88-d52e-41cf-9972-407f490433b8": {
+   "record_id": "01d6cd88-d52e-41cf-9972-407f490433b8",
+   "account_id": "388c7da3-ae74-42ca-b4b0-95ccff35fb0f",
+   "first_name": "Muhammed",
+   "job_title": "Company Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "havenpropertymanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "5004 Onalaska Loop SE",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "388c7da3-ae74-42ca-b4b0-95ccff35fb0f",
+     "domain": "havenpropertymanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; ShowMeTheRent.com's Haven Property Management company page lists unit #3554, 5004 Onalaska Loop SE, Port Orchard WA 98367, at $2,950. Zillow's rental page for that exact address+ZIP (checked via Exa fetch) confirms 'Available now' with the latest 'Listed for rent' row dated 9/25/2026 at $2,950 \u2014 14 days as of 2026-10-09, which is under the 30-day with_days threshold, so classified no_days per rule."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "388c7da3-ae74-42ca-b4b0-95ccff35fb0f",
+     "domain": "havenpropertymanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "5004 Onalaska Loop SE",
+     "source_url": "https://www.zillow.com/homes/5004-Onalaska-Loop-SE-Port-Orchard,-WA-98367_rb/",
+     "evidence": "Address and price ($2,950, unit #3554) match the listing attributed to Haven Property Management on ShowMeTheRent.com's company page for the firm; havenpropertymanagement.com/rentals/ is the firm's own feed page Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "9",
+    "09",
+    "10",
+    "14",
+    "25",
+    "30",
+    "950",
+    "2026",
+    "3554",
+    "5004",
+    "98367"
+   ],
+   "body": ""
+  },
+  "0c59d2da-10a9-4ef7-8733-43737fbe6ae6": {
+   "record_id": "0c59d2da-10a9-4ef7-8733-43737fbe6ae6",
+   "account_id": "467ce667-92e4-4013-b80c-91c5760541f6",
+   "first_name": "Kevin",
+   "job_title": "President & Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "mmgapts.com",
+   "use_case": "sales",
+   "campaign_ids": [
+    "li-sales-l4-luka-no-note"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Reserve at Rock Creek",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "467ce667-92e4-4013-b80c-91c5760541f6",
+     "domain": "mmgapts.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Metropolitan Companies (mmgapts.com) is an apartment-community operator (Reading/Berks County, Lehigh Valley, Central PA regions). Its own site lists active communities with 'NOW LEASING' copy, e.g. Reserve at Rock Creek (Gettysburg), Reserve at River's Edge (Harrisburg), Reserve at Palmer Pointe (Easton). No per-unit days-on-market numbers exist since leasing is managed via RentCafe (link to rentcafe.com found on the homepage), not per-address Zillow/MLS listings."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "467ce667-92e4-4013-b80c-91c5760541f6",
+     "domain": "mmgapts.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Reserve at Rock Creek",
+     "source_url": "https://mmgapts.com/central-pennsylvania/",
+     "evidence": "Listed on mmgapts.com's own Central Pennsylvania communities page with marketing copy 'NOW LEASING \u2013 Discover elevated living at our brand-new luxury apartments in Gettysburg...' and address 1115 York Road, Gettysburg, PA 17325. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1115",
+    "17325"
+   ],
+   "body": ""
+  },
+  "de2d8ff8-ee06-4e11-8955-1eb79707731b": {
+   "record_id": "de2d8ff8-ee06-4e11-8955-1eb79707731b",
+   "account_id": "364297f4-5921-4886-b0d3-69fc17af9616",
+   "first_name": "John",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "peakpropertygroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1482 Summit Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "364297f4-5921-4886-b0d3-69fc17af9616",
+     "domain": "peakpropertygroup.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; peakpropertygroup.com/listings/detail/0a38bef0-ac5c-49e3-8718-ac39767eb90d shows 1482 Summit Street, Columbus OH 43201, a 2-bedroom available Fall 2026, explicitly 'Professionally managed by Peak Property Group', checked 2026-10-09. Zillow's rental page for this exact address+ZIP (checked via Exa fetch) shows only a Rent Zestimate with no active listing or price history, so no days-on-market signal exists there."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "364297f4-5921-4886-b0d3-69fc17af9616",
+     "domain": "peakpropertygroup.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "1482 Summit Street",
+     "source_url": "https://www.peakpropertygroup.com/listings/detail/0a38bef0-ac5c-49e3-8718-ac39767eb90d",
+     "evidence": "Listed directly on peakpropertygroup.com's own listings/detail page; description states 'Professionally managed by Peak Property Group' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "2",
+    "3",
+    "5",
+    "09",
+    "10",
+    "38",
+    "49",
+    "90",
+    "1482",
+    "2026",
+    "8718",
+    "39767",
+    "43201"
+   ],
+   "body": ""
+  },
+  "0364b569-ebd3-46a0-849f-b635ca178369": {
+   "record_id": "0364b569-ebd3-46a0-849f-b635ca178369",
+   "account_id": "40c12829-acbb-4d11-bd02-590855fac5a9",
+   "first_name": "Divya",
+   "job_title": "Assistant Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "adaracommunities.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Arbor Village Townhomes",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "40c12829-acbb-4d11-bd02-590855fac5a9",
+     "domain": "adaracommunities.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; adaracommunities.com forwards to adaraliving.com / adaraportal.yottareal.com, a Houston-based multifamily manager across TX/FL/OH (adaraliving.com/about/). har.com's management-filtered search for 'Adara Communities' returns 69 communities, including Arbor Village Townhomes at 6298 Ludington St, Houston TX 77035, checked 2026-10-09."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "40c12829-acbb-4d11-bd02-590855fac5a9",
+     "domain": "adaracommunities.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Arbor Village Townhomes",
+     "source_url": "https://www.har.com/arbor-village-townhomes-houston-tx/apartment_1660A",
+     "evidence": "har.com's apartment search is filtered by management=Adara+Communities, which lists this community under the firm's name Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "09",
+    "10",
+    "69",
+    "2026",
+    "6298",
+    "77035"
+   ],
+   "body": ""
+  },
+  "194169f2-c2bd-4d7b-880e-2bd2f1b387f7": {
+   "record_id": "194169f2-c2bd-4d7b-880e-2bd2f1b387f7",
+   "account_id": "45979d15-076d-4509-92bd-9453ff548e37",
+   "first_name": "Xuanzhong",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "tripalink.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1360 W 35th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "45979d15-076d-4509-92bd-9453ff548e37",
+     "domain": "tripalink.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; tripalink.com/apartments/los-angeles/usc-off-campus-student-housing/50000084 shows 1360 W 35th St, Los Angeles CA 90007 with 22 rooms available from $1,098/mo, checked 2026-10-09. Tripalink runs co-living/student housing per-building (apartment-community model: units live only on each building's page); no per-room days-on-market data is published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "45979d15-076d-4509-92bd-9453ff548e37",
+     "domain": "tripalink.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "1360 W 35th St",
+     "source_url": "https://tripalink.com/apartments/los-angeles/usc-off-campus-student-housing/50000084",
+     "evidence": "Listed directly on tripalink.com's own property page Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "09",
+    "10",
+    "22",
+    "35",
+    "098",
+    "1360",
+    "2026",
+    "90007",
+    "50000084"
+   ],
+   "body": ""
+  },
+  "32f589a8-ea4a-4f63-af5b-3e7263f4308f": {
+   "record_id": "32f589a8-ea4a-4f63-af5b-3e7263f4308f",
+   "account_id": "421a6a4a-1064-41c9-9313-9f7b86cded85",
+   "first_name": "Dominique",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "stonecreekliving.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Park West",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "421a6a4a-1064-41c9-9313-9f7b86cded85",
+     "domain": "stonecreekliving.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; stonecreekliving.com/communities/park-west/ shows Park West, a StoneCreek-managed pet-friendly apartment community at 10901 Jaynes Plaza, Omaha NE 68164, checked 2026-10-09. StoneCreek's About page describes it as a multifamily operator with 10,000+ units nationally, confirming the apartment-community model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "421a6a4a-1064-41c9-9313-9f7b86cded85",
+     "domain": "stonecreekliving.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Park West",
+     "source_url": "https://stonecreekliving.com/communities/park-west/",
+     "evidence": "Listed directly on stonecreekliving.com's own Communities page Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "09",
+    "10",
+    "000",
+    "2026",
+    "10901",
+    "68164"
+   ],
+   "body": ""
+  },
+  "c3a93268-c349-4f50-aa80-502b14e46780": {
+   "record_id": "c3a93268-c349-4f50-aa80-502b14e46780",
+   "account_id": "47496e76-ec40-466d-b736-9e4c2946d417",
+   "first_name": "Mirian",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "karyamanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Providence at Baytown",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "47496e76-ec40-466d-b736-9e4c2946d417",
+     "domain": "karyamanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; KPM Property Management (karyamanagement.com, Houston, TX) is a multifamily apartment-community operator managing 26 named communities (Providence at Baytown, Marina Club, Bay Oaks, Brickyard Flats, etc.) through its apartment-search portal. No per-unit addresses or days-on-market exist in this model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "47496e76-ec40-466d-b736-9e4c2946d417",
+     "domain": "karyamanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Providence at Baytown",
+     "source_url": "https://karyamanagement.com/contact/",
+     "evidence": "Listed under 'Communities We Manage' on karyamanagement.com/contact/, which the site states is operated by KPM Property Management, LLC (also doing business as 'Karya Property Management'). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "26"
+   ],
+   "body": ""
+  },
+  "c9d35700-df74-4dd8-b2d3-5c01ea46b97a": {
+   "record_id": "c9d35700-df74-4dd8-b2d3-5c01ea46b97a",
+   "account_id": "377d7514-382b-4748-bd11-26dc77230273",
+   "first_name": "Cristina",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "lisspropertygroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Arendell Avenue Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "377d7514-382b-4748-bd11-26dc77230273",
+     "domain": "lisspropertygroup.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; lisspropertygroup.com/find-an-apartment/ lists Arendell Avenue Apartments at 4308 Arendell Avenue, Philadelphia PA 19114 among its 18 apartment communities (homepage states 'Choose from one of our 18 apartment communities'); the community's own RentCafe property page shows an available 1-bedroom floor plan, checked 2026-10-09."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "377d7514-382b-4748-bd11-26dc77230273",
+     "domain": "lisspropertygroup.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Arendell Avenue Apartments",
+     "source_url": "https://www.lisspropertygroup.com/apartments/pa/philadelphia/arendell-avenue-apartments/default",
+     "evidence": "Listed directly on lisspropertygroup.com's own Find an Apartment page and its RentCafe-powered property page Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "09",
+    "10",
+    "18",
+    "2026",
+    "4308",
+    "19114"
+   ],
+   "body": ""
+  },
+  "01d187e7-7931-47dd-a58d-efb3a7ac3a0e": {
+   "record_id": "01d187e7-7931-47dd-a58d-efb3a7ac3a0e",
+   "account_id": "421a6a4a-1064-41c9-9313-9f7b86cded85",
+   "first_name": "Elveera",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "stonecreekliving.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Park West",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "421a6a4a-1064-41c9-9313-9f7b86cded85",
+     "domain": "stonecreekliving.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; stonecreekliving.com/communities/park-west/ shows Park West, a StoneCreek-managed pet-friendly apartment community at 10901 Jaynes Plaza, Omaha NE 68164, checked 2026-10-09. StoneCreek's About page describes it as a multifamily operator with 10,000+ units nationally, confirming the apartment-community model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "421a6a4a-1064-41c9-9313-9f7b86cded85",
+     "domain": "stonecreekliving.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Park West",
+     "source_url": "https://stonecreekliving.com/communities/park-west/",
+     "evidence": "Listed directly on stonecreekliving.com's own Communities page Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "09",
+    "10",
+    "000",
+    "2026",
+    "10901",
+    "68164"
+   ],
+   "body": ""
+  },
+  "11d8f1ab-ad75-446e-9115-bc4465a32c1b": {
+   "record_id": "11d8f1ab-ad75-446e-9115-bc4465a32c1b",
+   "account_id": "42b17a03-76f7-4577-8e34-c866e84b50b8",
+   "first_name": "Jessica",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "pmrcompanies.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Stables at English Station",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "42b17a03-76f7-4577-8e34-c866e84b50b8",
+     "domain": "pmrcompanies.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; pmrcompanies.com's own site is a splash/contact page with no public availability listing found (a guessed pmrcompanies.com/our-communities/ URL returned not-found, and search found no own-domain listings page). Apartments.com's PMC page for 'PMR Companies' lists The Stables at English Station, 14735 Stable Gate Pl, Louisville KY 40299, checked 2026-10-09. Note: pmrproperties.com (Council Bluffs, IA) is a different entity and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "42b17a03-76f7-4577-8e34-c866e84b50b8",
+     "domain": "pmrcompanies.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "The Stables at English Station",
+     "source_url": "https://www.apartments.com/pmc/pmr-companies/vq0zd1e/",
+     "evidence": "Apartments.com's property-management-company page names PMR Companies and lists this community in its 49-community, 7,569-unit portfolio Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "7",
+    "09",
+    "10",
+    "49",
+    "569",
+    "2026",
+    "14735",
+    "40299"
+   ],
+   "body": ""
+  },
+  "17ca8728-50be-497a-b123-5a39bdfd98c8": {
+   "record_id": "17ca8728-50be-497a-b123-5a39bdfd98c8",
+   "account_id": "40c12829-acbb-4d11-bd02-590855fac5a9",
+   "first_name": "Tanya",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "adaracommunities.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Arbor Village Townhomes",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "40c12829-acbb-4d11-bd02-590855fac5a9",
+     "domain": "adaracommunities.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; adaracommunities.com forwards to adaraliving.com / adaraportal.yottareal.com, a Houston-based multifamily manager across TX/FL/OH (adaraliving.com/about/). har.com's management-filtered search for 'Adara Communities' returns 69 communities, including Arbor Village Townhomes at 6298 Ludington St, Houston TX 77035, checked 2026-10-09."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "40c12829-acbb-4d11-bd02-590855fac5a9",
+     "domain": "adaracommunities.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Arbor Village Townhomes",
+     "source_url": "https://www.har.com/arbor-village-townhomes-houston-tx/apartment_1660A",
+     "evidence": "har.com's apartment search is filtered by management=Adara+Communities, which lists this community under the firm's name Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "09",
+    "10",
+    "69",
+    "2026",
+    "6298",
+    "77035"
+   ],
+   "body": ""
+  },
+  "80c75a4d-5b10-4650-85da-de7bfae167bf": {
+   "record_id": "80c75a4d-5b10-4650-85da-de7bfae167bf",
+   "account_id": "47496e76-ec40-466d-b736-9e4c2946d417",
+   "first_name": "Samantha",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "karyamanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Providence at Baytown",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "47496e76-ec40-466d-b736-9e4c2946d417",
+     "domain": "karyamanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; KPM Property Management (karyamanagement.com, Houston, TX) is a multifamily apartment-community operator managing 26 named communities (Providence at Baytown, Marina Club, Bay Oaks, Brickyard Flats, etc.) through its apartment-search portal. No per-unit addresses or days-on-market exist in this model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "47496e76-ec40-466d-b736-9e4c2946d417",
+     "domain": "karyamanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Providence at Baytown",
+     "source_url": "https://karyamanagement.com/contact/",
+     "evidence": "Listed under 'Communities We Manage' on karyamanagement.com/contact/, which the site states is operated by KPM Property Management, LLC (also doing business as 'Karya Property Management'). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "26"
+   ],
+   "body": ""
+  },
+  "36971575-77a1-4ceb-854e-4800a9d25aa1": {
+   "record_id": "36971575-77a1-4ceb-854e-4800a9d25aa1",
+   "account_id": "36075fb4-08f6-499b-b228-76c27a0cd24d",
+   "first_name": "Anna",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "kands.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "521 Kains Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "36075fb4-08f6-499b-b228-76c27a0cd24d",
+     "domain": "kands.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; RentalSource's page for 521 Kains Ave, Albany, CA states it 'was advertised by K&S Co on August 7, 2026... last updated on August 19, 2026... last checked [August 22, 2026]', Listing Status: Active, 1bd/1ba, $2,145/mo. Today is 2026-10-09, so days = 63 (Oct 9 minus Aug 7), within the 30-69 window. kands.com's own /vacancies page is JS-rendered (returned 0 results to a plain fetch) so it could not be directly re-checked today; rentable.co's more recent cross-listing of the same address as 'Available Now' is used as corroboration that it is still on the market."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "36075fb4-08f6-499b-b228-76c27a0cd24d",
+     "domain": "kands.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "521 Kains Ave",
+     "source_url": "https://www.rentalsource.com/details/521-kains-ave-albany-ca-84148673/",
+     "evidence": "RentalSource's listing explicitly states 'Managed by: K&S Co' with phone (510) 528-1900, which matches K&S Company's own published number exactly; a separate aggregator (rentable.co, in a nearby El Cerrito building's listing page) also shows '521 Kains Ave, Albany, CA -- 1 BR | Available Now' confirming it is currently on the market."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "36075fb4-08f6-499b-b228-76c27a0cd24d",
+     "domain": "kands.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.rentalsource.com/details/521-kains-ave-albany-ca-84148673/",
+     "evidence": "other; 2026-10-09 minus listed 2026-08-07"
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "1",
+    "2",
+    "7",
+    "9",
+    "07",
+    "08",
+    "09",
+    "10",
+    "19",
+    "22",
+    "30",
+    "63",
+    "69",
+    "145",
+    "510",
+    "521",
+    "528",
+    "1900",
+    "2026"
+   ],
+   "body": ""
+  },
+  "ab65b3ba-8ffd-4a2e-9472-7bae151cc738": {
+   "record_id": "ab65b3ba-8ffd-4a2e-9472-7bae151cc738",
+   "account_id": "467ce667-92e4-4013-b80c-91c5760541f6",
+   "first_name": "Abbas",
+   "job_title": "Leasing Agent Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "mmgapts.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Reserve at Rock Creek",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "467ce667-92e4-4013-b80c-91c5760541f6",
+     "domain": "mmgapts.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Metropolitan Companies (mmgapts.com) is an apartment-community operator (Reading/Berks County, Lehigh Valley, Central PA regions). Its own site lists active communities with 'NOW LEASING' copy, e.g. Reserve at Rock Creek (Gettysburg), Reserve at River's Edge (Harrisburg), Reserve at Palmer Pointe (Easton). No per-unit days-on-market numbers exist since leasing is managed via RentCafe (link to rentcafe.com found on the homepage), not per-address Zillow/MLS listings."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "467ce667-92e4-4013-b80c-91c5760541f6",
+     "domain": "mmgapts.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Reserve at Rock Creek",
+     "source_url": "https://mmgapts.com/central-pennsylvania/",
+     "evidence": "Listed on mmgapts.com's own Central Pennsylvania communities page with marketing copy 'NOW LEASING \u2013 Discover elevated living at our brand-new luxury apartments in Gettysburg...' and address 1115 York Road, Gettysburg, PA 17325. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1115",
+    "17325"
+   ],
+   "body": ""
+  },
+  "1bfea1d1-2625-423b-ba6f-55066eeb3d7e": {
+   "record_id": "1bfea1d1-2625-423b-ba6f-55066eeb3d7e",
+   "account_id": "45f8cdc2-69e4-4e81-9251-cbcf64dde196",
+   "first_name": "Bryan",
+   "job_title": "CEO and Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "tiptongroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "27TwentySeven",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "45f8cdc2-69e4-4e81-9251-cbcf64dde196",
+     "domain": "tiptongroup.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; tiptongroup.com/search/ lists residential communities managed by Tipton, including 27TwentySeven at 2727 Kings Road, Dallas TX, checked 2026-10-09. Tipton describes itself as a boutique PM firm (35+ years, property-management only); no per-unit days-on-market data is published for its communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "45f8cdc2-69e4-4e81-9251-cbcf64dde196",
+     "domain": "tiptongroup.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "27TwentySeven",
+     "source_url": "https://www.tiptongroup.com/search/",
+     "evidence": "Listed directly on tiptongroup.com's own Communities/search page Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "09",
+    "10",
+    "27",
+    "35",
+    "2026",
+    "2727"
+   ],
+   "body": ""
+  },
+  "21561f79-55d6-4418-bfd0-1976b1c48dcc": {
+   "record_id": "21561f79-55d6-4418-bfd0-1976b1c48dcc",
+   "account_id": "35a6458f-fb5b-4fb4-9ca7-4767dddaa6f1",
+   "first_name": "Jeffrey",
+   "job_title": "COS \u2013 President / CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "foresidemanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "497 Cumberland Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "35a6458f-fb5b-4fb4-9ca7-4767dddaa6f1",
+     "domain": "foresidemanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; RentalSource's listing for 493-497 Cumberland Ave #1, Portland, ME states it 'was advertised by Foreside Real Estate Management on August 6, 2026... last updated on September 29, 2026... last checked today [Oct 1, 2026]', Listing Status: Active. Today is 2026-10-09, so days = 64 (Oct 9 minus Aug 6), within the 30-69 window. The same unit is still shown live on Foreside's own AppFolio feed today. Zillow has no active rental page for this address (it resolves to an off-market for-sale Zestimate); no MLS mirror, Zumper, or HotPads listing with a date was found for it, so the RentalSource advertised-date is used (days_signal: 'other')."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "35a6458f-fb5b-4fb4-9ca7-4767dddaa6f1",
+     "domain": "foresidemanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "497 Cumberland Ave",
+     "source_url": "https://www.rentalsource.com/details/493497-cumberland-ave-portland-me-84144644/",
+     "evidence": "Listed live today on Foreside's own AppFolio feed (foresidemanagement.appfolio.com/listings) as '1BR/1BA Available Fall 2026!!! 497 Cumberland Ave., Unit 1, Portland, ME 04101'; RentalSource's mirror of the same unit (84144644) explicitly states 'presented by Foreside Real Estate Management' and gives the sourced advertised date. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "35a6458f-fb5b-4fb4-9ca7-4767dddaa6f1",
+     "domain": "foresidemanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_days",
+     "value": "64",
+     "source_url": "https://www.rentalsource.com/details/493497-cumberland-ave-portland-me-84144644/",
+     "evidence": "other; 2026-10-09 minus listed 2026-08-06"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "6",
+    "9",
+    "06",
+    "08",
+    "09",
+    "10",
+    "29",
+    "30",
+    "64",
+    "69",
+    "493",
+    "497",
+    "2026",
+    "04101",
+    "84144644"
+   ],
+   "body": ""
+  },
+  "50e0a11d-9631-4d9c-abbf-0146a9d9dd6e": {
+   "record_id": "50e0a11d-9631-4d9c-abbf-0146a9d9dd6e",
+   "account_id": "48f89ade-0123-4a49-a40b-73f2f8e5142a",
+   "first_name": "Erica",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "athomeapartments.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2BR/2BA at Park Place Estates",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "48f89ade-0123-4a49-a40b-73f2f8e5142a",
+     "domain": "athomeapartments.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; At Home Apartments (AHA) operates 70+ named apartment communities across the Twin Cities/St. Cloud area (per athomeapartments.com homepage: '70+ Communities, 4,500+ Apartment Homes'). Their AppFolio feed (athomeapartments.appfolio.com/listings) lists individual units within those communities, including '2 BR/2 BA at Park Place Estates $1,000 Off 1st Full month rent W/ 12 Month Lease' at 3720 W St Germain - 112, St Cloud, MN 56301, Available 9/1/26 -- a rent concession suggesting it has sat vacant a while."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "48f89ade-0123-4a49-a40b-73f2f8e5142a",
+     "domain": "athomeapartments.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the 2BR/2BA at Park Place Estates",
+     "source_url": "https://athomeapartments.appfolio.com/listings",
+     "evidence": "Listed directly on At Home Apartments' own AppFolio feed (athomeapartments.appfolio.com/listings), which the firm links to from athomeapartments.com; the unit is inside Park Place Estates, one of AHA's named communities, which also appears on athomeapartments.com/apartments/. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "9",
+    "12",
+    "26",
+    "70",
+    "000",
+    "112",
+    "500",
+    "3720",
+    "56301"
+   ],
+   "body": ""
+  },
+  "73cc9f7a-8c8d-43b8-91f5-37425de6d174": {
+   "record_id": "73cc9f7a-8c8d-43b8-91f5-37425de6d174",
+   "account_id": "3bfb87fe-61a7-4ae4-b9db-5d57defe220f",
+   "first_name": "Ryan",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "dwell-communities.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the unit at Hollywood",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3bfb87fe-61a7-4ae4-b9db-5d57defe220f",
+     "domain": "dwell-communities.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Dwell Communities (dwellcommunities.com) manages scattered-site apartment buildings branded as communities (Hollywood, The View, Westside-3). Its AppFolio feed (fiftyeightplace.appfolio.com/listings) shows 102 live unit listings today across Atlanta GA, Marietta GA, Decatur GA, East Point GA and Texarkana AR addresses, each with photos and address/unit numbers, but the page does not expose a listed-date or days-on-market figure per listing via the static feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3bfb87fe-61a7-4ae4-b9db-5d57defe220f",
+     "domain": "dwell-communities.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "the unit at Hollywood",
+     "source_url": "https://fiftyeightplace.appfolio.com/listings",
+     "evidence": "dwellcommunities.com's own homepage links its resident/leasing sign-in to fiftyeightplace.appfolio.com. That AppFolio feed's addresses (1620 Hollywood Rd, 1073 Hollywood Rd, 1090 Hollywood Rd, 385 Holly St NW, all Atlanta GA 30318) match the 'Hollywood' community named on dwellcommunities.com/hollywood. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "102",
+    "385",
+    "1073",
+    "1090",
+    "1620",
+    "30318"
+   ],
+   "body": ""
+  },
+  "adc70dad-f764-421e-80de-c0bebe0e2d3f": {
+   "record_id": "adc70dad-f764-421e-80de-c0bebe0e2d3f",
+   "account_id": "475ead2b-8af1-4d7f-82a5-d399ea2e89cd",
+   "first_name": "David",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "riedman.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Neisner",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "475ead2b-8af1-4d7f-82a5-d399ea2e89cd",
+     "domain": "riedman.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Riedman (riedman.com) operates apartment communities across NY and PA (Erie, Rochester, Geneseo, Fairview, etc.), listed by city on its own site. No per-unit addresses or Zillow-style days-on-market apply to this community-leasing model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "475ead2b-8af1-4d7f-82a5-d399ea2e89cd",
+     "domain": "riedman.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "The Neisner",
+     "source_url": "https://riedman.com/city/rochester-ny/",
+     "evidence": "Named and described on riedman.com's own Rochester, NY city page: 'Enjoy vibrant downtown living in Rochester's East End at The Neisner.' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [],
+   "body": ""
+  },
+  "5bb0cd76-8e7d-4108-9339-5c7d601ed704": {
+   "record_id": "5bb0cd76-8e7d-4108-9339-5c7d601ed704",
+   "account_id": "45f8cdc2-69e4-4e81-9251-cbcf64dde196",
+   "first_name": "Patrick",
+   "job_title": "Regional Vice President",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "tiptongroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "27TwentySeven",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "45f8cdc2-69e4-4e81-9251-cbcf64dde196",
+     "domain": "tiptongroup.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; tiptongroup.com/search/ lists residential communities managed by Tipton, including 27TwentySeven at 2727 Kings Road, Dallas TX, checked 2026-10-09. Tipton describes itself as a boutique PM firm (35+ years, property-management only); no per-unit days-on-market data is published for its communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "45f8cdc2-69e4-4e81-9251-cbcf64dde196",
+     "domain": "tiptongroup.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "27TwentySeven",
+     "source_url": "https://www.tiptongroup.com/search/",
+     "evidence": "Listed directly on tiptongroup.com's own Communities/search page Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "09",
+    "10",
+    "27",
+    "35",
+    "2026",
+    "2727"
+   ],
+   "body": ""
+  },
+  "b45a6d00-2b03-4a47-bab9-0979f0f508f9": {
+   "record_id": "b45a6d00-2b03-4a47-bab9-0979f0f508f9",
+   "account_id": "47496e76-ec40-466d-b736-9e4c2946d417",
+   "first_name": "Denise",
+   "job_title": "Sr. Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "karyamanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Providence at Baytown",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "47496e76-ec40-466d-b736-9e4c2946d417",
+     "domain": "karyamanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; KPM Property Management (karyamanagement.com, Houston, TX) is a multifamily apartment-community operator managing 26 named communities (Providence at Baytown, Marina Club, Bay Oaks, Brickyard Flats, etc.) through its apartment-search portal. No per-unit addresses or days-on-market exist in this model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "47496e76-ec40-466d-b736-9e4c2946d417",
+     "domain": "karyamanagement.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Providence at Baytown",
+     "source_url": "https://karyamanagement.com/contact/",
+     "evidence": "Listed under 'Communities We Manage' on karyamanagement.com/contact/, which the site states is operated by KPM Property Management, LLC (also doing business as 'Karya Property Management'). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "26"
+   ],
+   "body": ""
+  },
+  "70bc69bc-bc47-4660-9ed5-de149bb2b6cf": {
+   "record_id": "70bc69bc-bc47-4660-9ed5-de149bb2b6cf",
+   "account_id": "42b17a03-76f7-4577-8e34-c866e84b50b8",
+   "first_name": "April",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "pmrcompanies.com",
+   "use_case": "sales",
+   "campaign_ids": [
+    "li-sales-l4-mahan-no-note"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Stables at English Station",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "42b17a03-76f7-4577-8e34-c866e84b50b8",
+     "domain": "pmrcompanies.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; pmrcompanies.com's own site is a splash/contact page with no public availability listing found (a guessed pmrcompanies.com/our-communities/ URL returned not-found, and search found no own-domain listings page). Apartments.com's PMC page for 'PMR Companies' lists The Stables at English Station, 14735 Stable Gate Pl, Louisville KY 40299, checked 2026-10-09. Note: pmrproperties.com (Council Bluffs, IA) is a different entity and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "42b17a03-76f7-4577-8e34-c866e84b50b8",
+     "domain": "pmrcompanies.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "The Stables at English Station",
+     "source_url": "https://www.apartments.com/pmc/pmr-companies/vq0zd1e/",
+     "evidence": "Apartments.com's property-management-company page names PMR Companies and lists this community in its 49-community, 7,569-unit portfolio Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "7",
+    "09",
+    "10",
+    "49",
+    "569",
+    "2026",
+    "14735",
+    "40299"
+   ],
+   "body": ""
+  },
+  "115ecca7-f94b-4dd0-a42e-8b912764385a": {
+   "record_id": "115ecca7-f94b-4dd0-a42e-8b912764385a",
+   "account_id": "45979d15-076d-4509-92bd-9453ff548e37",
+   "first_name": "Lucas",
+   "job_title": "Vice President Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "tripalink.com",
+   "use_case": "sales",
+   "campaign_ids": [
+    "li-sales-l4-luka-no-note"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1360 W 35th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "45979d15-076d-4509-92bd-9453ff548e37",
+     "domain": "tripalink.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; tripalink.com/apartments/los-angeles/usc-off-campus-student-housing/50000084 shows 1360 W 35th St, Los Angeles CA 90007 with 22 rooms available from $1,098/mo, checked 2026-10-09. Tripalink runs co-living/student housing per-building (apartment-community model: units live only on each building's page); no per-room days-on-market data is published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "45979d15-076d-4509-92bd-9453ff548e37",
+     "domain": "tripalink.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "1360 W 35th St",
+     "source_url": "https://tripalink.com/apartments/los-angeles/usc-off-campus-student-housing/50000084",
+     "evidence": "Listed directly on tripalink.com's own property page Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "09",
+    "10",
+    "22",
+    "35",
+    "098",
+    "1360",
+    "2026",
+    "90007",
+    "50000084"
+   ],
+   "body": ""
+  },
+  "19c66040-2443-484f-be81-4913bde9847e": {
+   "record_id": "19c66040-2443-484f-be81-4913bde9847e",
+   "account_id": "40c12829-acbb-4d11-bd02-590855fac5a9",
+   "first_name": "Dana",
+   "job_title": "Regional Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "adaracommunities.com",
+   "use_case": "sales",
+   "campaign_ids": [
+    "li-sales-l4-luka-note"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Arbor Village Townhomes",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "40c12829-acbb-4d11-bd02-590855fac5a9",
+     "domain": "adaracommunities.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; adaracommunities.com forwards to adaraliving.com / adaraportal.yottareal.com, a Houston-based multifamily manager across TX/FL/OH (adaraliving.com/about/). har.com's management-filtered search for 'Adara Communities' returns 69 communities, including Arbor Village Townhomes at 6298 Ludington St, Houston TX 77035, checked 2026-10-09."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "40c12829-acbb-4d11-bd02-590855fac5a9",
+     "domain": "adaracommunities.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Arbor Village Townhomes",
+     "source_url": "https://www.har.com/arbor-village-townhomes-houston-tx/apartment_1660A",
+     "evidence": "har.com's apartment search is filtered by management=Adara+Communities, which lists this community under the firm's name Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "09",
+    "10",
+    "69",
+    "2026",
+    "6298",
+    "77035"
+   ],
+   "body": ""
+  },
+  "7d80b741-8194-44e0-b81d-da39a67392df": {
+   "record_id": "7d80b741-8194-44e0-b81d-da39a67392df",
+   "account_id": "421a6a4a-1064-41c9-9313-9f7b86cded85",
+   "first_name": "Lisa",
+   "job_title": "Vice President, Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "stonecreekliving.com",
+   "use_case": "sales",
+   "campaign_ids": [
+    "li-sales-l4-mahan-no-note"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Park West",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "421a6a4a-1064-41c9-9313-9f7b86cded85",
+     "domain": "stonecreekliving.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; stonecreekliving.com/communities/park-west/ shows Park West, a StoneCreek-managed pet-friendly apartment community at 10901 Jaynes Plaza, Omaha NE 68164, checked 2026-10-09. StoneCreek's About page describes it as a multifamily operator with 10,000+ units nationally, confirming the apartment-community model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "421a6a4a-1064-41c9-9313-9f7b86cded85",
+     "domain": "stonecreekliving.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Park West",
+     "source_url": "https://stonecreekliving.com/communities/park-west/",
+     "evidence": "Listed directly on stonecreekliving.com's own Communities page Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "09",
+    "10",
+    "000",
+    "2026",
+    "10901",
+    "68164"
+   ],
+   "body": ""
+  },
+  "197590b7-b511-49b5-b6c0-64fceb3dd0cc": {
+   "record_id": "197590b7-b511-49b5-b6c0-64fceb3dd0cc",
+   "account_id": "3ad0650a-97d1-4412-b3db-c46fbeadf9ed",
+   "first_name": "Amanda",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "aorealtycorp.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Hilltop Garden Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3ad0650a-97d1-4412-b3db-c46fbeadf9ed",
+     "domain": "aorealtycorp.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; aorealtycorp.com/search?view=grid lists 24 available properties across the firm's Property Type filters (Apartment Communities, Affordable Rental Housing, Student Housing Communities, Single Family Homes, Commercial Properties). 100 Hilltop Drive, Redding CA 96003 (Hilltop Garden Apartments) has its own detail page on aorealtycorp.com describing remodeled 2-bedroom floor plans, checked 2026-10-09."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3ad0650a-97d1-4412-b3db-c46fbeadf9ed",
+     "domain": "aorealtycorp.com",
+     "found_at": "2026-10-09",
+     "expires_at": "2026-10-11",
+     "name": "listing_name",
+     "value": "Hilltop Garden Apartments",
+     "source_url": "https://aorealtycorp.com/detail/100-hilltop-drive-redding-CA-96003/817",
+     "evidence": "Listed directly on aorealtycorp.com's own Available Properties grid and detail page, with a firm-branded contact (hilltopgarden@aorealtycorp.com) Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "09",
+    "10",
+    "24",
+    "100",
+    "2026",
+    "96003"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "37297c3b-14c8-419b-b488-34769ac01e53",
+    "07f093e0-1f02-4fae-979e-604c08f6540b",
+    "27bed75d-b458-453b-a577-102dee918057",
+    "abd78048-1e9b-4a7f-9782-2983255067a5",
+    "01d6cd88-d52e-41cf-9972-407f490433b8",
+    "0c59d2da-10a9-4ef7-8733-43737fbe6ae6",
+    "de2d8ff8-ee06-4e11-8955-1eb79707731b",
+    "0364b569-ebd3-46a0-849f-b635ca178369",
+    "194169f2-c2bd-4d7b-880e-2bd2f1b387f7",
+    "32f589a8-ea4a-4f63-af5b-3e7263f4308f"
+   ],
+   [
+    "c3a93268-c349-4f50-aa80-502b14e46780",
+    "c9d35700-df74-4dd8-b2d3-5c01ea46b97a",
+    "01d187e7-7931-47dd-a58d-efb3a7ac3a0e",
+    "11d8f1ab-ad75-446e-9115-bc4465a32c1b",
+    "17ca8728-50be-497a-b123-5a39bdfd98c8",
+    "80c75a4d-5b10-4650-85da-de7bfae167bf",
+    "36971575-77a1-4ceb-854e-4800a9d25aa1",
+    "ab65b3ba-8ffd-4a2e-9472-7bae151cc738",
+    "1bfea1d1-2625-423b-ba6f-55066eeb3d7e",
+    "21561f79-55d6-4418-bfd0-1976b1c48dcc"
+   ],
+   [
+    "50e0a11d-9631-4d9c-abbf-0146a9d9dd6e",
+    "73cc9f7a-8c8d-43b8-91f5-37425de6d174",
+    "adc70dad-f764-421e-80de-c0bebe0e2d3f",
+    "5bb0cd76-8e7d-4108-9339-5c7d601ed704",
+    "b45a6d00-2b03-4a47-bab9-0979f0f508f9",
+    "70bc69bc-bc47-4660-9ed5-de149bb2b6cf",
+    "115ecca7-f94b-4dd0-a42e-8b912764385a",
+    "19c66040-2443-484f-be81-4913bde9847e",
+    "7d80b741-8194-44e0-b81d-da39a67392df",
+    "197590b7-b511-49b5-b6c0-64fceb3dd0cc"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "4ad974f3-831d-4c17-a100-3cccee9ab885",
+   "reason": "openers:not_sales",
+   "detail": "row 1 (paolinoproperties.com): lane content"
+  },
+  {
+   "id": "8feb4d49-40e0-4250-8e9e-79f272036923",
+   "reason": "openers:held",
+   "detail": "row 2 (lisspropertygroup.com): pick is held"
+  },
+  {
+   "id": "a4b44c40-246c-4617-8192-a29dd4f3458b",
+   "reason": "openers:held",
+   "detail": "row 3 (thenoblecompany.com): pick is held"
+  },
+  {
+   "id": "192d8a5d-03e7-4484-aed1-44ff13c7007b",
+   "reason": "openers:held",
+   "detail": "row 4 (mmprop.com): pick is held"
+  },
+  {
+   "id": "24745c1d-9b7c-466e-b05a-eafac38e4ebf",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (riedman.com): lane content"
+  },
+  {
+   "id": "8ac811f7-69a3-4c4c-b568-13203edb7500",
+   "reason": "openers:not_sales",
+   "detail": "row 12 (mmprop.com): lane content"
+  },
+  {
+   "id": "a54d6384-3e0b-4778-97be-9dd569edfcf3",
+   "reason": "openers:not_sales",
+   "detail": "row 13 (athomeapartments.com): lane content"
+  },
+  {
+   "id": "03482e56-5d1c-41bc-b0c6-a3634d794752",
+   "reason": "openers:no_listing",
+   "detail": "row 15 (irgens.com): listing_category none"
+  },
+  {
+   "id": "4708350b-5033-46ae-bff8-1a22e6a22fe8",
+   "reason": "openers:held",
+   "detail": "row 16 (simonedevelopment.com): pick is held"
+  },
+  {
+   "id": "01df7d42-ff42-4c0b-87a6-429c77432114",
+   "reason": "openers:not_sales",
+   "detail": "row 17 (pmrcompanies.com): lane content"
+  },
+  {
+   "id": "798f6172-296b-40f0-81fa-dc59ebf554df",
+   "reason": "openers:not_sales",
+   "detail": "row 21 (tiptongroup.com): lane content"
+  },
+  {
+   "id": "0364c425-5d9a-4c53-895d-7d8e84b5d9e1",
+   "reason": "openers:not_sales",
+   "detail": "row 25 (tiptongroup.com): lane content"
+  },
+  {
+   "id": "29b723d8-36ea-48fa-8837-72d13e003873",
+   "reason": "openers:not_sales",
+   "detail": "row 28 (tripalink.com): lane content"
+  },
+  {
+   "id": "1a31b036-df13-4c4e-b624-5246c7afa024",
+   "reason": "openers:held",
+   "detail": "row 30 (altusproperties.com): pick is held"
+  },
+  {
+   "id": "050ef19c-3446-4bbb-98e8-2da308bfb2db",
+   "reason": "openers:not_sales",
+   "detail": "row 32 (havenpropertymanagement.com): lane content"
+  },
+  {
+   "id": "0f59abbd-4e7d-4d04-a697-689fc6dfbc9b",
+   "reason": "openers:held",
+   "detail": "row 34 (hurleygroup.net): pick is held"
+  },
+  {
+   "id": "ef6674b6-96c9-48d2-ba4d-db1adcf36be5",
+   "reason": "openers:held",
+   "detail": "row 37 (kands.com): pick is held"
+  },
+  {
+   "id": "5bb21f9c-2573-48a1-afad-c538f89ed559",
+   "reason": "openers:no_listing",
+   "detail": "row 39 (irgens.com): listing_category none"
+  },
+  {
+   "id": "0696921b-a1c4-40e7-81a4-22ed2b6da40f",
+   "reason": "openers:not_sales",
+   "detail": "row 40 (b2kdevelopment.com): lane content"
+  },
+  {
+   "id": "bf31a27c-64e8-4e8b-962e-543b2a7cb13a",
+   "reason": "openers:held",
+   "detail": "row 41 (b2kdevelopment.com): pick is held"
+  },
+  {
+   "id": "14a3cbda-f833-4110-bdbb-e691dffc0623",
+   "reason": "openers:not_sales",
+   "detail": "row 42 (simonedevelopment.com): lane content"
+  },
+  {
+   "id": "570c67a4-f4e5-4ee8-86fa-281717cfea69",
+   "reason": "openers:not_sales",
+   "detail": "row 43 (simonedevelopment.com): lane content"
+  },
+  {
+   "id": "de2042c1-f930-4f7b-806d-60523916af96",
+   "reason": "openers:not_sales",
+   "detail": "row 46 (aorealtycorp.com): lane content"
+  },
+  {
+   "id": "51485541-6475-4b82-9cfb-1a8640437b4f",
+   "reason": "openers:held",
+   "detail": "row 47 (thenoblecompany.com): pick is held"
+  },
+  {
+   "id": "a5b871ae-8f8f-4cfc-a43d-f69ce6eab564",
+   "reason": "openers:held",
+   "detail": "row 49 (b2kdevelopment.com): pick is held"
+  },
+  {
+   "id": "d077f9c7-6b31-4cd5-9b2e-75e3821e1820",
+   "reason": "openers:held",
+   "detail": "row 52 (stonecreekliving.com): pick is held"
+  },
+  {
+   "id": "a02bd9d1-9cb1-436d-88bd-4cfeef9804af",
+   "reason": "openers:held",
+   "detail": "row 56 (mmgapts.com): pick is held"
+  },
+  {
+   "id": "4a89397b-3ece-4254-b0de-7ccde205982c",
+   "reason": "openers:held",
+   "detail": "row 58 (athomeapartments.com): pick is held"
+  },
+  {
+   "id": "0ec0292c-744e-4107-afbd-f2c0d311bdb4",
+   "reason": "openers:held",
+   "detail": "row 59 (paolinoproperties.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-09T17:38:09Z"
+}

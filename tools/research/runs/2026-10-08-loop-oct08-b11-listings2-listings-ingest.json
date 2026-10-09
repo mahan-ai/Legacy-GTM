@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-08-loop-oct08-b11-listings2-listings-ingest",
+ "label": "loop-oct08-b11-listings2-listings-ingest",
+ "started": "2026-10-08T22:40:01Z",
+ "ended": "2026-10-08T22:40:01Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-08-loop-oct08-b11-listings2",
+  "today": "2026-10-08",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-08-loop-oct08-b11-listings2-facts.json",
+  "facts_written": 5,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 1,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "25eeaa59-53e4-48a9-a368-fe3d0b71d5f1",
+    "domain": "northpacificproperties.com",
+    "name": "North Pacific Properties",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "1475dc35-8efc-49c5-9482-9e445dc716a2",
+    "domain": "eglproperties.com",
+    "name": "EGL Properties",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

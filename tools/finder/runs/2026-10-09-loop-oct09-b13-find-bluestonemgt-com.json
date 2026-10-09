@@ -1,0 +1,305 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-bluestonemgt-com",
+ "label": "loop-oct09-b13-find-bluestonemgt-com",
+ "started": "2026-10-09T12:04:06Z",
+ "ended": "2026-10-09T12:06:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.131
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:bluestonemgt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:bluestonemgt.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.502
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:bluestonemgt.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 62.955
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "xr:bluestonemgt.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Maddy / onsite manager"
+    },
+    {
+     "id": "xr:bluestonemgt.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Symphony / onsite manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:bluestonemgt.com:ACwAABPq6wsBhTaO1Ja3hB1BAsoZPDDtL8OLkvA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bluestonemgt.com:ACwAAAIUV6UB6WeXZLwkwlU8s1QkPxC9h3Vg_fg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bluestonemgt.com:ACwAAAI81dsBfpU9Qu9lTZvOyY46fBH74i6NapQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bluestonemgt.com:ACwAAD9REQcBxoA9rv8PBdYg9R4VUIcLavnOf9A",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:bluestonemgt.com:ACwAAAfZMJ0BXCSOSkoz_sYR8rnMh0aA7QQhPU8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bluestonemgt.com:ACwAADr4EIwBcCRfqNZDFxm0t-M2dMjbvg8cVhM",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Advisor"
+    },
+    {
+     "id": "li:bluestonemgt.com:ACwAAG8CYjIBLrHMhQ9fmVXWTi2vBi2BN22C5U0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bluestonemgt.com:ACwAAAYmdw8BrZhREziUC62CnS47ClU7LmbaxeY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bluestonemgt.com:ACwAAAJfjZcBYtxqh5SFlfs3MLX_AzROXX1Zw3o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bluestonemgt.com:tim-williams",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bluestonemgt.com:ACwAAAIUV6UB6WeXZLwkwlU8s1QkPxC9h3Vg_fg",
+     "reason": "label:company_mismatch",
+     "detail": "Prime Building Services LLC"
+    },
+    {
+     "id": "li:bluestonemgt.com:ACwAAAI81dsBfpU9Qu9lTZvOyY46fBH74i6NapQ",
+     "reason": "label:company_mismatch",
+     "detail": "Sperry Van Ness / Bluestone Hockley"
+    },
+    {
+     "id": "li:bluestonemgt.com:ACwAAB4YmswBTuMPICVhGdjmOwztFo9JvsbMXiY",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 46.922
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.096,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001464,
+  "total_usd": 0.0975,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0975,
+  "usd_per_person": 0.0244
+ },
+ "timings": {
+  "total_seconds": 122.537,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.131,
+   "linkedin": 11.502,
+   "website": 62.955,
+   "extract": 0.027,
+   "label": 46.922,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-bluestonemgt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-bluestonemgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0975,
+   "by_kind": {
+    "persona_profile": 0.096,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.00058,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bluestonemgt.com",
+    "record_id": "27022c8a-a97e-4384-ab5b-c61a939329be",
+    "identity": {
+     "attio_name": "Bluestone Real Estate Services",
+     "site_name": "Bluestone Real Estate Services",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bluestone-&-hockley-real-estate-services",
+     "linkedin": "https://www.linkedin.com/company/bluestone-&-hockley-real-estate-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.bluestonemgt.com/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

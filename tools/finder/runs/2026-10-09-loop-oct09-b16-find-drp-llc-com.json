@@ -1,0 +1,391 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-drp-llc-com",
+ "label": "loop-oct09-b16-find-drp-llc-com",
+ "started": "2026-10-09T12:04:58Z",
+ "ended": "2026-10-09T12:06:26Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.496
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:drp-llc.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:drp-llc.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.447
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 60.413
+  },
+  {
+   "name": "extract",
+   "arrived": 33,
+   "passed": 33,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.049
+  },
+  {
+   "name": "label",
+   "arrived": 44,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:drp-llc.com:ACwAAAAW4pcBqii0GEluW2hfu0vh3bA3H827x4k",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:drp-llc.com:ACwAAGu7k9cBAX7Ut1cx47r5u_Jl5fUslqiBXPA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:drp-llc.com:ACwAAD0IJioBRzFEv1CLvk9FfIWSSJASIPvjOH8",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Development"
+    },
+    {
+     "id": "li:drp-llc.com:ACwAABah0gYBJ0DOIxaSrGFcJ9cBdUed05yKbTE",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "web:drp-llc.com:alex-andyandrews",
+     "reason": "label:board_or_advisor",
+     "detail": "Executive Chairman"
+    },
+    {
+     "id": "web:drp-llc.com:joseph-murray",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Development"
+    },
+    {
+     "id": "web:drp-llc.com:gary-leclair",
+     "reason": "label:not_target",
+     "detail": "Vice President - Development"
+    },
+    {
+     "id": "web:drp-llc.com:pamela-castro",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:drp-llc.com:wesley-keener",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:drp-llc.com:jody-booth",
+     "reason": "label:not_target",
+     "detail": "Senior Construction Manager"
+    },
+    {
+     "id": "web:drp-llc.com:wendy-barns",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:drp-llc.com:deborah-joyner",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:drp-llc.com:colleen-ducker",
+     "reason": "label:not_target",
+     "detail": "Property Manager - NC"
+    },
+    {
+     "id": "web:drp-llc.com:jessica-kleckley",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:drp-llc.com:beth-hayes",
+     "reason": "label:not_target",
+     "detail": "Property Administrator"
+    },
+    {
+     "id": "web:drp-llc.com:gailan-wilson",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:drp-llc.com:lauren-bishop",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:drp-llc.com:chris-shrum",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:drp-llc.com:beth-hines",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:drp-llc.com:michael-rumfelt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:drp-llc.com:david-foster",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:drp-llc.com:edwin-romerotorres",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician - VA"
+    },
+    {
+     "id": "web:drp-llc.com:raymond-pressley",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:drp-llc.com:charles-henley",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:drp-llc.com:abigail-hall",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:drp-llc.com:jasper-hall",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "web:drp-llc.com:oscar-palma",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:drp-llc.com:james-james",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:drp-llc.com:kimberly-white",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:drp-llc.com:drew-whiteman",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:drp-llc.com:kevin-gunter",
+     "reason": "label:not_target",
+     "detail": "Maintenance Team \u2013 VA"
+    },
+    {
+     "id": "web:drp-llc.com:bryant-brown",
+     "reason": "label:not_target",
+     "detail": "Maintenance Team \u2013 VA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:drp-llc.com:ACwAAAGjZtEBDmqXDMIq1MaHCQIG-D13Qz7EDAs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.83
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000876,
+  "total_usd": 0.0889,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0889,
+  "usd_per_person": 0.0074
+ },
+ "timings": {
+  "total_seconds": 86.235,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.496,
+   "linkedin": 11.447,
+   "website": 60.413,
+   "extract": 0.049,
+   "label": 12.83,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-drp-llc-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-drp-llc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0889,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000181,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "drp-llc.com",
+    "record_id": "2b9ce524-7ab4-40ad-9695-04f5b717f91e",
+    "identity": {
+     "attio_name": "Dominion Realty Partners",
+     "site_name": "Dominion Realty Partners",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dominion-realty-partners",
+     "linkedin": "https://www.linkedin.com/company/dominion-realty-partners",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://drp-llc.com/team/"
+    ],
+    "people_found": 12,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 7,
+   "website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

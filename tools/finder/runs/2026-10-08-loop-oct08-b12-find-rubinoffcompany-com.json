@@ -1,0 +1,319 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-08-loop-oct08-b12-find-rubinoffcompany-com",
+ "label": "loop-oct08-b12-find-rubinoffcompany-com",
+ "started": "2026-10-08T21:44:24Z",
+ "ended": "2026-10-08T21:45:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.493
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:rubinoffcompany.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:rubinoffcompany.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.052
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 47.511
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:rubinoffcompany.com:0",
+     "reason": "extract:site_email",
+     "detail": "bvalerio@rubinoffcompany.com"
+    },
+    {
+     "id": "xr:rubinoffcompany.com:3",
+     "reason": "extract:site_email",
+     "detail": "kkeating@rubinoffcompany.com"
+    },
+    {
+     "id": "xr:rubinoffcompany.com:4",
+     "reason": "extract:site_email",
+     "detail": "aspeck@rubinoffcompany.com"
+    },
+    {
+     "id": "xr:rubinoffcompany.com:6",
+     "reason": "extract:site_email",
+     "detail": "mpenz@rubinoffcompany.com"
+    },
+    {
+     "id": "xr:rubinoffcompany.com:8",
+     "reason": "extract:site_email",
+     "detail": "rvanness@rubinoffcompany.com"
+    }
+   ],
+   "seconds": 0.022
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:rubinoffcompany.com:ACwAAAGc85cBl9IlevKl7VDeFzafkeTMM6xOyyo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rubinoffcompany.com:ACwAADktvRIBuHbev5NpnYVgzrk7erMJshDc3HE",
+     "reason": "label:not_target",
+     "detail": "Director of Commercial Property Management"
+    },
+    {
+     "id": "web:rubinoffcompany.com:kelly-keating",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:rubinoffcompany.com:alex-speck",
+     "reason": "label:not_target",
+     "detail": "Director of Commercial Property Management"
+    },
+    {
+     "id": "web:rubinoffcompany.com:krissy-drizos",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:rubinoffcompany.com:matthew-penz",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "web:rubinoffcompany.com:andrew-schacht",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager and Maintenance Coordinator"
+    },
+    {
+     "id": "web:rubinoffcompany.com:ronald-vanness",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:rubinoffcompany.com:krystal-gregory",
+     "reason": "label:not_target",
+     "detail": "Property Accountant Operations Manager"
+    },
+    {
+     "id": "web:rubinoffcompany.com:ann-paul",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rubinoffcompany.com:ACwAACJCrG4B7pu9U0RZP3u_oXvOSdYZKYadM9c",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:rubinoffcompany.com:briana-valerio",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 17.69
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:rubinoffcompany.com:caryn-rubinoff",
+     "reason": "merge:duplicate",
+     "detail": "li:rubinoffcompany.com:ACwAAAIbc-gBkQzjN6b3ttldky6FepaPLNG9BQo"
+    },
+    {
+     "id": "web:rubinoffcompany.com:briana-valerio",
+     "reason": "merge:duplicate",
+     "detail": "li:rubinoffcompany.com:ACwAACJCrG4B7pu9U0RZP3u_oXvOSdYZKYadM9c"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001124,
+  "total_usd": 0.0611,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0611,
+  "usd_per_person": 0.0204
+ },
+ "timings": {
+  "total_seconds": 79.768,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.493,
+   "linkedin": 12.052,
+   "website": 47.511,
+   "extract": 0.022,
+   "label": 17.69,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-rubinoffcompany-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-rubinoffcompany-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-08-loop-oct08-b12-find-rubinoffcompany-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-08",
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0611,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000308,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rubinoffcompany.com",
+    "record_id": "043179d4-eb0d-4f1c-b6ae-d69442b7a3f9",
+    "identity": {
+     "attio_name": "The Rubinoff Company",
+     "site_name": "The Rubinoff Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-rubinoff-company",
+     "linkedin": "https://www.linkedin.com/company/the-rubinoff-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rubinoffcompany.com/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.2,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

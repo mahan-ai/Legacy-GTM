@@ -1,0 +1,255 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-imagineersllc-com",
+ "label": "loop-oct09-b18-find-imagineersllc-com",
+ "started": "2026-10-09T16:21:53Z",
+ "ended": "2026-10-09T16:22:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.589
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:imagineersllc.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.542
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:imagineersllc.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:imagineersllc.com",
+     "reason": "website:fetch_errors",
+     "detail": "4"
+    }
+   ],
+   "seconds": 17.407
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:imagineersllc.com:ACwAACJU1MMBZNsTtchyh8B3cNIhPz4HYKVEGKc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:imagineersllc.com:ACwAAAFrQI8BZuI9xJa-67PtKyilCeICo3t6-I0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:imagineersllc.com:ACwAAAzNVloBMKV1yjGLTI99GrrWIhPw3pw-D8w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:imagineersllc.com:ACwAAB2lH8wBPe_2hIUfuBYAKwFaDQn7cFOQsXQ",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:imagineersllc.com:ACwAAACzwswB3Qo6LCWX_gaSbClKfUMQx77SWDU",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:imagineersllc.com:ACwAAAFrQI8BZuI9xJa-67PtKyilCeICo3t6-I0",
+     "reason": "label:company_mismatch",
+     "detail": "Mystical Kismet"
+    }
+   ],
+   "seconds": 11.374
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000381,
+  "total_usd": 0.0724,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0724,
+  "usd_per_person": 0.0241
+ },
+ "timings": {
+  "total_seconds": 41.912,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.589,
+   "linkedin": 11.542,
+   "website": 17.407,
+   "extract": 0.0,
+   "label": 11.374,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-imagineersllc-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-imagineersllc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0724,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000191,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "imagineersllc.com",
+    "record_id": "4c191bbd-ce30-4fc5-935e-0fba699c2b59",
+    "identity": {
+     "attio_name": "Imagineers",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/imagineers-llc",
+     "linkedin": "https://www.linkedin.com/company/imagineers-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

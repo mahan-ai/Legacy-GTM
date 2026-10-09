@@ -1,0 +1,276 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-procopiocompanies-com",
+ "label": "loop-oct09-b13-find-procopiocompanies-com",
+ "started": "2026-10-09T12:06:32Z",
+ "ended": "2026-10-09T12:07:49Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.185
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:procopiocompanies.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.646
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.201
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:procopiocompanies.com:ACwAACchHbwBhjVYXFa8YMRf6ZeLTSQyxsL7ePE",
+     "reason": "label:not_target",
+     "detail": "VP, People & Workplace Operations "
+    },
+    {
+     "id": "li:procopiocompanies.com:ACwAAAIFz10B30pgO793JGBTScMqmRwJTgEj1u8",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Strategy & Investments"
+    },
+    {
+     "id": "web:procopiocompanies.com:al-gogolin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:procopiocompanies.com:samuelle-boyer",
+     "reason": "label:not_target",
+     "detail": "VP, People & Workplace"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:procopiocompanies.com:ACwAABlmgogB0SBnZkxHrXN1dPlfp_zVVh1QOuI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:procopiocompanies.com:ACwAAAOE4NUBajGa0awvlU8BHmDtz2v_THYhfRo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:procopiocompanies.com:ACwAAADW8kUB1SgQpVU8C0jucKy-jLGOz42hjiQ",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:procopiocompanies.com:greg-procopio",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 28.241
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:procopiocompanies.com:shad-brook",
+     "reason": "merge:duplicate",
+     "detail": "li:procopiocompanies.com:ACwAAAVVvIMB2nPPvmXTy4vblyFKo9p9lG28Ylc"
+    },
+    {
+     "id": "web:procopiocompanies.com:greg-procopio",
+     "reason": "merge:duplicate",
+     "detail": "li:procopiocompanies.com:ACwAAAOE4NUBajGa0awvlU8BHmDtz2v_THYhfRo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:procopiocompanies.com:ACwAAAOE4NUBajGa0awvlU8BHmDtz2v_THYhfRo",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of operations"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00076,
+  "total_usd": 0.0888,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0888,
+  "usd_per_person": 0.0089
+ },
+ "timings": {
+  "total_seconds": 74.287,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.185,
+   "linkedin": 11.646,
+   "website": 33.201,
+   "extract": 0.013,
+   "label": 28.241,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-procopiocompanies-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-procopiocompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0888,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000365,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "procopiocompanies.com",
+    "record_id": "1dd7cfb4-f3e0-4f2e-b2d2-18ef4094921e",
+    "identity": {
+     "attio_name": "The Procopio Companies",
+     "site_name": "Procopio",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/procopiocompanies",
+     "linkedin": "https://www.linkedin.com/company/procopiocompanies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://procopiocompanies.com/team"
+    ],
+    "people_found": 10,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 5,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

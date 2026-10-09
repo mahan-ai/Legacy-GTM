@@ -1,0 +1,274 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-research-oct09b-find-traditionsjax-com",
+ "label": "research-oct09b-find-traditionsjax-com",
+ "started": "2026-10-09T13:40:15Z",
+ "ended": "2026-10-09T13:41:19Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.102
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:traditionsjax.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:traditionsjax.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.547
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:traditionsjax.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 32.91
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:traditionsjax.com:ACwAAAahnEABNjKs89ITS3OZgVuNz_BfnF_dOyw",
+     "reason": "label:not_target",
+     "detail": "Managing Director commercial brokerage"
+    },
+    {
+     "id": "li:traditionsjax.com:ACwAACnaxgUBA5wEKNXPufnoOP3QLr8Faa43CkM",
+     "reason": "label:not_target",
+     "detail": "Realtor Sales Associate"
+    },
+    {
+     "id": "li:traditionsjax.com:ACwAAAMJoTIBegqbwqepMEtsfoUoXRnog6iK3GI",
+     "reason": "label:not_target",
+     "detail": "Lead Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:traditionsjax.com:ACwAAAMnZy8BiLCGnZx9OQhGXygSyNb-HCZNcMQ",
+     "reason": "label:company_mismatch",
+     "detail": "Home Traditions Realty LLC"
+    },
+    {
+     "id": "li:traditionsjax.com:ACwAAAMnZy8BiLCGnZx9OQhGXygSyNb-HCZNcMQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:traditionsjax.com:ACwAAALn2sMBCHsskIg9JoH2GNO4x86dHZNKhWM",
+     "reason": "label:model_disagreed",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 14.039
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:traditionsjax.com:ACwAAB1rIJcBmuDz3BndraN93pMD_DLnz1HJfmw",
+     "reason": "merge:duplicate",
+     "detail": "li:traditionsjax.com:ACwAAALnSlwB7-1omPH1sNcoD_GvBCJUIzqo64o"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:traditionsjax.com:ACwAAB1rIJcBmuDz3BndraN93pMD_DLnz1HJfmw",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:traditionsjax.com:ACwAAALnSlwB7-1omPH1sNcoD_GvBCJUIzqo64o"
+    },
+    {
+     "id": "li:traditionsjax.com:ACwAAALnSlwB7-1omPH1sNcoD_GvBCJUIzqo64o",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAALnSlwB7-1omPH1sNcoD_GvBCJUIzqo64o -> https://www.linkedin.com/in/sally-suslak-b9039114"
+    },
+    {
+     "id": "li:traditionsjax.com:ACwAAAaXlMABNKy5JVpgfZqPkjUEjAy7Rzaywd8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAaXlMABNKy5JVpgfZqPkjUEjAy7Rzaywd8 -> https://www.linkedin.com/in/lynda-lambert-0a805731"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.08,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000361,
+  "total_usd": 0.0804,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0804,
+  "usd_per_person": 0.0134
+ },
+ "timings": {
+  "total_seconds": 60.598,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.102,
+   "linkedin": 11.547,
+   "website": 32.91,
+   "extract": 0.0,
+   "label": 14.039,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-traditionsjax-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-research-oct09b-find-traditionsjax-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0804,
+   "by_kind": {
+    "persona_profile": 0.08,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000189,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "traditionsjax.com",
+    "record_id": "18fb07d9-fd0d-4d68-8ac7-5f4c2ae3e017",
+    "identity": {
+     "attio_name": "Traditions Realty",
+     "site_name": "Traditions Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/traditions-realty-llc",
+     "linkedin": "https://www.linkedin.com/company/traditions-realty-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.3,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

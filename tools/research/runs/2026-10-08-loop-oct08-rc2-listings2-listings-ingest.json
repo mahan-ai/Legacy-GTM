@@ -1,0 +1,70 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-08-loop-oct08-rc2-listings2-listings-ingest",
+ "label": "loop-oct08-rc2-listings2-listings-ingest",
+ "started": "2026-10-08T22:24:28Z",
+ "ended": "2026-10-08T22:24:28Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-08-loop-oct08-rc2-listings2",
+  "today": "2026-10-08",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-08-loop-oct08-rc2-listings2-facts.json",
+  "facts_written": 5,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 0,
+   "none": 2
+  },
+  "accounts": [
+   {
+    "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+    "domain": "connectonepropertymanagement.com",
+    "name": "J&D Property Management",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "06c17cd1-9682-4f66-b482-7347cf944977",
+    "domain": "tpw.com",
+    "name": "TPW Management",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "32815b88-88e4-4f07-851c-f3678ef7a69c",
+    "domain": "kearny.com",
+    "name": "Kearny Real Estate Company",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

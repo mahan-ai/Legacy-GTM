@@ -1,0 +1,304 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b14-find-arbors-com",
+ "label": "loop-oct09-b14-find-arbors-com",
+ "started": "2026-10-09T12:02:51Z",
+ "ended": "2026-10-09T12:04:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.206
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:arbors.com:O",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:arbors.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.624
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:arbors.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 43.676
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.116
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:arbors.com:ACwAAAXnGPwB7VZhffR3RN3Er3xelgg4FRH11_U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:arbors.com:ACwAAAb0EggB1vAj3TZSNRoDyCbPybSceB5ZUdI",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:arbors.com:trisha-jester",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:arbors.com:nick-griffith",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:arbors.com:cindy-peterleharris",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:arbors.com:michael-recklitis",
+     "reason": "label:not_target",
+     "detail": "director of maintenance"
+    },
+    {
+     "id": "web:arbors.com:alex-gurevich",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:arbors.com:stacey-oden",
+     "reason": "label:not_target",
+     "detail": "property manager"
+    },
+    {
+     "id": "web:arbors.com:alexis-cutshall",
+     "reason": "label:not_target",
+     "detail": "Transaction Coordinator and Real Estate Agent"
+    },
+    {
+     "id": "web:arbors.com:andrea-faulk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:arbors.com:brett-windham",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:arbors.com:christopher-wagner",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.572
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:arbors.com:eric-miles",
+     "reason": "merge:duplicate",
+     "detail": "li:arbors.com:ACwAAAKeXnkBtdPg-ibwvbDBKUYpwRisg45LW2A"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:arbors.com:ACwAAAy7JKoBP8xTEmRxtL09pFrdr-z4KiQp_zg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAy7JKoBP8xTEmRxtL09pFrdr-z4KiQp_zg -> https://www.linkedin.com/in/vivian-patsilevas-47684669"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.092,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000825,
+  "total_usd": 0.0928,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0928,
+  "usd_per_person": 0.0103
+ },
+ "timings": {
+  "total_seconds": 77.195,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.206,
+   "linkedin": 11.624,
+   "website": 43.676,
+   "extract": 0.116,
+   "label": 21.572,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-arbors-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b14-find-arbors-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0928,
+   "by_kind": {
+    "persona_profile": 0.092,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000254,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "arbors.com",
+    "record_id": "292544b3-0a37-4548-bebe-0cca4f65b7a2",
+    "identity": {
+     "attio_name": "Arbors Management",
+     "site_name": "Arbors Management, Inc.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/arbors-management-inc.",
+     "linkedin": "https://www.linkedin.com/company/arbors-management-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/arbors-management-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://arbors.com/"
+    ],
+    "people_found": 9,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 7,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

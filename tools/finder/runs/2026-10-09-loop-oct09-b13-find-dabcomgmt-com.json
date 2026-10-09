@@ -1,0 +1,275 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-dabcomgmt-com",
+ "label": "loop-oct09-b13-find-dabcomgmt-com",
+ "started": "2026-10-09T12:14:12Z",
+ "ended": "2026-10-09T12:14:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.207
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:dabcomgmt.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.457
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:dabcomgmt.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:dabcomgmt.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:dabcomgmt.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 18.471
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:dabcomgmt.com:ACwAAABdv30BIlFq_lOtsSCPnu5TXEwvOsHVZYA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:dabcomgmt.com:ACwAABSWhsIBm5UOGZ8Q8h2UhlO3-3B6wGYm4hw",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:dabcomgmt.com:ACwAABbRNYIBnsFN1NbhzPJp0U6qYzA-88J1Wjs",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:dabcomgmt.com:ACwAAAJ_lxEBFFgNYjgo1z0YE4DMyMLbC72K270",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dabcomgmt.com:ACwAAARyw_kBGGyzkJSdmmq505Km4Jtp5lPzQW0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dabcomgmt.com:ACwAAABdv30BIlFq_lOtsSCPnu5TXEwvOsHVZYA",
+     "reason": "label:company_mismatch",
+     "detail": "Life in Green"
+    }
+   ],
+   "seconds": 12.552
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:dabcomgmt.com:ACwAACuq9lUBWynFOkKM59MBJJSoGMDAe01zRY0",
+     "reason": "merge:duplicate",
+     "detail": "li:dabcomgmt.com:ACwAAARyw_kBGGyzkJSdmmq505Km4Jtp5lPzQW0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dabcomgmt.com:ACwAACuq9lUBWynFOkKM59MBJJSoGMDAe01zRY0",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:dabcomgmt.com:ACwAAARyw_kBGGyzkJSdmmq505Km4Jtp5lPzQW0"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.084,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00031,
+  "total_usd": 0.0913,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0913,
+  "usd_per_person": 0.0183
+ },
+ "timings": {
+  "total_seconds": 42.687,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.207,
+   "linkedin": 11.457,
+   "website": 18.471,
+   "extract": 0.0,
+   "label": 12.552,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-dabcomgmt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-dabcomgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0913,
+   "by_kind": {
+    "persona_profile": 0.084,
+    "exa_search": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000165,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dabcomgmt.com",
+    "record_id": "104abb49-42f2-4548-b4c3-5cee1ad5e8cd",
+    "identity": {
+     "attio_name": "Dabco Property Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dabco-property-management",
+     "linkedin": "https://www.linkedin.com/company/dabco-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

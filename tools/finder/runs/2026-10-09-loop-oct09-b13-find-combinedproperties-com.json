@@ -1,0 +1,366 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b13-find-combinedproperties-com",
+ "label": "loop-oct09-b13-find-combinedproperties-com",
+ "started": "2026-10-09T12:14:58Z",
+ "ended": "2026-10-09T12:16:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.121
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:combinedproperties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.473
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 72.292
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "xr:combinedproperties.com:10",
+     "reason": "extract:duplicate",
+     "detail": "John M. Pereira / Operations Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:combinedproperties.com:1",
+     "reason": "extract:site_email",
+     "detail": "gregazzini@combinedproperties.com"
+    },
+    {
+     "id": "xr:combinedproperties.com:11",
+     "reason": "extract:site_email",
+     "detail": "awarren@combinedproperties.com"
+    },
+    {
+     "id": "xr:combinedproperties.com:12",
+     "reason": "extract:site_email",
+     "detail": "rscarpaci@combinedproperties.com"
+    },
+    {
+     "id": "xr:combinedproperties.com:14",
+     "reason": "extract:site_email",
+     "detail": "ncaplice@combinedproperties.com"
+    },
+    {
+     "id": "xr:combinedproperties.com:18",
+     "reason": "extract:site_email",
+     "detail": "lcusolito@combinedproperties.com"
+    }
+   ],
+   "seconds": 0.017
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:combinedproperties.com:ACwAAAKytugBYIE3ql3PBjDywhqa_CH0ukXJ7Ew",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:combinedproperties.com:ACwAAAEILLkBIkMClfXhnjFgsXMkU7py9vu8Sfs",
+     "reason": "label:not_target",
+     "detail": "Vice President of Legal Affairs"
+    },
+    {
+     "id": "li:combinedproperties.com:ACwAAAB1H84BuF7k22tNmlRWpuyqYSQIgf2uRVc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "li:combinedproperties.com:ACwAADLfZkMB2WVG4Wlg8h612QcVhZCCzz60VMA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:combinedproperties.com:christopher-maietta",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Business Development"
+    },
+    {
+     "id": "web:combinedproperties.com:shawn-burns",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:combinedproperties.com:john-carey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:combinedproperties.com:sue-daly",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources, SHRM-SCP"
+    },
+    {
+     "id": "web:combinedproperties.com:xiaoying-katherinewu",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:combinedproperties.com:susan-sullivan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:combinedproperties.com:cam-duong",
+     "reason": "label:not_target",
+     "detail": "Residential Accountant"
+    },
+    {
+     "id": "web:combinedproperties.com:tina-phinney",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:combinedproperties.com:ann-warren",
+     "reason": "label:not_target",
+     "detail": "Assistant"
+    },
+    {
+     "id": "web:combinedproperties.com:rich-scarpaci",
+     "reason": "label:not_target",
+     "detail": "Residential Maintenance Supervisor"
+    },
+    {
+     "id": "web:combinedproperties.com:renee-mcdevitt",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:combinedproperties.com:nathan-caplice",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:combinedproperties.com:rachel-davisbaime",
+     "reason": "label:not_target",
+     "detail": "Vice President of Legal Affairs"
+    },
+    {
+     "id": "web:combinedproperties.com:ryan-kinder",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:combinedproperties.com:guy-thelusma",
+     "reason": "label:not_target",
+     "detail": "IT System Administrator"
+    },
+    {
+     "id": "web:combinedproperties.com:lisa-cusolito",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:combinedproperties.com:angela-qiu",
+     "reason": "label:not_target",
+     "detail": "Vice President and Controller"
+    }
+   ],
+   "flags": [],
+   "seconds": 19.913
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:combinedproperties.com:greg-regazzini",
+     "reason": "merge:duplicate",
+     "detail": "li:combinedproperties.com:ACwAAAUW9j8BVGhZW708MpQo_AcaPBS3MwBj0JA"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001019,
+  "total_usd": 0.089,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.089,
+  "usd_per_person": 0.0127
+ },
+ "timings": {
+  "total_seconds": 104.821,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.121,
+   "linkedin": 11.473,
+   "website": 72.292,
+   "extract": 0.017,
+   "label": 19.913,
+   "merge": 0.005,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-combinedproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-combinedproperties-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b13-find-combinedproperties-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.089,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000268,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "combinedproperties.com",
+    "record_id": "127a2df4-13b7-4f7b-80b7-670c02c0a5bc",
+    "identity": {
+     "attio_name": "Combined Properties",
+     "site_name": "Combined Properties, Inc",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/combined-properties-inc-",
+     "linkedin": "https://www.linkedin.com/company/combined-properties-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.combinedproperties.com/contact/",
+     "https://www.combinedproperties.com/executive-team/"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 1,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

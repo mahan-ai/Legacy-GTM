@@ -1,0 +1,249 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b18-find-chestnutholdings-com",
+ "label": "loop-oct09-b18-find-chestnutholdings-com",
+ "started": "2026-10-09T16:24:23Z",
+ "ended": "2026-10-09T16:25:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.097
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.505
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:chestnutholdings.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:chestnutholdings.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 24.718
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:chestnutholdings.com:ACwAACIAmioB56tf2JqLTd2MKhr44s1SdXk_nC4",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:chestnutholdings.com:ACwAAB8mDEMBg2wylqGi32y0BM6ehZ9SzbNIwss",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chestnutholdings.com:armando-lantigua",
+     "reason": "label:not_target",
+     "detail": "Superintendent"
+    },
+    {
+     "id": "web:chestnutholdings.com:cesar-morales",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chestnutholdings.com:sefik-gunes",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 15.177
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.08,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000738,
+  "total_usd": 0.0877,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0877,
+  "usd_per_person": 0.011
+ },
+ "timings": {
+  "total_seconds": 52.502,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.097,
+   "linkedin": 12.505,
+   "website": 24.718,
+   "extract": 0.004,
+   "label": 15.177,
+   "merge": 0.0,
+   "result": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-chestnutholdings-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b18-find-chestnutholdings-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0877,
+   "by_kind": {
+    "persona_profile": 0.08,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000263,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "chestnutholdings.com",
+    "record_id": "4a7041e3-2dda-470a-aeac-9f51e446b316",
+    "identity": {
+     "attio_name": "Chestnut Holdings",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/chestnut-holdings",
+     "linkedin": "https://www.linkedin.com/company/chestnut-holdings",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://chestnutholdings.com/wp-content/uploads/2013/08/Case-Study-2280-Grand-Avenue.pdf"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

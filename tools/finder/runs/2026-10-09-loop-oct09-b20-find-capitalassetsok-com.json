@@ -1,0 +1,345 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b20-find-capitalassetsok-com",
+ "label": "loop-oct09-b20-find-capitalassetsok-com",
+ "started": "2026-10-09T16:28:51Z",
+ "ended": "2026-10-09T16:30:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.777
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:capitalassetsok.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.547
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:capitalassetsok.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:capitalassetsok.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 72.618
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:capitalassetsok.com:ACwAAANBUSEBp1t4JVGt97ge71DppnvcPqg4VNo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:capitalassetsok.com:ACwAAEbxjrIBMGn2yFWt8RZuVqErQ4MGFj-8ZUQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:capitalassetsok.com:ACwAAAM0LU8BXEJ0lwfxfVbbgHRq1UwkFDKm5z0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting & Finance"
+    },
+    {
+     "id": "li:capitalassetsok.com:ACwAABdqRfkBMcoeDvplQDTskzoukwE-zJsnFYw",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the President"
+    },
+    {
+     "id": "web:capitalassetsok.com:roycewright",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman of the Board"
+    },
+    {
+     "id": "web:capitalassetsok.com:jennifer-johnson",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:capitalassetsok.com:ben-replogle",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:capitalassetsok.com:allen-collins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capitalassetsok.com:jack-wright",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capitalassetsok.com:jessica-milford",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:capitalassetsok.com:ACwAAAD-sP4B9HA1SJJIYyjDO4GXp_JS-kt2J-A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capitalassetsok.com:ACwAAAFMny0BUdC0Oj1rB4o_iPi-caCKWXvT9l8",
+     "reason": "label:company_mismatch",
+     "detail": "capital assets & equities corp."
+    },
+    {
+     "id": "li:capitalassetsok.com:ACwAAAFMny0BUdC0Oj1rB4o_iPi-caCKWXvT9l8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capitalassetsok.com:ACwAAANBUSEBp1t4JVGt97ge71DppnvcPqg4VNo",
+     "reason": "label:company_mismatch",
+     "detail": "Consolidated Plumbing, LLC"
+    },
+    {
+     "id": "li:capitalassetsok.com:ACwAABc9EUMBU0z8iUAKJFt1XrDfQM6oO-nP07Q",
+     "reason": "label:company_mismatch",
+     "detail": "Capital Assets Management, inc."
+    },
+    {
+     "id": "li:capitalassetsok.com:ACwAABc9EUMBU0z8iUAKJFt1XrDfQM6oO-nP07Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capitalassetsok.com:ACwAAADpgBwBcNfz6wG1Hs_ZKn82yodB4tMOMDo",
+     "reason": "label:company_mismatch",
+     "detail": "Capital Assets Management Inc."
+    },
+    {
+     "id": "li:capitalassetsok.com:ACwAAADpgBwBcNfz6wG1Hs_ZKn82yodB4tMOMDo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:capitalassetsok.com:jessica-wadley",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 26.581
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:capitalassetsok.com:ACwAABKzC6UBZhXTq_3gdwbzBIfxCGB77qWV2AM",
+     "reason": "merge:duplicate",
+     "detail": "li:capitalassetsok.com:ACwAAAsi1qIBShl8vyuOBK4pggQqaq1Q7CuyQ8w"
+    },
+    {
+     "id": "web:capitalassetsok.com:greg-wright",
+     "reason": "merge:duplicate",
+     "detail": "li:capitalassetsok.com:ACwAAAsi1qIBShl8vyuOBK4pggQqaq1Q7CuyQ8w"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:capitalassetsok.com:ACwAABKzC6UBZhXTq_3gdwbzBIfxCGB77qWV2AM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:capitalassetsok.com:ACwAAAsi1qIBShl8vyuOBK4pggQqaq1Q7CuyQ8w"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000725,
+  "total_usd": 0.1077,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1077,
+  "usd_per_person": 0.0098
+ },
+ "timings": {
+  "total_seconds": 115.532,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.777,
+   "linkedin": 11.547,
+   "website": 72.618,
+   "extract": 0.009,
+   "label": 26.581,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-capitalassetsok-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b20-find-capitalassetsok-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1077,
+   "by_kind": {
+    "persona_profile": 0.1,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000369,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "capitalassetsok.com",
+    "record_id": "657273b1-be90-48f1-88c7-cd1fa68eb7a9",
+    "identity": {
+     "attio_name": "Capital Assets",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/capital-assets-inc",
+     "linkedin": "https://www.linkedin.com/company/capital-assets-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.capitalassetsok.com/partners"
+    ],
+    "people_found": 11,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 9,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

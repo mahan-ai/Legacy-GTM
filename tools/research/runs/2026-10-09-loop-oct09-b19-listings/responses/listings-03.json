@@ -1,0 +1,95 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "5d7bea9d-c8f6-47b7-a485-3b5feeded22b",
+      "domain": "broerealestate.com",
+      "name": "Broe Real Estate Group",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://broeresidential.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Seasons of Cherry Creek",
+        "address_full": "Cherry Creek, Denver, CO",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://broeresidential.com/communities/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Broe Residential (broeresidential.com) is Broe Real Estate Group's leasing brand for its own multifamily portfolio; The Seasons of Cherry Creek is listed with an active rent price on broeresidential.com/communities/ and also appears as a Broe-owned asset on broerealestate.com/portfolio/the-seasons-of-cherry-creek/. Footer on broeresidential.com reads 'Broe Real Estate, 252 Clayton St, Denver CO'."
+      },
+      "evidence": "broeresidential.com/communities/ lists The Seasons of Cherry Creek at $1,524 alongside other Broe-owned Denver communities (Bayaud Tower, Country Club Towers); broerealestate.com/portfolio/the-seasons-of-cherry-creek/ confirms Broe ownership and says 'Visit Website for Leasing Information'.",
+      "unknowns": "No per-unit/floor-plan availability page or dated days signal was found within the Exa call budget; could not confirm a specific unit-level listing newer than the community page."
+    },
+    {
+      "account_id": "5e5680b7-d747-40a7-bd33-b50849ccd593",
+      "domain": "oaksproperties.com",
+      "name": "Oaks Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.oaksproperties.com/apartments/mn/minneapolis/station-place/",
+      "category": "no_days",
+      "listing": {
+        "name": "Oaks Station Place",
+        "address_full": "3550 E 46th St, Minneapolis, MN 55406",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.oaksproperties.com/apartments/mn/minneapolis/station-place/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Page is on oaksproperties.com, the firm's own site, listed under its Minneapolis communities page with the firm's branding and phone number."
+      },
+      "evidence": "oaksproperties.com lists Oaks Station Place (3550 E 46th St, Minneapolis MN) as a live, currently-marketed community page describing available studio, 1- and 2-bedroom layouts. Oaks Properties owns and develops its communities in-house (own feed, no third-party listing site).",
+      "unknowns": "A dedicated floorplans/availability sub-page (station-place/floorplans) returned a crawl error, so no per-unit price or date could be captured; no per-unit days figures exist for apartment-community operators per method."
+    },
+    {
+      "account_id": "4c682dd1-dc78-413e-bde9-6f327a36f4e4",
+      "domain": "beaconproperty.com",
+      "name": "Beacon Property",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://beaconproperty.com/properties/york-towers",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at York Towers",
+        "address_full": "201 York Street, Louisville, KY 40203",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://beaconproperty.com/properties/york-towers",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Page is on beaconproperty.com/properties/, the firm's own property listing feed, with Beacon Property's address/phone in the footer and York Towers listed among its managed communities."
+      },
+      "evidence": "beaconproperty.com/properties/york-towers lists York Towers' Studio floor plan (400 sq ft, Starting Rent $976) and One Bedroom floor plan as distinct, currently-marketed units with an inquiry form. Most other Beacon communities (e.g. Puritan Apartments, Commonwealth Court, Breeze Crossing) are explicitly rent-based-on-income/LIHTC/voucher or waitlist properties.",
+      "unknowns": "No explicit 'days on market' figure or listed date is published on the firm's own site for any unit; could not determine whether York Towers has an active waitlist versus immediate availability."
+    },
+    {
+      "account_id": "4c75cda7-4d6f-467a-a146-3560a1e13faf",
+      "domain": "gnprealty.com",
+      "name": "GNP Realty Partners",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "gnprealty.com/services/brokerage/residential/properties/ (the firm's residential listings page) renders only a lead-capture contact form with no addresses, units, prices, or MLS/IDX feed. A broader search for GNP-attributed rental listings returned only unrelated listings from other brokers (e.g. an @properties and an eXp Realty Chicago rental where the unit suffix happened to be '#GN' or 'GN-' but the listing office was Fulton Grace Realty / eXp Realty, not GNP) — these do not match GNP's own feed.",
+      "unknowns": "Could not determine whether GNP Realty has any public live rental listings of its own; its residential brokerage page may route leads to an MLS/IDX search not exposed in the static page content within the call budget."
+    },
+    {
+      "account_id": "4cfe3293-9f8e-4e3a-9b39-772e639693c5",
+      "domain": "richmondpropertymanagement.net",
+      "name": "Peak Property Management",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://www.richmondpropertymanagement.net/richmond-homes-for-rent",
+      "category": "none",
+      "listing": null,
+      "evidence": "richmondpropertymanagement.net/richmond-homes-for-rent is a NestHub-powered search widget whose listing data loads via JavaScript that neither curl nor the Exa fetcher rendered (only the static shell/contact form came back). The firm's LinkedIn (@joinpeakpm) posts individual 'Available Now' units, e.g. '1213 Hull Street Apt 2C' posted 2026-08-01 ($1,295, 1BR) — exactly 70 days before today (2026-10-09), which the rules exclude outright — and '925 N 20th St Unit D' (posted 2026-06-16) and '3120 N Street' (posted 2026-06-29), both well over 70 days old. A direct Zillow rental lookup for 1213 Hull Street Apt 2C, Richmond VA 23224 resolved to an unrelated Columbus, OH results page, so no Zillow-sourced days figure could be obtained.",
+      "unknowns": "Could not confirm whether any specific address is still live on the firm's own feed today, since the feed's listing widget did not render; the only dated candidate (1213 Hull Street Apt 2C) is exactly at the 70-day exclusion boundary and its current live status is unverified."
+    }
+  ]
+}

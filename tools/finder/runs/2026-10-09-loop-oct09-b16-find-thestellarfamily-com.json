@@ -1,0 +1,610 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b16-find-thestellarfamily-com",
+ "label": "loop-oct09-b16-find-thestellarfamily-com",
+ "started": "2026-10-09T12:02:59Z",
+ "ended": "2026-10-09T12:04:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.68
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:thestellarfamily.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.819
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 56.175
+  },
+  {
+   "name": "extract",
+   "arrived": 40,
+   "passed": 40,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:thestellarfamily.com:0",
+     "reason": "extract:site_email",
+     "detail": "paul@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:3",
+     "reason": "extract:site_email",
+     "detail": "susie@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:4",
+     "reason": "extract:site_email",
+     "detail": "drew@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:5",
+     "reason": "extract:site_email",
+     "detail": "shane.bright@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:6",
+     "reason": "extract:site_email",
+     "detail": "dillon.donald@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:7",
+     "reason": "extract:site_email",
+     "detail": "berkley@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:8",
+     "reason": "extract:site_email",
+     "detail": "david@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:9",
+     "reason": "extract:site_email",
+     "detail": "chase.thompson@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:10",
+     "reason": "extract:site_email",
+     "detail": "philip@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:11",
+     "reason": "extract:site_email",
+     "detail": "pierce@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:12",
+     "reason": "extract:site_email",
+     "detail": "david.lawson@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:13",
+     "reason": "extract:site_email",
+     "detail": "cliff@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:14",
+     "reason": "extract:site_email",
+     "detail": "tyler.mccann@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:15",
+     "reason": "extract:site_email",
+     "detail": "erika.knowlton@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:17",
+     "reason": "extract:site_email",
+     "detail": "prim@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:18",
+     "reason": "extract:site_email",
+     "detail": "david.dixon@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:19",
+     "reason": "extract:site_email",
+     "detail": "buck@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:22",
+     "reason": "extract:site_email",
+     "detail": "wendy@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:23",
+     "reason": "extract:site_email",
+     "detail": "mayra@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:24",
+     "reason": "extract:site_email",
+     "detail": "david.garza@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:25",
+     "reason": "extract:site_email",
+     "detail": "adam.holland@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:26",
+     "reason": "extract:site_email",
+     "detail": "francesca.foster@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:27",
+     "reason": "extract:site_email",
+     "detail": "julie.gerbino@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:28",
+     "reason": "extract:site_email",
+     "detail": "sloane.lamkin@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:29",
+     "reason": "extract:site_email",
+     "detail": "stephanie.fox@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:30",
+     "reason": "extract:site_email",
+     "detail": "jamie.mitchell@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:31",
+     "reason": "extract:site_email",
+     "detail": "chris.sanchez@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:33",
+     "reason": "extract:site_email",
+     "detail": "melissa.attaway@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:34",
+     "reason": "extract:site_email",
+     "detail": "jennifer.babb@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:35",
+     "reason": "extract:site_email",
+     "detail": "esther.felton@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:36",
+     "reason": "extract:site_email",
+     "detail": "celina.turner@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:37",
+     "reason": "extract:site_email",
+     "detail": "kelly.turnbow@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:38",
+     "reason": "extract:site_email",
+     "detail": "donna.odonnell@thestellarfamily.com"
+    },
+    {
+     "id": "xr:thestellarfamily.com:39",
+     "reason": "extract:site_email",
+     "detail": "britt.hodge@thestellarfamily.com"
+    }
+   ],
+   "seconds": 0.084
+  },
+  {
+   "name": "label",
+   "arrived": 47,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:thestellarfamily.com:ACwAABUP81MBqkyV6Bm7BaHMDXos22fK5mx8zAc",
+     "reason": "label:not_target",
+     "detail": "Director Of Construction Operations"
+    },
+    {
+     "id": "li:thestellarfamily.com:ACwAAD30uhsBnnzgh1ZsszSKnRf87TpZhZrusmY",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "web:thestellarfamily.com:tana-patterson",
+     "reason": "label:not_current",
+     "detail": "President Emeritus"
+    },
+    {
+     "id": "web:thestellarfamily.com:dillon-donald",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:thestellarfamily.com:david-stell",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "web:thestellarfamily.com:chase-thompson",
+     "reason": "label:not_target",
+     "detail": "Development Analyst"
+    },
+    {
+     "id": "web:thestellarfamily.com:philip-martin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:pierce-stell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:david-lawson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:cliff-goff",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:tyler-mccann",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:erika-knowlton",
+     "reason": "label:not_target",
+     "detail": "Assistant Estimator"
+    },
+    {
+     "id": "web:thestellarfamily.com:cindy-riddle",
+     "reason": "label:not_target",
+     "detail": "Assistant Project Manager"
+    },
+    {
+     "id": "web:thestellarfamily.com:prim-naegele",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:david-dixon",
+     "reason": "label:not_target",
+     "detail": "Construction Management Intern"
+    },
+    {
+     "id": "web:thestellarfamily.com:buck-poderski",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Growth & Platform Services"
+    },
+    {
+     "id": "web:thestellarfamily.com:abby-gillam",
+     "reason": "label:not_target",
+     "detail": "Asset Management Analyst"
+    },
+    {
+     "id": "web:thestellarfamily.com:kristen-jaffe",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:wendy-lyles",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:mayra-juarez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:david-garza",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:adam-holland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:francesca-foster",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:julie-gerbino",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:sloane-lamkin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:stephanie-fox",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:thestellarfamily.com:jamie-mitchell",
+     "reason": "label:not_target",
+     "detail": "Marketing Operations/Content Manager"
+    },
+    {
+     "id": "web:thestellarfamily.com:chris-sanchez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:melissa-attaway",
+     "reason": "label:not_target",
+     "detail": "Corporate Accountant"
+    },
+    {
+     "id": "web:thestellarfamily.com:jennifer-babb",
+     "reason": "label:not_target",
+     "detail": "Corporate Accountant"
+    },
+    {
+     "id": "web:thestellarfamily.com:esther-felton",
+     "reason": "label:not_target",
+     "detail": "Development/Construction Accountant"
+    },
+    {
+     "id": "web:thestellarfamily.com:celina-turner",
+     "reason": "label:not_target",
+     "detail": "DevOps & Analytics Engineer"
+    },
+    {
+     "id": "web:thestellarfamily.com:kelly-turnbow",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thestellarfamily.com:donna-odonnell",
+     "reason": "label:not_target",
+     "detail": "Connections Coordinator"
+    },
+    {
+     "id": "web:thestellarfamily.com:britt-hodge",
+     "reason": "label:not_target",
+     "detail": "Resident LIFE Ministry Connections Coordinator & Developer"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thestellarfamily.com:ACwAABNXiiIBwAxKEObBcZpr0de9FNSsmRaoFKM",
+     "reason": "label:company_mismatch",
+     "detail": "Stellar Family Estate"
+    },
+    {
+     "id": "li:thestellarfamily.com:ACwAABNXiiIBwAxKEObBcZpr0de9FNSsmRaoFKM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:thestellarfamily.com:drew-gray",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:thestellarfamily.com:shane-bright",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.252
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:thestellarfamily.com:aj-martinez",
+     "reason": "merge:duplicate",
+     "detail": "li:thestellarfamily.com:ACwAAA1i9-UBL6-AK_mDldK0pyw0fSfyRxHYGwU"
+    },
+    {
+     "id": "web:thestellarfamily.com:paul-stell",
+     "reason": "merge:duplicate",
+     "detail": "li:thestellarfamily.com:ACwAABiTKVwB_lCIDZkYMDvbTrQc0yYXAK-L28c"
+    },
+    {
+     "id": "web:thestellarfamily.com:drew-gray",
+     "reason": "merge:duplicate",
+     "detail": "li:thestellarfamily.com:ACwAAAsMmGABsHl-HMZLHNXTCA9WOrMZLkVabBM"
+    },
+    {
+     "id": "web:thestellarfamily.com:berkley-crum",
+     "reason": "merge:duplicate",
+     "detail": "li:thestellarfamily.com:ACwAADIjoQkBQCcqfPPjxsutKV1cesGGpik1in8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thestellarfamily.com:ACwAAA1i9-UBL6-AK_mDldK0pyw0fSfyRxHYGwU",
+     "reason": "merge:name_variant",
+     "detail": "AJ Martinez (web:thestellarfamily.com:aj-martinez)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001132,
+  "total_usd": 0.0691,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0691,
+  "usd_per_person": 0.0086
+ },
+ "timings": {
+  "total_seconds": 95.011,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.68,
+   "linkedin": 11.819,
+   "website": 56.175,
+   "extract": 0.084,
+   "label": 24.252,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-thestellarfamily-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-thestellarfamily-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b16-find-thestellarfamily-com-site-email-facts.json",
+  "site_emails": 5,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0691,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000337,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "thestellarfamily.com",
+    "record_id": "3632f9c5-907e-49af-9684-3e16bdfb79c0",
+    "identity": {
+     "attio_name": "Stellar Family Of Companies",
+     "site_name": "Stellar Family of Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stellarfamilyofcompanies",
+     "linkedin": "https://www.linkedin.com/company/stellarfamilyofcompanies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://thestellarfamily.com/about/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 3,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

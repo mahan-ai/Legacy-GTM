@@ -1,0 +1,289 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-09-loop-oct09-b19-find-tsahousing-com",
+ "label": "loop-oct09-b19-find-tsahousing-com",
+ "started": "2026-10-09T16:24:49Z",
+ "ended": "2026-10-09T16:26:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.105
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:tsahousing.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:tsahousing.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.647
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 47.579
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:tsahousing.com:ACwAABfcV6gB_IKApa1vUhKTUJ9sZbJnRm1tzJI",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Maintenance-Operations"
+    },
+    {
+     "id": "li:tsahousing.com:ACwAAAKJHEEBr8pF-DIueVfbd4OiWJWAcIp8ACo",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development "
+    },
+    {
+     "id": "li:tsahousing.com:ACwAAB5L-IABdj3GKyz3wUWF6nL9Hk45oMtuI5Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tsahousing.com:ACwAACgIL-UByhAXpRKEtmDzQkF5cNYb_qMr2qc",
+     "reason": "label:not_target",
+     "detail": "Compliance Analyst"
+    },
+    {
+     "id": "li:tsahousing.com:ACwAAAAmdFABBnung_iGXJ8EkrtE7S4oDyKaWe4",
+     "reason": "label:not_target",
+     "detail": "Vice President - Development"
+    },
+    {
+     "id": "li:tsahousing.com:ACwAAAAS428Bu3E6OgkVbf55LVOgQZ6KeC89z1A",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance and Development"
+    },
+    {
+     "id": "li:tsahousing.com:ACwAAAznHMMBur58CX56RlKJotJatzey_ybNltg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance"
+    },
+    {
+     "id": "li:tsahousing.com:ACwAAAFG7zwB6lQD7Ep98X6CnHdwMcJawxpcT_o",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Asset Management"
+    },
+    {
+     "id": "web:tsahousing.com:thomas-safran",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tsahousing.com:ACwAAADpPwoBY8kn05QBTUVmo55P0Fs09oB1XYw",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 11.212
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:tsahousing.com:ACwAAAO82zsBJqv3oJa4ZbYxlIBilnuJv04KTho",
+     "reason": "merge:duplicate",
+     "detail": "li:tsahousing.com:ACwAAFjHOXQBvm3yIsWpUvQtpWFi-zEL5krOOWI"
+    },
+    {
+     "id": "web:tsahousing.com:jordan-pynes",
+     "reason": "merge:duplicate",
+     "detail": "li:tsahousing.com:ACwAAAdGul4BB0An-5KmpYTX-pIfVH12O13fI4g"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tsahousing.com:ACwAAAO82zsBJqv3oJa4ZbYxlIBilnuJv04KTho",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:tsahousing.com:ACwAAFjHOXQBvm3yIsWpUvQtpWFi-zEL5krOOWI"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000403,
+  "total_usd": 0.1044,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.1044,
+  "usd_per_person": 0.0174
+ },
+ "timings": {
+  "total_seconds": 70.544,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.105,
+   "linkedin": 11.647,
+   "website": 47.579,
+   "extract": 0.001,
+   "label": 11.212,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-tsahousing-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-09-loop-oct09-b19-find-tsahousing-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-09",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1044,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000171,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tsahousing.com",
+    "record_id": "55d71936-a06f-42ee-9216-80da8dc2a94b",
+    "identity": {
+     "attio_name": "Thomas Safran & Associates",
+     "site_name": "Thomas Safran & Associates",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/thomas-safran-&-associates",
+     "linkedin": "https://www.linkedin.com/company/thomas-safran-&-associates",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://tsahousing.com/about/staff/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}
