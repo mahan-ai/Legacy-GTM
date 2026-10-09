@@ -3367,6 +3367,39 @@ and `python3 -m tools.ingest.referrals --selftest`. Live: add a
 lead to a `dev-fastreply/<lane>/...` campaign with a `+tag` test address
 (the fixture matches the base address; each `+tag` gets its own thread).
 
+**Review fixes (2026-10-09, `_review_selftest` + two chase checks).**
+- Send and the morning digest share one rule, `send_refusal`: unsubscribed;
+  stale (superseded, not the open draft, older than a send or a newer
+  draft); or they wrote after the draft (`last_reply_at > created_at`, a
+  pending Unsubscribe? card, a closed objection). An unreadable thread
+  state refuses the click (fail closed).
+- Before sending, Send reads Smartlead's history (`_answered_in_smartlead`):
+  a SENT newer than the draft, or one queued, refuses it (Luka answered by
+  hand). A draft written while one of ours was queued is not checked. An
+  auto-send or Send that failed with no answer or a 5xx flags the draft
+  `send_uncertain_at`; its next click checks from that moment and refuses
+  when the read fails.
+- Turns that end without a draft supersede the thread's open drafts: the
+  Unsubscribe? card, a second no, a failed model call (`REPLACED_BY_REPLY`).
+- A reply's `last_reply_at` is written with its message-id claim; a failed
+  Slack post alerts top-level (`_orphan_failure`). A failed turn (`ok:
+  False`) never changes the chase status.
+- Auto-book holds as a Book it draft on any `guard_notes` (a reply of ours
+  queued, already answered in Smartlead) or a colleague writer; the
+  booking gate carries the guard notes. The confirmation greets "Thanks."
+  when the name is an address or a title.
+- The opt-out is automatic only when the LEAD wrote it: a colleague's
+  stop request is a card. Our own "Either way, I'll stop emailing." is
+  stripped before the keyword check. Out-of-office / bounce counts as a
+  machine only at Jev confidence >= 0.6 (`is_machine_reply`).
+- Links are per lane (`lane_allowed_links`): the lane's calendar, info
+  page, `LANE_LINKS`, and the tour video for sales. A spaced hyphen and a
+  `{first_name}` placeholder are guarded.
+- The chase posts one ⚠️ in the lead's thread for a Smartlead REPLY fast
+  reply never got (`unhandled_alerted`), and one top-level ⚠️ per run when
+  it couldn't check leads (a dead Cal.com key). Its Cal.com check passes
+  the key and Smartlead's spelling of the address.
+
 ### Fast reply — prod rollout (prepared 2026-10-08, NOT run)
 
 Everything is in `deploy/deploy.sh`, one command, plus three inert steps

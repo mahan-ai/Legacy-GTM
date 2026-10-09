@@ -93,9 +93,12 @@ TERMINAL = frozenset({BOOKED, SAID_NO, NO_ANSWER, STOPPED})
 # Fields another path may set on a thread when the lead opted out
 # (`opted_out` is the unsubscribe package's, `reply_agent.is_opted_out`).
 OPT_OUT_KEYS = ("unsubscribed", "unsubscribed_at", "opt_out", "opted_out", "do_not_contact")
-# Reply results that are not a human reply to reset the chase on.
+# Reply results that are not a human reply to reset the chase on, and turns
+# that failed (review 2026-10-09: a failed turn never moves the status; the
+# agent also skips any `ok: False` result).
 QUIET_ACTIONS = frozenset({"duplicate", "no_email", "state_unreadable", "empty_reply", "quiet",
-                           "posted_auto_reply", "hard_no", "crashed"})
+                           "posted_auto_reply", "hard_no", "crashed", "slack_failed", "state_conflict",
+                           "objection_failed"})
 # Reply results of the unsubscribe package that mean they opted out.
 OPTED_OUT_ACTIONS = frozenset({"unsubscribed", "after_opt_out"})
 

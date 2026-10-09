@@ -480,6 +480,20 @@ def lane_links(lane: str | None, assets: dict) -> list[tuple[str, str]]:
     return out
 
 
+def lane_allowed_links(lane: str | None, assets: dict) -> set[str]:
+    """Every link an email in this lane may carry (review 2026-10-09: the
+    guards used to allow every lane's links): the lane's calendar link, its
+    info page, its named page links, and the tour video for sales. No lane:
+    none."""
+    if lane not in LANES:
+        return set()
+    links = {cal_mod.lane_link(assets, lane), lane_info_link(lane, assets)}
+    links.update(url for _, url in lane_links(lane, assets))
+    if lane == "sales":
+        links.add(str((assets or {}).get("tour_video_url") or "").strip())
+    return {link for link in links if link.startswith("http")}
+
+
 def strip_signoff(text: str) -> str:
     """The model's lines without any sign-off it added anyway."""
     return re.sub(r"(?is)\s*(best|thanks|cheers),?\s*\n*\s*luka\.?\s*$", "", str(text or "")).strip()
@@ -528,7 +542,11 @@ LANE_ALIASES = {"referral": "sales", "dev-referral": "sales"}
 # ───────────────────────────────────────────────────────────── text helpers
 
 _URL = re.compile(r"https?://[^\s<>\"')\]]+")
-_PLACEHOLDER = re.compile(r"\{\{|\}\}|\[[A-Za-z _/-]{2,40}\]|<[a-z_ ]{2,30}>")
+_PLACEHOLDER = re.compile(r"\{\{|\}\}|\[[A-Za-z _/-]{2,40}\]|<[a-z_ ]{2,30}>|\{[A-Za-z_ ]{2,30}\}")
+# A hyphen used as a dash ("Great - here are a few times"), review
+# 2026-10-09. The availability block's ranges ("9-10am") and a bullet at the
+# start of a line never match.
+_SPACED_HYPHEN = re.compile(r"(?<=\S)[ \t]+-[ \t]+(?=\S)")
 
 
 def their_words(ev: dict, text: str | None) -> str:
@@ -555,6 +573,24 @@ def _quote(text: str) -> str:
 
 def _first_name(name: str | None) -> str:
     return (str(name or "").strip().split() or ["them"])[0]
+
+
+_TITLES = {"dr", "mr", "mrs", "ms", "miss", "mx", "prof", "sir", "rev"}
+
+
+def greeting_name(name: str | None) -> str:
+    """The first name an email of OURS may greet, or "" (review 2026-10-09):
+    never an address (no name known) or a bare title ("Dr.")."""
+    first = _first_name(name)
+    if not str(name or "").strip() or "@" in first or first.rstrip(".").lower() in _TITLES:
+        return ""
+    return first
+
+
+def thanks_line(name: str | None) -> str:
+    """'Thanks Jane' or 'Thanks' (no usable first name)."""
+    first = greeting_name(name)
+    return f"Thanks {first}" if first else "Thanks"
 
 
 def _parse_time(value) -> datetime | None:
@@ -672,7 +708,7 @@ def text_guards(reply_text: str, *, intent: str, asset_value: str,
         problems.append("empty reply text")
     if len(reply_text) > MAX_REPLY_CHARS:
         problems.append(f"reply longer than {MAX_REPLY_CHARS} characters")
-    if "—" in reply_text or "–" in reply_text:
+    if "—" in reply_text or "–" in reply_text or _SPACED_HYPHEN.search(reply_text):
         problems.append("contains a dash Luka never uses")
     # Luka, 2026-10-08: podcast guests get a get-to-know-each-other call
     # first and we DO prep, so "no prep" must never go out on its own.
@@ -734,7 +770,18 @@ def human_no_thread(ev: dict) -> bool:
     referral path goes first, and without a card the objection path."""
     if ev.get("is_positive") or ev.get("is_auto_reply") or is_empty_reply(ev):
         return False
-    return str((ev.get("reply_class") or {}).get("type") or "") not in ("out_of_office", "bounce_or_block")
+    return not is_machine_reply(ev)
+
+
+MACHINE_TYPES = frozenset({"out_of_office", "bounce_or_block"})
+
+
+def is_machine_reply(ev: dict) -> bool:
+    """Jev reads an out-of-office or a bounce, CONFIDENTLY: the same rule
+    events uses to mark a reply auto (`events._jev_says`, confidence >=
+    JEV_MIN_CONFIDENCE). A low-confidence "out of office" is a person and is
+    never left silent (review 2026-10-09)."""
+    return bool(ev.get("is_auto_reply")) or events_mod._jev_says(ev.get("reply_class"), MACHINE_TYPES)
 
 
 def needs_reply(ev: dict) -> bool:
@@ -815,8 +862,6 @@ def status_reaction(state: dict) -> str:
     chase closed after touch 4 with no answer is archived (tab 13)."""
     if state.get("opted_out"):
         return REACTION_ARCHIVED
-    if state.get("chase_status") == chase_mod.NO_ANSWER and not state.get("open_drafts"):
-        return REACTION_ARCHIVED
     if (state.get(UNSUB_CONFIRM) or {}).get("status") == "pending":
         return REACTION_PENDING
     if state.get("kind") == UNSUB_KIND and not state.get("open_drafts"):
@@ -830,7 +875,11 @@ def status_reaction(state: dict) -> str:
     if state.get("open_drafts") and str(state.get("last_draft_at") or "") >= last_sent:
         return REACTION_PENDING
     if str(state.get("last_reply_at") or "") > answered:
+        # Before the touch-4 rule (review 2026-10-09): a reply after a closed
+        # chase is pending even while the chase still reads "no answer".
         return REACTION_PENDING
+    if state.get("chase_status") == chase_mod.NO_ANSWER and not state.get("open_drafts"):
+        return REACTION_ARCHIVED
     return REACTION_CLEARED if answered else REACTION_ARCHIVED
 
 
@@ -885,6 +934,17 @@ def opt_out_words(text: str | None) -> str:
     if found:
         return found.group(0)
     return next((line.strip() for line in words.splitlines() if _STOP_ONLY.match(line)), "")
+
+
+_OUR_STOP_LINE = re.compile(r"either\s+way,?\s+i\s*['’]?\s*ll\s+stop\s+e-?mailing\.?", re.IGNORECASE)
+
+
+def without_our_stop_line(text: str | None) -> str:
+    """Their words minus OUR off-ramp ("Either way, I'll stop emailing.",
+    `chase.STOP_LINE`, the soft-no reply's last line): when a client's quote
+    header is not recognised, our quoted line must not count as their stop
+    request (review 2026-10-09)."""
+    return _OUR_STOP_LINE.sub("", str(text or ""))
 
 
 def is_opted_out(state: dict | None) -> bool:
@@ -1036,6 +1096,43 @@ COMPACT_KINDS = ("objection", "followup", "reply")
 REPLACED_BY_DRAFT = "\u2193 Replaced by a newer draft"
 REPLACED_BY_SEND = "\u2193 Replaced: a newer reply was sent"
 ALREADY_REPLACED = "Already replaced \u2014 use the newest draft"
+# Review 2026-10-09: they wrote again after this draft (a stop request, a
+# second no, a reply whose turn failed): it is never sent.
+REPLACED_BY_REPLY = "\u2193 Replaced: they wrote again"
+ANSWERED_IN_SMARTLEAD = "Not sent: Smartlead already has a reply of ours after this draft"
+QUEUED_NOTE = "a reply of ours is still queued in Smartlead"
+
+
+def send_refusal(draft: dict, draft_id: str, thread: dict) -> str:
+    """Why Send must not send this draft now ('' = go). The one rule Send
+    and the morning digest share (review 2026-10-09):
+    - `unsubscribed`: the lead opted out;
+    - `superseded`: replaced, not the thread's open draft, or older than a
+      send or a newer draft of ours;
+    - `they_wrote_again`: an "Unsubscribe?" card waits, the objection thread
+      closed on a second no, or a reply of theirs came after this draft."""
+    if is_opted_out(thread):
+        return "unsubscribed"
+    created = str(draft.get("created_at") or "")
+    if (draft.get("status") == "superseded"
+            or ("open_drafts" in thread and draft_id not in (thread.get("open_drafts") or []))
+            or bool(thread.get("last_sent_at") and str(thread["last_sent_at"]) > created)
+            or bool(thread.get("last_draft_at") and str(thread["last_draft_at"]) > created)):
+        return "superseded"
+    if chase_mod.unsub_pending(thread):
+        return "they_wrote_again"
+    if thread.get("kind") == "objection" and (thread.get("objection") or {}).get("closed_at"):
+        return "they_wrote_again"
+    if thread.get("last_reply_at") and str(thread["last_reply_at"]) > created:
+        return "they_wrote_again"
+    return ""
+
+
+def send_uncertain(error: Exception | str) -> bool:
+    """A failed reply-email-thread call that may still have landed: no
+    answer (timeout, connection reset) or a 5xx. A 4xx or a 429 did not."""
+    text = str(error)
+    return "unreachable" in text or bool(re.search(r"-> 5\d\d\b", text))
 
 
 def replaced_blocks(header: str, text: str) -> tuple[str, list]:
@@ -2208,6 +2305,8 @@ class Agent:
                 ts = self.slack.post(self.config.channel, title,
                                      _with_status(blocks, "drafting…", ev.get("campaign_name")))
             except ReplyAgentError as e:
+                # Never silent (review 2026-10-09): one more try, top-level.
+                self._orphan_failure(ev, f"couldn't open its Slack thread ({str(e)[:80]})")
                 return {"ok": False, "action": "slack_failed", "error": str(e)}
             state = {"channel": self.config.channel, "thread_ts": ts,
                      "campaign_id": ev.get("campaign_id"), "campaign_name": ev.get("campaign_name"),
@@ -2224,17 +2323,21 @@ class Agent:
         else:
             state["processed_message_ids"] = ((state.get("processed_message_ids") or [])
                                               + [key])[-PROCESSED_IDS_KEPT:]
+            if not ev.get("is_auto_reply"):
+                # With the claim (review 2026-10-09): a failed post below
+                # still holds the chase and refuses Send on older drafts.
+                state["last_reply_at"] = _iso(self.now())
             self.store.put(self.thread_key(email), state)
             fallback, blocks = their_reply_blocks(name, their_text, ev.get("reply_class"),
                                                   bool(ev.get("is_auto_reply")))
             try:
                 self.slack.post(state["channel"], fallback, blocks, thread_ts=state["thread_ts"])
             except ReplyAgentError as e:
+                if not ev.get("is_auto_reply"):
+                    self._orphan_failure(ev, f"couldn't post their reply in its thread ({str(e)[:80]})")
                 return {"ok": False, "action": "slack_failed", "error": str(e)}
             if ev.get("is_auto_reply"):
                 return {"ok": True, "action": "posted_auto_reply"}
-            state["last_reply_at"] = _iso(self.now())
-            self.store.put(self.thread_key(email), state)
             objection = state.get("objection") if state.get("kind") == "objection" else None
             if objection is not None:
                 phrase = "" if ev.get("is_positive") or needs_reply(ev) else \
@@ -2249,6 +2352,8 @@ class Agent:
                 elif not ev.get("is_positive") and not needs_reply(ev):
                     # One objection reply per thread, ever: a second no is a stop.
                     objection.update(closed_at=_iso(self.now()), closed_reason="no again")
+                    # An unsent soft-no draft can never go out now (review 2026-10-09).
+                    self._supersede_open(state, keep=None, header=REPLACED_BY_REPLY)
                     self.store.put(self.thread_key(email), state)
                     self._set_status(state, "they said no again: hard stop")
                     self._row.update(type="hard no (second no)", how="no reply needed",
@@ -2262,7 +2367,14 @@ class Agent:
                                    "re-engaged")
             action = "posted_in_thread"
             self._set_status(state, "drafting…")
-        return {"ok": True, "action": action, **routed, **self._answer(ev, state, lead, name, extra=extra)}
+        answer = self._answer(ev, state, lead, name, extra=extra)
+        if answer.get("decision") == "failed" and state.get("open_drafts"):
+            # Their reply is unanswered ("couldn't draft"): an older draft
+            # (a chase touch, an earlier answer) ignores it, so it goes
+            # (review 2026-10-09).
+            self._supersede_open(state, keep=None, header=REPLACED_BY_REPLY)
+            self.store.put(self.thread_key(email), state)
+        return {"ok": True, "action": action, **routed, **answer}
 
     def _log_row(self, ev: dict, email: str, result: dict) -> int | None:
         """Append this reply's row; store the row number on its draft. Never
@@ -2446,6 +2558,7 @@ class Agent:
         try:
             ts = self.slack.post(self.config.channel, title, pblocks + [_context(OBJECTION_HINT)])
         except ReplyAgentError as e:
+            self._orphan_failure(ev, f"couldn't open its Slack thread ({str(e)[:80]})")
             return {"ok": False, "action": "slack_failed", "error": str(e), **base}
         now = _iso(self.now())
         # An "other" thread is a plain compact thread (kind "reply"): no
@@ -2467,7 +2580,7 @@ class Agent:
         fallback, blocks = their_reply_blocks(name, their, ev.get("reply_class"), False)
         self._post_in_thread(state, fallback, blocks)
         text = compose(out.get("reply_text") or "")
-        gate = self._objection_gate(text) if no else self._other_gate(text)
+        gate = self._objection_gate(text, lane) if no else self._other_gate(text, lane)
         result = self._deliver(ev, state, ctx, text=text, intent=kind, reason=str(out.get("why") or "")[:200],
                                reasons=gate, base=base, first=_first_name(name), name=name)
         if no:
@@ -2504,17 +2617,17 @@ class Agent:
                 + (f" · {m(campaign)}" if campaign else ""))
         return f"{label} from {name}", [_section(head)]
 
-    def _other_gate(self, text: str) -> list[str]:
+    def _other_gate(self, text: str, lane: str | None) -> list[str]:
         """A reply to an "other" (a thank-you, an ok) is always a draft."""
         return [OTHER_DRAFT_REASON] + text_guards(
             text, intent="other", asset_value="",
-            allowed_links=cal_mod.asset_links(self.config.assets))
+            allowed_links=lane_allowed_links(lane, self.config.assets))
 
-    def _objection_gate(self, text: str) -> list[str]:
+    def _objection_gate(self, text: str, lane: str | None) -> list[str]:
         """An objection reply is always a draft; the guards ride along."""
         reasons = [OBJECTION_DRAFT_REASON] + text_guards(
             text, intent="objection", asset_value="",
-            allowed_links=cal_mod.asset_links(self.config.assets))
+            allowed_links=lane_allowed_links(lane, self.config.assets))
         if not _OFF_RAMP.search(text):
             reasons.append("no off-ramp line")
         return reasons
@@ -2724,7 +2837,8 @@ class Agent:
         self.store.put(self.thread_key(email), state)
         text = compose(out.get("reply_text") or "")
         result = self._deliver(ev, state, ctx, text=text, intent=kind, reason=str(out.get("why") or "")[:200],
-                               reasons=self._objection_gate(text), base=base, first=_first_name(name),
+                               reasons=self._objection_gate(text, ctx["lane"]), base=base,
+                               first=_first_name(name),
                                name=name)
         new_id = result.get("draft_id")
         if new_id:
@@ -2903,8 +3017,8 @@ class Agent:
                     self.log(kind="digest_skip", draft=draft_id, error=type(e).__name__)
                     continue
                 created = str(draft.get("created_at") or "")
-                if draft.get("status") != "pending" or str(state.get("last_sent_at") or "") > created \
-                        or str(state.get("last_draft_at") or "") > created:
+                if draft.get("status") != "pending" or send_refusal(draft, draft_id, state):
+                    # Exactly the drafts Send would send (review 2026-10-09).
                     continue
                 add(digest_type(draft, state, draft_id), draft.get("lead_name") or name, company,
                     created, record_link(draft, channel, thread_ts), lead, f"draft:{draft_id}")
@@ -3047,12 +3161,61 @@ class Agent:
                                             < chase_mod.RUN_BUDGET_S))
         no_thread = self._chase_no_thread(emails) if (not apply if include_no_thread is None
                                                       else include_no_thread) else []
+        unchecked = [i for i in items if str(i.get("action")).startswith("skip: couldn't check")]
+        unhandled = [i for i in items if i.get("new_reply_at")]
+        alert = self._chase_check_alert(unchecked) if apply and unchecked else None
         self.log(kind="chase", apply=apply, threads=len(items),
                  due=sum(1 for i in items if i.get("action") in ("would draft", "drafted")),
                  drafted=sum(1 for i in items if i.get("action") == "drafted"),
-                 failed=sum(1 for i in items if str(i.get("action")).startswith("failed")))
+                 failed=sum(1 for i in items if str(i.get("action")).startswith("failed")),
+                 unchecked=len(unchecked), unhandled=len(unhandled),
+                 **({"check_alert": alert} if alert is not None else {}))
         return {"ok": True, "action": "chase", "apply": apply, "today": today, "threads": items,
                 "no_thread": no_thread}
+
+    def _chase_unhandled_alert(self, state: dict, reply: dict) -> bool:
+        """One ⚠️ in the lead's thread (top-level without one) for a REPLY
+        Smartlead has and fast reply never handled; once per message id
+        (`unhandled_alerted`). True when posted now. Never raises."""
+        mid = _norm_id(reply.get("message_id")) or str(reply.get("time") or "")
+        if not mid or mid in (state.get("unhandled_alerted") or []):
+            return False
+        email = state.get("lead_email") or ""
+        when = _parse_time(reply.get("time"))
+        who = events_mod._mrkdwn(state.get("lead_name") or email or "a lead")
+        text = (f"⚠️ Smartlead shows a reply from {who}"
+                + (f" at {events_mod._mrkdwn(_display_time(when))}" if when else "")
+                + " that fast reply never got: reply in Smartlead. The chase waits.")
+        try:
+            self.slack.post(state.get("channel") or self.config.channel, text, [_section(text)],
+                            thread_ts=state.get("thread_ts"))
+        except ReplyAgentError as e:
+            self.log(kind="slack_error", lead=email, error=str(e))
+            return False
+        state["unhandled_alerted"] = ((state.get("unhandled_alerted") or []) + [mid])[-PROCESSED_IDS_KEPT:]
+        try:
+            self.store.put(self.thread_key(email), state)
+        except Exception as e:
+            self.log(kind="chase_failed", lead=email, error=f"alert record {type(e).__name__}")
+        self.log(kind="chase_unhandled_reply", lead=email)
+        return True
+
+    def _chase_check_alert(self, unchecked: list[dict]) -> bool:
+        """One top-level #alerts line when the run could not check leads
+        before drafting (a dead Cal.com key, Smartlead down): their touches
+        wait, and it is visible (review 2026-10-09). True when posted."""
+        reasons = sorted({str(i.get("action"))[len("skip: couldn't check "):] for i in unchecked})
+        names = ", ".join(str(i.get("name") or i.get("lead")) for i in unchecked[:5]) + \
+            (f" and {len(unchecked) - 5} more" if len(unchecked) > 5 else "")
+        text = (f"⚠️ Chase: couldn't check {len(unchecked)} lead(s) before drafting their touch "
+                f"({events_mod._mrkdwn('; '.join(reasons)[:300])}): {events_mod._mrkdwn(names)}. "
+                "Nothing drafted for them; the next weekday run tries again.")
+        try:
+            self.slack.post(self.config.channel, text, [_section(text)])
+            return True
+        except ReplyAgentError as e:
+            self.log(kind="slack_error", error=str(e))
+            return False
 
     @staticmethod
     def _chase_label(p: dict) -> str:
@@ -3111,8 +3274,11 @@ class Agent:
                 self._chase_refresh(state, force=True)
             return done({**p, "status": status, "touch": None, "due": None, "why": why}, f"no chase: {why}")
         if checks["new_reply"]:
-            return done(p, "skip: they replied since (not handled yet; the reply turn answers it)",
-                        new_reply_at=checks["new_reply"].get("time"))
+            # Nothing else sees it (review 2026-10-09): Smartlead has a reply
+            # fast reply never got. One ⚠️ per message, under apply.
+            alerted = self._chase_unhandled_alert(state, checks["new_reply"]) if apply else False
+            return done(p, "skip: they replied since (fast reply never got it: reply in Smartlead)",
+                        new_reply_at=checks["new_reply"].get("time"), alerted=alerted)
         if checks["queued"]:
             return done(p, "skip: a reply of ours is still queued in Smartlead")
         if checks["last_sent"]:
@@ -3159,7 +3325,9 @@ class Agent:
             history, state.get("processed_message_ids") or [], known_sent=chase_mod.our_last_email(state),
             promised=_parse_time((state.get("follow_up") or {}).get("promised_at"))))
         try:
-            out["booked"], out["cal"] = self._chase_booked(email)
+            spelled = str(data.get("email") or "").strip()
+            out["booked"], out["cal"] = self._chase_booked(
+                email, spelled if spelled.lower() == email else None)
         except Exception as e:
             out["error"] = "Cal.com (" + (str(e)[:100] if isinstance(e, cal_mod.CalError)
                                           else type(e).__name__) + ")"
@@ -3178,15 +3346,18 @@ class Agent:
             return None
         return chase_mod.history_facts(history)["last_sent"]
 
-    def _chase_booked(self, email: str) -> tuple[dict | None, str]:
+    def _chase_booked(self, email: str, as_given: str | None = None) -> tuple[dict | None, str]:
         """(the booking that stops the chase or None, "checked" / "not
-        checked (...)"). `cal.Cal.bookings_for` when cal.py has it, else
-        GET /v2/bookings with CAL_API_KEY here (`chase.cal_bookings`)."""
+        checked (...)"). `cal.Cal.bookings_for` with CAL_API_KEY (it asks
+        for the address as given and lower-cased: `as_given` is Smartlead's
+        own spelling, review 2026-10-09), else GET /v2/bookings here
+        (`chase.cal_bookings`)."""
         now = self.now()
         finder = getattr(cal_mod.Cal, "bookings_for", None)
-        if finder is not None:
+        key = self.config.cal_key or self.config.cal_api_key
+        if finder is not None and key:
             try:
-                rows = cal_mod.Cal(self.http).bookings_for(email)
+                rows = cal_mod.Cal(self.http, key=key).bookings_for(as_given or email)
                 return chase_mod.booked(rows, email, now), "checked"
             except Exception as e:
                 self.log(kind="chase_cal", lead=email, via="bookings_for", error=type(e).__name__)
@@ -3241,7 +3412,7 @@ class Agent:
         unchecked = bool(cal_note) and cal_note != "checked"
         reasons = ([f"chase touch {touch}: draft only"]
                    + text_guards(text, intent="later", asset_value="",
-                                 allowed_links=cal_mod.asset_links(self.config.assets))
+                                 allowed_links=lane_allowed_links(lane, self.config.assets))
                    + chase_mod.touch_problems(text, touch) + ([f"Cal.com {cal_note}"] if unchecked else []))
         why = " ".join(str(out.get("why") or "").split())[:160]
         result = self._deliver(ev, state, ctx, text=text, intent=f"chase touch {touch}",
@@ -3286,6 +3457,7 @@ class Agent:
         if not email:
             return None
         try:
+            before = state.get("chase_status")
             marked = chase_mod.mark_sent(state, sent_draft, sent_at or _iso(self.now())) if sent_draft else False
             p = plan if plan is not None and not marked else chase_mod.plan(state, self.now())
             brief = ""
@@ -3296,8 +3468,11 @@ class Agent:
                 brief = chase_mod.touch_brief(p["touch"], key, url, with_url=False)
             if chase_mod.apply_plan(state, p, brief) or marked or force:
                 self.store.put(self.thread_key(email), state)
-                if p["status"] == chase_mod.NO_ANSWER and state.get("thread_ts"):
-                    self._sync_thread_reaction(state)   # touch 4 unanswered: ⚪ (tab 13)
+                if chase_mod.NO_ANSWER in (p["status"], before) and state.get("thread_ts"):
+                    # touch 4 unanswered: ⚪ (tab 13); and back out of it
+                    # (review 2026-10-09: the reaction is the only thing that
+                    # reads the chase status). A no-op when it already matches.
+                    self._sync_thread_reaction(state)
                 if sync:
                     self._chase_sync(state)
             return p
@@ -3311,7 +3486,10 @@ class Agent:
         Duplicates, auto-replies, empty and quiet replies leave it alone.
         Never raises."""
         if not email or ev.get("is_auto_reply") or ev.get("redraft") \
-                or result.get("action") in chase_mod.QUIET_ACTIONS:
+                or result.get("action") in chase_mod.QUIET_ACTIONS or result.get("ok") is False:
+            # A failed turn (review 2026-10-09) changes no status: its reply
+            # is on the record (`last_reply_at`), so the plan waits on our
+            # answer, and a sticky "Closed - said no" is kept.
             return
         try:
             state = self.store.get(self.thread_key(email))
@@ -3324,6 +3502,7 @@ class Agent:
         except Exception as e:
             self.log(kind="chase_failed", lead=email, error=type(e).__name__)
             return
+        prior = state.get("chase_status")
         state.update(chase_status=status, chase_reset_at=_iso(self.now()))
         if status == chase_mod.STOPPED:
             opted = chase_mod.is_opted_out(state) or result.get("action") in chase_mod.OPTED_OUT_ACTIONS
@@ -3331,6 +3510,10 @@ class Agent:
         # The Attio mirror is written once, by the reply turn's own hook
         # (`_lead_lists_reply`, right after this), from the same plan.
         self._chase_refresh(state, force=True, sync=False)
+        if prior == chase_mod.NO_ANSWER and state.get("thread_ts"):
+            # A reply after touch 4 re-colours the parent (review 2026-10-09:
+            # it stayed ⚪); a no-op when it already matches.
+            self._sync_thread_reaction(state)
 
     def _chase_sync(self, state: dict) -> None:
         """The Attio mirror (`lead_lists.sync_lead`, another package): touch,
@@ -4117,7 +4300,7 @@ class Agent:
             # Any turn not triggered by a positive reply is draft-only.
             notes.insert(0, "not a positive reply: needs your call")
         reasons = self.gate(out, lane=lane, asset_value=asset[1], state=state,
-                            allowed_links=cal_mod.asset_links(self.config.assets), notes=notes,
+                            allowed_links=lane_allowed_links(lane, self.config.assets), notes=notes,
                             text=text)
         return self._deliver(ev, state, ctx, text=text, intent=out["intent"], reason=out["reason"],
                              reasons=reasons, base=base, first=first, name=name,
@@ -4126,16 +4309,19 @@ class Agent:
 
     # booking (REPLY_AUTOBOOK, 2026-10-08) ---------------------------------
 
-    def _booking_gate(self, state: dict, text: str) -> list[str]:
-        """A booking turn's own gate: the kill switch, the cap and the text
-        checks (no intent/model gate: the lead picked a time)."""
+    def _booking_gate(self, state: dict, text: str, ctx: dict) -> list[str]:
+        """A booking turn's own gate: the kill switch, the cap, the thread
+        guards (a reply of ours still queued, already answered in Smartlead:
+        review 2026-10-09) and the text checks with this lane's links (no
+        intent/model gate: the lead picked a time)."""
         reasons = []
         if not self.config.autosend:
             reasons.append("auto-send is off")
         if int(state.get("auto_sends") or 0) >= self.config.max_auto_sends:
             reasons.append(f"auto-send cap ({self.config.max_auto_sends}) reached")
+        reasons += list(ctx.get("guard_notes") or [])
         return reasons + text_guards(text, intent="later", asset_value="",
-                                     allowed_links=cal_mod.asset_links(self.config.assets))
+                                     allowed_links=lane_allowed_links(ctx.get("lane"), self.config.assets))
 
     def _autobook_route(self, ev: dict, state: dict, ctx: dict, out: dict, avail: dict, base: dict,
                         first: str, name: str) -> dict | None:
@@ -4146,6 +4332,15 @@ class Agent:
         through the link: found, a draft and nothing booked; the check
         failing holds it exactly like a question."""
         hold = draft_only_reason(ev)
+        writer = ctx.get("writer") or {}
+        if not hold and writer.get("other"):
+            # A colleague named the time (review 2026-10-09): Cal.com would
+            # book the lead; Luka decides whom to book.
+            hold = f"written by {writer.get('email') or 'someone else'}, not the lead: needs your call"
+        if not hold and ctx.get("guard_notes"):
+            # A reply of ours still queued, or already answered in Smartlead
+            # (review 2026-10-09): never a booking or an auto-sent email.
+            hold = f"{'; '.join(ctx['guard_notes'])}: needs your call"
         if not hold:
             found, error = self._existing_bookings(state["lead_email"])
             if found:
@@ -4178,10 +4373,10 @@ class Agent:
         b = out["booking"]
         named = cal_mod.to_utc(b.get("start_local"), b.get("tz") or cal_mod.TZ)
         if named and start and abs((named - start).total_seconds()) >= 60:
-            text = compose(f"Thanks {first}, I see you're already booked in for {label}.\n"
+            text = compose(f"{thanks_line(name)}, I see you're already booked in for {label}.\n"
                            f"Would you like me to move it to {booking_label(named, b.get('tz') or cal_mod.TZ)}?")
         else:
-            text = compose(f"Thanks {first}, I see you already booked {label} on my calendar, "
+            text = compose(f"{thanks_line(name)}, I see you already booked {label} on my calendar, "
                            "so we're all set.")
         return self._deliver(ev, state, ctx, text=text, intent=out["intent"], reason=why,
                              reasons=[f"{why}: nothing booked, needs Luka"],
@@ -4242,7 +4437,8 @@ class Agent:
                                  reasons=["couldn't read the time they named: needs Luka"], base=base,
                                  first=first, name=name, offered=avail["offered"])
         label = booking_label(start, tz)
-        confirmation = compose(f"Thanks {first}.\n\nBooked, the invite is on its way for {label}.")
+        # Never "Thanks jane.doe@acme.com." (review 2026-10-09): no name, "Thanks."
+        confirmation = compose(f"{thanks_line(name)}.\n\nBooked, the invite is on its way for {label}.")
         if b["kind"] == "new_time_no_tz":
             book = {"start": _iso(start), "tz": cal_mod.TZ, "label": label, "cal": avail["cal"]}
             return self._deliver(ev, state, ctx, text=confirmation, intent=out["intent"],
@@ -4286,7 +4482,7 @@ class Agent:
         self._post_in_thread(state, line, [_section(line)])
         return self._deliver(ev, state, ctx, text=confirmation, intent="yes",
                              reason="booked on Luka's calendar",
-                             reasons=self._booking_gate(state, confirmation),
+                             reasons=self._booking_gate(state, confirmation, ctx),
                              base={**base, "booked": label, "booking_uid": record["uid"]},
                              first=first, name=name, row_notes=f"Booked {label}")
 
@@ -4305,7 +4501,7 @@ class Agent:
         text = compose("That time just got taken, sorry about that.", fresh["block"])
         return self._deliver(ev, state, ctx, text=text, intent=out["intent"],
                              reason="that time was taken: fresh times",
-                             reasons=self._booking_gate(state, text), base={**base, "taken": why},
+                             reasons=self._booking_gate(state, text, ctx), base={**base, "taken": why},
                              first=first, name=name, offered=fresh["offered"], row_notes=why)
 
     def _ask_time_turn(self, ev, state, ctx, out, avail, base, first, name) -> dict:
@@ -4337,7 +4533,7 @@ class Agent:
                                          lane=ctx["lane"], at=self.now())
         return self._deliver(ev, state, ctx, text=text, intent=out["intent"],
                              reason=f"asked which time on {day_label}",
-                             reasons=self._booking_gate(state, text), base=base, first=first,
+                             reasons=self._booking_gate(state, text, ctx), base=base, first=first,
                              name=name, offered=offered)
 
     def _deliver(self, ev: dict, state: dict, ctx: dict, *, text: str, intent: str, reason: str,
@@ -4355,11 +4551,18 @@ class Agent:
                 reasons = list(reasons) + [forced]
         if not reasons:
             reasons = self._claim_send(state, ev)
+        uncertain_at = None
         if not reasons:
+            attempt_at = _iso(self.now())
             try:
                 when, scheduled = self._send(ctx, text, schedule=True)
             except ReplyAgentError as e:
                 reasons = [f"auto-send failed: {e}"]
+                if send_uncertain(e):
+                    # It may have landed (review 2026-10-09): Send reads
+                    # Smartlead's thread first and never sends it twice.
+                    uncertain_at = attempt_at
+                    reasons.append("it may have gone out: Send checks Smartlead first")
                 state.pop("sending", None)
             else:
                 state.pop("sending", None)
@@ -4423,6 +4626,11 @@ class Agent:
                      "followup": bool(ev.get("followup")),
                      # The colleague who wrote + whoever they cc'd (Send keeps them).
                      "cc_extra": list(ctx.get("cc_extra") or []),
+                     # Send's Smartlead check (review 2026-10-09): a reply of
+                     # ours already queued when this was drafted, and an
+                     # auto-send attempt that may have landed.
+                     "queued_when_drafted": QUEUED_NOTE in (ctx.get("guard_notes") or []),
+                     "send_uncertain_at": uncertain_at,
                      "created_at": _iso(self.now())}
             self.store.put(self.draft_key(draft_id), draft)
         ts = self._post_in_thread(state, fallback, blocks)
@@ -4521,7 +4729,7 @@ class Agent:
 
         notes: list[str] = []
         if queued:
-            notes.append("a reply of ours is still queued in Smartlead")
+            notes.append(QUEUED_NOTE)
         if match:
             raw = match["_raw"]
             target = {"stats_id": raw.get("stats_id"), "message_id": raw.get("message_id"),
@@ -4648,9 +4856,12 @@ class Agent:
                 self._mark_superseded(draft_id, header)
         state["open_drafts"] = [d for d in (state.get("open_drafts") or []) if d == keep]
 
-    def _mark_superseded(self, draft_id: str, header: str, draft: dict | None = None) -> None:
+    def _mark_superseded(self, draft_id: str, header: str, draft: dict | None = None, *,
+                         delete: bool | None = None) -> None:
         """Buttons off, header replaced, text kept (grey); status
-        `superseded`; the sheet row's J (How) only. Never raises."""
+        `superseded`; the sheet row's J (How) only. The Slack message is
+        deleted unless `delete` is False (default: every header but
+        ALREADY_REPLACED). Never raises."""
         try:
             draft = draft or self.store.get(self.draft_key(draft_id))
         except Exception as e:
@@ -4664,7 +4875,7 @@ class Agent:
             return  # a Send click got it first: it is being sent, not replaced
         if draft.get("message_ts") and not draft.get("deleted"):
             deleted = False
-            if header != ALREADY_REPLACED:
+            if (header != ALREADY_REPLACED) if delete is None else delete:
                 # Luka, 2026-10-08: "if there are two emails from the lead
                 # (rare) then delete your draft above".
                 try:
@@ -4863,13 +5074,14 @@ class Agent:
         the "Unsubscribe?" card. None: not an opt-out, carry on. Auto-replies
         and the re-run after "Not an opt-out" are never checked; a reply only
         the model reads as an opt-out is caught in `_objection_turn`."""
-        machine = str((ev.get("reply_class") or {}).get("type") or "") in ("out_of_office", "bounce_or_block")
-        if ev.get("is_auto_reply") or ev.get("opt_out_cleared") or machine:
+        if is_machine_reply(ev) or ev.get("opt_out_cleared"):
             return None
         said = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
         if is_opted_out(state):
             return self._after_opt_out(ev, email, key, state, said)
-        keyword = opt_out_words(said)
+        # Our own "Either way, I'll stop emailing." quoted under a header
+        # reply_body missed is never their words (review 2026-10-09).
+        keyword = opt_out_words(without_our_stop_line(said))
         if not keyword:
             return None
         stub = {"lead_email": email, "campaign_id": ev.get("campaign_id") or (state or {}).get("campaign_id"),
@@ -4881,6 +5093,12 @@ class Agent:
         except Exception as e:
             self.log(kind="opt_out_model_failed", lead=email,
                      error=str(e)[:120] if isinstance(e, ReplyAgentError) else type(e).__name__)
+        writer = (ctx or {}).get("writer") or {}
+        if model and writer.get("other"):
+            # A colleague or a cc'd person asked (review 2026-10-09): the
+            # irreversible opt-out of the LEAD is Luka's call, never automatic.
+            return self._unsub_card(ev, email, key, state, ctx=ctx, keyword=keyword, model=model, usage=usage,
+                                    why=f"written by {writer.get('email') or 'someone else'}, not the lead")
         if model:
             return self._opt_out(ev, email, key, state, said, ctx=ctx, usage=usage)
         return self._unsub_card(ev, email, key, state, ctx=ctx, keyword=keyword, model=model, usage=usage)
@@ -4948,7 +5166,7 @@ class Agent:
                 **({"usage": usage} if usage else {})}
 
     def _unsub_card(self, ev: dict, email: str, key: str, state: dict | None, *, ctx: dict | None,
-                    keyword: str, model: bool | None, usage: dict | None = None) -> dict:
+                    keyword: str, model: bool | None, usage: dict | None = None, why: str = "") -> dict:
         """Only one read says opt-out: the compact "Unsubscribe?" card in
         #alerts (Unsubscribe / Not an opt-out), kept on the thread state as
         `unsub_confirm` (status pending) for the morning digest. No thread
@@ -4956,9 +5174,9 @@ class Agent:
         is sent and nothing is written until Luka clicks."""
         name, company = self._lead_names(ev, state, email)
         said = said_line(their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text"))))
-        why = ("their words ask to stop; the model says it is not an opt-out" if keyword and model is False
-               else "their words ask to stop; the model could not read it" if keyword
-               else "the model reads a stop request; no stop words in their reply")
+        why = why or ("their words ask to stop; the model says it is not an opt-out" if keyword and model is False
+                      else "their words ask to stop; the model could not read it" if keyword
+                      else "the model reads a stop request; no stop words in their reply")
         text, blocks = unsub_card_blocks(name, company, said, email, why)
         try:
             ts = self.slack.post(self.config.channel, text, blocks)
@@ -4966,6 +5184,10 @@ class Agent:
             return {"ok": False, "action": "slack_failed", "error": str(e)}
         own_thread = state is not None
         state = self._stop_state(state, ev, email, key, ts, name, company, ctx)
+        if own_thread:
+            # Nothing older goes out while Luka decides (review 2026-10-09):
+            # "Not an opt-out" answers their reply with a fresh draft.
+            self._supersede_open(state, keep=None, header=REPLACED_BY_REPLY)
         state[UNSUB_CONFIRM] = {
             "kind": UNSUB_CONFIRM, "status": "pending", "created_at": _iso(self.now()),
             "channel": self.config.channel, "ts": ts, "link": slack_thread_link(self.config.channel, ts),
@@ -5479,6 +5701,39 @@ class Agent:
         self._post_in_thread(state, line, [_section(line)])
         return record
 
+    def _answered_in_smartlead(self, draft: dict, thread: dict) -> tuple[bool, str]:
+        """(a reply of ours is in Smartlead after this draft, why the check
+        failed or ""). After an auto-send or a Send that may have landed
+        (`send_uncertain_at`): any SENT from that moment on, or one still
+        queued; a failed read refuses the click. Any other draft: a SENT
+        newer than the draft, or one queued now (Luka answered by hand); a
+        failed read is logged and does not block, and a draft written while
+        one of ours was already queued is not checked (that queued one would
+        read as an answer)."""
+        uncertain = draft.get("send_uncertain_at")
+        if draft.get("queued_when_drafted") and not uncertain:
+            return False, ""
+        since = _parse_time(uncertain or draft.get("created_at"))
+        if since is None or not draft.get("campaign_id"):
+            return False, ""
+        try:
+            lead_id = thread.get("lead_id") or self.smartlead.lead_id(draft["lead_email"])
+            if not lead_id:
+                raise ReplyAgentError("Smartlead has no lead for this address")
+            history = self.smartlead.history(str(draft["campaign_id"]), str(lead_id))
+        except Exception as e:
+            error = str(e)[:120] if isinstance(e, ReplyAgentError) else type(e).__name__
+            self.log(kind="send_check_failed", lead=draft.get("lead_email"), error=error,
+                     uncertain=bool(uncertain))
+            return False, error if uncertain else ""
+        for item in history:
+            if str(item.get("type") or "").upper() != "SENT":
+                continue
+            moment = _parse_time(item.get("time"))
+            if moment is None or (moment >= since if uncertain else moment > since):
+                return True, ""
+        return False, ""
+
     def _handle_action(self, draft_id: str, user: str) -> dict:
         try:
             draft = self.store.get(self.draft_key(draft_id))
@@ -5488,25 +5743,44 @@ class Agent:
             return {"ok": False, "action": "unknown_draft"}
         if draft.get("status") in ("sent", "sending"):
             return {"ok": True, "action": "noop", "status": draft.get("status")}
+        where = {"channel": draft.get("channel"), "thread_ts": draft.get("thread_ts"),
+                 "lead_email": draft.get("lead_email")}
         try:
             thread = self.store.get(self.thread_key(draft["lead_email"])) or {}
-        except Exception:
-            thread = {}
-        if is_opted_out(thread):
+        except Exception as e:
+            # Fail closed (review 2026-10-09): every guard below reads the
+            # thread. The draft stays pending for the next click.
+            note = (f"⚠️ Couldn't check the thread before sending ({type(e).__name__}): nothing sent. "
+                    "Try again in a minute or reply in Smartlead.")
+            self._post_in_thread(where, note, [_section(note)])
+            return {"ok": False, "action": "state_unreadable", "error": type(e).__name__}
+        # `send_refusal`, the rule the digest shares: unsubscribed, stale
+        # (superseded, not the open draft, older than a send or a newer
+        # draft), or they wrote again after it (an Unsubscribe? card, a
+        # second no, any newer reply). Nothing is sent.
+        refusal = send_refusal(draft, draft_id, thread)
+        if refusal == "unsubscribed":
             # They unsubscribed (2026-10-09): nothing is ever sent to them.
             self._mark_superseded(draft_id, UNSUBSCRIBED_HEADER, draft=draft)
             return {"ok": True, "action": "noop", "status": "unsubscribed"}
-        # Stale: already superseded, not the thread's open draft, or older
-        # than something already sent in the thread (covers drafts created
-        # before open_drafts existed). Nothing is sent and nothing posted.
-        created = str(draft.get("created_at") or "")
-        stale = (draft.get("status") == "superseded"
-                 or ("open_drafts" in thread and draft_id not in (thread.get("open_drafts") or []))
-                 or bool(thread.get("last_sent_at") and str(thread["last_sent_at"]) > created)
-                 or bool(thread.get("last_draft_at") and str(thread["last_draft_at"]) > created))
-        if stale:
+        if refusal == "superseded":
             self._mark_superseded(draft_id, ALREADY_REPLACED, draft=draft)
             return {"ok": True, "action": "noop", "status": "superseded"}
+        if refusal:
+            self._mark_superseded(draft_id, REPLACED_BY_REPLY, draft=draft, delete=False)
+            return {"ok": True, "action": "noop", "status": refusal}
+        # Smartlead's own thread (review 2026-10-09): a reply of ours sent or
+        # queued after this draft (Luka answered by hand, or an auto-send
+        # that "failed" but landed) means this one is never sent twice.
+        answered, check_error = self._answered_in_smartlead(draft, thread)
+        if answered:
+            self._mark_superseded(draft_id, ANSWERED_IN_SMARTLEAD, draft=draft, delete=False)
+            return {"ok": True, "action": "noop", "status": "answered_in_smartlead"}
+        if check_error:
+            note = (f"⚠️ Couldn't check Smartlead for the earlier attempt ({events_mod._mrkdwn(check_error)}): "
+                    "nothing sent. Try again in a minute or reply in Smartlead.")
+            self._post_in_thread(where, note, [_section(note)])
+            return {"ok": False, "action": "check_failed", "error": check_error}
         # A follow-up on a promised date answers no reply: no speed line.
         followup = bool(draft.get("followup")
                         or (thread.get("follow_up") or {}).get("draft_id") == draft_id)
@@ -5524,6 +5798,7 @@ class Agent:
                 draft["status"] = "pending"
                 self.store.put(self.draft_key(draft_id), draft)
                 return {"ok": False, "action": "book_failed"}
+        attempt_at = _iso(self.now())
         try:
             when, _ = self._send({"target": draft.get("target"),
                                   "campaign_id": draft["campaign_id"],
@@ -5531,6 +5806,9 @@ class Agent:
                                  draft["reply_text"], schedule=False)
         except ReplyAgentError as e:
             draft["status"] = "pending"
+            if send_uncertain(e):
+                # It may have landed: the next click checks Smartlead first.
+                draft["send_uncertain_at"] = draft.get("send_uncertain_at") or attempt_at
             self.store.put(self.draft_key(draft_id), draft)
             text = f"⚠️ Send failed: {events_mod._mrkdwn(str(e))}. Try again or reply in Smartlead."
             self._post_in_thread(state, text, [_section(text)])
@@ -9425,6 +9703,7 @@ def selftest() -> list[str]:
            and "- logs: unreadable (AccessDeniedException)" in format_health(h_denied, now=now), failures)
 
     _unsubscribe_selftest(make, event, history, failures, out, logs)
+    _review_selftest(make, event, history, yes_out, question_out, now, failures, out, logs)
 
     print("nothing private in logs or output")
     printed = out.getvalue() + "\n".join(logs)
@@ -9976,6 +10255,333 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
                                                          "Ok, sorry about that", "remove me from")), failures)
 
 
+def _review_selftest(make, event, history, yes_out: dict, question_out: dict, now: datetime,
+                     failures: list, out, logs: list) -> None:
+    """The 2026-10-09 review's fixes (sends and safety, silence and state),
+    fakes only: nothing is sent, booked or unsubscribed for real."""
+    import contextlib
+
+    lead = "lukaeric@naironapp.com"
+    later = now + timedelta(minutes=10)
+
+    def reply_item(mid: str, text: str, at: datetime) -> dict:
+        return {"type": "REPLY", "time": _iso(at), "stats_id": "st-1", "message_id": mid,
+                "email_body": f"<p>{text}</p>"}
+
+    def send(agent, draft_id) -> dict:
+        return agent.handle_action({"action": "send", "draft_id": draft_id, "user_name": "luka"})
+
+    def objection(kind: str, opt_out: bool = False, text: str = "") -> dict:
+        return {"kind": kind, "reason": "", "timing": False, "reply_text": text, "why": "x", "opt_out": opt_out}
+
+    def booking(kind: str, start: str, tz: str) -> dict:
+        return dict(yes_out, reply_text="Perfect.", booking={"kind": kind, "start_local": start, "tz": tz,
+                                                              "day": None})
+
+    def top_posts(fakes) -> list:
+        return [c["body"] for c in fakes.slack("chat.postMessage") if not c["body"].get("thread_ts")]
+
+    def thread_posts(fakes) -> list:
+        return [c["body"] for c in fakes.slack("chat.postMessage") if c["body"].get("thread_ts")]
+
+    soft = objection("soft_no", text="Totally fair, Dana. Is it timing?\n\nEither way, I'll stop emailing.")
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        # V1 an Unsubscribe? card in their own thread: the open draft can never go out
+        a1, f1, s1 = make()
+        f1.history = history()
+        f1.model_outputs = [question_out]
+        d1 = a1.handle_reply(event()).get("draft_id")
+        a1.now = lambda: later
+        f1.history = history() + [reply_item("<v1@x>", "please don't email me until Q1", later)]
+        f1.model_outputs = [objection("soft_no", opt_out=False)]
+        r1 = a1.handle_reply(event(mid="<v1@x>", text="please don't email me until Q1", positive=False,
+                                   needs=False, reply_class={"type": "not_interested", "confidence": 0.9}))
+        st1 = s1.data.get(a1.thread_key(lead)) or {}
+        dr1 = s1.data.get(a1.draft_key(d1 or "x")) or {}
+        dig1 = a1.digest_items()
+        send1 = send(a1, d1)
+        # V2 an objection thread, its soft-no draft unsent, then "No." again
+        a2, f2, s2 = make()
+        f2.history = history(text="Not interested.")
+        f2.model_outputs = [soft]
+        r2a = a2.handle_reply(event(text="Not interested.", positive=False, needs=False,
+                                    reply_class={"type": "not_interested", "confidence": 0.9}))
+        a2.now = lambda: later
+        f2.history = history(text="Not interested.") + [reply_item("<v2@x>", "No.", later)]
+        r2 = a2.handle_reply(event(mid="<v2@x>", text="No.", positive=False, needs=False,
+                                   reply_class={"type": "not_interested", "confidence": 0.9}))
+        dr2 = s2.data.get(a2.draft_key(r2a.get("draft_id") or "x")) or {}
+        send2 = send(a2, r2a.get("draft_id"))
+        # V3 their next reply's model call fails: the older draft goes too
+        a3, f3, s3 = make()
+        f3.history = history()
+        f3.model_outputs = [question_out]
+        d3 = a3.handle_reply(event()).get("draft_id")
+        a3.now = lambda: later
+        f3.history = history() + [reply_item("<v3@x>", "Also, how long is it?", later)]
+        f3.model_outputs = [{"status": 500}, {"status": 500}, {"status": 500}]
+        r3 = a3.handle_reply(event(mid="<v3@x>", text="Also, how long is it?"))
+        dr3 = s3.data.get(a3.draft_key(d3 or "x")) or {}
+        dig3 = a3.digest_items()
+        send3 = send(a3, d3)
+        # V4 Send refuses when they wrote after the draft (a reply turn still running), by state alone
+        a4, f4, s4 = make()
+        f4.history = history()
+        f4.model_outputs = [question_out]
+        d4 = a4.handle_reply(event()).get("draft_id")
+        key4 = a4.thread_key(lead)
+        st4 = s4.data[key4]
+        st4["last_reply_at"] = _iso(later)
+        s4.put(key4, st4)
+        dig4 = a4.digest_items()
+        send4 = send(a4, d4)
+        upd4 = [c["body"] for c in f4.slack("chat.update") if REPLACED_BY_REPLY in c["body"].get("text", "")]
+        # V5 the thread state can't be read at Send: nothing sent, the draft stays pending
+        a5, f5, s5 = make()
+        f5.history = history()
+        f5.model_outputs = [question_out]
+        d5 = a5.handle_reply(event()).get("draft_id")
+        real_get = s5.get
+
+        def broken_get(k):
+            if "/reply-threads/" in k:
+                raise RuntimeError("s3 throttled")
+            return real_get(k)
+
+        s5.get = broken_get
+        send5 = send(a5, d5)
+        s5.get = real_get
+        dr5 = s5.data.get(a5.draft_key(d5 or "x")) or {}
+        # V6 auto-book with a reply of ours still queued: a Book it draft, nothing booked or sent
+        a6, f6, s6 = make(autobook=True)
+        f6.history = history(text="Monday 9am works for me.") + [
+            {"type": "SENT", "time": None, "stats_id": "st-1", "message_id": None,
+             "email_body": "<p>Would any of these times work?</p>"}]
+        f6.model_outputs = [booking("offered_range_time", "2026-10-12T09:00", "America/New_York")]
+        r6 = a6.handle_reply(event(text="Monday 9am works for me."))
+        dr6 = s6.data.get(a6.draft_key(r6.get("draft_id") or "x")) or {}
+        gate6 = a6._booking_gate({"auto_sends": 0}, "Thanks.\n\nBest,\nLuka",
+                                 {"guard_notes": ["already answered in Smartlead after this reply"],
+                                  "lane": "podcast"})
+        # V7 a colleague names the time: a Book it draft for Luka, never booked for the lead
+        a7, f7, s7 = make(autobook=True)
+        f7.history = history(text="I run leasing here, Monday 9am ET works for me.")
+        f7.model_outputs = [booking("new_time_with_tz", "2026-10-12T09:00", "America/New_York")]
+        r7 = a7.handle_reply(event(text="I run leasing here, Monday 9am ET works for me.",
+                                   reply_from={"email": "bob@devtestrealty.com", "name": "Bob Smith"}))
+        dr7 = s7.data.get(a7.draft_key(r7.get("draft_id") or "x")) or {}
+        # V8 a colleague's "remove me": the card, never the lead's automatic opt-out
+        a8, f8, s8 = make()
+        f8.history = history(text="Please remove me from your list")
+        f8.model_outputs = [objection("hard_no", opt_out=True)]
+        r8 = a8.handle_reply(event(text="Please remove me from your list", positive=False, needs=False,
+                                   reply_class={"type": "unsubscribe", "confidence": 0.9},
+                                   reply_from={"email": "bob@devtestrealty.com", "name": "Bob Smith"}))
+        card8 = (top_posts(f8) or [{}])[0]
+        # V9 a person Jev reads as out-of-office at 0.45: never silent
+        a9, f9, s9 = make()
+        f9.history = history(text="Traveling this week, interested though, ping me Monday")
+        f9.model_outputs = [objection("other", text="Safe travels, Dana. Monday it is.")]
+        r9 = a9.handle_reply(event(text="Traveling this week, interested though, ping me Monday", positive=False,
+                                   needs=False, reply_class={"type": "out_of_office", "confidence": 0.45}))
+        # V10 a podcast yes carrying the sales demo link (and the sales calendar): a draft
+        a10, f10, _s10 = make()
+        a10.config.assets = {**a10.config.assets, "demo_url": "https://naironai.com/demo",
+                             "podcast_info_url": "https://naironai.com/podcast/guest"}
+        booking_link = a10.config.assets["calendars"]["podcast"]["link"]
+        f10.history = history()
+        f10.model_outputs = [dict(yes_out, reply_text=f"Amazing, thanks Dana. Here: {booking_link}\n"
+                                                      "Hear Sam first: https://naironai.com/demo")]
+        r10 = a10.handle_reply(event())
+        # V11 the auto-send times out after Smartlead may have queued it
+        a11, f11, s11 = make()
+        f11.history = history()
+        f11.model_outputs = [yes_out]
+        f11.reply_status = 503
+        r11 = a11.handle_reply(event())
+        d11 = r11.get("draft_id")
+        dr11 = dict(s11.data.get(a11.draft_key(d11 or "x")) or {})
+        f11.reply_status = 200
+        f11.history = history() + [{"type": "SENT", "time": None, "stats_id": "st-1", "message_id": None,
+                                    "email_body": "<p>Amazing, thanks Dana.</p>"}]
+        sends11 = len(f11.sends())
+        send11 = send(a11, d11)
+        sends11_after = len(f11.sends())
+        # ...the same, Smartlead's thread unreadable at Send: refused; readable and clean: sent
+        a12, f12, s12 = make()
+        f12.history = history()
+        f12.model_outputs = [yes_out]
+        f12.reply_status = 503
+        d12 = a12.handle_reply(event()).get("draft_id")
+        f12.reply_status, f12.history_status = 200, 500
+        send12a = send(a12, d12)
+        dr12 = dict(s12.data.get(a12.draft_key(d12 or "x")) or {})
+        f12.history_status = 200
+        send12b = send(a12, d12)
+        # ...Luka answered by hand in Smartlead after a plain draft: Send refuses
+        a13, f13, s13 = make()
+        f13.history = history()
+        f13.model_outputs = [question_out]
+        d13 = a13.handle_reply(event()).get("draft_id")
+        a13.now = lambda: later
+        f13.history = history() + [{"type": "SENT", "time": _iso(now + timedelta(minutes=5)), "stats_id": "st-1",
+                                    "message_id": "<hand@x>", "email_body": "<p>By hand</p>"}]
+        send13 = send(a13, d13)
+        # ...a Send that times out: the next click checks Smartlead first, then sends
+        a14, f14, s14 = make()
+        f14.history = history()
+        f14.model_outputs = [question_out]
+        d14 = a14.handle_reply(event()).get("draft_id")
+        f14.reply_status = 502
+        send14a = send(a14, d14)
+        dr14 = dict(s14.data.get(a14.draft_key(d14 or "x")) or {})
+        f14.reply_status = 200
+        send14b = send(a14, d14)
+        # V15 their next reply can't be posted in the thread (Slack down): claimed, on the record, alerted
+        a15, f15, s15 = make()
+        f15.history = history()
+        f15.model_outputs = [question_out]
+        d15 = a15.handle_reply(event()).get("draft_id")
+        a15.now = lambda: later
+        f15.slack_invalid, f15.slack_fail_hard, f15.slack_invalid_thread = 3, True, True
+        r15 = a15.handle_reply(event(mid="<v15@x>", text="Can we do Thursday?"))
+        f15.slack_invalid, f15.slack_fail_hard, f15.slack_invalid_thread = 0, False, False
+        st15 = s15.data.get(a15.thread_key(lead)) or {}
+        send15 = send(a15, d15)
+        # V16 a failed turn never moves the chase (a sticky "Closed - said no" stays)
+        a16, _f16, s16 = make()
+        s16.put(a16.thread_key(lead), {"channel": "C-TEST", "thread_ts": "1.1", "lead_email": lead,
+                                       "kind": "objection", "chase_status": chase_mod.SAID_NO,
+                                       "objection": {"type": "soft_no", "sent_at": _iso(now)}})
+        for failed in ("slack_failed", "state_conflict", "objection_failed"):
+            a16._chase_on_reply(event(positive=False, reply_class={"type": "not_interested", "confidence": 0.4}),
+                                lead, {"ok": False, "action": failed})
+        st16 = s16.data.get(a16.thread_key(lead)) or {}
+        # V17 the Cal.com check: the key is passed, Smartlead's spelling asked as given + lower-cased
+        a17, f17, _s17 = make()
+        f17.cal_existing = [{"status": "accepted", "uid": "bk-17", "start": "2026-10-12T13:00:00.000Z",
+                             "attendees": [{"email": "John.Smith@Acme.com"}]}]
+        logs17 = len(logs)
+        found17, note17 = a17._chase_booked("john.smith@acme.com", "John.Smith@Acme.com")
+        cal_logs17 = [line for line in logs[logs17:] if '"kind": "chase_cal"' in line]
+        # V18 the booking confirmation never greets an address
+        a18, f18, _s18 = make(autobook=True)
+        f18.history = history(text="Monday 9am works for me.")
+        f18.model_outputs = [booking("offered_range_time", "2026-10-12T09:00", "America/New_York")]
+        r18 = a18.handle_reply(event(text="Monday 9am works for me.", lead_name="jane.doe@acme.com"))
+        sent18 = html_to_text(((f18.sends() or [{}])[0].get("body") or {}).get("email_body"))
+
+    print("review 2026-10-09: sends and safety, silence and state")
+    _check("an Unsubscribe? card in their own thread: the open draft is superseded, the digest lists only the "
+           "card, and Send on the old draft sends nothing",
+           r1.get("action") == "unsub_card" and dr1.get("status") == "superseded" and st1.get("open_drafts") == []
+           and [i["type"] for i in dig1] == ["unsubscribe?"] and send1.get("action") == "noop"
+           and f1.sends() == [], failures)
+    _check("a second no in an objection thread: closed, its unsent soft-no draft superseded, Send sends nothing",
+           r2a.get("action") == "objection_opened" and r2.get("action") == "objection_closed"
+           and dr2.get("status") == "superseded" and send2.get("action") == "noop" and f2.sends() == [], failures)
+    _check("their next reply's model call fails: 'couldn't draft', the older draft superseded, not in the digest, "
+           "Send sends nothing",
+           r3.get("decision") == "failed" and dr3.get("status") == "superseded" and dig3 == []
+           and send3.get("action") == "noop" and f3.sends() == [], failures)
+    _check("a reply after the draft (by state alone): not in the digest; Send sends nothing, greys it out "
+           "'Replaced: they wrote again' (kept, not deleted)",
+           dig4 == [] and send4.get("action") == "noop" and send4.get("status") == "they_wrote_again"
+           and f4.sends() == [] and upd4 and f4.slack("chat.delete") == [], failures)
+    _check("send_refusal: an Unsubscribe? card waiting, a closed objection and a newer reply refuse; a clean "
+           "thread does not",
+           send_refusal({"created_at": "2026-10-08T10:00:00.000Z"}, "d", {"open_drafts": ["d"],
+                         UNSUB_CONFIRM: {"status": "pending"}}) == "they_wrote_again"
+           and send_refusal({"created_at": "2026-10-08T10:00:00.000Z"}, "d", {
+               "open_drafts": ["d"], "kind": "objection", "objection": {"closed_at": "x"}}) == "they_wrote_again"
+           and send_refusal({"created_at": "2026-10-08T10:00:00.000Z"}, "d", {
+               "open_drafts": ["d"], "last_reply_at": "2026-10-08T10:00:00.000Z"}) == "", failures)
+    _check("the thread state unreadable at Send: refused (fail closed), a ⚠️ in the thread, the draft still "
+           "pending, nothing sent",
+           send5.get("action") == "state_unreadable" and f5.sends() == [] and dr5.get("status") == "pending"
+           and any("Couldn't check the thread" in p.get("text", "") for p in thread_posts(f5)), failures)
+    _check("auto-book with a reply of ours still queued in Smartlead: a Book it draft, nothing booked, nothing "
+           "sent",
+           r6.get("decision") == "draft" and f6.bookings == [] and f6.sends() == [] and dr6.get("book")
+           and any(QUEUED_NOTE in g for g in dr6.get("gate") or []), failures)
+    _check("the booking gate carries the thread's guard notes",
+           "already answered in Smartlead after this reply" in gate6, failures)
+    _check("a colleague names the time: a Book it draft naming who wrote, nothing booked for the lead",
+           r7.get("decision") == "draft" and f7.bookings == [] and f7.sends() == [] and dr7.get("book")
+           and any("written by bob@devtestrealty.com" in g for g in dr7.get("gate") or []), failures)
+    _check("a colleague's 'remove me' (keyword + model agree): the Unsubscribe? card saying who wrote, never the "
+           "lead's automatic opt-out",
+           r8.get("action") == "unsub_card" and r8.get("opt_out_model") is True
+           and "written by bob@devtestrealty.com, not the lead" in json.dumps(card8.get("blocks"))
+           and not any(c["path"].endswith("/unsubscribe") for c in f8.calls), failures)
+    _check("a person Jev reads as out-of-office at 0.45: answered (a draft in a compact thread), never quiet; "
+           "at 0.9 it stays a machine",
+           r9.get("action") == "reply_opened" and r9.get("decision") == "draft"
+           and human_no_thread({"reply_class": {"type": "out_of_office", "confidence": 0.45}, "reply_text": "x"})
+           and not human_no_thread({"reply_class": {"type": "out_of_office", "confidence": 0.9}, "reply_text": "x"})
+           and is_machine_reply({"is_auto_reply": True}), failures)
+    allowed_pod = lane_allowed_links("podcast", a10.config.assets)
+    _check("links are per lane: a podcast yes carrying the sales demo link is a draft; podcast allows its "
+           "calendar and its info page, never the demo or the sales calendar",
+           r10.get("decision") == "draft" and f10.sends() == []
+           and any("not a configured asset" in g for g in r10.get("gate") or [])
+           and booking_link in allowed_pod and "https://naironai.com/podcast/guest" in allowed_pod
+           and "https://naironai.com/demo" not in allowed_pod
+           and "https://cal.com/team/nairon-ai/nairon-demo-call" not in allowed_pod
+           and "https://cal.com/team/nairon-ai/nairon-demo-call" in lane_allowed_links("sales", a10.config.assets)
+           and lane_allowed_links(None, a10.config.assets) == set(), failures)
+    guards = lambda t: text_guards(t, intent="question", asset_value="", allowed_links=set())  # noqa: E731
+    _check("guards: a spaced hyphen and a {first_name} placeholder are caught; '9-10am' ranges and line-start "
+           "bullets are not",
+           "contains a dash Luka never uses" in guards("Great - here are a few times")
+           and "contains a placeholder" in guards("Hi {first_name},")
+           and guards("Would any of these times work for you?\nMon Oct 12, 9-10am or 1:30-3pm ET\n- a bullet") == [],
+           failures)
+    _check("an auto-send that may have landed (503): a draft flagged uncertain; Send finds the queued reply in "
+           "Smartlead and sends nothing",
+           r11.get("decision") == "draft" and dr11.get("send_uncertain_at")
+           and any("may have gone out" in g for g in dr11.get("gate") or [])
+           and send11.get("status") == "answered_in_smartlead" and sends11_after == sends11, failures)
+    _check("...Smartlead's thread unreadable at that Send: refused, still pending; readable and clean: sent once",
+           send12a.get("action") == "check_failed" and dr12.get("status") == "pending"
+           and send12b.get("action") == "sent", failures)
+    _check("Luka answered by hand in Smartlead after a plain draft: Send sends nothing",
+           send13.get("action") == "noop" and send13.get("status") == "answered_in_smartlead"
+           and f13.sends() == [], failures)
+    _check("a Send that fails with a 502: the draft flagged uncertain; the next click checks Smartlead, then sends",
+           send14a.get("action") == "send_failed" and dr14.get("send_uncertain_at") and dr14.get("status") == "pending"
+           and send14b.get("action") == "sent", failures)
+    _check("their reply can't be posted in its thread: claimed, last_reply_at on the record, a top-level ⚠️, and "
+           "Send on the older draft refused",
+           r15.get("action") == "slack_failed" and "mid:v15@x" in (st15.get("processed_message_ids") or [])
+           and st15.get("last_reply_at") == _iso(later)
+           and any("couldn't post their reply" in p.get("text", "") for p in top_posts(f15))
+           and send15.get("action") == "noop" and f15.sends() == [], failures)
+    _check("a failed turn (slack_failed, state_conflict, objection_failed) never moves the chase: 'Closed - said "
+           "no' stays",
+           st16.get("chase_status") == chase_mod.SAID_NO and not st16.get("chase_reset_at")
+           and {"slack_failed", "state_conflict", "objection_failed"} <= chase_mod.QUIET_ACTIONS, failures)
+    _check("the chase's Cal.com check passes CAL_API_KEY (no chase_cal fallback line) and asks Smartlead's "
+           "spelling as given and lower-cased",
+           (found17 or {}).get("uid") == "bk-17" and note17 == "checked" and cal_logs17 == []
+           and [x["email"] for x in f17.booking_lookups] == ["John.Smith@Acme.com", "john.smith@acme.com"]
+           and all(str(x.get("auth") or "").startswith("Bearer ") for x in f17.booking_lookups), failures)
+    _check("the booking confirmation never greets an address or a title: 'Thanks.'",
+           r18.get("decision") == "auto_sent" and sent18.startswith("Thanks.")
+           and thanks_line("Dr. Jane Smith") == "Thanks" and thanks_line("Jane Doe") == "Thanks Jane", failures)
+    quoted_en = "Ok thanks\n\nLuka Eric wrote on 10/8/2026:\nEither way, I'll stop emailing."
+    quoted_fr = "Merci\n\nLuka Eric a écrit :\nEither way, I’ll stop emailing."
+    _check("our own 'Either way, I'll stop emailing.' never counts as their stop words; theirs still does",
+           opt_out_words(quoted_en) and not opt_out_words(without_our_stop_line(quoted_en))
+           and not opt_out_words(without_our_stop_line(quoted_fr))
+           and opt_out_words(without_our_stop_line("please stop emailing me")) == "stop emailing", failures)
+    sa = lambda **kw: status_reaction({"last_sent_at": "2026-10-20T00:00:00Z", "open_drafts": [],  # noqa: E731
+                                       "chase_status": chase_mod.NO_ANSWER, **kw})
+    _check("touch 4 sent with no answer: ⚪; a reply after it: 🟠 even while the chase still reads 'no answer'",
+           sa(last_reply_at="2026-10-08T00:00:00Z") == REACTION_ARCHIVED
+           and sa(last_reply_at="2026-10-25T00:00:00Z") == REACTION_PENDING, failures)
+
+
 def _lead_lists_selftest() -> list[str]:
     """The Attio lead-list hooks (lead_lists.py, 2026-10-09), fakes only:
     a reply turn and a Send each sync the lead's list entries."""
@@ -10279,6 +10885,31 @@ def chase_selftest() -> list[str]:
         sn.put(key, greg())
         n.now = lambda: datetime(2026, 10, 12, 13, 0, tzinfo=timezone.utc)
         r_new = n.chase(apply=True)
+        new_alerts = [c["body"] for c in fn.slack("chat.postMessage") if "never got" in c["body"].get("text", "")]
+        r_new_again = n.chase(apply=True)
+        new_alerts_again = [c["body"] for c in fn.slack("chat.postMessage")
+                            if "never got" in c["body"].get("text", "")]
+        n_dry, fn_dry, sn_dry, _ = make()
+        fn_dry.history = list(fn.history)
+        sn_dry.put(key, greg())
+        n_dry.now = n.now
+        n_dry.chase(apply=False)
+        # Cal.com refusing every check (a revoked key): skipped AND one top-level alert
+        e, fe, se, _ = make()
+        fe.history = list(hist)
+        se.put(key, greg())
+        e.now = lambda: datetime(2026, 10, 12, 13, 0, tzinfo=timezone.utc)
+        e_base = e.http.opener
+
+        def cal_down(request, timeout):
+            if request.full_url.startswith(chase_mod.CAL_BOOKINGS_URL):
+                return 401, b'{"status": "error"}'
+            return e_base(request, timeout)
+
+        e.http.opener = cal_down
+        r_err = e.chase(apply=True)
+        err_alerts = [c["body"] for c in fe.slack("chat.postMessage")
+                      if c["body"].get("text", "").startswith("⚠️ Chase: couldn't check")]
         # touch 4: the stop line is added by code; once sent, Closed - no answer after 4
         q, fq, sq, _ = make(cal_key="")
         fq.history = list(hist)
@@ -10417,6 +11048,18 @@ def chase_selftest() -> list[str]:
     _check("a newer REPLY the agent never handled: skipped, nothing drafted",
            (r_new["threads"] or [{}])[0].get("action", "").startswith("skip: they replied since")
            and fn.model_calls() == [], failures)
+    _check("...and surfaced (review 2026-10-09): ONE ⚠️ in the lead's thread 'Smartlead shows a reply from Dana "
+           "Podcast ... that fast reply never got', not again on the next run; a dry run posts nothing",
+           len(new_alerts) == 1 and new_alerts[0].get("thread_ts") == greg()["thread_ts"]
+           and "Dana Podcast" in new_alerts[0]["text"] and len(new_alerts_again) == 1
+           and (r_new["threads"] or [{}])[0].get("alerted") is True
+           and (r_new_again["threads"] or [{}])[0].get("alerted") is False
+           and fn_dry.slack("chat.postMessage") == [], failures)
+    _check("a Cal.com check that fails (401): the touch is skipped and ONE top-level '⚠️ Chase: couldn't check' "
+           "line names the lead",
+           (r_err["threads"] or [{}])[0].get("action", "").startswith("skip: couldn't check Cal.com")
+           and len(err_alerts) == 1 and not err_alerts[0].get("thread_ts")
+           and "Dana Podcast" in err_alerts[0]["text"] and fe.model_calls() == [], failures)
     _check("touch 4 ends 'Either way, I'll stop emailing.' (added by code), no link; no Cal key -> noted",
            d4.get("reply_text", "").endswith(chase_mod.STOP_LINE + "\n\nBest,\nLuka")
            and "http" not in d4.get("reply_text", "")
