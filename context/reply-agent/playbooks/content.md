@@ -21,7 +21,8 @@ link and an offer to use their calendar link right after your lines.
 - question: answer from luka.md in one or two lines. Draft.
 - who are you / what is this: one line from luka.md + academy_url (the free
   lessons; no hour count next to it, the page says 42 lessons). Draft.
-- objection or other: short and gracious. Draft.
+- objection or other: short and gracious. Draft. A referral (they point to
+  someone else): thank them and ask for the intro or that person's email.
 
 Never pitch the leasing assistant or the podcast here unless they ask.
 

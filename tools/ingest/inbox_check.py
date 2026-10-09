@@ -315,7 +315,10 @@ class Check:
                            for line in str(body).replace("\r", "").split("\n"))
         reply = {"type": "REPLY", "time": _iso(sent_at) if sent_at else None, "message_id": mid,
                  "stats_id": last.get("stats_id"), "email_body": body, "from": lead["email"],
-                 "subject": message.get("subject")}
+                 "subject": message.get("subject"),
+                 # Whoever they cc'd stays cc'd on our answer (2026-10-09).
+                 "cc": [str(((r or {}).get("emailAddress") or {}).get("address") or "")
+                        for r in message.get("ccRecipients") or [] if isinstance(r, dict)]}
         campaign = {"id": cid, "name": campaign_name, "status": "ACTIVE"}
         payload = build_payload(campaign, {"id": lead["id"], "email": lead["email"],
                                            "first_name": lead.get("first_name"),
@@ -424,6 +427,7 @@ def selftest() -> list[str]:
 
     inbox = [message("<CAF1@mail.gmail.com>", "lukaeric@naironteam.com", "2026-10-08T15:48:21Z"),
              message("<warm@x>", "alex@peoplepartners.shop", "2026-10-08T15:47:00Z", "warmup")]
+    inbox[0]["ccRecipients"] = [{"emailAddress": {"address": "Pat@colleague.example"}}]
 
     class Store:
         def __init__(self):
@@ -463,6 +467,8 @@ def selftest() -> list[str]:
           and (payload.get("reply_message") or {}).get("message_id") == "<CAF1@mail.gmail.com>"
           and "happy to chat" in (payload.get("reply_message") or {}).get("text", "")
           and event_id == "inbox_check:caf1@mail.gmail.com")
+    check("whoever they cc'd rides along as cc_emails (our answer keeps them cc'd, 2026-10-09)",
+          payload.get("cc_emails") == ["Pat@colleague.example"])
     check("the cursor moves to the newest message; a second run hands nothing",
           (store.doc or {}).get("cursors", {}).get("luka.e@naironscale.com") == "2026-10-08T15:48:21.000Z"
           and c.run(apply=True)["replies"] == [] and len(handed) == 1)

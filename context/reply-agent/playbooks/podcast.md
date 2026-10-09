@@ -57,7 +57,7 @@ calendar link right after your lines.
 - objection or not interested: short and gracious, thank them, no push.
   Draft.
 - other (refers someone else, asks to be removed): thank them; for a
-  referral ask for the intro. Draft.
+  referral ask for the intro or that person's email. Draft.
 
 Never pitch the leasing assistant here. Never say "no prep".
 

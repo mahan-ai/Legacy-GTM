@@ -3001,6 +3001,9 @@ reply_text). Kinds:
   4086413, "No thanks, not interested right now.") reads soft_no, timing,
   draft "John, totally get it… When would be a better time for me to check
   back? Either way, I won't keep emailing.", guards clean, $0.03.
+- **Silent paths (2026-10-09).** A colleague address counts only in their words (`reply_body`), never a signature. A human referral with no card (no address, other domain, shared mailbox, personal lane, referrals off) falls back to the objection call + `REFERRAL_FALLBACK_EXTRA`: 🟢 thread, draft asking for the intro or the email (personal-lane note kept). Objection-model failure: top-level "couldn't draft" (`objection_failed`). `lane_of("referral/...")` = sales.
+- Objection thread: a reply naming a time (`timing_answer`: "Q1", "January", "next year"; not with stop/never) is the normal turn + `TIMING_ANSWER_EXTRA` (later, follow-up date, draft), not the second-no stop.
+- Colleague / CC'd writer: hand-off `reply_from {email, name}` + `reply_cc` (`replyReceivedFrom`/`to_email`, `to_name`, `cc_emails`; inbox check: Graph `ccRecipients`). The agent prefers Smartlead's REPLY `from`/`cc` (verified live), tells the model whom to greet (`WRITER_EXTRA`); `_send` cc = REPLY_CC first, then writer + their cc (not the lead or its +tag base, not our mailbox domain; max 5; on the draft for Send).
 
 **Follow-up dates (2026-10-08).** A reply that promises "I'll reach back out
 around X" (an auto-sent `later`, or a draft with a follow-up date sent by

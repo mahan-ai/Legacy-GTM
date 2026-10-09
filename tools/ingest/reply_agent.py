@@ -499,12 +499,18 @@ def load_pack(directory: str, lane: str | None) -> list[tuple[str, str]]:
 def lane_of(campaign_name: str | None) -> str | None:
     """The first `/` segment of the campaign name that is a lane:
     `podcast/Leasing/L4/...` and `dev-fastreply/podcast/guest-invite` are
-    both podcast."""
+    both podcast. The referral campaigns (`referral/Leasing/L2`, dev
+    `dev-referral/L2`) are sales: only sales referrals are pursued."""
     for part in str(campaign_name or "").split("/"):
         token = part.strip().lower()
         if token in LANES:
             return token
+        if token in LANE_ALIASES:
+            return LANE_ALIASES[token]
     return None
+
+
+LANE_ALIASES = {"referral": "sales", "dev-referral": "sales"}
 
 
 # ───────────────────────────────────────────────────────────── text helpers
@@ -717,6 +723,16 @@ def objection_candidate(ev: dict) -> bool:
         return False
     jev = str((ev.get("reply_class") or {}).get("type") or "")
     return jev not in ("referral", "left_company", "out_of_office", "bounce_or_block")
+
+
+def human_no_thread(ev: dict) -> bool:
+    """A human non-positive reply that must not end silent (2026-10-09):
+    not positive, not an auto-reply, not empty, not an out-of-office or a
+    bounce. A referral or left-company reply a person wrote is one: the
+    referral path goes first, and without a card the objection path."""
+    if ev.get("is_positive") or ev.get("is_auto_reply") or is_empty_reply(ev):
+        return False
+    return str((ev.get("reply_class") or {}).get("type") or "") not in ("out_of_office", "bounce_or_block")
 
 
 def needs_reply(ev: dict) -> bool:
@@ -985,13 +1001,118 @@ def referral_card_blocks(rec: dict, *, status_line: str = "", with_actions: bool
 
 def referral_candidate(ev: dict, email: str) -> bool:
     """Worth an extraction call: Jev read it as left company / out of
-    office / referral, or the reply names another address at the lead's
-    company."""
+    office / referral, or THEIR OWN WORDS (`their_words`: no signature, no
+    quoted history) name another address at the lead's company. A
+    "Leasing inquiries: leasing@acme.com" signature line is not a referral
+    (2026-10-09: that reply ended with no Slack post)."""
     if str((ev.get("reply_class") or {}).get("type")) in referrals_mod.REFERRAL_JEV_TYPES:
         return True
-    text = str(ev.get("reply_raw") or ev.get("reply_text") or "")
+    text = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
     return any(referrals_mod.same_company(found, email) and found.lower() != email.lower()
                for found in re.findall(r"[\w.+'-]+@[\w-]+(?:\.[\w-]+)+", text))
+
+
+# ─────────────────────────────── silent paths (2026-10-09: never silent, never misread)
+
+# A human reply that points to someone else but got no referral card
+# (no usable address, another domain, a shared mailbox, a personal lane,
+# referrals off): it still gets a thread and a draft, from the lane
+# playbook's referral line.
+REFERRAL_FALLBACK_EXTRA = (
+    "POINTED ELSEWHERE, NO REFERRAL EMAIL: this reply may point us to someone else (a colleague, "
+    "a replacement, a shared inbox). Nothing goes to that person from here ({why}). If it does "
+    "point to someone: kind other; reply_text thanks them in one line and asks, as the lane "
+    "playbook's referral line says, for a quick intro to that person or their direct email. One "
+    "ask, no pitch, no link. If it points to no one, classify it as usual.")
+# In an objection thread a reply that answers our own question ("Q1",
+# "January", "try me in the spring", "next year") is a LATER, not a second no.
+TIMING_ANSWER_EXTRA = (
+    "THEY ARE ANSWERING OUR QUESTION, NOT SAYING NO AGAIN: earlier in this thread they said no "
+    "and we asked when would be a better time. This reply names a time (\"{phrase}\"). intent "
+    "later; follow_up_date = the first weekday of the time they named, resolved from today's "
+    "date and never in the past (Q1 = early January, a month = its first weekday, spring/summer/"
+    "fall/winter = March/June/September/December, next year = early January of next year); "
+    "reply_text: thank them and say Luka will reach back out then. No pitch, no link, "
+    "offer_times false, auto_send_ok false.")
+# A colleague or a CC'd person answered instead of the lead.
+WRITER_EXTRA = (
+    "WHO WROTE THIS REPLY: {who}<{email}>, not {lead_first} (the lead, {lead_email}). It may be a "
+    "colleague, an assistant or {lead_first} writing from another address: greet the person who "
+    "actually wrote it by THEIR first name (from their sign-off or signature{hint}), never as "
+    "{lead_first} unless they signed as {lead_first}. Our reply goes to {lead_email} with {email} "
+    "in cc.")
+CC_EXTRA = "ALSO ON THIS EMAIL: they cc'd {cc}; our reply keeps them in cc."
+MAX_EXTRA_CC = 5
+_ADDRESS = re.compile(r"[\w.+'-]+@[\w-]+(?:\.[\w-]+)+")
+_MONTHS = "january|february|march|april|june|july|august|september|sept|october|november|december"
+_SEASONS = "spring|summer|fall|autumn|winter"
+_TIMING_STRONG = re.compile(
+    r"(?i)\b(?:q[1-4]"
+    r"|(?:first|second|third|fourth|1st|2nd|3rd|4th|next|this|end\s+of(?:\s+the)?)\s+quarter"
+    rf"|next\s+(?:year|month|week|{_SEASONS}|season)"
+    r"|new\s+year|after\s+the\s+(?:holidays|new\s+year)"
+    r"|(?:end|beginning|start|middle)\s+of\s+(?:the\s+|this\s+|next\s+)?(?:year|month)"
+    r"|in\s+(?:a\s+(?:few|couple)(?:\s+of)?|\d+|two|three|four|five|six|several)\s+(?:weeks|months)"
+    r"|(?:in|by|until|after|early|late|mid)[\s-]+(20[2-9]\d))\b")
+_TIMING_QUALIFIED = re.compile(
+    r"(?i:\b(?:in|by|until|till|til|after|around|before|early|mid|late|this|next|come|starting|from"
+    r"|maybe|perhaps|probably|try\s+(?:me|us|again|back))\s+(?:in\s+)?(?:the\s+)?(?:"
+    rf"{_MONTHS}|{_SEASONS})\b"
+    rf"|\b(?:{_MONTHS}|{_SEASONS})\s+(?:works?|would|could|might|is|sounds|should)\b)"
+    r"|\b(?i:in|by|until|after|early|late|mid|maybe|next)\s+May\b")   # "May", never "may"
+_TIMING_BARE = re.compile(
+    rf"(?i)^\W*(?:(?:maybe|perhaps|probably|try|how\s+about)\s+)?(?:(?:early|late|mid)[\s-]+)?"
+    rf"(?:{_MONTHS}|may|{_SEASONS})\W*$")
+_SECOND_NO = re.compile(
+    r"(?i)\b(?:unsubscribe|remove\s+(?:me|us)|stop\s+(?:emailing|contacting|messaging|reaching|sending|writing)"
+    r"|do\s+not\s+(?:contact|email)|don'?t\s+(?:contact|email|reach)|take\s+(?:me|us)\s+off"
+    r"|leave\s+(?:me|us)\s+alone|never(?!\s+mind)|no\s+longer\s+interested)\b")
+
+
+def timing_answer(text: str | None, today: date | None = None) -> str:
+    """The time they named ("Q1", "January", "try me in the spring", "next
+    year"), '' when none, or when the reply also says stop / never (a
+    genuine second no). A year earlier than `today`'s is no answer."""
+    words = " ".join(str(text or "").split())
+    if not words or _SECOND_NO.search(words):
+        return ""
+    found = _TIMING_STRONG.search(words)
+    if found and found.group(1) and today and int(found.group(1)) < today.year:
+        found = None
+    found = found or _TIMING_QUALIFIED.search(words) or _TIMING_BARE.search(words)
+    return found.group(0).strip(" .,!?") if found else ""
+
+
+def _addresses(value) -> list[str]:
+    """Lower-cased addresses from a list, a dict ({address|email}), or a
+    comma/semicolon string, in order, no repeats."""
+    items = value if isinstance(value, (list, tuple)) else [value]
+    out: list[str] = []
+    for item in items:
+        if isinstance(item, dict):
+            item = item.get("address") or item.get("email") or (item.get("emailAddress") or {}).get("address")
+        for found in _ADDRESS.findall(str(item or "")):
+            found = found.strip(".'").lower()
+            if found not in out:
+                out.append(found)
+    return out
+
+
+def _base_address(email: str | None) -> str:
+    """'dana+t6@x.com' -> 'dana@x.com' (Smartlead's REPLY `from` is the
+    base address of a +tag lead: the same person)."""
+    local, _, domain = str(email or "").strip().lower().partition("@")
+    return f"{local.split('+', 1)[0]}@{domain}" if domain else local
+
+
+def cc_join(reply_cc: str, extra) -> str:
+    """REPLY_CC first, always (Luka is on every reply), then the extra
+    addresses; comma-separated, no repeats (case-insensitive)."""
+    out: list[str] = []
+    for address in [a.strip() for a in str(reply_cc or "").split(",")] + list(extra or []):
+        if address and address.lower() not in (o.lower() for o in out):
+            out.append(address)
+    return ",".join(out)
 
 
 # ─────────────────────────────────────────────────────────────── clients
@@ -1698,7 +1819,8 @@ class Agent:
             # In the lead's thread when there is one (failure-alerts, 2026-10-09).
             self.crash_alert(email, self.crash_reason(e, {"kind": "reply", "event": ev}),
                              lead_name=ev.get("lead_name"))
-        if result.get("action") not in ("duplicate", "no_email", "state_unreadable", "empty_reply"):
+        if result.get("action") not in ("duplicate", "no_email", "state_unreadable", "empty_reply") \
+                and not self._row.get("referral_checked"):
             notes = self._maybe_referral(ev, email)
             if notes:
                 self._row["referral_notes"] = notes
@@ -1744,11 +1866,21 @@ class Agent:
                 self.store.put(self.thread_key(email), state)
             return {"ok": True, "action": "empty_reply"}
         routed: dict = {}
+        extra = ""
         if state is None and not needs_reply(ev):
-            if not (objection_candidate(ev) and not referral_candidate(ev, email)):
-                # A "talk to my colleague <address>" is the referral path's.
+            if not human_no_thread(ev):
                 return {"ok": True, "action": "quiet"}
-            turn = self._objection_turn(ev, email, key)
+            hint = ""
+            if referral_candidate(ev, email):
+                # A "talk to my colleague <address>" is the referral path's
+                # first; no card (no usable address, another domain, a shared
+                # mailbox, a personal lane, referrals off) falls back to the
+                # normal flow, never silent (2026-10-09).
+                carded, hint = self._referral_first(ev, email)
+                if carded:
+                    return {"ok": True, "action": "quiet",
+                            "referrals": list(self._row.get("referrals") or [])}
+            turn = self._objection_turn(ev, email, key, extra=hint)
             if turn.get("action") != "question":
                 return turn
             # A question ("who are you?", Bill Sisson 2026-10-09) is positive:
@@ -1793,7 +1925,16 @@ class Agent:
             self.store.put(self.thread_key(email), state)
             objection = state.get("objection") if state.get("kind") == "objection" else None
             if objection is not None:
-                if not ev.get("is_positive") and not needs_reply(ev):
+                phrase = "" if ev.get("is_positive") or needs_reply(ev) else \
+                    timing_answer(their_text, _et(self.now()).date())
+                if phrase:
+                    # "Q1", "try me in the spring": they answered our question,
+                    # a LATER (2026-10-09), never the second-no stop.
+                    objection["timing_answer_at"] = _iso(self.now())
+                    self.store.put(self.thread_key(email), state)
+                    extra = TIMING_ANSWER_EXTRA.format(phrase=phrase)
+                    routed["timing_answer"] = phrase
+                elif not ev.get("is_positive") and not needs_reply(ev):
                     # One objection reply per thread, ever: a second no is a stop.
                     objection.update(closed_at=_iso(self.now()), closed_reason="no again")
                     self.store.put(self.thread_key(email), state)
@@ -1809,7 +1950,7 @@ class Agent:
                                    "re-engaged")
             action = "posted_in_thread"
             self._set_status(state, "drafting…")
-        return {"ok": True, "action": action, **routed, **self._answer(ev, state, lead, name)}
+        return {"ok": True, "action": action, **routed, **self._answer(ev, state, lead, name, extra=extra)}
 
     def _log_row(self, ev: dict, email: str, result: dict) -> int | None:
         """Append this reply's row; store the row number on its draft. Never
@@ -1888,24 +2029,43 @@ class Agent:
 
     # objections (Luka, 2026-10-08) ----------------------------------------
 
-    def _objection_turn(self, ev: dict, email: str, key: str) -> dict:
+    def _referral_first(self, ev: dict, email: str) -> tuple[bool, str]:
+        """The referral path for a human reply with no thread, before the
+        objection path: (a card was posted, the hint for the fallback turn).
+        Its sheet notes ("Referral not pursued (personal lane): ...") are
+        kept either way."""
+        notes = self._maybe_referral(ev, email)
+        self._row["referral_checked"] = True
+        if notes:
+            self._row["referral_notes"] = notes
+        if self._row.get("referrals"):
+            return True, ""
+        why = "; ".join(dict.fromkeys(str(s.get("why")) for s in self._row.get("referral_skipped") or []
+                                      if s.get("why"))) or (
+            "referrals are off" if not self.config.referral_campaigns else "no usable address in their reply")
+        return False, REFERRAL_FALLBACK_EXTRA.format(why=why[:200])
+
+    def _objection_turn(self, ev: dict, email: str, key: str, extra: str = "") -> dict:
         """A human non-positive reply with no thread: classify (hard no /
         soft no / objection / question / other). A hard no stays quiet; a
         question comes back as action "question" for the normal reply flow
         (Luka, 2026-10-09); a soft no, an objection or an "other" opens a
         compact thread (2-line parent, their reply and a DRAFT ONLY with
-        Send in its thread)."""
+        Send in its thread). A model failure posts "couldn't draft" in
+        Slack: never silent (2026-10-09)."""
         name = ev.get("lead_name") or email
         company = ev.get("company_name") or ""
         self._row.update(name=name, company=company)
         stub = {"lead_email": email, "campaign_id": ev.get("campaign_id"),
                 "campaign_name": ev.get("campaign_name")}
         try:
-            ctx, out, usage = self._objection_model(ev, stub)
+            ctx, out, usage = self._objection_model(ev, stub, extra=extra)
         except Exception as e:
             reason = str(e)[:120] if isinstance(e, ReplyAgentError) else type(e).__name__
             self.log(kind="objection_failed", lead=email, error=reason)
-            return {"ok": True, "action": "quiet", "objection_error": reason}
+            self._orphan_failure(ev, f"couldn't draft ({reason})")
+            return {"ok": False, "action": "objection_failed", "error": reason,
+                    "objection_error": reason}
         lane = ctx["lane"]
         kind = out.get("kind") if out.get("kind") in OBJECTION_KINDS else "other"
         reason_text = " ".join(str(out.get("reason") or "").split())[:80]
@@ -1955,7 +2115,7 @@ class Agent:
             self.store.put(self.thread_key(email), state)
         return {"ok": True, "action": "objection_opened" if no else "reply_opened", **result}
 
-    def _objection_model(self, ev: dict, state: dict) -> tuple[dict, dict, dict]:
+    def _objection_model(self, ev: dict, state: dict, extra: str = "") -> tuple[dict, dict, dict]:
         """The one objection call (`OBJECTION_INSTRUCTIONS`) with the current
         pack and the whole Smartlead thread: `(ctx, out, usage)`. Raises."""
         ctx = self._gather(ev, state)
@@ -1966,7 +2126,8 @@ class Agent:
             asset=lane_asset(lane, self.config.assets, offer_times=False),
             campaign_name=ctx["campaign_name"], lead={}, thread=ctx["thread"],
             reply_text=ctx["reply_text"], reply_class=ev.get("reply_class"), now=self.now(),
-            tour_video=video, instructions=OBJECTION_INSTRUCTIONS)
+            tour_video=video, instructions=OBJECTION_INSTRUCTIONS,
+            extra="\n\n".join(p for p in (extra, ctx.get("writer_note")) if p))
         out, usage = self.model.complete_json(messages, OBJECTION_SCHEMA, "objection")
         return ctx, out, usage
 
@@ -2627,6 +2788,7 @@ class Agent:
             notes.append(f"Referral \u2192 {rec['y_name'] or y_email} card posted")
             posted.append(rec["y_email"])
         self._row["referrals"] = posted
+        self._row["referral_skipped"] = skipped
         self.log(kind="referral", lead=email, found=len(refs), posted=len(posted),
                  skipped=skipped, usage=usage)
         return notes
@@ -3157,7 +3319,7 @@ class Agent:
                 reply_text=ctx["reply_text"], reply_class=ev.get("reply_class"), now=self.now(),
                 availability=avail["block"],
                 tour_video=str(self.config.assets.get("tour_video_url") or "") if lane == "sales" else "",
-                extra=extra)
+                extra="\n\n".join(p for p in (extra, ctx.get("writer_note")) if p))
             out, usage = self.model.complete(messages)
         except ReplyAgentError as e:
             return self._fail(state, str(e))
@@ -3459,7 +3621,8 @@ class Agent:
                 self._record_speed(state, when, speed, SPEED_AUTO)
                 self._supersede_open(state, keep=None, header=REPLACED_BY_SEND)
                 self.store.put(self.thread_key(state["lead_email"]), state)
-                note = f"follow up {follow_up}" if follow_up else ""
+                note = " · ".join(p for p in (f"follow up {follow_up}" if follow_up else "",
+                                              self._cc_line(ctx)) if p)
                 shown = _display_time(when)
                 if scheduled:
                     moment = ctx.get("reply_moment")
@@ -3484,6 +3647,8 @@ class Agent:
                                         book_label=(book or {}).get("label"))
         if follow_up:
             blocks.insert(2, _context(f"follow up {follow_up}"))
+        if self._cc_line(ctx):
+            blocks.insert(2, _context(events_mod._mrkdwn(self._cc_line(ctx))))
         draft: dict = {}
         if draft_id:
             moment = ctx.get("reply_moment")
@@ -3497,6 +3662,8 @@ class Agent:
                      # A follow-up on a promised date answers no reply of
                      # theirs: its send carries no speed-to-lead line.
                      "followup": bool(ev.get("followup")),
+                     # The colleague who wrote + whoever they cc'd (Send keeps them).
+                     "cc_extra": list(ctx.get("cc_extra") or []),
                      "created_at": _iso(self.now())}
             self.store.put(self.draft_key(draft_id), draft)
         ts = self._post_in_thread(state, fallback, blocks)
@@ -3624,12 +3791,60 @@ class Agent:
                                                       or reply_moment) > reply_moment
                                 for m in thread):
             notes.append("already answered in Smartlead after this reply")
+        who = self._correspondents(ev, state, match["_raw"] if match else None)
         for m in thread:
             m.pop("_raw", None)
         return {"campaign_id": campaign_id, "campaign_name": campaign_name, "lead_id": lead_id,
                 "lane": lane_of(campaign_name), "thread": thread, "reply_text": reply_text,
                 "reply_moment": reply_moment, "target": target, "guard_notes": notes,
-                "app_url": sl.get("app_url") or sl.get("inbox_link")}
+                "app_url": sl.get("app_url") or sl.get("inbox_link"), **who}
+
+    def _correspondents(self, ev: dict, state: dict, raw: dict | None) -> dict:
+        """Who wrote this reply and who else is on it (2026-10-09: a colleague
+        or a CC'd person may answer for the lead). Smartlead's REPLY item
+        (`from`, `cc`, verified live 2026-10-09) first, then the hand-off's
+        `reply_from` / `reply_cc`. `cc_extra`: the writer when not the lead
+        (a +tag lead's base address is the lead) and everyone they cc'd,
+        never the lead, our own mailbox or its domain; REPLY_CC is added on
+        top by `_send`. `writer_note` tells the model whom to greet."""
+        raw, given = raw or {}, ev.get("reply_from") or {}
+        lead = str(state.get("lead_email") or ev.get("lead_email") or "").strip().lower()
+        writer = (_addresses(raw.get("from")) or _addresses(given.get("email")) or [""])[0]
+        ours = _addresses([raw.get("to"), (ev.get("smartlead") or {}).get("sender_mailbox")])
+        our_domains = {a.rpartition("@")[2] for a in ours}
+        always = _addresses(self.config.reply_cc)       # REPLY_CC: `_send` puts it first anyway
+        other = bool(writer) and _base_address(writer) != _base_address(lead)
+        cc_extra: list[str] = []
+        for address in ([writer] if other else []) + _addresses(raw.get("cc")) + _addresses(ev.get("reply_cc")):
+            if (_base_address(address) != _base_address(lead) and address not in cc_extra
+                    and address not in always and address.rpartition("@")[2] not in our_domains):
+                cc_extra.append(address)
+        cc_extra = cc_extra[:MAX_EXTRA_CC]
+        notes = []
+        lead_name = str(state.get("lead_name") or ev.get("lead_name") or "").strip()
+        lead_first = _first_name(lead_name) if lead_name and "@" not in lead_name else "the lead"
+        if other:
+            name = str(given.get("name") or "").strip() if _addresses(given.get("email")) in ([], [writer]) else ""
+            name = name if name and name.lower() != lead_name.lower() and "@" not in name \
+                else referrals_mod.name_from_address(writer)
+            notes.append(WRITER_EXTRA.format(
+                who=f"{name} " if name else "", email=writer, lead_first=lead_first, lead_email=lead,
+                hint=f"; their address suggests {name.split()[0]}" if name else ""))
+        others = [a for a in cc_extra if a != writer]
+        if others:
+            notes.append(CC_EXTRA.format(cc=", ".join(others)))
+        return {"writer": {"email": writer, "other": other}, "cc_extra": cc_extra,
+                "writer_note": "\n".join(notes)}
+
+    @staticmethod
+    def _cc_line(ctx: dict) -> str:
+        """'Written by sam@acme.com, not the lead · also cc: sam@acme.com,
+        bob@acme.com' for the draft / sent message; '' when nobody extra."""
+        extra, writer = ctx.get("cc_extra") or [], ctx.get("writer") or {}
+        if not extra:
+            return ""
+        head = f"Written by {writer['email']}, not the lead · " if writer.get("other") else ""
+        return f"{head}also cc: {', '.join(extra)}"
 
     def _send(self, ctx: dict, reply_text: str, *, schedule: bool) -> tuple[datetime, bool]:
         """POST reply-email-thread. Returns `(when, scheduled)`. Scheduled
@@ -3646,10 +3861,12 @@ class Agent:
         if target.get("message_id"):
             body.update(reply_message_id=target["message_id"], reply_email_time=target["time"],
                         reply_email_body=target["email_body"])
-        if self.config.reply_cc:
+        cc = cc_join(self.config.reply_cc, ctx.get("cc_extra"))
+        if cc:
             # The one place a reply is sent: every path (auto, Send, Book it,
-            # objection, follow-up, replay) carries the cc.
-            body["cc"] = self.config.reply_cc
+            # objection, follow-up, replay) carries the cc: REPLY_CC first,
+            # then a colleague who wrote and anyone they cc'd (2026-10-09).
+            body["cc"] = cc
         scheduled = schedule and self.config.send_delay_seconds > 0
         if scheduled:
             base = ctx.get("reply_moment") or now
@@ -4116,7 +4333,8 @@ class Agent:
                 return {"ok": False, "action": "book_failed"}
         try:
             when, _ = self._send({"target": draft.get("target"),
-                                  "campaign_id": draft["campaign_id"]},
+                                  "campaign_id": draft["campaign_id"],
+                                  "cc_extra": draft.get("cc_extra")},
                                  draft["reply_text"], schedule=False)
         except ReplyAgentError as e:
             draft["status"] = "pending"
@@ -4629,6 +4847,182 @@ def _selftest_named_links(pack_dir: str, failures: list[str]) -> None:
                == ["contains a link that is not a configured asset"] for url in blocked), failures)
 
 
+def _silent_paths_selftest(h: dict, failures: list[str]) -> None:
+    """2026-10-09, no human reply ends silent or misread: a signature
+    address, a referral with no card, a model failure (in `selftest`), the
+    referral lane, a timing answer in an objection thread, a colleague or a
+    CC'd person writing. `h` holds `selftest`'s helpers."""
+    make, event, history, obj_event = h["make"], h["event"], h["history"], h["obj_event"]
+    ref_cfg, sheet_cfg = h["ref_cfg"], h["sheet_cfg"]
+
+    def names(fakes) -> list:
+        return [((c.get("body") or {}).get("response_format") or {}).get("json_schema", {}).get("name")
+                for c in fakes.model_calls()]
+
+    def prompt(fakes, i=-1) -> str:
+        calls = fakes.model_calls()
+        return calls[i]["body"]["messages"][1]["content"] if calls else ""
+
+    def row(fakes) -> list:
+        return (fakes.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+
+    other_ask = {"kind": "other", "reason": "", "timing": False, "why": "points to a colleague",
+                 "reply_text": "Thanks Pat, appreciate it. Would you mind introducing me to Sarah, "
+                               "or sharing her email?"}
+    print("silent paths (2026-10-09: no human reply ends silent or misread)")
+    # 1a · an address only in their signature is no referral: one objection call
+    sig_raw = ("<p>Not for us, thanks.</p><p>John Hifi<br>Regional Manager<br>"
+               "Leasing inquiries: leasing@hifipm.com</p>")
+    sig_ev = obj_event("Not for us, thanks.", "<sig1@x>", reply_raw=sig_raw)
+    a1, f1, _ = make(**ref_cfg)
+    f1.history = history(mid="<sig1@x>", text="Not for us, thanks.")
+    f1.model_outputs = [dict(h["soft_out"])]
+    r1 = a1.handle_reply(sig_ev)
+    _check("a role address only in their signature is no referral: no extraction call, the "
+           "objection thread + draft as usual",
+           not referral_candidate(sig_ev, "john@hifipm.com")
+           and referral_candidate(dict(sig_ev, reply_raw="<p>Write to sam.reed@hifipm.com instead.</p>"),
+                                  "john@hifipm.com")
+           and names(f1) == ["objection"] and r1.get("action") == "objection_opened"
+           and r1.get("decision") == "draft", failures)
+    # 1b + 2 · a referral with no card falls back to a 🟢 thread + a draft asking for the intro
+    cases = {
+        "shared mailbox": ("Please send this to leasing@devco.com instead.", "other_human", "4102459",
+                           {"name": None, "email": "leasing@devco.com", "scope": None, "kind": "generic_inbox"}),
+        "no address": ("Talk to Sarah, she handles leasing.", "referral", "4102459",
+                       {"name": "Sarah", "email": None, "scope": "leasing", "kind": "human_referral"}),
+        "other domain": ("Talk to Sarah at sarah@othermgmt.com.", "referral", "4102459",
+                         {"name": "Sarah Lee", "email": "sarah@othermgmt.com", "scope": None,
+                          "kind": "human_referral"}),
+        "personal lane": ("Not me, talk to Jordan Reyes at jordan@devco.com.", "referral", "4102456",
+                          {"name": "Jordan Reyes", "email": "jordan@devco.com", "scope": None,
+                           "kind": "human_referral"}),
+    }
+    for label, (text, jev, cid, ref) in cases.items():
+        a_, f_, s_ = make(**ref_cfg, **sheet_cfg)
+        f_.not_leads = {"jordan@devco.com"}
+        f_.history = history(mid=f"<{cid}{jev}@x>", text=text)
+        f_.model_outputs = [{"referrals": [ref], "original_left": False, "return_date": None},
+                            dict(other_ask)]
+        r_ = a_.handle_reply(event(email="pat@devco.com", text=text, mid=f"<{cid}{jev}@x>", cid=cid,
+                                   positive=False, needs=False, reply_class={"type": jev, "confidence": 0.9},
+                                   lead_name="Pat Devco", company_name="DevCo"))
+        posts_ = f_.slack("chat.postMessage")
+        parent_ = posts_[0]["body"] if posts_ else {"blocks": [], "text": ""}
+        _check(f"referral, {label}: extraction, no card, then the objection call with the fallback "
+               f"hint -> a '🟢 Reply' thread, their words, a DRAFT asking for the intro, nothing sent",
+               names(f_) == ["referral_extract", "objection"] and "POINTED ELSEWHERE" in prompt(f_)
+               and r_.get("action") == "reply_opened" and r_.get("decision") == "draft"
+               and len(posts_) == 3 and "thread_ts" not in parent_
+               and "\U0001F7E2 *Reply*" in json.dumps(parent_["blocks"], ensure_ascii=False)
+               and not any("Referral" in p["body"]["text"] for p in posts_) and f_.sends() == []
+               and (s_.data.get(a_.thread_key("pat@devco.com")) or {}).get("kind") == "reply", failures)
+        if label == "personal lane":
+            _check("...a non-sales lane still notes 'Referral not pursued (personal lane)' on the row",
+                   "Referral not pursued (personal lane): Jordan Reyes <jordan@devco.com>" in str(row(f_)[14])
+                   and row(f_)[7] == "other", failures)
+    a2, f2, _ = make()   # referrals off: no extraction, the thread all the same
+    f2.history = history(mid="<off@x>", text="Talk to Sarah, she handles leasing.")
+    f2.model_outputs = [dict(other_ask)]
+    r2 = a2.handle_reply(obj_event("Talk to Sarah, she handles leasing.", "<off@x>", email="pat@devco.com",
+                                   jev="referral"))
+    _check("referrals off, 'talk to Sarah': no extraction call, the objection call says 'referrals are "
+           "off', a thread + draft",
+           names(f2) == ["objection"] and "referrals are off" in prompt(f2)
+           and r2.get("action") == "reply_opened" and r2.get("decision") == "draft", failures)
+    # 4 · referral campaigns are the sales lane
+    _check("lane_of: referral/Leasing/L2 and dev-referral/L3 are sales",
+           lane_of("referral/Leasing/L2") == "sales" and lane_of("dev-referral/L3") == "sales"
+           and lane_of("podcast/Leasing/L4/x") == "podcast" and lane_of("referrals-old/x") is None, failures)
+    # 5 · in an objection thread, "Q1" answers our question: a LATER, never the second-no stop
+    today = date(2026, 10, 9)
+    answers = {t: timing_answer(t, today) for t in (
+        "Q1", "January", "try me in the spring", "next year", "Maybe March?", "January works",
+        "Check back in a few months", "Really, not interested.", "No thanks", "Not now",
+        "Stop emailing me, maybe next year", "We signed a deal last January", "In 2025 we signed",
+        "This may work", "Never.")}
+    _check("timing_answer: Q1 / January / spring / next year / 'in a few months' read; a no, a stop, "
+           "a past date, 'this may work' do not",
+           all(answers[t] for t in ("Q1", "January", "try me in the spring", "next year", "Maybe March?",
+                                    "January works", "Check back in a few months"))
+           and not any(answers[t] for t in ("Really, not interested.", "No thanks", "Not now",
+                                            "Stop emailing me, maybe next year",
+                                            "We signed a deal last January", "In 2025 we signed",
+                                            "This may work", "Never.")), failures)
+    a5, f5, s5 = make(**sheet_cfg)
+    john_text = "No thanks, not interested right now."
+    f5.history = history(mid="<tq1@x>", text=john_text)
+    f5.model_outputs = [dict(h["soft_out"])]
+    r5 = a5.handle_reply(obj_event(john_text, "<tq1@x>"))
+    a5.handle_action({"action": "send", "draft_id": r5.get("draft_id"), "user_name": "luka"})
+    f5.history = history(mid="<tq2@x>", text="Q1")
+    f5.model_outputs = [{"intent": "later", "auto_send_ok": False, "reason": "answered our timing question",
+                         "reply_text": "Thanks John, I'll reach back out in early January.",
+                         "follow_up_date": "2027-01-04", "offer_times": False, "booking": {"kind": "none"}}]
+    r5b = a5.handle_reply(obj_event("Q1", "<tq2@x>"))
+    st5 = s5.data.get(a5.thread_key("john@hifipm.com")) or {}
+    _check("objection thread, they answer 'Q1': the normal reply turn (reply_decision, the timing hint), "
+           "intent later, follow-up 2027-01-04, a DRAFT; the thread is not closed, re-engaged",
+           r5b.get("action") == "posted_in_thread" and r5b.get("timing_answer") == "Q1"
+           and names(f5)[-1] == "reply_decision" and "THEY ARE ANSWERING OUR QUESTION" in prompt(f5)
+           and r5b.get("intent") == "later" and r5b.get("follow_up_date") == "2027-01-04"
+           and r5b.get("decision") == "draft"
+           and not (st5.get("objection") or {}).get("closed_at")
+           and (st5.get("objection") or {}).get("timing_answer_at")
+           and (st5.get("objection") or {}).get("re_engaged_at") and row(f5)[7] == "later", failures)
+    a5.handle_action({"action": "send", "draft_id": r5b.get("draft_id"), "user_name": "luka"})
+    st5b = s5.data.get(a5.thread_key("john@hifipm.com")) or {}
+    _check("...its Send registers the follow-up date", (st5b.get("follow_up") or {}).get("date") == "2027-01-04",
+           failures)
+    # 6 · a colleague answers for the lead and cc's someone: greet the writer, keep them all in cc
+    col_text = "Dana asked me to answer: yes, she'd love to do it."
+    a6, f6, s6 = make()
+    rows6 = history(mid="<col1@x>", text=col_text)
+    rows6[1].update({"from": "Sam.Reed@devco.com", "to": "luka@naironscale.com",
+                     "cc": ["bob@devco.com", "luka@naironscale.com"]})
+    f6.history = rows6
+    f6.model_outputs = [h["yes_out"]]
+    col_ev = event(mid="<col1@x>", text=col_text, reply_from={"email": "sam.reed@devco.com", "name": "Sam Reed"},
+                   reply_cc=["bob@devco.com", "luka-cc@naironai.com", "carol@devco.com"])
+    r6 = a6.handle_reply(col_ev)
+    send6 = ((f6.sends() or [{}])[0].get("body") or {})
+    _check("a colleague wrote: the model is told who (Sam Reed <sam.reed@devco.com>) and to greet them, "
+           "the auto-send cc is REPLY_CC first, then Sam and whoever they cc'd (never our own mailbox)",
+           r6.get("decision") == "auto_sent"
+           and "WHO WROTE THIS REPLY: Sam Reed <sam.reed@devco.com>, not Dana" in prompt(f6)
+           and "they cc'd bob@devco.com, carol@devco.com" in prompt(f6)
+           and send6.get("cc") == "luka-cc@naironai.com,sam.reed@devco.com,bob@devco.com,carol@devco.com",
+           failures)
+    a7, f7, s7 = make()
+    rows7 = history(mid="<col2@x>", text="What does the podcast cover? (answering for Dana)")
+    rows7[1].update({"from": "sam.reed@devco.com", "cc": []})
+    f7.history = rows7
+    f7.model_outputs = [h["question_out"]]
+    r7 = a7.handle_reply(event(mid="<col2@x>", text="What does the podcast cover?", positive=False, needs=True,
+                               reply_class={"type": "question", "confidence": 0.9}, is_question=True))
+    draft7 = s7.data.get(a7.draft_key(r7.get("draft_id") or "x")) or {}
+    shown7 = json.dumps([p["body"].get("blocks") for p in f7.slack("chat.postMessage")])
+    a7.handle_action({"action": "send", "draft_id": r7.get("draft_id"), "user_name": "luka"})
+    send7 = ((f7.sends() or [{}])[-1].get("body") or {})
+    _check("...a draft keeps the writer's cc (no hand-off fields: Smartlead's REPLY `from` alone), shows "
+           "'Written by sam.reed@devco.com, not the lead' and Send carries the cc",
+           r7.get("decision") == "draft" and draft7.get("cc_extra") == ["sam.reed@devco.com"]
+           and "Written by sam.reed@devco.com, not the lead" in shown7
+           and send7.get("cc") == "luka-cc@naironai.com,sam.reed@devco.com", failures)
+    a8, _, _ = make()
+    tag = a8._correspondents({"reply_from": {"email": "lukaeric@naironapp.com", "name": "Dana Podcast"}},
+                             {"lead_email": "lukaeric+t6@naironapp.com", "lead_name": "Dana Podcast"},
+                             {"from": "lukaeric@naironapp.com", "cc": []})
+    alias = a8._correspondents({"reply_from": {"email": "ktandy@tamcmail.com", "name": "Kathleen Tandy"}},
+                               {"lead_email": "kathleentandy@associated-management.com",
+                                "lead_name": "Kathleen Tandy"}, None)
+    _check("a +tag lead answering from its base address is the lead (no cc, no note); a different "
+           "address is cc'd and the model reads the signature (Smartlead's name = the lead's is not trusted)",
+           tag["cc_extra"] == [] and tag["writer_note"] == "" and not tag["writer"]["other"]
+           and alias["cc_extra"] == ["ktandy@tamcmail.com"]
+           and "WHO WROTE THIS REPLY: <ktandy@tamcmail.com>, not Kathleen" in alias["writer_note"], failures)
+
+
 def selftest() -> list[str]:
     import contextlib
     import io
@@ -5047,7 +5441,7 @@ def selftest() -> list[str]:
         f30.model_outputs = [yes_out]
         r30 = a30.handle_reply(event())                                   # auto (scheduled)
         q30 = a30.handle_reply(event(email="luka.eric@naironapp.com", positive=False,
-                                     reply_class={"type": "not_interested", "confidence": 0.9}))
+                                     reply_class={"type": "bounce_or_block", "confidence": 0.9}))
         f30.history = history() + [{"type": "REPLY", "time": _iso(now), "stats_id": "st-1",
                                     "message_id": "<r8@mail.com>", "email_body": "<p>OOO</p>"}]
         o30 = a30.handle_reply(event(mid="<r8@mail.com>", text="Out of office until Monday.",
@@ -6378,7 +6772,7 @@ def selftest() -> list[str]:
            and first[10] == "2026-10-08 03:42" and first[11] == 3
            and first[12] == "https://naironai.slack.com/archives/C-TEST/p1760000000000001", failures)
     _check("quiet reply: 'no reply needed', type from Jev, no response, no thread",
-           len(rows30) > 1 and rows30[1][7] == "not interested" and rows30[1][9] == "no reply needed"
+           len(rows30) > 1 and rows30[1][7] == "bounce" and rows30[1][9] == "no reply needed"
            and rows30[1][8] == "" and rows30[1][12] == "" and q30.get("action") == "quiet", failures)
     _check("auto-reply in the thread: 'no reply needed', type 'out of office', thread linked",
            len(rows30) > 2 and rows30[2][7] == "out of office" and rows30[2][9] == "no reply needed"
@@ -6850,9 +7244,15 @@ def selftest() -> list[str]:
            and row93[7] == "other" and row93[6] == "Thanks!" and row93[9] == "draft waiting"
            and not any(p_["category_id"] == 3 for p_ in f93.category_posts), failures)
     _check("a draft with no off-ramp line is flagged", "no off-ramp line" in r94.get("gate", []), failures)
-    _check("the model fails: quiet as before, the error logged, nothing posted",
-           r95.get("action") == "quiet" and r95.get("objection_error")
-           and f95.slack("chat.postMessage") == [], failures)
+    _check("the model fails (2026-10-09: never silent): one top-level \"couldn't draft\" post, "
+           "action objection_failed, nothing sent",
+           r95.get("action") == "objection_failed" and r95.get("objection_error")
+           and len(f95.slack("chat.postMessage")) == 1 and f95.sends() == []
+           and "couldn't draft" in f95.slack("chat.postMessage")[0]["body"]["text"]
+           and "thread_ts" not in f95.slack("chat.postMessage")[0]["body"], failures)
+    _silent_paths_selftest({"make": make, "event": event, "history": history, "obj_event": obj_event,
+                            "soft_out": soft_out, "yes_out": yes_out, "question_out": question_out,
+                            "ref_cfg": ref_cfg, "sheet_cfg": sheet_cfg}, failures)
 
     print("replay --objection and add-followup (2026-10-08)")
     _check("replay --objection (John): soft no -> compact thread + draft (replay + objection reasons), "
@@ -7282,7 +7682,8 @@ def selftest() -> list[str]:
     _check("every reply-email-thread call in this run (auto, Send, Book it, booking confirmations, "
            "objection, follow-up, replay) carries cc = REPLY_CC",
            len(_Fakes.all_reply_sends) >= 20
-           and all(b.get("cc") == "luka-cc@naironai.com" for b in _Fakes.all_reply_sends), failures)
+           and all(str(b.get("cc")).split(",")[0] == "luka-cc@naironai.com" for b in _Fakes.all_reply_sends),
+           failures)
     f_cc = _Fakes()
     a_cc = Agent(Config(slack_token="x", smartlead_key="k", openrouter_key="o", channel="C",
                         reply_cc=""), MemoryStore(), opener=f_cc.opener, now=lambda: now, log=lambda l: None)

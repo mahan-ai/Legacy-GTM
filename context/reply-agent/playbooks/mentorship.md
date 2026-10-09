@@ -24,7 +24,8 @@ offer to use their calendar link right after your lines.
   hour count next to it, the page says 42 lessons). Draft.
 - objection or not interested: thank them, no push. If they gave a one-line
   opinion, thank them for it specifically. Draft.
-- other: draft.
+- other: draft. A referral (they point to someone else): thank them and ask
+  for the intro or that person's email.
 
 Never pitch the leasing assistant here.
 
