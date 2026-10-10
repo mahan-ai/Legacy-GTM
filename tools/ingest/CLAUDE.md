@@ -2121,10 +2121,10 @@ partial state, and enrollment history blocks re-entry.
 - **`bench = False` is never written.** Ingest only ever sets the flag;
   taking a person off the bench belongs to the planner. A merge-mode write
   that cleared it would silently un-bench people the run never looked at.
-- **`screen()` needs `row` for the slice rule.** `run.py`'s CLI loop calls it
-  without one, so on that path the account-state suppressions fire but
-  `screen:slice_active` and the bench marker do not. `pipeline.run_pipeline`
-  (the Lambda and the tests) passes the row and gets the full screen.
+- **Fixed 2026-10-09 (6b8b270) — `screen()` needs `row` for the slice rule.**
+  `run.py`'s CLI loop used to call it without one, so the CLI path skipped
+  `screen:slice_active` and the bench marker. It now passes the row, like
+  `pipeline.run_pipeline`.
 - **Fixed 2026-09-15 — `screen:slice_active`/`screen:account_cap` used to be
   unreachable.** `_account_codes` used to only check the slice/cap rule when
   the account read Available, but `account_state.account_view` can only

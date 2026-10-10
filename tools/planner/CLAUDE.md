@@ -82,19 +82,11 @@ memory `email-linkedin-parallel-channels`, go-live plan items 6-11).
   research, refill, facts-needed and every fill stop identical on the
   fixtures; the plan doc only gains `presence_needed_path` and
   `allocation.channel_split`).
-- **The batch workflow** (`batch-to-review-v3.js`, session d67b67e4's
-  `workflows/scripts/`) needs three edits, none in this repo: after the
-  p2 plan, run `tools.finder presence` on `<D>-<B>-p2-presence-needed.json`
-  (in parallel with the listing researchers); add its facts file to every
-  later plan's `--facts`; and in Prep step 3 replace "entries whose email
-  is non-empty" with `python3 -m tools.planner hookable <final-research>
-  --out <final-research-emailable>`. Openers need no change (`openers
-  prepare` reads every sales pick, any channel). **Built 2026-10-08** as
-  `batch-to-review-v4.js` in session ded05168's scratchpad (`linkedin/`,
-  generated from v3 by `make_v4.py`), plus two more edits: the presence
-  read passes `--today <T>` so its facts file name is predictable, and the
-  hook rules say a pick on Mahan's seat (`-mahan-` in its campaign id)
-  speaks as Mahan ("our podcast", never "my podcast").
+- **The batch workflow** is `context/process/workflows/batch/batch-to-review-v5.js`
+  (v3/v4 were session scratchpad copies). It runs the presence read after
+  the p2 plan, feeds its facts to every later plan, and filters hooks with
+  `python3 -m tools.planner hookable`. How to run a round:
+  `context/process/batch-runbook.md`.
 
 **2026-10-08, The 50/50 note test** (Luka: a 50/50 test of connection
 requests with a note vs without). Tests: `test_channels.py`'s
@@ -845,10 +837,12 @@ exactly one bucket.
   Campaign queue.** `tools.ingest.dispatch.execute` pushes whoever is
   already in the queue, using the routed segment `routing.json` hands it —
   the planner and the queue are two separate inputs to `execute`, not one
-  pipeline. Open issue for whoever wires the CLI: decide how a planner pick
-  reaches the queue before `execute` is expected to push it. Since
-  2026-09-15 dispatch at least reports the gap: an allowlisted pick missing
-  from the queue lands in the dispatch report's `picks_not_in_queue`.
+  pipeline. How a pick reaches the queue today (2026-10-09): an **email**
+  pick is queued by `tools.finder contact` when it finds the email (or by
+  ingest); a **LinkedIn** pick is queued only by
+  `context/process/workflows/batch/linkedin_approve_queue.py`, run after each
+  batch. An allowlisted pick missing from the queue lands in the dispatch
+  report's `picks_not_in_queue` (normal for picks with no email).
 - **`sub_niche` is two taxonomies in one Attio multiselect, not one flat
   set** (`route._sub_niche_applies`, fixed 2026-09-15). Values split into
   OPERATOR MODEL (`Third-party PM`, `Owner-operator`) and ASSET CLASS

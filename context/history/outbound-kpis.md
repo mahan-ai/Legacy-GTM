@@ -22,7 +22,7 @@ Definitions:
 
 New process: 12 + 13 size split, account pre-check, full-depth finder ($0.20 cap),
 fixed waterfall (Findymail → Prospeo → Anymailfinder → Icypeas → Enrow) after the
-convention step, plan lock for parallel batches (`context/process/workflows/batch-to-review-v5.js`).
+convention step, plan lock for parallel batches (`context/process/workflows/batch/batch-to-review-v5.js`).
 Source: `context/history/batch-index.jsonl` and the batches' final plans. Numbers
 are to Attio review, before Luka's approval and dispatch.
 
