@@ -310,7 +310,7 @@ def test_intake_fixtures() -> None:
 
     # plan-spec INT-9: outreach_track 'Advisor' -> stop intake:other_lane.
     # Documents the "Advisor is not Mentorship" decision
-    # (tools/research/CLAUDE.md, "things that will bite you again" — this
+    # (tools/research/docs/known-issues.md, "things that will bite you again" — this
     # tool never writes 'Advisor' until Luka rules on it, and intake must
     # not silently treat an Advisor-lane person as ours either).
     stage = Stage('intake', REASONS['intake'], FLAGS['intake'])

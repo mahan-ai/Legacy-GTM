@@ -34,7 +34,7 @@ STAGE = 'stamp'
 # outreach_track's live Attio options include both "Mentorship" and
 # "Advisor" for the same lane (01-crm-schema.md, open issue). This tool
 # writes "Mentorship" and never "Advisor" until Luka rules — see
-# tools/research/CLAUDE.md, "things that will bite you again".
+# tools/research/docs/known-issues.md, "things that will bite you again".
 #
 # 'sales' (LinkedIn sales picks, 2026-10-09) -> 'Direct Sale': an existing
 # outreach_track option (01-crm-schema.md), the one schema.py and enrich.py

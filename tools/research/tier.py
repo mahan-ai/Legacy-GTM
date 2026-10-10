@@ -17,7 +17,7 @@ _STRONG_KINDS = frozenset({'podcast', 'interview', 'news', 'award'})
 
 # `outreach_track` values the decision layer's planner may already have
 # written on a person before handing them to this tool (title case, matching
-# Attio's schema — see tools/research/CLAUDE.md, "things that will bite you
+# Attio's schema — see tools/research/docs/known-issues.md, "things that will bite you
 # again"). `intake.enrich_from_attio` reads that into `Person.lane`, nested
 # at `entry['person']['lane']` by `intake._fresh_person_entry`.
 # decisions.md, "Mentorship — equal split with podcast": "the artifact does
