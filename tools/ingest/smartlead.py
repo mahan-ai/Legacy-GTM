@@ -876,7 +876,18 @@ def _variant_label(index: int) -> str:
     return chr(ord("A") + index)
 
 
-def _build_sequences_payload(steps: list[Step], before: list[int]) -> list[dict]:
+def sequence_ids(raw_sequences: list[dict]) -> list[tuple]:
+    """PURE: `[(step_id, (variant_id, ...)), ...]` in `seq_number` order,
+    read off a live `GET /campaigns/{id}/sequences` body — what
+    `set_sequence(..., ids=...)` needs to edit a running campaign IN PLACE.
+    A single-variant step has `()` for its variants."""
+    ordered = sorted(raw_sequences or [], key=lambda s: int(s.get("seq_number") or 0))
+    return [(s.get("id"), tuple(v.get("id") for v in (s.get("sequence_variants") or [])))
+            for s in ordered]
+
+
+def _build_sequences_payload(steps: list[Step], before: list[int],
+                             ids: list[tuple] | None = None) -> list[dict]:
     """Shared by `create_campaign` and `set_sequence`: the exact request
     shape for `POST /campaigns/{id}/sequences`, PROVEN live against the
     real API on 2026-09-15 (`tools/ingest/runs/2026-09-15-smartlead-variant-probe.json`
@@ -907,17 +918,35 @@ def _build_sequences_payload(steps: list[Step], before: list[int]) -> list[dict]
 
     Variant.disabled is NEVER written — same reasoning as the read side in
     `assemble_campaign`: a disabled variant has no known Smartlead
-    representation."""
+    representation.
+
+    `ids` (from `sequence_ids`) edits a live campaign IN PLACE: each step
+    carries its own `id` and each variant its own `id`, so leads already
+    part-way through keep their step and A/B stats keep their variant.
+    Proven on dev 4102459 (2026-10-09, scratch `variant_id_probe`): step
+    and variant ids both survive a text change. Without ids Smartlead
+    makes new variant rows (the 2026-09-15 probe: 7697787 -> 7697792).
+    `ids` must match `steps` one for one (step count, variant count per
+    step) or this raises — an in-place edit never changes the shape."""
+    if ids is not None:
+        shape = [len(s.variants) if len(s.variants) > 1 else 0 for s in steps]
+        have = [len(v) for _sid, v in ids]
+        if len(ids) != len(steps) or shape != have:
+            raise ValueError(f"_build_sequences_payload: ids shape {have} does not match "
+                             f"the steps {shape}; an in-place edit never changes the shape")
     payload = []
     for i, step in enumerate(steps):
         entry = {
             "seq_number": i + 1,
             "seq_delay_details": {"delay_in_days": before[i]},
         }
+        if ids is not None:
+            entry["id"] = ids[i][0]
         if len(step.variants) > 1:
             entry["variant_distribution_type"] = "MANUAL_EQUAL"
             entry["seq_variants"] = [
                 {
+                    **({"id": ids[i][1][j]} if ids is not None else {}),
                     "subject": v.subject,
                     "email_body": v.body,
                     "variant_label": _variant_label(j),
@@ -1374,11 +1403,15 @@ class SmartleadProvider:
 
     # ─────────────────────────────────────────────────────────── sequences
 
-    def set_sequence(self, cid, steps: list[Step]) -> None:
+    def set_sequence(self, cid, steps: list[Step], *, ids: list[tuple] | None = None) -> None:
+        """`ids` (`sequence_ids(live.raw["sequences"])`) edits in place;
+        see `_build_sequences_payload`. Smartlead refuses a sequence edit
+        while the campaign is ACTIVE, so a live campaign's edit goes
+        through `activate(cid, apply_change=...)`."""
         if self.dry_run or not self.api_key:
             return
         before = to_smartlead_delays([s.delay_after_days for s in steps])
-        payload = _build_sequences_payload(steps, before)
+        payload = _build_sequences_payload(steps, before, ids=ids)
         self._request("POST", f"/campaigns/{cid}/sequences", {"sequences": payload})
         self.invalidate(cid)
 

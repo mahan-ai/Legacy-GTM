@@ -263,7 +263,7 @@ reply_text: for soft_no, objection and other ("" for hard_no and question). 2 to
 - other: 1 to 3 short, warm lines that answer what they actually wrote and keep the door open with one easy question about the lane's next step from the playbook. No link, no time, no pitch, no off-ramp needed. At most 50 words.
 - Never an em dash, never a clock time, never a number or fact the pack does not give.
 why: one short line on the kind you picked.
-opt_out: true only when they ask us to stop contacting them (stop, unsubscribe, remove me, take me off your list, don't email or contact me, no more emails, opt out). A plain "not interested" or "no thanks" is false; "please stop by our office" is false.
+opt_out: true only when they ask us to stop contacting them (stop, unsubscribe, remove me, take me off your list, don't email or contact me, no more emails, opt out). A plain "not interested" or "no thanks" is false; "please stop by our office" is false. Our own emails end "Not a fit? Just reply stop and I won't email again."; that line, quoted under their reply or in the thread, is ours and is never their request.
 
 Return only the JSON object."""
 FOLLOWUP_INSTRUCTIONS_EXTRA = (
@@ -995,10 +995,14 @@ _OUR_STOP_LINE = re.compile(r"either\s+way,?\s+i\s*['’]?\s*ll\s+stop\s+e-?mail
 
 def without_our_stop_line(text: str | None) -> str:
     """Their words minus OUR off-ramp ("Either way, I'll stop emailing.",
-    `chase.STOP_LINE`, the soft-no reply's last line): when a client's quote
-    header is not recognised, our quoted line must not count as their stop
-    request (review 2026-10-09)."""
-    return _OUR_STOP_LINE.sub("", str(text or ""))
+    `chase.STOP_LINE`, the soft-no reply's last line) and minus our cold
+    emails' opt-out line ("Not a fit? Just reply stop and I won't email
+    again.", `referrals.OPT_OUT_LINE`, Luka 2026-10-09; any case, curly
+    apostrophe, missing period, "> " markers or a line break between its
+    words): when a client's quote header is not recognised, our quoted line
+    must not count as their stop request (review 2026-10-09). Their own
+    "stop" beside it still counts."""
+    return referrals_mod.OPT_OUT_LINE_RE.sub("", _OUR_STOP_LINE.sub("", str(text or "")))
 
 
 def is_opted_out(state: dict | None) -> bool:
@@ -4415,9 +4419,11 @@ class Agent:
                "lane": lane_of(original_campaign), "reply_snippet": " ".join(their_words(ev, reply_text).split())[:240],
                "status": "pending", "created_at": _iso(self.now())}
         rewrite, problems, usage = self._rewrite(rec, originals, links, reply_text)
+        # The opt-out line (Luka 2026-10-09) goes after the sign-off in code,
+        # never by the model, so the card shows exactly what is sent.
         rec.update(subject=str(rewrite.get("subject") or "").strip(),
-                   body=str(rewrite.get("body") or "").strip(),
-                   bump=str(rewrite.get("bump") or "").strip(),
+                   body=referrals_mod.with_opt_out(str(rewrite.get("body") or "").strip()),
+                   bump=referrals_mod.with_opt_out(str(rewrite.get("bump") or "").strip()),
                    rewrite_reason=str(rewrite.get("reason") or "")[:300], problems=problems,
                    rewrite_usage=usage)
         channel = self.config.channel
@@ -4501,8 +4507,12 @@ class Agent:
         lead = {"email": rec["y_email"], "first_name": rec.get("first_name") or "",
                 "last_name": rec.get("last_name") or "", "company_name": rec.get("company") or "",
                 "custom_variables": {"ref_subject": rec.get("subject") or "",
-                                     "ref_body": referrals_mod.to_field(rec.get("body") or "", fmt),
-                                     "ref_bump": referrals_mod.to_field(rec.get("bump") or "", fmt)}}
+                                     # with_opt_out is idempotent: a card made before the
+                                     # opt-out line (2026-10-09) still sends with it.
+                                     "ref_body": referrals_mod.to_field(
+                                         referrals_mod.with_opt_out(rec.get("body") or ""), fmt),
+                                     "ref_bump": referrals_mod.to_field(
+                                         referrals_mod.with_opt_out(rec.get("bump") or ""), fmt)}}
         try:
             landed = self.smartlead.add_lead(cid, lead)
         except ReplyAgentError as e:
@@ -11119,6 +11129,20 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
         return ts
 
     soft = model("soft_no", False, "Totally fair, Alison. Is Q1 better?\n\nEither way, I'll stop emailing.")
+    # Our step-1 email as a lead's client quotes it back (the opt-out line, Luka 2026-10-09).
+    step1 = ("Hi Alison,\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai "
+             "assistant that answered every call.\n\nWant me to send a short video of it booking a tour?"
+             "\n\nBest,\nLuka\n\n" + referrals_mod.OPT_OUT_LINE)
+    header = "On Thu, Oct 9, 2026 at 10:00 AM Luka <luka@getnairon.com> wrote:"
+    marked = "\n".join("> " + line if line else ">" for line in step1.split("\n"))
+    optout_quoted = ["Sounds interesting\n\n" + header + "\n" + marked,
+                      "Sounds interesting\n\n" + header + "\n" + step1,
+                      "Sounds interesting\n\n" + header + "\n" + step1.replace("won't", "won’t")]
+    stop_quoted = "Stop\n\n" + header + "\n" + marked
+    # The same line wrapped by a narrow client so "stop" lands on a line of its own, with
+    # no quote header to cut at: the raw keyword check alone would read it as a stop.
+    wrapped = ("Sounds interesting\n\n> Best,\n> Luka\n>\n> Not a fit? Just reply\n> stop\n"
+               "> and I won't email again")
     q_out = {"intent": "question", "auto_send_ok": False, "reason": "asks the price",
              "reply_text": "Good question, I'll check and come back.", "follow_up_date": None,
              "offer_times": False, "booking": {"kind": "none"}}
@@ -11237,6 +11261,18 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
         r13 = a13.handle_reply(dict(uev("Please remove me from your list.", "<u13@x>", "lead13@keener.com"),
                                     reply_from={"email": "bob@keener.com", "name": "Bob Keener"}))
         rows13, list13 = appended(f13), listed(a13, "lead13@keener.com")
+        # U14 "Sounds interesting" above our step-1 email, which ends with our own opt-out
+        # line (Luka 2026-10-09, "add opt out line"): never an opt-out, no model call, nothing
+        # unsubscribed. Quoted with "> ", raw under a header, with a curly apostrophe.
+        a14, f14, s14, at14, un14 = setup("lead14@keener.com")
+        r14 = [a14._opt_out_check(uev(t, f"<u14{i}@x>", "lead14@keener.com", jev="interested"),
+                                  "lead14@keener.com", f"k14-{i}", None)
+               for i, t in enumerate(optout_quoted)]
+        # U15 "Stop" above the same quoted email: still the lead's own stop request
+        a15, f15, s15, at15, un15 = setup("lead15@keener.com")
+        f15.history = history(mid="<u15@x>", text=stop_quoted)
+        f15.model_outputs = [model("hard_no", True)]
+        r15 = a15.handle_reply(uev(stop_quoted, "<u15@x>", "lead15@keener.com"))
 
     print("systematic unsubscribe (Luka, 2026-10-09: \"the stop/unsubscribe to be systematic\"; "
           "no unsubscribe alerts in Slack)")
@@ -11254,6 +11290,30 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
         "Either way, I'll stop emailing.</blockquote></div>"))
     _check("keyword check reads their words only: our quoted 'I'll stop emailing' never counts",
            quoted == "Ok, thanks." and not opt_out_words(quoted), failures)
+    lead = {"lead_name": "Alison Sowers"}
+    _check("our opt-out line quoted under 'Sounds interesting' (\"> \" markers, raw under a header, "
+           "curly apostrophe) is not an opt-out: their words read no stop",
+           all(not opt_out_words(without_our_stop_line(their_words(lead, t)))
+               and not opt_out_words(without_our_stop_line(t)) for t in optout_quoted), failures)
+    _check("our opt-out line wrapped so 'stop' sits on its own quoted line: the raw text alone would "
+           "read as a stop, without our line it does not",
+           bool(opt_out_words(wrapped)) and not opt_out_words(without_our_stop_line(wrapped))
+           and without_our_stop_line(referrals_mod.OPT_OUT_LINE.upper().rstrip(".")).strip() == "",
+           failures)
+    _check("'stop' alone is still an opt-out, and 'Stop' above our quoted email (their line kept)",
+           opt_out_words(without_our_stop_line("stop")) == "stop"
+           and opt_out_words(without_our_stop_line(their_words(lead, stop_quoted))) == "Stop"
+           and opt_out_words(without_our_stop_line(stop_quoted)) == "Stop", failures)
+    _check("end to end: 'Sounds interesting' over our quoted email never reaches the opt-out path "
+           "(no model call, no unsubscribe, no Attio write)",
+           r14 == [None, None, None] and f14.model_calls() == [] and un14 == [] and at14.merges == [],
+           failures)
+    _check("end to end: 'Stop' over our quoted email is still unsubscribed (keyword + model agree)",
+           r15.get("action") == "unsubscribed" and len(un15) == 1
+           and at15.merges == [("people", "p-lead15", {"do_not_contact": True})], failures)
+    _check("the objection model is told our own opt-out line is never their request",
+           "Not a fit? Just reply stop and I won't email again.\"; that line, quoted under their reply"
+           in OBJECTION_INSTRUCTIONS, failures)
     _check("the model is asked: opt_out in the objection schema (required) and the prompt",
            OBJECTION_SCHEMA["properties"].get("opt_out") == {"type": "boolean"}
            and "opt_out" in OBJECTION_SCHEMA["required"] and "opt_out: true only when" in OBJECTION_INSTRUCTIONS,

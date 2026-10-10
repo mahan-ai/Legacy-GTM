@@ -81,6 +81,29 @@ NOT_A_NAME = ROLE_MAILBOXES | frozenset({
 DEV_SENDER = "luka.e@getnairon.com"
 CUSTOM_FIELDS = ("ref_subject", "ref_body", "ref_bump")
 
+# Luka, 2026-10-09 ("add opt out line"; deliverability report 5.6): every
+# cold email ends with this line, on its own line after "Best,\nLuka". The
+# campaign copy carries it in context/strategy/campaign-copy-2026-10.md; the
+# referral campaigns' bodies are lead variables ({{ref_body}} / {{ref_bump}}),
+# so `with_opt_out` adds it to ours. The reply agent strips it (any quoting,
+# wrapping or apostrophe) from a lead's words before its stop-keyword check.
+OPT_OUT_LINE = "Not a fit? Just reply stop and I won't email again."
+_GAP = r"[\s>]+"   # whitespace, line breaks and "> " quote markers between words
+OPT_OUT_LINE_RE = re.compile(
+    r"(?:not" + _GAP + r"a" + _GAP + r"fit\s*\??" + _GAP + r")?"
+    r"just" + _GAP + r"reply" + _GAP + r"stop" + _GAP + r"and" + _GAP + r"i" + _GAP
+    + r"won\s*['’]?\s*t" + _GAP + r"e-?mail" + _GAP + r"again\.?",
+    re.IGNORECASE)
+
+
+def with_opt_out(text: str | None) -> str:
+    """`text` ending "...\n\nNot a fit? Just reply stop and I won't email
+    again." — exactly once, after the sign-off. Idempotent: a copy of the
+    line already in `text` (the model copied it from the original email) is
+    taken out first, then the line goes last. Empty stays empty."""
+    kept = OPT_OUT_LINE_RE.sub("", str(text or "")).rstrip()
+    return f"{kept}\n\n{OPT_OUT_LINE}" if kept else ""
+
 
 # ──────────────────────────────────────────────────────────────── who qualifies
 
@@ -268,6 +291,7 @@ Rules
 - subject: short, lowercase-friendly, like the original's subject; never "Re:".
 - body: the full first email, plain text, line breaks as newlines, ending with "Best,\\nLuka".
 - bump: 1 or 2 short lines sent 4 days later in the same thread if Y doesn't reply, ending with "Best,\\nLuka". No "just checking in", no "bumping this".
+- Never write an opt-out or unsubscribe line, even if the original email has one: it is added after "Best,\\nLuka" for you.
 - Never write a time, a price, a number or a link that is not in the original email or the context pack. No placeholders.
 - reason: one short line on what you changed and why.
 Return only the JSON object."""
@@ -699,6 +723,7 @@ def cmd_falsify(args) -> int:
             "Paragraph two, it's got an apostrophe and a link: https://cal.com/team/nairon-ai/"
             "nairon-demo-call\n\nBest,\nLuka")
     bump = "Short bump line one.\nLine two.\n\nBest,\nLuka"
+    body, bump = with_opt_out(body), with_opt_out(bump)
     provider = _provider(dry_run=not args.apply)
     results = []
     for n, fmt in ((args.n, "text"), (args.n + 1, "html")):
@@ -919,6 +944,23 @@ def selftest() -> list[str]:
           to_field("a & b\nc\n\nBest,\nLuka", "html") == "<p>a &amp; b<br>c</p><p>Best,<br>Luka</p>")
     check("text field format: newlines kept as-is",
           to_field("a & b\nc\n\nBest,\nLuka", "text") == "a & b\nc\n\nBest,\nLuka")
+    tail = "Best,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    composed_body = with_opt_out("Dana, Pat Lee suggested I reach out to you.\n\nBest,\nLuka")
+    composed_bump = with_opt_out("Worth a look?\n\nBest,\nLuka")
+    check("opt-out line (Luka 2026-10-09): the composed body and bump end 'Best,\\nLuka', a blank line, the line",
+          composed_body.endswith(tail) and composed_bump.endswith(tail)
+          and OPT_OUT_LINE == "Not a fit? Just reply stop and I won't email again.")
+    check("opt-out line: exactly once, even when the model copied it (curly apostrophe, no period)",
+          with_opt_out(composed_body) == composed_body
+          and with_opt_out("Hi.\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won’t email again")
+          == "Hi.\n\nBest,\nLuka\n\n" + OPT_OUT_LINE
+          and with_opt_out("") == "")
+    check("opt-out line: in both field formats, as its own last paragraph",
+          to_field(composed_bump, "html").endswith(
+              "<p>Best,<br>Luka</p><p>Not a fit? Just reply stop and I won't email again.</p>")
+          and to_field(composed_bump, "text").endswith(tail))
+    check("the rewrite model is told not to write an opt-out line of its own",
+          "Never write an opt-out or unsubscribe line" in REWRITE_INSTRUCTIONS)
 
     class FakeAttio:
         dry_run = False

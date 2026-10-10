@@ -51,6 +51,7 @@ from .smartlead import (
     load_categories,
     to_event,
     _build_sequences_payload,
+    sequence_ids,
 )
 
 FAILURES: list[str] = []
@@ -325,6 +326,41 @@ def test_build_sequences_payload_single_variant_keeps_old_shape():
             "email_body": "body one",
         },
     ])
+
+
+def test_build_sequences_payload_in_place_ids():
+    # 2026-10-09 (the opt-out line on live campaigns): an edit to a running
+    # campaign carries every step id AND every variant id, so leads keep
+    # their step and A/B stats keep their variant. Proven live on dev
+    # 4102459: both ids survive a text change.
+    live = [
+        {"id": 12, "seq_number": 2, "sequence_variants": None},
+        {"id": 11, "seq_number": 1, "sequence_variants": [{"id": 701}, {"id": 702}]},
+    ]
+    ids = sequence_ids(live)
+    check("sequence_ids: seq_number order, variant ids per step, () for single",
+          ids, [(11, (701, 702)), (12, ())])
+    steps = [
+        Step(delay_after_days=3, variants=(Variant(subject="s", body="A\n\nNot a fit?"),
+                                           Variant(subject="s", body="B\n\nNot a fit?"))),
+        Step(delay_after_days=0, variants=(Variant(subject="", body="bump\n\nNot a fit?"),)),
+    ]
+    before = to_smartlead_delays([s.delay_after_days for s in steps])
+    payload = _build_sequences_payload(steps, before, ids=ids)
+    check("in-place payload: step ids", [p.get("id") for p in payload], [11, 12])
+    check("in-place payload: variant ids ride on seq_variants",
+          [v.get("id") for v in payload[0]["seq_variants"]], [701, 702])
+    check("in-place payload: single-variant step keeps the top-level shape plus its id",
+          payload[1], {"seq_number": 2, "seq_delay_details": {"delay_in_days": 3}, "id": 12,
+                       "subject": "", "email_body": "bump\n\nNot a fit?"})
+    check("no ids: the create shape carries no id key at all",
+          ["id" in p for p in _build_sequences_payload(steps, before)], [False, False])
+    try:
+        _build_sequences_payload(steps, before, ids=[(11, (701,)), (12, ())])
+        refused = False
+    except ValueError:
+        refused = True
+    check("ids of another shape (a variant fewer) are refused, never guessed", refused, True)
 
 
 def test_ai_categorisation_options_routes_and_verifies():
@@ -1581,6 +1617,7 @@ TESTS = (
     test_build_sequences_payload_multi_variant_shape,
     test_build_sequences_payload_single_variant_keeps_old_shape,
     test_build_sequences_payload_write_then_read_round_trips,
+    test_build_sequences_payload_in_place_ids,
     test_ai_categorisation_options_routes_and_verifies,
     test_schedule_parses_the_live_nested_shape,
     test_current_schedule_for_write_translates_read_names_to_write_names,

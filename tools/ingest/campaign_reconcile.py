@@ -380,8 +380,12 @@ VOCABULARY: dict[str, frozenset] = {
     # `match:archived_id`: a Live/Planning row carries the same campaign id
     # as an Archived row. Nothing may write to an Archived row's campaign,
     # so the row stops rather than renaming or configuring it.
+    # `match:sequence_shape_changed` (2026-10-09): a live campaign whose copy
+    # doc section has a different step count, delay or variant count. Only a
+    # text edit is ever made in place (`resequence`); a reshape is a new
+    # campaign, never a write to one with leads mid-sequence.
     "match": frozenset({"match:id_not_found", "match:no_source", "match:ambiguous_name",
-                        "match:archived_id"}),
+                        "match:archived_id", "match:sequence_shape_changed"}),
     # `apply:row_moved_not_found` / `apply:row_ambiguous` (2026-10-04): the
     # id write-back re-reads the tab and finds the row by NAME right before
     # writing (`locate_row`), because a human may have sorted the tab since
@@ -1031,7 +1035,7 @@ def copy_stage(stage, rows: list[TabRow], specs: dict[str, copy_doc.CampaignSpec
 class Action:
     """What this run decided about one tab row, and why."""
     row: TabRow
-    action: str                      # unchanged | rename | adopt | create | stopped
+    action: str                      # unchanged | rename | adopt | create | resequence | stopped
     campaign_id: str | None = None   # the campaign this row already resolves to
     current_name: str | None = None  # what the provider calls it today
     source_id: str | None = None     # (Instantly only) the campaign a `create` clones
@@ -1041,6 +1045,9 @@ class Action:
     detail: str = ""
     applied_id: str | None = None    # the id an apply actually produced
     flag: str | None = None          # match:adopted_by_name — informational, never a stop
+    changes: list = field(default_factory=list)  # resequence: every text change, `text_changes`
+    status_before: str | None = None # resequence: the campaign's status when planned / applied
+    status_after: str | None = None  # resequence: the status read back after the edit
 
     @property
     def effective_id(self) -> str:
@@ -1249,6 +1256,127 @@ def match_stage(stage, actions: list[Action]) -> list[Action]:
             if a.flag:
                 stage.flag(a.row, a.flag, a.detail)
     return [a for a in actions if not a.stop]
+
+
+# ─────────────────────────────────────────────── resequence (2026-10-09)
+
+def _shape(steps) -> list[tuple[int, int]]:
+    """`(delay_after_days, variant count)` per step — what an in-place edit
+    must never change."""
+    return [(s.delay_after_days, len(s.variants)) for s in steps]
+
+
+def text_changes(expected, actual) -> list[dict]:
+    """PURE: every subject/body the copy doc (`expected`) words differently
+    from the live campaign (`actual`), same shape assumed. `kind` is
+    `append` when the new text is the old text plus a tail (`added`), else
+    `rewrite` (`old`/`new` both kept), so a dry run shows exactly what an
+    apply would put in front of leads."""
+    out: list[dict] = []
+    for i, (exp_step, act_step) in enumerate(zip(expected, actual), start=1):
+        for j, (ev, av) in enumerate(zip(exp_step.variants, act_step.variants)):
+            for fld, new, old in (("subject", ev.subject, av.subject),
+                                  ("body", ev.body, av.body)):
+                if new == old:
+                    continue
+                change = {"step": i, "variant": smartlead._variant_label(j), "field": fld}
+                if old and new.startswith(old):
+                    change.update(kind="append", added=new[len(old):])
+                else:
+                    change.update(kind="rewrite", old=old, new=new)
+                out.append(change)
+    return out
+
+
+def resequence_plan(provider, actions: list[Action], specs: dict | None, *,
+                    variant_policy: str = "all") -> None:
+    """Smartlead only, between `plan` and `match_stage`. An `unchanged` row
+    (id present, name right) whose live sequence no longer matches its
+    copy doc section becomes `resequence`: the doc is the copy source, so
+    an edit to it reaches a campaign that already exists (before this, only
+    an `adopt` rewrote a sequence and a named campaign reported
+    `check:variants_mismatch` forever).
+
+    TEXT ONLY. A different step count, delay or variant count stops the row
+    `match:sequence_shape_changed`: leads part-way through a running
+    campaign keep their step only if the steps stay the same steps, so a
+    reshape is a new campaign. Reads one campaign per row (four requests);
+    the check stage reuses the provider's cache."""
+    for a in actions:
+        if a.stop or a.action != "unchanged" or not a.campaign_id:
+            continue
+        spec = (specs or {}).get(a.row.name)
+        if spec is None:
+            continue
+        live = provider.campaign(a.campaign_id)
+        if live is None or not live.steps:
+            continue  # check_stage judges a missing / empty campaign
+        expected = _expected_smartlead_steps(spec, variant_policy=variant_policy)
+        if not _variants_mismatch(expected, live.steps):
+            continue
+        if _shape(expected) != _shape(live.steps):
+            a.action, a.stop = "stopped", "match:sequence_shape_changed"
+            a.detail = (f"copy doc {_shape(expected)} vs live {_shape(live.steps)} "
+                        f"((delay, variants) per step); only text is edited in place")
+            continue
+        a.action = "resequence"
+        a.changes = text_changes(expected, live.steps)
+        a.status_before = live.status
+        kinds = Counter(c["kind"] for c in a.changes)
+        a.detail = (", ".join(f"{n} {k}" for k, n in sorted(kinds.items()))
+                    + f" (campaign {live.status})")
+
+
+def _resequence(provider, a: Action, spec, *, variant_policy: str = "all") -> list[str]:
+    """One in-place text edit, read back. Returns the problems (empty =
+    verified). The edit carries every live step id and variant id
+    (`smartlead.sequence_ids`), so in-flight leads keep their step and A/B
+    stats keep their variant. Smartlead refuses a sequence edit while
+    ACTIVE, so an ACTIVE campaign goes through `provider.activate(cid,
+    apply_change=...)` — pause, edit, START, the resume guaranteed even when
+    the edit raises. Any other status (drafted, paused, completed) is
+    edited directly and NEVER started: `activate` would START it."""
+    invalidate = getattr(provider, "invalidate", None)
+    if callable(invalidate):
+        invalidate(a.campaign_id)
+    live = provider.campaign(a.campaign_id)
+    if live is None:
+        return [f"campaign {a.campaign_id} vanished"]
+    expected = list(_expected_smartlead_steps(spec, variant_policy=variant_policy))
+    if _shape(expected) != _shape(live.steps):
+        return [f"shape changed since the plan: copy doc {_shape(expected)} vs live "
+                f"{_shape(live.steps)}"]
+    ids = smartlead.sequence_ids((live.raw or {}).get("sequences") or [])
+    # No ids = Smartlead would write NEW step/variant rows, which is exactly
+    # the re-send / lost-progress risk this action exists to avoid. Refuse.
+    if (not ids or any(sid is None for sid, _v in ids)
+            or any(vid is None for _sid, vs in ids for vid in vs)):
+        return [f"no live step/variant ids for campaign {a.campaign_id}; refusing an edit "
+                f"that would create new sequence rows"]
+    a.status_before = live.status
+
+    def change() -> None:
+        provider.set_sequence(a.campaign_id, expected, ids=ids)
+
+    if live.status == "active":
+        provider.activate(a.campaign_id, apply_change=change)
+    else:
+        change()
+    if callable(invalidate):
+        invalidate(a.campaign_id)
+    after = provider.campaign(a.campaign_id)
+    if after is None:
+        return [f"campaign {a.campaign_id} vanished after the edit"]
+    a.status_after = after.status
+    problems = []
+    mismatch = _variants_mismatch(tuple(expected), after.steps)
+    if mismatch:
+        problems.append(f"read-back: {mismatch}")
+    if after.status != live.status:
+        problems.append(f"status {live.status} -> {after.status}")
+    if ids and smartlead.sequence_ids((after.raw or {}).get("sequences") or []) != ids:
+        problems.append("step/variant ids changed (not an in-place edit)")
+    return problems
 
 
 # ──────────────────────────────────────────────────────────── stage: apply
@@ -1496,17 +1624,20 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
     action exists to prevent.
 
     `client=` is a deprecated alias for `provider=`, kept for one wave
-    (WP10 §2.9). No code path here ever calls `provider.activate()`,
-    `add_lead()` or `pause_lead()`/`unsubscribe_lead()` for ANY provider —
-    a created Smartlead campaign is left DRAFTED for the go rows in
-    loop-ledger.md.
+    (WP10 §2.9). No code path here ever calls `add_lead()` or
+    `pause_lead()`/`unsubscribe_lead()` for ANY provider, and nothing here
+    ever STARTS a campaign: a created Smartlead campaign is left DRAFTED for
+    the go rows in loop-ledger.md. The one `provider.activate()` call is a
+    `resequence` of a campaign that is ALREADY ACTIVE (`_resequence`):
+    Smartlead refuses a sequence edit while active, so it is paused, edited
+    and started again; any other status is edited without a status write.
     """
     provider = provider if provider is not None else client
     if getattr(provider, "dry_run", False):
         # Writes go through provider methods directly, which do not honour a
         # dry-run flag on their own. Refuse rather than half-apply.
         raise RuntimeError("apply_actions needs a live client; this one is dry_run")
-    todo = [a for a in actions if a.action in ("rename", "adopt", "create")]
+    todo = [a for a in actions if a.action in ("rename", "adopt", "create", "resequence")]
     stage.arrive([a.row for a in todo])
     say = log or (lambda *_: None)
     id_field = _id_field(provider_name)
@@ -1536,6 +1667,24 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
         return False
 
     for a in todo:
+        if a.action == "resequence":
+            spec = (specs or {}).get(a.row.name)
+            if spec is None:
+                stage.stop(a.row, "apply:api_error", "no copy spec for this row at apply time")
+                continue
+            try:
+                problems = _resequence(provider, a, spec, variant_policy=variant_policy)
+            except Exception as e:
+                stage.stop(a.row, "apply:api_error", _error_head(e))
+                continue
+            if problems:
+                stage.stop(a.row, "apply:verify_failed", "; ".join(problems))
+                continue
+            stage.pass_on(a.row)
+            say(f"resequenced {a.campaign_id} ({a.row.name}): {len(a.changes)} text "
+                f"change(s), status {a.status_before} -> {a.status_after}")
+            continue
+
         if a.action == "rename":
             if provider_name == "smartlead":
                 try:
@@ -2106,6 +2255,8 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
 
     plan_actions = plan(match_input, by_id, by_name, provider_name=provider_name,
                         archived_ids=run.archived_ids)
+    if provider_name == "smartlead":
+        resequence_plan(provider, plan_actions, specs, variant_policy=variant_policy)
     match_stage(run.ledger.stage("match"), plan_actions)
     run.actions = plan_actions + copy_refused
 
@@ -2167,6 +2318,8 @@ def plan_table(actions: list[Action]) -> str:
             source, reason = _short(a.campaign_id), f"was {a.current_name!r}"
         elif a.action == "adopt":
             source, reason = _short(a.campaign_id), "campaign with this exact name exists"
+        elif a.action == "resequence":
+            source, reason = _short(a.campaign_id), f"copy text: {a.detail}"
         elif a.source_id:
             source = f"row{a.source_row} {_short(a.source_id)}"
             reason = a.source_why
@@ -2194,6 +2347,17 @@ def _print_run(actions: list[Action], checks: list[dict], orphans: list[dict],
     for a in actions:
         counts[a.stop or a.action] = counts.get(a.stop or a.action, 0) + 1
     print("\nplan: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+
+    reseq = [a for a in actions if a.action == "resequence"]
+    if reseq:
+        print(f"\nresequence: {len(reseq)} campaign(s), text edited in place")
+        for a in reseq:
+            print(f"  row{a.row.row:<3} {a.campaign_id}  {a.row.name}  status "
+                  f"{a.status_before}" + (f" -> {a.status_after}" if a.status_after else ""))
+            for c in a.changes:
+                what = (f"appends {c['added']!r}" if c["kind"] == "append"
+                        else f"rewrites {c['old'][:60]!r} -> {c['new'][:60]!r}")
+                print(f"      step {c['step']} {c['variant']} {c['field']}: {what}")
 
     stops = [c for c in checks if c["reason"]]
     print(f"\ncheck: {len(checks) - len(stops)} of {len(checks)} rows pass")
@@ -2346,10 +2510,12 @@ class FakeSmartlead:
     against this fake proves the real normaliser (the BCC intersection, the
     delay inversion on read) rather than a hand-rolled shortcut.
 
-    Deliberately defines NO `activate`, `add_lead` or `assign_accounts` — a
-    stray call from this package is an AttributeError, not a silent
-    success (guardrail: this package never activates a campaign or pushes a
-    lead, under any flag).
+    Deliberately defines NO `add_lead` or `assign_accounts` — a stray call
+    from this package is an AttributeError, not a silent success (guardrail:
+    this package never pushes a lead, under any flag). `activate` exists
+    only for `resequence` (2026-10-09) and RAISES unless the campaign is
+    already active and an edit is passed: this package never starts a
+    draft, paused or completed campaign.
     """
 
     name = "smartlead"
@@ -2434,8 +2600,29 @@ class FakeSmartlead:
         self._campaigns[str(cid)] = updated
         return {"id": str(cid), "applied": dict(patch), "unverified": []}
 
-    def set_sequence(self, cid, steps: list[Step]) -> None:
+    def invalidate(self, cid=None) -> None:
+        self.calls.append(("invalidate", str(cid)))
+
+    def activate(self, cid, apply_change=None) -> None:
+        """Pause -> edit -> start, exactly the real `activate`'s active
+        branch; anything else is a test failure, raised loudly."""
+        campaign = self._campaigns.get(str(cid))
+        status = campaign.status if campaign else "unknown"
+        self.calls.append(("activate", str(cid), status))
+        if status != "active" or apply_change is None:
+            raise AssertionError(f"fake smartlead: activate({cid}) on a {status} campaign "
+                                 f"(edit given: {apply_change is not None})")
+        self.calls.append(("pause", str(cid)))
+        try:
+            apply_change()
+        finally:
+            self.calls.append(("start", str(cid)))
+            self.reactivations += 1
+
+    def set_sequence(self, cid, steps: list[Step], *, ids=None) -> None:
         self.calls.append(("set_sequence", str(cid), copy.deepcopy(steps)))
+        if ids is not None:
+            self.calls.append(("set_sequence_ids", str(cid), list(ids)))
         campaign = self._campaigns.get(str(cid))
         if campaign is None:
             raise smartlead.SmartleadError(f"fake smartlead: no such campaign {cid}")
@@ -3117,8 +3304,22 @@ def selftest() -> bool:
           unchanged_view.bcc, (REQUIRED_BCC,))
     check("assemble_campaign's step count survived the round trip",
           unchanged_view.step_count, 1)
-    for dangerous in ("activate", "add_lead", "assign_accounts", "_set_status"):
+    for dangerous in ("add_lead", "assign_accounts", "_set_status"):
         check(f"FakeSmartlead has no {dangerous}", hasattr(fsl, dangerous), False)
+    # `activate` exists only for `resequence` (2026-10-09) and refuses
+    # anything but pause -> edit -> start on an ALREADY active campaign.
+    guard_fake = FakeSmartlead({"campaigns": [
+        {"campaign": {"id": "g-draft", "name": "g/draft", "status": "DRAFTED"}, "sequences": []},
+        {"campaign": {"id": "g-paused", "name": "g/paused", "status": "PAUSED"}, "sequences": []},
+        {"campaign": {"id": "g-active", "name": "g/active", "status": "ACTIVE"}, "sequences": []}]})
+    for cid_, edit_ in (("g-draft", lambda: None), ("g-paused", lambda: None), ("g-active", None)):
+        try:
+            guard_fake.activate(cid_, apply_change=edit_)
+            refused_ = False
+        except AssertionError:
+            refused_ = True
+        check(f"FakeSmartlead.activate refuses {cid_} (edit given: {edit_ is not None}): "
+              f"never starts a campaign", refused_, True)
 
     print("\nstage: match (smartlead)")
     sl_by_id, sl_by_name = _sl_views(fsl.campaigns())
@@ -3659,6 +3860,7 @@ def selftest() -> bool:
           [o["id"] for o in li_orphans], ["stray-1"])
 
     ok = _selftest_status_and_headers(check) and ok
+    ok = _selftest_resequence(check) and ok
     ok = _selftest_row_identity(check) and ok
     return ok
 
@@ -3736,6 +3938,173 @@ def _status_specs() -> dict:
                           steps=[[("Hi {{firstName}}", "Body {{firstName}}")]])
         for i, n in enumerate(dict.fromkeys(names)))
     return copy_doc.parse_text(text)
+
+
+RESEQ_LINE = "Not a fit? Just reply stop and I won't email again."
+
+
+def _reseq_fixture(*, with_line_live: dict[str, bool]) -> tuple[list[list[str]], dict, dict]:
+    """`(grid, workspace, specs)` for `_selftest_resequence`: four Live rows
+    whose copy doc section ends every variant with the opt-out line (Luka
+    2026-10-09). The live campaigns carry step and variant ids, like the real
+    `GET /campaigns/{id}/sequences`."""
+    names = {"sl-active": "sales/Leasing/L4/C-suite/11-250/reseq-active",
+             "sl-drafted": "sales/Leasing/L4/C-suite/11-250/reseq-drafted",
+             "sl-shape": "sales/Leasing/L4/C-suite/11-250/reseq-shape",
+             "sl-same": "sales/Leasing/L4/C-suite/11-250/reseq-same"}
+    status = {"sl-active": "ACTIVE", "sl-drafted": "DRAFTED", "sl-shape": "ACTIVE",
+              "sl-same": "ACTIVE"}
+    base = [[("{{listing_name}}", "Hi {{firstName}},\n\nA.\n\nBest,\nLuka"),
+             ("{{listing_name}}", "Hi {{firstName}},\n\nB.\n\nBest,\nLuka")],
+            [("", "{{firstName}}, one more.\n\nBest,\nLuka")]]
+    doc_steps = [[(subj, body + "\n\n" + RESEQ_LINE) for subj, body in step] for step in base]
+
+    def cells(name, k):
+        row = [""] * len(CURRENT_HEADER)
+        row[COL_NAME], row[COL_STATUS], row[COL_SMARTLEAD_ID] = name, "Live", k
+        row[COL_VARS], row[COL_CHANNEL] = "firstName, listing_name", "Email"
+        return row
+
+    grid = [list(CURRENT_HEADER)] + [cells(names[k], k) for k in names]
+    text = "\n".join(_copy_doc_section(names[k], tab_row=200 + i, vars_="firstName, listing_name",
+                                       steps=doc_steps, delays=[3, 0])
+                     for i, k in enumerate(names))
+    specs = copy_doc.parse_text(text)
+
+    def triple(k, n):
+        # Live text is what Smartlead holds: the variables already renamed.
+        live_steps = [[(copy_doc.rename_variables(subj), copy_doc.rename_variables(body))
+                       for subj, body in step]
+                      for step in (doc_steps if with_line_live.get(k) else base)]
+        if k == "sl-shape":
+            live_steps = live_steps[:1]    # one step live, two in the doc: a reshape
+        seqs = []
+        for i, step in enumerate(live_steps):
+            entry = {"id": 1000 + 10 * n + i, "seq_number": i + 1,
+                     "seq_delay_details": {"delay_in_days": 0 if i == 0 else 3}}
+            if len(step) > 1:
+                entry["sequence_variants"] = [{"id": 2000 + 10 * n + j, "subject": subj,
+                                               "email_body": body}
+                                              for j, (subj, body) in enumerate(step)]
+            else:
+                entry.update(subject=step[0][0], email_body=step[0][1], sequence_variants=None)
+            seqs.append(entry)
+        return {"campaign": {"id": k, "name": names[k], "status": status[k],
+                             "send_as_plain_text": True,
+                             "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"]},
+                "sequences": seqs,
+                "email_accounts": [{"id": "acct-1", "from_email": "rep1@nairon.example",
+                                    "bcc": [REQUIRED_BCC]}]}
+
+    workspace = {"campaigns": [triple(k, n) for n, k in enumerate(names)]}
+    return grid, workspace, specs
+
+
+def _selftest_resequence(check) -> bool:
+    """2026-10-09 (Luka: "add opt out line"): a copy-doc TEXT edit reaches a
+    campaign that already exists and is live, in place (`resequence`). An
+    ACTIVE campaign is paused, edited with every step and variant id, and
+    started again; a DRAFTED one is edited without any status write; a
+    reshape (step / variant count, delay) is refused; nothing else is
+    written; a second pass converges to zero writes."""
+    print("\nresequence: the opt-out line reaches live campaigns in place (2026-10-09)")
+    grid, workspace, specs = _reseq_fixture(with_line_live={"sl-same": True})
+    writes = ("create_campaign", "rename_campaign", "update_campaign", "set_sequence",
+              "activate", "pause", "start")
+
+    dry_fake = FakeSmartlead(copy.deepcopy(workspace))
+    dry = reconcile(dry_fake, [list(r) for r in grid], provider_name="smartlead", specs=specs)
+    acts = {a.campaign_id or a.row.name: a for a in dry.actions}
+    check("dry: ACTIVE and DRAFTED text-only diffs plan resequence, the matching one unchanged",
+          (acts["sl-active"].action, acts["sl-drafted"].action, acts["sl-same"].action),
+          ("resequence", "resequence", "unchanged"))
+    shape = acts["sl-shape"]
+    check("dry: a different step count stops match:sequence_shape_changed, never resequenced",
+          (shape.action, shape.stop), ("stopped", "match:sequence_shape_changed"))
+    changes = acts["sl-active"].changes
+    check("dry: every change appends exactly the opt-out line to a body (3: two step-1 variants, "
+          "step 2), no subject touched",
+          [(c["step"], c["variant"], c["field"], c["kind"], c.get("added")) for c in changes],
+          [(1, "A", "body", "append", "\n\n" + RESEQ_LINE),
+           (1, "B", "body", "append", "\n\n" + RESEQ_LINE),
+           (2, "A", "body", "append", "\n\n" + RESEQ_LINE)])
+    check("dry: no write of any kind", [c for c in dry_fake.calls if c[0] in writes], [])
+    check("dry: the ledger balances", dry.ledger.balanced(), True)
+
+    fake = FakeSmartlead(copy.deepcopy(workspace))
+    cells_written: list = []
+    run = reconcile(fake, [list(r) for r in grid], apply=True, sheet_id="fake",
+                    write_cell=lambda *a, **k: cells_written.append(a),
+                    read_grid=lambda _s: grid, provider_name="smartlead", specs=specs)
+    calls = [c for c in fake.calls if c[0] in writes or c[0] == "set_sequence_ids"]
+    active_calls = [c[:3] if c[0] == "activate" else c[:2] for c in calls if c[1] == "sl-active"]
+    check("apply: the ACTIVE campaign is paused, edited, started again, in that order",
+          [c[0] for c in active_calls if c[0] != "set_sequence_ids"],
+          ["activate", "pause", "set_sequence", "start"])
+    check("apply: its edit carries every live step id and variant id",
+          next(c[2] for c in calls if c[:2] == ("set_sequence_ids", "sl-active")),
+          [(1000, (2000, 2001)), (1001, ())])
+    check("apply: the DRAFTED campaign is edited with its ids and never activated",
+          ([c[0] for c in calls if c[1] == "sl-drafted"],
+           next(c[2] for c in calls if c[:2] == ("set_sequence_ids", "sl-drafted"))),
+          (["set_sequence", "set_sequence_ids"], [(1010, (2010, 2011)), (1011, ())]))
+    check("apply: the reshaped and the matching campaigns get no write",
+          [c for c in calls if c[1] in ("sl-shape", "sl-same")], [])
+    check("apply: no create, rename, settings or schedule write, no tab write",
+          ([c for c in calls if c[0] in ("create_campaign", "rename_campaign", "update_campaign")],
+           cells_written), ([], []))
+    after = {cid: fake._campaigns[cid] for cid in ("sl-active", "sl-drafted")}
+    check("apply: every step and variant of both now ends 'Best,\\nLuka\\n\\n<the line>'",
+          all(v.body.endswith("Best,\nLuka\n\n" + RESEQ_LINE)
+              for c in after.values() for st in c.steps for v in st.variants), True)
+    reseq = {a.campaign_id: a for a in run.actions if a.action == "resequence"}
+    check("apply: status before/after recorded, unchanged (active stays active, draft stays draft)",
+          {k: (a.status_before, a.status_after) for k, a in reseq.items()},
+          {"sl-active": ("active", "active"), "sl-drafted": ("draft", "draft")})
+    check("apply: one reactivation, for the ACTIVE campaign only", fake.reactivations, 1)
+    checks = {c["row"]: c["reason"] for c in run.checks}
+    check("apply: no edited or matching row reports check:variants_mismatch; the refused "
+          "reshape (row 4) still does, so it stays visible",
+          sorted(r for r, why in checks.items() if why == "check:variants_mismatch"), [4])
+    check("apply: the ledger balances", run.ledger.balanced(), True)
+
+    again = reconcile(fake, [list(r) for r in grid], provider_name="smartlead", specs=specs)
+    before_n = len(fake.calls)
+    check("pass 2: every row unchanged (the shape row still stops), zero writes",
+          (sorted(a.action for a in again.actions),
+           [c for c in fake.calls[before_n:] if c[0] in writes]),
+          (["stopped", "unchanged", "unchanged", "unchanged"], []))
+
+    def _boom_change():
+        raise smartlead.SmartleadError("fake: sequence write refused")
+    boom = FakeSmartlead(copy.deepcopy(workspace))
+    boom.set_sequence = lambda *a, **k: _boom_change()
+    boom_run = reconcile(boom, [list(r) for r in grid], apply=True, sheet_id="fake",
+                         write_cell=lambda *a, **k: None, read_grid=lambda _s: grid,
+                         provider_name="smartlead", specs=specs)
+    apply_stops = sorted(x.reason for x in boom_run.ledger._stages["apply"]._stopped)
+    check("a failed edit stops both rows apply:api_error and the ACTIVE campaign is still started",
+          (apply_stops == ["apply:api_error", "apply:api_error"],
+           [c[0] for c in boom.calls if c[0] in ("pause", "start") and c[1] == "sl-active"]),
+          (True, ["pause", "start"]))
+
+    # A live read with no step/variant ids would make Smartlead write NEW
+    # sequence rows (leads re-sent / progress lost): refused, nothing written.
+    no_ids = copy.deepcopy(workspace)
+    for t in no_ids["campaigns"]:
+        for s in t["sequences"]:
+            s.pop("id", None)
+            for v in s.get("sequence_variants") or []:
+                v.pop("id", None)
+    noid = FakeSmartlead(no_ids)
+    noid_run = reconcile(noid, [list(r) for r in grid], apply=True, sheet_id="fake",
+                         write_cell=lambda *a, **k: None, read_grid=lambda _s: grid,
+                         provider_name="smartlead", specs=specs)
+    noid_stops = sorted(x.reason for x in noid_run.ledger._stages["apply"]._stopped)
+    check("no live ids: both rows stop apply:verify_failed with no sequence or status write",
+          (noid_stops, [c[0] for c in noid.calls if c[0] in writes]),
+          (["apply:verify_failed", "apply:verify_failed"], []))
+    return True
 
 
 def _selftest_status_and_headers(check) -> bool:
@@ -4180,6 +4549,13 @@ def main(argv: list[str] | None = None) -> int:
                   "source_why": a.source_why, "stop": a.stop, "detail": a.detail,
                   "status": a.row.status, "required_vars": list(a.row.required_vars)}
                  for a in run.actions],
+        # 2026-10-09: every in-place copy edit, its text changes and the
+        # campaign status before and after (an ACTIVE one is paused and
+        # started again around the edit; nothing else changes status).
+        "resequence": [{"row": a.row.row, "name": a.row.name, "id": a.campaign_id,
+                        "status_before": a.status_before, "status_after": a.status_after,
+                        "changes": a.changes}
+                       for a in run.actions if a.action == "resequence"],
         "archived_rows": run.archived_rows,
         "archived_campaigns": run.archived_campaigns,
         "copy": [{"row": a.row.row, "name": a.row.name, "stop": a.stop, "detail": a.detail}
