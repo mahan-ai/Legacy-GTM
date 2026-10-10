@@ -618,7 +618,7 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
   - **Built as:** two Campaigns-tab rows and two engine campaigns per lane per seat. That makes 12 rows, Status Planning, with equal Share % inside each note / no-note pair.
   - **Not a request variant:** `copy_doc` refuses a variant on a blank request.
   - **One person, one request:** each pick gets one row, the engine refuses a second order for the same person, and both variants count as one use case per lane.
-  - **Where:** `tools/planner/CLAUDE.md`, "The 50/50 note test".
+  - **Where:** `tools/planner/docs/channel-split.md`, "The 50/50 note test" (moved out of `tools/planner/CLAUDE.md` 2026-10-10).
 - **Open for Luka:**
   - The lane weights. Proposed: sales 9, podcast 8, mentorship 8 per row.
   - Below 12 people of one persona a day, rows fill in tab order (sales first).

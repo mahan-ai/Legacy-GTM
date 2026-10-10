@@ -2,7 +2,7 @@
 
 Shorter LinkedIn rewrite of the approved October email copy (`campaign-copy-2026-10.md`). Luka approved all 12 sections on 2026-10-08 ("other than that its live"). This is `copy_doc.LINKEDIN_COPY_DOC`; `linkedin-sequences-2026-09-16.md` is kept as history only.
 Every lane: message 1 after they accept, one follow-up 3 days later, no sign-off. `{{outreach_hook}}` is the one personalized line; word counts below exclude it and `{{first_name}}`.
-The 50/50 note test: each lane and sender has a `/no-note` section (blank connection request) and a `/note` section (a short note). The two differ only in the request. Each section is its own Campaigns-tab row and its own engine campaign, with the same Share %, so the planner splits people evenly and each person gets exactly one request (`tools/planner/CLAUDE.md`, "The 50/50 note test").
+The 50/50 note test: each lane and sender has a `/no-note` section (blank connection request) and a `/note` section (a short note). The two differ only in the request. Each section is its own Campaigns-tab row and its own engine campaign, with the same Share %, so the planner splits people evenly and each person gets exactly one request (`tools/planner/docs/channel-split.md`, "The 50/50 note test").
 Each `## ` heading is the join key: the Campaigns-tab row name, the engine campaign name and this heading are the same string.
 All three lanes are hook lanes (`render_linkedin.HOOK_LANES`): a person with no approved `outreach_hook` never enrolls. Check with `python3 -m tools.ingest.copy_doc --linkedin --validate`.
 
