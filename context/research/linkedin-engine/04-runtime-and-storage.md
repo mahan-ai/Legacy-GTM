@@ -73,7 +73,7 @@ not do. "Hard" means a design that misses it is disqualified, not merely worse.
 | R5 | **5-minute tick in business hours, 4-hour poll**, both dispersed | The tick is what makes the engine feel live; the poll is what makes it *correct* when webhooks are lost | **Hard** |
 | R6 | **Webhook ingress**: verify HMAC over the raw body, dedupe on event id, acknowledge fast, defer all real work | Unipile v2 signs with HMAC-SHA256 over `${t}.${rawBody}` and instructs handlers to return 2xx "prior to any complex logic". Our working assumption is a 5-second budget (see 3.5) | **Hard** |
 | R7 | **Kill switch inside one tick, with no deploy**, global and per seat, plus a dry-run mode | A swarm that cannot stop itself is the single largest risk in this system | **Hard** |
-| R8 | **Secrets in one place, surviving a redeploy**, never in the repo | `tools/ingest` has already been bitten twice by `update-function-configuration --environment` replacing the whole environment (`tools/ingest/CLAUDE.md`, webhook section, resolved 2026-09-15) | **Hard** |
+| R8 | **Secrets in one place, surviving a redeploy**, never in the repo | `tools/ingest` has already been bitten twice by `update-function-configuration --environment` replacing the whole environment (`tools/ingest/docs/webhooks.md`, webhook section, resolved 2026-09-15) | **Hard** |
 | R9 | **Observability an agent can read**: structured logs, a daily report, Slack on exceptions | Nobody is watching a dashboard | **Hard** |
 | R10 | **A run report per tick** under the ledger law: `arrived = passed + stopped`, every stop carries a code from a closed list | `tools/CLAUDE.md`. Printing is not persisting | **Hard** |
 | R11 | **Local dry run with a fake Unipile and no network** | The swarm iterates dozens of times per session; each iteration must be free and offline | **Hard** |
@@ -323,7 +323,7 @@ document.
 
 **A.** Reuse the existing path: `POST https://gtm-ingest.vercel.app/api/webhook?source=unipile&k=<secret>`
 forwarding raw bytes to the Lambda, exactly as Smartlead does today
-(`tools/ingest/CLAUDE.md`, webhook section: the Lambda's own Function URL is blocked
+(`tools/ingest/docs/webhooks.md`, webhook section: the Lambda's own Function URL is blocked
 **account-wide**, every anonymous POST returns 403 before the function runs, and the Vercel
 proxy is the designed path, not a workaround). Order of operations is already written down
 and already tested there: URL token first, raw bytes second, HMAC third, `json.loads`

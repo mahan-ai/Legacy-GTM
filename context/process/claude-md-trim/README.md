@@ -1,17 +1,30 @@
-# CLAUDE.md trim: proposal (2026-10-10, not applied)
+# CLAUDE.md trim (proposed and applied 2026-10-10)
 
 **Ask (Luka):** cut the CLAUDE.md files hard, down to what matters most, and
 add an index of other documents organised by what the coding agent is there
 to do.
 
-**Status:** proposal only. Nothing has been trimmed yet. The per-file analyses
-next to this file (`ingest.md`, `finder.md`, `planner.md`,
-`linkedin-research.md`) each hold:
+**Status: applied 2026-10-10, Luka approved.** Every line of every original
+file is still in the repo, word for word: either in the new CLAUDE.md or in
+the doc it moved to. A coverage script checked every content line.
 
-- a section-by-section verdict
-- the full proposed text
-- where each moved section goes
-- the riskiest cuts, with a call on each
+| File | Before | After | Coverage |
+|---|---|---|---|
+| `tools/ingest/CLAUDE.md` | 4,414 lines · ~78k tok | 356 · ~8.6k | 4,041/4,041 |
+| `tools/finder/CLAUDE.md` | 1,090 · ~19k | 93 · ~1.9k | 957/957 |
+| `tools/planner/CLAUDE.md` | 881 · ~15k | 136 · ~2k | 806/806 |
+| `tools/linkedin/CLAUDE.md` | 947 · ~15k | 101 · ~1.5k | 770/770 |
+| `tools/research/CLAUDE.md` | 380 · ~6k | 109 · ~1.4k | 321/321 |
+| **Total** | **7,712 · ~134k** | **795 · ~15k** | **−89%** |
+
+The root CLAUDE.md now opens with the "start here by goal" index below.
+
+**Where the moved text went:**
+- Each tool's `docs/` folder.
+- `context/history/<tool>-build-history.md`.
+- Each new CLAUDE.md ends with a Docs table.
+
+The per-file analyses next to this file are the original proposals.
 
 ## Why
 

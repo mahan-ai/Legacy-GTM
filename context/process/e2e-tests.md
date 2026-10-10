@@ -127,7 +127,7 @@ Fixtures: `tools/ingest/fixtures/campaigns_tab.csv` + `--selftest`.
 exit 0, ids read from column K. `configured` is the separate verdict
 (senders, BCC, plain text) and stays 0 of 35 until Jay's mailboxes land;
 `--routing-only` deliberately never fails on that fact
-(`tools/ingest/CLAUDE.md`). This is also cutover-checklist item 3
+(`tools/ingest/docs/smartlead.md`, WP12). This is also cutover-checklist item 3
 (`tools/ingest/cutover.py`).
 
 History, Instantly, 2026-09-15 after the first apply: 35 rows = 35 campaigns,

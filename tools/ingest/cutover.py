@@ -45,7 +45,7 @@ channel with no rows in the run reports `None`, never `True`.
 This tool is READ-ONLY, unconditionally: there is no `--apply` flag anywhere
 in this file. It never activates a campaign, never pushes a lead, never
 writes `.env`, never edits the sheet. Every write happens once, by hand, per
-`tools/ingest/CLAUDE.md`'s "THE FLIP (WP15)" section.
+`tools/ingest/docs/smartlead.md`'s "THE FLIP (WP15)" section.
 
     python3 -m tools.ingest.cutover                    # dry, default label, all rows
     python3 -m tools.ingest.cutover --label first       # tools/ingest/runs/<date>-cutover-first.json
@@ -209,14 +209,14 @@ def check_sending_provider(ctx: _Ctx) -> tuple[str, str]:
     `os.environ` — the caller sourced `.env` before running this tool,
     exactly like every other acceptance command in this package) AND in the
     Lambda's own environment. `.env` is only ever edited by Luka's own hand
-    (`tools/ingest/CLAUDE.md`, "THE FLIP"); the Lambda side is a plain
+    (`tools/ingest/docs/smartlead.md`, "THE FLIP"); the Lambda side is a plain
     redeploy the orchestrator can run itself — so the two failure modes name
     different owners."""
     env_value = os.environ.get("SENDING_PROVIDER", "")
     if env_value != "smartlead":
         return ("blocked_luka",
                 f".env SENDING_PROVIDER={env_value or '(unset)'!r}, not 'smartlead' — "
-                f"only Luka edits .env by hand (tools/ingest/CLAUDE.md, THE FLIP)")
+                f"only Luka edits .env by hand (tools/ingest/docs/smartlead.md, THE FLIP)")
     lambda_env, err = ctx.lambda_env()
     if lambda_env is None:
         return "unverified", f"could not read the Lambda environment: {err}"

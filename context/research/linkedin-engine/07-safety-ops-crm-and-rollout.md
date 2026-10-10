@@ -6,7 +6,7 @@ Component research for internal use only: Mahan's throwaway seat first, then the
 `context/research/unipile-prior-art-2026-09-17.md` (not repeated here except where a number is load-bearing
 for a design decision below). Grounding read before writing: `context/process/01-crm-schema.md`,
 `context/process/11-linkedin-heyreach.md`, and `tools/ingest/CLAUDE.md`'s events.py / sweep_completed
-sections (the WP14 webhook-and-sweep design and the WPL4 HeyReach event lifecycle map, section (a)).
+sections (the WP14 webhook-and-sweep design, now in `tools/ingest/docs/webhooks.md`, and the WPL4 HeyReach event lifecycle map, section (a)).
 
 Method: LinkedIn's own Help Center pages, fetched directly, and Exa web search for credible practitioner
 sources where LinkedIn itself publishes no number. Every fact below carries a URL and a date. Where no

@@ -2318,7 +2318,7 @@ def verify_webhook_request(source: str, headers: dict, raw: bytes) -> bool:
     `if verified is None: return 500` branch is gone
     (`deploy/lambda_handler.py`). `deploy.sh` still wipes
     `SMARTLEAD_WEBHOOK_SECRET` off the Lambda's environment on every
-    unrelated deploy (tools/ingest/CLAUDE.md §3) — that hazard is unchanged,
+    unrelated deploy (tools/ingest/docs/webhooks.md §3) — that hazard is unchanged,
     but its blast radius is now "silently falls back to token-only mode,
     flagged on every report" rather than "every delivery permanently 401s".
 

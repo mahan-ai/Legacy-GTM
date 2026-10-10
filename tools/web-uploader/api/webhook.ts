@@ -197,7 +197,7 @@ export default async function handler(req: Req, res: Res) {
       // back, and a 400 when the body isn't valid JSON. The old
       // `parsed.statusCode === 401 ? 401 : 200` turned BOTH of those into
       // a 200 on this hop — Smartlead's own webhook subscription (per
-      // tools/ingest/CLAUDE.md §2, "The two hops") points at THIS route,
+      // tools/ingest/docs/webhooks.md §2, "The two hops") points at THIS route,
       // not the Lambda Function URL directly, so that 500 never reached
       // Smartlead: every delivery in the window `deploy.sh` wipes the
       // secret was silently marked delivered and never retried, with no

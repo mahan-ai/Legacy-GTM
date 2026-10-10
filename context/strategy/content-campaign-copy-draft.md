@@ -154,7 +154,7 @@ Both campaigns: `[3, 5, 0]` across the three steps.
 
 Instantly's `delay` field is the number of days to wait AFTER the step it is
 set on, not before it, per the `Instantly step-delay semantics` note in
-`tools/ingest/CLAUDE.md`. That reversed reading is the exact defect that
+`tools/ingest/docs/instantly-legacy.md`. That reversed reading is the exact defect that
 double sent both September campaigns, so `[3, 5, 0]` reads as: send step 1,
 wait 3 days, send step 2, wait 5 days, send step 3, done (the last delay on
 a sequence must be 0).

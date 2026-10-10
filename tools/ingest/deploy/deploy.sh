@@ -21,7 +21,7 @@
 # The pipeline has no third-party Python dependencies (stdlib only), so this is a
 # plain zip rather than a container image — no ECR, no Docker, ~40KB upload.
 #
-# Fast reply (2026-10-08; runbook: tools/ingest/CLAUDE.md "Fast reply — prod
+# Fast reply (2026-10-08; runbook: tools/ingest/docs/fast-reply.md "Fast reply — prod
 # rollout"). The same zip also deploys `gtm-reply-agent` (reply_handler.handler,
 # role `gtm-reply-agent-role`, S3 `prod/reply-threads/*`, `prod/reply-drafts/*`,
 # `prod/referrals/*` and `prod/reply-categories/*` only) and points gtm-ingest

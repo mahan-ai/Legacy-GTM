@@ -17,13 +17,36 @@ directories are those jobs:
    inventory lives in `tools/README.md`. The ingest pipeline is the *first*
    tool, not the center of the repo; more tools get added alongside it.
 
-## Reading order for context
+## Start here: by what you came to do
 
-1. `context/history/status.md` — verified current state and resume order
-2. `context/system.md` — the end-to-end architecture and the seven invariants
-3. `context/history/timeline.md` — the complete record of everything so far
+| You came to… | Read first | Then, only if needed |
+|---|---|---|
+| Run outbound batches (accounts → dispatched) | `context/process/batch-runbook.md` | `context/history/outbound-kpis.md` |
+| Check how we're doing | `python3 -m tools.planner.daily_review` | `context/history/status.md`, latest `context/history/audit-*.md` |
+| Change ingest, bank, dispatch, webhooks | `tools/ingest/CLAUDE.md` | `tools/ingest/docs/` |
+| Change the finder or the email waterfall | `tools/finder/CLAUDE.md` | `tools/finder/docs/` |
+| Change the planner, the sheet, routing | `tools/planner/CLAUDE.md` | `context/process/04-decision-layer.md`, `16-research-driven-allocation.md` |
+| Research, hooks, openers | `tools/research/CLAUDE.md` + skills `outreach-hooks`, `human-copy` | `context/strategy/outreach-copy-principles.md` |
+| Campaign copy (email or LinkedIn) | skills `human-copy`, `google-docs-crm` | `context/strategy/campaign-copy-2026-10.md`, `linkedin-copy-2026-10.md` |
+| Replies, chase, booking (fast reply) | `tools/ingest/docs/fast-reply.md` | `context/reply-agent/` (voice, playbooks) |
+| LinkedIn engine (seats, sends, kill switch) | `tools/linkedin/CLAUDE.md` | `tools/linkedin/convex/_generated/ai/guidelines.md` before any Convex code |
+| Mailboxes, deliverability | skill `deliverability-report` | `context/history/deliverability/` |
+| Strategy, ICP, Luka's rulings | `context/process/decisions.md` | `context/strategy/`, `context/system.md` |
+| Hunt bugs | latest `context/history/bug-sweep-*.md` and `audit-*.md` | the tool's `runs/` reports |
+| Design something new | `context/system.md` + `context/flowcharts.html` (skill `flowchart`) | |
 
-Full shelf map: `context/README.md`.
+After a gap: `context/history/status.md`, then `context/system.md`, then
+`context/history/timeline.md`. Full shelf map: `context/README.md`.
+
+## Rules for every agent here
+
+- Everything is dry-run by default; `--apply` is the only thing that writes.
+- Never print or commit `.env` values or Unipile links.
+- Never run `tools.ingest.fleet_order` with `--apply` (non-refundable spend).
+- Dispatch runs one batch at a time, from the main session.
+- A tool's CLAUDE.md holds only commands, the module map, hard rules and live
+  gotchas. Specs go in `tools/<tool>/docs/`, dated history in
+  `context/history/` (2026-10-10 trim: `context/process/claude-md-trim/`).
 
 ## Ground rules
 
@@ -37,14 +60,18 @@ Full shelf map: `context/README.md`.
 - **Hive-side work is out of scope** in gtm-hub sessions (Luka, 2026-08-12).
   The handoff spec is `tools/ingest/docs/hive-gtm-hub-spec.md`.
 
-## The tools today
+## The tools
 
 | Tool | What it is | Runs as |
 |---|---|---|
-| `tools/ingest/` | Lead ingest pipeline + campaign dispatch + event ingress | CLI on demand + the `gtm-ingest` Lambda |
+| `tools/finder/` | Finds people at an account, the email waterfall, LinkedIn presence | CLI |
+| `tools/ingest/` | Banks people into Attio; queue, dispatch, webhooks, fast reply, mailbox fleet | CLI + the `gtm-ingest` and `gtm-reply-agent` Lambdas |
+| `tools/planner/` | Daily demand → picks → routing; E write-back, daily review | CLI |
+| `tools/research/` | Listings, hooks, openers (prompt files; the model runs in a subagent) | CLI |
+| `tools/linkedin/` | Our LinkedIn sequencer on Unipile | Convex (dev `fine-ladybug-452`) |
 | `tools/web-uploader/` | Browser UI for uploading lead CSVs and watching runs | Vercel |
 
-Each tool's CLAUDE.md has its commands, module map, and hard-won gotchas —
+Each tool's CLAUDE.md has its commands, module map, hard rules and gotchas —
 read it before touching that tool.
 
 ## Standard stack for new tools

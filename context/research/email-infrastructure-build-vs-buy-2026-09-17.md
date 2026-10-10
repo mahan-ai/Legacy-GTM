@@ -19,7 +19,7 @@ Two files set the constraints this research has to fit:
   daily_limit`) that our fleet tool connects to Smartlead automatically. Path
   2 is OAuth, one consent screen per mailbox with no API, "strongly not
   preferred" at this volume.
-- `tools/ingest/CLAUDE.md`'s fleet section (WP13, `fleet.py`): our own tool
+- `tools/ingest/docs/fleet.md`'s fleet section (WP13, `fleet.py`): our own tool
   only ever drives Path 1. `fleet connect --csv` builds SMTP/IMAP mailboxes
   from that exact CSV shape; `save_oauth_account` exists on the Smartlead
   client but is deliberately never called from `fleet.py`, and a test
