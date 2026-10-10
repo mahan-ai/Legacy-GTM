@@ -2659,7 +2659,7 @@ export const PURGE_TABLES = [
 ] as const;
 type PurgeTable = (typeof PURGE_TABLES)[number];
 
-type SeatVerb = "register" | "remove" | "rebind" | "cap" | "proxy";
+type SeatVerb = "register" | "remove" | "rebind" | "cap" | "proxy" | "days";
 type SeatStep = { step: string; passed: boolean; reason: string | null; detail: string | null };
 type SeatStopRow = { id: string; reason: SeatStop; detail?: string };
 
@@ -3853,5 +3853,56 @@ export const removeSyntheticSeat = internalAction({
     });
     if (deleted.controlRowsDeleted > 0) purged.control = deleted.controlRowsDeleted;
     return { removed: true, reason: null, seatId: args.seatId, purged, steps: [...retire.steps, ...deleted.steps] };
+  },
+});
+
+// ─────────────────────────────────────── send days (Luka, 2026-10-10)
+// Luka: "do whatever you need to go live to those 12". Seats and campaigns
+// default to Mon-Fri; these two verbs let a named human widen (or restore)
+// the days. Validation is the same adapter the governor runs. A redraw is
+// a separate, explicit step (plan.redrawDay), never implied here.
+const daysValidator = v.array(v.number());
+function checkDays(days: number[], verb: string): void {
+  if (days.length === 0 || new Set(days).size !== days.length || days.some((d) => !Number.isInteger(d) || d < 0 || d > 6)) {
+    throw new Error(`${verb}: days must be distinct weekdays 0..6, got ${JSON.stringify(days)}`);
+  }
+}
+
+export const setSeatActiveDays = internalMutation({
+  args: { seatId: v.string(), activeDays: daysValidator, by: v.string() },
+  returns: v.object({ seatId: v.string(), previous: v.array(v.number()), activeDays: v.array(v.number()) }),
+  handler: async (ctx, args) => {
+    requireNamedHuman(args.by, "setSeatActiveDays");
+    checkDays(args.activeDays, "setSeatActiveDays");
+    const seat = await seatByKey(ctx, args.seatId);
+    if (!seat) throw new Error(`setSeatActiveDays: unknown seat ${args.seatId}`);
+    const activeDays = [...args.activeDays].sort((a, b) => a - b);
+    validateSeat(seatDescriptorFromDoc({ ...seat, activeDays }));
+    const now = Date.now();
+    await ctx.db.patch("seats", seat._id, { activeDays, updatedAt: now });
+    await writeSeatRun(ctx, {
+      verb: "days", step: "set", subject: `${seat.seatId}=${activeDays.join(",")}`,
+      by: args.by, at: now, seatId: seat._id, arrived: 1, passed: 1, stops: [],
+    });
+    return { seatId: seat.seatId, previous: [...(seat.activeDays ?? [])], activeDays };
+  },
+});
+
+export const setCampaignSendDays = internalMutation({
+  args: { campaignId: v.string(), days: daysValidator, by: v.string() },
+  returns: v.object({ campaignId: v.string(), previous: v.array(v.number()), days: v.array(v.number()) }),
+  handler: async (ctx, args) => {
+    requireNamedHuman(args.by, "setCampaignSendDays");
+    checkDays(args.days, "setCampaignSendDays");
+    const campaign = await ctx.db
+      .query("campaigns")
+      .withIndex("by_campaignId", (q) => q.eq("campaignId", args.campaignId))
+      .unique();
+    if (!campaign) throw new Error(`setCampaignSendDays: unknown campaign ${args.campaignId}`);
+    const sw = campaign.sendWindow;
+    if (!sw) throw new Error(`setCampaignSendDays: campaign ${args.campaignId} has no sendWindow`);
+    const days = [...args.days].sort((a, b) => a - b);
+    await ctx.db.patch("campaigns", campaign._id, { sendWindow: { ...sw, days } });
+    return { campaignId: args.campaignId, previous: [...(sw.days ?? [])], days };
   },
 });
