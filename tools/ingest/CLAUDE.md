@@ -2988,6 +2988,19 @@ after every reply it receives (quiet ones included):
   `{"category_id": N, "pause_lead": false}` → `{"ok": true}` (falsified by
   hand on dev lead lukaeric+t6, 2026-10-08: read back 7). A failure logs
   `kind=category_failed` and never blocks the reply.
+- **Smartlead's own AI writes Out Of Office (6)** (Luka 2026-10-09, "turn
+  it on"; set 2026-10-10, `runs/2026-10-10-smartlead-ooo-categorise.json`).
+  The switch is `ai_categorisation_options: [6]` on `POST
+  /campaigns/{id}/settings` (read back `[{"id": 6, "label": "Out Of
+  Office"}]`, `smartlead.OOO_CATEGORY_ID`, in `build_smartlead_config` for
+  every new campaign). NOT `autoCategorizeOOO`: Smartlead 400s it beside
+  `autoReactivateOOO` ("mutually exclusive"), and `autoReactivateOOO` only
+  restarts a lead whose reply carries category 6; with the list empty, 17
+  production OOO replies on 10-08/09 ended COMPLETED, uncategorised. A
+  settings write leaves the campaign status alone (15 read back). Ours never
+  overwrites a 6 ("kept: set by someone else"), and its
+  `LEAD_CATEGORY_UPDATED` echo is unmapped: `events:ignored_event`, no DM,
+  no Attio write, no hand-off (selftests in both modules).
 - Smartlead echoes a category change as `LEAD_CATEGORY_UPDATED` (webhook
   855794 subscribes it; none had arrived ~5 min after the hand-test).
   While `REPLY_HANDOFF` is installed, `events.apply_event` records an

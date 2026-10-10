@@ -327,6 +327,27 @@ def test_build_sequences_payload_single_variant_keeps_old_shape():
     ])
 
 
+def test_ai_categorisation_options_routes_and_verifies():
+    # 2026-10-10 (Luka: "turn it on", OOO auto-categorise): the switch that
+    # Smartlead accepts beside autoReactivateOOO is the campaign's AI
+    # categorisation list, written as ids and read back as objects
+    # (live on dev 4103567: [6] -> [{"id": 6, "label": "Out Of Office"}]).
+    check("ai_categorisation_options routes to the settings endpoint",
+          route_patch({"ai_categorisation_options": [smartlead.OOO_CATEGORY_ID]})["settings"],
+          {"ai_categorisation_options": [6]})
+    check("the OOO category id is 6", smartlead.OOO_CATEGORY_ID, 6)
+    wv = smartlead._write_verified
+    check("[6] verifies against the object read-back",
+          wv([6], [{"id": 6, "label": "Out Of Office"}]), True)
+    check("[6] does not verify against an empty list", wv([6], []), False)
+    check("[6] does not verify against another category",
+          wv([6], [{"id": 7, "label": "Wrong Person"}]), False)
+    check("[6] does not verify against OOO plus another category",
+          wv([6], [{"id": 6, "label": "Out Of Office"}, {"id": 1, "label": "Interested"}]), False)
+    check("a plain list still compares as before (track_settings)",
+          wv(["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"], ["DONT_LINK_CLICK", "DONT_EMAIL_OPEN"]), True)
+
+
 def test_build_sequences_payload_write_then_read_round_trips():
     # The write side (`_build_sequences_payload`) and the read side
     # (`assemble_campaign`, off the probe's own real GET response fixture)
@@ -1560,6 +1581,7 @@ TESTS = (
     test_build_sequences_payload_multi_variant_shape,
     test_build_sequences_payload_single_variant_keeps_old_shape,
     test_build_sequences_payload_write_then_read_round_trips,
+    test_ai_categorisation_options_routes_and_verifies,
     test_schedule_parses_the_live_nested_shape,
     test_current_schedule_for_write_translates_read_names_to_write_names,
     test_post_full_schedule_merges_and_refuses_when_timezone_is_still_missing,

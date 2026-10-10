@@ -1369,6 +1369,13 @@ def build_smartlead_config(spec: copy_doc.CampaignSpec, *,
             # together with `autoCategorizeOOO`, a live 400 said so).
             "out_of_office_detection_settings": {
                 "ignoreOOOasReply": False, "autoCategorizeOOO": False, "autoReactivateOOO": True},
+            # Luka, 2026-10-09 ("turn it on"): Smartlead's AI categorises an
+            # out-of-office reply as Out Of Office, which is what lets
+            # autoReactivateOOO restart that lead. Proven on dev 4103565
+            # 2026-10-09 (an OOO reply read category 6, lead INPROGRESS);
+            # with the list empty, 17 production OOO replies on 10-08/09 all
+            # ended COMPLETED and uncategorised.
+            "ai_categorisation_options": [smartlead.OOO_CATEGORY_ID],
         },
         "schedule": {
             "timezone": spec.timezone,
@@ -3056,13 +3063,15 @@ def selftest() -> bool:
     check("no senders key", "senders" in cfg, False)
     check("no status key", "status" in cfg, False)
     check("settings forces plain text, the confirmed tracking spelling, ESP matching on "
-          "(adopted mailbox-fleet plan) and the out-of-office auto-restart (2026-10-08)",
+          "(adopted mailbox-fleet plan), the out-of-office auto-restart (2026-10-08) and "
+          "Smartlead's AI categorising Out Of Office (2026-10-10)",
           cfg["settings"], {"send_as_plain_text": True,
                             "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"],
                             "enable_ai_esp_matching": True,
                             "out_of_office_detection_settings": {
                                 "ignoreOOOasReply": False, "autoCategorizeOOO": False,
-                                "autoReactivateOOO": True}})
+                                "autoReactivateOOO": True},
+                            "ai_categorisation_options": [6]})
     check("schedule carries the doc's window plus the resolved Monday-Friday "
           "days_of_the_week (§7 Q5 resolved 2026-09-16, the incident fix)",
           cfg["schedule"], {"timezone": clean_spec.timezone,

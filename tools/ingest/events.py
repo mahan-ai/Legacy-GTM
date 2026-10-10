@@ -3483,6 +3483,23 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                    and (m[2] or {}).get("contact_status") == "Meeting booked"
                    for m in h_fake.merged), failures)
 
+        # Smartlead's own AI now categorises out-of-office replies (Luka
+        # 2026-10-09, "turn it on": ai_categorisation_options [Out Of Office]).
+        # Its LEAD_CATEGORY_UPDATED echo is unmapped: ignored, nothing else.
+        ooo_before = (len(handed), len(h_fake.merged))
+        r_ooo_cat = h_run("h-cat-ooo", "", None, event_type="LEAD_CATEGORY_UPDATED",
+                          lead_email="dana@x.com", lead_category="Out Of Office")
+        _check("installed: Smartlead's Out Of Office category echo is ignored quietly: no DM, "
+               "no task, no Attio write, no hand-off",
+               r_ooo_cat.get("ok") is True and r_ooo_cat.get("ignored") == "LEAD_CATEGORY_UPDATED"
+               and r_ooo_cat["_dms"] == [] and r_ooo_cat["_tasks"] == 0
+               and r_ooo_cat["_company_merges"] == 0 and r_ooo_cat["_handed"] == []
+               and (len(handed), len(h_fake.merged)) == ooo_before, failures)
+        _check("...stopped events:ignored_event naming the category",
+               any(f.get("id") == "h-cat-ooo" and f.get("reason") == "events:ignored_event"
+                   and f.get("detail") == "LEAD_CATEGORY_UPDATED:Out Of Office"
+                   for f in h_led.to_dict()[0].get("stopped", [])), failures)
+
         # A failed hand-off falls back to today's DM, so the alert is never lost.
         def raising_hook(ev):
             raise RuntimeError("lambda invoke failed")

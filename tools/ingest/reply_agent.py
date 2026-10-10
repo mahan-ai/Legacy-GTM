@@ -9082,6 +9082,15 @@ def selftest() -> list[str]:
         f62.history = history()
         f62.model_outputs = [yes_out]
         r62 = a62.handle_reply(event())
+        # Smartlead's AI set Out Of Office (6) itself (ai_categorisation_options,
+        # Luka 2026-10-09 "turn it on"): ours never overwrites it, a reply turn
+        # or a direct write (the opt-out path's 3, an auto-reply's 7) alike.
+        a62o, f62o, _ = make(category_writes=True)
+        f62o.lead_cats["4102456"] = 6
+        f62o.history = history()
+        f62o.model_outputs = [yes_out]
+        r62o = a62o.handle_reply(event())
+        direct62o = [a62o.apply_category("lukaeric@naironapp.com", "4102456", w) for w in (1, 3, 7)]
         a63, f63, s63 = make(category_writes=True, autobook=True)
         f63.history = history()
         f63.model_outputs = [yes_out]
@@ -10241,6 +10250,12 @@ def selftest() -> list[str]:
     _check("a category someone else set stands: no POST, 'kept'",
            f62.category_posts == [] and (r62.get("category") or {}).get("why")
            == "kept: set by someone else", failures)
+    _check("Smartlead's own Out Of Office (6) stands: a yes turn and direct writes of 1, 3 and 7 "
+           "make no POST, each 'kept: set by someone else'",
+           f62o.category_posts == [] and (r62o.get("category") or {}).get("why")
+           == "kept: set by someone else"
+           and [d.get("why") for d in direct62o] == ["kept: set by someone else"] * 3
+           and all(d.get("current") == 6 and d.get("written") is False for d in direct62o), failures)
     _check("ours can move on: Interested, then a booking -> Meeting Request",
            [p_["category_id"] for p_ in f63.category_posts] == [1, 2]
            and r63b.get("booked") and (r63b.get("category") or {}).get("written") is True, failures)

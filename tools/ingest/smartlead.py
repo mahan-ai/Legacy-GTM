@@ -125,7 +125,18 @@ PROMOTED_FIELDS = {"website": ("website", "company_domain", "domain"),
 SETTINGS_FIELDS = frozenset({"name", "send_as_plain_text", "track_settings",
     "stop_lead_settings", "unsubscribe_text", "add_unsubscribe_tag",
     "enable_ai_esp_matching", "follow_up_percentage", "client_id",
-    "out_of_office_detection_settings"})
+    "out_of_office_detection_settings", "ai_categorisation_options"})
+# Smartlead's global lead category for an out-of-office reply
+# (`GET /leads/fetch-categories`). In a campaign's `ai_categorisation_options`
+# it is what turns on "Intelli-categorise replies using Smartlead's AI: Out Of
+# Office" (Luka 2026-10-09, "turn it on"): written as `[6]`, read back as
+# `[{"id": 6, "label": "Out Of Office"}]`. `autoReactivateOOO` only restarts a
+# lead whose reply carries this category, so with the list empty every OOO
+# reply ended the sequence (17 of them on 10-08/09, all COMPLETED, none
+# categorised). `autoCategorizeOOO` is NOT this switch: Smartlead refuses it
+# together with `autoReactivateOOO` (400 "mutually exclusive", 2026-10-08 and
+# again 2026-10-10 on dev 4103561).
+OOO_CATEGORY_ID = 6
 SCHEDULE_FIELDS = frozenset({"timezone", "days_of_the_week", "start_hour", "end_hour",
     "min_time_btw_emails", "max_new_leads_per_day", "schedule_start_time"})
 POOL_FIELDS = frozenset({"email_account_ids", "email_list", "senders"})
@@ -549,7 +560,12 @@ def _write_verified(desired, actual) -> bool:
         return isinstance(actual, dict) and all(
             _write_verified(v, actual.get(k)) for k, v in desired.items())
     if isinstance(desired, (list, tuple)) or isinstance(actual, (list, tuple)):
-        return {str(v) for v in (desired or [])} == {str(v) for v in (actual or [])}
+        # `ai_categorisation_options` is written as ids (`[6]`) and read back
+        # as objects (`[{"id": 6, "label": "Out Of Office"}]`): an object
+        # compares by its `id`.
+        def _key(v):
+            return str(v.get("id")) if isinstance(v, dict) else str(v)
+        return {_key(v) for v in (desired or [])} == {_key(v) for v in (actual or [])}
     if desired == actual:
         return True
     return str(desired) == str(actual)
