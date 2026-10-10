@@ -1,0 +1,60 @@
+{
+ "tool": "ingest",
+ "label": "optout-resequence-dev",
+ "date": "2026-10-10",
+ "purpose": "Luka 2026-10-09 'add opt out line': prove campaign_reconcile resequence edits a LIVE Smartlead campaign in place",
+ "campaign": {
+  "id": "4116735",
+  "name": "dev-optout/resequence-test",
+  "shape": "prod slow-listing copy, 3 steps, step 1 A/B, delays [1,1,0]",
+  "sender": "luka.e@naironsystems.com"
+ },
+ "sequence": [
+  "09:43:31Z created without the line, lead A (lukaeric+optA@naironapp.com) added, START",
+  "09:45:39Z step 1 SENT to lead A (old text, no line); lead A INPROGRESS = mid-sequence",
+  "resequence via campaign_reconcile._resequence: pause -> POST sequences with ids -> START",
+  "lead B (lukaeric+optB@naironapp.com) added after the edit",
+  "09:48:54Z step 1 SENT to lead B, received ending 'Best,\\nLuka\\n\\nNot a fit? Just reply stop and I won't email again.' (InboxKit thread 1a12534308eda8ca)",
+  "lead A: still exactly one send (sequence_number 1), status INPROGRESS; no re-send after the pause/edit/start"
+ ],
+ "resequence": {
+  "ids_before": [
+   [
+    11237331,
+    [
+     7969114,
+     7969115
+    ]
+   ],
+   [
+    11237332,
+    []
+   ],
+   [
+    11237333,
+    []
+   ]
+  ],
+  "ids_after": [
+   [
+    11237331,
+    [
+     7969114,
+     7969115
+    ]
+   ],
+   [
+    11237332,
+    []
+   ],
+   [
+    11237333,
+    []
+   ]
+  ],
+  "status_before": "active",
+  "status_after": "active",
+  "problems": [],
+  "reactivations": 1
+ }
+}

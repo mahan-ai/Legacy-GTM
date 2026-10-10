@@ -1,0 +1,674 @@
+{
+ "tool": "ingest",
+ "label": "optout-prod-readback",
+ "date": "2026-10-10",
+ "note": "Independent read-back of the 15 production campaigns before/after campaign_reconcile --apply (resequence). Referral campaigns' bodies are {{ref_body}}/{{ref_bump}}; their line comes from referrals.with_opt_out.",
+ "before": {
+  "4086413": {
+   "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161756,
+     [
+      7932132,
+      7932133
+     ]
+    ],
+    [
+     11161757,
+     []
+    ],
+    [
+     11161758,
+     []
+    ]
+   ],
+   "variants": 4,
+   "end_with_line": 0,
+   "sent_count": "129",
+   "unique_sent": "129"
+  },
+  "4086417": {
+   "name": "sales/Leasing/L4/C-suite/11-250/listing-named",
+   "status": "draft",
+   "raw_status": "DRAFTED",
+   "ids": [
+    [
+     11161759,
+     [
+      7932134,
+      7932135
+     ]
+    ],
+    [
+     11161760,
+     []
+    ],
+    [
+     11161761,
+     []
+    ]
+   ],
+   "variants": 4,
+   "end_with_line": 0,
+   "sent_count": "0",
+   "unique_sent": "0"
+  },
+  "4091646": {
+   "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161712,
+     [
+      7932113,
+      7932114
+     ]
+    ],
+    [
+     11161713,
+     []
+    ]
+   ],
+   "variants": 3,
+   "end_with_line": 0,
+   "sent_count": "67",
+   "unique_sent": "67"
+  },
+  "4091647": {
+   "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161716,
+     [
+      7932115,
+      7932116
+     ]
+    ],
+    [
+     11161717,
+     []
+    ]
+   ],
+   "variants": 3,
+   "end_with_line": 0,
+   "sent_count": "54",
+   "unique_sent": "54"
+  },
+  "4091649": {
+   "name": "content/Leasing/L4/C-suite/11-250/advice",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161722,
+     []
+    ],
+    [
+     11161723,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 0,
+   "sent_count": "73",
+   "unique_sent": "73"
+  },
+  "4091651": {
+   "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161725,
+     [
+      7932122,
+      7932123
+     ]
+    ],
+    [
+     11161726,
+     []
+    ],
+    [
+     11161727,
+     []
+    ]
+   ],
+   "variants": 4,
+   "end_with_line": 0,
+   "sent_count": "92",
+   "unique_sent": "92"
+  },
+  "4091652": {
+   "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161728,
+     []
+    ],
+    [
+     11161729,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 0,
+   "sent_count": "17",
+   "unique_sent": "17"
+  },
+  "4091654": {
+   "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161733,
+     [
+      7932124,
+      7932125
+     ]
+    ],
+    [
+     11161734,
+     []
+    ],
+    [
+     11161735,
+     []
+    ]
+   ],
+   "variants": 4,
+   "end_with_line": 0,
+   "sent_count": "49",
+   "unique_sent": "49"
+  },
+  "4091656": {
+   "name": "content/Leasing/L2/Manager/11-250/advice",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161742,
+     [
+      7932126,
+      7932127
+     ]
+    ],
+    [
+     11161743,
+     []
+    ]
+   ],
+   "variants": 3,
+   "end_with_line": 0,
+   "sent_count": "27",
+   "unique_sent": "27"
+  },
+  "4091659": {
+   "name": "sales/Leasing/L1/Agent/11-250/intro",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161745,
+     [
+      7932128,
+      7932129
+     ]
+    ],
+    [
+     11161746,
+     []
+    ],
+    [
+     11161747,
+     []
+    ]
+   ],
+   "variants": 4,
+   "end_with_line": 0,
+   "sent_count": "98",
+   "unique_sent": "98"
+  },
+  "4091660": {
+   "name": "content/Leasing/L1/Agent/11-250/advice",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161748,
+     [
+      7932130,
+      7932131
+     ]
+    ],
+    [
+     11161749,
+     []
+    ]
+   ],
+   "variants": 3,
+   "end_with_line": 0,
+   "sent_count": "59",
+   "unique_sent": "59"
+  },
+  "4104577": {
+   "name": "referral/Leasing/L1",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11202878,
+     []
+    ],
+    [
+     11202879,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 0,
+   "sent_count": "1",
+   "unique_sent": "1"
+  },
+  "4104579": {
+   "name": "referral/Leasing/L2",
+   "status": "draft",
+   "raw_status": "DRAFTED",
+   "ids": [
+    [
+     11202884,
+     []
+    ],
+    [
+     11202885,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 0,
+   "sent_count": "0",
+   "unique_sent": "0"
+  },
+  "4104580": {
+   "name": "referral/Leasing/L3",
+   "status": "draft",
+   "raw_status": "DRAFTED",
+   "ids": [
+    [
+     11202886,
+     []
+    ],
+    [
+     11202887,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 0,
+   "sent_count": "0",
+   "unique_sent": "0"
+  },
+  "4104581": {
+   "name": "referral/Leasing/L4",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11202888,
+     []
+    ],
+    [
+     11202889,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 0,
+   "sent_count": "1",
+   "unique_sent": "1"
+  }
+ },
+ "after": {
+  "4086413": {
+   "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161756,
+     [
+      7932132,
+      7932133
+     ]
+    ],
+    [
+     11161757,
+     []
+    ],
+    [
+     11161758,
+     []
+    ]
+   ],
+   "variants": 4,
+   "end_with_line": 4,
+   "sent_count": "129",
+   "unique_sent": "129"
+  },
+  "4086417": {
+   "name": "sales/Leasing/L4/C-suite/11-250/listing-named",
+   "status": "draft",
+   "raw_status": "DRAFTED",
+   "ids": [
+    [
+     11161759,
+     [
+      7932134,
+      7932135
+     ]
+    ],
+    [
+     11161760,
+     []
+    ],
+    [
+     11161761,
+     []
+    ]
+   ],
+   "variants": 4,
+   "end_with_line": 4,
+   "sent_count": "0",
+   "unique_sent": "0"
+  },
+  "4091646": {
+   "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161712,
+     [
+      7932113,
+      7932114
+     ]
+    ],
+    [
+     11161713,
+     []
+    ]
+   ],
+   "variants": 3,
+   "end_with_line": 3,
+   "sent_count": "67",
+   "unique_sent": "67"
+  },
+  "4091647": {
+   "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161716,
+     [
+      7932115,
+      7932116
+     ]
+    ],
+    [
+     11161717,
+     []
+    ]
+   ],
+   "variants": 3,
+   "end_with_line": 3,
+   "sent_count": "54",
+   "unique_sent": "54"
+  },
+  "4091649": {
+   "name": "content/Leasing/L4/C-suite/11-250/advice",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161722,
+     []
+    ],
+    [
+     11161723,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 2,
+   "sent_count": "73",
+   "unique_sent": "73"
+  },
+  "4091651": {
+   "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161725,
+     [
+      7932122,
+      7932123
+     ]
+    ],
+    [
+     11161726,
+     []
+    ],
+    [
+     11161727,
+     []
+    ]
+   ],
+   "variants": 4,
+   "end_with_line": 4,
+   "sent_count": "92",
+   "unique_sent": "92"
+  },
+  "4091652": {
+   "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161728,
+     []
+    ],
+    [
+     11161729,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 2,
+   "sent_count": "17",
+   "unique_sent": "17"
+  },
+  "4091654": {
+   "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161733,
+     [
+      7932124,
+      7932125
+     ]
+    ],
+    [
+     11161734,
+     []
+    ],
+    [
+     11161735,
+     []
+    ]
+   ],
+   "variants": 4,
+   "end_with_line": 4,
+   "sent_count": "49",
+   "unique_sent": "49"
+  },
+  "4091656": {
+   "name": "content/Leasing/L2/Manager/11-250/advice",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161742,
+     [
+      7932126,
+      7932127
+     ]
+    ],
+    [
+     11161743,
+     []
+    ]
+   ],
+   "variants": 3,
+   "end_with_line": 3,
+   "sent_count": "27",
+   "unique_sent": "27"
+  },
+  "4091659": {
+   "name": "sales/Leasing/L1/Agent/11-250/intro",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161745,
+     [
+      7932128,
+      7932129
+     ]
+    ],
+    [
+     11161746,
+     []
+    ],
+    [
+     11161747,
+     []
+    ]
+   ],
+   "variants": 4,
+   "end_with_line": 4,
+   "sent_count": "98",
+   "unique_sent": "98"
+  },
+  "4091660": {
+   "name": "content/Leasing/L1/Agent/11-250/advice",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11161748,
+     [
+      7932130,
+      7932131
+     ]
+    ],
+    [
+     11161749,
+     []
+    ]
+   ],
+   "variants": 3,
+   "end_with_line": 3,
+   "sent_count": "59",
+   "unique_sent": "59"
+  },
+  "4104577": {
+   "name": "referral/Leasing/L1",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11202878,
+     []
+    ],
+    [
+     11202879,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 0,
+   "sent_count": "1",
+   "unique_sent": "1"
+  },
+  "4104579": {
+   "name": "referral/Leasing/L2",
+   "status": "draft",
+   "raw_status": "DRAFTED",
+   "ids": [
+    [
+     11202884,
+     []
+    ],
+    [
+     11202885,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 0,
+   "sent_count": "0",
+   "unique_sent": "0"
+  },
+  "4104580": {
+   "name": "referral/Leasing/L3",
+   "status": "draft",
+   "raw_status": "DRAFTED",
+   "ids": [
+    [
+     11202886,
+     []
+    ],
+    [
+     11202887,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 0,
+   "sent_count": "0",
+   "unique_sent": "0"
+  },
+  "4104581": {
+   "name": "referral/Leasing/L4",
+   "status": "active",
+   "raw_status": "ACTIVE",
+   "ids": [
+    [
+     11202888,
+     []
+    ],
+    [
+     11202889,
+     []
+    ]
+   ],
+   "variants": 2,
+   "end_with_line": 0,
+   "sent_count": "1",
+   "unique_sent": "1"
+  }
+ }
+}

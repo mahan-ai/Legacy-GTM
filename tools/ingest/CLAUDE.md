@@ -394,6 +394,21 @@ load-bearing facts for anyone editing this module:
   runs even when the edit inside raises, and the edit's exception is
   re-raised afterwards. A campaign this method paused must never be left
   paused silently just because the edit failed.
+- **A copy TEXT edit reaches a live campaign through `resequence`
+  (2026-10-10, the opt-out line).** `campaign_reconcile --provider smartlead
+  --copy-doc context/strategy/campaign-copy-2026-10.md` (the default
+  `--copy-doc` is still the September doc: every row stops `copy:no_section`
+  without the flag). An `unchanged` row whose live text differs from its doc
+  section is POSTed back with every live step id and variant id
+  (`smartlead.sequence_ids`), so leads mid-sequence keep their step; ACTIVE
+  goes pause -> edit -> START, DRAFTED is edited with no status write. A
+  step/delay/variant-count change stops `match:sequence_shape_changed` and a
+  live read with no ids is refused: without ids Smartlead writes NEW rows.
+  Proven on dev 4116735 (`runs/2026-10-10-optout-resequence-dev.json`: a lead
+  sent step 1 before the edit got no re-send; ids identical), then applied to
+  the 11 tab campaigns (`runs/2026-10-10-optout-prod-readback.json`). The 4
+  referral campaigns carry `{{ref_body}}`/`{{ref_bump}}`: their line is
+  added per lead by `referrals.with_opt_out`, never by a sequence edit.
 - **`unsubscribe_lead` is IRREVERSIBLE** on Smartlead and is never called
   from any path except the one the design names for it and fast reply's
   systematic opt-out (2026-10-09, "Unsubscribe is systematic" below).
