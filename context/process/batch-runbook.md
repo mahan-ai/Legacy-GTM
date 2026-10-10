@@ -68,7 +68,7 @@ the finder refuses a reused one.
 | 6 | Luka reviews in Attio | — | his time | — |
 | 7 | Approve all drafts | `python3 context/process/workflows/batch/approve_drafts.py $PD $L-b21 $L-b22 ... --apply` | 2 min | one job |
 | 8 | Dispatch | `context/process/workflows/batch/dispatch.sh $PD $L-b21 $L-b22 ...` (background) | 5–15 min per batch | **sequential only** |
-| 9 | Executed numbers | `python3 context/process/workflows/batch/writeback.py <today> --apply` | 1 min | — |
+| 9 | Executed numbers (email + LinkedIn) | `python3 context/process/workflows/batch/writeback.py <today> --apply` | 1 min | — |
 
 Load secrets first in every shell (`set -a && . ./.env && set +a`) and set
 `PYTHONPATH=.` for the python scripts. Run every step without `--apply`
@@ -165,9 +165,12 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
   - `picks_not_in_queue`: picks with no email.
   - `held_review`: Luka held them.
 - Then run `writeback.py <today> --apply`. It writes the executed (E) numbers
-  for email lanes on the planner sheet.
-  - Subtract by hand anyone dispatched and paused before sending.
-  - LinkedIn E comes from the engine.
+  on the planner sheet, for email and LinkedIn lanes.
+  - **Run it after every dispatch.** Each batch plans against P minus E. On
+    10-09 LinkedIn E stayed blank, so every batch saw all 12 LinkedIn slots
+    as free: 61 picks were taken against a plan of 12.
+  - Anyone dispatched and then paused before sending gets subtracted with
+    `--adjust Email:content=-2`.
 - Commit the run artifacts (`tools/*/runs/` files of this round) and push.
 
 ## What runs in parallel, and where the time goes
