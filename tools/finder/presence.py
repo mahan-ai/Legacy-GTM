@@ -43,7 +43,7 @@ in the runs directory is read; a person with an unexpired verdict there is
 copied into this run's file as it was (same `found_at` / `expires_at`,
 flag `presence:cached`), so a re-plan never pays twice. The Attio field
 that would hold this on the person is a proposal waiting on Luka (see
-`tools/finder/CLAUDE.md`); until it exists, the facts files are the cache.
+`tools/finder/docs/presence.md`); until it exists, the facts files are the cache.
 
     python3 -m tools.finder presence --needed tools/planner/runs/<D>-<label>-presence-needed.json \\
         --label L [--cap-usd 0.25] [--fixtures DIR] [--today YYYY-MM-DD] [--no-report]

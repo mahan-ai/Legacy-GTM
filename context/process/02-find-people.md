@@ -239,7 +239,7 @@ About 350 send-ready, 65 catch-all, 585 without an email, $16.
 
 On 2026-09-15 the bench was widened (3 per function x level, 12 an account):
 on the pinned 25-account cohort, emailable contacts went from 2.0 to 8.4 an
-account, $0.020 per emailable contact (`tools/finder/CLAUDE.md`).
+account, $0.020 per emailable contact (`context/history/finder-build-history.md`, "the rank-cap postmortem").
 
 Providers as decided 2026-09-14:
 

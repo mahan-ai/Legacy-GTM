@@ -83,6 +83,6 @@ b8–b10 are planned but not dispatched (63 people await Luka's approval).
 **Original plan, for comparison.** ~29 targetable people per account
 (`context/strategy/account-gap-strategy.md`, August: every office role, every
 size); ~30-person LinkedIn rosters and 8.4 emailable per account on the 09-15
-cohort (`tools/finder/CLAUDE.md`, the broader role set). The gap to 5.6 is
+cohort (`context/history/finder-build-history.md`, "the rank-cap postmortem"; the broader role set). The gap to 5.6 is
 the leasing-only role set, the $0.10 search cap, the 11–50 account mix, and
 leasing agents' thin LinkedIn presence.

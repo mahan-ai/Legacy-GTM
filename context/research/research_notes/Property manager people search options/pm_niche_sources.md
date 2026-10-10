@@ -181,7 +181,7 @@ Listing portals mostly expose leasing phones, not names. Zillow names an agent o
   - Scrapers pull `ownerName`, "the public principal contact the business itself filed with BBB" — [Apify bbb-scraper](https://apify.com/haketa/bbb-scraper/api/openapi).
   - The BBB terms excerpt we retrieved covers user content and PII only. We did not re-verify the anti-scraping clause cited in prior research — [BBB ToS](https://www.bbb.org/terms-of-use).
   - Prior Nairon sampling: 8/8 BBB profiles had owner name plus exact title — `context/research/prospecting-research.md`.
-- **Company team pages (our own finder).** Our finder already runs a website station: "the usual team paths… one cheap-model extraction call per account" — `tools/finder/CLAUDE.md`.
+- **Company team pages (our own finder).** Our finder already runs a website station: "the usual team paths… one cheap-model extraction call per account" — `tools/finder/docs/find-path.md`.
   - Across all finder people CSVs to date: 1,136 rows found via LinkedIn only, 289 via website only, 197 via both.
   - The 289 website-only rows split L4 168, L3 57, L1 54, L2 10 — Nairon tally of `tools/finder/runs/*-people.csv`.
 
