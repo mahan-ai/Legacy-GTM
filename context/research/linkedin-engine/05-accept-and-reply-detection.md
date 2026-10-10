@@ -216,7 +216,7 @@ https://developer.unipile.com/v2.0/reference/createwebhookendpoint. Read 2026-09
 ### 2.1 List chats - `GET /api/v1/chats?account_id&limit&cursor&after` (v1; v2 path not ours)
 
 **Confirmed live, v1 (2026-09-18, run 30, fixture `chats_list.json`):** matches the inferred shape
-on every checked path (`probe:shape_confirmed`). Note (`tools/linkedin/CLAUDE.md`): **`/chats`
+on every checked path (`probe:shape_confirmed`). Note (`tools/linkedin/docs/unipile-v1-api-notes.md`): **`/chats`
 does not validate `account_id`** -- an unknown id still 200s with an empty list, so seat presence
 must be confirmed via `GET /accounts/{id}`, never inferred from an empty chats page.
 

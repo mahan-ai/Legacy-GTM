@@ -75,7 +75,7 @@ chat message is an integer, not a boolean; a successful invitation is HTTP
 201 with no `usage` field on a first send; `POST /chats` and
 `POST /chats/{id}/messages` are `multipart/form-data`, not JSON; there is no
 inbox segment in the v1 chat-start route at all. See
-`tools/linkedin/CLAUDE.md`'s "Live contract facts" section for the full,
+`tools/linkedin/docs/unipile-v1-api-notes.md` (moved from CLAUDE.md's "Live contract facts" section) for the full,
 evidence-cited list, and `tools/linkedin/probe/http.py`'s route builders for
 the per-route reference pages this corpus was checked against.
 
