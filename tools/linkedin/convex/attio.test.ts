@@ -406,7 +406,7 @@ describe("attioWrites — the §8.1 table", () => {
     expect(plan.company).toEqual({});
     expect(plan.enrollment).toEqual({ last_contacted: "2026-09-18", first_sent: "2026-09-18", step_reached: "invite" });
     expect(plan.activity).toEqual({
-      event_type: "connection_request_sent",
+      event_type: "Connection request sent",
       direction: "Outbound",
       content: "",
       occurred_at: "2026-09-18T12:00:00.000Z",
@@ -436,7 +436,7 @@ describe("attioWrites — the §8.1 table", () => {
     expect(plan.company).toEqual({});
     expect(plan.enrollment).toEqual({ last_contacted: "2026-09-18" });
     expect(plan.activity).toEqual({
-      event_type: "connection_request_accepted",
+      event_type: "Connection accepted",
       direction: "Inbound",
       content: "",
       occurred_at: "2026-09-18T12:00:00.000Z",
@@ -449,7 +449,7 @@ describe("attioWrites — the §8.1 table", () => {
     expect(plan.person).toEqual({ last_contacted: "2026-09-18" });
     expect(plan.company).toEqual({});
     expect(plan.enrollment).toEqual({ last_contacted: "2026-09-18", step_reached: "m2" });
-    expect(plan.activity?.event_type).toBe("message_sent");
+    expect(plan.activity?.event_type).toBe("Message sent");
     expect(plan.activity?.direction).toBe("Outbound");
     expect(plan.activity?.content).toBe("the rendered message");
   });
@@ -459,7 +459,7 @@ describe("attioWrites — the §8.1 table", () => {
     expect(plan.person).toEqual({ last_replied: "2026-09-18" });
     expect(plan.company).toEqual({});
     expect(plan.enrollment).toEqual({ replied_date: "2026-09-18", replies: 3 });
-    expect(plan.activity?.event_type).toBe("every_message_reply_received");
+    expect(plan.activity?.event_type).toBe("Reply received");
     expect(plan.activity?.direction).toBe("Inbound");
     expect(plan.activity?.content).toBe("thanks, interested");
   });
@@ -469,8 +469,7 @@ describe("attioWrites — the §8.1 table", () => {
     expect(plan.person).toEqual({});
     expect(plan.company).toEqual({});
     expect(plan.enrollment).toEqual({ outcome: "Completed - no reply", step_reached: "invite_withdrawn" });
-    expect(plan.activity?.event_type).toBe("connection_request_withdrawn");
-    expect(plan.activity?.direction).toBe("Outbound");
+    expect(plan.activity).toBeNull();
     expect(JSON.stringify(plan)).not.toContain("Withdrawn");
   });
 
@@ -541,11 +540,11 @@ describe("activityExists", () => {
   });
 
   test("pre-D7 event_type+occurred_at fallback when there is no content", () => {
-    const rows = [attioRow("a1", { event_type: "connection_request_sent", occurred_at: "2026-09-18T00:00:00.000Z" })];
+    const rows = [attioRow("a1", { event_type: "Connection request sent", occurred_at: "2026-09-18T00:00:00.000Z" })];
     expect(
       activityExists(rows, {
         providerEventId: "evt-new",
-        eventType: "connection_request_sent",
+        eventType: "Connection request sent",
         occurredAtIso: "2026-09-18T00:00:00.000Z",
         content: null,
       }),
@@ -553,9 +552,9 @@ describe("activityExists", () => {
   });
 
   test("does NOT dedupe when both content and occurred_at keys are absent", () => {
-    const rows = [attioRow("a1", { event_type: "connection_request_sent" })];
+    const rows = [attioRow("a1", { event_type: "Connection request sent" })];
     expect(
-      activityExists(rows, { providerEventId: "evt-new", eventType: "connection_request_sent", occurredAtIso: "", content: null }),
+      activityExists(rows, { providerEventId: "evt-new", eventType: "Connection request sent", occurredAtIso: "", content: null }),
     ).toBe(false);
   });
 });
@@ -582,7 +581,7 @@ describe("mirror — send-path transitions", () => {
 
     expect(creates).toHaveLength(1);
     expect(creates[0].path).toBe("/objects/linkedin_activities/records");
-    expect(creates[0].body.data.values.event_type).toBe("connection_request_sent");
+    expect(creates[0].body.data.values.event_type).toBe("Connection request sent");
     expect(creates[0].body.data.values.direction).toBe("Outbound");
     expect(creates[0].body.data.values.provider_event_id).toBe(String(eventId));
 
@@ -610,7 +609,7 @@ describe("mirror — send-path transitions", () => {
     await t.action(MIRROR_REF, { eventId });
 
     const creates = fake.requests.filter((r) => r.method === "POST" && /\/records$/.test(r.path));
-    expect(creates[0].body.data.values.event_type).toBe("message_sent");
+    expect(creates[0].body.data.values.event_type).toBe("Message sent");
     expect(creates[0].body.data.values.content).toBe("m2 body text");
 
     const enrollPut = fake.requests.find(
@@ -685,7 +684,7 @@ describe("mirrorEvent — detection-path transitions", () => {
     });
 
     const creates = fake.requests.filter((r) => r.method === "POST" && /\/records$/.test(r.path));
-    expect(creates[0].body.data.values.event_type).toBe("connection_request_accepted");
+    expect(creates[0].body.data.values.event_type).toBe("Connection accepted");
     expect(creates[0].body.data.values.direction).toBe("Inbound");
 
     const puts = fake.requests.filter((r) => r.method === "PUT");
@@ -726,11 +725,10 @@ describe("mirrorEvent — detection-path transitions", () => {
     // §8.1's withdrawn row, produced end to end: D6's rule (withdrawal
     // rides in step_reached; there is no "Withdrawn" outcome value) and the
     // activity type/direction §8.1 names for it — nothing else.
+    // No withdrawn option exists on linkedin_activities.event_type (2026-10-10):
+    // the enrollment still records the withdrawal; no activity row is created.
     const creates = fake.requests.filter((r) => r.method === "POST" && /\/records$/.test(r.path));
-    expect(creates).toHaveLength(1);
-    expect(creates[0].body.data.values.event_type).toBe("connection_request_withdrawn");
-    expect(creates[0].body.data.values.direction).toBe("Outbound");
-    expect(creates[0].body.data.values.provider_event_id).toBe("unipile-invited-user-1");
+    expect(creates).toHaveLength(0);
 
     const enrollPut = fake.requests.find(
       (r) => r.method === "PUT" && r.path === "/objects/campaign_enrollments/records/enr-attio-1",
@@ -764,7 +762,7 @@ describe("mirrorEvent — detection-path transitions", () => {
 
     const creates = fake.requests.filter((r) => r.method === "POST" && /\/records$/.test(r.path));
     expect(creates).toHaveLength(1);
-    expect(creates[0].body.data.values.event_type).toBe("every_message_reply_received");
+    expect(creates[0].body.data.values.event_type).toBe("Reply received");
     expect(creates[0].body.data.values.content).toBe("sounds interesting");
 
     const enrollPut = fake.requests.find(
@@ -1087,7 +1085,7 @@ describe("F11 dedupe and repair", () => {
 
     expect(fake.state.linkedin_activities).toHaveLength(1);
     const created = fake.state.linkedin_activities[0];
-    expect(created.values.event_type).toEqual([{ value: "connection_request_sent" }]);
+    expect(created.values.event_type).toEqual([{ value: "Connection request sent" }]);
     expect(created.values.provider_event_id).toEqual([{ value: String(eventId) }]);
 
     const peoplePut = fake.requests.find((r) => r.method === "PUT" && r.path === "/objects/people/records/attio-person-1");
@@ -1148,7 +1146,7 @@ describe("bounded reads", () => {
     const { seatId, personId, campaignId } = await seedBase(t);
     const manyRows: FakeRow[] = [];
     for (let i = 0; i < 30; i++) {
-      manyRows.push(attioRow(`old-activity-${i}`, { event_type: "connection_request_sent", occurred_at: `2020-01-0${(i % 9) + 1}` }));
+      manyRows.push(attioRow(`old-activity-${i}`, { event_type: "Connection request sent", occurred_at: `2020-01-0${(i % 9) + 1}` }));
     }
     const fake = makeFakeAttio({
       campaign_enrollments: [enrollmentRow("enr-attio-1", { campaign_name: campaignId })],

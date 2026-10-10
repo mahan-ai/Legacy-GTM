@@ -478,12 +478,16 @@ export type AttioWriteFacts = {
   completedDateIso: string;
 };
 
+// Attio select values are written by OPTION TITLE. The slugs that stood here
+// ("connection_request_sent", …) are not options, so every activity create
+// 400'd and each first live invite raised attio_mirror_failed (2026-10-10).
+// linkedin_activities.event_type has no withdrawn option: no activity row.
 const ACTIVITY_EVENT_TYPE: Record<Transition, string | null> = {
-  invited: "connection_request_sent",
-  accepted: "connection_request_accepted",
-  message_sent: "message_sent",
-  replied: "every_message_reply_received",
-  withdrawn: "connection_request_withdrawn",
+  invited: "Connection request sent",
+  accepted: "Connection accepted",
+  message_sent: "Message sent",
+  replied: "Reply received",
+  withdrawn: null,
   completed: null,
 };
 
