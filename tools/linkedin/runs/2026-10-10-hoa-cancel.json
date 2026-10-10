@@ -1,0 +1,110 @@
+{
+ "date": "2026-10-10",
+ "by": "luka (Luka: 'cancel all hoas')",
+ "linkedin_scan": {
+  "enrollments_checked": 47,
+  "companies_checked": 33,
+  "method": "enrollment attioRecordId -> Attio person -> company (niche, sub_niche, icp_status) + homepage keyword scan + Exa read of 11 thin homepages",
+  "hoa_found": [
+   {
+    "person": "Gianmarco Gallerini",
+    "title": "Vice President of Operations",
+    "company": "Comsource Management",
+    "domain": "comsource.com",
+    "evidence": "homepage title 'Community Association Management Company serving Washington DC, Maryland and Northern Virginia'; 'over 20,000 units ... homeowners associations, condominium associations and cooperatives'",
+    "engine": {
+     "orderKey": "a18bc018a1f50fbb2c1d29d7cbdc35e984ba20695d020bd0cf7bececc7418607",
+     "enrollmentId": "li-sales-l4-luka-no-note#b72b5175-a1f9-41dc-ad71-d58db1519eeb",
+     "call": "orders:cancel code sequence:order_cancelled",
+     "readback": {
+      "state": "unreachable",
+      "stopReason": "sequence:order_cancelled",
+      "nextDueAt": null,
+      "inviteSentAt": null
+     }
+    },
+    "attio": {
+     "company_icp_status": "In ICP -> Out - HOA",
+     "campaign_enrollment fbdd14d5-dd52-4a37-8391-2fc12e2e0108 outcome": "Active -> Never sent"
+    }
+   }
+  ],
+  "not_hoa_note": "cmgleasing.com and walnutcapital.com mention HOA only as one property or a login link; both run rentals"
+ },
+ "email_scan": {
+  "active_campaigns": 16,
+  "leads": 669,
+  "companies": 400,
+  "stopped": "none (Luka: list only)",
+  "hoa_led": [
+   {
+    "person": "Gary Simon",
+    "title": "President",
+    "company": "Comsource Management",
+    "campaign": "content/Leasing/L4/C-suite/11-250/advice",
+    "status": "INPROGRESS",
+    "evidence": "pure community-association manager (homepage title)"
+   },
+   {
+    "person": "Marek Kovac",
+    "title": "Chief Executive Officer",
+    "company": "TPW Management (tpw.com)",
+    "campaign": "content/Leasing/L4/C-suite/11-250/advice",
+    "status": "INPROGRESS",
+    "evidence": "'condominiums, co-operatives, homeowner associations, townhouses, and resort vacation property'; listings research 10-09: 'a community/HOA and condo property manager'"
+   },
+   {
+    "person": "Lawrence Wodarski",
+    "title": "President and Owner",
+    "company": "Incline Property Management (ipm-tahoe.com)",
+    "campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "status": "INPROGRESS",
+    "evidence": "title 'Tahoe HOA & Home Services', nav 'HOA Management'; also a small long-term rentals page"
+   },
+   {
+    "person": "Rodney Scott",
+    "title": "CEo",
+    "company": "Scott Management Company (scottmanagement.com)",
+    "campaign": "content/Leasing/L4/C-suite/11-250/advice",
+    "status": "INPROGRESS",
+    "evidence": "listings research 10-09: 'manages HOAs, PUDs and apartment buildings'"
+   },
+   {
+    "person": "Thomas Wilkerson",
+    "title": "Founder, CEO, & Managing Broker, HOA Maintenance Lead",
+    "company": "Circle Point Homes",
+    "campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "status": "INPROGRESS",
+    "evidence": "'serving home owner associations, property owners, and renters'"
+   }
+  ],
+  "already_paused": [
+   "David Palmer (Palmer Property, 'primarily a condo/HOA association manager')",
+   "Nir Hemed (Daisy, Out - HOA)"
+  ],
+  "mixed_hoa_sideline_in_by_rule": [
+   "bluestonemgt.com",
+   "soniatrealty.com",
+   "quorumrealestate.com",
+   "thornhillproperties.com",
+   "propertyadvantage.com",
+   "apexventuresinc.com",
+   "elyproperties.com",
+   "macphersons.com",
+   "gordonjamesrealty.com",
+   "mgrmgmt.com",
+   "baymgmtgroup.com",
+   "rubinoffcompany.com",
+   "bosshardtpm.com",
+   "foresidemanagement.com",
+   "nhe-inc.com",
+   "skylinerealty.com",
+   "protearealestate.com",
+   "florida360mgmt.com",
+   "msc-rents.com",
+   "imagineersllc.com",
+   "realwise.com",
+   "weststarmanagement.com"
+  ]
+ }
+}
