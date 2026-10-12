@@ -141,7 +141,10 @@ def test_record_ids() -> None:
 
 def test_vocabulary_shape() -> None:
     check("find stages", FIND_STAGES,
-          ('account', 'identity', 'linkedin', 'website', 'extract', 'label', 'merge', 'result'))
+          ('account', 'identity', 'linkedin', 'website', 'extract', 'label', 'merge', 'cap',
+           'result'))
+    check("cap stops (2026-10-12)", FIND_REASONS['cap'],
+          frozenset({'cap:over_level_cap', 'cap:over_account_cap'}))
     check("every stage has reasons", set(FIND_REASONS), set(FIND_STAGES))
     check("every stage has flags", set(FIND_FLAGS), set(FIND_STAGES))
     for name in FIND_STAGES:
@@ -168,6 +171,13 @@ def test_vocabulary_shape() -> None:
 # ------------------------------------------------------------------ config
 
 
+# Smaller pulls (Luka, 2026-10-12): E, L and O return at most 15 profiles,
+# X (the owners the seniority tag misses) keeps 50. The filters themselves
+# stay the 2026-10-05 recommended ones.
+PULL_LIMITS = {'E': 15, 'L': 15, 'O': 15, 'X': 50}
+_LIMIT_KEYS = ('maxItems', 'maxItemsPerCompany')
+
+
 def test_pull_inputs() -> None:
     with open(os.path.join(_HERE, 'runs', '2026-10-05-persona-filter-runs.json')) as f:
         recommended = json.load(f)['recommended']
@@ -175,10 +185,12 @@ def test_pull_inputs() -> None:
     for key in PULL_KEYS:
         want = {**recommended['common_input'], 'companies': [a.linkedin],
                 **recommended['pulls'][key]}
+        want.update({k: PULL_LIMITS[key] for k in _LIMIT_KEYS})
         got = pull_input(a, key, CONFIG)
-        check(f"pull {key} input is the recommended one", got, want)
-        check(f"pull {key} has top-level maxItems", got.get('maxItems'), 50)
-        check(f"pull {key} has maxItemsPerCompany", got.get('maxItemsPerCompany'), 50)
+        check(f"pull {key} input is the recommended filter at its 10-12 limit", got, want)
+        check(f"pull {key} has top-level maxItems", got.get('maxItems'), PULL_LIMITS[key])
+        check(f"pull {key} has maxItemsPerCompany", got.get('maxItemsPerCompany'),
+              PULL_LIMITS[key])
         check(f"pull {key} one_by_one", got.get('companyBatchMode'), 'one_by_one')
         check(f"pull {key} round-trips", pull_key_for_input(got, CONFIG), key)
     check("X has no excludeCurrentJobTitles",

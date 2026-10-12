@@ -1,0 +1,1115 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-cap-dry-1012",
+ "label": "cap-dry-1012",
+ "started": "2026-10-12T13:57:33Z",
+ "ended": "2026-10-12T13:59:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.623
+  },
+  {
+   "name": "linkedin",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "pull:adaracommunities.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:tiptongroup.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:adaracommunities.com:L",
+     "reason": "linkedin:capped",
+     "detail": "15 items"
+    },
+    {
+     "id": "pull:adaracommunities.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:stylresidential.com:L",
+     "reason": "linkedin:capped",
+     "detail": "15 items"
+    },
+    {
+     "id": "pull:stylresidential.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:tiptongroup.com:L",
+     "reason": "linkedin:capped",
+     "detail": "15 items"
+    }
+   ],
+   "seconds": 11.579
+  },
+  {
+   "name": "website",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:adaracommunities.com",
+     "reason": "website:redirected",
+     "detail": "adaraliving.com"
+    },
+    {
+     "id": "site:adaracommunities.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:tiptongroup.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 62.704
+  },
+  {
+   "name": "extract",
+   "arrived": 41,
+   "passed": 40,
+   "stopped": [
+    {
+     "id": "xr:tiptongroup.com:35",
+     "reason": "extract:incomplete_name",
+     "detail": "Eddie / Regional Maintenance Supervisor"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.168
+  },
+  {
+   "name": "label",
+   "arrived": 102,
+   "passed": 55,
+   "stopped": [
+    {
+     "id": "li:adaracommunities.com:ACwAAB53xg4B-oxmAZWA8KM-KYUNkEi558_jGMg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAAAC4fVkBmL4QaY6NlKoDKbugqA8V4YezY1w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAAA7h_yoBmjcHETuB9GeVtxkCZuhC0bHYQ9E",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAAFV-WhMBvO8p-e9eKjq1OkCIgXy8KMMooI8",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAAAiU2-AB02CKOjEr3N4viOrbSh0cV-ThsQc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAACb0E_EBF1EJny0hhWnEgtJV977mleGsUeE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAABV0MugB00C_QmR2EiIhUJr-pngMGiQAgOg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAA_RiK8B3nQWb8Rt31Vd45CPjsqub0hPYwU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAAn5hRQByBv0RwAATTsAUgev9qvQGCniczE",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAACR7UlQBkANIwmMvSqyY7tFN4q-Pwdztuzc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAAHt1IgBPRJhIQSZ0GjnHOADY9yzbEmHnLE",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:adaracommunities.com:brent-bunger",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stylresidential.com:nick-fetchik",
+     "reason": "label:not_target",
+     "detail": "Sales Director"
+    },
+    {
+     "id": "web:stylresidential.com:gaby-tabatt",
+     "reason": "label:not_target",
+     "detail": "Senior Marketing Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:tammie-varela",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tiptongroup.com:leslie-lamkin",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:tiptongroup.com:amy-bartlett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tiptongroup.com:brandon-kerns",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tiptongroup.com:patrick-kerns",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tiptongroup.com:michael-kerns",
+     "reason": "label:not_target",
+     "detail": "Technology and Marketing Analyst"
+    },
+    {
+     "id": "web:tiptongroup.com:kent-caffery",
+     "reason": "label:not_target",
+     "detail": "Maintenance and Construction Supervisor"
+    },
+    {
+     "id": "web:tiptongroup.com:stephanie-phelps",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tiptongroup.com:angela-free",
+     "reason": "label:not_target",
+     "detail": "Digital Marketing Specialist"
+    },
+    {
+     "id": "web:tiptongroup.com:colby-delarosaramsey",
+     "reason": "label:not_target",
+     "detail": "Training & Development Coordinator"
+    },
+    {
+     "id": "web:tiptongroup.com:rhonda-parr",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:steve-polly",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:sheri-kerns",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:nanette-meeks",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:kassie-simmons",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:danni-spencer",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:jenna-perucci",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:bert-secker",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:tracy-tuiasosopokemper",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:elizabeth-longoria",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:beth-kruk",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:estefany-acosta",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:lauren-ramn",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:janelle-rogers",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:anna-salcedo",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:farrah-lawrence",
+     "reason": "label:not_target",
+     "detail": "Assistant Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:sheridan-zona",
+     "reason": "label:not_target",
+     "detail": "Assistant Regional Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:shannon-nelson",
+     "reason": "label:not_target",
+     "detail": "Payroll/Human Resources Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:craig-stambaugh",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:tiptongroup.com:cris-sanchez",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:tiptongroup.com:dharma-iyer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tiptongroup.com:joe-cano",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor"
+    },
+    {
+     "id": "web:tiptongroup.com:james-degraw",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stylresidential.com:ACwAAADKw40BvSQOu1faS9sd2jnCBj13soz_K7U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAACb0E_EBF1EJny0hhWnEgtJV977mleGsUeE",
+     "reason": "label:company_mismatch",
+     "detail": "Five & Dime Creative"
+    }
+   ],
+   "seconds": 30.131
+  },
+  {
+   "name": "merge",
+   "arrived": 55,
+   "passed": 53,
+   "stopped": [
+    {
+     "id": "web:stylresidential.com:jay-friedeck",
+     "reason": "merge:duplicate",
+     "detail": "li:stylresidential.com:ACwAAADKw40BvSQOu1faS9sd2jnCBj13soz_K7U"
+    },
+    {
+     "id": "web:tiptongroup.com:kelly-miller",
+     "reason": "merge:duplicate",
+     "detail": "li:tiptongroup.com:ACwAACJdOi8B13LnvcnX6jGYLqc6tiCM2f9LNv8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:tiptongroup.com:bryan-kerns",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/bryan-kerns-bb380414"
+    }
+   ],
+   "seconds": 0.005
+  },
+  {
+   "name": "cap",
+   "arrived": 53,
+   "passed": 25,
+   "stopped": [
+    {
+     "id": "li:adaracommunities.com:ACwAAEyOyoIB32YQRB2zw2Fl9ZVeFtnYn3vc9qs",
+     "reason": "cap:over_level_cap",
+     "detail": "Divya D | Assistant Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAAD61q20BK0xayEt2sp1fX0otzivRffqQXcE",
+     "reason": "cap:over_level_cap",
+     "detail": "Edgar Salcedo | Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAAEzljbkBngFRNGu5mBJ8Xdy4qIAzcsQDzmM",
+     "reason": "cap:over_level_cap",
+     "detail": "Helen Luviano | Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAAFu19vEBGqUkqoMxQWjeXYCQKHzePm9e3fc",
+     "reason": "cap:over_level_cap",
+     "detail": "Jasmine Mathis | Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAACwb8V4B2i4Pp47liwmkLxypcGVYfaO2ylE",
+     "reason": "cap:over_level_cap",
+     "detail": "Justin John | Assistant/Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAACVOvxsBcGKI-WYcHrz89VHIPFZZ6CIxyPo",
+     "reason": "cap:over_level_cap",
+     "detail": "Kieran Martin | Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAAFkWgQUBIVTeDX8Uh3h5xS0PO_UGp2Oe45U",
+     "reason": "cap:over_level_cap",
+     "detail": "Stephanie Tavares | Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAADUL0PwBuNqpXZICXp9eETkwk237V2Sm37k",
+     "reason": "cap:over_level_cap",
+     "detail": "Maria Mejia | Leasing Specialist | Leasing agent L1; L1: 3 already kept"
+    },
+    {
+     "id": "li:adaracommunities.com:ACwAAC86M40BITEpTuaoJmYSri8dVJ70X4QCwEY",
+     "reason": "cap:over_level_cap",
+     "detail": "Lily Huynh | Leasing Professional | Leasing agent L1; L1: 3 already kept"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAACiPzvUBDDkRG6xqlQHYiya1V8a8lp9M6Vw",
+     "reason": "cap:over_level_cap",
+     "detail": "Jacqueline Romano | Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAADWvwGkB7IUo_dJKsxaZXQSbebDtNgjM_7E",
+     "reason": "cap:over_level_cap",
+     "detail": "Kateland Wilfong | Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAAE172fIB9czMsOLNhFMjQLkjaMPWoe94uEk",
+     "reason": "cap:over_level_cap",
+     "detail": "L Sloan | Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAAEBdtd4Bss93zz5PQBpkbHS91pgwi9qtjmE",
+     "reason": "cap:over_level_cap",
+     "detail": "Maiara Pizzetti | Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAABADc0oBJtYFv6bEVJdzLeCQdbBrO8pCxmA",
+     "reason": "cap:over_level_cap",
+     "detail": "Nick Altishin | Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAAAQbS-UBK7NJXlugIimklUkBckluYyZw5j0",
+     "reason": "cap:over_level_cap",
+     "detail": "Rutika Vaishampayan | Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAABk6hMQBsxDJa2svn4u85lA-qzmFe0Th8xQ",
+     "reason": "cap:over_level_cap",
+     "detail": "Ryan Watts | Multi-Site Leasing Manager | Leasing manager L2; L2: 3 already kept"
+    },
+    {
+     "id": "li:stylresidential.com:ACwAAE1vKFUB_OjTIvOsgYcSn611AzLdxCVlVqE",
+     "reason": "cap:over_level_cap",
+     "detail": "Avery Bradshaw | Leasing Professional | STYL Residential | Leasing agent L1; L1: 3 already kept"
+    },
+    {
+     "id": "web:tiptongroup.com:bryan-kerns",
+     "reason": "cap:over_level_cap",
+     "detail": "Bryan Kerns | CEO and Principal | C-suite L4; L4: 3 already kept"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAACJdOi8B13LnvcnX6jGYLqc6tiCM2f9LNv8",
+     "reason": "cap:over_level_cap",
+     "detail": "Kelly Miller | President | C-suite L4; L4: 3 already kept"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAABFEbCcB8e69q3rwEZeijS_9vBod7_aO5Hg",
+     "reason": "cap:over_level_cap",
+     "detail": "Jazmyn Dorsett | Supervisor Leasing Agent | Leasing agent L1; L1: 3 already kept"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAABK8B0oBNQ9jyRyRo-ueTn9ZYLqEnObper4",
+     "reason": "cap:over_level_cap",
+     "detail": "jenna stevenson | Leasing Agent | Leasing agent L1; L1: 3 already kept"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAF8elMMBJqGekrrdBbDh8GhK4V93XZ8s538",
+     "reason": "cap:over_level_cap",
+     "detail": "Keyandrea Pinkard | Leasing Agent | Leasing agent L1; L1: 3 already kept"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAE3RSPsB_3WV2u6qAW4y4jcq1uZa0PYaYSg",
+     "reason": "cap:over_level_cap",
+     "detail": "Amy Guell | Leasing Specialist | Leasing agent L1; L1: 3 already kept"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAEW1S3IBf3J0IRw7scgRgM1FbFcMabaPwcQ",
+     "reason": "cap:over_level_cap",
+     "detail": "Brandon Villegas | Leasing Specialist | Leasing agent L1; L1: 3 already kept"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAD26tvsBMMPSS7M9ZxYLjY6vA_CAR2IM7fw",
+     "reason": "cap:over_level_cap",
+     "detail": "Christian Marshall | Leasing Specialist | Leasing agent L1; L1: 3 already kept"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAFZQ9ZIBnIkH01PxUqp-IIwWRdMhM8ncWxI",
+     "reason": "cap:over_level_cap",
+     "detail": "Destiny Carey | Leasing Specialist | Leasing agent L1; L1: 3 already kept"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAAAQoAGcB2all59zLwKdQJPHtP2lNAzzyliE",
+     "reason": "cap:over_level_cap",
+     "detail": "Megan Goodall | Leasing Specialist | Leasing agent L1; L1: 3 already kept"
+    },
+    {
+     "id": "li:tiptongroup.com:ACwAADhHPq8BJIzfNgPYhnLnLdMrn_pCpDu9U3o",
+     "reason": "cap:over_level_cap",
+     "detail": "Jennifer Silva | Leasing Professional | Leasing agent L1; L1: 3 already kept"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.3935,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00204,
+  "total_usd": 0.3955,
+  "accounts_searched": 3,
+  "people": 25,
+  "usd_per_account": 0.1318,
+  "usd_per_person": 0.0158
+ },
+ "timings": {
+  "total_seconds": 106.21,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.623,
+   "linkedin": 11.579,
+   "website": 62.704,
+   "extract": 0.168,
+   "label": 30.131,
+   "merge": 0.005,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/.claude/worktrees/agent-ab05cd575052d85c4/tools/finder/runs/2026-10-12-cap-dry-1012-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/.claude/worktrees/agent-ab05cd575052d85c4/tools/finder/runs/2026-10-12-cap-dry-1012-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 1.0,
+   "spent_usd": 0.3955,
+   "by_kind": {
+    "persona_profile": 0.3935,
+    "llm_extract": 0.0016,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000482,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 3
+  },
+  "accounts": [
+   {
+    "domain": "adaracommunities.com",
+    "record_id": "40c12829-acbb-4d11-bd02-590855fac5a9",
+    "identity": {
+     "attio_name": "Adara Communities",
+     "site_name": "Adara Communities",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/1918307",
+     "linkedin": "https://www.linkedin.com/company/1918307",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 15
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://adaraliving.com/about/executive-team/"
+    ],
+    "people_found": 16,
+    "people_banked": 7,
+    "by_persona": {
+     "Head of operations": 1,
+     "Leasing manager": 3,
+     "Leasing agent": 3
+    }
+   },
+   {
+    "domain": "stylresidential.com",
+    "record_id": "6b49f7d8-5feb-4df1-9ef2-0ba0b6508584",
+    "identity": {
+     "attio_name": "Styl Residential",
+     "site_name": "STYL Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stylresidential",
+     "linkedin": "https://www.linkedin.com/company/stylresidential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 15
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.stylresidential.com/about/"
+    ],
+    "people_found": 18,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 3,
+     "Leasing manager": 3,
+     "Leasing agent": 3
+    }
+   },
+   {
+    "domain": "tiptongroup.com",
+    "record_id": "45f8cdc2-69e4-4e81-9251-cbcf64dde196",
+    "identity": {
+     "attio_name": "The Tipton Group",
+     "site_name": "The Tipton Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-tipton-group",
+     "linkedin": "https://www.linkedin.com/company/the-tipton-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 15
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.tiptongroup.com/leadership/"
+    ],
+    "people_found": 19,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 2,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": 3,
+   "per_account": 12,
+   "found": 53,
+   "banked": 25,
+   "cut": 28,
+   "by_reason": {
+    "cap:over_level_cap": 28
+   },
+   "accounts": [
+    {
+     "domain": "adaracommunities.com",
+     "found": 16,
+     "banked": 7
+    },
+    {
+     "domain": "stylresidential.com",
+     "found": 18,
+     "banked": 10
+    },
+    {
+     "domain": "tiptongroup.com",
+     "found": 19,
+     "banked": 8
+    }
+   ],
+   "people": [
+    {
+     "domain": "adaracommunities.com",
+     "id": "li:adaracommunities.com:ACwAAEyOyoIB32YQRB2zw2Fl9ZVeFtnYn3vc9qs",
+     "full_name": "Divya D",
+     "job_title": "Assistant Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAEyOyoIB32YQRB2zw2Fl9ZVeFtnYn3vc9qs",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "adaracommunities.com",
+     "id": "li:adaracommunities.com:ACwAAD61q20BK0xayEt2sp1fX0otzivRffqQXcE",
+     "full_name": "Edgar Salcedo",
+     "job_title": "Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAD61q20BK0xayEt2sp1fX0otzivRffqQXcE",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "adaracommunities.com",
+     "id": "li:adaracommunities.com:ACwAAEzljbkBngFRNGu5mBJ8Xdy4qIAzcsQDzmM",
+     "full_name": "Helen Luviano",
+     "job_title": "Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAEzljbkBngFRNGu5mBJ8Xdy4qIAzcsQDzmM",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "adaracommunities.com",
+     "id": "li:adaracommunities.com:ACwAAFu19vEBGqUkqoMxQWjeXYCQKHzePm9e3fc",
+     "full_name": "Jasmine Mathis",
+     "job_title": "Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAFu19vEBGqUkqoMxQWjeXYCQKHzePm9e3fc",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "adaracommunities.com",
+     "id": "li:adaracommunities.com:ACwAACwb8V4B2i4Pp47liwmkLxypcGVYfaO2ylE",
+     "full_name": "Justin John",
+     "job_title": "Assistant/Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAACwb8V4B2i4Pp47liwmkLxypcGVYfaO2ylE",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "adaracommunities.com",
+     "id": "li:adaracommunities.com:ACwAACVOvxsBcGKI-WYcHrz89VHIPFZZ6CIxyPo",
+     "full_name": "Kieran Martin",
+     "job_title": "Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAACVOvxsBcGKI-WYcHrz89VHIPFZZ6CIxyPo",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "adaracommunities.com",
+     "id": "li:adaracommunities.com:ACwAAFkWgQUBIVTeDX8Uh3h5xS0PO_UGp2Oe45U",
+     "full_name": "Stephanie Tavares",
+     "job_title": "Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAFkWgQUBIVTeDX8Uh3h5xS0PO_UGp2Oe45U",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "adaracommunities.com",
+     "id": "li:adaracommunities.com:ACwAADUL0PwBuNqpXZICXp9eETkwk237V2Sm37k",
+     "full_name": "Maria Mejia",
+     "job_title": "Leasing Specialist",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAADUL0PwBuNqpXZICXp9eETkwk237V2Sm37k",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "adaracommunities.com",
+     "id": "li:adaracommunities.com:ACwAAC86M40BITEpTuaoJmYSri8dVJ70X4QCwEY",
+     "full_name": "Lily Huynh",
+     "job_title": "Leasing Professional",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAC86M40BITEpTuaoJmYSri8dVJ70X4QCwEY",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "stylresidential.com",
+     "id": "li:stylresidential.com:ACwAACiPzvUBDDkRG6xqlQHYiya1V8a8lp9M6Vw",
+     "full_name": "Jacqueline Romano",
+     "job_title": "Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAACiPzvUBDDkRG6xqlQHYiya1V8a8lp9M6Vw",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "stylresidential.com",
+     "id": "li:stylresidential.com:ACwAADWvwGkB7IUo_dJKsxaZXQSbebDtNgjM_7E",
+     "full_name": "Kateland Wilfong",
+     "job_title": "Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAADWvwGkB7IUo_dJKsxaZXQSbebDtNgjM_7E",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "stylresidential.com",
+     "id": "li:stylresidential.com:ACwAAE172fIB9czMsOLNhFMjQLkjaMPWoe94uEk",
+     "full_name": "L Sloan",
+     "job_title": "Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAE172fIB9czMsOLNhFMjQLkjaMPWoe94uEk",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "stylresidential.com",
+     "id": "li:stylresidential.com:ACwAAEBdtd4Bss93zz5PQBpkbHS91pgwi9qtjmE",
+     "full_name": "Maiara Pizzetti",
+     "job_title": "Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAEBdtd4Bss93zz5PQBpkbHS91pgwi9qtjmE",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "stylresidential.com",
+     "id": "li:stylresidential.com:ACwAABADc0oBJtYFv6bEVJdzLeCQdbBrO8pCxmA",
+     "full_name": "Nick Altishin",
+     "job_title": "Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAABADc0oBJtYFv6bEVJdzLeCQdbBrO8pCxmA",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "stylresidential.com",
+     "id": "li:stylresidential.com:ACwAAAQbS-UBK7NJXlugIimklUkBckluYyZw5j0",
+     "full_name": "Rutika Vaishampayan",
+     "job_title": "Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAAQbS-UBK7NJXlugIimklUkBckluYyZw5j0",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "stylresidential.com",
+     "id": "li:stylresidential.com:ACwAABk6hMQBsxDJa2svn4u85lA-qzmFe0Th8xQ",
+     "full_name": "Ryan Watts",
+     "job_title": "Multi-Site Leasing Manager",
+     "persona": "Leasing manager",
+     "target_level": "L2",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAABk6hMQBsxDJa2svn4u85lA-qzmFe0Th8xQ",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "stylresidential.com",
+     "id": "li:stylresidential.com:ACwAAE1vKFUB_OjTIvOsgYcSn611AzLdxCVlVqE",
+     "full_name": "Avery Bradshaw",
+     "job_title": "Leasing Professional | STYL Residential",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAE1vKFUB_OjTIvOsgYcSn611AzLdxCVlVqE",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "tiptongroup.com",
+     "id": "web:tiptongroup.com:bryan-kerns",
+     "full_name": "Bryan Kerns",
+     "job_title": "CEO and Principal",
+     "persona": "C-suite",
+     "target_level": "L4",
+     "found_via": "website",
+     "linkedin": "https://www.linkedin.com/in/bryan-kerns-bb380414",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "tiptongroup.com",
+     "id": "li:tiptongroup.com:ACwAACJdOi8B13LnvcnX6jGYLqc6tiCM2f9LNv8",
+     "full_name": "Kelly Miller",
+     "job_title": "President",
+     "persona": "C-suite",
+     "target_level": "L4",
+     "found_via": "linkedin, website",
+     "linkedin": "https://www.linkedin.com/in/ACwAACJdOi8B13LnvcnX6jGYLqc6tiCM2f9LNv8",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "tiptongroup.com",
+     "id": "li:tiptongroup.com:ACwAABFEbCcB8e69q3rwEZeijS_9vBod7_aO5Hg",
+     "full_name": "Jazmyn Dorsett",
+     "job_title": "Supervisor Leasing Agent",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAABFEbCcB8e69q3rwEZeijS_9vBod7_aO5Hg",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "tiptongroup.com",
+     "id": "li:tiptongroup.com:ACwAABK8B0oBNQ9jyRyRo-ueTn9ZYLqEnObper4",
+     "full_name": "jenna stevenson",
+     "job_title": "Leasing Agent",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAABK8B0oBNQ9jyRyRo-ueTn9ZYLqEnObper4",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "tiptongroup.com",
+     "id": "li:tiptongroup.com:ACwAAF8elMMBJqGekrrdBbDh8GhK4V93XZ8s538",
+     "full_name": "Keyandrea Pinkard",
+     "job_title": "Leasing Agent",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAF8elMMBJqGekrrdBbDh8GhK4V93XZ8s538",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "tiptongroup.com",
+     "id": "li:tiptongroup.com:ACwAAE3RSPsB_3WV2u6qAW4y4jcq1uZa0PYaYSg",
+     "full_name": "Amy Guell",
+     "job_title": "Leasing Specialist",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAE3RSPsB_3WV2u6qAW4y4jcq1uZa0PYaYSg",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "tiptongroup.com",
+     "id": "li:tiptongroup.com:ACwAAEW1S3IBf3J0IRw7scgRgM1FbFcMabaPwcQ",
+     "full_name": "Brandon Villegas",
+     "job_title": "Leasing Specialist",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAEW1S3IBf3J0IRw7scgRgM1FbFcMabaPwcQ",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "tiptongroup.com",
+     "id": "li:tiptongroup.com:ACwAAD26tvsBMMPSS7M9ZxYLjY6vA_CAR2IM7fw",
+     "full_name": "Christian Marshall",
+     "job_title": "Leasing Specialist",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAD26tvsBMMPSS7M9ZxYLjY6vA_CAR2IM7fw",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "tiptongroup.com",
+     "id": "li:tiptongroup.com:ACwAAFZQ9ZIBnIkH01PxUqp-IIwWRdMhM8ncWxI",
+     "full_name": "Destiny Carey",
+     "job_title": "Leasing Specialist",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAFZQ9ZIBnIkH01PxUqp-IIwWRdMhM8ncWxI",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "tiptongroup.com",
+     "id": "li:tiptongroup.com:ACwAAAQoAGcB2all59zLwKdQJPHtP2lNAzzyliE",
+     "full_name": "Megan Goodall",
+     "job_title": "Leasing Specialist",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAAAQoAGcB2all59zLwKdQJPHtP2lNAzzyliE",
+     "reason": "cap:over_level_cap"
+    },
+    {
+     "domain": "tiptongroup.com",
+     "id": "li:tiptongroup.com:ACwAADhHPq8BJIzfNgPYhnLnLdMrn_pCpDu9U3o",
+     "full_name": "Jennifer Silva",
+     "job_title": "Leasing Professional",
+     "persona": "Leasing agent",
+     "target_level": "L1",
+     "found_via": "linkedin",
+     "linkedin": "https://www.linkedin.com/in/ACwAADhHPq8BJIzfNgPYhnLnLdMrn_pCpDu9U3o",
+     "reason": "cap:over_level_cap"
+    }
+   ]
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 3
+   },
+   "linkedin_actions": {
+    "keep": 3
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 3
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of operations": 4,
+   "Leasing manager": 6,
+   "Leasing agent": 9,
+   "C-suite": 4,
+   "Head of leasing": 2
+  },
+  "found_via_counts": {
+   "linkedin": 23,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 1.0,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -43,6 +43,21 @@ is Short mode's $4 per 1k, `persona_pull_run` a per-run start fee,
 call per account, `llm_persona` one title sent to the model tail. Real
 spend is charged when the vendor reports it (Apify `usageTotalUsd`, Exa
 `costDollars.total`, OpenRouter `usage.cost`).
+
+Smaller pulls and a bank cap (Luka, 2026-10-12). In October the biggest 37
+of ~560 accounts banked 21-52 people each, about 28% of everyone banked,
+mostly leasing agents from the L pull at big firms, while the loop works
+about one person per level per account per cycle. So E and O return at
+most 15 profiles each (`persona_pulls.common`; one company per run in
+`one_by_one` mode, so `maxItems` is per company too); X, the owners the
+seniority tag misses, keeps 50 in its own block. The one "Leasing" pull is
+split: L (managers and above, 10) and A (agents and consultants, 5), so 15
+leasing profiles at tipton (12 agents) can no longer crowd out its only
+leasing manager. `expected_profiles` L 6 + A 5 keeps the old L estimate of
+11 (October's single-account L pulls averaged 5.6 profiles). `bank_per_level_cap` (3)
+and `bank_per_account_cap` (12) are `cap.py`'s limits on who of the people
+found reaches the people CSV. No size gate: big accounts are still
+searched, only limited.
 """
 from __future__ import annotations
 
@@ -56,6 +71,10 @@ DEFAULT: dict = {
     'picks_per_account': 10,
     'per_slice_candidates': 3,
     'candidates_per_account': 12,
+    # The find path's bank cap (cap.py, 2026-10-12): how many of the people
+    # one account's sources found reach the people CSV and so the bank.
+    'bank_per_level_cap': 3,
+    'bank_per_account_cap': 12,
     'consecutive_refusals_stop': 3,
     'drop_on_resolve_failure': False,
     'catch_all_mx_probe': False,
@@ -115,12 +134,37 @@ DEFAULT: dict = {
         'common': {
             'companyBatchMode': 'one_by_one',
             'profileScraperMode': 'Short ($4 per 1k)',
-            'maxItems': 50,
-            'maxItemsPerCompany': 50,
+            'maxItems': 15,
+            'maxItemsPerCompany': 15,
         },
         'pulls': {
             'E': {'seniorityLevelIds': ['310', '320']},
-            'L': {'jobTitles': ['Leasing']},
+            # Leasing split in two (2026-10-12): managers and above (the
+            # personas.json Head of leasing / Leasing manager families) at
+            # 10, agents and consultants at 5, so a big firm's agents never
+            # crowd its leasing manager out of one shared "Leasing" pull.
+            # The actor's title match is loose (on tipton the L titles alone
+            # still returned 3 Leasing Specialists in 10), so L excludes A's
+            # titles: 4 of 4 managers and above, no agents (hand call,
+            # 2026-10-12). Keep L's exclusions equal to A's jobTitles.
+            'L': {
+                'jobTitles': ['Leasing Manager', 'Manager of Leasing', 'Leasing Team Lead',
+                              'Leasing Lead', 'Leasing Supervisor', 'Leasing Director',
+                              'Director of Leasing', 'Head of Leasing', 'VP Leasing',
+                              'VP of Leasing', 'Vice President of Leasing', 'SVP Leasing',
+                              'Regional Leasing'],
+                'excludeCurrentJobTitles': ['Leasing Agent', 'Leasing Consultant',
+                                            'Leasing Specialist', 'Leasing Professional',
+                                            'Leasing Associate'],
+                'maxItems': 10,
+                'maxItemsPerCompany': 10,
+            },
+            'A': {
+                'jobTitles': ['Leasing Agent', 'Leasing Consultant', 'Leasing Specialist',
+                              'Leasing Professional', 'Leasing Associate'],
+                'maxItems': 5,
+                'maxItemsPerCompany': 5,
+            },
             'O': {'seniorityLevelIds': ['300', '220'], 'jobTitles': ['Operations']},
             'X': {
                 'jobTitles': ['Owner', 'Co-Owner', 'President', 'CEO', 'Chief Executive Officer',
@@ -129,10 +173,11 @@ DEFAULT: dict = {
                               'Managing Broker', 'Broker/Owner', 'Broker of Record',
                               'Managing Partner', 'Partner', 'Managing Member', 'Principal'],
                 'excludeSeniorityLevelIds': ['310', '320'],
+                'maxItems': 50,
                 'maxItemsPerCompany': 50,
             },
         },
-        'expected_profiles': {'E': 6, 'L': 11, 'O': 2, 'X': 7},
+        'expected_profiles': {'E': 6, 'L': 6, 'A': 5, 'O': 2, 'X': 7},
         'max_concurrent': 50,
         'timeout_s': 900,
     },
