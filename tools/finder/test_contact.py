@@ -1191,6 +1191,32 @@ def test_shared_inbox_is_not_a_find():
               [f['reason'] for f in _stage(report, 'finders')['flags']], ['finder:rejected_find'])
 
 
+def test_find_abroad_is_not_this_person():
+    """Audit 2026-10-10 fix 10: ryangreer@mcgrath.com.au was sent for
+    McGrath Property Group of Madison, WI. A find in another country than
+    the account's domain is a miss: the next vendor is asked."""
+    attio = {'companies': [_company('c-m', 'mcgrathpg.com', catch_all='No')],
+             'people': [_person('p-m', 'Ryan', 'Greer', 'c-m')], 'queue': []}
+    vendors = {'verify': {'ryangreer@mcgrath.com.au': 'valid', 'ryan@mcgrathpg.com': 'valid'},
+               'garbage': {}, 'vendor_errors': [],
+               'finds': {'findymail': {'ryan greer@mcgrathpg.com': 'ryangreer@mcgrath.com.au'},
+                         'anymailfinder': {'ryan greer@mcgrathpg.com': 'ryan@mcgrathpg.com'}}}
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(attio, vendors, dry_run=True)
+        code, report = run_contact(picks=[{'record_id': 'p-m', 'campaign_ids': ['1']}],
+                                   apply=False, label='t', today=TODAY, runs_directory=d, **fakes)
+        _balanced('find abroad', report)
+        row = _rows(report)['p-m']
+        check('find abroad: the home address from the next vendor',
+              (row['outcome'], row['email'], row['email_source']),
+              ('found_verified', 'ryan@mcgrathpg.com', 'anymailfinder'))
+        check('find abroad: flagged on the finders stage',
+              [f['reason'] for f in _stage(report, 'finders')['flags']],
+              ['finder:foreign_domain'])
+        check('find abroad: never verified',
+              'mcgrath.com.au' in json.dumps(fakes['apify'].calls), False)
+
+
 def test_vendor_error_stamps_when_the_rest_missed():
     """Audit 2026-10-10 fix 1, revising bug sweep 2026-10-09 #15. b17's 19
     dead slots: Prospeo answered 400 INTERNAL_ERROR (twice: the batch is
@@ -1413,6 +1439,7 @@ TESTS = [
     test_shared_inbox_is_not_a_find,
     test_vendor_error_stamps_when_the_rest_missed,
     test_incomplete_lookups,
+    test_find_abroad_is_not_this_person,
     test_short_and_whole_names,
     test_retry_failed_skips_email_taken,
     test_rerun_reuses_saved_finds,

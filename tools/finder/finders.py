@@ -40,7 +40,12 @@ Wire contracts and the common rules are the WP3 scope and
    show what each vendor actually answered.
 4. `off_domain` (email host != account domain) is kept, just flagged —
    68 of Prospeo's 179 finds in the bake-off were on an alternate corporate
-   domain.
+   domain. Except abroad: when the find's country-code TLD differs from the
+   account domain's (`foreign_find`, a generic TLD being no country), it is
+   another company, flagged `finder:foreign_domain` and counted as that
+   vendor's miss (audit 2026-10-10: ryangreer@mcgrath.com.au was sent for
+   McGrath Property Group of Madison, WI). Never a name rule: that would
+   drop real sister domains.
 
 By the time a `Person` reaches this station its `account.domain` is already
 a validated bare domain (roster.py stops a domain-less account itself,
@@ -88,6 +93,43 @@ def _email_domain(email: str) -> str | None:
     if not email or '@' not in email:
         return None
     return bare_domain(email.rsplit('@', 1)[1])
+
+
+# Two-letter TLDs used as generic names, not as a country: a US firm on
+# acme.us, acme.io or acme.co is not abroad.
+GENERIC_CC_TLDS = frozenset({'us', 'io', 'co', 'ai', 'me', 'tv'})
+# A registry's second level under a country code (.com.au, .co.uk, .co.nz,
+# .org.uk): in front of one, even a generic-use code is a country (.com.co).
+_SECOND_LEVELS = frozenset({'com', 'co', 'net', 'org', 'ac', 'gov', 'edu', 'ltd', 'plc'})
+
+
+def country_of(domain: str | None) -> str | None:
+    """The country code a domain's TLD names, or None for a generic TLD
+    (.com, .net, .org, .us, .io...). The last label decides, so a
+    second-level form names its country too: mcgrath.com.au -> 'au',
+    acme.co.uk -> 'uk', acme.co.nz -> 'nz'."""
+    labels = (domain or '').strip().lower().rstrip('.').split('.')
+    code = labels[-1] if len(labels) >= 2 else ''
+    if len(code) != 2 or not code.isalpha():
+        return None
+    if code in GENERIC_CC_TLDS and labels[-2] not in _SECOND_LEVELS:
+        return None
+    return code
+
+
+def foreign_find(account_domain: str | None, email: str | None) -> str | None:
+    """Why a find is another company's abroad, or None: its domain's country
+    (`country_of`) differs from the account domain's. .com vs .com.au and
+    .com vs .ca differ; .com vs .net do not (both generic). Only the country
+    is compared, never the name, so a sister domain at home is kept."""
+    host = _email_domain(email)
+    if not host or not account_domain:
+        return None
+    theirs, ours = country_of(host), country_of(account_domain)
+    if theirs == ours:
+        return None
+    return (f'{host} is {"." + theirs if theirs else "a generic TLD"}, the account '
+            f'{account_domain} is {"." + ours if ours else "a generic TLD"}')
 
 
 def _says_error(body: dict) -> bool:
@@ -764,6 +806,8 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
     vendor's miss, so the row goes on to the next rung (2026-10-09). The
     vendor still charged for it. A find with `credits` 0 (one read back
     from today's finds log, never paid again) is not charged to `budget`.
+    A find abroad (`foreign_find`) is treated the same way on every
+    caller, screen or not, flagged `finder:foreign_domain` (2026-10-12).
     """
     stage.arrive(people)
 
@@ -814,8 +858,10 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
                 # answered, so it is an error, never a miss
                 find = Find(person_id=person.ledger_id, vendor=vendor.name, verdict='error',
                             detail='no verdict from the adapter')
-            rejected = (screen(person, find.email or '')
-                        if find.verdict == 'found' and screen is not None else None)
+            foreign = (foreign_find(person.account.domain, find.email)
+                       if find.verdict == 'found' else None)
+            rejected = foreign or (screen(person, find.email or '')
+                                   if find.verdict == 'found' and screen is not None else None)
             if calls is not None:
                 calls.append({'person_id': person.ledger_id, 'vendor': vendor.name,
                               'http_status': find.http_status, 'verdict': find.verdict,
@@ -824,8 +870,9 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
             if find.verdict == 'found' and find.credits:
                 paid += 1
             if rejected:
-                # not this person's own address: a miss at this rung
-                stage.flag(person, 'finder:rejected_find',
+                # not this person's own address (another company's abroad,
+                # or the screen's reason): a miss at this rung
+                stage.flag(person, 'finder:foreign_domain' if foreign else 'finder:rejected_find',
                            detail=f'{vendor.name} {find.email}: {rejected}'[:200])
                 attempted_ids.add(person.ledger_id)
                 still_pending.append(person)

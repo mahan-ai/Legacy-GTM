@@ -102,6 +102,9 @@ Flags (never affect `balance()`): `roster:duplicate_profile`, `roster:capped`,
 (a refusal that's still falling through the waterfall, not terminal),
 `finder:vendor_error` (a rung that errored or was skipped, not terminal —
 see the gotchas below),
+`finder:foreign_domain` (a find whose country-code TLD differs from the
+account domain's, e.g. .com.au for a .com firm: another company abroad,
+counted as that rung's miss; 2026-10-12),
 `verify:catch_all_unknown` (the domain's control was inconclusive; the
 person keeps vulnv's own verdict — a note, never a downgrade).
 

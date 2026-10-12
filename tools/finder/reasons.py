@@ -205,7 +205,8 @@ FLAGS: dict[str, frozenset[str]] = {
     # a finder hit at a domain that isn't the account's own (bake-off: 19 of
     # 156 SuperSearch leads came back on an alternate corporate domain).
     # `company_domain` in the hand-off CSV is always the account's domain
-    # regardless — this flag is reporting only.
+    # regardless — this flag is reporting only. (One in another country is
+    # not kept: `finder:foreign_domain` below.)
     'finders': frozenset({
         'finder:off_domain',
         # this vendor refused the row (credits/quota/plan) but the row is
@@ -228,6 +229,15 @@ FLAGS: dict[str, frozenset[str]] = {
         # the next rung. detail = `<vendor> <address>: <why>`.
         # (bug sweep 2026-10-09 #10, #17)
         'finder:rejected_find',
+        # a vendor's find at a domain in another country than the account's
+        # (`finders.foreign_find`: the country-code TLDs differ, a generic
+        # TLD such as .com/.net/.us counting as no country): another company
+        # abroad, never this person. Applied on every caller, screen or not.
+        # It counts as that vendor's miss and the row continues to the next
+        # rung. detail = `<vendor> <address>: <why>`. (audit 2026-10-10 fix
+        # 10: ryangreer@mcgrath.com.au was sent for McGrath Property Group,
+        # Madison WI)
+        'finder:foreign_domain',
     }),
     'verify': frozenset({
         # this person's domain never got a definite catch-all answer: the

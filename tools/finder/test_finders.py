@@ -1388,7 +1388,93 @@ def test_waterfall_screen_rejects_and_continues() -> None:
     check('screen only: no email kept', p.email, None)
 
 
+def test_country_of_and_foreign_find() -> None:
+    """Audit 2026-10-10 fix 10: a find whose country-code TLD differs from
+    the account domain's is another company abroad. Second-level forms
+    name their country; generic TLDs (.com/.net/.org/.us/.io) are none."""
+    from .finders import country_of, foreign_find
+    for domain, want in [
+        ('mcgrath.com.au', 'au'), ('acme.co.uk', 'uk'), ('acme.co.nz', 'nz'),
+        ('acme.org.uk', 'uk'), ('acme.ca', 'ca'), ('Acme.DE', 'de'), ('acme.com.co', 'co'),
+        ('acme.com', None), ('acme.net', None), ('acme.org', None), ('acme.us', None),
+        ('acme.io', None), ('acme.co', None), ('ci.madison.wi.us', None), ('acme.realty', None),
+        ('', None), (None, None), ('localhost', None),
+    ]:
+        check(f'country_of({domain!r})', country_of(domain), want)
+    for account, email, foreign in [
+        ('mcgrathpg.com', 'ryangreer@mcgrath.com.au', True),   # the 10-09 send
+        ('acme.com', 'jane@acme.ca', True),
+        ('acme.ca', 'jane@acmegroup.com', True),
+        ('acme.co.uk', 'jane@acme.com.au', True),
+        ('acme.com', 'jane@acmepm.net', False),                 # sister domain at home
+        ('acme.com', 'jane@acme.us', False),
+        ('acme.com', 'jane@acme.com', False),
+        ('acme.co.uk', 'jane@acmegroup.co.uk', False),
+        ('acme.com', 'not-an-email', False),
+        (None, 'jane@acme.com.au', False),
+    ]:
+        got = foreign_find(account, email)
+        check(f'foreign_find({account!r}, {email!r})', got is not None, foreign)
+    check('foreign_find: the reason names both sides',
+          foreign_find('mcgrathpg.com', 'ryangreer@mcgrath.com.au'),
+          'mcgrath.com.au is .au, the account mcgrathpg.com is a generic TLD')
+
+
+def test_waterfall_foreign_find_falls_through() -> None:
+    """A find abroad is that vendor's miss on every caller (no screen
+    needed): flagged `finder:foreign_domain`, still charged (the vendor
+    billed it), and the next vendor is asked. Same-country off-domain finds
+    are still kept (test_waterfall_off_domain_flag_kept_not_dropped)."""
+    account = make_account('mcgrathpg.com')
+
+    def answer(email):
+        return lambda url, headers, body: Response(
+            status=200, body={'contact': {'email': email}} if 'findymail' in url
+            else {'email': email, 'validation': 'valid'}, text='')
+
+    p = make_person('u1', 'Ryan', 'Greer', account=account)
+    stage = new_stage()
+    budget = no_cap_budget()
+    calls: list[dict] = []
+    found, not_found = run_waterfall(
+        [p], stage, vendors=[Findymail('key', transport=answer('ryangreer@mcgrath.com.au')),
+                             Anymailfinder('key', transport=answer('ryan@mcgrathpg.com'))],
+        on_found=lambda f: None, budget=budget,
+        config={'finder_order': ['findymail', 'anymailfinder']}, calls=calls)
+    check('foreign: the next vendor finds the real address',
+          (found, p.email, p.email_source), ([p], 'ryan@mcgrathpg.com', 'anymailfinder'))
+    check('foreign: flagged finder:foreign_domain at the rung that found it',
+          [(f['reason'], f['detail'].split(':')[0]) for f in stage.to_dict()['flags']],
+          [('finder:foreign_domain', 'findymail ryangreer@mcgrath.com.au')])
+    check('foreign: recorded as a rejected find in the calls',
+          calls[0]['detail'].startswith('rejected ryangreer@mcgrath.com.au: '), True)
+    check('foreign: both finds charged', set(budget.by_kind),
+          {'findymail_find', 'anymailfinder_find'})
+    check('foreign: balances', balanced(stage), True)
+
+    # only a find abroad: a vendor did answer, so it is a miss (not_found)
+    p = make_person('u2', 'Ryan', 'Greer', account=account)
+    stage = new_stage()
+    found, not_found = run_waterfall(
+        [p], stage, vendors=[Findymail('key', transport=answer('ryangreer@mcgrath.com.au'))],
+        on_found=lambda f: None, budget=no_cap_budget(), config={'finder_order': ['findymail']})
+    check('foreign only: not_found, no email kept',
+          ([s['reason'] for s in stage.to_dict()['stopped']], not_found, p.email),
+          (['finder:not_found'], [p], None))
+
+    # a generic-TLD sister domain (.com vs .net) is kept, as before
+    p = make_person('u3', 'Ryan', 'Greer', account=account)
+    stage = new_stage()
+    found, _ = run_waterfall(
+        [p], stage, vendors=[Findymail('key', transport=answer('ryan@mcgrathpg.net'))],
+        on_found=lambda f: None, budget=no_cap_budget(), config={'finder_order': ['findymail']})
+    check('sister domain at home: kept, flagged off_domain only',
+          (found, [f['reason'] for f in stage.to_dict()['flags']]), ([p], ['finder:off_domain']))
+
+
 TESTS = [
+    test_country_of_and_foreign_find,
+    test_waterfall_foreign_find_falls_through,
     test_server_error_is_retried_once,
     test_not_personal,
     test_waterfall_screen_rejects_and_continues,
