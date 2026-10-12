@@ -42,6 +42,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import http.client
 import json
 import os
 import re
@@ -198,6 +199,10 @@ _ALLOWED_WARMUP_FIELDS = frozenset({"warmup_enabled", "total_warmup_per_day",
 
 
 # ══════════════════════════════════════════════════════════════════ exceptions
+
+# Server errors a GET retries with backoff (a write never retries them).
+RETRY_GET_STATUSES = frozenset({500, 502, 503, 504})
+
 
 class SmartleadError(RuntimeError):
     """Raised on any non-429 HTTP error, and on a write whose read-back
@@ -1017,9 +1022,10 @@ class SmartleadProvider:
     def _request(self, method: str, path: str, body: dict | None = None,
                 params: dict | None = None):
         """One HTTP call. `api_key` rides in the query string, never a
-        header. Generic exponential backoff on 429 only, honouring an
-        integer `Retry-After` header when present, up to `max_retries`,
-        then raises. Every other `HTTPError` raises `SmartleadError` with a
+        header. Exponential backoff, up to `max_retries`, on 429 (honouring
+        an integer `Retry-After`) and, for a GET only, on 5xx and network
+        errors (timeouts, dropped connections); then raises. A write is
+        never retried on a 5xx or a network error: it may have landed. Every other `HTTPError` raises `SmartleadError` with a
         REDACTED url. Returns the parsed JSON — a dict OR a bare list,
         since Smartlead returns bare lists from several endpoints."""
         query = dict(params or {})
@@ -1041,7 +1047,10 @@ class SmartleadProvider:
                     return json.loads(raw) if raw else {}
             except urllib.error.HTTPError as e:
                 self._record_rate_limit_headers(getattr(e, "headers", None))
-                if e.code == 429 and attempt < self.max_retries:
+                # 5xx is retried on a GET only: a write that errored may
+                # still have landed, and a second POST could push twice.
+                retryable = e.code == 429 or (method == "GET" and e.code in RETRY_GET_STATUSES)
+                if retryable and attempt < self.max_retries:
                     retry_after = _retry_after_seconds(e.headers)
                     wait = retry_after if retry_after is not None else 0.5 * (2 ** attempt)
                     self._sleep(wait)
@@ -1050,6 +1059,21 @@ class SmartleadProvider:
                 raise SmartleadError(
                     f"smartlead {method} {redact(url)} -> {e.code}: "
                     f"{e.read()[:300].decode(errors='replace')}"
+                ) from None
+            except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
+                # A timeout or dropped connection (2026-10-12: one slow
+                # warm-up read killed three dispatches). GETs back off and
+                # retry, then raise SmartleadError so callers' own handling
+                # applies; a write re-raises unchanged, never retried.
+                if method != "GET":
+                    raise
+                if attempt < self.max_retries:
+                    self._sleep(0.5 * (2 ** attempt))
+                    attempt += 1
+                    continue
+                raise SmartleadError(
+                    f"smartlead {method} {redact(url)} -> network error after "
+                    f"{attempt} retries: {type(e).__name__}"
                 ) from None
 
     def _get_404_none(self, path: str, params: dict | None = None):

@@ -1957,7 +1957,38 @@ def test_check_leads_merges_linkedin_membership_normalised() -> None:
           v2["failures"], [f for f in v2["failures"] if f["code"] != "in_campaign"])
 
 
+
+def test_fetch_accounts_skips_warmup_stats_and_survives_network_errors():
+    """2026-10-12: the pre-flight read every mailbox's warm-up stats (143
+    calls) and one timeout killed the dispatch. It needs only health and
+    name, so it asks for the list alone, and a network error is "not
+    checked" (None), never a crash."""
+    from .preflight import fetch_accounts
+
+    class Smartleadish:
+        def __init__(self, fail=None):
+            self.fail, self.flags = fail, []
+
+        def accounts(self, *, warmup_stats=True):
+            self.flags.append(warmup_stats)
+            if self.fail:
+                raise self.fail
+            return {}
+
+    class Plain:
+        def accounts(self):
+            return {}
+
+    p = Smartleadish()
+    fetch_accounts(p)
+    check("asks Smartlead for accounts without warm-up stats", p.flags, [False])
+    check("a provider without the flag still works", fetch_accounts(Plain()), {})
+    check("a timeout is 'not checked', not a crash",
+          fetch_accounts(Smartleadish(fail=TimeoutError("timed out"))), None)
+
+
 TESTS = (
+    test_fetch_accounts_skips_warmup_stats_and_survives_network_errors,
     test_placeholder_copy_fails_the_campaign,
     test_draft_campaign_flagged_not_failed,
     test_completed_campaign_still_fails,

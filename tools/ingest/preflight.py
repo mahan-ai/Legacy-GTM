@@ -26,6 +26,7 @@ whose sends never reached Attio.
 """
 from __future__ import annotations
 
+import inspect
 import json
 import re
 import sys
@@ -1179,10 +1180,18 @@ def fetch_campaigns(provider=None, cids: list[str] | None = None, *,
 
 
 def fetch_accounts(provider=None, *, instantly=None) -> "dict[str, Account] | None":
+    """The pre-flight reads only each sender's health and name, both on the
+    account row, so Smartlead's per-mailbox warm-up stats are skipped: one
+    list read instead of one call per mailbox (143), any one of which timing
+    out killed the whole dispatch three times on 2026-10-12. A read that
+    still fails, network errors included, is "not checked" (None), never a
+    crash."""
     provider = provider if provider is not None else instantly
     try:
+        if "warmup_stats" in inspect.signature(provider.accounts).parameters:
+            return _as_accounts(provider.accounts(warmup_stats=False))
         return _as_accounts(provider.accounts())
-    except RuntimeError:
+    except (RuntimeError, OSError):
         return None
 
 

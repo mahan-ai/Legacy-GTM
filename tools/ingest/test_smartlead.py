@@ -1588,6 +1588,71 @@ def test_backoff_on_429():
           "max_retries" in inspect.signature(SmartleadProvider.__init__).parameters, True)
 
 
+
+def _with_urlopen(fake, fn):
+    real = urllib.request.urlopen
+    urllib.request.urlopen = fake
+    try:
+        return fn()
+    finally:
+        urllib.request.urlopen = real
+
+
+def test_get_retries_network_errors_and_5xx():
+    """2026-10-12: one timed-out warm-up read killed three dispatches. A GET
+    backs off and retries on a timeout, a dropped connection or a 5xx."""
+    for label, failure in (
+            ("timeout", lambda req: TimeoutError("timed out")),
+            ("dropped connection", lambda req: urllib.error.URLError("connection reset")),
+            ("503", lambda req: urllib.error.HTTPError(req.full_url, 503, "Unavailable", {}, None))):
+        sleeps: list[float] = []
+        attempts = {"n": 0}
+
+        def fake(req, timeout=None, failure=failure):
+            attempts["n"] += 1
+            if attempts["n"] <= 2:
+                raise failure(req)
+            return _FakeResponse(b'{"ok": true}')
+
+        p = SmartleadProvider(api_key="test-key", dry_run=False, sleep=lambda s: sleeps.append(s))
+        got = _with_urlopen(fake, lambda: p._request("GET", "/email-accounts/1/warmup-stats"))
+        check(f"GET survives two {label}s", got, {"ok": True})
+        check(f"GET {label}: two backoff sleeps", len(sleeps), 2)
+
+
+def test_get_network_error_exhausted_raises_smartlead_error():
+    def fake(req, timeout=None):
+        raise TimeoutError("timed out")
+    p = SmartleadProvider(api_key="secret-key-xyz", dry_run=False, max_retries=2, sleep=lambda s: None)
+    try:
+        _with_urlopen(fake, lambda: p._request("GET", "/email-accounts/"))
+        check("exhausted GET raises", "no raise", "SmartleadError")
+    except SmartleadError as e:
+        check("exhausted GET raises SmartleadError (callers' own handling applies)", True, True)
+        check("the error never carries the api key", "secret-key-xyz" in str(e), False)
+
+
+def test_writes_are_never_retried_on_network_errors_or_5xx():
+    """A POST that timed out or 5xx'd may have landed: a retry could push twice."""
+    for label, failure, want in (
+            ("timeout", lambda req: TimeoutError("timed out"), TimeoutError),
+            ("503", lambda req: urllib.error.HTTPError(req.full_url, 503, "Unavailable", {}, None),
+             SmartleadError)):
+        attempts = {"n": 0}
+
+        def fake(req, timeout=None, failure=failure):
+            attempts["n"] += 1
+            raise failure(req)
+
+        p = SmartleadProvider(api_key="test-key", dry_run=False, sleep=lambda s: None)
+        try:
+            _with_urlopen(fake, lambda: p._request("POST", "/campaigns/1/leads", {"lead_list": []}))
+            check(f"POST {label} raises", "no raise", want.__name__)
+        except want:
+            check(f"POST {label}: raised {want.__name__}", True, True)
+        check(f"POST {label}: exactly one attempt", attempts["n"], 1)
+
+
 # ---------------------------------------------------------------- run all
 
 def test_enrich_warmup():
@@ -1656,6 +1721,9 @@ TESTS = (
     test_campaigns_holding_parses_a_membership_list,
     test_implements_every_protocol_method,
     test_backoff_on_429,
+    test_get_retries_network_errors_and_5xx,
+    test_get_network_error_exhausted_raises_smartlead_error,
+    test_writes_are_never_retried_on_network_errors_or_5xx,
 )
 
 
