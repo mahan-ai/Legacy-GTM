@@ -95,6 +95,18 @@ Lambda when `TYPESAFE_API_KEY` is set; `deploy.sh` ships the key).
   `JEV_MIN_CONFIDENCE`) → `Contacted - no reply`; Jev positive >= 0.6 →
   `Replied - positive` / `Interested`; negative → `Replied - negative` /
   `Not interested`. Never `do_not_contact`, never over `JEV_KEEPS_STATUS`.
+- Wrong person (Luka, 2026-10-12): Jev `wrong_person` >= 0.6 (someone who
+  still works there but doesn't own this: "I do not oversee those
+  communities") is a human reply, never negative and never an auto-reply
+  (`left_company` is the data problem). It writes only the enrollment's
+  `interest_status = Wrong person`, when blank; no contact_status, no
+  outcome, the account untouched. Before the option existed Jennifer
+  Millican's reply read `not_interested` 0.61 and wrote `Replied - negative`.
+  Live check before shipping: 44 real replies + 12 test lines, old vs new
+  options; only the 2 real wrong-person replies changed (Jennifer
+  not_interested 0.59 → wrong_person 1.00, Jaazyel left_company 0.72 →
+  wrong_person 0.97); 6/6 test wrong-person lines read it (one at 0.56, under
+  the bar); no negative, referral or auto-reply moved.
 - Shadow test 2026-10-07: 11/11 correct on the 6 real replies from the
   first live sends plus 5 known cases (confidence 0.80-1.00, 0.5-1.8 s).
   Thresholds are not yet calibrated on a larger set of our replies.

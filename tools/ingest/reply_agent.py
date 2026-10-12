@@ -84,6 +84,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+import dataclasses
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 
@@ -92,7 +93,9 @@ from . import events as events_mod
 from . import cal as cal_mod
 from . import referrals as referrals_mod
 from . import chase as chase_mod
-from .reply_text import html_to_text, reply_body, split_name
+from . import pointer as pointer_mod
+from .reply_text import (fix_company_names, has_full_company_name, html_to_text, reply_body,
+                         short_company_name, split_name)
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_MODEL = "anthropic/claude-opus-5.5"
@@ -117,7 +120,7 @@ JEV_TYPE_LABELS = {"out_of_office": "out of office", "left_company": "left compa
                    "bounce_or_block": "bounce", "not_interested": "not interested",
                    "unsubscribe": "not interested", "referral": "referral",
                    "interested": "yes", "meeting_request": "yes", "question": "question",
-                   "other_human": "other"}
+                   "wrong_person": "wrong person", "other_human": "other"}
 EXA_URL = "https://api.exa.ai/search"
 REF_APPROVE_ACTION_ID = "fastreply_ref_approve"
 REF_SKIP_ACTION_ID = "fastreply_ref_skip"
@@ -150,7 +153,7 @@ HUMAN_CATEGORIES = frozenset({1, 2, 3, 5})
 # No 6 (Out Of Office): Smartlead's autoReactivateOOO restarts those leads
 # itself (commit 60d6cf9); a category of ours would only get in its way.
 JEV_CATEGORY = {"interested": 1, "meeting_request": 2, "question": 5,
-                "left_company": 7, "referral": 7, "bounce_or_block": 9,
+                "left_company": 7, "referral": 7, "wrong_person": 7, "bounce_or_block": 9,
                 "not_interested": 3, "unsubscribe": 3}
 
 LANES = ("sales", "podcast", "mentorship", "content")
@@ -340,6 +343,8 @@ class Config:
     category_writes: bool = False
     # The chase checks Cal.com for a booking before any touch (CAL_API_KEY).
     cal_api_key: str = ""
+    # The named pointer ask (Luka, 2026-10-12, pointer.py): REPLY_POINTER=off disables.
+    pointer: bool = True
 
     @classmethod
     def from_env(cls, env: dict | None = None) -> "Config":
@@ -386,6 +391,7 @@ class Config:
             referral_lanes=_lanes(env.get("REFERRAL_LANES", "sales")),
             category_writes=str(env.get("SMARTLEAD_CATEGORY_WRITES", "off")).strip().lower() == "on",
             cal_api_key=env.get("CAL_API_KEY", ""),
+            pointer=str(env.get("REPLY_POINTER", "on")).strip().lower() != "off",
         )
 
 
@@ -538,11 +544,60 @@ def wrote_signoff(text: str) -> bool:
     return strip_signoff(text) != str(text or "").strip()
 
 
+# Luka, 2026-10-12, on "Would Adam Wonus be the one who runs leasing at Atrium
+# Management Company?": "PLEASE NEVER USE THE ENTIRE COMPANIES NAME!!! THIS SHOULD
+# BE just 'leasing at Atrium'". Every model-written email is fixed right where
+# the model's answer comes back (the reply, the objection, the chase touch,
+# the referral rewrite), so every `compose` after it carries the short name;
+# the prompt says it too and `text_guards` flags a full name that got past.
+def turn_companies(ev: dict | None = None, state: dict | None = None,
+                   lead: dict | None = None) -> list[str]:
+    """Every company name this turn knows: the event's, the thread's, the
+    CRM lead's (Attio flattened or the dev fixture)."""
+    company = (lead or {}).get("company")
+    names = [(ev or {}).get("company_name"), (state or {}).get("company_name"),
+             company.get("name") if isinstance(company, dict) else None]
+    return list(dict.fromkeys(str(n).strip() for n in names if n and str(n).strip()))
+
+
+def short_names(out: dict, names, keys=("reply_text",)) -> dict:
+    """`out`'s text fields with every full company name made short, in place."""
+    for key in keys:
+        if isinstance(out.get(key), str):
+            out[key] = fix_company_names(out[key], names)
+    return out
+
+
+def company_line(names) -> str:
+    """The prompt line naming the company the way people say it, or ""."""
+    full = next((n for n in names or [] if n), "")
+    short = short_company_name(full)
+    if not short:
+        return ""
+    never = f', never its full name "{full}"' if full.lower() != short.lower() else ""
+    return (f'Their company: call it "{short}", the name people say{never} (Luka: "leasing at '
+            f'Atrium", never "leasing at Atrium Management Company").')
+
+
+_BULLET = re.compile(r"^[-\u2022*]\s+\S")
+
+
 def compose(opening: str, block: str = "") -> str:
     """The email: the model's opening, the code-rendered block, the sign-off.
     Every line of the opening is its own paragraph (Luka, 2026-10-09: "add
     line breaks")."""
-    opening = "\n\n".join(line.strip() for line in strip_signoff(opening).splitlines() if line.strip())
+    paragraphs: list[str] = []
+    for line in (line.strip() for line in strip_signoff(opening).splitlines()):
+        if not line:
+            continue
+        if _BULLET.match(line) and paragraphs and (_BULLET.match(paragraphs[-1].splitlines()[-1])
+                                                    or paragraphs[-1].endswith(":")):
+            # A list stays one paragraph with the line it finishes ("At Nairon we
+            # typically help leasing teams by:"): Luka's 5-part hamburger, 2026-10-12.
+            paragraphs[-1] += "\n" + line
+        else:
+            paragraphs.append(line)
+    opening = "\n\n".join(paragraphs)
     parts = [p for p in (opening, str(block or "").strip()) if p]
     return "\n\n".join(parts + [SIGN_OFF])
 
@@ -739,7 +794,8 @@ def message_key(ev: dict) -> str:
 
 
 def text_guards(reply_text: str, *, intent: str, asset_value: str,
-                allowed_links: set[str], model_text: str | None = None) -> list[str]:
+                allowed_links: set[str], model_text: str | None = None,
+                company_names=None) -> list[str]:
     """Deterministic checks on the model's text before anything auto-sends.
     Any hit turns an auto-send into a draft; none ever edits the text.
     `model_text`: the model's own lines before `compose`, which cuts a
@@ -759,6 +815,8 @@ def text_guards(reply_text: str, *, intent: str, asset_value: str,
         problems.append('says "no prep"')
     if _PLACEHOLDER.search(reply_text):
         problems.append("contains a placeholder")
+    if company_names and has_full_company_name(reply_text, company_names):
+        problems.append("uses the company's full name")
     links = {m.group(0).rstrip(".,;:!?") for m in _URL.finditer(reply_text)}
     unknown = [link for link in links if link not in allowed_links]
     if unknown:
@@ -1418,6 +1476,14 @@ def wrong_person_words(text: str | None) -> bool:
     return bool(_WRONG_PERSON.search(str(text or "")))
 
 
+def jev_wrong_person(ev: dict | None) -> bool:
+    """Jev read a wrong person by company structure, confidently (Luka,
+    2026-10-12: "I do not oversee those communities" is a wrong person, never
+    a no). Catches the phrasings `wrong_person_words` has no pattern for
+    ("I don't handle the Ohio properties")."""
+    return events_mod._jev_says((ev or {}).get("reply_class"), events_mod.WRONG_PERSON_REPLY_TYPES)
+
+
 def looks_automated(text: str | None) -> bool:
     """A machine's words: "automatic reply", "out of office", "no longer with
     ... as of <date>", "this mailbox is not monitored", or an all-caps notice
@@ -1459,6 +1525,14 @@ GENERIC_REFERRAL_STATUS = "Fast reply: ignored (generic inbox referral)"
 # says we have the wrong person gets the normal thread and a DRAFT asking who
 # handles it. Category stays 7.
 WRONG_PERSON_TYPE = "wrong person"
+# Luka, 2026-10-12: "we dont want to send videos to agents ... we want to ask for intros to
+# their managers etc." An L1/L2 (or a wrong person) in sales never sees the tour video.
+INTRO_ASK_NOTE = "intro ask: no head of leasing or operations found, asks who runs leasing"
+
+
+def without_video(assets: dict) -> dict:
+    """assets.json minus the tour video, for a turn that must never offer it."""
+    return {k: v for k, v in (assets or {}).items() if k != "tour_video_url"}
 WRONG_PERSON_EXTRA = (
     "WRONG PERSON, A PERSON WROTE THIS: they tell us we have the wrong person (they don't work at "
     "that property or company, don't handle this, or we have them confused). It is a chance to find "
@@ -1467,8 +1541,10 @@ WRONG_PERSON_EXTRA = (
     "then {ask} If they name the right person, ask for a quick intro or that person's email instead. "
     "One ask, no pitch, no link.")
 WRONG_PERSON_ASK = {
-    "sales": "ask who handles leasing there (for that property, or at the company) and for that "
-             "person's name or email.",
+    # Luka, 2026-10-12: "the copy should be ... 'who runs leasing at Atrium'", the short name.
+    "sales": "ask who runs leasing there, naming the company by its short name (\"who runs leasing "
+             "at Atrium?\", never its full name), for that property if the reply names one, and for "
+             "that person's name or email.",
     None: "ask whether someone at the company would be a better fit, only if that reads naturally; "
           "otherwise end on a short, gracious note.",
 }
@@ -2115,7 +2191,7 @@ def build_messages(*, pack: list[tuple[str, str]], assets: dict, lane: str | Non
                    asset: tuple[str | None, str], campaign_name: str | None, lead: dict,
                    thread: list[dict], reply_text: str, reply_class: dict | None,
                    now: datetime, availability: str = "", tour_video: str = "",
-                   instructions: str = "", extra: str = "") -> list[dict]:
+                   instructions: str = "", extra: str = "", companies=None) -> list[dict]:
     system = ["# Context pack"]
     for name, text in pack:
         system.append(f"## {name}\n\n{text}")
@@ -2130,6 +2206,7 @@ def build_messages(*, pack: list[tuple[str, str]], assets: dict, lane: str | Non
         f"Today: {now.strftime('%A %Y-%m-%d %H:%M')} UTC ({_display_time(now)} US Eastern)",
         f"Lane: {lane or 'unknown'}",
         f"Campaign: {campaign_name or 'unknown'}",
+        *([company_line(companies)] if company_line(companies) else []),
         f"Next-step asset: {key or 'none'} = {value or '(empty: write no link, auto_send_ok false)'}",
         "AVAILABILITY_BLOCK (code appends this after your lines when offer_times is true; "
         "never repeat it, never write times or the link yourself):",
@@ -2589,6 +2666,7 @@ class Agent:
             state = {"channel": self.config.channel, "thread_ts": ts,
                      "campaign_id": ev.get("campaign_id"), "campaign_name": ev.get("campaign_name"),
                      "lead_email": email, "lead_name": name, "title": title,
+                     "company_name": ev.get("company_name"),
                      "auto_sends": 0, "manual_sends": 0,
                      "processed_message_ids": [key], "parent_blocks": blocks,
                      "opened_at": _iso(self.now()), "last_reply_at": _iso(self.now())}
@@ -2645,14 +2723,15 @@ class Agent:
                                    "re-engaged")
             action = "posted_in_thread"
             self._set_status(state, "drafting…")
-        if not extra and wrong_person_words(their_text) and str(
+        if not extra and (wrong_person_words(their_text) or jev_wrong_person(ev)) and str(
                 (ev.get("reply_class") or {}).get("type")) not in ("interested", "meeting_request"):
             # In a thread, or a replay: the same wrong-person draft (2026-10-09).
             extra = wrong_person_extra(lane_of(state.get("campaign_name")) or self._original_lane(ev))
             routed["wrong_person"] = True
         if routed.get("wrong_person"):
             self._row.update(type=WRONG_PERSON_TYPE, category_override=7)
-        answer = self._answer(ev, state, lead, name, extra=extra)
+        answer = self._answer(ev, state, lead, name, extra=extra,
+                              pointer_ask=self._pointer_ask(ev, state, lead, routed))
         if answer.get("decision") == "failed" and state.get("open_drafts"):
             # Their reply is unanswered ("couldn't draft"): an older draft
             # (a chase touch, an earlier answer) ignores it, so it goes
@@ -2834,7 +2913,7 @@ class Agent:
             return "card", ""
         said = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
         if "extract" not in self._row and (_ADDRESS.search(said) or referrals_mod.PHONE.search(said)
-                                           or wrong_person_words(said)):
+                                           or wrong_person_words(said) or jev_wrong_person(ev)):
             # Referrals off: the extraction alone, only when their words could
             # point to a mailbox or a phone, or say we have the wrong person.
             self._extract(ev, email)
@@ -2844,8 +2923,8 @@ class Agent:
             return "ignored", ""
         out = (self._row.get("extract") or {}).get("out") or {}
         refs = [r for r in out.get("referrals") or [] if isinstance(r, dict)]
-        wrong = out["wrong_person_human"] if isinstance(out.get("wrong_person_human"), bool) \
-            else wrong_person_words(said)
+        wrong = (out["wrong_person_human"] if isinstance(out.get("wrong_person_human"), bool)
+                 else wrong_person_words(said)) or jev_wrong_person(ev)
         if wrong and not any(referrals_mod.points_to_person(r) for r in refs):
             self._row["wrong_person"] = True
             return "", ""
@@ -2981,6 +3060,7 @@ class Agent:
         state = {"channel": self.config.channel, "thread_ts": ts, "kind": "objection" if no else "reply",
                  "campaign_id": ev.get("campaign_id"), "campaign_name": campaign,
                  "lead_email": email, "lead_name": name, "title": title,
+                 "company_name": ev.get("company_name"),
                  "auto_sends": 0, "manual_sends": 0, "processed_message_ids": [key],
                  "parent_blocks": pblocks, "opened_at": now, "last_reply_at": now}
         if no:
@@ -3009,16 +3089,20 @@ class Agent:
         pack and the whole Smartlead thread: `(ctx, out, usage)`. Raises."""
         ctx = self._gather(ev, state)
         lane = ctx["lane"]
-        video = str(self.config.assets.get("tour_video_url") or "") if lane == "sales" else ""
+        assets = without_video(self.config.assets) if lane == "sales" and self._leasing_staff(ev, state) \
+            else self.config.assets
+        video = str(assets.get("tour_video_url") or "") if lane == "sales" else ""
         messages = build_messages(
-            pack=load_pack(self.config.context_dir, lane), assets=self.config.assets, lane=lane,
-            asset=lane_asset(lane, self.config.assets, offer_times=False),
+            pack=load_pack(self.config.context_dir, lane), assets=assets, lane=lane,
+            asset=lane_asset(lane, assets, offer_times=False),
             campaign_name=ctx["campaign_name"], lead={}, thread=ctx["thread"],
             reply_text=ctx["reply_text"], reply_class=ev.get("reply_class"), now=self.now(),
             tour_video=video, instructions=OBJECTION_INSTRUCTIONS,
-            extra="\n\n".join(p for p in (extra, ctx.get("writer_note")) if p))
+            extra="\n\n".join(p for p in (extra, ctx.get("writer_note")) if p),
+            companies=turn_companies(ev, state))
         out, usage = self.model.complete_json(messages, OBJECTION_SCHEMA, "objection")
-        return ctx, out, usage
+        self._row["company_names"] = turn_companies(ev, state)
+        return ctx, short_names(out, self._row["company_names"]), usage
 
     @staticmethod
     def _objection_parent(kind: str, reason_text: str, name: str, company: str,
@@ -3037,13 +3121,15 @@ class Agent:
         """A reply to an "other" (a thank-you, an ok) is always a draft."""
         return [OTHER_DRAFT_REASON] + text_guards(
             text, intent="other", asset_value="",
-            allowed_links=lane_allowed_links(lane, self.config.assets), model_text=model_text)
+            allowed_links=lane_allowed_links(lane, self.config.assets), model_text=model_text,
+            company_names=self._row.get("company_names"))
 
     def _objection_gate(self, text: str, lane: str | None, model_text: str | None = None) -> list[str]:
         """An objection reply is always a draft; the guards ride along."""
         reasons = [OBJECTION_DRAFT_REASON] + text_guards(
             text, intent="objection", asset_value="",
-            allowed_links=lane_allowed_links(lane, self.config.assets), model_text=model_text)
+            allowed_links=lane_allowed_links(lane, self.config.assets), model_text=model_text,
+            company_names=self._row.get("company_names"))
         if not _OFF_RAMP.search(text):
             reasons.append("no off-ramp line")
         return reasons
@@ -3141,7 +3227,14 @@ class Agent:
                                           + [key])[-PROCESSED_IDS_KEPT:]
         self.store.put(self.thread_key(email), state)
         name = state.get("lead_name") or ev.get("lead_name") or email
-        result = self._answer({**ev, "force_draft": True}, state, self._safe_crm(ev), name, ctx=ctx)
+        # A replay event carries no Attio ids: found by email, so the redraft knows
+        # their level and company and gets the intro ask like a live reply (2026-10-12).
+        ev = self._with_crm_ids(ev)
+        lead = self._safe_crm(ev)
+        routed = {"wrong_person": True} if (wrong_person_words(ctx.get("reply_text")) or jev_wrong_person(ev)) \
+            else {}
+        result = self._answer({**ev, "force_draft": True}, state, lead, name, ctx=ctx,
+                              pointer_ask=self._pointer_ask(ev, state, lead, routed))
         new_id = result.get("draft_id")
         if result.get("decision") != "draft" or not new_id:
             return {"ok": False, "action": "redraft_failed", **plan, **result,
@@ -3839,17 +3932,23 @@ class Agent:
             lane = ctx["lane"]
             # Never a link an email of ours already carried (Bill Sisson,
             # 2026-10-09): this chase's touches + every link in our SENT bodies.
-            key, url = chase_mod.touch_asset(touch, lane, self.config.assets,
+            assets = without_video(self.config.assets) \
+                if lane == "sales" and self.config.pointer \
+                and state.get("replier_level") in pointer_mod.REPLIER_LEVELS else self.config.assets
+            key, url = chase_mod.touch_asset(touch, lane, assets,
                                              chase_mod.used_links(state, ctx.get("sent_urls")))
             last = chase_mod.our_last_email(state)
             messages = build_messages(
-                pack=load_pack(self.config.context_dir, lane), assets=self.config.assets, lane=lane,
+                pack=load_pack(self.config.context_dir, lane), assets=assets, lane=lane,
                 asset=(key, url), campaign_name=ctx["campaign_name"], lead={}, thread=ctx["thread"],
                 reply_text=ctx["reply_text"], reply_class=None, now=self.now(),
                 instructions=chase_mod.TOUCH_INSTRUCTIONS,
                 extra=chase_mod.touch_prompt(touch, key, url, from_date=p.get("from_date"),
-                                             last_email=_sheet_time(last)[:10] if last else None))
+                                             last_email=_sheet_time(last)[:10] if last else None),
+                companies=turn_companies(state=state))
             out, usage = self.model.complete_json(messages, chase_mod.TOUCH_SCHEMA, "chase_touch")
+            self._row["company_names"] = turn_companies(state=state)
+            short_names(out, self._row["company_names"])
             opening = chase_mod.finish_text(str(out.get("reply_text") or ""), touch, url)
             if not opening:
                 raise ReplyAgentError("the model wrote no touch")
@@ -3862,7 +3961,8 @@ class Agent:
         reasons = ([f"chase touch {touch}: draft only"]
                    + text_guards(text, intent="later", asset_value="",
                                  allowed_links=lane_allowed_links(lane, self.config.assets),
-                                 model_text=str(out.get("reply_text") or ""))
+                                 model_text=str(out.get("reply_text") or ""),
+                                 company_names=self._row.get("company_names"))
                    + chase_mod.touch_problems(text, touch) + ([f"Cal.com {cal_note}"] if unchecked else []))
         why = " ".join(str(out.get("why") or "").split())[:160]
         result = self._deliver(ev, state, ctx, text=text, intent=f"chase touch {touch}",
@@ -4210,6 +4310,24 @@ class Agent:
             self._apify = apify_mod.ApifyClient(self.config.apify_token, poll_s=3)
         return self._apify
 
+    def _with_crm_ids(self, ev: dict) -> dict:
+        """The event with `person_id` / `company_id` from Attio by the lead's
+        email when it has none (a replay rebuilt from Smartlead). Read-only;
+        unchanged in dev, on a miss or on any failure."""
+        email = str(ev.get("lead_email") or "").strip().lower()
+        if ev.get("person_id") or not email:
+            return ev
+        try:
+            attio = self._attio_reader()
+            person = attio.resolve_by("people", "email_addresses", email) if attio is not None else None
+        except Exception as e:
+            self.log(kind="crm_ids", lead=email, error=type(e).__name__)
+            return ev
+        if not person:
+            return ev
+        company = ((person.get("values") or {}).get("company") or [{}])[0].get("target_record_id")
+        return {**ev, "person_id": person["id"]["record_id"], **({"company_id": company} if company else {})}
+
     def _attio_reader(self):
         """Read-only Attio (never writes); None in dev (no Attio there)."""
         if self._attio_read_factory:
@@ -4346,7 +4464,9 @@ class Agent:
                                + ["# Instructions\n\n" + referrals_mod.REWRITE_INSTRUCTIONS])
         opening = referrals_mod.opening_for(rec["y_name"], rec["x_name"])
         lines = [f"Today: {self.now().strftime('%A %Y-%m-%d')}",
-                 f"X (the original lead): {rec['x_name']} <{rec['x_email']}> at {rec['company']}",
+                 f"X (the original lead): {rec['x_name']} <{rec['x_email']}> at "
+                 f"{short_company_name(rec['company']) or rec['company']}",
+                 *([company_line([rec["company"]])] if company_line([rec.get("company")]) else []),
                  f"X left the company: {'yes' if rec['original_left'] else 'no'}"
                  f" · referral kind: {rec['kind']} (context only: never mention it)",
                  f'Open the body with exactly: "{opening}"',
@@ -4371,7 +4491,9 @@ class Agent:
         for attempt in range(2):
             out, usage = self.model.complete_json(messages, referrals_mod.REWRITE_SCHEMA,
                                                   "referral_rewrite")
-            problems = self._rewrite_problems(out, allowed, originals, opening=opening)
+            short_names(out, [rec.get("company")], keys=("subject", "body", "bump"))
+            problems = self._rewrite_problems(out, allowed, originals, opening=opening,
+                                              company_names=[rec.get("company")])
             if not problems:
                 break
             messages = messages + [{"role": "assistant", "content": json.dumps(out)},
@@ -4380,8 +4502,8 @@ class Agent:
         return out, problems, usage
 
     @staticmethod
-    def _rewrite_problems(out: dict, allowed: set, originals: list[dict], *, opening: str = ""
-                          ) -> list[str]:
+    def _rewrite_problems(out: dict, allowed: set, originals: list[dict], *, opening: str = "",
+                          company_names=None) -> list[str]:
         problems = []
         subject, body, bump = (str(out.get(k) or "").strip() for k in ("subject", "body", "bump"))
         problems += referrals_mod.rewrite_text_problems(body, bump, opening=opening)
@@ -4390,7 +4512,8 @@ class Agent:
         if not subject or len(subject) > 120 or subject.lower().startswith("re:"):
             problems.append("subject missing, too long or starts with Re:")
         for label, text in (("email", body), ("bump", bump)):
-            for p in text_guards(text, intent="other", asset_value="", allowed_links=allowed):
+            for p in text_guards(text, intent="other", asset_value="", allowed_links=allowed,
+                                 company_names=[n for n in company_names or [] if n]):
                 problems.append(f"{label}: {p}")
             if _CLOCK.search(text):
                 problems.append(f"{label}: names a time (it would be stale when it sends)")
@@ -4699,24 +4822,151 @@ class Agent:
         except Exception as e:
             return {"source": "error", "error": type(e).__name__}
 
+    # the named pointer ask (Luka, 2026-10-12, pointer.py) ------------------
+
+    def _pointer_ask(self, ev: dict, state: dict, lead: dict | None, routed: dict) -> str:
+        """Who gets the named pointer ask: "wrong_person", "level" (an L1/L2
+        sender) or "" (nobody). The sales lane is checked in `_answer` once
+        the lane is read. Never on an objection thread, a timing answer, an
+        opted-out thread or a follow-up."""
+        if not self.config.pointer or state.get("kind") == "objection" or is_opted_out(state) \
+                or routed.get("timing_answer") or ev.get("followup"):
+            return ""
+        if routed.get("wrong_person"):
+            return "wrong_person"
+        return "level" if pointer_mod.replier_level(lead, ev) in pointer_mod.REPLIER_LEVELS else ""
+
+    def _leasing_staff(self, ev: dict, state: dict) -> bool:
+        """An L1/L2 sender (the thread's remembered level, else their CRM
+        record): never offered the tour video (Luka, 2026-10-12)."""
+        if not self.config.pointer:
+            return False
+        level = state.get("replier_level") or pointer_mod.replier_level(self._safe_crm(ev), ev)
+        return level in pointer_mod.REPLIER_LEVELS
+
+    def _pointer(self, ev: dict, state: dict, lead: dict | None, ctx: dict, name: str) -> dict | None:
+        """The L3/L4 to ask about: the thread's earlier answer, else research
+        (`_pointer_research`). None on no fit or any failure: the turn goes
+        on exactly as before, never blocked. Logged without names or text."""
+        known = state.get("pointer")
+        if isinstance(known, dict):
+            return known if known.get("name") else None
+        try:
+            found, info = self._pointer_research(ev, lead, ctx, name)
+        except Exception as e:
+            self.log(kind="pointer", lead=state.get("lead_email"), found=False,
+                     error=str(e)[:120] if isinstance(e, ReplyAgentError) else type(e).__name__)
+            return None
+        self.log(kind="pointer", lead=state.get("lead_email"), found=bool(found),
+                 source=(found or {}).get("source"), **info)
+        # Remembered on the thread (saved with the draft): one research per thread.
+        state["pointer"] = found or {"name": None, "at": _iso(self.now())}
+        return found
+
+    def _pointer_research(self, ev: dict, lead: dict | None, ctx: dict, name: str
+                          ) -> tuple[dict | None, dict]:
+        """Attio first (dev: the fixture's colleagues), the model picks one
+        L3/L4 or none (`pointer_pick`); none -> one Exa search the model
+        reads (`pointer_web`), guarded in code. `(pointer, log fields)`."""
+        email = str(ev.get("lead_email") or "").lower()
+        attio = self._attio_reader()
+        if attio is None:
+            raw = pointer_mod.candidates_from_fixture(lead, exclude_name=name)
+        elif ev.get("company_id"):
+            records = attio.referencing("people", "company", [ev["company_id"]],
+                                        target_object="companies")
+            raw = pointer_mod.candidates_from_attio(records, exclude_id=ev.get("person_id"),
+                                                    exclude_email=email, exclude_name=name)
+        else:
+            raw = []
+        candidates = pointer_mod.targets(raw)
+        info: dict = {"candidates": len(candidates)}
+        if not candidates and not self.config.exa_key:
+            return None, info
+        person = (lead or {}).get("person") if isinstance((lead or {}).get("person"), dict) else (lead or {})
+        sender = {"name": name, "title": pointer_mod._first(person.get("job_title")) or ev.get("job_title"),
+                  "level": pointer_mod.replier_level(lead, ev)}
+        company = pointer_mod.company_facts(lead, ev)
+        ours = next((m.get("text") or "" for m in ctx.get("thread") or [] if m.get("who") == "us"), "")
+        out, _ = self.model.complete_json(
+            pointer_mod.pick_messages(company, sender, ctx.get("reply_text") or "", ours, candidates),
+            pointer_mod.PICK_SCHEMA, "pointer_pick")
+        picked = pointer_mod.resolve_pick(out, candidates)
+        query = pointer_mod.search_query(out)
+        if picked or not (query and self.config.exa_key):
+            return picked, info
+        status, data = self.http.call(
+            "POST", EXA_URL, timeout=20, headers={"x-api-key": self.config.exa_key},
+            body={"query": query, "numResults": 5,
+                  "contents": {"text": {"maxCharacters": pointer_mod.MAX_RESULT_CHARS}}})
+        if not 200 <= status < 300 or not isinstance(data, dict):
+            raise ReplyAgentError(f"exa http {status}")
+        results = [r for r in data.get("results") or [] if isinstance(r, dict)]
+        info.update(searched=True, results=len(results))
+        if not results:
+            return None, info
+        out, _ = self.model.complete_json(
+            pointer_mod.web_messages(company, sender, ctx.get("reply_text") or "", query, results),
+            pointer_mod.WEB_SCHEMA, "pointer_web")
+        found, refused = pointer_mod.resolve_web(out, results, sender_name=name)
+        if refused:
+            info["refused"] = refused
+        return found, info
+
     def _answer(self, ev: dict, state: dict, lead: dict | None, name: str, extra: str = "",
-                ctx: dict | None = None) -> dict:
+                ctx: dict | None = None, pointer_ask: str = "") -> dict:
         first = _first_name(name)
         try:
             ctx = ctx or self._gather(ev, state)
             lane = ctx["lane"]
+            if pointer_ask and lane == "sales":
+                pointer = self._pointer(ev, state, lead, ctx, name)
+                # Every intro ask is Luka's 5-part hamburger, its bullets aimed at the
+                # sender's role and level (2026-10-12).
+                who = {"level": pointer_mod.replier_level(lead, ev),
+                       "title": pointer_mod.sender_title(lead, ev),
+                       "seed": str(ev.get("lead_email") or state.get("lead_email") or "")}
+                company = pointer_mod.company_facts(lead, ev).get("name")
+                if pointer:
+                    # Named pointer ask (Luka, 2026-10-12): the hint names them;
+                    # a wrong person's "who handles leasing?" becomes the named ask.
+                    hint = pointer_mod.pointer_extra(
+                        pointer, company, wrong_person=pointer_ask == "wrong_person", **who)
+                    extra = hint if pointer_ask == "wrong_person" else \
+                        "\n\n".join(p for p in (extra, hint) if p)
+                    ctx["pointer"] = pointer
+                    if pointer_ask != "wrong_person":
+                        self._row["type"] = pointer_mod.POINTER_TYPE
+                elif pointer_ask == "level":
+                    # Nobody to name: an L1/L2 still gets the intro ask, never the
+                    # video (Luka, 2026-10-12: "we dont want to send videos to agents").
+                    extra = "\n\n".join(p for p in (extra, pointer_mod.intro_extra(company, **who)) if p)
+                    ctx["intro_ask"] = True
+                    self._row["type"] = pointer_mod.POINTER_TYPE
+                else:
+                    # A wrong person, nobody to name: "who runs leasing at Atrium?", same shape.
+                    extra = pointer_mod.wrong_person_sales_extra(company, **who)
+                if pointer_ask == "level":
+                    # Remembered for the chase and objection turns: no video for L1/L2.
+                    state["replier_level"] = pointer_mod.replier_level(lead, ev)
             # Never a time before 8am theirs (2026-10-09): their CRM state, else ET.
             ctx["lead_tz"] = cal_mod.lead_zone(lead)
             avail = self.availability(lane, state.get("lead_email"), lead_tz=ctx["lead_tz"])
+            intro = lane == "sales" and bool(pointer_ask) and self.config.pointer
+            assets = without_video(self.config.assets) if intro else self.config.assets
             messages = build_messages(
-                pack=load_pack(self.config.context_dir, lane), assets=self.config.assets,
-                lane=lane, asset=lane_asset(lane, self.config.assets),
+                pack=load_pack(self.config.context_dir, lane), assets=assets,
+                lane=lane, asset=lane_asset(lane, assets),
                 campaign_name=ctx["campaign_name"], lead=lead or {}, thread=ctx["thread"],
                 reply_text=ctx["reply_text"], reply_class=ev.get("reply_class"), now=self.now(),
                 availability=avail["block"],
-                tour_video=str(self.config.assets.get("tour_video_url") or "") if lane == "sales" else "",
-                extra="\n\n".join(p for p in (extra, ctx.get("writer_note")) if p))
+                # No video for a wrong person or an L1/L2: the ask is an intro (2026-10-12).
+                tour_video=str(assets.get("tour_video_url") or "") if lane == "sales" else "",
+                extra="\n\n".join(p for p in (extra, ctx.get("writer_note")) if p),
+                companies=turn_companies(ev, state, lead))
             out, usage = self.model.complete(messages)
+            self._row["company_names"] = turn_companies(ev, state, lead)
+            short_names(out, self._row["company_names"])
         except ReplyAgentError as e:
             return self._fail(state, str(e))
         except Exception as e:
@@ -4733,7 +4983,7 @@ class Agent:
                 "offer_times": out["offer_times"], "days_offered": len(avail["days"]),
                 "booking_kind": kind, "lead_tz": ctx["lead_tz"]}
         if (self.config.autobook and avail["cal"] and kind in AUTOBOOK_KINDS
-                and not ev.get("force_draft")):
+                and not ev.get("force_draft") and not ctx.get("pointer") and not ctx.get("intro_ask")):
             turn = self._autobook_route(ev, state, ctx, out, avail, base, first, name)
             if turn is not None:
                 return turn
@@ -4750,6 +5000,11 @@ class Agent:
             notes.append("cancel or reschedule: needs Luka")
         elif kind != "none" or names_a_time(ctx["reply_text"]):
             notes.append("booking a time needs Luka")
+        if ctx.get("pointer"):
+            # A named pointer ask is always Luka's call (2026-10-12).
+            notes.insert(0, "pointer: " + pointer_mod.label(ctx["pointer"]))
+        elif ctx.get("intro_ask"):
+            notes.insert(0, INTRO_ASK_NOTE)
         if is_question_only(ev):
             # Luka, 2026-10-08: a question is answered, but only after his
             # tap (positive since 2026-10-09, still draft-only).
@@ -4779,7 +5034,8 @@ class Agent:
             reasons.append(f"auto-send cap ({self.config.max_auto_sends}) reached")
         reasons += list(ctx.get("guard_notes") or [])
         return reasons + text_guards(text, intent="later", asset_value="",
-                                     allowed_links=lane_allowed_links(ctx.get("lane"), self.config.assets))
+                                     allowed_links=lane_allowed_links(ctx.get("lane"), self.config.assets),
+                                     company_names=self._row.get("company_names"))
 
     def _autobook_route(self, ev: dict, state: dict, ctx: dict, out: dict, avail: dict, base: dict,
                         first: str, name: str) -> dict | None:
@@ -5121,6 +5377,12 @@ class Agent:
                                         book_label=(book or {}).get("label"))
         if follow_up:
             blocks.insert(2, _context(f"follow up {follow_up}"))
+        if ctx.get("pointer"):
+            p = ctx["pointer"]
+            blocks.insert(2, _context(events_mod._mrkdwn(
+                f"\U0001F50E Asking about {pointer_mod.label(p)}" + (f" · {p['why']}" if p.get("why") else ""))))
+        elif ctx.get("intro_ask"):
+            blocks.insert(2, _context("\U0001F50E No head of leasing or operations found: asking who runs leasing"))
         if self._cc_line(ctx):
             blocks.insert(2, _context(events_mod._mrkdwn(self._cc_line(ctx))))
         draft: dict = {}
@@ -5177,7 +5439,8 @@ class Agent:
             reasons.append(f"auto-send cap ({self.config.max_auto_sends}) reached")
         reasons += text_guards(out["reply_text"] if text is None else text, intent=out["intent"],
                                asset_value=asset_value, allowed_links=allowed_links,
-                               model_text=out["reply_text"])
+                               model_text=out["reply_text"],
+                               company_names=self._row.get("company_names"))
         reasons += notes
         return reasons
 
@@ -7275,7 +7538,8 @@ def _generic_and_wrong_person_selftest(h: dict, failures: list[str]) -> None:
                  "reply_text": "Thanks for letting me know, Jaazyel, and sorry for the mix-up.\n\nWho handles "
                                "leasing at Dwell Communities? Their name or email would be a big help.",
                  "follow_up_date": None, "offer_times": False, "booking": {"kind": "none"}}
-    a6, f6, s6 = make(category_writes=True, **ref_cfg, **sheet_cfg)
+    # pointer off: today's wrong-person draft (the named ask: `_pointer_selftest`)
+    a6, f6, s6 = make(category_writes=True, pointer=False, **ref_cfg, **sheet_cfg)
     f6.history = history(mid="<jz@x>", text=jaazy_text)
     f6.model_outputs = [extract([], automated=False, wrong=True), dict(wrong_out)]
     r6 = a6.handle_reply(event(email=jaazy, text=jaazy_text, mid="<jz@x>", cid="4102459", positive=False,
@@ -7288,7 +7552,8 @@ def _generic_and_wrong_person_selftest(h: dict, failures: list[str]) -> None:
            "extraction (automated false), then the normal thread with a DRAFT; the prompt says WRONG "
            "PERSON and asks who handles leasing; nothing sent; the parent 🟠; row 'wrong person'; category 7",
            names(f6) == ["referral_extract", "reply_decision"]
-           and "WRONG PERSON" in prompt(f6) and "who handles leasing there" in prompt(f6)
+           and "WRONG PERSON" in prompt(f6) and "who runs leasing there" in prompt(f6)
+           and "who runs leasing at Atrium?" in prompt(f6)
            and r6.get("action") == "thread_opened" and r6.get("decision") == "draft"
            and r6.get("wrong_person") is True and f6.sends() == [] and "thread_ts" not in parent6
            and f6.reactions.get(str(st6.get("thread_ts"))) == [REACTION_PENDING]
@@ -7303,7 +7568,7 @@ def _generic_and_wrong_person_selftest(h: dict, failures: list[str]) -> None:
                            needs=False, auto=True, reply_class={"type": "left_company", "confidence": 0.9},
                            lead_name="Jaazyel Benzant", company_name="Dwell Communities"))
     _check("...in the podcast lane the hint asks for a better fit only if natural, never 'leasing'",
-           "better fit" in prompt(f6b) and "who handles leasing" not in prompt(f6b), failures)
+           "better fit" in prompt(f6b) and "who runs leasing" not in prompt(f6b), failures)
     # ...the model says a machine wrote it: it stays quiet (the model decides, the words only guard)
     a6c, f6c, _ = make(**ref_cfg)
     f6c.model_outputs = [extract([], automated=True, wrong=False)]
@@ -7324,6 +7589,31 @@ def _generic_and_wrong_person_selftest(h: dict, failures: list[str]) -> None:
            names(f6d) == ["reply_decision"] and "WRONG PERSON" in prompt(f6d)
            and r6d.get("decision") == "draft" and r6d.get("wrong_person") is True and f6d.sends() == [],
            failures)
+    # 5e · Luka, 2026-10-12 (Jennifer Millican, "I do not oversee those communities", Jev read it
+    # not_interested): Jev now reads wrong_person. Words no pattern knows, a model that misses it:
+    # Jev's confident reading alone opens the wrong-person thread with a DRAFT.
+    ohio = "I don't handle the Ohio properties, that would be our Midwest team."
+    a6e, f6e, s6e = make(category_writes=True, pointer=False, **ref_cfg, **sheet_cfg)
+    f6e.history = history(mid="<oh@x>", text=ohio)
+    f6e.model_outputs = [extract([], automated=False, wrong=False), dict(wrong_out)]
+    r6e = a6e.handle_reply(event(email="jen@burtoncarol.com", text=ohio, mid="<oh@x>", cid="4102459",
+                                 positive=False, needs=False,
+                                 reply_class={"type": "wrong_person", "confidence": 0.93},
+                                 lead_name="Jennifer Millican", company_name="Burton Carol Management"))
+    _check("Jev wrong_person 0.93 on words no pattern knows ('I don't handle the Ohio properties'), a model "
+           "that misses it: the extraction runs, then the wrong-person thread with a DRAFT; row 'wrong "
+           "person'; category 7; nothing sent",
+           not wrong_person_words(ohio) and names(f6e) == ["referral_extract", "reply_decision"]
+           and "WRONG PERSON" in prompt(f6e) and r6e.get("decision") == "draft"
+           and r6e.get("wrong_person") is True and f6e.sends() == []
+           and row(f6e)[7] == WRONG_PERSON_TYPE
+           and [p["category_id"] for p in f6e.category_posts] == [7], failures)
+    _check("Jev's wrong_person: Slack label 'wrong person', Smartlead category 7 when sure, none below 0.6",
+           JEV_TYPE_LABELS.get("wrong_person") == "wrong person"
+           and category_for(None, None, False, {"type": "wrong_person", "confidence": 0.9}) == 7
+           and category_for(None, None, False, {"type": "wrong_person", "confidence": 0.5}) is None
+           and jev_wrong_person({"reply_class": {"type": "wrong_person", "confidence": 0.6}})
+           and not jev_wrong_person({"reply_class": {"type": "wrong_person", "confidence": 0.59}}), failures)
     # 6 · an automated "no longer with the company as of 2020, contact X": the auto-reply path as before
     old = ("Thank you for your email. As of September 21, 2020, I am no longer with Mayfair Management "
            "Group. Please contact Debbie Reed at debbie.reed@mayfairmgt.com.")
@@ -7339,6 +7629,503 @@ def _generic_and_wrong_person_selftest(h: dict, failures: list[str]) -> None:
            r7.get("action") == "quiet" and names(f7) == ["referral_extract"] and slack_calls(f7) == []
            and "Referral not pursued: Daisey Alvarez left 2020-09-21" in str(row(f7)[14])
            and row(f7)[7] != GENERIC_REFERRAL_TYPE, failures)
+
+
+def _short_company_selftest(h: dict, failures: list[str]) -> None:
+    """Luka, 2026-10-12: "PLEASE NEVER USE THE ENTIRE COMPANIES NAME!!! THIS
+    SHOULD BE just 'leasing at Atrium'". The helper, the replacer, the guard,
+    and every model-written email path: the pointer ask, a normal answer, a
+    follow-up touch, the referral rewrite."""
+    make, event, history = h["make"], h["event"], h["history"]
+    ref_cfg, sheet_cfg = h["ref_cfg"], h["sheet_cfg"]
+    print("short company names in every email (Luka, 2026-10-12)")
+    pairs = {"Atrium Management Company": "Atrium", "Pure Real Estate Management": "Pure",
+             "Burton Carol Management (formerly Consolidated Mgmt)": "Burton Carol",
+             "Mayfair Management Group": "Mayfair", "PMC Property Group Apartments": "PMC",
+             "TAM Residential": "TAM", "Dwell Communities": "Dwell", "Stellar Management": "Stellar",
+             "3L Living": "3L Living", "Real Estate Equities": "Real Estate Equities",
+             "Property Management Inc": "Property Management Inc", "Stellar Management, Inc.": "Stellar",
+             "The Bozzuto Group": "Bozzuto", "ABC Holdings LLC dba Sunny Apartments": "ABC",
+             "atrium management company": "atrium", "": ""}
+    bad = {k: short_company_name(k) for k, v in pairs.items() if short_company_name(k) != v}
+    _check("short_company_name: the name people say ('Atrium Management Company' -> 'Atrium', "
+           "'(formerly ...)' dropped, generic-only names kept)" + (f" -- got {bad}" if bad else ""),
+           not bad, failures)
+    atrium = ["Atrium Management Company"]
+    _check("fix_company_names: every full form becomes the short one, case-insensitive, possessive kept, "
+           "the sentence's period kept; URLs and addresses untouched; the short name left alone",
+           fix_company_names("Would Adam Wonus be the one who runs leasing at Atrium Management Company?",
+                             atrium) == "Would Adam Wonus be the one who runs leasing at Atrium?"
+           and fix_company_names("ATRIUM MANAGEMENT COMPANY's team and Atrium Management at Atrium.",
+                                 atrium) == "Atrium's team and Atrium at Atrium."
+           and fix_company_names("Thanks, Stellar Management, Inc. We'd love to help.",
+                                 ["Stellar Management, Inc."]) == "Thanks, Stellar. We'd love to help."
+           and fix_company_names("Burton Carol Management (formerly Consolidated Mgmt) and Burton Carol "
+                                 "Management", ["Burton Carol Management (formerly Consolidated Mgmt)"])
+           == "Burton Carol and Burton Carol"
+           and fix_company_names("Mail adam@atriummanagementcompany.com or https://atrium.example/"
+                                 "Atrium-Management-Company", atrium)
+           == "Mail adam@atriummanagementcompany.com or https://atrium.example/Atrium-Management-Company"
+           and fix_company_names("Atrium Managementcompany stays", atrium) == "Atrium Managementcompany stays"
+           and fix_company_names("nothing to do", []) == "nothing to do", failures)
+    _check("text_guards: a full company name still there is a problem (turns an auto-send into a draft); "
+           "the short one is not",
+           "uses the company's full name" in text_guards(
+               "Is Adam the one at Atrium Management Company?", intent="other", asset_value="",
+               allowed_links=set(), company_names=atrium)
+           and not text_guards("Is Adam the one at Atrium?", intent="other", asset_value="",
+                               allowed_links=set(), company_names=atrium), failures)
+    _check("company_line: tells the model the short name and never the full one",
+           company_line(atrium).startswith('Their company: call it "Atrium", the name people say, never its '
+                                           'full name "Atrium Management Company"')
+           and company_line(["TAM"]).startswith('Their company: call it "TAM", the name people say (')
+           and company_line([]) == "", failures)
+
+    def row(fakes) -> list:
+        return (fakes.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+
+    def prompt(fakes, name) -> str:
+        calls = [c for c in fakes.model_calls()
+                 if ((c.get("body") or {}).get("response_format") or {}).get("json_schema", {}).get("name") == name]
+        return calls[-1]["body"]["messages"][1]["content"] if calls else ""
+
+    def draft_out(text, intent="other") -> dict:
+        return {"intent": intent, "auto_send_ok": False, "reason": "short names", "reply_text": text,
+                "follow_up_date": None, "offer_times": False, "booking": {"kind": "none"}}
+
+    lead = {"source": "dev_fixture", "name": "Alex Testcase", "target_level": "L1",
+            "job_title": "Leasing Coordinator",
+            "company": {"name": "Atrium Management Company", "colleagues": [
+                {"name": "Kim Day", "title": "Director of Leasing", "target_level": "L3",
+                 "persona": "Head of leasing"}]}}
+    text = "Thanks for reaching out. I just coordinate leasing at one building."
+    # 1 · the pointer ask (the draft that started it)
+    a1, f1, _ = make(category_writes=True, **ref_cfg, **sheet_cfg)
+    a1.crm = lambda ev: dict(lead)
+    f1.history = history(mid="<sc1@x>", text=text)
+    f1.model_outputs = [{"pick": "c1", "why": "head of leasing", "search_query": None},
+                        draft_out("Thanks Alex, I appreciate you telling me.\nWould Kim Day be the one who "
+                                  "runs leasing at Atrium Management Company? If so, would you mind "
+                                  "introducing us, or pointing me to Kim?")]
+    r1 = a1.handle_reply(event(email="luka.eric+t1@naironapp.com", text=text, mid="<sc1@x>", cid="4102459",
+                               positive=True, needs=True, reply_class={"type": "interested", "confidence": 0.77},
+                               lead_name="Alex Testcase", company_name="Atrium Management Company",
+                               job_title="Leasing Coordinator"))
+    _check("pointer ask: the model's 'runs leasing at Atrium Management Company?' goes out as 'runs leasing "
+           "at Atrium?'; both prompts say 'Atrium'; still a draft",
+           "runs leasing at Atrium?" in str(row(f1)[8]) and "Atrium Management Company" not in str(row(f1)[8])
+           and 'Their company: call it "Atrium"' in prompt(f1, "reply_decision")
+           and "runs leasing at Atrium." in prompt(f1, "reply_decision")
+           and r1.get("decision") == "draft" and f1.sends() == [], failures)
+    # 2 · a normal answer (an L3, no pointer research)
+    a2, f2, _ = make(**sheet_cfg)
+    a2.crm = lambda ev: dict(lead, target_level="L3", job_title="VP Operations")
+    f2.history = history(mid="<sc2@x>", text="Sounds interesting, tell me more.")
+    f2.model_outputs = [draft_out("Thanks Jo, happy to show the Atrium Management Company team how it works.",
+                                  intent="question")]
+    a2.handle_reply(event(email="jo@atrium.example", text="Sounds interesting, tell me more.", mid="<sc2@x>",
+                          cid="4102459", lead_name="Jo Ops", company_name="Atrium Management Company"))
+    _check("a normal answer: 'the Atrium Management Company team' becomes 'the Atrium team'",
+           "the Atrium team" in str(row(f2)[8]) and "Management Company" not in str(row(f2)[8]), failures)
+    # 3 · a follow-up touch (the thread remembers the company; a touch has no event)
+    later = {"intent": "later", "auto_send_ok": True, "reason": "try back next week",
+             "reply_text": "Totally get it, I'll reach back out the week of the 12th.",
+             "follow_up_date": "2026-10-12", "offer_times": False, "booking": {"kind": "none"}}
+    a3, f3, s3 = make(**sheet_cfg)
+    f3.history = history(text="Busy this week, try me next week.")
+    f3.model_outputs = [later]
+    a3.handle_reply(event(text="Busy this week, try me next week.", company_name="Atrium Management Company"))
+    st3 = s3.data.get(a3.thread_key("lukaeric@naironapp.com")) or {}
+    a3.now = lambda: datetime(2026, 10, 12, 13, 0, tzinfo=timezone.utc)
+    f3.history = history(text="Busy this week, try me next week.") + [
+        {"type": "SENT", "time": "2026-10-08T07:43:40.000Z", "stats_id": "st-1",
+         "message_id": "<s3@naironscale.com>", "email_body": "<p>I'll reach back out the week of the 12th.</p>"}]
+    f3.model_outputs = [{"reply_text": "Hi Dana, you said to try back this week. Still up for it at Atrium "
+                                       "Management Company?", "why": "the promised date"}]
+    before = len(f3.slack("chat.postMessage"))
+    a3.followups(apply=True)
+    touch = json.dumps([c["body"] for c in f3.slack("chat.postMessage")[before:]], ensure_ascii=False)
+    _check("a follow-up touch: the thread keeps company_name, the touch prompt names 'Atrium', the draft "
+           "says 'at Atrium?'",
+           st3.get("company_name") == "Atrium Management Company" and "at Atrium?" in touch
+           and "Management Company" not in touch
+           and 'Their company: call it "Atrium"' in prompt(f3, "chase_touch"), failures)
+    # 4 · the referral rewrite (subject, body and bump are custom fields)
+    a4, f4, _ = make(**ref_cfg)
+    full = {"subject": "leasing at Atrium Management Company",
+            "body": "Adam, Alex Testcase suggested I reach out to you.\n\nThe Atrium Management Company team "
+                    "misses calls at night. Want me to send a short video of it booking a tour?\n\nBest,\nLuka",
+            "bump": "Adam, worth a look for Atrium Management Company?\n\nBest,\nLuka", "reason": "rewrite"}
+    f4.model_outputs = [dict(full), dict(full)]
+    rec = {"lane": "sales", "y_name": "Adam Wonus", "x_name": "Alex Testcase", "x_email": "alex@atrium.example",
+           "company": "Atrium Management Company", "original_left": False, "kind": "human_referral",
+           "y_email": "adam@atrium.example", "title": "Partner", "level": "L4", "scope": None,
+           "original_campaign": "sales/Leasing/L1/Agent/11-250/intro"}
+    out4, problems4, _ = a4._rewrite(rec, [{"subject": "quick one", "text": "Hi Alex, ..."}], [], "Talk to Adam.")
+    _check("the referral rewrite: subject, body and bump say 'Atrium'; the prompt names X 'at Atrium'",
+           out4.get("subject") == "leasing at Atrium" and "The Atrium team" in out4.get("body", "")
+           and "for Atrium?" in out4.get("bump", "")
+           and not any("Management Company" in str(out4.get(k)) for k in ("subject", "body", "bump"))
+           and "<alex@atrium.example> at Atrium\n" in prompt(f4, "referral_rewrite")
+           and not any("full name" in p for p in problems4), failures)
+
+
+def _pointer_selftest(h: dict, failures: list[str]) -> None:
+    """Luka, 2026-10-12: "Hey does John run leasing? intro?" for sales replies
+    from the wrong person or from an L1/L2. Attio first (dev: the fixture's
+    colleagues), the model picks an L3/L4; no fit -> one Exa search the
+    model reads, guarded in code; always a draft; any failure -> today's turn."""
+    make, event, history = h["make"], h["event"], h["history"]
+    ref_cfg, sheet_cfg = h["ref_cfg"], h["sheet_cfg"]
+
+    def names(fakes) -> list:
+        return [((c.get("body") or {}).get("response_format") or {}).get("json_schema", {}).get("name")
+                for c in fakes.model_calls()]
+
+    def prompt(fakes, name) -> str:
+        calls = [c for c in fakes.model_calls()
+                 if ((c.get("body") or {}).get("response_format") or {}).get("json_schema", {}).get("name") == name]
+        return calls[-1]["body"]["messages"][1]["content"] if calls else ""
+
+    def row(fakes) -> list:
+        return (fakes.sheet_calls(":append") or [{"body": {"values": [[None] * 15]}}])[-1]["body"]["values"][0]
+
+    def posted(fakes) -> str:
+        return json.dumps([c["body"] for c in fakes.slack("chat.postMessage")], ensure_ascii=False)
+
+    def extract(wrong=False) -> dict:
+        return {"referrals": [], "original_left": False, "return_date": None, "left_date": None,
+                "automated": False, "wrong_person_human": wrong}
+
+    def draft_out(text, intent="other", auto=False) -> dict:
+        return {"intent": intent, "auto_send_ok": auto, "reason": "named pointer ask",
+                "reply_text": text, "follow_up_date": None, "offer_times": False, "booking": {"kind": "none"}}
+
+    burton = {"source": "dev_fixture", "name": "Jennifer Testcase", "target_level": "L3",
+              "job_title": "Vice President, Director of Property Operations, Florida",
+              "company": {"name": "Burton Carol Management (formerly Consolidated Mgmt)",
+                          "domain": "burtoncarol.example", "colleagues": [
+                  {"name": "Joseph Kincaid", "title": "Vice President, Director of Property Operations, Michigan",
+                   "target_level": "L3", "persona": "Head of operations"},
+                  {"name": "Marcia Hayward", "title": "Director of Operations", "target_level": "L3",
+                   "persona": "Head of operations"},
+                  {"name": "Carey Ferreri", "title": "Regional Property Manager", "target_level": "L2"},
+                  {"name": "Rob Risman", "title": "President and CEO", "target_level": "L4",
+                   "persona": "C-suite"},
+                  {"name": "Joy Anzalone", "title": "Executive Vice President and COO", "target_level": "L4",
+                   "persona": "C-suite"}]}}
+    burton["company"]["colleagues"][0]["contact_status"] = "Contacted - no reply"
+    pure = {"source": "dev_fixture", "name": "Brittany Testcase", "target_level": "L1",
+            "job_title": "Leasing Specialist",
+            "company": {"name": "Pure Real Estate Management", "colleagues": [
+                {"name": "Anne Ficeli", "title": "President", "target_level": "L4", "persona": "C-suite",
+                 "contact_status": "In sequence"},
+                {"name": "Kim Day", "title": "Director of Leasing", "target_level": "L3",
+                 "persona": "Head of leasing"},
+                {"name": "Gail Lopez", "title": "Property Manager", "target_level": "L1"}]}}
+    # Pure as Attio really holds it (2026-10-12): the President and two Principal Partners only.
+    pure_real = dict(pure, company={"name": "Pure Real Estate Management", "colleagues": [
+        {"name": "Anne Ficeli", "title": "President", "target_level": "L4", "persona": "C-suite"},
+        {"name": "Ryan Wheeler", "title": "Principal Partner", "target_level": "L4", "persona": "C-suite"},
+        {"name": "Gail Lopez", "title": "Property Manager", "target_level": "L1"}]})
+    atrium = {"source": "dev_fixture", "name": "Alex Testcase", "target_level": "L1",
+              "job_title": "Leasing Coordinator",
+              "company": {"name": "Atrium Management Company", "colleagues": [
+                  {"name": "Madison Tilton", "title": "Leasing Manager", "target_level": "L2"}]}}
+    ohio = "Hi Luka, I do not oversee our Ohio communities, I only cover Florida."
+    misread = ("Hi Luka! Sorry for the delayed response! We do have a couple of options available at "
+               "Village East of Ada. We don't have any units to tour at the moment.")
+    pay = "Thanks for reaching out. I just coordinate leasing at one building, this is above my pay grade."
+
+    def run(lead, text, mid, *, cid="4102459", outputs=(), jev=None, positive=True, needs=None, cfg=None,
+            email="luka.eric+t1@naironapp.com", exa=None, attio=None):
+        a_, f_, s_ = make(category_writes=True, **(cfg if cfg is not None else ref_cfg), **sheet_cfg)
+        a_.crm = lambda ev: dict(lead)
+        if attio is not None:
+            a_._attio_read_factory = lambda: attio
+        f_.history = history(mid=mid, text=text)
+        f_.model_outputs = list(outputs)
+        f_.exa_results = dict(exa or {})
+        r_ = a_.handle_reply(event(email=email, text=text, mid=mid, cid=cid, positive=positive,
+                                   needs=positive if needs is None else needs,
+                                   reply_class=jev or {"type": "interested", "confidence": 0.77},
+                                   lead_name=lead["name"], company_name=lead["company"]["name"],
+                                   job_title=lead.get("job_title")))
+        return a_, f_, s_, r_
+
+    print("named pointer ask: wrong person or an L1/L2 -> 'does <name> run leasing? intro?' (2026-10-12)")
+    # 1 · a wrong person (Jennifer): Attio-first candidates, the model picks Marcia, a named DRAFT
+    named_wp = draft_out("Thanks for letting me know, and sorry for the mix-up.\n\nIs Marcia Hayward the "
+                         "right person for leasing at our Ohio communities? If so, would you mind "
+                         "introducing us?")
+    a1, f1, s1, r1 = run(burton, ohio, "<p1@x>", positive=False, needs=False,
+                         jev={"type": "wrong_person", "confidence": 0.97},
+                         outputs=[extract(wrong=True),
+                                  {"pick": "c2", "why": "runs operations company-wide", "search_query": None},
+                                  named_wp])
+    pick1, reply1 = prompt(f1, "pointer_pick"), prompt(f1, "reply_decision")
+    st1 = s1.data.get(a1.thread_key("luka.eric+t1@naironapp.com")) or {}
+    _check("wrong person (Jennifer): extraction, pointer_pick, then the reply; the pick sees only the "
+           "heads of operations with refs, never the CEO, the COO (Luka 2026-10-12: 'i wouldn't go soo "
+           "high to csuite') or the Regional Property Manager",
+           names(f1) == ["referral_extract", "pointer_pick", "reply_decision"]
+           and "c1 · Joseph Kincaid" in pick1 and "c2 · Marcia Hayward" in pick1
+           and "Rob Risman" not in pick1 and "Joy Anzalone" not in pick1 and "c3 ·" not in pick1
+           and "Contacted - no reply" in pick1
+           and "Carey Ferreri" not in pick1 and "Ohio communities" in pick1, failures)
+    _check("...the reply prompt carries the POINTER ASK naming Marcia at 'Burton Carol' (the short name, "
+           "Luka 2026-10-12), with the company line, not the generic 'who runs leasing at <company>?' ask",
+           "POINTER ASK" in reply1 and "Marcia Hayward (Director of Operations)" in reply1
+           and "runs leasing at Burton Carol." in reply1 and "(formerly" not in reply1.split("POINTER ASK")[1]
+           and 'Their company: call it "Burton Carol"' in reply1
+           and "naming the company by its short name" not in reply1 and "sorry for the mix-up" in reply1, failures)
+    _check("...a DRAFT, nothing sent; Slack shows '🔎 Asking about Marcia Hayward, Director of Operations "
+           "(Attio)'; row 'wrong person', Notes 'pointer: ...'; category 7; the thread remembers her",
+           r1.get("decision") == "draft" and f1.sends() == []
+           and "\U0001F50E Asking about Marcia Hayward, Director of Operations (Attio)" in posted(f1)
+           and row(f1)[7] == WRONG_PERSON_TYPE and "pointer: Marcia Hayward" in str(row(f1)[14])
+           and [p["category_id"] for p in f1.category_posts] == [7]
+           and (st1.get("pointer") or {}).get("name") == "Marcia Hayward", failures)
+
+    # 2 · an L1 who misread us (Brittany, Jev interested): Kim (head of leasing), never the President;
+    # always a draft even when the model says send
+    named_l1 = draft_out("Thanks Brittany, that's kind of you. I'm not looking to rent, I help leasing teams "
+                         "answer the calls they miss.\n\nDoes Kim Day run leasing at Pure? If so, "
+                         "would you mind introducing us?", intent="yes", auto=True)
+    a2, f2, s2, r2 = run(pure, misread, "<p2@x>",
+                         outputs=[{"pick": "c1", "why": "head of leasing", "search_query": None},
+                                  named_l1])
+    reply2 = prompt(f2, "reply_decision")
+    _check("an L1 misread (Brittany): pointer_pick then the reply; the President and the property manager "
+           "never offered; the hint names Kim Day, the misread line, never he/she",
+           names(f2) == ["pointer_pick", "reply_decision"] and "Gail Lopez" not in prompt(f2, "pointer_pick")
+           and "Anne Ficeli" not in prompt(f2, "pointer_pick")
+           and "c1 · Kim Day · Director of Leasing" in prompt(f2, "pointer_pick")
+           and "POINTER ASK" in reply2 and "Kim Day (Director of Leasing)" in reply2
+           and "renter question" in reply2 and "Never he, she" in reply2, failures)
+    _check("...a DRAFT even though the model said yes + auto-send (the pointer note gates it); row "
+           "'pointer ask'; Slack shows who we ask about",
+           r2.get("decision") == "draft" and f2.sends() == [] and row(f2)[7] == pointer_mod.POINTER_TYPE
+           and "pointer: Kim Day, Director of Leasing (Attio)" in (r2.get("gate") or [])
+           and "Asking about Kim Day, Director of Leasing (Attio)" in posted(f2), failures)
+    # ...her next reply in the same thread: the thread's pointer, no new research
+    f2.history = history(mid="<p2b@x>", text="Oh sorry! Yes, Kim runs leasing here.")
+    f2.model_outputs = [draft_out("Thanks Brittany, that helps a lot.")]
+    calls_before = len(f2.model_calls())
+    a2.handle_reply(event(email="luka.eric+t1@naironapp.com", text="Oh sorry! Yes, Kim runs leasing here.",
+                          mid="<p2b@x>", cid="4102459", positive=True,
+                          reply_class={"type": "interested", "confidence": 0.8},
+                          lead_name="Brittany Testcase", company_name="Pure Real Estate Management"))
+    _check("...her next reply in the thread reuses the pointer: one model call (the reply), no pointer_pick",
+           names(f2)[calls_before:] == ["reply_decision"] and "Kim Day" in prompt(f2, "reply_decision"),
+           failures)
+    # 2c · Pure as it really is (President + Principal Partner): nobody on file qualifies, one web search,
+    # the web answer names the Partner -> refused; no pointer, the L1 reply as before
+    pq = "Pure Real Estate Management director of leasing"
+    pure_web = {pq: [{"title": "About | Pure", "url": "https://pure.example/about",
+                      "text": "Ryan Wheeler, Principal Partner, founded Pure in 2009."}]}
+    a2c, f2c, s2c, r2c = run(pure_real, misread, "<p2c@x>", exa=pure_web, outputs=[
+        {"pick": None, "why": "only executives on file", "search_query": pq},
+        {"name": "Ryan Wheeler", "title": "Principal Partner", "source_url": "https://pure.example/about",
+         "why": "about page"},
+        draft_out("Thanks Brittany, who runs leasing at Pure?")])
+    st2c = s2c.data.get(a2c.thread_key("luka.eric+t1@naironapp.com")) or {}
+    _check("Pure with only a President and Principal Partners on file: '(none on file)', one web search, the "
+           "Partner the web names is refused in code; no POINTER ASK, no 🔎 line, the thread notes 'none'",
+           names(f2c) == ["pointer_pick", "pointer_web", "reply_decision"] and f2c.exa_queries == [pq]
+           and "(none on file)" in prompt(f2c, "pointer_pick") and "Anne Ficeli" not in prompt(f2c, "pointer_pick")
+           and "POINTER ASK" not in prompt(f2c, "reply_decision") and "Asking about" not in posted(f2c)
+           and (st2c.get("pointer") or {}).get("name", "x") is None
+           and any('"kind": "pointer"' in line and "not a head of leasing or operations (Principal Partner)"
+                   in line for line in h["logs"]), failures)
+
+    # 2d · Luka, 2026-10-12 (the dev Brittany draft, no head found, pitched the tour video): "we dont
+    # want to send videos to agents ... we want to ask for intros to their managers etc."
+    def everything(fakes, name) -> str:
+        calls = [c for c in fakes.model_calls()
+                 if ((c.get("body") or {}).get("response_format") or {}).get("json_schema", {}).get("name") == name]
+        return json.dumps(calls[-1]["body"]["messages"]) if calls else ""
+
+    video = str(a2c.config.assets.get("tour_video_url") or "")
+    reply2c = prompt(f2c, "reply_decision")
+    _check("an L1 with nobody to name: the INTRO ASK ('who runs leasing at Pure', the short name), the "
+           "video nowhere in the prompt (not even assets.json); a DRAFT gated 'intro ask', row 'pointer "
+           "ask', Slack says no head was found; the thread remembers the level",
+           bool(video) and "INTRO ASK" in reply2c and "who runs leasing at Pure" in reply2c
+           and "Never offer the video" in reply2c and video not in everything(f2c, "reply_decision")
+           and r2c.get("decision") == "draft" and f2c.sends() == []
+           and INTRO_ASK_NOTE in (r2c.get("gate") or []) and row(f2c)[7] == pointer_mod.POINTER_TYPE
+           and "No head of leasing or operations found" in posted(f2c)
+           and st2c.get("replier_level") == "L1", failures)
+    # ...an L1's soft no: the objection call never sees the video either
+    a2e, f2e, _, _ = run(pure, "Not interested, thanks.", "<p2e@x>", positive=False, needs=False,
+                         jev={"type": "not_interested", "confidence": 0.9},
+                         outputs=[{"kind": "soft_no", "reason": "", "timing": False, "opt_out": False,
+                                   "why": "a soft no", "reply_text": "Fair enough, Brittany. Who runs leasing at Pure?"}])
+    _check("an L1's soft no: the objection call runs without the tour video anywhere in its prompt",
+           "objection" in names(f2e) and video not in everything(f2e, "objection"), failures)
+    # ...the chase's touch 2 for that L1 thread: never the video
+    f2c.model_outputs = [{"reply_text": "Hi Brittany, floating this back up.", "why": "a bump"}]
+    a2c._chase_turn(dict(st2c), {"touch": 2})
+    _check("the chase's touch 2 on an L1 thread: the video is not the touch's link and not in its prompt",
+           "chase_touch" in names(f2c) and video not in everything(f2c, "chase_touch"), failures)
+
+    # 3 · nobody on file fits (Atrium: a Leasing Manager only) -> one Exa search, the model reads it
+    query = "Atrium Management Company vice president operations leasing"
+    web = {query: [{"title": "Leadership | Atrium Management Company", "url": "https://atrium.example/team",
+                    "text": "Jane Roe, Vice President of Operations, leads leasing and operations."},
+                   {"title": "Atrium", "url": "https://x.example/a", "text": "Sam Poe, Property Manager."}]}
+    a3, f3, s3, r3 = run(atrium, pay, "<p3@x>", exa=web, outputs=[
+        {"pick": None, "why": "only a leasing manager on file", "search_query": query},
+        {"name": "Jane Roe", "title": "Vice President of Operations", "source_url": "https://atrium.example/team",
+         "why": "team page"},
+        draft_out("Thanks Alex, appreciate it. Does Jane Roe run leasing at Atrium? If so, would you mind "
+                  "introducing us?")])
+    _check("no fit on file (an L2 only): pointer_pick (no candidates) -> one Exa search -> pointer_web -> "
+           "a DRAFT naming Jane Roe from the web, Slack shows the source url",
+           names(f3) == ["pointer_pick", "pointer_web", "reply_decision"] and f3.exa_queries == [query]
+           and "(none on file)" in prompt(f3, "pointer_pick") and "Jane Roe" in prompt(f3, "pointer_web")
+           and "Jane Roe (Vice President of Operations)" in prompt(f3, "reply_decision")
+           and r3.get("decision") == "draft" and f3.sends() == []
+           and "Asking about Jane Roe, Vice President of Operations (web: https://atrium.example/team)"
+           in posted(f3), failures)
+    # 4 · the web answer names someone the results never mention -> refused, today's reply
+    a4, f4, s4, r4 = run(atrium, pay, "<p4@x>", exa=web, outputs=[
+        {"pick": None, "why": "none", "search_query": query},
+        {"name": "John Doe", "title": "President", "source_url": "https://atrium.example/team", "why": "?"},
+        draft_out("Thanks Alex, who runs leasing there?")])
+    st4 = s4.data.get(a4.thread_key("luka.eric+t1@naironapp.com")) or {}
+    _check("a web name not in its cited result is refused: no POINTER ASK, no 🔎 line, the thread notes "
+           "'none' so it never researches again",
+           names(f4) == ["pointer_pick", "pointer_web", "reply_decision"]
+           and "POINTER ASK" not in prompt(f4, "reply_decision") and "Asking about" not in posted(f4)
+           and (st4.get("pointer") or {}).get("name", "x") is None
+           and any('"kind": "pointer"' in line and '"refused": "name not in the cited result"' in line
+                   for line in h["logs"]), failures)
+    # 4b · the dev e2e's Atrium answer (2026-10-12): the team page's Partner is refused in code
+    team = {query: [{"title": "Meet Our Team | Atrium", "url": "https://atrium.example/our-team",
+                     "text": "Adam Wonus is a Partner at Atrium Management Company."}]}
+    a4b, f4b, s4b, r4b = run(atrium, pay, "<p4b@x>", exa=team, jev={"type": "wrong_person", "confidence": 0.96},
+                             positive=False, needs=False, outputs=[
+        extract(wrong=True),
+        {"pick": None, "why": "none", "search_query": query},
+        {"name": "Adam Wonus", "title": "Partner", "source_url": "https://atrium.example/our-team", "why": "team"},
+        draft_out("Thanks Alex, sorry for the mix-up. Who runs leasing at Atrium Management Company?")])
+    st4b = s4b.data.get(a4b.thread_key("luka.eric+t1@naironapp.com")) or {}
+    _check("Atrium's Partner (Adam Wonus, the dev e2e pick) is no longer allowed: refused in code; the "
+           "generic wrong-person ask, 'who runs leasing at Atrium?' with the short name; a draft",
+           names(f4b) == ["referral_extract", "pointer_pick", "pointer_web", "reply_decision"]
+           and "POINTER ASK" not in prompt(f4b, "reply_decision") and "Adam Wonus" not in posted(f4b)
+           and (st4b.get("pointer") or {}).get("name", "x") is None
+           and "who runs leasing at Atrium?" in prompt(f4b, "reply_decision")
+           and 'Their company: call it "Atrium"' in prompt(f4b, "reply_decision")
+           and "Who runs leasing at Atrium?" in str(row(f4b)[8])
+           and "Management Company" not in str(row(f4b)[8])
+           and r4b.get("decision") == "draft" and f4b.sends() == [], failures)
+    _check("the 5-part hamburger reaches every intro prompt, aimed at the sender's level: Jennifer (L3) "
+           "'running the operation', Brittany (L1) 'their day on the leasing desk', Alex's wrong person "
+           "(L1, nobody named) the same shape with 'who runs leasing at Atrium?'",
+           "5-part hamburger" in reply1 and "running the operation" in reply1
+           and "5-part hamburger" in reply2 and "their day on the leasing desk" in reply2
+           and "5-part hamburger" in prompt(f4b, "reply_decision")
+           and "Leasing Coordinator (L1)" in prompt(f4b, "reply_decision"), failures)
+    _check("compose keeps the three bullets one block between the intro line and the ask",
+           compose("Thanks Brittany.\n- Answers the calls\n- Books tours\n- Hands it back\nWho runs leasing at "
+                   "Pure?") == "Thanks Brittany.\n\n- Answers the calls\n- Books tours\n- Hands it back\n\n"
+                               "Who runs leasing at Pure?\n\n" + SIGN_OFF, failures)
+    _check("Luka 2026-10-12 ('you need to lead up to it'): every intro prompt asks for a 2-3 line lead-up "
+           "(why we emailed, so I thought ...) and a colon lead-in the bullets finish; compose keeps the "
+           "lead-in and its bullets one block",
+           all("lead up to the list" in t and "never a template" in t
+               for t in (reply1, reply2, prompt(f4b, "reply_decision")))
+           and compose("Thanks Alex.\nI reached out because we help leasing teams, so I figured you'd know.\n"
+                       "At Nairon we typically help leasing teams by:\n- answering calls\n- booking tours\n"
+                       "- handing it back\nWho runs leasing at Atrium?")
+           == ("Thanks Alex.\n\nI reached out because we help leasing teams, so I figured you'd know.\n\n"
+               "At Nairon we typically help leasing teams by:\n- answering calls\n- booking tours\n"
+               "- handing it back\n\nWho runs leasing at Atrium?\n\n" + SIGN_OFF), failures)
+    # 4c · Luka, 2026-10-12 ("make sure brittany gets a new message"): a thread drafted before the
+    # intro ask existed, redrafted (`replay --redraft`): the redraft runs the intro ask too
+    a10, f10, s10, _ = run(pure_real, misread, "<p10@x>", cfg=dict(ref_cfg, pointer=False),
+                           outputs=[draft_out("Thanks Brittany! Want me to send the video?")])
+    a10.config = dataclasses.replace(a10.config, pointer=True)
+    f10.model_outputs = [{"pick": None, "why": "only executives on file", "search_query": None},
+                         draft_out("Thanks Brittany. Who runs leasing at Pure?")]
+    rd10 = a10.redraft(event(email="luka.eric+t1@naironapp.com", text=misread, mid="<p10@x>",
+                             cid="4102459", positive=True, needs=True, reply_class=None, replay=True,
+                             force_draft=True, lead_name="Brittany Testcase",
+                             company_name="Pure Real Estate Management"), apply=True)
+    _check("a redraft of an L1 thread from before the intro ask: research runs (pointer_pick), the new "
+           "draft is the INTRO ASK hamburger with no video anywhere in its prompt",
+           rd10.get("action") == "redrafted" and names(f10)[-2:] == ["pointer_pick", "reply_decision"]
+           and "INTRO ASK" in prompt(f10, "reply_decision") and "5-part hamburger" in prompt(f10, "reply_decision")
+           and video not in everything(f10, "reply_decision"), failures)
+    # 5 · the pick call fails -> today's turn, nothing remembered (the next reply may try again)
+    a5, f5, s5, r5 = run(pure, misread, "<p5@x>", outputs=[{"status": 500}, draft_out("Thanks Brittany!")])
+    st5 = s5.data.get(a5.thread_key("luka.eric+t1@naironapp.com")) or {}
+    _check("the pointer model call failing: the reply goes on as today (no POINTER ASK), the thread "
+           "remembers nothing",
+           names(f5) == ["pointer_pick", "reply_decision"] and "POINTER ASK" not in prompt(f5, "reply_decision")
+           and r5.get("decision") in ("draft", "auto_sent") and "pointer" not in st5, failures)
+    # 6 · who never gets research: an L3 who says yes; another lane; the switch off; no key and no one on file
+    l3 = dict(burton, name="Sam Head", target_level="L3")
+    _, f6, _, _ = run(l3, "Sure, sounds interesting.", "<p6@x>", outputs=[draft_out("Great", intent="yes")])
+    _, f7, _, _ = run(pure, misread, "<p7@x>", cid="4102456", outputs=[draft_out("Thanks!")])
+    _, f8, _, _ = run(pure, misread, "<p8@x>", cfg=dict(ref_cfg, pointer=False), outputs=[draft_out("Thanks!")])
+    _, f9, _, _ = run(atrium, pay, "<p9@x>", cfg={}, outputs=[draft_out("Thanks!")])
+    _check("no research for an L3 who says yes, in the podcast lane, with REPLY_POINTER off, or with nobody "
+           "on file and no Exa key: one model call each (the reply)",
+           names(f6) == ["reply_decision"] and names(f7) == ["reply_decision"]
+           and names(f8) == ["reply_decision"] and names(f9) == ["reply_decision"], failures)
+    # ...REPLY_POINTER=off restores the old turn: the L1 sees the video, no intro ask
+    _check("REPLY_POINTER=off: the L1 turn as before 2026-10-12 (video offered to the model, no INTRO ASK)",
+           video in everything(f8, "reply_decision") and "INTRO ASK" not in prompt(f8, "reply_decision"),
+           failures)
+    _check("REPLY_POINTER: on by default, 'off' disables",
+           Config.from_env({}).pointer is True and Config.from_env({"REPLY_POINTER": "off"}).pointer is False,
+           failures)
+
+    # 7 · prod shape: Attio's people at the company (read-only), the sender and a do-not-contact left out
+    class _PeopleAttio:
+        def __init__(self, records):
+            self.records, self.asked = records, []
+
+        def referencing(self, obj, attribute, ids, target_object="people"):
+            self.asked.append((obj, attribute, list(ids), target_object))
+            return list(self.records)
+
+    def rec(rid, name, title, level, persona=None, dnc=None, email=None):
+        values = {"name": [{"full_name": name}], "job_title": [{"value": title}],
+                  "target_level": [{"option": {"title": level}}],
+                  "email_addresses": [{"email_address": email}] if email else []}
+        if persona:
+            values["persona"] = [{"option": {"title": persona}}]
+        if dnc is not None:
+            values["do_not_contact"] = [{"value": dnc}]
+        return {"id": {"record_id": rid}, "values": values}
+
+    people = _PeopleAttio([rec("dev-person-0", "Brittany Testcase", "Leasing Specialist", "L1",
+                               email="luka.eric+t1@naironapp.com"),
+                           rec("p-anne", "Anne Ficeli", "President", "L4", "C-suite"),
+                           rec("p-kim", "Kim Day", "Director of Leasing", "L3", "Head of leasing"),
+                           rec("p-ryan", "Ryan Wheeler", "Principal Partner", "L4", "C-suite", dnc=True),
+                           rec("p-gail", "Gail Lopez", "Property Manager", "L1")])
+    prod_lead = {"source": "attio", "person": {"target_level": "L1", "job_title": "Leasing Specialist"},
+                 "company": {"name": "Pure Real Estate Management", "employee_range": "11-50"},
+                 "name": "Brittany Testcase"}
+    a10, f10, _, r10 = run(dict(prod_lead, company=dict(prod_lead["company"], colleagues=[])), misread,
+                           "<p10@x>", attio=people,
+                           outputs=[{"pick": "c1", "why": "head of leasing", "search_query": None},
+                                    draft_out("Does Kim Day run leasing at Pure?")])
+    pick10 = prompt(f10, "pointer_pick")
+    _check("prod: Attio people at the company by reference (companies), read-only; the sender and a "
+           "do-not-contact and the President left out; only Kim (head of leasing) offered; the size goes to "
+           "the model",
+           people.asked == [("people", "company", ["dev-company-0"], "companies")]
+           and "c1 · Kim Day · Director of Leasing · level L3" in pick10 and "Anne Ficeli" not in pick10
+           and "Ryan Wheeler" not in pick10
+           and "Gail Lopez" not in pick10 and "Brittany Testcase ·" not in pick10.split("Candidates")[1]
+           and "size: 11-50" in pick10 and r10.get("decision") == "draft", failures)
 
 
 def _selftest_concurrency(failures: list[str], make, event, history, yes_out: dict,
@@ -9981,6 +10768,10 @@ def selftest() -> list[str]:
                                         "ref_cfg": ref_cfg, "sheet_cfg": sheet_cfg,
                                         "original_sent": original_sent, "rewrite_for": rewrite_for},
                                        failures)
+    _pointer_selftest({"make": make, "event": event, "history": history, "ref_cfg": ref_cfg,
+                       "sheet_cfg": sheet_cfg, "logs": logs}, failures)
+    _short_company_selftest({"make": make, "event": event, "history": history, "ref_cfg": ref_cfg,
+                             "sheet_cfg": sheet_cfg}, failures)
 
     print("replay --objection and add-followup (2026-10-08)")
     _check("replay --objection (John): soft no -> compact thread + draft (replay + objection reasons), "
@@ -10414,6 +11205,17 @@ def selftest() -> list[str]:
     _check("plus-addressed test lead resolves to the base persona",
            (dev_fixtures.lookup("LukaEric+t2@NaironApp.com") or {}).get("name") == "Dana Podcast"
            and dev_fixtures.lookup("stranger@naironapp.com") is None, failures)
+    wp1 = dev_fixtures.lookup("Luka.Eric+WP1@naironapp.com") or {}
+    rec_wp1 = dev_fixtures.DevFixtureAttio().resolve_by("people", "email_addresses",
+                                                        "luka.eric+l1a@naironapp.com") or {}
+    _check("an exact fixture address wins over its base persona (2026-10-12): +wp1 is Jennifer with her "
+           "colleagues, +l1a resolves to Brittany (L1) on the ingest side, +t3 is still Sam",
+           wp1.get("name") == "Jennifer Testcase" and wp1.get("target_level") == "L3"
+           and any(c.get("name") == "Marcia Hayward" for c in (wp1.get("company") or {}).get("colleagues") or [])
+           and (rec_wp1.get("values") or {}).get("name") == [{"full_name": "Brittany Testcase"}]
+           and (rec_wp1.get("values") or {}).get("target_level") == [{"option": {"title": "L1"}}]
+           and (dev_fixtures.lookup("luka.eric+t3@naironapp.com") or {}).get("name") == "Sam Sales",
+           failures)
     _check("thread keys stay per exact address",
            a1.thread_key("lukaeric+t2@naironapp.com") != a1.thread_key("lukaeric@naironapp.com"),
            failures)

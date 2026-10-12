@@ -78,6 +78,11 @@ kompozy.io/brand-voice/banned-words.
 7. **The podcast is about AI in property management.** Operators talking about
    what AI actually changes on the ground. Their stories are a way in, not the
    subject. Copy leans AI.
+8. **Never a company's full name, in any email (Luka, 2026-10-12).** "PLEASE
+   NEVER USE THE ENTIRE COMPANIES NAME!!! THIS SHOULD BE just 'leasing at
+   Atrium'". The name people say: "Atrium", never "Atrium Management
+   Company". Fast reply enforces it in code (`reply_text.fix_company_names`);
+   hooks already never name the company (`judge:company_named`).
 
 ## The review loop (Luka's choice, 2026-09-04: in Attio, not sheets)
 

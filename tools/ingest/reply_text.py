@@ -186,3 +186,119 @@ def split_name(name: str | None) -> tuple[str, str]:
         return "", ""
     parts = value.split()
     return parts[0], (parts[-1] if len(parts) > 1 else "")
+
+
+# ───────────────────────────────────────────── company names in our copy
+#
+# Luka, 2026-10-12, on "Would Adam Wonus be the one who runs leasing at
+# Atrium Management Company?": "PLEASE NEVER USE THE ENTIRE COMPANIES NAME!!!
+# THIS SHOULD BE just 'leasing at Atrium'". Every email we write says the
+# name a person would say. Enforced here, in code, not only in prompts.
+# (A list of its own: `tools/research/judge.py` LEGAL_SUFFIXES and
+# `tools/finder/rank.py` _LEGAL_SUFFIXES match names, they don't shorten them,
+# and neither holds the business words below.)
+
+GENERIC_COMPANY_WORDS = frozenset({
+    # legal
+    "llc", "inc", "corp", "co", "ltd", "lp", "llp", "plc", "holdings", "group",
+    # business
+    "management", "mgmt", "company", "property", "properties", "realty", "residential",
+    "apartments", "communities", "partners", "services",
+})
+_GENERIC_PAIRS = (("real", "estate"),)
+_PARENTHETICAL = re.compile(r"\s*[(\[][^)\]]*[)\]]")
+_DBA = re.compile(r"(?i)[\s,]+\b(d/?b/?a|doing business as)\b.*$")
+_LEADING_THE = re.compile(r"(?i)^the\s+")
+_WORD_EDGE = " ,.;:&-/"
+# A URL or an address is never rewritten (`fix_company_names`).
+_ADDRESS_OR_URL = re.compile(r"(?i)(https?://\S+|www\.\S+|[\w.+'-]+@[\w-]+(?:\.[\w-]+)+)")
+
+
+def _norm_word(word: str) -> str:
+    return re.sub(r"[^\w&'-]", "", word).lower()
+
+
+def _company_steps(name: str | None) -> list[str]:
+    """The name, cleaned, then each shorter form trailing generic words
+    leave, longest first. The last item is the short name, except when the
+    name is generic words only (then just the cleaned name)."""
+    value = re.sub(r"\s+", " ", str(name or "")).strip()
+    if not value:
+        return []
+    steps = [value]
+    value = _DBA.sub("", _PARENTHETICAL.sub("", value)).strip(_WORD_EDGE)
+    value = _LEADING_THE.sub("", value).strip(_WORD_EDGE)
+    if not value:
+        return steps
+    words = value.split(" ")
+    norms = [_norm_word(w) for w in words]
+    pair_words = {w for pair in _GENERIC_PAIRS for w in pair}
+    if not any(n and n not in GENERIC_COMPANY_WORDS and n not in pair_words for n in norms):
+        return [steps[0]]       # generic words only: "Property Management Inc" stays
+    out = [value]
+    while len(words) > 1:
+        if tuple(norms[-2:]) in _GENERIC_PAIRS and len(words) > 2:
+            cut = 2
+        elif norms[-1] in GENERIC_COMPANY_WORDS or not norms[-1]:
+            cut = 1
+        else:
+            break
+        words, norms = words[:-cut], norms[:-cut]
+        out.append(" ".join(words).strip(_WORD_EDGE))
+    if not any(n not in GENERIC_COMPANY_WORDS for n in norms if n) or len(out[-1]) < 2:
+        return [steps[0]]
+    return list(dict.fromkeys(s for s in steps + out if s))
+
+
+def short_company_name(name: str | None) -> str:
+    """The name people say: "Atrium Management Company" -> "Atrium",
+    "Burton Carol Management (formerly Consolidated Mgmt)" -> "Burton
+    Carol". A name of generic words only ("Property Management Inc") stays
+    as it is. Pure, no network."""
+    steps = _company_steps(name)
+    return steps[-1] if steps else ""
+
+
+def full_company_forms(full_names) -> list[tuple[str, str]]:
+    """`(form, short)` for every form longer than its short name, longest
+    first: the full name, the name without its parenthetical, each step
+    of trimming generic words."""
+    pairs: dict[str, str] = {}
+    for name in [full_names] if isinstance(full_names, str) else (full_names or []):
+        steps = _company_steps(name)
+        if not steps:
+            continue
+        short = steps[-1]
+        for form in steps[:-1]:
+            if len(form) > len(short) and form.lower() != short.lower():
+                pairs.setdefault(form, short)
+    return sorted(pairs.items(), key=lambda p: -len(p[0]))
+
+
+def _form_pattern(form: str) -> re.Pattern:
+    words = [w for w in re.split(r"[\s,]+", form.strip()) if w]
+    body = r"[\s,]+".join(re.escape(w.rstrip(".")) + (r"\.?" if i < len(words) - 1 else "")
+                          for i, w in enumerate(words))
+    return re.compile(r"(?i)(?<![\w@./-])" + body + r"(?![\w@-])")
+
+
+def fix_company_names(text: str | None, full_names) -> str:
+    """Every full form of the company's name in `text` becomes the short
+    one ("leasing at Atrium Management Company" -> "leasing at Atrium"),
+    case-insensitive, whole words, longest form first. The short name, a
+    URL and an email address are left alone."""
+    text = str(text or "")
+    forms = full_company_forms(full_names)
+    if not text or not forms:
+        return text
+    pieces = _ADDRESS_OR_URL.split(text)
+    for i in range(0, len(pieces), 2):          # odd pieces are URLs / addresses
+        for form, short in forms:
+            pieces[i] = _form_pattern(form).sub(short, pieces[i])
+    return "".join(pieces)
+
+
+def has_full_company_name(text: str | None, full_names) -> bool:
+    """A full form is still in `text` (outside URLs and addresses)."""
+    plain = _ADDRESS_OR_URL.sub(" ", str(text or ""))
+    return any(_form_pattern(form).search(plain) for form, _ in full_company_forms(full_names))

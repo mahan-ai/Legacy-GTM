@@ -52,7 +52,7 @@ INSTRUCTIONS = ("This is a reply to a cold sales email. Pick the one option that
                 "describes what the reply says.")
 
 # Option -> rubric. The option names are the vocabulary `events.py` acts on
-# (auto-reply, positive, negative); the rubric is what Jev reads.
+# (auto-reply, positive, negative, wrong person); the rubric is what Jev reads.
 REPLY_TYPES: dict[str, str] = {
     "interested": "wants to talk or learn more, says yes, or asks to be contacted later "
                   "(e.g. \"try back next week\")",
@@ -60,9 +60,18 @@ REPLY_TYPES: dict[str, str] = {
     "not_interested": "declines or says it is not relevant",
     "unsubscribe": "asks to be removed or not emailed again",
     "referral": "points to a different person to contact",
+    # Luka, 2026-10-12 (Jennifer Millican: "I do not oversee those
+    # communities..." read not_interested 0.61): a person who still works
+    # there but isn't the one for this is a wrong person by company
+    # structure, never a no and never a data problem (left_company is the
+    # data problem: the contact itself is out of date).
+    "wrong_person": "a person who still works there says this is not theirs to handle: they don't "
+                    "oversee that property, region or communities, work in a different department, "
+                    "or say we have them confused with someone else",
     "question": "asks something without clear interest either way",
     "out_of_office": "automatic away, vacation or leave message",
-    "left_company": "says this person no longer works there or the inbox is closed or unmonitored",
+    "left_company": "says this person no longer works there, or the inbox is closed or unmonitored "
+                    "(the contact itself is out of date)",
     "bounce_or_block": "delivery failure, blocked or rejected message, mailbox full",
     "other_human": "anything else written by a person",
 }
@@ -246,8 +255,9 @@ def selftest() -> list[str]:
     _check("model jev-latest by default", body["model"] == "jev-latest", failures)
     _check("one choice question, reply_type, never yes/no",
            list(body["questions"]) == [QUESTION] and question["type"] == "choice", failures)
-    _check("the ten options, each with its rubric",
-           list(question["criteria"]) == list(REPLY_TYPES) and len(REPLY_TYPES) == 10
+    _check("the eleven options, each with its rubric (wrong_person since 2026-10-12)",
+           list(question["criteria"]) == list(REPLY_TYPES) and len(REPLY_TYPES) == 11
+           and "wrong_person" in REPLY_TYPES
            and all(question["criteria"].values()), failures)
     _check(f"state truncated to {MAX_STATE_CHARS} characters",
            len(body["state"]) == MAX_STATE_CHARS and body["state"].startswith("Thanks, try back"),

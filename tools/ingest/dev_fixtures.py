@@ -11,10 +11,12 @@ mailboxes, which are not in Attio.
 `events.EventSink` makes. It holds no key and has no network code at all,
 so nothing it does can reach Attio:
 
-- a person resolves only when their email's base address is in the
-  fixture (case-insensitive, a Gmail-style `+tag` ignored, so
-  `lukaeric+t2@naironapp.com` is the `lukaeric@naironapp.com` persona);
-  any other email is unknown, with no Attio call;
+- a person resolves only when their email is in the fixture: an exact
+  address first (so a `+tag` can be its own persona, the 2026-10-12
+  pointer-ask personas), else the base address (case-insensitive, a
+  Gmail-style `+tag` ignored, so `lukaeric+t2@naironapp.com` is the
+  `lukaeric@naironapp.com` persona); any other email is unknown, with no
+  Attio call;
 - every write (person, enrollment and company merges, tasks) is a no-op
   recorded in `writes`, which the Lambda returns in the webhook result.
 
@@ -47,16 +49,27 @@ def load(path: str | None = None) -> list[dict]:
         return list(json.load(f).get("leads") or [])
 
 
-def lookup(email: str | None, *, path: str | None = None,
-           leads: list[dict] | None = None) -> dict | None:
-    """The fixture lead for this email's base address, or None."""
+def match(email: str | None, leads: list[dict]) -> tuple[int, dict] | None:
+    """`(index, lead)` for this email: the exact address first, else the
+    base address; None when neither is in the fixture."""
+    exact = str(email or "").strip().lower()
     wanted = base_address(email)
     if not wanted:
         return None
-    for lead in leads if leads is not None else load(path):
+    for index, lead in enumerate(leads):
+        if str(lead.get("email") or "").strip().lower() == exact:
+            return index, lead
+    for index, lead in enumerate(leads):
         if base_address(lead.get("email")) == wanted:
-            return lead
+            return index, lead
     return None
+
+
+def lookup(email: str | None, *, path: str | None = None,
+           leads: list[dict] | None = None) -> dict | None:
+    """The fixture lead for this email (exact address, else base), or None."""
+    found = match(email, leads if leads is not None else load(path))
+    return found[1] if found else None
 
 
 def _text(value) -> list[dict]:
@@ -79,6 +92,7 @@ def attio_records(lead: dict, index: int, email: str | None = None) -> dict:
         "name": [{"full_name": lead.get("name")}] if lead.get("name") else [],
         "email_addresses": [{"email_address": (email or lead.get("email") or "").lower()}],
         "job_title": _text(lead.get("job_title")),
+        "target_level": _option(lead.get("target_level")),
         "company": ref,
     }}
     company_record = {"id": {"record_id": company_id}, "values": {
@@ -108,16 +122,16 @@ class DevFixtureAttio:
         self._enrollments: dict[str, list[dict]] = {}
 
     def _records_for(self, email: str) -> dict | None:
-        wanted = base_address(email)
-        for index, lead in enumerate(self._leads):
-            if base_address(lead.get("email")) == wanted:
-                records = attio_records(lead, index, email)
-                pid = records["person"]["id"]["record_id"]
-                self._people[pid] = records["person"]
-                self._companies[records["company"]["id"]["record_id"]] = records["company"]
-                self._enrollments[pid] = [records["enrollment"]]
-                return records
-        return None
+        found = match(email, self._leads)
+        if not found:
+            return None
+        index, lead = found
+        records = attio_records(lead, index, email)
+        pid = records["person"]["id"]["record_id"]
+        self._people[pid] = records["person"]
+        self._companies[records["company"]["id"]["record_id"]] = records["company"]
+        self._enrollments[pid] = [records["enrollment"]]
+        return records
 
     # reads -------------------------------------------------------------
 

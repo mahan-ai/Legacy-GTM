@@ -32,6 +32,7 @@
 #                       deployed, idle). Default on.
 #   REPLY_AUTOSEND=off  the agent drafts everything, sends nothing. Default on.
 #   REPLY_AUTOBOOK=on   book a time the lead picks on Luka's Cal.com. Default off.
+#   REPLY_POINTER=off   no named pointer ask (pointer.py, 2026-10-12). Default on.
 #   SMARTLEAD_CATEGORY_WRITES=off  stop writing Smartlead lead categories. Default on.
 #   REFERRAL_LANES      lanes whose referrals are followed up. Default "sales".
 #   REPLY_CC            every reply the agent sends CCs this (Luka, 2026-10-08:
@@ -248,6 +249,7 @@ if [ "$FAST_REPLY" = on ]; then
   REFERRAL_LANES="${REFERRAL_LANES:-sales}" \
   EXA_API_KEY="${EXA_API_KEY:-}" \
   REPLY_AUTOBOOK="${REPLY_AUTOBOOK:-off}" \
+  REPLY_POINTER="${REPLY_POINTER:-on}" \
   SMARTLEAD_CATEGORY_WRITES="${SMARTLEAD_CATEGORY_WRITES:-on}" \
   GSHEETS_CLIENT_FILE="$HOME/.config/gsheets-oauth.json" \
   GSHEETS_TOKEN_FILE="$HOME/.config/gcp/crm-bot-token.json" \
@@ -258,7 +260,7 @@ keys = ["INGEST_BUCKET", "ATTIO_API_KEY", "SMARTLEAD_API_KEY", "OPENROUTER_API_K
         "REPLY_SEND_DELAY_SECONDS", "REPLY_MAX_AUTO_SENDS", "REPLY_AGENT_MODEL",
         "REPLY_SHEET_ID", "REPLY_SHEET_TAB", "REFERRAL_CAMPAIGNS_JSON", "REFERRAL_FIELD_FORMAT",
         "REFERRAL_ATTIO_WRITES", "REFERRAL_LANES", "EXA_API_KEY", "REPLY_AUTOBOOK",
-        "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN", "REPLY_CC"]
+        "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN", "REPLY_CC", "REPLY_POINTER"]
 env = {k: os.environ.get(k, "") for k in keys}
 # Cal.com bookings of the lead (read-only GET /v2/bookings, Bearer CAL_API_KEY):
 # booking fixes check them before any auto-booking, the chase before any touch

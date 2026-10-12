@@ -1,5 +1,5 @@
 {
-  "_doc": "Dev-only CRM stand-in for fast reply (DEV_FIXTURES=1). The test leads are our own InboxKit mailboxes, never in Attio. Matching is on the base address: case-insensitive, a Gmail-style +tag is ignored, so lukaeric+t2@naironapp.com is Dana. The lane always comes from the Smartlead campaign name, never from here. To add a lead: copy one entry, change the email and the persona. Every value here is fake.",
+  "_doc": "Dev-only CRM stand-in for fast reply (DEV_FIXTURES=1). The test leads are our own InboxKit mailboxes, never in Attio. Matching: an exact address first, else the base address (case-insensitive, a Gmail-style +tag ignored, so lukaeric+t2@naironapp.com is Dana). The lane always comes from the Smartlead campaign name, never from here. To add a lead: copy one entry, change the email and the persona. Every value here is fake, except the three named pointer ask personas (luka.eric+wp1/+l1a/+wp2, 2026-10-12): their own names are fake, but their company names and company.colleagues are real people copied read-only from Attio, so the agent's research runs on real data. Dev only, never emailed.",
   "leads": [
     {
       "email": "lukaeric@naironapp.com",
@@ -94,6 +94,253 @@
         "outcome": "Active"
       },
       "research": {}
+    },
+    {
+      "email": "luka.eric+wp1@naironapp.com",
+      "name": "Jennifer Testcase",
+      "first_name": "Jennifer",
+      "last_name": "Testcase",
+      "job_title": "Vice President, Director of Property Operations, Florida",
+      "target_level": "L3",
+      "company": {
+        "name": "Burton Carol Management",
+        "domain": "burtoncarol.com",
+        "location": "",
+        "niche": "Property Management",
+        "sub_niche": "Owner-operator",
+        "units": "",
+        "description": "Apartment owner-operator (51-250 staff).",
+        "colleagues": [
+          {
+            "name": "Lee Andrews",
+            "title": "Leasing Manager",
+            "target_level": "L2",
+            "persona": "Leasing manager",
+            "contact_status": null
+          },
+          {
+            "name": "Roger Katz",
+            "title": "Corporate Counsel and CFO",
+            "target_level": "L4",
+            "persona": "C-suite",
+            "contact_status": null
+          },
+          {
+            "name": "Michelle Inlow",
+            "title": "Leasing Specialist",
+            "target_level": "L1",
+            "persona": "Leasing agent",
+            "contact_status": null
+          },
+          {
+            "name": "Kailah Katherine",
+            "title": "Leasing Consultant",
+            "target_level": "L1",
+            "persona": "Leasing agent",
+            "contact_status": null
+          },
+          {
+            "name": "Merissa Zuknick",
+            "title": "Leasing Consultant",
+            "target_level": "L1",
+            "persona": "Leasing agent",
+            "contact_status": null
+          },
+          {
+            "name": "Lynda Ventra",
+            "title": "Leasing Specialist",
+            "target_level": "L1",
+            "persona": "Leasing agent",
+            "contact_status": null
+          },
+          {
+            "name": "Alyssa Brown",
+            "title": "Leasing Specialist",
+            "target_level": "L1",
+            "persona": "Leasing agent",
+            "contact_status": null
+          },
+          {
+            "name": "Joseph Kincaid",
+            "title": "Vice President, Director of Property Operations, Michigan",
+            "target_level": "L3",
+            "persona": "Head of operations",
+            "contact_status": null
+          },
+          {
+            "name": "Jessica Karolski",
+            "title": "Leasing Consultant",
+            "target_level": "L1",
+            "persona": "Leasing agent",
+            "contact_status": null
+          },
+          {
+            "name": "Shanda Amy",
+            "title": "Leasing Professional",
+            "target_level": "L1",
+            "persona": "Leasing agent",
+            "contact_status": null
+          },
+          {
+            "name": "Sandra Callahan",
+            "title": "Leasing Consultant",
+            "target_level": "L1",
+            "persona": "Leasing agent",
+            "contact_status": null
+          },
+          {
+            "name": "Rob Risman",
+            "title": "President and CEO",
+            "target_level": "L4",
+            "persona": "C-suite",
+            "contact_status": "Contacted - no reply"
+          },
+          {
+            "name": "Joy Anzalone",
+            "title": "Executive Vice President and COO",
+            "target_level": "L4",
+            "persona": "C-suite",
+            "contact_status": null
+          },
+          {
+            "name": "Paula Silvashy",
+            "title": "Leasing consultant",
+            "target_level": "L1",
+            "persona": "Leasing agent",
+            "contact_status": null
+          },
+          {
+            "name": "Marcia Hayward",
+            "title": "Director of Operations",
+            "target_level": "L3",
+            "persona": "Head of operations",
+            "contact_status": null
+          },
+          {
+            "name": "Carey Ferreri",
+            "title": "Regional Property Manager",
+            "target_level": "L2",
+            "persona": null,
+            "contact_status": null
+          },
+          {
+            "name": "Michelle Thompson",
+            "title": "Leasing Consultant",
+            "target_level": "L1",
+            "persona": "Leasing agent",
+            "contact_status": null
+          }
+        ]
+      },
+      "enrollment": {
+        "campaign_name": "dev-fastreply/sales/slow-listing",
+        "lane": "sales",
+        "outcome": "Active"
+      }
+    },
+    {
+      "email": "luka.eric+l1a@naironapp.com",
+      "name": "Brittany Testcase",
+      "first_name": "Brittany",
+      "last_name": "Testcase",
+      "job_title": "Leasing Specialist",
+      "target_level": "L1",
+      "company": {
+        "name": "Pure Real Estate Management",
+        "domain": "purerealestatemanagement.com",
+        "location": "",
+        "niche": "Property Management",
+        "sub_niche": "Owner-operator",
+        "units": "",
+        "description": "Residential property owner-operator (11-50 staff).",
+        "colleagues": [
+          {
+            "name": "Anne Ficeli",
+            "title": "President",
+            "target_level": "L4",
+            "persona": "C-suite",
+            "contact_status": "In sequence"
+          },
+          {
+            "name": "Lori D",
+            "title": "Leasing & Marketing Specialist",
+            "target_level": "L1",
+            "persona": "Leasing agent",
+            "contact_status": null
+          },
+          {
+            "name": "Anne Ficeli CPM",
+            "title": "President",
+            "target_level": "L4",
+            "persona": "C-suite",
+            "contact_status": null
+          },
+          {
+            "name": "Gail Lopez",
+            "title": "Property Manager",
+            "target_level": "L1",
+            "persona": null,
+            "contact_status": null
+          },
+          {
+            "name": "Ryan Wheeler",
+            "title": "Principal Partner",
+            "target_level": "L4",
+            "persona": "C-suite",
+            "contact_status": null
+          },
+          {
+            "name": "Michael Maier",
+            "title": "Principal Partner",
+            "target_level": "L4",
+            "persona": "C-suite",
+            "contact_status": null
+          }
+        ]
+      },
+      "enrollment": {
+        "campaign_name": "dev-fastreply/sales/slow-listing",
+        "lane": "sales",
+        "outcome": "Active"
+      }
+    },
+    {
+      "email": "luka.eric+wp2@naironapp.com",
+      "name": "Alex Testcase",
+      "first_name": "Alex",
+      "last_name": "Testcase",
+      "job_title": "Leasing Coordinator",
+      "target_level": "L1",
+      "company": {
+        "name": "Atrium Management Company",
+        "domain": "atriummanagement.com",
+        "location": "",
+        "niche": "Property Management",
+        "sub_niche": "Third-party PM",
+        "units": "",
+        "description": "Third-party residential property manager (51-250 staff).",
+        "colleagues": [
+          {
+            "name": "Madison Tilton",
+            "title": "Leasing Manager",
+            "target_level": "L2",
+            "persona": "Leasing manager",
+            "contact_status": "In sequence"
+          },
+          {
+            "name": "Steven Hodges",
+            "title": "Property Manager",
+            "target_level": "L1",
+            "persona": null,
+            "contact_status": null
+          }
+        ]
+      },
+      "enrollment": {
+        "campaign_name": "dev-fastreply/sales/slow-listing",
+        "lane": "sales",
+        "outcome": "Active"
+      }
     }
   ]
 }

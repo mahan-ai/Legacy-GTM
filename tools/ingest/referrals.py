@@ -45,7 +45,7 @@ LEVELS = ("L1", "L2", "L3", "L4")
 ACT_KINDS = frozenset({"replacement", "human_referral"})
 KINDS = ("replacement", "delegate", "generic_inbox", "human_referral")
 # Jev answers that make a reply worth reading for a referral.
-REFERRAL_JEV_TYPES = frozenset({"left_company", "out_of_office", "referral"})
+REFERRAL_JEV_TYPES = frozenset({"left_company", "out_of_office", "referral", "wrong_person"})
 
 # Role and shared mailboxes are never a person to follow up.
 ROLE_MAILBOXES = frozenset({

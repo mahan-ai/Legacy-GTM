@@ -18,6 +18,14 @@ From the human-copy rules (Luka's copy reviews, Sep and Oct 2026).
 5. Plain spoken words. If it is hard to say out loud, rewrite it.
 6. Warm and direct. A clear thank you is good. Flattery is not.
 7. End on one clear ask or one clear next step.
+8. Never a company's full name. Say the name people say: "leasing at
+   Atrium", never "leasing at Atrium Management Company"; "Pure", never
+   "Pure Real Estate Management" (Luka, 2026-10-12: "PLEASE NEVER USE THE
+   ENTIRE COMPANIES NAME!!!"). The prompt says which short name to use.
+9. Never comment on how fast or slow they replied. If they apologise for a
+   late reply, a plain "no worries" or just a thanks; never praise their
+   speed (2026-10-12: "appreciate you getting back to me so fast" to
+   someone who wrote "Sorry for the delayed response!").
 
 ## Banned
 

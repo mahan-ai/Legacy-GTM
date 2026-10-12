@@ -204,6 +204,7 @@ _TASK = """Write ONE opener per person below: the single personalized line of a 
 - Name exactly one listing, the listing_name given (the body that follows says "that listing").
 - Use only the facts below. No invented numbers: every number you write must appear in that person's facts. Never round, never guess a day count.
 - No em dashes or en dashes.
+- If you name the firm at all, use the name people say ("Atrium"), never its full name ("Atrium Management Company"). Luka, 2026-10-12: never the entire company name in any email.
 - Never explain their business to them: state the fact, never diagnose why it happened.
 - Never a question: no question mark anywhere. The body asks the email's one question at the end.
 - Pick the one fact that makes the strongest plain observation for this firm; do not recite every fact.

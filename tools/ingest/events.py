@@ -1052,6 +1052,13 @@ AUTO_REPLY_TYPES = frozenset({"out_of_office", "left_company", "bounce_or_block"
 # opt-out (keyword AND model agree, or Luka's button; 2026-10-09).
 POSITIVE_REPLY_TYPES = frozenset({"interested", "meeting_request"})
 NEGATIVE_REPLY_TYPES = frozenset({"not_interested", "unsubscribe"})
+# A person who still works there but isn't the one for this ("I do not
+# oversee those communities", Luka 2026-10-12): a human reply, never a no and
+# never an auto-reply. It writes the enrollment's existing "Wrong person"
+# interest_status and nothing else: no contact_status (none is neutral), the
+# account untouched. `left_company` stays the data problem (an auto-reply).
+WRONG_PERSON_REPLY_TYPES = frozenset({"wrong_person"})
+WRONG_PERSON_INTEREST = "Wrong person"
 # Independent tests found Jev's confident answers right 90-100% of the time
 # and the middle a coin flip (context/research/jev-typesafe-2026-10-05.md).
 # Below this a reading is shown to Luka but never acted on. Not yet
@@ -1762,6 +1769,12 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
             person_values["contact_status"] = status
             enroll_values["interest_status"] = mapped_interest
             enroll_values["outcome"] = outcome
+        elif (_jev_says(reply_class, WRONG_PERSON_REPLY_TYPES) and enrollment
+              and not Attio.value(enrollment, "interest_status")
+              and Attio.value(enrollment, "outcome") not in JEV_KEEPS_STATUS):
+            # Wrong person by company structure (Luka, 2026-10-12): the
+            # enrollment says so; the person and the account are untouched.
+            enroll_values["interest_status"] = WRONG_PERSON_INTEREST
         # Any other human reply writes no status: contact_status has no
         # neutral "replied" option, and "Contacted - no reply" was simply
         # wrong (Clint Thomas, 2026-10-06). Smartlead's category update,
@@ -3159,7 +3172,27 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                    "engage" not in r and not r["_tasks"] and not r["_dms"]
                    and r["_company_merges"] == 0, failures)
 
-        r_low_pos = jev_run("jev-pos-low", "Maybe, send more info?", jev_answer("interested", 0.5))
+        # A wrong person by company structure (Jennifer Millican, 2026-10-12:
+        # Jev read not_interested 0.61): the enrollment's "Wrong person" only.
+        # Never negative, never an auto-reply, the person and account untouched.
+        r_wp = jev_run("jev-wrong-person", "I do not oversee those communities...",
+                       jev_answer("wrong_person", 1.0))
+        _check("wrong_person (1.00): enrollment interest 'Wrong person', no outcome",
+               r_wp["enrollment_values"].get("interest_status") == "Wrong person"
+               and "outcome" not in r_wp["enrollment_values"], failures)
+        _check("wrong_person (1.00): no contact_status, never negative or do_not_contact",
+               "contact_status" not in r_wp["person_values"]
+               and "do_not_contact" not in r_wp["person_values"], failures)
+        _check("wrong_person (1.00): a person's reply (last_replied), company untouched",
+               r_wp["person_values"].get("last_replied") == _today()
+               and r_wp["_company_merges"] == 0, failures)
+        r_wp_low = jev_run("jev-wrong-person-low", "I'm not the right person for this, sorry.",
+                           jev_answer("wrong_person", 0.56))
+        _check("wrong_person (0.56): below the bar, writes nothing",
+               "interest_status" not in r_wp_low["enrollment_values"]
+               and "contact_status" not in r_wp_low["person_values"], failures)
+
+        r_low_pos =jev_run("jev-pos-low", "Maybe, send more info?", jev_answer("interested", 0.5))
         _check("interested at 0.50 writes no sentiment, still engages",
                "contact_status" not in r_low_pos["person_values"]
                and "interest_status" not in r_low_pos["enrollment_values"]
