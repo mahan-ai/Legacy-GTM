@@ -16,7 +16,7 @@ import os
 from typing import TYPE_CHECKING
 
 from ..ingest.ledger import LedgerError, Stage  # noqa: F401  (LedgerError: caller's contract)
-from .angles import NO_ARTIFACT_AVOID, NO_ARTIFACT_KIND, SALES_AVOID, assign_angles
+from .angles import MENTORSHIP_AVOID, NO_ARTIFACT_AVOID, NO_ARTIFACT_KIND, SALES_AVOID, assign_angles
 from .state import stop_row
 
 if TYPE_CHECKING:
@@ -172,6 +172,8 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
                 kind, skip = NO_ARTIFACT_KIND, NO_ARTIFACT_AVOID
             if people[key].get('tier') == 'sales':
                 skip = skip | SALES_AVOID
+            if people[key].get('tier') == 'mentorship':
+                skip = skip | MENTORSHIP_AVOID
             if skip:
                 avoid[key] = skip
             candidates.append((key, kind))

@@ -65,7 +65,16 @@ SALES_AVOID: frozenset[str] = frozenset({'chatgpt', 'looking for guests'})
 # theirs came up. 'none' alone fits only chatgpt: on 10-09 the second
 # no-artifact person in a chunk got no angle (write:no_angle).
 NO_ARTIFACT_KIND = 'linkedin'
-NO_ARTIFACT_AVOID: frozenset[str] = frozenset({'chatgpt'})
+# 'linkedin feed' and 'googling a topic' claim something of theirs surfaced
+# (a post, a search hit) that a no-artifact person does not have; the honest
+# forms are 'searching linkedin for a topic' and, for podcast, 'looking for
+# guests' (2026-10-12, review of the 10-12 angle fix).
+NO_ARTIFACT_AVOID: frozenset[str] = frozenset({'chatgpt', 'linkedin feed', 'googling a topic'})
+
+# A mentorship hook never mentions the podcast (judge:wrong_lane_invite), so
+# a mentorship person never opens on a podcast-guest search (13 such
+# assignments in October, each one held by the judge).
+MENTORSHIP_AVOID: frozenset[str] = frozenset({'looking for guests'})
 
 
 def _free_fits(kind: str, used: set[str], avoid: frozenset[str] = frozenset()) -> list[str]:

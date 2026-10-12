@@ -501,7 +501,14 @@ def test_write() -> None:
         podcast7 = [angles7[f'wri7{c}@x.com'] for c in 'abc']
         check("WRI-7: nobody stopped for want of an angle", state7.get(write.NO_ANGLE_FIELD), [])
         check("WRI-7: every no-artifact person has an angle", all(angles7.values()), True)
-        check("WRI-7: the three podcast people's angles are distinct", len(set(podcast7)), 3)
+        # Only the true provenance is honest for a no-artifact person (we found
+        # them searching linkedin): 'searching linkedin for a topic', plus
+        # 'looking for guests' for podcast. Never a feed post or a google hit
+        # they don't have; never the podcast-guest search for mentorship.
+        check("WRI-7: podcast angles are only the honest no-artifact ones",
+              set(podcast7) <= {'searching linkedin for a topic', 'looking for guests'}, True)
+        check("WRI-7: mentorship never gets the podcast-guest angle",
+              {angles7[f'wri7m{c}@x.com'] for c in 'ab'}, {'searching linkedin for a topic'})
         check("WRI-7: no chatgpt angle on a no-artifact person",
               'chatgpt' in angles7.values(), False)
         check("WRI-7: every angle fits a linkedin find",
@@ -511,14 +518,14 @@ def test_write() -> None:
         check("WRI-7: one prompt", len(paths7), 1)
 
         # WRI-8: twelve no-artifact podcast people in one chunk of 12 run out
-        # of the four distinct linkedin angles; they reuse, nobody stops.
+        # of the two honest no-artifact angles; they reuse, nobody stops.
         state8 = _state({f'wri8-{i:02d}': _entry(status='tiered', tier='podcast',
                                                   artifact={'kind': 'none'})
                          for i in range(12)})
         write.prepare(run, state8, batch_size=12)
         check("WRI-8: nobody stopped when angles run out", state8.get(write.NO_ANGLE_FIELD), [])
-        check("WRI-8: reuse is spread (no angle more than 3 times)",
-              max(Counter(v['angle'] for v in state8['people'].values()).values()), 3)
+        check("WRI-8: reuse is spread over the two honest angles (6 each)",
+              sorted(Counter(v['angle'] for v in state8['people'].values()).values()), [6, 6])
 
         # WRI-4: unparseable response stops the whole batch.
         state4 = _state({'wri4@x.com': _entry(status='tiered', tier='podcast',
@@ -1013,7 +1020,8 @@ def test_sales_tier() -> None:
               "'-mahan-'" in text and "never tells Luka's own story" in text, True)
         check("WRS-1: nobody stopped for want of an angle", state.get(write.NO_ANGLE_FIELD), [])
         sales_angles = {state['people'][k]['angle'] for k in ('ws-a', 'ws-b')}
-        check("WRS-1: two distinct angles for the two sales picks", len(sales_angles), 2)
+        check("WRS-1: both no-artifact sales picks get the honest linkedin-search angle",
+              sales_angles, {'searching linkedin for a topic'})
         check("WRS-1: no chatgpt or guest-search angle on a sales pick",
               sales_angles & {'chatgpt', 'looking for guests'}, set())
 
