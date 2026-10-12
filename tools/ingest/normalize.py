@@ -420,6 +420,55 @@ def not_a_person(name: str | None) -> bool:
         or any(t in NOT_A_PERSON_WORDS for t in tokens))
 
 
+def _letters(word: str) -> int:
+    return sum(ch.isalpha() for ch in word)
+
+
+def _given_after_initials(words: list[str], *, surname_last: bool) -> str:
+    """The first word of 2+ letters after the leading initials ("C",
+    "P."); '' when there is none. With `surname_last` the final word is the
+    surname and is never returned ("J Smith" gives '')."""
+    i = 0
+    while i < len(words) and _letters(words[i]) < 2:
+        i += 1
+    rest = words[i:-1] if surname_last else words[i:]
+    return rest[0] if rest else ''
+
+
+def greeting_first_name(name_entry: dict | None) -> str:
+    """The first name to greet a person by, from their Attio `name` entry
+    ({first_name, last_name, full_name}). The ONE rule for every greeting:
+    dispatch's lead payload (email and LinkedIn, so review and the LinkedIn
+    render too) and the planner's `fill.first_name`.
+
+    - A normal first name is returned as stored ("Mia").
+    - A whole name stored in first_name with no last_name ("Jim Miller"):
+      its first word (bug sweep 2026-10-09 #19).
+    - A leading initial ("C", "P.") uses the next real word, from
+      first_name ("C David" -> "David") or else full_name ("C David Barton"
+      -> "David"), never the surname. "Hi C," went out to C David Barton
+      (test batch 2026-10-10).
+    - No first_name: the first word of full_name (the planner's old rule).
+    - '' when no name of 2+ letters is left ("J", "J Smith"): the caller
+      holds the person rather than greet an initial."""
+    entry = name_entry or {}
+    first = str(entry.get('first_name') or '').strip()
+    last = str(entry.get('last_name') or '').strip()
+    full_words = str(entry.get('full_name') or '').split()
+    words = first.split()
+    if not words:
+        if full_words and _letters(full_words[0]) >= 2:
+            return full_words[0]
+        return _given_after_initials(full_words, surname_last=True)
+    if _letters(words[0]) >= 2:
+        if len(words) > 1 and not last:
+            return words[0]
+        return first
+    # A blank last_name means first_name holds the whole name, surname last.
+    return (_given_after_initials(words, surname_last=not last)
+            or _given_after_initials(full_words, surname_last=True))
+
+
 def clean_job_title(raw: str | None) -> str | None:
     if not raw:
         return None

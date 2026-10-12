@@ -1046,6 +1046,9 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
     # purely within this run since no `Gates.account_views` is given.)
     email_lead = Lead(person=_person("p-fx-email", email=None), company=None)
     firstname_lead = Lead(person=_person("p-fx-firstname", first="Mitch Walters"), company=None)
+    # `preflight:no_first_name` (2026-10-12): a lone initial, nothing to greet.
+    nofirstname_lead = Lead(person=_person("p-fx-nofirstname", first="J", last="Smith",
+                                           email="fx-j@x.example"), company=None)
     # WP15: the code emitted here is `preflight:in_campaign` (provider-
     # neutral — a judge never names a vendor); `preflight:in_instantly` is
     # retained in the closed vocabulary only so historical reports still
@@ -1104,7 +1107,7 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
                        linkedin="https://www.linkedin.com/in/seqmissing"),
         company=None, channel="LinkedIn", campaign_codes=("sequence_missing",))
 
-    batch1 = [email_lead, firstname_lead, in_instantly_lead, icp_lead, hook_lead,
+    batch1 = [email_lead, firstname_lead, nofirstname_lead, in_instantly_lead, icp_lead, hook_lead,
              *batchcap_leads, coll_first, coll_second,
              dnc_lead, no_profile_lead, no_seat_lead, seq_missing_lead]
     stage.arrive([l.record_id for l in batch1])

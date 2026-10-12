@@ -921,7 +921,12 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
                              else f"email_verification is {v}, not Verified or Catch-all"))
 
     first = payload["first_name"]
-    if not real_first_name(first, Attio.value(person, "name")):
+    if not first:
+        # `greeting_first_name` found nothing to greet ("J", "J Smith"):
+        # held, never "Hi J," (2026-10-12).
+        failures.append(("no_first_name",
+                         f"no usable first name in {Attio.value(person, 'name')!r}"))
+    elif not real_first_name(first, Attio.value(person, "name")):
         failures.append(("first_name", f"first_name {first!r} is not a single name"))
 
     if in_campaigns:

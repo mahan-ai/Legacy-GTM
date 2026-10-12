@@ -421,6 +421,24 @@ def test_review_and_expiry_holds_are_not_a_failed_batch() -> None:
           verdict({**base, "held_fact_expired": 2})[0], 0)
 
 
+def test_render_greets_by_greeting_first_name() -> None:
+    """Test batch 2026-10-10: "Hi C," went to C David Barton. The review text
+    is rendered from dispatch's own payload, so it greets "David"; a lone
+    initial leaves nothing to greet and is held, never shown half-filled."""
+    barton = _person("p1", "C", "Barton", "barton@x.example", company="co-1",
+                     hook="loved your episode")
+    barton["values"]["name"][0]["full_name"] = "C David Barton"
+    lone = _person("p2", "J", "", "j@x.example", company="co-2", hook="loved your episode")
+    routing = {PERSON_CAMPAIGN_KEY: {"p1": "cid-hook", "p2": "cid-hook"}}
+    result, _, led = _render([barton, lone], routing)
+    check("C David Barton's review email greets David",
+          [r["text"] for r in result["renders"]],
+          [HOOK_TEXT.replace("hi Eve", "hi David")])
+    check("a lone initial is held, not rendered half-filled",
+          [(r["id"], r["reason"]) for r in _stage(led)["stopped"]],
+          [("p2", "review:missing_variable")])
+
+
 def main() -> int:
     for fn in (
         test_render_dry_writes_nothing_and_accounts_for_everyone,
@@ -436,6 +454,7 @@ def main() -> int:
         test_gate_catches_copy_changed_after_approval,
         test_failed_render_never_sends_unseen_text,
         test_review_and_expiry_holds_are_not_a_failed_batch,
+        test_render_greets_by_greeting_first_name,
     ):
         fn()
     if FAILURES:

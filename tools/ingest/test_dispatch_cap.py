@@ -76,7 +76,9 @@ def _build(*, hook_overrides: dict[str, str] | None = None):
             kw = {}
             if pid in hook_overrides:
                 kw["hook_status"] = hook_overrides[pid]
-            p = _person(pid, label, str(i), f"{pid}@x.example",
+            # "Pat", never the bare label: a one-letter first name is held
+            # (preflight:no_first_name, 2026-10-12).
+            p = _person(pid, "Pat", str(i), f"{pid}@x.example",
                        company=co_id, seniority=seniority, **kw)
             rows.append(p)
         people_by_label[label] = rows
@@ -277,12 +279,12 @@ def test_dispatch_max_push_cap_spans_channels() -> None:
     for i in range(5):
         co = _company(f"co-cap-a{i}", name=f"Cap Co A{i}")
         companies.append(co)
-        people_email.append(_person(f"p-cap-a{i}", "A", str(i), f"p-cap-a{i}@x.example",
+        people_email.append(_person(f"p-cap-a{i}", "Pat", str(i), f"p-cap-a{i}@x.example",
                                     company=f"co-cap-a{i}"))
     for i in range(5):
         co = _company(f"co-cap-b{i}", name=f"Cap Co B{i}")
         companies.append(co)
-        people_li.append(_person(f"p-cap-b{i}", "B", str(i), f"p-cap-b{i}@x.example",
+        people_li.append(_person(f"p-cap-b{i}", "Pat", str(i), f"p-cap-b{i}@x.example",
                                  company=f"co-cap-b{i}", seniority="VP",
                                  linkedin=f"https://www.linkedin.com/in/cap-b{i}",
                                  location=("WA", "US")))
@@ -334,7 +336,7 @@ def _shared_segment(n: int = 4):
     for i in range(n):
         co = _company(f"co-S{i}", name=f"Co S{i}")
         companies.append(co)
-        people.append(_person(f"p-S{i}", "S", str(i), f"p-S{i}@x.example",
+        people.append(_person(f"p-S{i}", "Pat", str(i), f"p-S{i}@x.example",
                               company=f"co-S{i}", seniority="Owner/Founder"))
     key = segment_key(people[0], companies[0])[0]
     campaigns = {

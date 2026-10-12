@@ -123,6 +123,11 @@ REASONS: dict[str, frozenset[str]] = {
     'preflight': frozenset({
         'preflight:email',
         'preflight:first_name',
+        # 2026-10-12: no usable first name at all (`normalize.
+        # greeting_first_name` returned '': a lone initial like "J", or "J
+        # Smith"). Held rather than greeted "Hi J,"; distinct from
+        # `preflight:first_name`, a first name present but not one name.
+        'preflight:no_first_name',
         # WP15 (design §1.9 row 66): `preflight:in_campaign` is the code a
         # judge now emits for "already in a live campaign on this
         # provider" — provider-neutral, so a judge never names a vendor.
@@ -407,7 +412,7 @@ FLAGS: dict[str, frozenset[str]] = {
 # pre-existing one of the four).
 PREFLIGHT_PRECEDENCE = (
     'lead_cap', 'do_not_contact', 'email', 'no_profile_url', 'recipient_country',
-    'first_name',
+    'no_first_name', 'first_name',
     'in_campaign', 'no_seat', 'seat_cannot_pace', 'sequence_missing',
     'account_blocked', 'account_engaged', 'account_cooling',
     'slice_active', 'account_cap',
@@ -423,6 +428,7 @@ PREFLIGHT_PRECEDENCE = (
 # cannot express `gate:*`.
 PREFLIGHT_CODE = {
     'email': 'preflight:email', 'first_name': 'preflight:first_name',
+    'no_first_name': 'preflight:no_first_name',
     'in_campaign': 'preflight:in_campaign',
     'in_instantly': 'preflight:in_instantly', 'icp': 'preflight:icp',
     'hook': 'preflight:hook',

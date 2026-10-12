@@ -1553,7 +1553,9 @@ def test_dispatch_gate() -> None:
     def batch5():
         return [_person("p-a", "Dana", "Whitfield", "dana@a.com", company="c-1"),
                 _person("p-b", "Eli", "Stone", "eli@b.com", company="c-2"),
-                _person("p-c", "Mitch Walters", "", "mitch@c.com", company="c-3"),
+                # "Mitch," not "Mitch Walters": a whole name in first_name is
+                # now greeted by its first word (normalize.greeting_first_name).
+                _person("p-c", "Mitch,", "", "mitch@c.com", company="c-3"),
                 _person("p-d", "Rae", "Kim", "rae@d.com", company="c-4"),
                 _person("p-e", "Sam", "Park", "sam@a.com", company="c-1")]
     key = segment_key(batch5()[0], cos["c-1"])[0]
@@ -1741,8 +1743,8 @@ def test_dispatch_gate() -> None:
     check("no key apply: nothing routed", (r["routed"], log), (0, []))
 
     # Holds never skew the A/B split: the even split is over who actually goes.
-    six = four + [_person("p-5", "Mitch Walters", "", "5@x5.com", company="c-5"),
-                  _person("p-6", "Jo Bloggs", "", "6@x6.com", company="c-6")]
+    six = four + [_person("p-5", "Mitch,", "", "5@x5.com", company="c-5"),
+                  _person("p-6", "Jo,", "", "6@x6.com", company="c-6")]
     attio, inst, log = fakes(campaigns=two, membership={}, people=six)
     r = dispatcher(attio, inst).execute({key: ["cid-a", "cid-b"]})
     check("holds do not skew the split",
@@ -3824,7 +3826,7 @@ def test_ledger_dispatch_stations() -> None:
                                 company="co-live-4")
     p_ininstantly = _person("p-ininstantly", "In", "Stant", "in@x5.example",
                             company="co-live-5")
-    p_firstname = _person("p-firstname", "Mitch Walters", "", "mw@x6.example",
+    p_firstname = _person("p-firstname", "Mitch,", "", "mw@x6.example",
                           company="co-live-6")
     p_hook = _person("p-hook", "Hu", "Ook", "hook@x7.example", company="co-hook", hook=None)
 
@@ -4164,7 +4166,10 @@ def test_ledger_dispatch_stations() -> None:
                              "gate:account_cap", "gate:slice_active", "preflight:account_cap",
                              "preflight:in_instantly", "preflight:no_seat",
                              "preflight:sequence_missing", "preflight:no_profile_url",
-                             "preflight:do_not_contact"})
+                             "preflight:do_not_contact",
+                             # 2026-10-12: its dedicated fixture is
+                             # `test_greeting_first_name_at_dispatch`.
+                             "preflight:no_first_name"})
     check("preflight: every reachable reason has a fixture", set(pr), expected_preflight)
     for reason, ids in pr.items():
         check(f"preflight: {reason} lands once", len(ids), 1)
@@ -4972,7 +4977,7 @@ def test_preflight_multi_code_precedence() -> None:
     from .preflight import Lead, judge_lead
     from .reasons import PREFLIGHT_PRECEDENCE
 
-    person = _person("p-multi-code", "Mitch Walters", "", "mw@multicode.example", hook=None)
+    person = _person("p-multi-code", "Mitch,", "", "mw@multicode.example", hook=None)
     lead = Lead(person=person, company=None, needs_hook=True, blocked=None)
     failures, _flags = judge_lead(lead, icp=_ICP, in_campaigns=set())
     codes = [c for c, _ in failures]
@@ -4986,6 +4991,97 @@ def test_preflight_multi_code_precedence() -> None:
           first[0], "first_name")
     detail = first[1] + ("; also failed: " + ", ".join(rest) if rest else "")
     check("multi-code detail also names the hook failure", "hook" in detail, True)
+
+
+def test_greeting_first_name() -> None:
+    """Test batch 2026-10-10: C David Barton's email opened "Hi C,". One
+    rule, `normalize.greeting_first_name`, for every greeting: a leading
+    initial uses the next real word, never the surname; nothing usable
+    gives ''."""
+    from .normalize import greeting_first_name
+
+    for entry, want in (
+            ({"first_name": "C", "last_name": "Barton", "full_name": "C David Barton"}, "David"),
+            ({"first_name": "C David", "last_name": "Barton", "full_name": "C David Barton"},
+             "David"),
+            ({"first_name": "C", "last_name": "", "full_name": "C David Barton"}, "David"),
+            ({"first_name": "C David Barton", "last_name": "", "full_name": "C David Barton"},
+             "David"),
+            ({"first_name": "P.", "last_name": "Bramble", "full_name": "P. David Bramble"},
+             "David"),
+            ({"first_name": "P David", "last_name": "Bramble", "full_name": "P David Bramble"},
+             "David"),
+            ({"first_name": "Jim Miller", "last_name": "", "full_name": "Jim Miller"}, "Jim"),
+            ({"first_name": "J", "last_name": "", "full_name": "J"}, ""),
+            ({"first_name": "J", "last_name": "Smith", "full_name": "J Smith"}, ""),
+            ({"first_name": "J Smith", "last_name": "", "full_name": "J Smith"}, ""),
+            ({"first_name": "C.", "last_name": "Barton", "full_name": "C. D. Barton"}, ""),
+            ({"first_name": "Dana", "last_name": "Whitfield", "full_name": "Dana Whitfield"},
+             "Dana"),
+            ({"first_name": "Mary Ann", "last_name": "Lee"}, "Mary Ann"),
+            ({"first_name": "Jo", "last_name": "Xu"}, "Jo"),
+            ({"first_name": "", "last_name": "", "full_name": "Jane Doe"}, "Jane"),
+            ({}, ""), (None, "")):
+        check(f"greeting_first_name {entry!r}", greeting_first_name(entry), want)
+
+
+def test_greeting_first_name_at_dispatch() -> None:
+    """The lead payload greets by `greeting_first_name` on BOTH channels, and
+    a person left with no usable first name is held at pre-flight under
+    `preflight:no_first_name`, never pushed."""
+    from .dispatch import Dispatcher, lead_payload, segment_key
+
+    def person(rid, first, last, full, email, company):
+        p = _person(rid, first, last, email, company=company,
+                    linkedin=f"https://www.linkedin.com/in/{rid}")
+        p["values"]["name"][0]["full_name"] = full
+        return p
+
+    cos = {f"co-gfn-{i}": _company(f"co-gfn-{i}", name=f"Greeting Co {i}") for i in range(1, 6)}
+    barton = person("p-barton", "C", "Barton", "C David Barton", "barton@x1.example", "co-gfn-1")
+    bramble = person("p-bramble", "P.", "Bramble", "P. David Bramble", "pb@x2.example",
+                     "co-gfn-2")
+    miller = person("p-miller", "Jim Miller", "", "Jim Miller", "jim@x3.example", "co-gfn-3")
+    lone = person("p-lone", "J", "", "J", "j@x4.example", "co-gfn-4")
+    dana = person("p-dana", "Dana", "Whitfield", "Dana Whitfield", "dana@x5.example", "co-gfn-5")
+
+    payload = lead_payload(barton, cos["co-gfn-1"])
+    check("email payload: C David Barton is greeted David", payload["first_name"], "David")
+    li = lead_payload(barton, cos["co-gfn-1"], channel="LinkedIn")
+    check("LinkedIn payload: C David Barton is greeted David, built-in and variable",
+          (li["first_name"], li["custom_variables"]["first_name"]), ("David", "David"))
+    check("P. David Bramble is greeted David",
+          lead_payload(bramble, cos["co-gfn-2"])["first_name"], "David")
+    check("Jim Miller in first_name is greeted Jim",
+          lead_payload(miller, cos["co-gfn-3"])["first_name"], "Jim")
+    check("a lone initial leaves no first name", lead_payload(lone, cos["co-gfn-4"])["first_name"], "")
+    check("a normal name is unchanged",
+          (lead_payload(dana, cos["co-gfn-5"])["first_name"],
+           lead_payload(dana, cos["co-gfn-5"])["last_name"]), ("Dana", "Whitfield"))
+
+    class _Capturing(_FakeInstantly):
+        def __init__(self, *a, **kw):
+            super().__init__(*a, **kw)
+            self.leads: list[dict] = []
+
+        def add_lead(self, cid, lead):
+            self.leads.append(lead)
+            return super().add_lead(cid, lead)
+
+    people = [barton, bramble, miller, lone, dana]
+    attio = _FakeAttio(people, cos.values(), [])
+    inst = _Capturing({"cid-a": _campaign()}, membership={})
+    key = segment_key(barton, cos["co-gfn-1"])[0]
+    report = Dispatcher(attio, inst, icp=_ICP).execute({key: ["cid-a"]})
+    preflight_stage = next(s for s in report["ledger"] if s["name"] == "preflight")
+    check("the lone initial is held preflight:no_first_name, nobody else is held",
+          [(r["id"], r["reason"]) for r in preflight_stage["stopped"]],
+          [("p-lone", "preflight:no_first_name")])
+    check("pushed with the greeting name, the lone initial never pushed",
+          sorted((l["email"], l["first_name"]) for l in inst.leads),
+          [("barton@x1.example", "David"), ("dana@x5.example", "Dana"),
+           ("jim@x3.example", "Jim"), ("pb@x2.example", "David")])
+    check("the run balances", report["balanced"], True)
 
 
 class _UnbalancedDispatcher:
@@ -5653,6 +5749,8 @@ def main() -> int:
                    test_screen_open_deal_company_variant,
                    test_screen_slice_active_unclassified_pair,
                    test_preflight_multi_code_precedence,
+                   test_greeting_first_name,
+                   test_greeting_first_name_at_dispatch,
                    test_ledger_unbalanced_exits_one, test_dispatch_exit_codes,
                    test_finder_mapping, test_enrich_slice, test_ledger_finder_stations,
                    # WP15 U1 — provider-neutral enrollment writes and reads.

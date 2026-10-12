@@ -60,6 +60,7 @@ from tools.ingest import account_state
 from tools.ingest.attio import Attio
 from tools.ingest.dispatch import use_case_token
 from tools.ingest.enrich import FUNCTION as ROLE_FUNCTION
+from tools.ingest.normalize import greeting_first_name
 
 from . import allocate, reasons
 from .models import (
@@ -337,19 +338,12 @@ def tried_use_cases(person_id: str, enrollments: list[dict]) -> frozenset[str]:
 
 
 def first_name(person: dict) -> str:
-    """The record's `first_name`, else the first word of `full_name` (the
-    rule `tools.finder.contact._name` uses); '' when neither is set."""
+    """The name the email greets this person by: dispatch's own rule,
+    `tools.ingest.normalize.greeting_first_name` ("C David Barton" ->
+    "David", "Jim Miller" in first_name -> "Jim"); '' when no usable name
+    is left."""
     entries = (person.get('values') or {}).get('name') or []
-    entry = entries[0] if entries else {}
-    first = (entry.get('first_name') or '').strip()
-    if first and ' ' in first and not (entry.get('last_name') or '').strip():
-        # The whole name stored in first_name ("Jim Miller"): its first word,
-        # as `tools.finder.contact._name` splits it (bug sweep 2026-10-09 #19).
-        return first.split()[0]
-    if first:
-        return first
-    words = (entry.get('full_name') or '').split()
-    return words[0] if words else ''
+    return greeting_first_name(entries[0] if entries else None)
 
 
 def l3_first_name(heads: list[tuple[dict, str]], rank_fn: RankFn | None) -> str:

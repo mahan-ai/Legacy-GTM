@@ -1468,6 +1468,24 @@ def test_first_name_whole_name_in_first() -> None:
             FAILURES.append(f"first_name: {got!r} != {want!r}")
 
 
+def test_first_name_leading_initial() -> None:
+    """Test batch 2026-10-10: "C David Barton" was greeted "Hi C,". A leading
+    initial uses the next real word; a lone initial gives '' (never named)."""
+    def rec(first, last, full=None):
+        entry = {'first_name': first, 'last_name': last}
+        if full is not None:
+            entry['full_name'] = full
+        return {'values': {'name': [entry]}}
+    for got, want in ((fill_mod.first_name(rec('C', 'Barton', 'C David Barton')), 'David'),
+                      (fill_mod.first_name(rec('P David', 'Bramble', 'P David Bramble')), 'David'),
+                      (fill_mod.first_name(rec('P.', 'Bramble', 'P. David Bramble')), 'David'),
+                      (fill_mod.first_name(rec('J', '', 'J')), ''),
+                      (fill_mod.first_name(rec('J', 'Smith', 'J Smith')), ''),
+                      (fill_mod.first_name(rec('Dana', 'Whitfield', 'Dana Whitfield')), 'Dana')):
+        if got != want:
+            FAILURES.append(f"first_name (initial): {got!r} != {want!r}")
+
+
 TESTS = [
     test_pick_accounts_nobody_found_is_skipped,
     test_spec_universe_every_person_lands_in_its_bucket,
@@ -1518,6 +1536,7 @@ TESTS = [
     test_flag_unqueued_flags_missing,
     test_zero_writes,
     test_first_name_whole_name_in_first,
+    test_first_name_leading_initial,
 ]
 
 

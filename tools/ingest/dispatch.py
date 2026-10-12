@@ -74,6 +74,7 @@ from datetime import date, datetime, timezone
 from .attio import Attio, AttioError
 from . import events as _events
 from .ledger import Ledger, LedgerError
+from .normalize import greeting_first_name
 from .qualify import load_icp
 from .queue import LIST_NAME, LIST_SLUG
 from .reasons import FLAGS, PREFLIGHT_CODE, PREFLIGHT_FLAG_CODE, PREFLIGHT_PRECEDENCE, REASONS
@@ -507,8 +508,12 @@ def _email(person: dict) -> str | None:
 
 
 def _names(person: dict) -> tuple[str, str]:
+    """(greeting first name, last name). The first name is
+    `normalize.greeting_first_name`: "C David Barton" is greeted "David",
+    never "C"; '' when no usable name is left, which pre-flight holds
+    (`preflight:no_first_name`)."""
     entries = (person.get("values") or {}).get("name") or []
-    first = (entries[0].get("first_name") or "") if entries else ""
+    first = greeting_first_name(entries[0]) if entries else ""
     last = (entries[0].get("last_name") or "") if entries else ""
     return first, last
 
