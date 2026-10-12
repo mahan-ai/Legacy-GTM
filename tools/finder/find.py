@@ -10,7 +10,7 @@ across sources. Emails come later, only for the people the planner picks
 (`contact`, C4). Nothing here looks up, guesses or verifies an email, and
 nothing writes to Attio; `tools/ingest` banks the CSV (C2).
 
-Eight ledger stations, one report:
+Nine ledger stations, one report:
 
     account   acct:<domain>          the file line resolves to an Attio company (+ its banked people)
     identity  acct:<domain>          the homepage, fetched once: the firm's own name and LinkedIn link (C8)
@@ -20,6 +20,7 @@ Eight ledger stations, one report:
     extract   xr:<domain>:<i>        each name the model read is literally on the page
     label     SourceRecord.ledger_id persona from the title (rules, model tail)
     merge     SourceRecord.ledger_id one person per group of source records
+    cap       FoundPerson.ledger_id  at most 3 a level and 12 an account reach the CSV (cap.py)
     result    acct:<domain>          every source that applies ran -> the account is marked searched
 
 `find_batch(...)` takes every outside effect as an argument (or builds it
@@ -49,6 +50,7 @@ from ..ingest import site_emails as site_emails_mod
 from ..ingest.attio import Attio
 from ..ingest.ledger import Ledger, LedgerError
 from . import accounts as accounts_mod
+from . import cap as cap_mod
 from . import http as http_mod
 from . import icp as icp_mod
 from . import identity as identity_mod
@@ -523,12 +525,16 @@ def _identity_summary(identities: dict[str, Identity]) -> dict:
 
 def _account_stats(searched: list[Account], li: list[SourceRecord], web: list[SourceRecord],
                    people: list[FoundPerson], pull_status: dict, site_status: dict,
-                   identities: dict[str, Identity]) -> list[dict]:
+                   identities: dict[str, Identity],
+                   found: list[FoundPerson] | None = None) -> list[dict]:
+    """Per account: pulls, pages, and `people_found` (merge's people, before
+    the cap) next to `people_banked` (the people CSV rows, after it)."""
     stats = []
     for account in searched:
         d = account.domain
         mine_li = [r for r in li if r.account.domain == d]
         mine_people = [p for p in people if p.account.domain == d]
+        mine_found = [p for p in (people if found is None else found) if p.account.domain == d]
         stats.append({
             'domain': d,
             'record_id': account.record_id,
@@ -539,10 +545,30 @@ def _account_stats(searched: list[Account], li: list[SourceRecord], web: list[So
                       for key in pulls_mod.PULL_KEYS},
             'website': site_status.get(d),
             'pages': sorted({r.page_url for r in web if r.account.domain == d and r.page_url}),
-            'people_found': len(mine_people),
+            'people_found': len(mine_found),
+            'people_banked': len(mine_people),
             'by_persona': _count(p.persona for p in mine_people),
         })
     return stats
+
+
+def _cap_summary(found: list[FoundPerson], kept: list[FoundPerson], cut_rows: list[dict],
+                 per_level: int, per_account: int) -> dict:
+    """The report's bank_cap block: the limits, found vs banked, the
+    accounts the cap touched, and every person it cut (name, title,
+    persona, level, the stop code)."""
+    found_by, kept_by = _count(p.account.domain for p in found), _count(p.account.domain for p in kept)
+    return {
+        'per_level': per_level,
+        'per_account': per_account,
+        'found': len(found),
+        'banked': len(kept),
+        'cut': len(cut_rows),
+        'by_reason': _count(r['reason'] for r in cut_rows),
+        'accounts': [{'domain': d, 'found': n, 'banked': kept_by.get(d, 0)}
+                     for d, n in found_by.items() if n != kept_by.get(d, 0)],
+        'people': cut_rows,
+    }
 
 
 def _cost(budget: Budget, searched: int, people: int) -> dict:
@@ -588,7 +614,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
                label: str, cap_usd: float | None = None, fixtures_dir: str | None = None,
                runs_directory: str | None = None, use_model: bool = True,
                clients: dict | None = None) -> tuple[int, dict]:
-    """Runs the seven stations and returns `(exit_code, report)`. Exit 2 is a
+    """Runs the nine stations and returns `(exit_code, report)`. Exit 2 is a
     usage error caught before any spend (label already used, bad or
     oversized accounts input); 1 is an unbalanced ledger or an unwritten
     report; 0 is a clean run."""
@@ -617,6 +643,12 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
               f'(context/process/decisions.md, 2026-09-15); split the file', file=sys.stderr)
         return 2, {}
 
+    try:
+        per_level, per_account = cap_mod.limits(cfg)
+    except ValueError as error:
+        print(f'[find] {error}', file=sys.stderr)
+        return 2, {}
+
     budget = Budget(cfg['usd_per_run'], cfg['unit_cost_usd'])
     ledger = Ledger('finder', FIND_REASONS, FIND_FLAGS)
     for name in FIND_STAGES:
@@ -627,7 +659,9 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
     searched: list[Account] = []
     li: list[SourceRecord] = []
     web: list[SourceRecord] = []
+    found: list[FoundPerson] = []
     people: list[FoundPerson] = []
+    cut_rows: list[dict] = []
     pull_status: dict = {}
     site_status: dict = {}
     model_stats: dict = {}
@@ -662,8 +696,10 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
             model_stats=model_stats,
             account_texts={a.domain: identity_mod.label_account_text(a, identities.get(a.domain))
                            for a in searched})
-        people = merge_mod.merge_people(labelled, ledger.stage('merge'),
-                                        account_order=[a.domain for a in searched], bank=bank)
+        found = merge_mod.merge_people(labelled, ledger.stage('merge'),
+                                       account_order=[a.domain for a in searched], bank=bank)
+        people, cut_rows = cap_mod.cap_people(found, ledger.stage('cap'), per_level=per_level,
+                                              per_account=per_account)
         complete, incomplete, partial = _result_station(
             ledger.stage('result'), searched, pull_status, site_status,
             model_stats.get('unanswered', {}), _count(p.account.domain for p in people))
@@ -698,7 +734,8 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         'model': {'used': model is not None, 'label': model_stats,
                   'extract_calls': extract_calls},
         'accounts': _account_stats(searched, li, web, people, pull_status, site_status,
-                                   identities),
+                                   identities, found),
+        'bank_cap': _cap_summary(found, people, cut_rows, per_level, per_account),
         'identity': _identity_summary(identities),
         'persona_counts': _count(p.persona for p in people),
         'found_via_counts': _count(p.found_via for p in people),
@@ -717,6 +754,10 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
     warning = _budget_warning(skips, cfg)
     if warning:
         print(warning, file=sys.stderr)
+    if cut_rows:
+        print(f'[find] bank cap: {len(found)} found, {len(people)} banked, {len(cut_rows)} cut '
+              f'(max {per_level} a level, {per_account} an account; listed in the report\'s '
+              f'bank_cap.people)', file=sys.stderr)
     if not ledger_errors:
         print(f'[find] {len(people)} people; {len(complete)} account(s) marked searched, '
               f'{len(incomplete)} not (a source could not run: their people are in the '

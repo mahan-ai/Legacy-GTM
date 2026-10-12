@@ -11,8 +11,10 @@ agent needs every turn stay in that file.
 
 - `tools/finder/runs/<date>-<label>-people.csv`, columns exactly
   `first_name,last_name,full_name,job_title,linkedin,company_domain,company_name,persona,target_level,role_type,found_via,source_list`.
-  One row per person after dedupe. `linkedin` may be blank (team-page-only
-  people). No email columns.
+  One row per person after dedupe and the bank cap (2026-10-12: at most 3
+  per target level and 12 per account, `cap.py`; the people cut are in the
+  report, not the CSV). `linkedin` may be blank (team-page-only people).
+  No email columns.
   - `persona`: one of the five persona names in `personas.json`.
   - `target_level`: the persona's level (C-suite L4, heads L3, leasing
     manager L2, leasing agent L1).
@@ -33,7 +35,8 @@ agent needs every turn stay in that file.
 - `tools/finder/runs/<date>-<label>-accounts.csv`, columns
   `record_id,company_domain,people_found,attio_name,site_name,name_action,attio_linkedin,linkedin,linkedin_action`
   (C9; the first three unchanged and first): every account searched,
-  including accounts with zero people. An account where any source could
+  including accounts with zero people. `people_found` is the account's
+  rows in the people CSV, after the bank cap. An account where any source could
   not run is left out (its people are still in the people CSV), so
   `people_found_at` is not stamped and it is searched again. The ingest
   stamp writes `name = site_name` when `name_action` is `write` and
@@ -57,7 +60,10 @@ agent needs every turn stay in that file.
   `found_via` counts, model use, `partial_accounts` (marked searched, with
   persona-model rows unanswered), `incomplete_accounts` (the accounts left
   out of the accounts CSV: the failed sources and the `people_found` still
-  banked) and `budget_skipped` (what the cap stopped).
+  banked), `budget_skipped` (what the cap stopped) and `bank_cap` (the
+  limits, found vs banked, every account the bank cap touched, and every
+  person it cut: name, title, persona, level, stop code). Per account,
+  `accounts[].people_found` is merge's count and `people_banked` the CSV's.
 - People are ordered by account (input order), then persona table order,
   then the persona's title priority, so the CSV reads best-first.
 

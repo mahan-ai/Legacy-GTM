@@ -43,6 +43,17 @@ is Short mode's $4 per 1k, `persona_pull_run` a per-run start fee,
 call per account, `llm_persona` one title sent to the model tail. Real
 spend is charged when the vendor reports it (Apify `usageTotalUsd`, Exa
 `costDollars.total`, OpenRouter `usage.cost`).
+
+Smaller pulls and a bank cap (Luka, 2026-10-12). In October the biggest 37
+of ~560 accounts banked 21-52 people each, about 28% of everyone banked,
+mostly leasing agents from the L pull at big firms, while the loop works
+about one person per level per account per cycle. So E, L and O return at
+most 15 profiles each (`persona_pulls.common`; one company per run in
+`one_by_one` mode, so `maxItems` is per company too); X, the owners the
+seniority tag misses, keeps 50 in its own block. `bank_per_level_cap` (3)
+and `bank_per_account_cap` (12) are `cap.py`'s limits on who of the people
+found reaches the people CSV. No size gate: big accounts are still
+searched, only limited.
 """
 from __future__ import annotations
 
@@ -56,6 +67,10 @@ DEFAULT: dict = {
     'picks_per_account': 10,
     'per_slice_candidates': 3,
     'candidates_per_account': 12,
+    # The find path's bank cap (cap.py, 2026-10-12): how many of the people
+    # one account's sources found reach the people CSV and so the bank.
+    'bank_per_level_cap': 3,
+    'bank_per_account_cap': 12,
     'consecutive_refusals_stop': 3,
     'drop_on_resolve_failure': False,
     'catch_all_mx_probe': False,
@@ -115,8 +130,8 @@ DEFAULT: dict = {
         'common': {
             'companyBatchMode': 'one_by_one',
             'profileScraperMode': 'Short ($4 per 1k)',
-            'maxItems': 50,
-            'maxItemsPerCompany': 50,
+            'maxItems': 15,
+            'maxItemsPerCompany': 15,
         },
         'pulls': {
             'E': {'seniorityLevelIds': ['310', '320']},
@@ -129,6 +144,7 @@ DEFAULT: dict = {
                               'Managing Broker', 'Broker/Owner', 'Broker of Record',
                               'Managing Partner', 'Partner', 'Managing Member', 'Principal'],
                 'excludeSeniorityLevelIds': ['310', '320'],
+                'maxItems': 50,
                 'maxItemsPerCompany': 50,
             },
         },

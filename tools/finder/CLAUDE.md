@@ -29,7 +29,8 @@ command set (every flag variant): `docs/find-path.md`.
 
 | Module | Role |
 |---|---|
-| `find.py` / `__main__.py` | `find` CLI: account→identity→linkedin→website→extract→label→merge→result |
+| `find.py` / `__main__.py` | `find` CLI: account→identity→linkedin→website→extract→label→merge→cap→result |
+| `cap.py` | the bank cap: at most 3 a level and 12 an account reach the people CSV, best-first |
 | `identity.py` | firm name + company-LinkedIn confirmation; feeds the `icp.py` pre-check |
 | `icp.py` | the `identity` command's ICP verdict stage (in/out/unclear) |
 | `pulls.py` | the four persona LinkedIn pulls + one repair-on-empty |
@@ -50,6 +51,11 @@ command set (every flag variant): `docs/find-path.md`.
 
 - **`find` batches cap at 25 accounts**; a bigger file is refused before any spend.
 - **One label, one run** — `find` refuses if `runs/<date>-<label>-people.csv` already exists.
+- **The bank cap** (Luka, 2026-10-12): the people CSV holds at most `bank_per_level_cap` (3) people per
+  target level and `bank_per_account_cap` (12) per account, kept in the planner's best-first order
+  (`cap.py`); the rest stop `cap:over_level_cap` / `cap:over_account_cap` and are listed in the report's
+  `bank_cap.people`. E/L/O pulls return at most 15 profiles, X keeps 50. No size gate: big accounts are
+  searched, only limited. Both numbers live in `config.json`, never in code.
 - **`find` never writes Attio** — read only; banking the people/accounts it
   finds is `tools/ingest`'s job over the CSVs (C2). `run --apply` and
   `contact --apply` are the only commands that write Attio directly, and

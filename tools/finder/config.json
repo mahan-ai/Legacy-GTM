@@ -3,6 +3,8 @@
  "picks_per_account": 10,
  "per_slice_candidates": 3,
  "candidates_per_account": 12,
+ "bank_per_level_cap": 3,
+ "bank_per_account_cap": 12,
  "consecutive_refusals_stop": 3,
  "drop_on_resolve_failure": false,
  "catch_all_mx_probe": false,
@@ -30,7 +32,7 @@
  "persona_pulls": {
    "actor": "harvestapi~linkedin-company-employees",
    "common": {"companyBatchMode": "one_by_one", "profileScraperMode": "Short ($4 per 1k)",
-              "maxItems": 50, "maxItemsPerCompany": 50},
+              "maxItems": 15, "maxItemsPerCompany": 15},
    "pulls": {
      "E": {"seniorityLevelIds": ["310", "320"]},
      "L": {"jobTitles": ["Leasing"]},
@@ -41,7 +43,7 @@
                          "Broker/Owner", "Broker of Record", "Managing Partner", "Partner",
                          "Managing Member", "Principal"],
            "excludeSeniorityLevelIds": ["310", "320"],
-           "maxItemsPerCompany": 50}},
+           "maxItems": 50, "maxItemsPerCompany": 50}},
    "expected_profiles": {"E": 6, "L": 11, "O": 2, "X": 7},
    "max_concurrent": 50,
    "timeout_s": 900},

@@ -1,7 +1,7 @@
 # tools/finder — the find path, in full
 
 Covers: the `find`/`identity`/`contact` overview, full commands, the
-eight-station table and spine, the closed vocabulary, the pre-check
+nine-station table and spine, the closed vocabulary, the pre-check
 before a batch picks, `personas.json`'s strategy, the cost model, and
 every find-path gotcha and fixture.
 Moved verbatim from tools/finder/CLAUDE.md on 2026-10-10; the rules an
@@ -92,7 +92,7 @@ python3 -m tools.finder.test_presence                                       # th
   `tools/ingest`'s job over the two CSVs (C2).
 
 
-### The eight stations
+### The nine stations
 
 | # | Station | Module | Ledger unit | What happens |
 |---|---|---|---|---|
@@ -103,7 +103,8 @@ python3 -m tools.finder.test_presence                                       # th
 | 5 | `extract` | `teampage.py` | `xr:<domain>:<i>`, one per extracted row | keep a row only when its name and title are written verbatim in the page text, and the title sits within 150 characters of the name with no other extracted name in between (a grid shifted by one is stopped `extract:title_not_near_name`) |
 | 6 | `label` | `persona.py` | `SourceRecord.ledger_id` | `personas.json` rules decide persona or exclusion (the model reads the account as `identity.label_account_text`: the Attio name, plus "which calls itself <site name> on its website" unless the name is kept); three kinds of row go to the cheap model: titles no rule reads, C-suite titles that need a company check (a bare "partner", "business owner", "operating / regional partner", extra words beyond the C-suite vocabulary), and LinkedIn rows whose current position is at another company. Rows the model leaves unanswered are asked once more; still unanswered, a check row stops `label:unchecked` and an unknown row `label:unclassified` (fail closed) |
 | 7 | `merge` | `merge.py` | `SourceRecord.ledger_id` | one person per LinkedIn profile; a team-page record joins the profile with the same `models.name_key`, else the one open profile `models.match_name_key` finds under another spelling (no-space key, or same last name + first initial and the same persona), flagged `merge:name_variant`; records without a profile group by name key. The identity record (the LinkedIn one when there is one) passes, the rest stop `merge:duplicate`. Two profiles with one name at one account are one person with a duplicate profile: the best-ranked profile is the identity, the other stops `merge:duplicate`, flagged `merge:same_name_two_profiles` (2026-10-05 proof run: 5 of 253). Last, a URN (or blank) LinkedIn URL is swapped for the public slug URL Attio already holds for that person (exact or no-space name, one banked and one found person only), flagged `merge:linkedin_from_bank` |
-| 8 | `result` | `find.py` | `acct:<domain>` | an account where every source that applies answered passes and is written to the accounts CSV (flagged `result:labels_unanswered` when the persona model left rows unanswered); an account where any source could not run stops `result:source_failed` (detail names each one): its people stay in the people CSV and get banked, but it is not marked searched (2026-10-08) |
+| 8 | `cap` | `cap.py` | `FoundPerson.ledger_id` | the bank cap (Luka, 2026-10-12): per account, at most `bank_per_level_cap` (3) people per target level and `bank_per_account_cap` (12) in all reach the people CSV. Kept best-first in the planner's own order (`fill._candidate` rank_key): the persona's title priority, then a printed team-page address, then persona order (Head of leasing before Head of operations), then `found_via` (both, LinkedIn, website), then name; when the account cap binds, levels take turns (every level's best before any level's second). The rest stop `cap:over_level_cap` / `cap:over_account_cap`, detail `name \| title \| persona level; limit`, and are listed in the report's `bank_cap.people`. The accounts CSV's `people_found` counts the banked rows. October history (2026-10-12 simulation over the 23 banked people CSVs): 4,022 -> 2,352 people, max 52 -> 12 an account, the top 37 accounts' share 28.0% -> 16.1%; 252 of 509 accounts lose someone, 98 of them only a 4th-or-later executive |
+| 9 | `result` | `find.py` | `acct:<domain>` | an account where every source that applies answered passes and is written to the accounts CSV (flagged `result:labels_unanswered` when the persona model left rows unanswered); an account where any source could not run stops `result:source_failed` (detail names each one): its people stay in the people CSV and get banked, but it is not marked searched (2026-10-08) |
 
 `models.py` (`SourceRecord`, `FoundPerson`, `name_key`,
 `split_full_name`, `linkedin_profile_url`), `model.py` (the cheap-model
@@ -124,6 +125,7 @@ spine of this path.
 | `extract` | `extract:no_title` · `extract:name_not_on_page` · `extract:title_not_on_page` · `extract:title_not_near_name` · `extract:incomplete_name` · `extract:duplicate` | `extract:site_email` (the person's own address, printed next to them; detail = the address) |
 | `label` | `label:no_name` · `label:no_title` · `label:not_current` · `label:title_noise` · `label:franchise_owner` · `label:board_or_advisor` · `label:different_company` · `label:side_business` · `label:not_target` · `label:unclassified` · `label:unchecked` | `label:model` · `label:model_disagreed` · `label:company_mismatch` |
 | `merge` | `merge:duplicate` | `merge:persona_conflict` · `merge:same_name_two_profiles` · `merge:name_variant` · `merge:linkedin_from_bank` |
+| `cap` | `cap:over_level_cap` · `cap:over_account_cap` (2026-10-12; detail = name, title, persona, level, the limit) | none |
 | `result` | `result:source_failed` | `result:labels_unanswered` · `result:some_sources_failed` (retired 2026-10-08, kept so old reports read) |
 
 A `linkedin:empty`, `website:no_team_page` or `website:no_people` is an
@@ -292,7 +294,7 @@ predates this: a dry loop either accepts that cent or passes `--no-icp`
 
 | Spend | Unit | Measured / estimated |
 |---|---|---|
-| LinkedIn persona pulls | Short mode ~$0.004 a profile + ~$0.01 a run, four runs an account | **~$0.14 an account**, measured 2026-10-05 |
+| LinkedIn persona pulls | Short mode ~$0.004 a profile + ~$0.01 a run, four runs an account | **~$0.14 an account**, measured 2026-10-05. Big firms with E/L/O at 15 (2026-10-12): $0.39 for adara, styl and tipton together (~$0.13 each) against $0.73 on 10-09 at 50 (`runs/2026-10-12-cap-dry-1012.json`) |
 | Exa site search | ~$0.01, only when no usual page names people | estimate |
 | Repair on empty | one Exa company search ($0.007, `exa_company`) when all four pulls are empty and the homepage has no other page; then ~$0.04-0.14 of pulls if a page is found | estimate |
 | Team-page extraction | one cheap-model call an account | about a cent an account |
@@ -431,7 +433,10 @@ larger). A pull that returns more people than expected still completes, so
 - **`companyBatchMode` is snake_case `one_by_one`** (2026-10-05), not
   camelCase. Copy the value from `config.json`, never retype it.
 - **The actor needs top-level `maxItems` besides `maxItemsPerCompany`.**
-  It honours only one of them per batch mode, so both are set (50).
+  It honours only one of them per batch mode, so both are set. Since
+  2026-10-12 E, L and O are 15 (`persona_pulls.common`) and X keeps 50 in
+  its own block: a big firm's L pull returned dozens of leasing agents
+  the loop never works (one person per level per account per cycle).
 - **X excludes seniority 310/320** so it never pays twice for E's people.
   X still matches "Vice President" titles on purpose: excluding them saved
   126 profiles but lost 5 of 63 executives on 10-05.

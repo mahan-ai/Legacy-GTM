@@ -265,7 +265,7 @@ FLAGS: dict[str, frozenset[str]] = {
 # `SourceRecord.ledger_id`.
 
 FIND_STAGES = ('account', 'identity', 'linkedin', 'website', 'extract', 'label', 'merge',
-               'result')
+               'cap', 'result')
 
 FIND_REASONS: dict[str, frozenset[str]] = {
     'account': frozenset({
@@ -379,6 +379,18 @@ FIND_REASONS: dict[str, frozenset[str]] = {
         # primary record id it merged into.
         'merge:duplicate',
     }),
+    # The bank cap (cap.py, Luka 2026-10-12): who of the people found at an
+    # account reaches the people CSV and so the bank. Ledger unit: the
+    # merge-passed `FoundPerson.ledger_id`. A cut person is a real target,
+    # just past the limit: detail = name | title | persona level, and the
+    # limit that cut them; the report's `bank_cap.people` lists every one.
+    'cap': frozenset({
+        # the account already keeps `bank_per_level_cap` people at this
+        # target level, all ranked ahead of this one.
+        'cap:over_level_cap',
+        # the account already keeps `bank_per_account_cap` people.
+        'cap:over_account_cap',
+    }),
     'result': frozenset({
         # a source that applies to the account could not run (a pull failed
         # or was refused by the budget; the website step hit a budget, model
@@ -460,6 +472,7 @@ FIND_FLAGS: dict[str, frozenset[str]] = {
         # URL Attio already holds for this person; detail = old -> new.
         'merge:linkedin_from_bank',
     }),
+    'cap': frozenset(),
     'result': frozenset({
         # RETIRED 2026-10-08, emitted by nothing: an account where one source
         # answered and another failed used to pass flagged with this and be

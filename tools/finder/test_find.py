@@ -38,7 +38,8 @@ from .budget import Budget  # noqa: E402
 from .config import load as load_config  # noqa: E402
 from .model import FixtureModel, ModelError  # noqa: E402
 from .http import Page  # noqa: E402
-from .models import Account, ApifyRun, SourceRecord  # noqa: E402
+from . import cap as cap_mod  # noqa: E402
+from .models import Account, ApifyRun, FoundPerson, SourceRecord  # noqa: E402
 from .pulls import PULL_KEYS, pull_input, run_pulls  # noqa: E402
 from ..ingest.ledger import Ledger  # noqa: E402
 from .reasons import FIND_FLAGS, FIND_REASONS  # noqa: E402
@@ -98,6 +99,25 @@ def _fixture_clients(**overrides) -> dict:
     clients = find_fixtures.build_fixture_clients(_FIX, load_config())
     clients.update(overrides)
     return clients
+
+
+@contextlib.contextmanager
+def _bank_caps(per_level, per_account):
+    """`find` with other bank caps than config.json's. The fixture's alpha
+    has 8 C-suite people; the test that reads every one of them (merge,
+    site emails, bank links) lifts the cap, the test_bank_cap* tests cover it."""
+    real = find_mod.load_config
+
+    def patched(*args, **kwargs):
+        cfg = real(*args, **kwargs)
+        cfg.update(bank_per_level_cap=per_level, bank_per_account_cap=per_account)
+        return cfg
+
+    find_mod.load_config = patched
+    try:
+        yield
+    finally:
+        find_mod.load_config = real
 
 
 # --------------------------------------------------------------- accounts
@@ -353,7 +373,7 @@ EXPECTED_PEOPLE = {
 
 
 def test_fixture_batch() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, _bank_caps(99, 99):
         clients = _fixture_clients()
         code, report, _err = _batch(tmp, clients=clients)
         check('fixture batch exits 0', code, 0)
@@ -361,9 +381,11 @@ def test_fixture_batch() -> None:
         for stage in report['stages']:
             check(f"{stage['name']} balances", stage['arrived'],
                   stage['passed'] + len(stage['stopped']))
-        check('all eight stages in order', [s['name'] for s in report['stages']],
+        check('all nine stages in order', [s['name'] for s in report['stages']],
               ['account', 'identity', 'linkedin', 'website', 'extract', 'label', 'merge',
-               'result'])
+               'cap', 'result'])
+        check('caps lifted: everyone merged reaches the CSV',
+              (_stage(report, 'cap')['arrived'], _stage(report, 'cap')['passed']), (18, 18))
         check('identity: every searched account passes, nothing to fix in the fixture',
               (_stage(report, 'identity')['arrived'], _stage(report, 'identity')['passed'],
                _stage(report, 'identity')['flags']), (4, 4, []))
@@ -968,8 +990,10 @@ def test_one_source_failing_keeps_the_people() -> None:
               [r['company_domain'] for r in accts], ['beta-homes.com', 'delta-realty.com'])
         _, people = _rows(report['report']['people_csv'])
         alpha = {r['full_name'] for r in people if r['company_domain'] == 'alpha-pm.com'}
-        check("alpha keeps its E/O/X people (Ann Able, Carl Cash, Val Ops, Olive Own)",
-              {'Ann Able', 'Carl Cash', 'Val Ops', 'Olive Own'} - alpha, set())
+        # the bank cap keeps the best 3 of alpha's 8 C-suite people (owner,
+        # owner, founder) and both heads of operations
+        check("alpha keeps its E/O/X people (Bob Broker, Olive Own, Chad Chair, Val Ops)",
+              {'Bob Broker', 'Olive Own', 'Chad Chair', 'Val Ops'} - alpha, set())
         check("the failed L pull's people are absent (Cora Consult, Lee Lead)",
               {'Cora Consult', 'Lee Lead'} & alpha, set())
         check('the unsearched entry counts the people alpha still banks',
@@ -1257,6 +1281,215 @@ def test_site_builder_account_is_stamped() -> None:
           len(find_mod._site_builder_rows(find_fixtures.FixtureFindAttio([ueni]), pairs)), 1)
 
 
+# ------------------------------------------------------------- the bank cap
+
+
+_PERSONA_OF = {'L4': 'C-suite', 'L2': 'Leasing manager', 'L1': 'Leasing agent'}
+
+
+def _found(account: Account, name: str, title: str, level: str, *, persona: str | None = None,
+           found_via: str = 'linkedin', email: str | None = None) -> FoundPerson:
+    first, last = name.split(' ', 1)
+    return FoundPerson(account=account, first_name=first, last_name=last, job_title=title,
+                       linkedin=f'https://www.linkedin.com/in/{first}-{last}'.lower(),
+                       persona=persona or _PERSONA_OF[level], target_level=level,
+                       role_type='Leasing', found_via=found_via,
+                       record_ids=[f'li:{account.domain}:{first}{last}'], email=email)
+
+
+def _big_account() -> list[FoundPerson]:
+    """40 people at one account: 4 L4, 5 L3, 6 L2, 25 L1 (the big-firm L
+    pull of October), each level with a known best-first answer."""
+    a = _acct('big-pm.com')
+    people = [
+        # L4: owner (0), president (4), CFO (13) beat partner (16)
+        _found(a, 'Pat Partner', 'Partner', 'L4'),
+        _found(a, 'Cy Cfo', 'CFO', 'L4'),
+        _found(a, 'Ola Owner', 'Owner', 'L4'),
+        _found(a, 'Pru President', 'President', 'L4'),
+        # L3: SVP (2) and VP (5) first; at "director of" (7) Head of leasing
+        # beats Head of operations (persona order); "leasing director" (8) last
+        _found(a, 'Dot Opsdir', 'Director of Operations', 'L3', persona='Head of operations'),
+        _found(a, 'Rex Regional', 'Regional Leasing Director', 'L3', persona='Head of leasing'),
+        _found(a, 'Lia Leasedir', 'Director of Leasing', 'L3', persona='Head of leasing'),
+        _found(a, 'Vin Vp', 'VP of Leasing', 'L3', persona='Head of leasing'),
+        _found(a, 'Sam Svp', 'SVP of Operations', 'L3', persona='Head of operations'),
+        # L2: title first (a "leasing manager" beats a "team lead" on both
+        # sources), then found_via: both, LinkedIn, website
+        _found(a, 'Tia Teamlead', 'Leasing Team Lead', 'L2', found_via='linkedin, website'),
+        _found(a, 'Zed Web', 'Leasing Manager', 'L2', found_via='website'),
+        _found(a, 'Ula Lead', 'Leasing Lead', 'L2'),
+        _found(a, 'Amy Li', 'Leasing Manager', 'L2', found_via='linkedin'),
+        _found(a, 'Vic Lead', 'Leasing Lead', 'L2'),
+        _found(a, 'Max Both', 'Leasing Manager', 'L2', found_via='linkedin, website'),
+        # L1: consultant (0); among agents (1) a printed address first, then name
+        _found(a, 'Bea Agent', 'Leasing Agent', 'L1'),
+        _found(a, 'Abe Agent', 'Leasing Agent', 'L1'),
+        _found(a, 'Cal Agent', 'Leasing Agent', 'L1', email='cal@big-pm.com'),
+        _found(a, 'Yan Consult', 'Leasing Consultant', 'L1'),
+    ]
+    people += [_found(a, f'Spec Ialist{i:02d}', 'Leasing Specialist', 'L1') for i in range(11)]
+    people += [_found(a, f'Asso Ciate{i:02d}', 'Leasing Associate', 'L1') for i in range(10)]
+    return people
+
+
+def _small_account() -> list[FoundPerson]:
+    a = _acct('small-pm.com')
+    return [_found(a, 'Ida Owner', 'Owner', 'L4'),
+            _found(a, 'Hal Head', 'Director of Leasing', 'L3', persona='Head of leasing'),
+            _found(a, 'Opal Ops', 'VP of Operations', 'L3', persona='Head of operations'),
+            _found(a, 'Lou Agent', 'Leasing Agent', 'L1', found_via='website')]
+
+
+def _cap_ledger() -> Ledger:
+    ledger = Ledger('finder', FIND_REASONS, FIND_FLAGS)
+    ledger.stage('cap')
+    return ledger
+
+
+def test_bank_cap_big_account() -> None:
+    """The October shape: 40 candidates (25 L1 leasing agents, 6 L2, 5 L3,
+    4 L4) bank at most 3 a level and 12 in all, chosen by rank; every cut
+    person stops with a cap code naming them; the ledger balances."""
+    big, small = _big_account(), _small_account()
+    check('the big account has 40 candidates: 4 L4, 5 L3, 6 L2, 25 L1',
+          [sum(1 for p in big if p.target_level == lvl) for lvl in ('L4', 'L3', 'L2', 'L1')],
+          [4, 5, 6, 25])
+    cfg = load_config()
+    check('config caps: 3 a level, 12 an account',
+          (cfg['bank_per_level_cap'], cfg['bank_per_account_cap']), (3, 12))
+    ledger = _cap_ledger()
+    kept, cut_rows = cap_mod.cap_people(big + small, ledger.stage('cap'), per_level=3,
+                                        per_account=12)
+    big_kept = [p for p in kept if p.account.domain == 'big-pm.com']
+    by_level = {lvl: [p.full_name for p in big_kept if p.target_level == lvl]
+                for lvl in ('L4', 'L3', 'L2', 'L1')}
+    check('big: 12 banked', len(big_kept), 12)
+    check('big: L4 by title priority (owner, president, CFO; partner cut)', by_level['L4'],
+          ['Cy Cfo', 'Ola Owner', 'Pru President'])
+    check('big: L3 SVP, VP, then Head of leasing before Head of operations', by_level['L3'],
+          ['Lia Leasedir', 'Vin Vp', 'Sam Svp'])
+    check('big: L2 title before found_via, then both > LinkedIn > website', by_level['L2'],
+          ['Zed Web', 'Amy Li', 'Max Both'])
+    check('big: L1 consultant, then the agent with a printed address, then by name',
+          by_level['L1'], ['Abe Agent', 'Cal Agent', 'Yan Consult'])
+    check('kept people stay in input order', kept, [p for p in big + small if p in kept])
+
+    stage = ledger.stage('cap').to_dict()
+    stops = {s['id']: s for s in stage['stopped']}
+    check('28 cut, every one with a cap code', len(stops), 28)
+    check('cut by level: 1 L4, 2 L3, 3 L2, 22 L1',
+          [sum(1 for r in cut_rows if r['target_level'] == lvl) for lvl in ('L4', 'L3', 'L2', 'L1')],
+          [1, 2, 3, 22])
+    check('every cut stops cap:over_level_cap (3 x 4 levels = 12, the account cap never binds)',
+          {s['reason'] for s in stops.values()}, {'cap:over_level_cap'})
+    pat = stops['li:big-pm.com:PatPartner']
+    check('the stop names the person, title, persona and level, then the limit',
+          pat['detail'], 'Pat Partner | Partner | C-suite L4; L4: 3 already kept')
+    check('the report rows carry name, title and level',
+          next(r for r in cut_rows if r['id'] == 'li:big-pm.com:DotOpsdir'),
+          {'domain': 'big-pm.com', 'id': 'li:big-pm.com:DotOpsdir',
+           'full_name': 'Dot Opsdir', 'job_title': 'Director of Operations',
+           'persona': 'Head of operations', 'target_level': 'L3', 'found_via': 'linkedin',
+           'linkedin': 'https://www.linkedin.com/in/dot-opsdir', 'reason': 'cap:over_level_cap'})
+    check('cut rows and ledger stops are the same people',
+          sorted(r['id'] for r in cut_rows), sorted(stops))
+    check('ledger: arrived 44 = passed 16 + stopped 28',
+          (stage['arrived'], stage['passed'], len(stage['stopped'])), (44, 16, 28))
+    check('ledger balances', ledger.balanced(), True)
+
+    # the small account is under both caps: unchanged, in order, no stops
+    check('small account unchanged', [p for p in kept if p.account.domain == 'small-pm.com'],
+          small)
+    check('small account: no stops', [i for i in stops if 'small-pm.com' in i], [])
+
+
+def test_bank_cap_account_cap_takes_turns() -> None:
+    """With 5 a level allowed, the 12-a-account cap binds: levels take
+    turns (every level's best before any level's second), so the deep L1
+    level never crowds out the others; the extra people stop
+    cap:over_account_cap."""
+    ledger = _cap_ledger()
+    kept, cut_rows = cap_mod.cap_people(_big_account(), ledger.stage('cap'), per_level=5,
+                                        per_account=12)
+    check('12 banked, 3 per level',
+          [sum(1 for p in kept if p.target_level == lvl) for lvl in ('L4', 'L3', 'L2', 'L1')],
+          [3, 3, 3, 3])
+    reasons = {}
+    for row in cut_rows:
+        reasons.setdefault(row['reason'], []).append(row['target_level'])
+    check('over the level cap: L2 x1, L1 x20', sorted(reasons['cap:over_level_cap']),
+          ['L1'] * 20 + ['L2'])
+    check('over the account cap: each level fourth (and fifth) best',
+          sorted(reasons['cap:over_account_cap']), ['L1', 'L1', 'L2', 'L2', 'L3', 'L3', 'L4'])
+    check('account-cap detail names the limit',
+          {s['detail'].split('; ')[-1] for s in ledger.stage('cap').to_dict()['stopped']
+           if s['reason'] == 'cap:over_account_cap'}, {'12 already kept at the account'})
+    check('ledger balances', ledger.balanced(), True)
+
+
+def test_bank_cap_limits() -> None:
+    """The caps come from config.json and must be whole numbers >= 1: a 0
+    would bank nobody and stamp the account as having nobody to find. A bad
+    value stops the batch before any spend (exit 2)."""
+    check('config limits', cap_mod.limits({'bank_per_level_cap': 3,
+                                           'bank_per_account_cap': 12}), (3, 12))
+    for bad in (0, -1, None, '3', 2.5, True):
+        try:
+            cap_mod.limits({'bank_per_level_cap': bad, 'bank_per_account_cap': 12})
+        except ValueError:
+            continue
+        FAILURES.append(f'limits accepted bank_per_level_cap={bad!r}')
+    with tempfile.TemporaryDirectory() as tmp, _bank_caps(0, 12):
+        clients = _fixture_clients()
+        code, report, err = _batch(tmp, label='badcap', clients=clients)
+        check('a bad cap exits 2 with no report', (code, report), (2, {}))
+        check('a bad cap says which key', 'bank_per_level_cap' in err, True)
+        check('a bad cap spends nothing', clients['apify'].calls, [])
+
+
+def test_bank_cap_fixture_batch() -> None:
+    """The fixture batch at config.json's caps: alpha's 8 C-suite people
+    bank as the best 3 (two owners, a founder), the 5 others stop
+    cap:over_level_cap and are listed in the report; the accounts CSV
+    counts what was banked."""
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report, _ = _batch(tmp, label='capped', clients=_fixture_clients())
+        check('capped batch exits 0, balanced', (code, report.get('balanced')), (0, True))
+        cap = _stage(report, 'cap')
+        check('cap: 18 arrive, 13 pass, 5 stop', (cap['arrived'], cap['passed'],
+                                                   len(cap['stopped'])), (18, 13, 5))
+        check('the 5 cut are alpha C-suite, all over_level_cap',
+              {(s['reason'], s['detail'].split(' | ')[-1].split(';')[0]) for s in cap['stopped']},
+              {('cap:over_level_cap', 'C-suite L4')})
+        extra = report['report']
+        _, rows = _rows(extra['people_csv'])
+        alpha_l4 = [r['full_name'] for r in rows
+                    if r['company_domain'] == 'alpha-pm.com' and r['target_level'] == 'L4']
+        check('alpha banks the best 3 executives', alpha_l4,
+              ['Bob Broker', 'Olive Own', 'Chad Chair'])
+        block = extra['bank_cap']
+        check('bank_cap block', {k: block[k] for k in ('per_level', 'per_account', 'found',
+                                                        'banked', 'cut', 'by_reason')},
+              {'per_level': 3, 'per_account': 12, 'found': 18, 'banked': 13, 'cut': 5,
+               'by_reason': {'cap:over_level_cap': 5}})
+        check('bank_cap lists every cut person by name, title and level',
+              sorted((p['full_name'], p['job_title'], p['target_level']) for p in block['people']),
+              [('Ann Able', 'CEO', 'L4'), ('Carl Cash', 'Chief Financial Officer', 'L4'),
+               ('Dee Desig', 'Designated Broker', 'L4'), ('Pete Partner', 'Partner', 'L4'),
+               ('Wendy Web', 'President', 'L4')])
+        check('bank_cap names the account it touched', block['accounts'],
+              [{'domain': 'alpha-pm.com', 'found': 15, 'banked': 10}])
+        _, accts = _rows(extra['accounts_csv'])
+        check('accounts CSV people_found = the banked rows',
+              [(r['company_domain'], r['people_found']) for r in accts],
+              [('alpha-pm.com', '10'), ('beta-homes.com', '1'), ('delta-realty.com', '0')])
+        alpha_stats = next(a for a in extra['accounts'] if a['domain'] == 'alpha-pm.com')
+        check('per-account stats: found vs banked',
+              (alpha_stats['people_found'], alpha_stats['people_banked']), (15, 10))
+        check('cost counts the banked people', report['cost']['people'], 13)
+
+
 TESTS = (
     test_read_accounts_file, test_load_for_find, test_merge_people, test_fixture_batch,
     test_cli_and_guards, test_no_model_path, test_source_failures, test_no_email_modules,
@@ -1266,6 +1499,8 @@ TESTS = (
     test_every_source_failing_drops_the_account, test_budget_stop_is_not_searched,
     test_answers_of_nobody_still_count_as_searched, test_unreadable_site_is_not_searched,
     test_wrong_company_page_repairs, test_site_builder_account_is_stamped,
+    test_bank_cap_big_account, test_bank_cap_account_cap_takes_turns, test_bank_cap_limits,
+    test_bank_cap_fixture_batch,
 )
 
 
