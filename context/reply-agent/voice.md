@@ -27,6 +27,12 @@ From the human-copy rules (Luka's copy reviews, Sep and Oct 2026).
    speed (2026-10-12: "appreciate you getting back to me so fast" to
    someone who wrote "Sorry for the delayed response!").
 
+10. When an email offers what we do: their problem first, then our
+    solution, then the ask. Never the solution alone. The problem is the one
+    a person in their seat has (the sales playbook maps it by persona), said
+    in one plain line or asked, never a lecture (Luka, 2026-10-12: "lead with
+    the problem. then offer our solution ... perosna specific, not generic").
+
 ## Banned
 
 - "quick question", "just checking in", "I wanted to reach out", "circle

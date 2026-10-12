@@ -4547,7 +4547,7 @@ class Agent:
         # never by the model, so the card shows exactly what is sent.
         rec.update(subject=str(rewrite.get("subject") or "").strip(),
                    body=referrals_mod.with_opt_out(str(rewrite.get("body") or "").strip()),
-                   bump=referrals_mod.with_opt_out(str(rewrite.get("bump") or "").strip()),
+                   bump=referrals_mod.without_opt_out(str(rewrite.get("bump") or "").strip()),
                    rewrite_reason=str(rewrite.get("reason") or "")[:300], problems=problems,
                    rewrite_usage=usage)
         channel = self.config.channel
@@ -4635,8 +4635,9 @@ class Agent:
                                      # opt-out line (2026-10-09) still sends with it.
                                      "ref_body": referrals_mod.to_field(
                                          referrals_mod.with_opt_out(rec.get("body") or ""), fmt),
+                                     # Follow-ups never carry it (Luka, 2026-10-12).
                                      "ref_bump": referrals_mod.to_field(
-                                         referrals_mod.with_opt_out(rec.get("bump") or ""), fmt)}}
+                                         referrals_mod.without_opt_out(rec.get("bump") or ""), fmt)}}
         try:
             landed = self.smartlead.add_lead(cid, lead)
         except ReplyAgentError as e:
@@ -4748,7 +4749,7 @@ class Agent:
         rewrite, problems, usage = self._rewrite(rec, originals, links, rec.get("reply_snippet") or "")
         new = {"subject": str(rewrite.get("subject") or "").strip(),
                "body": referrals_mod.with_opt_out(str(rewrite.get("body") or "").strip()),
-               "bump": referrals_mod.with_opt_out(str(rewrite.get("bump") or "").strip()),
+               "bump": referrals_mod.without_opt_out(str(rewrite.get("bump") or "").strip()),
                "rewrite_reason": str(rewrite.get("reason") or "")[:300], "problems": problems}
         out = {"y_email": y_email, "title": rec.get("title"), "level": rec.get("level"),
                "campaign_name": rec.get("campaign_name"), **new}
@@ -7714,6 +7715,7 @@ def _short_company_selftest(h: dict, failures: list[str]) -> None:
              "Burton Carol Management (formerly Consolidated Mgmt)": "Burton Carol",
              "Mayfair Management Group": "Mayfair", "PMC Property Group Apartments": "PMC",
              "TAM Residential": "TAM", "Dwell Communities": "Dwell", "Stellar Management": "Stellar",
+             "Living Well Homes": "Living Well",
              "3L Living": "3L Living", "Real Estate Equities": "Real Estate Equities",
              "Property Management Inc": "Property Management Inc", "Stellar Management, Inc.": "Stellar",
              "The Bozzuto Group": "Bozzuto", "ABC Holdings LLC dba Sunny Apartments": "ABC",
@@ -10487,6 +10489,12 @@ def selftest() -> list[str]:
                "<p>Alexandra, Sharee Covington suggested I reach out to you about leasing at PMC.</p>")
            and lead41.get("custom_fields", {}).get("ref_bump", "").startswith("<p>Alexandra, worth"),
            failures)
+    _check("Approve: the first email ends with the opt-out line, the bump never has it (Luka, 2026-10-12: "
+           "'on the followup emails lets not add the not a fit? ...')",
+           "Not a fit? Just reply stop" in lead41.get("custom_fields", {}).get("ref_body", "")
+           and "Not a fit" not in lead41.get("custom_fields", {}).get("ref_bump", "")
+           and "Not a fit" not in str((s40.data.get(a40.referral_key("alexandrah@pmcpropertygroup.com"))
+                                       or {}).get("bump")), failures)
     _check("Approve: a DRAFTED campaign is started; the card says 'Queued by luka · dev-referral/L2'",
            f40.status_posts == ["9002"]
            and any("Queued by luka" in json.dumps(c["body"]) and "dev-referral/L2" in json.dumps(c["body"])

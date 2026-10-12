@@ -83,6 +83,25 @@ kompozy.io/brand-voice/banned-words.
    Atrium'". The name people say: "Atrium", never "Atrium Management
    Company". Fast reply enforces it in code (`reply_text.fix_company_names`);
    hooks already never name the company (`judge:company_named`).
+9. **Problem first, then the solution, persona-specific (Luka, 2026-10-12).**
+   "here we need to lead with the problem. then offer our solution. just
+   telling them a solution isnt good enough. this should be the case across
+   the board ... the problem should be perosna specific, not generic." Every
+   email that offers what we do: their problem (the one a person in their
+   seat has), then our solution, then the ask:
+   - **Leasing agent / leasing consultant (L1):** the phone rings while
+     they're out on a showing, on another call or gone for the day, and that
+     renter calls the next listing.
+   - **Leasing manager (L2):** the team can't cover every call, nights and
+     weekends included, so tours never land on the team's calendar, or
+     someone ends up on phone duty after hours.
+   - **Head of leasing / head of operations (L3):** across all their listings
+     or communities, calls go unanswered after hours and nobody sees how
+     many; covering nights and weekends means more staff.
+   - **C-suite / owner (L4):** units sit empty longer when the inquiries that
+     would fill them come in after hours and nobody answers.
+   One plain line from their seat or a question, never a lecture. The same
+   map is in `human-copy` rule 13 and the reply agent's sales playbook.
 
 ## The review loop (Luka's choice, 2026-09-04: in Attio, not sheets)
 

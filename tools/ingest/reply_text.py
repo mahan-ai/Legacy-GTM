@@ -203,7 +203,7 @@ GENERIC_COMPANY_WORDS = frozenset({
     "llc", "inc", "corp", "co", "ltd", "lp", "llp", "plc", "holdings", "group",
     # business
     "management", "mgmt", "company", "property", "properties", "realty", "residential",
-    "apartments", "communities", "partners", "services",
+    "apartments", "communities", "homes", "partners", "services",
 })
 _GENERIC_PAIRS = (("real", "estate"),)
 _PARENTHETICAL = re.compile(r"\s*[(\[][^)\]]*[)\]]")

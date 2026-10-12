@@ -13,6 +13,7 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "category", "event": {...}}       from `reply_agent backfill-categories --apply`
     {"kind": "rebuild_cards", "apply": bool}   from `referrals rebuild-cards`
     {"kind": "refresh_cards", "apply": bool}   from `referrals refresh-cards`
+    {"kind": "rewrite_card", "y_email", "title"?, "apply"}  from `referrals rewrite-card`
     {"kind": "followups", "apply": bool}       EventBridge (weekdays 13:00 UTC) / `reply_agent followups`
     {"kind": "digest", "apply": bool}          EventBridge (daily 07:00 UTC) / `reply_agent digest`
                                                 (the chase, 2026-10-09)
@@ -172,6 +173,11 @@ def _handle(event: dict, context) -> dict:
     if kind == "health":
         # `reply_agent health`: last fastreply log, open drafts, errors in 24 h.
         return agent.health(read_logs=_read_own_logs)
+    if kind == "rewrite_card":
+        # `referrals rewrite-card --y EMAIL [--title T] [--apply]`: a pending card's email
+        # written again under today's rules (problem first, 2026-10-12), updated in place.
+        return agent.rewrite_card(str(event.get("y_email") or ""), apply=bool(event.get("apply")),
+                                  title=event.get("title"))
     if kind == "refresh_cards":
         # `referrals refresh-cards [--apply]`: the title lookup again for pending cards.
         return agent.refresh_cards(apply=bool(event.get("apply")))

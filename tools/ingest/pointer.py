@@ -310,7 +310,9 @@ HAMBURGER = (
     "Write reply_text in Luka's 5-part hamburger, each part on its own line, nothing else:\n"
     "1. The intro, 2 to 3 short lines that lead up to the list, never straight into it (Luka: "
     "\"you need to lead up to it\"). First: {opening} Then one line in this spirit, in your own "
-    "words, why we reached out and {leadup}, like: \"{leadup_example}\" Then a line ending in a "
+    "words, naming the problem we reached out about, the one a person in their seat has ({problem}), "
+    "and {leadup}, like: \"{leadup_example}\" (Luka, 2026-10-12: \"lead with the problem. then offer "
+    "our solution ... perosna specific, not generic\"). Then a line ending in a "
     "colon, the first half of a sentence the bullets finish, like: \"{lead_in}\" Both are examples, "
     "never a template: say it your own way (Luka: \"not to over use this in every case\").\n"
     "2-4. Three short bullets that finish that sentence, each line starting with \"- \" and an -ing "
@@ -324,14 +326,22 @@ HAMBURGER = (
 # Examples, never a template (Luka, 2026-10-12: "not to over use this in every case"): one is
 # picked per lead, so two leads never get the same suggested wording, and the model rewords it.
 LEAD_UPS = (
-    "I was emailing earlier because we help leasing teams catch the calls they miss, so I thought {tail}.",
-    "I reached out because we work with leasing teams on the calls that slip through, so I figured {tail}.",
-    "My note was about the leasing calls that go unanswered after hours, so I thought {tail}.",
+    "I was emailing earlier because {problem}, so I thought {tail}.",
+    "My note was about how {problem}, so I figured {tail}.",
+    "I reached out because {problem}, so I thought {tail}.",
 )
+# The problem a person in their seat has (Luka, 2026-10-12: "the problem should be perosna
+# specific, not generic"); the same map as the sales playbook and human-copy rule 13.
+ROLE_PROBLEMS = {
+    "L1": "calls on your listings come in while you're out on a showing or gone for the day",
+    "L2": "your team can't get to every call, nights and weekends included",
+    "L3": "calls across your communities go unanswered after hours",
+    "L4": "the inquiries that would fill your units come in after hours with nobody to answer",
+}
 LEAD_INS = (
-    "At Nairon we typically help leasing teams by:",
-    "We usually help leasing teams by:",
-    "For leasing teams, that mostly means:",
+    "At Nairon we typically help leasing teams with that by:",
+    "At Nairon we usually help with that by:",
+    "We help leasing teams with that by:",
 )
 
 
@@ -407,9 +417,11 @@ def hamburger(*, company: str, level: str | None, title: str | None, opening: st
     level = level if level in ROLE_ANGLES else "L1"
     who = f"{title} ({level})" if title else f"someone at level {level}"
     bullets = _EXAMPLE_BULLETS["desk" if level in ("L1", "L2") else "ops"]
-    leadup_example = _variant(seed, LEAD_UPS, "leadup").format(tail=tail)
+    problem = ROLE_PROBLEMS[level]
+    leadup_example = _variant(seed, LEAD_UPS, "leadup").format(problem=problem, tail=tail)
     lead_in = _variant(seed, LEAD_INS, "leadin")
     return HAMBURGER.format(opening=opening, leadup=leadup, leadup_example=leadup_example, lead_in=lead_in,
+                            problem=problem,
                             who=who, angle=ROLE_ANGLES[level], ask=ask, company=company,
                             shape=f"{intro_shape}\n{leadup_example}\n{lead_in}\n{bullets}\n{ask_shape}")
 
@@ -666,6 +678,9 @@ def selftest() -> list[str]:
            and "Leasing Coordinator (L1)" in hints["wrong"]
            and "is Marcia Hayward the one who runs leasing there" in hints["named"]
            and "Never say how you found the name" in hints["named"]
+           and "calls across your communities go unanswered after hours" in hints["named"]
+           and "calls on your listings come in while you're out on a showing" in hints["intro"]
+           and "naming the problem we reached out about" in hints["wrong"]
            and "who runs leasing at Pure, and would they mind" in hints["intro"]
            and "who runs leasing at Atrium? (for that property" in hints["wrong"]
            and hamburger(company="X", level=None, title=None, opening="o", ask="a", intro_shape="i",

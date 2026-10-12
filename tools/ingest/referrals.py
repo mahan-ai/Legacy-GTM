@@ -97,6 +97,13 @@ OPT_OUT_LINE_RE = re.compile(
     re.IGNORECASE)
 
 
+def without_opt_out(text: str | None) -> str:
+    """`text` with the opt-out line taken out (any copy the model wrote).
+    Follow-ups never carry it (Luka, 2026-10-12: "on the followup emails
+    lets not add the 'not a fit? ...'"); only the first email does."""
+    return OPT_OUT_LINE_RE.sub("", str(text or "")).rstrip()
+
+
 def with_opt_out(text: str | None) -> str:
     """`text` ending "...\n\nNot a fit? Just reply stop and I won't email
     again." — exactly once, after the sign-off. Idempotent: a copy of the
@@ -285,14 +292,15 @@ REWRITE_SCHEMA = {
 REWRITE_INSTRUCTIONS = """You rewrite one cold email Luka sent to X so it now goes to Y, the person X's reply pointed us to. Write as Luka, following voice.md exactly (no em dashes, short lines, "Best,\\nLuka").
 
 Rules
-- Keep the original email's angle, offer and ask (its call to action and any link it used). Change only what has to change for Y and their role.
+- Keep the original email's offer, its listing or property detail and any link it used, but write it problem first (Luka, 2026-10-12: "lead with the problem. then offer our solution. just telling them a solution isnt good enough ... the problem should be perosna specific, not generic"): after the opening line, Y's own problem, the one a person in Y's seat has (the sales playbook's "Problem first, by persona", by Y's title and level; tied to the listing when the original names one), in one plain line or as a question; then what we do about it; then the ask. Keep the original's ask unless it only restates the problem; then end on one clear ask.
+- Y at L1 or L2 (leasing agents, leasing managers): never offer the video, in the body or the bump (Luka, 2026-10-12: "we dont want to send videos to agents"); the bump asks who runs leasing there, their manager.
 - Open the body with exactly "<Y first name>, <X full name> suggested I reach out to you" (both names are given in the user message), then, when X's reply says what Y handles, "about <that> at <company>". Good: "Alexandra, Sharee Covington suggested I reach out to you about leasing at PMC." (Luka, 2026-10-08.)
 - Never mention an auto-reply, an out-of-office, a mailbox, that X left or is "no longer with" the company, or how we found Y. Just the suggestion, then the email.
 - Fit Y's role and level. Never explain their business to them.
 - subject: short, lowercase-friendly, like the original's subject; never "Re:".
 - body: the full first email, plain text, line breaks as newlines, ending with "Best,\\nLuka".
 - bump: 1 or 2 short lines sent 4 days later in the same thread if Y doesn't reply, ending with "Best,\\nLuka". No "just checking in", no "bumping this".
-- Never write an opt-out or unsubscribe line, even if the original email has one: it is added after "Best,\\nLuka" for you.
+- Never write an opt-out or unsubscribe line, even if the original email has one: the first email gets it after "Best,\\nLuka" for you; the bump never has one.
 - Never write a time, a price, a number or a link that is not in the original email or the context pack. No placeholders.
 - reason: one short line on what you changed and why.
 Return only the JSON object."""
@@ -724,7 +732,7 @@ def cmd_falsify(args) -> int:
             "Paragraph two, it's got an apostrophe and a link: https://cal.com/team/nairon-ai/"
             "nairon-demo-call\n\nBest,\nLuka")
     bump = "Short bump line one.\nLine two.\n\nBest,\nLuka"
-    body, bump = with_opt_out(body), with_opt_out(bump)
+    body, bump = with_opt_out(body), without_opt_out(bump)
     provider = _provider(dry_run=not args.apply)
     results = []
     for n, fmt in ((args.n, "text"), (args.n + 1, "html")):
@@ -827,6 +835,35 @@ def cmd_rebuild_cards(args) -> int:
         print(f"failed: {result}")
         return 1
     print(f"{function}: " + ("applied" if args.apply else "dry run, nothing changed"))
+    return 0
+
+
+def cmd_rewrite_card(args) -> int:
+    """A PENDING referral card's email written again under today's rules
+    (Luka, 2026-10-12: problem first, persona-specific), in the reply-agent
+    Lambda; `--title` corrects Y's title (and level). Dry prints the new
+    text only; --apply updates the card in place for Luka's Approve."""
+    import subprocess
+    import tempfile
+    function = "gtm-reply-agent" if args.env == "prod" else "gtm-reply-agent-dev"
+    with tempfile.TemporaryDirectory() as tmp:
+        payload, out = os.path.join(tmp, "in.json"), os.path.join(tmp, "out.json")
+        with open(payload, "w") as f:
+            json.dump({"kind": "rewrite_card", "y_email": args.y, "title": args.title,
+                       "apply": bool(args.apply)}, f)
+        subprocess.run(["aws", "lambda", "invoke", "--function-name", function,
+                        "--cli-binary-format", "raw-in-base64-out", "--payload", f"file://{payload}",
+                        out], check=True, stdout=subprocess.DEVNULL)
+        result = json.load(open(out))
+    if not (result or {}).get("ok"):
+        print(f"failed: {result}")
+        return 1
+    print(f"{result.get('y_email')}: {result.get('action')} · title {result.get('title')!r} · "
+          f"{result.get('level')} -> {result.get('campaign_name')}")
+    print(f"subject: {result.get('subject')}\n\n{result.get('body')}\n\n--- bump ---\n{result.get('bump')}")
+    if result.get("problems"):
+        print("checks failed: " + "; ".join(result["problems"]))
+    print(f"{function}: " + ("card updated" if args.apply else "dry run, nothing changed"))
     return 0
 
 
@@ -956,6 +993,9 @@ def selftest() -> list[str]:
           and with_opt_out("Hi.\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won’t email again")
           == "Hi.\n\nBest,\nLuka\n\n" + OPT_OUT_LINE
           and with_opt_out("") == "")
+    check("without_opt_out (follow-ups, Luka 2026-10-12): the line is taken out, the rest kept",
+          without_opt_out(composed_bump) == "Worth a look?\n\nBest,\nLuka"
+          and without_opt_out("Worth a look?\n\nBest,\nLuka") == "Worth a look?\n\nBest,\nLuka")
     check("opt-out line: in both field formats, as its own last paragraph",
           to_field(composed_bump, "html").endswith(
               "<p>Best,<br>Luka</p><p>Not a fit? Just reply stop and I won't email again.</p>")
@@ -1118,6 +1158,11 @@ def main(argv: list[str] | None = None) -> int:
     rc = sub.add_parser("rebuild-cards", help="old pending referral cards -> the compact layout")
     rc.add_argument("--env", choices=("dev", "prod"), required=True)
     rc.add_argument("--apply", action="store_true")
+    rw = sub.add_parser("rewrite-card", help="a pending card's email again under today's rules")
+    rw.add_argument("--env", choices=("dev", "prod"), required=True)
+    rw.add_argument("--y", required=True, help="the referred person's email (the card's Y)")
+    rw.add_argument("--title", default=None, help="a corrected title for Y (sets the level)")
+    rw.add_argument("--apply", action="store_true")
     b = sub.add_parser("backfill")
     b.add_argument("--lead", action="append", default=None,
                    help="a past lead whose reply named a replacement (repeatable); "
@@ -1139,6 +1184,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_rebuild_cards(args)
     if args.cmd == "refresh-cards":
         return cmd_refresh_cards(args)
+    if args.cmd == "rewrite-card":
+        return cmd_rewrite_card(args)
     parser.print_help()
     return 1
 

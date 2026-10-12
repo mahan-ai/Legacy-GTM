@@ -8,6 +8,27 @@ Next-step assets: the tour video URL (given in the user message), or a
 short call on the Nairon demo calendar (offer_times true: code adds the
 open times and the booking link after your lines).
 
+## Problem first, by persona (Luka, 2026-10-12)
+
+"here we need to lead with the problem. then offer our solution. just
+telling them a solution isnt good enough ... the problem should be perosna
+specific, not generic." Any email that says what we do: THEIR problem first
+(one plain line from their seat, tied to their listing when we have one, or
+asked as a question), then what we do about it, then the ask. Never a
+lecture, never "most firms", never a number we don't have. By who they are:
+
+- **Leasing agent / leasing consultant (L1):** the phone rings while
+  they're out on a showing, on another call or gone for the day, and that
+  renter calls the next listing.
+- **Leasing manager (L2):** the team can't cover every call, nights and
+  weekends included, so tours never land on the team's calendar, or
+  someone ends up on phone duty after hours.
+- **Head of leasing / head of operations (L3):** across all their listings
+  or communities, calls go unanswered after hours and nobody sees how
+  many; covering nights and weekends means more staff.
+- **C-suite / owner (L4):** units sit empty longer when the inquiries that
+  would fill them come in after hours and nobody answers.
+
 ## By intent
 
 - yes ("send the video", "sure, let's try it"): thank them, give the video
