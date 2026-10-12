@@ -1361,8 +1361,8 @@ def test_bank_cap_big_account() -> None:
           [sum(1 for p in big if p.target_level == lvl) for lvl in ('L4', 'L3', 'L2', 'L1')],
           [4, 5, 6, 25])
     cfg = load_config()
-    check('config caps: 3 a level, 12 an account',
-          (cfg['bank_per_level_cap'], cfg['bank_per_account_cap']), (3, 12))
+    check('config: no bank cap by default (Luka 2026-10-12: bank everyone found)',
+          (cfg['bank_per_level_cap'], cfg['bank_per_account_cap']), (None, None))
     ledger = _cap_ledger()
     kept, cut_rows = cap_mod.cap_people(big + small, ledger.stage('cap'), per_level=3,
                                         per_account=12)
@@ -1439,7 +1439,9 @@ def test_bank_cap_limits() -> None:
     value stops the batch before any spend (exit 2)."""
     check('config limits', cap_mod.limits({'bank_per_level_cap': 3,
                                            'bank_per_account_cap': 12}), (3, 12))
-    for bad in (0, -1, None, '3', 2.5, True):
+    check('null = no cap', cap_mod.limits({'bank_per_level_cap': None,
+                                           'bank_per_account_cap': None}), (None, None))
+    for bad in (0, -1, '3', 2.5, True):
         try:
             cap_mod.limits({'bank_per_level_cap': bad, 'bank_per_account_cap': 12})
         except ValueError:
@@ -1458,7 +1460,7 @@ def test_bank_cap_fixture_batch() -> None:
     bank as the best 3 (two owners, a founder), the 5 others stop
     cap:over_level_cap and are listed in the report; the accounts CSV
     counts what was banked."""
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, _bank_caps(3, 12):
         code, report, _ = _batch(tmp, label='capped', clients=_fixture_clients())
         check('capped batch exits 0, balanced', (code, report.get('balanced')), (0, True))
         cap = _stage(report, 'cap')
@@ -1495,6 +1497,21 @@ def test_bank_cap_fixture_batch() -> None:
         check('cost counts the banked people', report['cost']['people'], 13)
 
 
+def test_default_banks_everyone() -> None:
+    """Luka, 2026-10-12: "bank everyone found, searches are just limited".
+    At config.json's defaults (null caps) every person found is banked:
+    the cap stage passes all 18 fixture people and cuts nobody."""
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report, _ = _batch(tmp, label='uncapped', clients=_fixture_clients())
+        check('uncapped batch exits 0, balanced', (code, report.get('balanced')), (0, True))
+        cap = _stage(report, 'cap')
+        check('cap: 18 arrive, 18 pass, 0 stop', (cap['arrived'], cap['passed'],
+                                                   len(cap['stopped'])), (18, 18, 0))
+        _, rows = _rows(report['report']['people_csv'])
+        alpha_l4 = [r for r in rows if r['company_domain'] == 'alpha-pm.com' and r['target_level'] == 'L4']
+        check('alpha banks all 8 executives', len(alpha_l4), 8)
+
+
 TESTS = (
     test_read_accounts_file, test_load_for_find, test_merge_people, test_fixture_batch,
     test_cli_and_guards, test_no_model_path, test_source_failures, test_no_email_modules,
@@ -1505,7 +1522,7 @@ TESTS = (
     test_answers_of_nobody_still_count_as_searched, test_unreadable_site_is_not_searched,
     test_wrong_company_page_repairs, test_site_builder_account_is_stamped,
     test_bank_cap_big_account, test_bank_cap_account_cap_takes_turns, test_bank_cap_limits,
-    test_bank_cap_fixture_batch,
+    test_bank_cap_fixture_batch, test_default_banks_everyone,
 )
 
 

@@ -47,8 +47,14 @@ def limits(config: dict) -> tuple[int, int]:
     out = []
     for key in ('bank_per_level_cap', 'bank_per_account_cap'):
         value = config.get(key)
+        if value is None:
+            # Luka, 2026-10-12: "bank everyone found, searches are just
+            # limited" / "i dont want to pay for research and not save it".
+            # null = no cap: every person found is banked.
+            out.append(None)
+            continue
         if isinstance(value, bool) or not isinstance(value, int) or value < 1:
-            raise ValueError(f'config.json: {key} must be a whole number >= 1, got {value!r}')
+            raise ValueError(f'config.json: {key} must be null or a whole number >= 1, got {value!r}')
         out.append(value)
     return out[0], out[1]
 
@@ -68,8 +74,8 @@ def _level_index(level: str | None) -> int:
     return LEVELS.index(level) if level in LEVELS else len(LEVELS)
 
 
-def decide(people: list[FoundPerson], *, per_level: int,
-           per_account: int) -> dict[str, tuple[str, str]]:
+def decide(people: list[FoundPerson], *, per_level: int | None,
+           per_account: int | None) -> dict[str, tuple[str, str]]:
     """{ledger_id: (stop code, limit detail)} for every person the cap cuts;
     everyone else is kept. Pure: no ledger, so the history simulation can
     run the exact rule over old CSVs."""
@@ -84,13 +90,13 @@ def decide(people: list[FoundPerson], *, per_level: int,
         survivors: list[tuple[int, int, tuple, FoundPerson]] = []
         for level, group in by_level.items():
             for turn, person in enumerate(sorted(group, key=rank_key)):
-                if turn < per_level:
+                if per_level is None or turn < per_level:
                     survivors.append((turn, _level_index(level), rank_key(person), person))
                 else:
                     cut[person.ledger_id] = ('cap:over_level_cap',
                                              f'{level or "no level"}: {per_level} already kept')
         survivors.sort(key=lambda item: item[:3])
-        for _, _, _, person in survivors[per_account:]:
+        for _, _, _, person in ([] if per_account is None else survivors[per_account:]):
             cut[person.ledger_id] = ('cap:over_account_cap',
                                      f'{per_account} already kept at the account')
     return cut
@@ -100,8 +106,8 @@ def _who(person: FoundPerson) -> str:
     return f'{person.full_name} | {person.job_title} | {person.persona} {person.target_level}'
 
 
-def cap_people(people: list[FoundPerson], stage, *, per_level: int,
-               per_account: int) -> tuple[list[FoundPerson], list[dict]]:
+def cap_people(people: list[FoundPerson], stage, *, per_level: int | None,
+               per_account: int | None) -> tuple[list[FoundPerson], list[dict]]:
     """The `cap` station. Every person arrives once and passes or stops in
     input order. Returns (kept people in input order, one row per cut
     person for the run report)."""

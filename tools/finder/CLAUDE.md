@@ -30,7 +30,7 @@ command set (every flag variant): `docs/find-path.md`.
 | Module | Role |
 |---|---|
 | `find.py` / `__main__.py` | `find` CLI: account→identity→linkedin→website→extract→label→merge→cap→result |
-| `cap.py` | the bank cap: at most 3 a level and 12 an account reach the people CSV, best-first |
+| `cap.py` | an off-by-default bank cap (config null = bank everyone found); when set, best-first per level and per account |
 | `identity.py` | firm name + company-LinkedIn confirmation; feeds the `icp.py` pre-check |
 | `icp.py` | the `identity` command's ICP verdict stage (in/out/unclear) |
 | `pulls.py` | the four persona LinkedIn pulls + one repair-on-empty |
@@ -51,11 +51,12 @@ command set (every flag variant): `docs/find-path.md`.
 
 - **`find` batches cap at 25 accounts**; a bigger file is refused before any spend.
 - **One label, one run** — `find` refuses if `runs/<date>-<label>-people.csv` already exists.
-- **The bank cap** (Luka, 2026-10-12): the people CSV holds at most `bank_per_level_cap` (3) people per
-  target level and `bank_per_account_cap` (12) per account, kept in the planner's best-first order
-  (`cap.py`); the rest stop `cap:over_level_cap` / `cap:over_account_cap` and are listed in the report's
-  `bank_cap.people`. E/L/O pulls return at most 15 profiles, X keeps 50. No size gate: big accounts are
-  searched, only limited. Both numbers live in `config.json`, never in code.
+- **Searches are limited, banking is not** (Luka, 2026-10-12: "bank everyone found, searches are just
+  limited" / "i dont want to pay for research and not save it"). Per account: E and O pulls return at most
+  15 profiles, leasing is split into L (managers and above, 10) and A (agents, 5), X (owners) keeps 50.
+  Everyone found is banked: `bank_per_level_cap` / `bank_per_account_cap` are `null` in `config.json`.
+  `cap.py` remains as an off-by-default limit (set a number to turn it on; overflow would stop
+  `cap:over_level_cap` / `cap:over_account_cap`). No size gate: big accounts are searched, only limited.
 - **`find` never writes Attio** — read only; banking the people/accounts it
   finds is `tools/ingest`'s job over the CSVs (C2). `run --apply` and
   `contact --apply` are the only commands that write Attio directly, and

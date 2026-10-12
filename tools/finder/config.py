@@ -54,10 +54,11 @@ seniority tag misses, keeps 50 in its own block. The one "Leasing" pull is
 split: L (managers and above, 10) and A (agents and consultants, 5), so 15
 leasing profiles at tipton (12 agents) can no longer crowd out its only
 leasing manager. `expected_profiles` L 6 + A 5 keeps the old L estimate of
-11 (October's single-account L pulls averaged 5.6 profiles). `bank_per_level_cap` (3)
-and `bank_per_account_cap` (12) are `cap.py`'s limits on who of the people
-found reaches the people CSV. No size gate: big accounts are still
-searched, only limited.
+11 (October's single-account L pulls averaged 5.6 profiles). No size gate:
+big accounts are still searched, only limited. Banking is NOT capped (Luka,
+2026-10-12: "bank everyone found, searches are just limited" / "i dont want
+to pay for research and not save it"): `bank_per_level_cap` and
+`bank_per_account_cap` are null; cap.py stays as an off-by-default limit.
 """
 from __future__ import annotations
 
@@ -73,8 +74,8 @@ DEFAULT: dict = {
     'candidates_per_account': 12,
     # The find path's bank cap (cap.py, 2026-10-12): how many of the people
     # one account's sources found reach the people CSV and so the bank.
-    'bank_per_level_cap': 3,
-    'bank_per_account_cap': 12,
+    'bank_per_level_cap': None,     # Luka 2026-10-12: bank everyone found
+    'bank_per_account_cap': None,   # (searches are the limit, not the bank)
     'consecutive_refusals_stop': 3,
     'drop_on_resolve_failure': False,
     'catch_all_mx_probe': False,
