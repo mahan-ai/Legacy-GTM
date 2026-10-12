@@ -395,6 +395,45 @@ def plan_lead(state: dict | None, *, email: str, attio, now: datetime, extra: di
             "values": values, "actions": actions}
 
 
+def _smartlead_last_sent(email: str, campaign_id) -> str | None:
+    """Our latest SENT to this lead in this campaign, from Smartlead's own
+    history: the cold email included, and any reply sent before the agent
+    existed (Clint, 2026-10-07). None on any failure."""
+    try:
+        from .smartlead import SmartleadProvider
+        p = SmartleadProvider(dry_run=True)
+        lead = p._request("GET", "/leads/", params={"email": email}) or {}
+        lead_id = lead.get("id")
+        cids = [str(c.get("campaign_id")) for c in lead.get("lead_campaign_data") or []]
+        if campaign_id and str(campaign_id) in cids:
+            cids = [str(campaign_id)]
+        best = None
+        for cid in cids:
+            hist = p._request("GET", f"/campaigns/{cid}/leads/{lead_id}/message-history") or {}
+            for m in hist.get("history") or []:
+                t = str(m.get("time") or "")
+                if str(m.get("type") or "").upper() == "SENT" and t and (best is None or t > best):
+                    best = t
+        return best
+    except Exception:
+        return None
+
+
+def _with_smartlead_last_sent(state, email: str, attio, extra: dict | None) -> dict | None:
+    """Luka 2026-10-12: "Last email from us" was blank for Clint (answered by
+    hand before the agent) and Alison (her cold email). Fill it from
+    Smartlead when the agent's own state has no later send. Real Attio only:
+    tests and dry runs never call Smartlead."""
+    from .attio import Attio
+    if (extra or {}).get("last_touch_at") or not isinstance(attio, Attio) or getattr(attio, "dry_run", True):
+        return extra
+    sent = _smartlead_last_sent(email, (state or {}).get("campaign_id"))
+    mine = _parse((state or {}).get("last_sent_at"))
+    if sent and (mine is None or (_parse(sent) and _parse(sent) > mine)):
+        return {**(extra or {}), "last_touch_at": _ts(sent)}
+    return extra
+
+
 def sync_lead(state: dict | None, *, email: str, attio=None, now: datetime | None = None,
               extra: dict | None = None, log=None) -> dict:
     """Upsert this lead's entries (module docstring). Never raises."""
@@ -407,6 +446,11 @@ def sync_lead(state: dict | None, *, email: str, attio=None, now: datetime | Non
         if attio is None:
             from .attio import Attio
             attio = Attio(dry_run=False)
+        if chase_mod.is_ignored(state):
+            # A generic-inbox referral we chose to ignore is not a conversation.
+            log(kind="lead_lists_skipped", lead=lead, reason="ignored")
+            return {"ok": True, "skipped": "ignored"}
+        extra = _with_smartlead_last_sent(state, lead, attio, extra)
         plan = plan_lead(state, email=lead, attio=attio, now=moment, extra=extra)
         if not plan["person_id"]:
             log(kind="lead_lists_skipped", lead=lead, reason="not_in_attio")
@@ -555,6 +599,9 @@ def plan_backfill(*, since: date, sheet_rows: list, threads: dict, smartlead: li
         latest_sl = max((r for r in item["replies"] if r["at"]), key=lambda r: r["at"], default=None)
         human_rows = [r for r in item["sheet"] if r["type"] not in AUTO_SHEET_TYPES]
         jev_intent = None
+        if item["thread"] and chase_mod.is_ignored(item["thread"]):
+            left_out.append({"email": email, "why": "ignored (generic inbox referral)"})
+            continue
         if item["thread"]:
             why = "thread"
         elif human_rows:
@@ -1165,6 +1212,13 @@ def selftest() -> list[str]:
            and fb.entry(INTERESTED_LIST, "p-g") and fb.entry(INTERESTED_LIST, "p-c")
            and fb.entry(INTERESTED_LIST, "p-j") is None and fb.entry(INTERESTED_LIST, "p-a") is None,
            failures)
+
+    fi = fresh()
+    ignored_state = {"lead_email": "dana@x.com", "last_reply_at": "2026-10-09T19:12:29Z", "open_drafts": [],
+                     "ignored": {"at": "2026-10-09T19:12:29Z", "reason": "generic inbox referral"}}
+    ri = sync_lead(ignored_state, email="dana@x.com", attio=fi, now=now, log=log)
+    _check("an ignored generic-inbox referral gets no list entry (Daisey 2026-10-12)",
+           ri.get("skipped") == "ignored" and not fi.writes(), failures)
 
     print(f"\n{len(failures)} failing check(s)" if failures else "\nall lead_lists checks passed")
     return failures

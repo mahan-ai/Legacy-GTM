@@ -180,11 +180,23 @@ def is_opted_out(state: dict | None) -> bool:
     return opted_out(state) or any(state.get(key) for key in OPT_OUT_KEYS)
 
 
+def is_ignored(state: dict | None) -> bool:
+    """A thread closed as `ignored` (a generic-inbox referral: "contact
+    info@... or call ...", Luka 2026-10-09) and not written to since: no
+    chase, no lead-list entry. The same test `reply_agent.status_reaction`
+    archives on (Daisey Alvarez, 2026-10-12)."""
+    state = state or {}
+    at = str((state.get("ignored") or {}).get("at") or "")
+    return bool(at) and at >= str(state.get("last_reply_at") or "") and not state.get("open_drafts")
+
+
 def stop_reason(state: dict) -> str:
-    """Why this thread is never chased, or "" (opt-out, a second no, a
-    stored Stopped)."""
+    """Why this thread is never chased, or "" (opt-out, an ignored
+    generic-inbox referral, a second no, a stored Stopped)."""
     if is_opted_out(state):
         return "opted out"
+    if is_ignored(state):
+        return "ignored (generic inbox referral)"
     if state.get("chase_status") == STOPPED:
         return state.get("chase_reason") or "stopped"
     if (state.get("objection") or {}).get("closed_at"):
@@ -1011,6 +1023,14 @@ def _pure_selftest(failures: list[str]) -> None:
     _check("a newer REPLY the agent already handled (an out-of-office) is not 'new'",
            history_facts(hist + [{"type": "REPLY", "time": "2026-10-10T09:00:00Z", "message_id": "<b@x>"}],
                          ["mid:a@x", "mid:b@x"])["new_reply"] is None, failures)
+
+    ign = {"lead_email": "d@x.com", "last_reply_at": "2026-10-09T19:12:29Z", "open_drafts": [],
+           "ignored": {"at": "2026-10-09T19:12:29Z", "reason": "generic inbox referral"},
+           "chase_status": WAITING_ANSWER}
+    _check("an ignored generic-inbox referral is Stopped, not 'Luka: answer their reply' (Daisey 2026-10-12)",
+           plan(ign, _t("2026-10-12T13:00:00Z"))["status"] == STOPPED and is_ignored(ign), failures)
+    _check("they write again after the ignore: the thread is live again",
+           not is_ignored({**ign, "last_reply_at": "2026-10-13T09:00:00Z"}), failures)
 
 
 def selftest() -> list[str]:
