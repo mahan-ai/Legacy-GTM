@@ -6,6 +6,8 @@
 # (network drop), it retries once under a -retry label (dispatch is idempotent:
 # already-enrolled people are skipped). Each batch takes 5-15 minutes, mostly
 # the CRM load. Logs: /tmp/gtm-disp-<batch>[-dry].log
+# DRY_ONLY=1 runs the dry runs only and prints each one's routed/held/push
+# counts, so a supervisor can check them before a second call applies.
 set -u
 D="$1"; shift
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
@@ -13,7 +15,14 @@ set -a; . ./.env; set +a
 for b in "$@"; do
   R="tools/planner/runs/$D-$b-final-routing.json"
   [ -f "$R" ] || { echo "$b: no $R, skipped"; continue; }
-  python3 -m tools.ingest.dispatch execute "$R" --label "$b-dispatch-dry" > "/tmp/gtm-disp-$b-dry.log" 2>&1
+  dl="$b-dispatch-dry"; [ "${DRY_ONLY:-0}" = 1 ] && dl="$b-dispatch-dry-check"
+  python3 -m tools.ingest.dispatch execute "$R" --label "$dl" > "/tmp/gtm-disp-$b-dry.log" 2>&1
+  rc=$?
+  if [ "${DRY_ONLY:-0}" = 1 ]; then
+    echo "== $b (dry run only): exit $rc, tail of /tmp/gtm-disp-$b-dry.log"
+    tail -25 "/tmp/gtm-disp-$b-dry.log"
+    continue
+  fi
   f=""
   for try in 1 2; do
     sfx=$([ "$try" = 2 ] && echo "-retry")

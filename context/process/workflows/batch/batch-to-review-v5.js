@@ -154,11 +154,11 @@ Return written=true only when every response file exists and parses.`, { label: 
   const wr = hkWrite = await agent(`You run and write the hook stage of research run ${RUN}. ${GUARD}
 1. ${ENV} && python3 -m tools.research ingest identify tools/research/runs/${RUN}/responses/identify-*.json --run ${RUN}
 2. ${ENV} && python3 -m tools.research prepare write --run ${RUN}   (write-NN.md prompts; none = nobody tiered: return ok=true, judge_prompts empty)
-3. Read ~/.claude/skills/outreach-hooks/SKILL.md and ~/.claude/skills/human-copy/SKILL.md in full, then each write prompt, and write each response JSON to the exact path it names. ${HOOK_RULES}
+3. Read ${R}/.claude/skills/outreach-hooks/SKILL.md and ${R}/.claude/skills/human-copy/SKILL.md in full, then each write prompt, and write each response JSON to the exact path it names. ${HOOK_RULES}
 4. ${ENV} && python3 -m tools.research ingest write tools/research/runs/${RUN}/responses/write-*.json --run ${RUN}
 5. ${ENV} && python3 -m tools.research prepare judge --run ${RUN}   Return its judge-NN.md prompt paths (ABSOLUTE) in judge_prompts.`, { label: 'hooks-write', phase: 'Write', schema: S_STAGE })
   if (!wr || !wr.ok || !(wr.judge_prompts || []).length) return wr
-  return agent(`You are the judge of research run ${RUN} (the one verifier). ${GUARD} Read ~/.claude/skills/outreach-hooks/SKILL.md and ~/.claude/skills/human-copy/SKILL.md, then each judge prompt below, and write each response JSON to the exact path it names, judging strictly by those skills and these rules: ${HOOK_RULES}
+  return agent(`You are the judge of research run ${RUN} (the one verifier). ${GUARD} Read ${R}/.claude/skills/outreach-hooks/SKILL.md and ${R}/.claude/skills/human-copy/SKILL.md, then each judge prompt below, and write each response JSON to the exact path it names, judging strictly by those skills and these rules: ${HOOK_RULES}
 ${wr.judge_prompts.join('\n')}
 Then run: ${ENV} && python3 -m tools.research ingest judge tools/research/runs/${RUN}/responses/judge-*.json --run ${RUN}   ok = exit 0 and balanced; notes = passed/stopped counts, every stop reason, every flag.`, { label: 'hooks-judge', phase: 'Write', schema: S_STAGE })
 }

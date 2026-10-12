@@ -115,6 +115,10 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
   planlock: '<repo>/context/process/workflows/batch/planlock.sh' } })
 ```
 
+- **LinkedIn in one batch per round.** Give `linkedin: true` to the first batch
+  only, and `linkedin: false` to the rest. Parallel batches each read the full
+  LinkedIn total before any of them writes back. On 10-09, four batches with
+  LinkedIn on took 61 picks against a plan of 12.
 - `skip_find: true` is right because steps 2–3 already found and banked.
   Never let the workflow search again.
 - Every batch plans under `planlock.sh`. The plan files
@@ -156,7 +160,12 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
 
 ### Steps 8–9 — dispatch and record
 
-- Run `dispatch.sh` as ONE background job from the main session.
+- Run `DRY_ONLY=1 dispatch.sh ...` first and check every dry run:
+  - Smartlead is the provider
+  - campaigns are Active
+  - one campaign per person
+  - the push count is what was approved
+- Then run `dispatch.sh` as ONE background job from the main session.
 - Per batch, it does a dry run first, then `--apply`. It retries once, only if
   no report was written.
 - Two parallel dispatches trip Attio's rate limit (429). Agents get cut off
