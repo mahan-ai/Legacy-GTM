@@ -403,7 +403,7 @@ def _result_station(stage, searched: list[Account], pull_status: dict, site_stat
 
 
 def _pulls_usd(config: dict) -> float:
-    """What the budget gate prices the four pulls of one account at."""
+    """What the budget gate prices the pulls of one account at."""
     pulls, unit = config['persona_pulls'], config['unit_cost_usd']
     return sum(pulls['expected_profiles'][key] * unit['persona_profile'] + unit['persona_pull_run']
                for key in pulls_mod.PULL_KEYS)
@@ -443,7 +443,7 @@ def _budget_warning(skips: dict, config: dict) -> str | None:
     n = len(skips['accounts'])
     return (f"[find] WARNING: the ${skips['cap_usd']:.2f} budget cap skipped {', '.join(parts)}; "
             f"{n} account(s) are NOT marked searched and come back in a later find. "
-            f"The four pulls alone are priced at ${_pulls_usd(config):.3f} an account: "
+            f"The {len(pulls_mod.PULL_KEYS)} pulls alone are priced at ${_pulls_usd(config):.3f} an account: "
             f"raise --cap-usd")
 
 

@@ -625,14 +625,14 @@ def test_find_batch() -> None:
         calls: dict[str, int] = {}
         for _actor, payload in clients['apify'].calls:
             calls[payload['companies'][0]] = calls.get(payload['companies'][0], 0) + 1
-        check('four pulls per page tried', calls, {
-            'https://www.linkedin.com/company/independence-realty-trust': 4,
-            'https://www.linkedin.com/company/chicago-apartment-finders': 4,
-            'https://www.linkedin.com/company/atesian-properties': 4,
-            'https://www.linkedin.com/company/artisan-properties': 4,
-            'https://www.linkedin.com/company/cci-management/': 4,
-            'https://www.linkedin.com/company/oneshot-old': 4,
-            'https://www.linkedin.com/company/oneshot-pm': 4})
+        check('five pulls per page tried (E, L, A, O, X)', calls, {
+            'https://www.linkedin.com/company/independence-realty-trust': 5,
+            'https://www.linkedin.com/company/chicago-apartment-finders': 5,
+            'https://www.linkedin.com/company/atesian-properties': 5,
+            'https://www.linkedin.com/company/artisan-properties': 5,
+            'https://www.linkedin.com/company/cci-management/': 5,
+            'https://www.linkedin.com/company/oneshot-old': 5,
+            'https://www.linkedin.com/company/oneshot-pm': 5})
 
         sent = [u for t, u in clients['model'].calls if t == 'label_personas']
         rows = [json.loads(line) for u in sent for line in u.splitlines()[1:]]
@@ -709,11 +709,11 @@ def test_no_budget_no_repair_search() -> None:
             check(f'{label}: exits 0', code, 0)
             flags = {(f['id'], f['reason']): f['detail']
                      for f in _stage(report, 'linkedin')['flags']}
-            check(f'{label}: four pulls ran, the repair search was never sent',
+            check(f'{label}: the five pulls ran (E, L, A, O, X), the repair search was never sent',
                   (len(clients['apify'].calls),
                    flags.get(('pull:artisanproperties.com:E', 'linkedin:repair_none')),
                    [b for b in exa_asked if b.get('category') == 'company']),
-                  (4, 'repair: no Exa key or budget', []))
+                  (len(find_mod.pulls_mod.PULL_KEYS), 'repair: no Exa key or budget', []))
 
 
 # ------------------------------------------------------------ the identity command

@@ -26,7 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 from .budget import Budget
 from .models import Account, ApifyRun, SourceRecord, linkedin_profile_url, split_name
 
-PULL_KEYS = ('E', 'L', 'O', 'X')
+PULL_KEYS = ('E', 'L', 'A', 'O', 'X')
 
 _COMPANY_SLUG = re.compile(r'/company/([^/?#]+)', re.IGNORECASE)
 _NAME_NOISE = frozenset({'llc', 'inc', 'corp', 'co', 'ltd', 'lp', 'llp', 'the', 'company'})

@@ -297,6 +297,7 @@ EXPECTED_STOPS = {
     'linkedin': {**{f'pull:beta-homes.com:{k}': 'linkedin:no_company_linkedin' for k in PULL_KEYS},
                  **{f'pull:delta-realty.com:{k}': 'linkedin:empty' for k in PULL_KEYS},
                  'pull:gamma-rentals.com:L': 'linkedin:actor_failed',
+                 'pull:gamma-rentals.com:A': 'linkedin:empty',
                  'pull:gamma-rentals.com:E': 'linkedin:empty',
                  'pull:gamma-rentals.com:O': 'linkedin:empty',
                  'pull:gamma-rentals.com:X': 'linkedin:empty'},
@@ -469,11 +470,11 @@ def test_fixture_batch() -> None:
         per_company: dict[str, list[dict]] = {}
         for _actor, payload in calls:
             per_company.setdefault(payload['companies'][0], []).append(payload)
-        check('4 runs per company with a LinkedIn page, none for beta',
+        check('5 runs per company with a LinkedIn page (E, L, A, O, X), none for beta',
               {k: len(v) for k, v in per_company.items()},
-              {'https://www.linkedin.com/company/alpha-pm': 4,
-               'https://www.linkedin.com/company/gamma-rentals': 4,
-               'https://www.linkedin.com/company/delta-realty': 4})
+              {'https://www.linkedin.com/company/alpha-pm': 5,
+               'https://www.linkedin.com/company/gamma-rentals': 5,
+               'https://www.linkedin.com/company/delta-realty': 5})
         cfg = load_config()
         alpha = Account(record_id=ALPHA_ID, name='x', domain='alpha-pm.com',
                         linkedin='https://www.linkedin.com/company/alpha-pm', employee_range=None,
@@ -994,8 +995,12 @@ def test_one_source_failing_keeps_the_people() -> None:
         # owner, founder) and both heads of operations
         check("alpha keeps its E/O/X people (Bob Broker, Olive Own, Chad Chair, Val Ops)",
               {'Bob Broker', 'Olive Own', 'Chad Chair', 'Val Ops'} - alpha, set())
-        check("the failed L pull's people are absent (Cora Consult, Lee Lead)",
-              {'Cora Consult', 'Lee Lead'} & alpha, set())
+        # 2026-10-12: leasing is two pulls; the failed L (managers) pull's
+        # manager is absent, the agent pull (A) still finds the consultant
+        check("the failed L pull's manager is absent (Lee Lead)",
+              {'Lee Lead'} & alpha, set())
+        check("the A pull still finds the consultant (Cora Consult)",
+              {'Cora Consult'} & alpha, {'Cora Consult'})
         check('the unsearched entry counts the people alpha still banks',
               next(a['people_found'] for a in report['report']['incomplete_accounts']
                    if a['domain'] == 'alpha-pm.com'), len(alpha))
@@ -1066,7 +1071,7 @@ def test_budget_stop_is_not_searched() -> None:
         li = _stops(report, 'linkedin')
         check('cap 0.10: E and L run, O and X refused by the budget',
               {k: li.get(f'pull:alpha-pm.com:{k}') for k in PULL_KEYS},
-              {'E': None, 'L': None, 'O': 'linkedin:budget_exceeded',
+              {'E': None, 'L': None, 'A': None, 'O': 'linkedin:budget_exceeded',
                'X': 'linkedin:budget_exceeded'})
         check('cap 0.10: alpha stops result:source_failed naming both pulls',
               [(s['id'], s['reason'], s['detail']) for s in _stage(report, 'result')['stopped']],
@@ -1092,7 +1097,7 @@ def test_budget_stop_is_not_searched() -> None:
         line = warnings[0] if warnings else ''
         check('cap 0.10: the warning names the cap, the pulls and the account count',
               ('$0.10 budget cap' in line, '2 LinkedIn pull(s) (O 1, X 1)' in line,
-               '1 account(s) are NOT marked searched' in line, '$0.144 an account' in line),
+               '1 account(s) are NOT marked searched' in line, '$0.154 an account' in line),
               (True, True, True, True))
 
     with tempfile.TemporaryDirectory() as tmp:
