@@ -1,0 +1,147 @@
+# Prompt for the box: run one full round of batches (4 × 25 accounts)
+
+For Grok Bot (orchestrator) and Claude Code on the box. Written 2026-10-12.
+
+---
+
+You are running one full round of Nairon's outbound batches: **4 batches of 25 accounts (100 accounts)**, from fresh accounts to Luka's Attio review, then dispatch after Luka approves. Grok Bot only orchestrates. Claude Code runs every step. The job is to match the quality of our 10-09 batches (b13–b20). The bars are below. Volume matters, but never at the cost of a bar.
+
+**Read first, in this order:** `CLAUDE.md` (root), then `context/process/batch-runbook.md`, then `context/history/audit-2026-10-10.md` (what went wrong on 10-09 and what's fixed).
+
+## 0. Setup (stop and tell Luka if any check fails)
+
+1. **Get the latest code.** Run `git pull` on main and confirm `git log -1` is at or after `76a7c31`. That commit carries:
+   - the copy skills in `.claude/skills/` (`outreach-hooks`, `human-copy`), which the workflow now reads from the repo, so `outreach-copy-principles.md` is no longer a stand-in
+   - the first-name fix (no more "Hi C,")
+   - honest angles for people with no artifact (no implied post), and no podcast angle on mentorship
+   - a capacity number that counts only mailboxes on live campaigns
+   - no review rows for people without an email
+   - openers skip LinkedIn picks and picks with no email
+   - email lookups on one-letter last names and vendor errors now get closed, so the slot refills
+   - foreign-domain finds are rejected
+   - `dispatch.sh` has `DRY_ONLY=1`
+   - `writeback.py` writes LinkedIn executed numbers
+2. **Environment.** `.env` must hold these names. Check that each one is set; never print any value.
+   - Attio: `ATTIO_API_KEY`
+   - Sending: `SENDING_PROVIDER=smartlead`, `SMARTLEAD_API_KEY`
+   - Finder: `APIFY_TOKEN` (LinkedIn pulls, presence, the verifier, catch-all checks), `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`
+   - Email waterfall: `FINDYMAIL_API_KEY`, `PROSPEO_API_KEY`, `ANYMAILFINDER_API_KEY`, `ICYPEAS_API_KEY`, `ENROW_API_KEY`
+   - Research: `EXA_API_KEY`
+   - LinkedIn engine: `ENGINE_URL`, `ENGINE_FACADE_KEY`
+   - Optional, for `npx convex run control:status` only: `CONVEX_DEPLOYMENT` (`dev:fine-ladybug-452`) and a dev `CONVEX_DEPLOY_KEY`. Luka creates the key in the Convex dashboard and puts it in the box `.env` himself.
+   - Run this check: `python3 -c "import os;from pathlib import Path;[os.environ.setdefault(*l.split('=',1)) for l in Path('.env').read_text().splitlines() if '=' in l and not l.startswith('#')];req='ATTIO_API_KEY SENDING_PROVIDER SMARTLEAD_API_KEY APIFY_TOKEN OPENROUTER_API_KEY FINDYMAIL_API_KEY PROSPEO_API_KEY ANYMAILFINDER_API_KEY ICYPEAS_API_KEY ENROW_API_KEY EXA_API_KEY ENGINE_URL ENGINE_FACADE_KEY'.split();print('missing:',[k for k in req if not os.environ.get(k)])"`. It must print `missing: []`.
+3. **Google Sheets:** `~/bin/gsheets` (your compat wrapper) must read `'Oct 2026'!A1:AF14`.
+4. **Claude Code:**
+   - Logged in.
+   - `export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` before every `claude -p`.
+   - The Exa MCP server must be named **`exa`**. The workflow calls `mcp__exa__web_search_exa` and `mcp__exa__web_fetch_exa`.
+5. **Vendor health:** run `python3 -m tools.planner.daily_review`. Any paid vendor with zero finds, or with errors, goes at the top of your first message to Luka. Prospeo's intermittent 400 is known; report its count.
+6. **You are the only batch runner today.** The laptop session will not run batches. Before step 1, `git pull` again so `pick.py` sees every account already used.
+
+## 1. Today's numbers
+
+- The sheet's Oct 12 column is set: email P = 450 (podcast 81, mentorship 72, sales 243, content 54), LinkedIn P = 12.
+- **This round targets about 150 new email leads and up to 12 LinkedIn.** That is roughly what one round produces. Do **not** start a second round without Luka's explicit go: real email sending capacity is about 430 a day, including follow-ups (audit §1).
+- Use `plan_today = 2026-10-12` and `today = 2026-10-12`. Keep `plan_date = 2026-10-06` (file naming, as in the runbook).
+- **LinkedIn only in batch 1.** Launch batch 1 with `linkedin: true` and batches 2–4 with `linkedin: false`. Parallel batches each read the full LinkedIn total before any of them writes back. On 10-09 that gave 61 LinkedIn picks against a plan of 12.
+
+## 2. Run the round (labels: `loop-oct12-b21` … `loop-oct12-b24`)
+
+Follow `context/process/batch-runbook.md` steps 1–9 exactly. Use these labels. Never shorten them, and never reuse one.
+
+```bash
+set -a && . ./.env && set +a && export PYTHONPATH=.
+W=context/process/workflows/batch
+python3 $W/pick.py --label loop-oct12 --batches b21,b22,b23,b24            # dry: read the counts
+python3 $W/pick.py --label loop-oct12 --batches b21,b22,b23,b24 --apply    # pre-check + pin
+$W/find.sh tools/planner/runs/2026-10-06-loop-oct12-find.txt               # one job, 8-way, ~16 min
+python3 $W/bank.py tools/planner/runs/2026-10-06-loop-oct12-find.txt       # dry
+python3 $W/bank.py tools/planner/runs/2026-10-06-loop-oct12-find.txt --apply   # one bank, ~15-20 min
+```
+
+**Workflows:** launch all four in the same message. The batch label goes in `batch`, and `loop-oct12-b21` gets `linkedin: true`:
+
+```js
+Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v5.js', args: {
+  repo: '<repo>', plan_date: '2026-10-06', today: '2026-10-12', plan_today: '2026-10-12',
+  batch: 'loop-oct12-b21', cohort: 'tools/planner/runs/2026-10-06-loop-oct12-b21-cohort.txt',
+  skip_find: true, skip_sweep: true, linkedin: true,
+  planlock: '<repo>/context/process/workflows/batch/planlock.sh' } })
+```
+
+- Run the completion sweep once, before the workflows: `python3 -m tools.ingest.sweep_completed --apply`.
+- As each workflow finishes, run LinkedIn approve + queue for that batch: `python3 $W/linkedin_approve_queue.py 2026-10-06 loop-oct12-bNN --apply`.
+- A workflow that dies: resume it with `resumeFromRunId`. A finder account that fails: re-run it under a new label (`loop-oct12-bNN-find2-<slug>`).
+
+## 3. Quality bars, per 25-account batch (from b13–b20 on 10-09)
+
+| Measure | Bar | 10-09 range |
+|---|---|---|
+| Accounts | 25 = 12 at 51–250 + 13 at 11–50, all pre-checked, none used before | — |
+| Target-role people banked | ≥ 190 | 193–250 |
+| Picks in the final plan | ≥ 48 | 49–59 |
+| Email picks with a verified email | ≥ 38 | 41–44 (b17: 29, Prospeo errors) |
+| Personalised emails rendered for review (with an address) | ≥ 20 | 19–31 |
+| Vendor spend | ≤ $4.50 | $1.25–5.34 |
+| LinkedIn picks (batch 1 only) | 4–12 | 4–11 |
+| After approval: emails pushed | ≥ 35 | 32–47 |
+
+If a batch misses a bar, say which one and why, with evidence from its run reports. Don't paper over it.
+
+**Output checks before you tell Luka the batch is ready. List every hit; fix it or hold the pick:**
+
+1. **First names.** No pick's greeting name may be a single letter or an initial. The code now greets "C David Barton" as David, and holds a person with no usable first name as `preflight:no_first_name`. List every such hold.
+2. **Email domains.** List every pick whose email domain differs from the account's domain, with both domains. Luka decides. A foreign country domain is already rejected.
+3. **No review row without an email address.** The code now stops them as `review:no_email`; report the count.
+4. **Out-of-ICP accounts.**
+   - List every account the research or judge held as "outside the ICP" or "commercial only", with its evidence.
+   - Mixed commercial and residential counts as **In**.
+   - Pure office, retail or industrial, HOA-only, short-term rentals, housing authorities, nonprofit housing and senior living are **Out**.
+   - Do not change `icp_status` yourself; Luka decides.
+5. **Copy rules.** Every opener and hook follows `.claude/skills/human-copy` and `.claude/skills/outreach-hooks`:
+   - no em dashes
+   - no "I came across / saw / noticed"
+   - no explaining their business to them
+   - ends on a clear ask where the template requires one
+
+## 4. Report to Luka (one message per batch as it lands, plus a round summary)
+
+- **Per batch:** accounts (51–250 / 11–50), people found and banked, picks by lane and level, picks with email, rendered for review, LinkedIn picks queued, spend (finder / contact / Exa), minutes per step, and every bar missed.
+- **End the message with the two tables Luka always gets:**
+  - listing groups
+  - plan by campaign (people per campaign)
+- **While anything runs:** a short status every 15 minutes (batch · phase · minutes in · spend).
+
+## 5. Approval and dispatch
+
+1. Luka reviews in Attio. When he says "approved" (or "approved all"), run: `python3 $W/approve_drafts.py 2026-10-06 loop-oct12-b21 loop-oct12-b22 loop-oct12-b23 loop-oct12-b24 --apply`. It flips only drafts that are still drafts, then reads them back.
+2. **Content lane:** content-lane picks (template copy, no personal line) go out with the batch once Luka approves, as in batches 1–20. Follow Luka's instruction if he says to hold them.
+3. **Dry-run gate:** `DRY_ONLY=1 $W/dispatch.sh 2026-10-06 loop-oct12-b21 loop-oct12-b22 loop-oct12-b23 loop-oct12-b24`. Check every batch's dry run for all of these:
+   - the provider is Smartlead
+   - every routed campaign is Active
+   - one campaign per person
+   - at most 4 people per company
+   - no held surprises
+   - the push count matches the approved and content counts
+4. **Apply:** only if the gate passes, run `$W/dispatch.sh 2026-10-06 loop-oct12-b21 loop-oct12-b22 loop-oct12-b23 loop-oct12-b24`. It goes one batch at a time, sequentially, as ONE background job. Never run two dispatches at once.
+5. **Executed numbers:** `python3 $W/writeback.py 2026-10-12 --apply`. Both email and LinkedIn rows get E.
+
+## 6. Never
+
+- Run `tools.ingest.fleet_order --apply`, or any sending provider other than Smartlead.
+- Approve emails on Luka's behalf. The LinkedIn judge's pass is the only standing approval.
+- Re-search an account another batch already used.
+- Edit the sheet's P cells.
+- Change `icp_status` on judgement alone.
+- Deploy any Lambda.
+- Print or commit `.env`.
+- Run `git add -A`.
+
+## 7. When the round is done
+
+- Commit and push this round's files only:
+  - `tools/*/runs/*loop-oct12*`
+  - the cohort files
+  - `context/history/batch-index.jsonl`
+- The next session must be able to see which accounts were used.
+- Write the outcome into `context/history/outbound-kpis.md` as a dated block, in the same shape as the 10-09 block.
