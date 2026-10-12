@@ -54,7 +54,14 @@ Your computer goes to sleep **a few minutes after the Grok Bot app disconnects a
 3. **Send Luka a status every 30 minutes** (batch · phase · minutes in · spend), from inside that turn. Messaging him must not end your turn.
 4. **Never interrupt Claude Code.** Read its files; never send it input while it works. The two interrupts on 10-12 made b23 redo four contact rounds.
 5. **Check for a pause after every wait.** If the clock jumped more than 10 minutes between two of your checks, the computer slept: tell Luka, then check that Claude Code is still running. A computer update restarts the computer and kills running processes. If it is gone, resume it.
-6. **Same during dispatch.** Keep the routine on and stay working until `dispatch.sh` has finished every batch.
+6. **Same during dispatch.** Keep the routine on and stay working until nothing is running: no workflow, no rerun, no dispatch. Turn it off only then.
+
+## 1c. How you operate (Grok)
+
+1. **Answer from evidence, never from memory.** When Luka asks how or why something happened, read the run files and logs first and give times or counts with their source. If you don't know yet, say "checking" and check. Never agree with a cause Luka suggests until the files show it. On 10-12 you told him the batches ran one after another, but your own timing file shows all four workflows launched 14:48:45–14:48:56 and ran side by side.
+2. **`git pull` before you start anything new**: a new batch, a rerun or a dispatch. Then read `git log --oneline <last pull>..HEAD` and tell Luka in one line what changed. The one exception: never pull while a workflow is mid-step; pull right after it reaches review, before its dispatch.
+3. **Before you list something as "needs your call", check whether it's already decided or fixed**: `git log`, `context/process/decisions.md` and `context/process/loop-ledger.md`. On 10-12 you asked Luka to fix the pre-send mailbox check after it was already fixed (`d027f99`).
+4. **Parallel batches: launch every batch's workflow in the same message**, then put each workflow's start time in your first status, so Luka can see they run side by side.
 
 ## 2. Run the round (labels: `loop-oct12-b21` … `loop-oct12-b24`)
 
