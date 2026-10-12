@@ -49,11 +49,12 @@ You are running one full round of Nairon's outbound batches: **4 batches of 25 a
 
 Your computer goes to sleep **a few minutes after the Grok Bot app disconnects and no Bot is working on it**. Claude Code running in the background does not count as activity: it freezes with everything else until the next wake (Cursor staff, forum thread 174272, 2026-10-10). On 10-12 this froze the round for about 95 minutes, every time you ended your turn to wait.
 
-1. **Never end your turn while any part of the round is running.** From the first command until every batch is in Luka's review, stay in one working turn. Wait with short foreground checks (every 3–5 minutes: `date`, then the newest round labels and report files), not by going idle.
-2. **Send Luka his 15-minute status from inside that turn.** Messaging him must not end your turn.
-3. **Never interrupt Claude Code.** Read its files; never send it input while it works. The two interrupts on 10-12 made b23 redo four contact rounds.
-4. **Check for a pause after every wait.** If the clock jumped more than 10 minutes between two of your checks, the computer slept: tell Luka, then check that Claude Code is still running. A computer update restarts the computer and kills running processes. If it is gone, resume it.
-5. **Same during dispatch.** Stay working until `dispatch.sh` has finished every batch.
+1. **Set a 15-minute wake-up routine before the first command.** Create a routine for yourself that runs every 15 minutes: "Check the running round: compare `date` with your last check, read the newest round labels and report files, and keep working until every batch is in Luka's review." It is your safety net: if you go idle anyway (it has happened while you were sending Luka a status), it wakes you and your computer within 15 minutes. Delete it when the round is done (after dispatch), so it stops using usage. If Grok Bot pauses it after a long time away, turn it back on.
+2. **Never end your turn while any part of the round is running.** From the first command until every batch is in Luka's review, stay in one working turn. Wait with short foreground checks (every 3–5 minutes: `date`, then the newest round labels and report files), not by going idle.
+3. **Send Luka a status every 30 minutes** (batch · phase · minutes in · spend), from inside that turn. Messaging him must not end your turn.
+4. **Never interrupt Claude Code.** Read its files; never send it input while it works. The two interrupts on 10-12 made b23 redo four contact rounds.
+5. **Check for a pause after every wait.** If the clock jumped more than 10 minutes between two of your checks, the computer slept: tell Luka, then check that Claude Code is still running. A computer update restarts the computer and kills running processes. If it is gone, resume it.
+6. **Same during dispatch.** Keep the routine on and stay working until `dispatch.sh` has finished every batch.
 
 ## 2. Run the round (labels: `loop-oct12-b21` … `loop-oct12-b24`)
 
@@ -120,7 +121,7 @@ If a batch misses a bar, say which one and why, with evidence from its run repor
 - **End the message with the two tables Luka always gets:**
   - listing groups
   - plan by campaign (people per campaign)
-- **While anything runs:** a short status every 15 minutes (batch · phase · minutes in · spend).
+- **While anything runs:** a short status every 30 minutes (batch · phase · minutes in · spend).
 
 ## 5. Approval and dispatch
 
