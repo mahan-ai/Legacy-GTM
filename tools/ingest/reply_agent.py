@@ -960,12 +960,13 @@ def status_reaction(state: dict) -> str:
     - nothing pending and nothing sent: archived.
     An unsubscribed lead is archived; a pending "Unsubscribe?" card is
     pending, a decided one with no conversation archived (2026-10-09). A
-    thread a possible opt-out closed as a hard no, or one marked `ignored`
-    (a generic-inbox referral), is archived until they write again. A chase
-    closed after touch 4 with no answer is archived (tab 13)."""
+    thread a possible opt-out closed as a hard no, one marked `ignored`
+    (a generic-inbox referral), or one Luka `killed` ("kill jaazy",
+    2026-10-12), is archived until they write again. A chase closed after
+    touch 4 with no answer is archived (tab 13)."""
     if state.get("opted_out"):
         return REACTION_ARCHIVED
-    for closing in ("possible_opt_out", "ignored"):
+    for closing in ("possible_opt_out", "ignored", "killed"):
         # `ignored`: a generic-inbox referral, cleaned up (2026-10-09).
         closed = str((state.get(closing) or {}).get("at") or "")
         if closed and closed >= str(state.get("last_reply_at") or "") and not state.get("open_drafts"):
@@ -4724,6 +4725,46 @@ class Agent:
                  pending=sum(1 for c in cards if c.get("action") in ("would rebuild", "rebuilt")))
         return result
 
+    def rewrite_card(self, y_email: str, apply: bool = False, title: str | None = None) -> dict:
+        """A PENDING referral card's email written again under today's rules
+        (Luka, 2026-10-12: problem first, persona-specific), the card updated
+        in place; Approve then queues the new text. `title`: a corrected
+        title for Y (the lookup can match a namesake), the level read from
+        it. Dry: the new text only (one model call), nothing stored or posted."""
+        key = self.referral_key(y_email)
+        rec = dict(self.store.get(key) or {})
+        card = rec.get("card") or {}
+        if rec.get("status") != "pending" or not card.get("ts"):
+            return {"ok": False, "action": "refused", "y_email": y_email,
+                    "error": "no pending referral card for this address"}
+        if title:
+            level = referrals_mod.level_for(title) or rec.get("level")
+            names = referrals_mod.campaign_names(self.config.referral_env)
+            rec.update(title=title, title_source="manual", level=level,
+                       campaign_name=names.get(level or "", "") or rec.get("campaign_name", ""))
+        ev = {"lead_email": rec.get("x_email"), "campaign_id": rec.get("original_campaign_id"),
+              "campaign_name": rec.get("original_campaign")}
+        originals, _, links = self._originals(ev, str(rec.get("x_email") or ""))
+        rewrite, problems, usage = self._rewrite(rec, originals, links, rec.get("reply_snippet") or "")
+        new = {"subject": str(rewrite.get("subject") or "").strip(),
+               "body": referrals_mod.with_opt_out(str(rewrite.get("body") or "").strip()),
+               "bump": referrals_mod.with_opt_out(str(rewrite.get("bump") or "").strip()),
+               "rewrite_reason": str(rewrite.get("reason") or "")[:300], "problems": problems}
+        out = {"y_email": y_email, "title": rec.get("title"), "level": rec.get("level"),
+               "campaign_name": rec.get("campaign_name"), **new}
+        if not apply:
+            return {"ok": True, "action": "rewrite_dry", **out}
+        rec.update(new, rewrite_usage=usage, rewritten_at=_iso(self.now()))
+        self.store.put(key, rec)
+        parent = card.get("parent_ts")
+        text, blocks = referral_card_blocks(rec, head=not parent)
+        self.slack.update(card["channel"], card["ts"], text, blocks)
+        if parent:
+            ptext, pblocks = referral_parent_blocks(rec)
+            self.slack.update(card["channel"], parent, ptext, pblocks)
+        self.log(kind="rewrite_card", lead=y_email, problems=len(problems))
+        return {"ok": True, "action": "rewritten", **out}
+
     def refresh_cards(self, apply: bool = False) -> dict:
         """PENDING referral cards whose title was not found: the lookup again
         (LinkedIn, then Exa). A title that maps to a level updates the record
@@ -7420,6 +7461,10 @@ def _generic_and_wrong_person_selftest(h: dict, failures: list[str]) -> None:
                             "open_drafts": []}) == REACTION_ARCHIVED
            and status_reaction({"ignored": {"at": "2026-10-09T19:12:29Z"},
                                 "last_reply_at": "2026-10-10T08:00:00Z"}) == REACTION_PENDING, failures)
+    _check("status_reaction: a thread Luka `killed` is ⚪ even with their reply unanswered (Jaazy 2026-10-12)",
+           status_reaction({"killed": {"at": "2026-10-12T18:30:00Z"}, "last_reply_at": "2026-10-09T21:57:20Z",
+                            "last_sent_at": "2026-10-09T20:20:15Z", "open_drafts": []}) == REACTION_ARCHIVED,
+           failures)
 
     # 1 · Daisey's exact notice (Jev: referral 0.96, a person per ingest): ignored
     daisey = "daisey.alvarez@mayfairmgt.com"
@@ -7530,6 +7575,32 @@ def _generic_and_wrong_person_selftest(h: dict, failures: list[str]) -> None:
            and any("Referral" in c["body"]["text"] and c["body"].get("thread_ts")
                    for c in f5.slack("chat.postMessage"))
            and (s5.data.get(a5.referral_key("sarah.lee@acme.com")) or {}).get("status") == "pending", failures)
+    # 4b · Luka, 2026-10-12 (Angela Johnson's card was solution-first): `referrals rewrite-card` writes a
+    # pending card's email again under today's rules (problem first, persona-specific), with a corrected
+    # title, and updates the card in place; a dry run stores and posts nothing
+    rewritten = {"subject": "the 1-bed at ashley oaks",
+                 "body": "Sarah, Pat Acme suggested I reach out to you.\n\nWhen you're out on a showing, "
+                         "who picks up the next call?\n\nWe set up a number that answers those calls and "
+                         "books the tour on your calendar.\n\nWho runs leasing at Acme?\n\nBest,\nLuka",
+                 "bump": "Sarah, who would be the right person for this at Acme?\n\nBest,\nLuka",
+                 "reason": "problem first for a leasing consultant"}
+    updates_before = len(f5.slack("chat.update"))
+    f5.model_outputs = [dict(rewritten)]
+    dry = a5.rewrite_card("sarah.lee@acme.com", apply=False, title="Leasing Consultant")
+    f5.model_outputs = [dict(rewritten)]
+    done = a5.rewrite_card("sarah.lee@acme.com", apply=True, title="Leasing Consultant")
+    rec5 = s5.data.get(a5.referral_key("sarah.lee@acme.com")) or {}
+    rewrite_prompt = json.dumps(f5.model_calls()[-1]["body"]["messages"])
+    _check("rewrite-card: dry shows the new problem-first text and stores nothing; --apply stores it with the "
+           "corrected title (Leasing Consultant -> L1, referral/Leasing/L1) and updates the card in place; the "
+           "rewrite prompt carries the problem-first rule and the persona map",
+           dry.get("action") == "rewrite_dry" and "who picks up the next call" in dry.get("body", "")
+           and done.get("action") == "rewritten" and rec5.get("title") == "Leasing Consultant"
+           and rec5.get("level") == "L1" and rec5.get("title_source") == "manual"
+           and "who picks up the next call" in rec5.get("body", "") and rec5.get("status") == "pending"
+           and len(f5.slack("chat.update")) > updates_before
+           and "write it problem first" in rewrite_prompt and "Problem first, by persona" in rewrite_prompt
+           and a5.rewrite_card("nobody@acme.com").get("action") == "refused", failures)
 
     # 5 · Jaazy's exact words, marked auto by ingest (Jev left_company): a person -> thread + DRAFT
     jaazy, jaazy_text = "jaazy@dwellcommunities.com", ("Good afternoon Luke I do not work at that property "
