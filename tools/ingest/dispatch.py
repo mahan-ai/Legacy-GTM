@@ -2772,7 +2772,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=1))
         if not apply:
             print(f"\nDRY RUN — {d.attio.writes_skipped} Attio writes and "
-                  f"{d.instantly.pushes_skipped} Instantly pushes suppressed. "
+                  f"{d.instantly.pushes_skipped} "
+                  f"{getattr(d.instantly, 'name', 'instantly').capitalize()} pushes suppressed. "
                   f"Re-run with --apply to commit.")
         code, lines = verdict(report)
         for line in lines:
