@@ -1504,6 +1504,8 @@ def build_smartlead_config(spec: copy_doc.CampaignSpec, *,
             # with the list empty, 17 production OOO replies on 10-08/09 all
             # ended COMPLETED and uncategorised.
             "ai_categorisation_options": [smartlead.OOO_CATEGORY_ID],
+            # Luka, 2026-10-12: new leads go before due follow-ups.
+            "follow_up_percentage": smartlead.FOLLOW_UP_PERCENTAGE,
         },
         "schedule": {
             "timezone": spec.timezone,
@@ -3258,7 +3260,8 @@ def selftest() -> bool:
                             "out_of_office_detection_settings": {
                                 "ignoreOOOasReply": False, "autoCategorizeOOO": False,
                                 "autoReactivateOOO": True},
-                            "ai_categorisation_options": [6]})
+                            "ai_categorisation_options": [6],
+                            "follow_up_percentage": 30})
     check("schedule carries the doc's window plus the resolved Monday-Friday "
           "days_of_the_week (§7 Q5 resolved 2026-09-16, the incident fix)",
           cfg["schedule"], {"timezone": clean_spec.timezone,

@@ -39,6 +39,7 @@ import sys
 
 from .enrich import target_level
 from .provider import Step, Variant
+from .smartlead import FOLLOW_UP_PERCENTAGE
 
 LEVELS = ("L1", "L2", "L3", "L4")
 ACT_KINDS = frozenset({"replacement", "human_referral"})
@@ -341,7 +342,7 @@ def campaign_config(env: str, *, senders: list[str]) -> dict:
     settings = {"send_as_plain_text": True,
                 "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"],
                 "stop_lead_settings": "REPLY_TO_AN_EMAIL",
-                "follow_up_percentage": 100}
+                "follow_up_percentage": FOLLOW_UP_PERCENTAGE}
     if env == "dev":
         schedule = {"timezone": "Etc/GMT", "days_of_the_week": [0, 1, 2, 3, 4, 5, 6],
                     "start_hour": "00:00", "end_hour": "23:59",

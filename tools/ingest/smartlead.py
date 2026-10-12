@@ -137,6 +137,13 @@ SETTINGS_FIELDS = frozenset({"name", "send_as_plain_text", "track_settings",
 # together with `autoReactivateOOO` (400 "mutually exclusive", 2026-10-08 and
 # again 2026-10-10 on dev 4103561).
 OOO_CATEGORY_ID = 6
+# Smartlead's "Prioritise sending pattern": the share of a day's sends that
+# goes to follow-ups; new leads get the rest first (help article 34). At 100,
+# Smartlead's default, every due follow-up goes before any new lead (article
+# 59). Luka 2026-10-12: "prioritize new leads", follow-ups move to other days.
+# Set on the 15 production campaigns 2026-10-12, each read back, statuses and
+# every other field unchanged.
+FOLLOW_UP_PERCENTAGE = 30
 SCHEDULE_FIELDS = frozenset({"timezone", "days_of_the_week", "start_hour", "end_hour",
     "min_time_btw_emails", "max_new_leads_per_day", "schedule_start_time"})
 POOL_FIELDS = frozenset({"email_account_ids", "email_list", "senders"})
