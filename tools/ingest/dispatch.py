@@ -1624,7 +1624,10 @@ class Dispatcher:
         # real one further down carry the same number. Always the EMAIL
         # provider's fleet — its shape is read elsewhere and must not move
         # (11-linkedin-heyreach.md §1, "pre-flight wiring").
-        capacity = preflight.fleet_capacity(preflight.fetch_accounts(self.provider))
+        # `daily_send_capacity` counts only mailboxes on a live campaign
+        # (2026-10-12); `all_healthy_capacity` keeps the old full sum.
+        capacity = preflight.fleet_capacity(preflight.fetch_accounts(self.provider),
+                                            preflight.fetch_live_senders(self.provider))
 
         def _preflight_report(verdict) -> dict:
             # `seats` (WPL2) rides in only when a LinkedIn campaign is

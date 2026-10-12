@@ -2007,6 +2007,37 @@ def test_dispatch_lead_cap_integration() -> None:
           and report["preflight"]["capacity"]["checked"] is True, True)
 
 
+def test_dispatch_capacity_counts_live_mailboxes_only() -> None:
+    """2026-10-12: the run report's `daily_send_capacity` summed every
+    healthy inbox, including mailboxes attached to no campaign. It now sums
+    the healthy mailboxes on at least one live campaign; the old sum stays
+    under `all_healthy_capacity`. Report only: nothing is gated on it."""
+    from .dispatch import Dispatcher, segment_key
+    from .instantly import to_campaign
+
+    class _Fleet(_FakeInstantly):
+        def accounts(self):
+            fleet = {e: {**a, "status": 1, "daily_limit": 20 if e.startswith("a") else 30}
+                     for e, a in _ACCOUNTS.items()}
+            fleet["idle@send.com"] = {"email": "idle@send.com", "first_name": "Idle",
+                                      "last_name": "Box", "status": 1, "daily_limit": 40}
+            return fleet
+
+        def campaigns(self):
+            return [to_campaign(c) for c in self._campaigns.values()]
+
+    co = _company("co-capacity")
+    person = _person("p-capacity", "Cap", "Acity", "capacity@x.example", company="co-capacity")
+    attio = _FakeAttio([person], [co], [])
+    inst = _Fleet({"cid-a": _campaign()}, membership={})
+    report = Dispatcher(attio, inst, icp=_ICP).execute({segment_key(person, co)[0]: ["cid-a"]})
+    cap = report["preflight"]["capacity"]
+    check("capacity: only the live campaign's two senders count, the idle inbox does not",
+          (cap["daily_send_capacity"], cap["healthy_in_live_campaigns"],
+           cap["all_healthy_capacity"], cap["healthy"]), (50, 2, 90, 3))
+    check("capacity: informational, the lead still routes", report["routed"], 1)
+
+
 class _NamedProvider:
     """The minimal provider surface `Dispatcher._enroll_and_push`/`_history`
     touch, with an explicit `.name` — WP15's enrollment-write tests need a
@@ -5730,6 +5761,7 @@ def main() -> int:
                    test_events, test_icp_gate, test_preflight_campaign, test_preflight_leads,
                    test_instantly_client, test_attio_batches, test_dispatch_gate,
                    test_planner_writeback, test_dispatch_lead_cap_integration,
+                   test_dispatch_capacity_counts_live_mailboxes_only,
                    test_preload_threshold, test_resolver_live_paths,
                    test_resolver_linkedin_case, test_resolver_company_of,
                    test_writer_names, test_preflight_cli,

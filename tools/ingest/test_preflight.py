@@ -41,6 +41,7 @@ from .preflight import (
     copy_variables,
     fetch_account_views,
     fetch_lead_cap,
+    fetch_live_senders,
     fleet_capacity,
     judge_batch,
     judge_campaign,
@@ -800,7 +801,8 @@ def test_fetch_lead_cap() -> None:
 def test_fleet_capacity() -> None:
     check("accounts could not be fetched at all", fleet_capacity(None),
           {"checked": False, "inboxes": 0, "healthy": 0, "paused": 0,
-           "errored": 0, "daily_send_capacity": 0})
+           "errored": 0, "daily_send_capacity": 0, "all_healthy_capacity": 0,
+           "healthy_in_live_campaigns": 0})
 
     accounts = {
         "a@x.com": {"status": 3, "daily_limit": 20},     # healthy SMTP box
@@ -810,10 +812,51 @@ def test_fleet_capacity() -> None:
         "e@x.com": {"status": 3},                        # healthy, no daily_limit on the record
     }
     cap = fleet_capacity(accounts)
-    check("fleet capacity tallies each bucket",
+    check("fleet capacity tallies each bucket; live senders unknown, so no live capacity",
           cap, {"checked": True, "inboxes": 5, "healthy": 3, "paused": 1, "errored": 1,
-               "daily_send_capacity": 50})
+               "daily_send_capacity": None, "all_healthy_capacity": 50,
+               "healthy_in_live_campaigns": None})
     check("HEALTHY_ACCOUNT_STATUS is (1, 3) per CLAUDE.md", HEALTHY_ACCOUNT_STATUS, (1, 3))
+
+    # 2026-10-12: capacity counts only healthy mailboxes on a live campaign.
+    # b@ (healthy, 30/day) is attached to no live campaign; c@ is live but
+    # paused. Only a@ (20/day) and e@ (no limit) count.
+    cap = fleet_capacity(accounts, {"A@x.com", "c@x.com", "e@x.com"})
+    check("daily_send_capacity counts healthy mailboxes on a live campaign only",
+          (cap["daily_send_capacity"], cap["healthy_in_live_campaigns"],
+           cap["all_healthy_capacity"]), (20, 2, 50))
+    check("no live campaign at all: zero capacity, full sum kept",
+          (fleet_capacity(accounts, set())["daily_send_capacity"],
+           fleet_capacity(accounts, set())["all_healthy_capacity"]), (0, 50))
+
+
+def test_fetch_live_senders() -> None:
+    """The senders of every ACTIVE campaign, read from `campaign(cid)` when
+    the list row carries none (Smartlead's list never does). A provider that
+    cannot list campaigns gives None, never an exception."""
+    class _Provider:
+        def __init__(self):
+            self.asked: list[str] = []
+
+        def campaigns(self):
+            return [PCampaign(id="1", status="active"),
+                    PCampaign(id="2", status="paused", senders=("paused@x.com",)),
+                    PCampaign(id="3", status="active", senders=("Listed@x.com",)),
+                    PCampaign(id="4", status="draft")]
+
+        def campaign(self, cid):
+            self.asked.append(cid)
+            return PCampaign(id=cid, status="active", senders=("a@x.com", "b@x.com"))
+
+    provider = _Provider()
+    check("live senders: active campaigns only, lowercased",
+          fetch_live_senders(provider), {"a@x.com", "b@x.com", "listed@x.com"})
+    check("live senders: only the active campaign with no listed senders is read",
+          provider.asked, ["1"])
+
+    class _NoList:
+        pass
+    check("live senders: unreadable is None", fetch_live_senders(_NoList()), None)
 
 
 def test_report_capacity_and_lead_cap() -> None:
@@ -1935,6 +1978,7 @@ TESTS = (
     test_fetch_account_views,
     test_fetch_lead_cap,
     test_fleet_capacity,
+    test_fetch_live_senders,
     test_report_capacity_and_lead_cap,
     test_reasons_code_maps_cover_every_bare_code,
     test_precedence_multi_code,

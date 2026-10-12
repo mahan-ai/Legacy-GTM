@@ -1423,13 +1423,42 @@ def fetch_lead_cap(provider=None, incoming: int = 0, *,
            "source": "analytics"}
 
 
-def fleet_capacity(accounts) -> dict:
+def fetch_live_senders(provider=None, *, instantly=None) -> set[str] | None:
+    """Every mailbox (lowercased) attached to at least one LIVE campaign
+    (`status == "active"`) on the email provider: the mailboxes that send.
+    One `campaigns()` read, then `campaign(cid)` for each live campaign
+    whose list row carries no senders (Smartlead's list never does; its
+    `campaign()` is cached per instance, so a campaign this run already
+    judged costs nothing). Feeds `fleet_capacity`, a report only: None
+    when it cannot be read, never raises."""
+    provider = provider if provider is not None else instantly
+    try:
+        senders: set[str] = set()
+        for camp in provider.campaigns():
+            camp = _as_campaign(camp)
+            if camp is None or camp.status != "active":
+                continue
+            emails = camp.senders or (_as_campaign(provider.campaign(camp.id)) or camp).senders
+            senders.update(str(e).strip().lower() for e in emails if e)
+        return senders
+    except Exception:      # noqa: BLE001 — informational read, never fatal
+        return None
+
+
+def fleet_capacity(accounts, live_senders: set[str] | None = None) -> dict:
     """REPORTED, NEVER ENFORCED (decisions.md 2026-09-14: dispatch is
     independent of capacity; Instantly schedules and rolls over). Nothing
     here may ever produce a failure code — this is a read for the report,
     not a gate. `accounts` is `fetch_accounts`'s result: None means the
     fleet could not be read at all, reported as `checked: False` rather than
     guessed at as empty.
+
+    `daily_send_capacity` sums only the healthy mailboxes attached to at
+    least one live campaign (`live_senders`, from `fetch_live_senders`): a
+    warming mailbox in no campaign sends nothing (2026-10-12; the old sum
+    of every healthy inbox overstated it). None when `live_senders` is
+    None (not read). `all_healthy_capacity` keeps the old every-healthy-
+    inbox sum; `healthy_in_live_campaigns` counts the mailboxes summed.
 
     Accepts EITHER shape (test_preflight.py still hand-builds raw dicts):
     a `provider.Account` reads `a.healthy`/`a.daily_limit` directly, with
@@ -1438,35 +1467,40 @@ def fleet_capacity(accounts) -> dict:
     other legacy read in the module, same spirit as `_legacy_delay_units`).
     A raw dict keeps today's code path byte for byte.
 
-    Returns {checked, inboxes, healthy, paused, errored, daily_send_capacity}.
+    Returns {checked, inboxes, healthy, paused, errored, daily_send_capacity,
+    all_healthy_capacity, healthy_in_live_campaigns}.
     """
     if accounts is None:
         return {"checked": False, "inboxes": 0, "healthy": 0, "paused": 0,
-               "errored": 0, "daily_send_capacity": 0}
+               "errored": 0, "daily_send_capacity": 0, "all_healthy_capacity": 0,
+               "healthy_in_live_campaigns": 0}
+    live = None if live_senders is None else {str(e).strip().lower() for e in live_senders}
     healthy = paused = errored = 0
-    daily_send_capacity = 0
-    for acct in accounts.values():
+    all_healthy_capacity = live_capacity = in_live = 0
+    for email, acct in accounts.items():
         if isinstance(acct, Account):
             raw_status = acct.raw.get("status") if isinstance(acct.raw, dict) else None
-            if acct.healthy:
-                healthy += 1
-                daily_send_capacity += acct.daily_limit or 0
-            elif raw_status == 2:
-                paused += 1
-            else:
-                errored += 1
+            is_healthy, limit = acct.healthy, acct.daily_limit or 0
+            is_paused = raw_status == 2
         else:
             status = acct.get("status")
-            if status in HEALTHY_ACCOUNT_STATUS:
-                healthy += 1
-                daily_send_capacity += acct.get("daily_limit") or 0
-            elif status == 2:
-                paused += 1
-            else:
-                errored += 1
+            is_healthy, limit = status in HEALTHY_ACCOUNT_STATUS, acct.get("daily_limit") or 0
+            is_paused = status == 2
+        if is_healthy:
+            healthy += 1
+            all_healthy_capacity += limit
+            if live is not None and str(email).strip().lower() in live:
+                in_live += 1
+                live_capacity += limit
+        elif is_paused:
+            paused += 1
+        else:
+            errored += 1
     return {"checked": True, "inboxes": len(accounts), "healthy": healthy,
            "paused": paused, "errored": errored,
-           "daily_send_capacity": daily_send_capacity}
+           "daily_send_capacity": None if live is None else live_capacity,
+           "all_healthy_capacity": all_healthy_capacity,
+           "healthy_in_live_campaigns": None if live is None else in_live}
 
 
 # ─────────────────────────────────────────────────────────────────── assembly
