@@ -87,6 +87,10 @@ partially trusted. Exa budget flags (`--max-searches*`, `--contents-top-n`,
   stop) or a LinkedIn pick's hook (`not_email`; `openers stamp` re-checks
   with `stamp:not_email`); email picks with no address stop `no_email`.
   L1/L2 openers get the light fact only, no day-count language.
+- No-artifact people take a linkedin angle in every tier, never chatgpt
+  (`angles.NO_ARTIFACT_*`). A write chunk that runs out of distinct angles
+  reuses the least-used fitting one, so `write:no_angle` now means only an
+  artifact kind no angle fits (2026-10-12).
 - Judge's invite check is lane-aware: podcast requires the literal word
   "podcast"; mentorship forbids it anywhere, even incidentally.
 - Exa's adaptive downshift (`--exa-target-usd-per-person`, default 0.20)

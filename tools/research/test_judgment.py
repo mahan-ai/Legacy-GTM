@@ -16,6 +16,7 @@ import json
 import os
 import sys
 import tempfile
+from collections import Counter
 
 from ..ingest.ledger import LedgerError
 from . import identify, judge, tier, write
@@ -117,20 +118,25 @@ def test_angles() -> None:
     check("ANG-1: the scarce 'none' person got the only angle that fits it",
           result['a_none'], 'chatgpt')
 
-    # ANG-2: `taken` removes an angle from consideration even when it is the
-    # only fit for someone — that person is left with '', never crashes and
-    # never steals a fitting angle from anyone else. Also covers two people
-    # tied for scarcest: key order breaks the tie, and the loser (no more
-    # free fitting angles) maps to ''.
+    # ANG-2 (contract changed 2026-10-12, 10-09's write:no_angle drops): a
+    # person left with no FREE fitting angle reuses the least-used fitting
+    # one instead of mapping to ''; '' only when no angle fits the kind at
+    # all, and an avoided angle is never reused. Two people tied for
+    # scarcest: key order breaks the tie, the second reuses the only fit.
     tied = [('a_none1', 'none'), ('b_none2', 'none')]
     result2 = assign_angles(tied)
     check("ANG-2: scarcest-by-key-order wins the only fit",
           result2['a_none1'], 'chatgpt')
-    check("ANG-2: the loser gets no angle", result2['b_none2'], '')
+    check("ANG-2: the loser reuses the only fit, never ''", result2['b_none2'], 'chatgpt')
 
     result3 = assign_angles([('c_none', 'none')], taken=frozenset({'chatgpt'}))
-    check("ANG-2: a `taken` angle is unavailable even as the sole fit",
-          result3['c_none'], '')
+    check("ANG-2: a `taken` sole fit is reused rather than dropped",
+          result3['c_none'], 'chatgpt')
+    check("ANG-2: '' only when no angle fits the kind at all",
+          assign_angles([('d_odd', 'webinar')]), {'d_odd': ''})
+    check("ANG-2: an avoided angle is never reused",
+          assign_angles([('e1', 'none'), ('e2', 'none')],
+                        avoid={'e2': frozenset({'chatgpt'})})['e2'], '')
 
     # every ANGLES string is used at least once across ANGLE_FITS (sanity:
     # the catalog and the fit table were not typo'd out of sync)
@@ -138,10 +144,11 @@ def test_angles() -> None:
 
     # plan-spec ANG-2: three people all of kind 'podcast', with every angle
     # ANGLE_FITS lists for 'podcast' EXCEPT one already in `taken` — so
-    # exactly one of the three can still be assigned and the rest exhaust
-    # to ''. (ANGLE_FITS['podcast'] is {chatgpt, looking for guests,
-    # listened to a podcast, watched a video} — four fits, not three — so
-    # taking three of the four leaves exactly one free slot; this fixture
+    # exactly one of the three gets a fresh angle and the other two reuse
+    # (before 2026-10-12 they exhausted to ''). (ANGLE_FITS['podcast'] is
+    # {chatgpt, looking for guests, listened to a podcast, watched a video}
+    # — four fits, not three — so taking three of the four leaves exactly
+    # one free slot; this fixture
     # computes the taken set from ANGLE_FITS itself rather than
     # hardcoding three literal strings, so it stays correct if that fit
     # table ever grows.)
@@ -152,14 +159,25 @@ def test_angles() -> None:
     three_podcast = [('x1_podcast', 'podcast'), ('x2_podcast', 'podcast'),
                       ('x3_podcast', 'podcast')]
     result4 = assign_angles(three_podcast, taken=taken_podcast)
-    got_angle = [k for k, a in result4.items() if a]
-    no_angle = [k for k, a in result4.items() if not a]
-    check("ANG-2 plan scenario: exactly one of the three gets the one remaining fit",
-          len(got_angle), 1)
-    check("ANG-2 plan scenario: the rest exhaust to '' (write:no_angle territory)",
-          len(no_angle), 2)
-    check("ANG-2 plan scenario: the assigned angle is the one fit not in taken",
-          result4[got_angle[0]], podcast_fits[-1])
+    check("ANG-2 plan scenario: all three get an angle (reuse, never '')",
+          all(result4.values()), True)
+    check("ANG-2 plan scenario: the first by key gets the one fit not in taken",
+          result4['x1_podcast'], podcast_fits[-1])
+    check("ANG-2 plan scenario: every angle fits 'podcast'",
+          all('podcast' in ANGLE_FITS.get(a, ()) for a in result4.values()), True)
+    check("ANG-2 plan scenario: the two reusers spread over different angles",
+          result4['x2_podcast'] != result4['x3_podcast'], True)
+
+    # ANG-3: reuse is least-used first. Nine people on four fitting angles
+    # (kind 'linkedin', chatgpt avoided): the first four are distinct and
+    # no angle is used more than ceil(9/4) = 3 times.
+    nine = [(f'n{i}', 'linkedin') for i in range(9)]
+    result5 = assign_angles(nine, avoid={k: frozenset({'chatgpt'}) for k, _ in nine})
+    counts = sorted(Counter(result5.values()).values(), reverse=True)
+    check("ANG-3: nine people, four fits: every person gets an angle", all(result5.values()), True)
+    check("ANG-3: the reuse is spread evenly (3/2/2/2)", counts, [3, 2, 2, 2])
+    check("ANG-3: the first four by key are distinct",
+          len({result5[f'n{i}'] for i in range(4)}), 4)
 
 
 # ================================================================== IDENTIFY
@@ -443,28 +461,64 @@ def test_write() -> None:
         check("WRI-2: blank hook stops write:refused",
               'write:refused' in reasons2, True)
 
-        # WRI-3: two people who can only ever fit 'chatgpt' (kind 'none') ->
-        # the second, having no free fitting angle left, is recorded by
-        # prepare() and stopped by ingest() with write:no_angle, with no
-        # model response needed for that key at all.
+        # WRI-3: the write:no_angle stop path. Since 2026-10-12 only a person
+        # no angle fits at all (an artifact kind the catalog does not know)
+        # gets '': prepare() records them and ingest() stops them
+        # write:no_angle, with no model response needed for that key. A
+        # no-artifact mentorship person beside them now gets an angle.
         state3 = _state({
             'wri3a@x.com': _entry(status='tiered', tier='mentorship', artifact={'kind': 'none'}),
-            'wri3b@x.com': _entry(status='tiered', tier='mentorship', artifact={'kind': 'none'}),
+            'wri3b@x.com': _entry(status='tiered', tier='mentorship', artifact={'kind': 'webinar'}),
         })
         write.prepare(run, state3, batch_size=10)
         no_angle_keys = state3.get(write.NO_ANGLE_FIELD, [])
-        check("WRI-3: exactly one of the two got no angle", len(no_angle_keys), 1)
-        got_angle_key = 'wri3a@x.com' if 'wri3a@x.com' not in no_angle_keys else 'wri3b@x.com'
+        check("WRI-3: only the unknown-kind person got no angle", no_angle_keys, ['wri3b@x.com'])
+        got_angle_key = 'wri3a@x.com'
         stage3 = new_ledger().stage('write')
         r3 = [{'people': [{'key': got_angle_key,
                             'angle': state3['people'][got_angle_key]['angle'],
-                            'hook': 'was on chatgpt reading about your field. '
-                                    'would love you on my podcast.',
+                            'hook': 'i was looking for operators in boston and found you on '
+                                    'linkedin. would love your take on advising.',
                             'evidence': 'e · example.com', 'topic': 't'}]}]
         write.ingest(run, state3, r3, stage3)
-        reasons3 = {s['reason'] for s in stage3.to_dict()['stopped']}
+        stage3.balance()
+        reasons3 = {s['id']: s['reason'] for s in stage3.to_dict()['stopped']}
         check("WRI-3: the no-angle person stops write:no_angle",
-              'write:no_angle' in reasons3, True)
+              reasons3, {'wri3b@x.com': 'write:no_angle'})
+
+        # WRI-7 (10-09: 7 people, 6 with paid emails, stopped write:no_angle):
+        # three no-artifact podcast people in one chunk all get an angle,
+        # distinct, a linkedin one (the "found you on linkedin" form), never
+        # chatgpt. Two no-artifact mentorship people both get one too.
+        state7 = _state({f'wri7{c}@x.com': _entry(status='tiered', tier='podcast',
+                                                    artifact={'kind': 'none'})
+                         for c in 'abc'})
+        state7['people'].update({f'wri7m{c}@x.com': _entry(status='tiered', tier='mentorship',
+                                                           artifact={'kind': 'none'})
+                                 for c in 'ab'})
+        paths7 = write.prepare(run, state7, batch_size=10)
+        angles7 = {k: v['angle'] for k, v in state7['people'].items()}
+        podcast7 = [angles7[f'wri7{c}@x.com'] for c in 'abc']
+        check("WRI-7: nobody stopped for want of an angle", state7.get(write.NO_ANGLE_FIELD), [])
+        check("WRI-7: every no-artifact person has an angle", all(angles7.values()), True)
+        check("WRI-7: the three podcast people's angles are distinct", len(set(podcast7)), 3)
+        check("WRI-7: no chatgpt angle on a no-artifact person",
+              'chatgpt' in angles7.values(), False)
+        check("WRI-7: every angle fits a linkedin find",
+              all('linkedin' in ANGLE_FITS.get(a, ()) for a in angles7.values()), True)
+        check("WRI-7: all five in the one write batch",
+              state7['batches']['write'], [sorted(state7['people'])])
+        check("WRI-7: one prompt", len(paths7), 1)
+
+        # WRI-8: twelve no-artifact podcast people in one chunk of 12 run out
+        # of the four distinct linkedin angles; they reuse, nobody stops.
+        state8 = _state({f'wri8-{i:02d}': _entry(status='tiered', tier='podcast',
+                                                  artifact={'kind': 'none'})
+                         for i in range(12)})
+        write.prepare(run, state8, batch_size=12)
+        check("WRI-8: nobody stopped when angles run out", state8.get(write.NO_ANGLE_FIELD), [])
+        check("WRI-8: reuse is spread (no angle more than 3 times)",
+              max(Counter(v['angle'] for v in state8['people'].values()).values()), 3)
 
         # WRI-4: unparseable response stops the whole batch.
         state4 = _state({'wri4@x.com': _entry(status='tiered', tier='podcast',
@@ -1041,7 +1095,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all judgment tests passed "
-          "(ANG-1..2, IDE-1..8, TIE-1..3, WRI-1..6, JUD-1..22, WRS-1..2, JUS-1..3)")
+          "(ANG-1..3, IDE-1..8, TIE-1..3, WRI-1..8, JUD-1..22, WRS-1..2, JUS-1..3)")
     return 0
 
 

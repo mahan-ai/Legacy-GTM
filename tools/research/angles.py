@@ -28,7 +28,8 @@ ANGLES: tuple[str, ...] = (
 )
 
 # The artifact kinds `identify.py` can hand back (including 'none' — no
-# artifact at all, which only 'chatgpt' can plausibly open on).
+# artifact at all, which only 'chatgpt' fits here; write.prepare re-places
+# a no-artifact person as NO_ARTIFACT_KIND before assigning).
 _ALL_KINDS: frozenset[str] = frozenset({
     'podcast', 'interview', 'news', 'linkedin', 'award', 'about', 'video', 'none',
 })
@@ -57,6 +58,15 @@ ANGLE_FITS: dict[str, frozenset[str]] = {
 # podcast, so it never opens on a chatgpt search or a podcast-guest search.
 SALES_AVOID: frozenset[str] = frozenset({'chatgpt', 'looking for guests'})
 
+# No artifact (kind 'none'), any tier: the hook is the no-artifact form, "i
+# was looking for <operators> in <city> and found you on linkedin"
+# (outreach-hooks, thin artifact). write.prepare places the person as kind
+# 'linkedin' and keeps them off a chatgpt search, which claims something of
+# theirs came up. 'none' alone fits only chatgpt: on 10-09 the second
+# no-artifact person in a chunk got no angle (write:no_angle).
+NO_ARTIFACT_KIND = 'linkedin'
+NO_ARTIFACT_AVOID: frozenset[str] = frozenset({'chatgpt'})
+
 
 def _free_fits(kind: str, used: set[str], avoid: frozenset[str] = frozenset()) -> list[str]:
     """Angles that fit `kind` and are not already `used` (or in `avoid`), in
@@ -74,7 +84,9 @@ def assign_angles(people: list[tuple[str, str]], *,
     still-free fitting angles goes next (ties broken by key ascending) —
     the scarcest person picks first, recomputed after each assignment since
     an earlier pick can consume the one angle a later person needed. A
-    person left with no free fitting angle maps to `''`; the caller
+    person left with no free fitting angle reuses the least-used fitting
+    one (ties in `ANGLES` order) rather than lose their email (2026-10-12).
+    Only a person no angle fits at all maps to `''`; the caller
     (`write.ingest`) is the one that turns that into `write:no_angle`.
     `avoid` maps a key to angles that person may never take (`SALES_AVOID`).
     """
@@ -82,6 +94,7 @@ def assign_angles(people: list[tuple[str, str]], *,
     kind_by_key = dict(people)
     unassigned = set(kind_by_key)
     used = set(taken)
+    uses: dict[str, int] = dict.fromkeys(taken, 1)
     result: dict[str, str] = {}
 
     def fits_of(k: str) -> list[str]:
@@ -91,12 +104,14 @@ def assign_angles(people: list[tuple[str, str]], *,
         ordered = sorted(unassigned, key=lambda k: (len(fits_of(k)), k))
         key = ordered[0]
         fits = fits_of(key)
-        if fits:
-            angle = fits[0]
-            result[key] = angle
+        if not fits:  # every fitting angle is used: reuse, never drop
+            fits = sorted(_free_fits(kind_by_key[key], set(), avoid.get(key, frozenset())),
+                          key=lambda a: uses.get(a, 0))
+        angle = fits[0] if fits else ''
+        result[key] = angle
+        if angle:
             used.add(angle)
-        else:
-            result[key] = ''
+            uses[angle] = uses.get(angle, 0) + 1
         unassigned.discard(key)
 
     return result

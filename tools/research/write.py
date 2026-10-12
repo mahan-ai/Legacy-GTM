@@ -16,7 +16,7 @@ import os
 from typing import TYPE_CHECKING
 
 from ..ingest.ledger import LedgerError, Stage  # noqa: F401  (LedgerError: caller's contract)
-from .angles import SALES_AVOID, assign_angles
+from .angles import NO_ARTIFACT_AVOID, NO_ARTIFACT_KIND, SALES_AVOID, assign_angles
 from .state import stop_row
 
 if TYPE_CHECKING:
@@ -135,6 +135,11 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
     else already assigned an angle in it — so a run of any size can make
     progress instead of exhausting the 14-entry catalog after one batch.
 
+    A person with no artifact (kind 'none') is placed as kind 'linkedin'
+    in every tier, off chatgpt (`angles.NO_ARTIFACT_AVOID`), and when a
+    chunk runs out of free angles `assign_angles` reuses the least-used
+    fitting one, so '' now means no angle fits that kind at all.
+
     A key that lands on '' within its chunk is recorded fresh in
     `state[NO_ANGLE_FIELD]` (this call's set, not unioned onto a prior
     one — a re-`prepare` recomputes both the batches and the no-angle list
@@ -159,11 +164,16 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
         avoid: dict[str, frozenset[str]] = {}
         for key in chunk:
             kind = (people[key].get('artifact') or {}).get('kind') or 'none'
+            skip: frozenset[str] = frozenset()
+            if kind == 'none':
+                # No artifact, any tier: the "found you on linkedin" form
+                # (SALES_RULES' form for sales; outreach-hooks' thin-artifact
+                # hook for podcast and mentorship).
+                kind, skip = NO_ARTIFACT_KIND, NO_ARTIFACT_AVOID
             if people[key].get('tier') == 'sales':
-                # Every sales pick here is a LinkedIn pick, so with no
-                # artifact it was found on linkedin (SALES_RULES' form).
-                kind = 'linkedin' if kind == 'none' else kind
-                avoid[key] = SALES_AVOID
+                skip = skip | SALES_AVOID
+            if skip:
+                avoid[key] = skip
             candidates.append((key, kind))
         assigned = assign_angles(candidates, taken=frozenset(), avoid=avoid)
 
