@@ -64,6 +64,9 @@ REASONS: dict[str, frozenset[str]] = {
         'stamp:no_person_record',
         'stamp:hook_missing',
         'stamp:write_failed',
+        # openers stamp only: a LinkedIn pick's outreach_hook is its LinkedIn
+        # message (hook pipeline), never a sales opener (2026-10-12).
+        'stamp:not_email',
     }),
     # One row = one account. Passed = the account got a listing_category fact
     # (with_days, no_days and none are all passes).
@@ -81,6 +84,8 @@ REASONS: dict[str, frozenset[str]] = {
         'openers:held',             # plan pick with hold true (queued true is the normal case)
         'openers:held_by_writer',   # response row carries "hold": "<reason>": never stamped
         'openers:not_sales',        # pick in another lane: never overwrite a podcast/mentorship hook
+        'openers:not_email',        # LinkedIn pick: its copy uses only outreach_hook (the hook pipeline's)
+        'openers:no_email',         # email pick with no address that still needs a contact lookup
         'openers:no_listing',       # no live listing_category with_days/no_days: route to content
         'openers:no_response',      # person missing from every response file
         'openers:bad_shape',        # response unparseable, conflicting, or the row breaks the schema

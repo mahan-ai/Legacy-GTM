@@ -24,7 +24,11 @@ record_id, account_id, first_name, job_title, persona, company_domain,
 campaign. Only an account whose live listing_category is with_days or
 no_days is prompted; none or no facts -> openers:no_listing (the person goes
 to content). Held picks (`hold`) and picks in another lane stop too, so a
-sales opener never overwrites a podcast or mentorship hook.
+sales opener never overwrites a podcast or mentorship hook. So do LinkedIn
+picks (`openers:not_email`: their copy uses only `outreach_hook`, the hook
+pipeline's) and email picks with no address that still need a contact
+lookup (`openers:no_email`). `stamp` re-checks the channel and never writes
+`outreach_hook` for a LinkedIn pick (`stamp:not_email`).
 
 Ledger (stage `openers`, one row per person): passed = the person has an
 opener that cleared every check. Prepare-time stops are carried into the
@@ -97,7 +101,21 @@ def _person(item: dict) -> dict:
         # `hold` only: the planner's `queued: true` means the person IS in the
         # Campaign queue (run.py), exactly who needs an opener.
         'held': bool(item.get('hold')),
+        # The plan's channel ('Email' / 'LinkedIn'), and whether the pick has
+        # an address yet. A row that carries none of these (the CSV shape)
+        # reads as an email pick that needs no lookup.
+        'channel': _text(item.get('channel')),
+        'has_email': bool(_text(item.get('email'))),
+        'needs_contact': _yes(item.get('needs_contact')),
     }
+
+
+def _yes(v) -> bool:
+    return v is True or _text(v).lower() in ('true', '1', 'yes')
+
+
+def is_linkedin(person: dict) -> bool:
+    return _text(person.get('channel')).lower() == 'linkedin'
 
 
 def load_people(path: str) -> list[dict]:
@@ -319,6 +337,15 @@ def prepare(facts_paths, people, label: str | None = None, today: str | None = N
                 continue
             if p['lane'] and p['lane'] != 'sales':
                 skip(rid, 'openers:not_sales', f"{where}: lane {p['lane']}")
+                continue
+            # 10-09: 22 of 194 openers went to LinkedIn picks and 22 to email
+            # picks with no address; neither can ever send one.
+            if is_linkedin(p):
+                skip(rid, 'openers:not_email',
+                     f'{where}: LinkedIn pick, its copy uses only the hook')
+                continue
+            if not p['has_email'] and p['needs_contact']:
+                skip(rid, 'openers:no_email', f'{where}: no email yet, still needs a contact lookup')
                 continue
             values, fact_rows = listing_rows(facts_paths, docs, account_id=p['account_id'],
                                              today=today_s)
@@ -616,6 +643,20 @@ def stamp_values(row: dict) -> dict:
     return {'outreach_hook': row.get('opener', ''), 'hook_status': 'draft'}
 
 
+def linkedin_ids(state: dict) -> set[str]:
+    """Record ids on a LinkedIn pick: the channel each person carried into
+    prepare, plus the plan file the run was prepared from (a run prepared
+    before prepare kept the channel carries none in its state)."""
+    ids = {rid for rid, p in (state.get('people') or {}).items() if is_linkedin(p)}
+    source = state.get('source')
+    if isinstance(source, str) and os.path.isfile(source):
+        try:
+            ids |= {p['record_id'] for p in load_people(source) if is_linkedin(p)}
+        except (OSError, ValueError):
+            pass  # the run's own state above still applies
+    return ids
+
+
 def stamp(run, *, apply: bool = False, attio=None, root: str | None = None) -> dict:
     """runs/<run_id>-openers.json -> Attio person records. Dry by default:
     no client is built and no call is made; the report lists what would be
@@ -634,6 +675,7 @@ def stamp(run, *, apply: bool = False, attio=None, root: str | None = None) -> d
             rows = json.load(f)
         if not isinstance(rows, list):
             raise ValueError(f'{openers_path(run)}: expected a list')
+        linkedin = linkedin_ids(run.load())
         if apply and attio is None:
             from ..ingest.attio import Attio
             attio = Attio(dry_run=False)
@@ -643,6 +685,10 @@ def stamp(run, *, apply: bool = False, attio=None, root: str | None = None) -> d
             stage.arrive(lid)
             if not rid:
                 stage.stop(lid, 'stamp:no_person_record')
+                continue
+            if rid in linkedin:  # safety net behind prepare's openers:not_email
+                stage.stop(rid, 'stamp:not_email',
+                           'LinkedIn pick: outreach_hook is its LinkedIn message')
                 continue
             values = stamp_values(row)
             if not values['outreach_hook'].strip():

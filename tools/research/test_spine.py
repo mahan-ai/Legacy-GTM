@@ -787,7 +787,8 @@ def test_vocabulary_shape() -> None:
         'judge': {'judge:rewrite_failed', 'judge:unparseable_response',
                   'judge:not_in_response',
                   'judge:hold'},  # bug sweep 2026-10-09, bug 2: the judge's hold verdict
-        'stamp': {'stamp:no_person_record', 'stamp:hook_missing', 'stamp:write_failed'},
+        'stamp': {'stamp:no_person_record', 'stamp:hook_missing', 'stamp:write_failed',
+                  'stamp:not_email'},  # 2026-10-12: openers stamp never writes a LinkedIn pick
     }
     for stage_name, codes in expected_reasons.items():
         check(f'VOC-3 REASONS[{stage_name}] matches the plan exactly',

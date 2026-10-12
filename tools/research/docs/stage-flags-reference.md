@@ -162,7 +162,10 @@ python3 -m tools.research openers stamp --run RUN_ID            # dry: prints wh
   looked up by use_case, then each campaign id.
 - Stops at prepare (carried into ingest): `bad_input`, `duplicate`, `held`
   (a pick with `hold` true; `queued` true is the normal case: in the Campaign queue), `not_sales` (another lane: a sales opener must never
-  overwrite a podcast/mentorship hook), `no_listing` (category none,
+  overwrite a podcast/mentorship hook), `not_email` (a `channel: LinkedIn`
+  pick: its copy uses only `outreach_hook`, the hook pipeline's), `no_email`
+  (empty `email` and `needs_contact` true: no address to send to; a CSV row
+  without these columns passes), `no_listing` (category none,
   missing or expired: the person goes to content). At ingest: `no_response`,
   `bad_shape`, `em_dash`, `too_long` (>2 sentences or >45 words),
   `discovery_verb` (human-copy's full list incl. read and "caught my
@@ -177,6 +180,8 @@ python3 -m tools.research openers stamp --run RUN_ID            # dry: prints wh
 - `stamp` writes `outreach_hook` = the opener EXACTLY as written (never
   `stamp.lowercase_first`: a sales opener is its own paragraph) and
   `hook_status = draft`. Dry builds no Attio client; only `--apply` calls Attio.
+  A LinkedIn pick (channel in the run state, or in the plan file named by
+  `state['source']`) stops `stamp:not_email` and is never written.
 
 ## Module map
 

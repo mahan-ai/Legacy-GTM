@@ -437,10 +437,11 @@ def test_cli_round_trip() -> None:
 # ----------------------------------------------------------------- OPN-10
 
 def test_vocabulary() -> None:
-    for code in ('bad_input', 'duplicate', 'held', 'held_by_writer', 'not_sales', 'no_listing',
-                 'no_response', 'bad_shape', 'em_dash', 'too_long', 'missing_listing',
-                 'invented_number', 'discovery_verb', 'question', 'level_detail'):
+    for code in ('bad_input', 'duplicate', 'held', 'held_by_writer', 'not_sales', 'not_email',
+                 'no_email', 'no_listing', 'no_response', 'bad_shape', 'em_dash', 'too_long',
+                 'missing_listing', 'invented_number', 'discovery_verb', 'question', 'level_detail'):
         check(f'OPN-10 stop code openers:{code}', f'openers:{code}' in REASONS['openers'], True)
+    check('OPN-10 stop code stamp:not_email', 'stamp:not_email' in REASONS['stamp'], True)
     for code in ('openers:same_shape', 'openers:no_copy'):
         check(f'OPN-10 flag {code}', code in FLAGS['openers'], True)
         check(f'OPN-10 {code} is not a stop', code in REASONS['openers'], False)
@@ -493,10 +494,108 @@ def test_writer_hold() -> None:
               'hold True, no reason given')
 
 
+# ----------------------------------------------------------------- OPN-14
+
+def _plan_with(tmp: str, changes: dict[str, dict], name: str = 'plan-changed.json') -> str:
+    """The fixture plan with per-record_id field overrides, written to tmp."""
+    with open(fx('plan.json')) as f:
+        plan = json.load(f)
+    for pick in plan['picks']:
+        pick.update(changes.get(pick.get('record_id'), {}))
+    path = os.path.join(tmp, name)
+    with open(path, 'w') as f:
+        json.dump(plan, f)
+    return path
+
+
+def test_channel_and_email() -> None:
+    """Audit 2026-10-10 fix #5: on 10-09, 44 of 194 openers went to picks that
+    can never send one: 22 LinkedIn picks (their copy uses only the hook) and
+    22 email picks with no address."""
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        plan = _plan_with(tmp, {
+            'p-tx': {'channel': 'Email', 'email': 'dana@texasbmg.com', 'needs_contact': False},
+            # the planner's LinkedIn pick: no email, no lookup
+            'p-blair': {'channel': 'LinkedIn', 'email': None, 'needs_contact': False},
+            'p-atl': {'channel': 'Email', 'email': None, 'needs_contact': True},
+            # an address on file whose verification is stale: re-checked, still an opener
+            'p-hill': {'channel': 'Email', 'email': 'lee@hillcrestpm.example', 'needs_contact': True},
+        })
+        res = prep(tmp, plan)
+        rep = res['report']
+        check('OPN-14 no error', res['error'], None)
+        check('OPN-14 balanced', balanced(rep), True)
+        st = stops(rep)
+        check('OPN-14 LinkedIn pick stops not_email', st.get('p-blair'), 'openers:not_email')
+        check('OPN-14 email pick with no address stops no_email', st.get('p-atl'), 'openers:no_email')
+        check('OPN-14 arrived = every row', stage_of(rep)['arrived'], 12)
+        check('OPN-14 only the two emailable picks prompted',
+              sorted(res['run'].load()['people']), ['p-hill', 'p-tx'])
+        with open(res['prompts'][0]) as f:
+            text = f.read()
+        check('OPN-14 no prompt block for the LinkedIn pick', '### p-blair' in text, False)
+        check('OPN-14 no prompt block for the no-address pick', '### p-atl' in text, False)
+        out = openers.ingest(res['run'], [fx('openers-01.json')])
+        check('OPN-14 ingest carries both stops',
+              (stops(out['report']).get('p-blair'), stops(out['report']).get('p-atl')),
+              ('openers:not_email', 'openers:no_email'))
+        check('OPN-14 ingest balanced', balanced(out['report']), True)
+        check('OPN-14 neither is in the openers file',
+              sorted(r['record_id'] for r in out['openers']), ['p-hill', 'p-tx'])
+
+        # A LinkedIn pick stops whatever its email says; the CSV shape (no
+        # channel, email or needs_contact column) is unaffected.
+        check('OPN-14 LinkedIn with an address is still LinkedIn',
+              openers.is_linkedin(openers._person({'channel': 'linkedin', 'email': 'a@b.co'})), True)
+        check('OPN-14 needs_contact read from CSV text',
+              openers._person({'needs_contact': 'TRUE'})['needs_contact'], True)
+        csv_rows = openers.load_people(fx('people.csv'))
+        check('OPN-14 CSV rows: no channel, no lookup needed',
+              [(r['channel'], r['needs_contact']) for r in csv_rows], [('', False), ('', False)])
+
+
+# ----------------------------------------------------------------- OPN-15
+
+def test_stamp_never_linkedin() -> None:
+    """Safety net: 10-09 stamped a listing sentence into outreach_hook on 3
+    LinkedIn picks, whose outreach_hook is their LinkedIn message. stamp
+    stops a LinkedIn pick even when it reached the openers file."""
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        res = prep(tmp)  # the fixture plan has no channel: all four prompted
+        openers.ingest(res['run'], [fx('openers-01.json')])
+        state = res['run'].load()
+        state['people']['p-blair']['channel'] = 'LinkedIn'
+        res['run'].save(state)
+
+        dry = openers.stamp(res['run'], apply=False, attio=_Boom())
+        check('OPN-15 dry no error', dry['error'], None)
+        check('OPN-15 LinkedIn pick stops stamp:not_email',
+              stops(dry['report'], openers.STAMP_STAGE).get('p-blair'), 'stamp:not_email')
+        check('OPN-15 dry balanced', balanced(dry['report'], openers.STAMP_STAGE), True)
+        check('OPN-15 dry writes skip it', sorted(w['record_id'] for w in dry['writes']),
+              ['p-atl', 'p-hill', 'p-tx'])
+        check('OPN-15 a stop is not a failure', openers.render(dry, 'stamp')[1], 0)
+        fake = _Fake()
+        app = openers.stamp(res['run'], apply=True, attio=fake)
+        check('OPN-15 apply never writes the LinkedIn pick',
+              sorted(rid for _, rid, _ in fake.calls), ['p-atl', 'p-hill', 'p-tx'])
+        check('OPN-15 apply balanced', balanced(app['report'], openers.STAMP_STAGE), True)
+
+        # A run whose state carries no channel (prepared before the check):
+        # the plan file it was prepared from decides.
+        del state['people']['p-blair']['channel']
+        state['source'] = _plan_with(tmp, {'p-hill': {'channel': 'LinkedIn'}})
+        res['run'].save(state)
+        dry = openers.stamp(res['run'], apply=False, attio=_Boom())
+        check('OPN-15 plan file says LinkedIn: stopped',
+              stops(dry['report'], openers.STAMP_STAGE), {'p-hill': 'stamp:not_email'})
+        check('OPN-15 plan file: balanced', balanced(dry['report'], openers.STAMP_STAGE), True)
+
+
 TESTS = [test_load_people, test_prepare, test_prompt_rules, test_ingest_fixture, test_stop_codes,
          test_discovery_verbs, test_good_openers_pass, test_same_shape, test_stamp,
          test_empty_and_bad_input, test_cli_round_trip, test_vocabulary, test_question_and_level_gates,
-         test_writer_hold]
+         test_writer_hold, test_channel_and_email, test_stamp_never_linkedin]
 
 
 def main() -> int:
@@ -510,7 +609,7 @@ def main() -> int:
         for f in FAILURES:
             print(f'  - {f}')
         return 1
-    print(f'all openers tests passed (OPN-1..13, {len(TESTS)} test functions)')
+    print(f'all openers tests passed (OPN-1..15, {len(TESTS)} test functions)')
     return 0
 
 

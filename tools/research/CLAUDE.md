@@ -84,7 +84,9 @@ partially trusted. Exa budget flags (`--max-searches*`, `--contents-top-n`,
 ## Gotchas
 
 - A sales opener must never overwrite a podcast/mentorship hook (`not_sales`
-  stop); L1/L2 openers get the light fact only, no day-count language.
+  stop) or a LinkedIn pick's hook (`not_email`; `openers stamp` re-checks
+  with `stamp:not_email`); email picks with no address stop `no_email`.
+  L1/L2 openers get the light fact only, no day-count language.
 - Judge's invite check is lane-aware: podcast requires the literal word
   "podcast"; mentorship forbids it anywhere, even incidentally.
 - Exa's adaptive downshift (`--exa-target-usd-per-person`, default 0.20)
