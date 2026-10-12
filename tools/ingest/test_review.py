@@ -439,6 +439,24 @@ def test_render_greets_by_greeting_first_name() -> None:
           [("p2", "review:missing_variable")])
 
 
+def test_email_pick_with_no_address_is_never_rendered() -> None:
+    """An Email pick whose person has no `email_addresses` stops
+    `review:no_email` right after the people read, nothing written; a
+    LinkedIn pick with no address keeps its own path (`review:not_email`)."""
+    no_address = _person("p1", "Mia", "Ruiz", None, verified=None, company="co-1", hook=None)
+    li_no_address = _person("p4", "Di", "Ma", None, verified=None, company="co-4")
+    routing = {PERSON_CAMPAIGN_KEY: {"p1": "cid-slow", "p4": "cid-hook"},
+               PERSON_VARS_KEY: {"p1": LISTING}, PERSON_VARS_EXPIRE_KEY: {"p1": FUTURE},
+               PERSON_CHANNEL_KEY: {"p4": "LinkedIn"}}
+    result, attio, led = _render([no_address, li_no_address], routing, dry_run=False)
+    check("no address: Email pick stops review:no_email, LinkedIn pick keeps review:not_email",
+          {r["id"]: r["reason"] for r in _stage(led)["stopped"]},
+          {"p1": "review:no_email", "p4": "review:not_email"})
+    check("no address: nothing rendered, nothing written",
+          (result["renders"], attio.merges), ([], []))
+    check("no address: balanced", led.balanced(), True)
+
+
 def main() -> int:
     for fn in (
         test_render_dry_writes_nothing_and_accounts_for_everyone,
@@ -455,6 +473,7 @@ def main() -> int:
         test_failed_render_never_sends_unseen_text,
         test_review_and_expiry_holds_are_not_a_failed_batch,
         test_render_greets_by_greeting_first_name,
+        test_email_pick_with_no_address_is_never_rendered,
     ):
         fn()
     if FAILURES:

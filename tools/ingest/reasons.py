@@ -600,6 +600,7 @@ REVIEW_STAGES = ('review',)
 REVIEW_REASONS = {'review': frozenset({
     'review:not_email',           # the pick is on LinkedIn: review covers email copy only
     'review:no_person',           # no Attio person has this record id
+    'review:no_email',            # an Email pick whose person has no email address: nothing to send it to, never rendered (2026-10-12)
     'review:do_not_contact',      # the person is marked do-not-contact: never rendered for review
     'review:no_campaign_copy',    # the campaign does not exist at the provider (e.g. a what-if placeholder id), its read failed, or it has no step-1 copy
     'review:not_personalized',    # the copy uses no per-pick variable and no {{outreach_hook}}: nothing to approve

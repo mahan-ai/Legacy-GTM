@@ -228,6 +228,11 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
         if person is None:
             stop(rid, "review:no_person", rid)
             continue
+        if not dispatch._email(person):
+            # Only Email picks reach here (LinkedIn stopped review:not_email
+            # above): no address means no email to approve (2026-10-12).
+            stop(rid, "review:no_email", rid)
+            continue
         if Attio.value(person, "do_not_contact") is True:
             # Never put a do-not-contact person in front of Luka (2026-10-06:
             # a founder found deceased after the plan was frozen).
