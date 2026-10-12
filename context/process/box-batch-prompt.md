@@ -45,6 +45,16 @@ You are running one full round of Nairon's outbound batches: **4 batches of 25 a
 - Use `plan_today = 2026-10-12` and `today = 2026-10-12`. Keep `plan_date = 2026-10-06` (file naming, as in the runbook).
 - **LinkedIn only in batch 1.** Launch batch 1 with `linkedin: true` and batches 2–4 with `linkedin: false`. Parallel batches each read the full LinkedIn total before any of them writes back. On 10-09 that gave 61 LinkedIn picks against a plan of 12.
 
+## 1b. Keep your computer awake for the whole round (Grok)
+
+Your computer goes to sleep **a few minutes after the Grok Bot app disconnects and no Bot is working on it**. Claude Code running in the background does not count as activity: it freezes with everything else until the next wake (Cursor staff, forum thread 174272, 2026-10-10). On 10-12 this froze the round for about 95 minutes, every time you ended your turn to wait.
+
+1. **Never end your turn while any part of the round is running.** From the first command until every batch is in Luka's review, stay in one working turn. Wait with short foreground checks (every 3–5 minutes: `date`, then the newest round labels and report files), not by going idle.
+2. **Send Luka his 15-minute status from inside that turn.** Messaging him must not end your turn.
+3. **Never interrupt Claude Code.** Read its files; never send it input while it works. The two interrupts on 10-12 made b23 redo four contact rounds.
+4. **Check for a pause after every wait.** If the clock jumped more than 10 minutes between two of your checks, the computer slept: tell Luka, then check that Claude Code is still running. A computer update restarts the computer and kills running processes. If it is gone, resume it.
+5. **Same during dispatch.** Stay working until `dispatch.sh` has finished every batch.
+
 ## 2. Run the round (labels: `loop-oct12-b21` … `loop-oct12-b24`)
 
 Follow `context/process/batch-runbook.md` steps 1–9 exactly. Use these labels. Never shorten them, and never reuse one.
