@@ -102,7 +102,10 @@ REASONS: dict[str, frozenset[str]] = {
         'contact:no_domain',         # no company, or the company has no usable domain
         'contact:no_name',           # first or last name blank: nothing to look up
         # a one-letter last name ("Krystyna M", LinkedIn's shortening): no
-        # vendor can match it, so no paid lookup and no lockout stamp
+        # vendor can match it, so no paid lookup. The check date IS stamped
+        # (audit 2026-10-10 fix 1, reversing bug sweep #18's no-stamp): the
+        # planner then refills the slot with a colleague, and the person
+        # stays open for LinkedIn
         'contact:short_last_name',
         # contact_checked_at within RECHECK_DAYS; with --retry-failed, also a
         # person whose lookup in that window found an address another Attio
@@ -185,17 +188,23 @@ REASON_TO_OUTCOME: dict[str, str] = {
 }
 
 # What a failed lookup writes: the check date only, so the planner skips the
-# person for RECHECK_DAYS instead of paying for the same miss again.
+# person for RECHECK_DAYS instead of paying for the same miss again, and
+# picks a colleague for the slot (`fill:lookup_failed` closes email only).
 # `catch_all_cap` is not here: the lookup did not fail, the slot was taken,
-# and a 30-day lockout would cost a good person the next cycle.
+# and a 30-day lockout would cost a good person the next cycle. A short
+# last name is here (audit 2026-10-10 fix 1): unstamped, the planner picked
+# the person again every run and the slot never refilled (18 on 10-09).
 _CHECKED_ONLY = frozenset({'contact:not_found', 'contact:unverifiable', 'contact:email_taken',
-                           'contact:no_domain', 'contact:no_name'})
+                           'contact:no_domain', 'contact:no_name', 'contact:short_last_name'})
 
-# A failed lookup that would be stamped, but not when any vendor in the
-# person's waterfall errored (it never answered, so the lookup is not
-# complete): then it is `contact:api_error`, nothing is stamped, and the next
-# run tries again (bug sweep 2026-10-09 #15: a Prospeo outage locked 100
-# people out as "not found").
+# A failed lookup that would be stamped, but not when a vendor error left it
+# incomplete (`_incomplete_lookups`: no vendor answered, or one that answered
+# found an address): then it is `contact:api_error`, nothing is stamped, and
+# the next run tries again (bug sweep 2026-10-09 #15: a Prospeo outage locked
+# 100 people out as "not found"). When every vendor that answered said not
+# found, the miss stands and is stamped (audit 2026-10-10 fix 1: 19 b17 picks
+# got Prospeo's 400 every run while the other four rungs said not found, so
+# they were picked again every run and their slot never refilled).
 _LOOKUP_FAILED = frozenset({'contact:not_found', 'contact:unverifiable', 'contact:invalid'})
 
 # Station stop -> outcome code. A convention stop is never final (the row
@@ -801,7 +810,8 @@ def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: da
                 continue
             if len(last) == 1:
                 _stop(stage, row, 'contact:short_last_name',
-                      f'last name {last!r}: no vendor can match it; not looked up, not stamped')
+                      f'last name {last!r}: no vendor can match it; not looked up, '
+                      f'stamped so the slot is refilled')
                 continue
             checked = _date(Attio.value(record, 'contact_checked_at'))
             if checked is not None and (today - checked).days < recheck_days:
@@ -880,6 +890,38 @@ def _lookup_result(rid: str, *, finder_stops: dict, verify_stops: dict,
     return 'contact:api_error', station_error or 'no lookup result'
 
 
+def _incomplete_lookups(calls: list[dict]) -> dict[str, str]:
+    """Person id -> its first vendor error, for each pick whose lookup a
+    vendor error left incomplete: no vendor answered at all (a true outage,
+    bug sweep 2026-10-09 #15), or a vendor that answered found an address
+    (the errored vendor's answer could still change the result).
+
+    A pick whose every answering vendor said not found is complete and is
+    left out, so its miss is stamped like any other (audit 2026-10-10 fix 1:
+    Prospeo answered 400 INTERNAL_ERROR on 19 b17 picks while Findymail,
+    Anymailfinder, Icypeas and Enrow all said not found; unstamped, the
+    planner picked them again every run). A refusal answers nothing either
+    way, and Prospeo's `invalid_datapoints` ("this record cannot be tried",
+    the same on every run) is never a reason to skip the stamp: both are set
+    aside. A find the waterfall screened out (`run_waterfall` records it
+    `rejected <address>: <why>`) is that vendor's miss."""
+    errors: dict[str, str] = {}
+    missed: set[str] = set()
+    answered: set[str] = set()   # an answer that was not a miss
+    for call in calls:
+        pid, verdict = call['person_id'], call['verdict']
+        detail = str(call.get('detail') or '')
+        if verdict == 'refused' or (verdict == 'error' and 'invalid_datapoints' in detail):
+            continue
+        if verdict == 'error':
+            errors.setdefault(pid, f"{call['vendor']} {detail}"[:160])
+        elif verdict == 'not_found' or (verdict == 'found' and detail.startswith('rejected ')):
+            missed.add(pid)
+        else:
+            answered.add(pid)
+    return {pid: why for pid, why in errors.items() if pid in answered or pid not in missed}
+
+
 def _outcome_stage(passed, stage, *, ledger, verified, station_error, attio, holders, rows,
                    fallthrough: frozenset[str] = frozenset(),
                    errored: dict[str, str] | None = None):
@@ -894,7 +936,8 @@ def _outcome_stage(passed, stage, *, ledger, verified, station_error, attio, hol
     second pass's (`reverify`). A pick on the second pass is graded by it:
     its `reverify` result, or its `refind` stop (a miss there leaves the
     first address's `verify:invalid` standing). `errored` (person id -> a
-    vendor error) turns a failed lookup into `contact:api_error`."""
+    vendor error, only for lookups that error left incomplete:
+    `_incomplete_lookups`) turns a failed lookup into `contact:api_error`."""
     stage.arrive([p.record_id for p in passed])
     finder_stops = {s['id']: s for s in ledger.stage('finders').to_dict()['stopped']}
     verify_stops = {s['id']: s for s in ledger.stage('recheck').to_dict()['stopped']
@@ -1400,12 +1443,7 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         sink.close()
 
     # ---- 5. outcome
-    errored: dict[str, str] = {}
-    for call in vendor_calls:
-        # Prospeo's `invalid_datapoints` is an answer ("this record cannot
-        # be tried"), the same on every run: never a reason to skip the stamp
-        if call['verdict'] == 'error' and 'invalid_datapoints' not in str(call['detail']):
-            errored.setdefault(call['person_id'], f"{call['vendor']} {call['detail']}"[:160])
+    errored = _incomplete_lookups(vendor_calls)
     found = _outcome_stage(passed, ledger.stage('outcome'), ledger=ledger,
                            verified=list(verified) + list(rechecked_ok) + list(reverified),
                            station_error=station_error, attio=attio, holders=holders, rows=rows,

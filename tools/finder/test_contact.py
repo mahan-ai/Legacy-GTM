@@ -1191,37 +1191,84 @@ def test_shared_inbox_is_not_a_find():
               [f['reason'] for f in _stage(report, 'finders')['flags']], ['finder:rejected_find'])
 
 
-def test_vendor_error_is_never_stamped():
-    """Bug sweep 2026-10-09 #15: Prospeo answered a server error twice (the
-    batch is retried once); the other vendors missed. Prospeo never tried
-    the person, so no contact_checked_at: api_error, retried next run."""
+def test_vendor_error_stamps_when_the_rest_missed():
+    """Audit 2026-10-10 fix 1, revising bug sweep 2026-10-09 #15. b17's 19
+    dead slots: Prospeo answered 400 INTERNAL_ERROR (twice: the batch is
+    retried once) and every other rung said not found. That miss is
+    complete: stamped, so the planner refills the slot (unstamped, the pick
+    came back every run). Still never stamped: a lookup no vendor answered
+    (a true outage), or one where a vendor that answered found an address
+    (the errored vendor could still have changed the result)."""
     attio = {'companies': [_company('c-e', 'e.example.com', catch_all='No')],
              'people': [_person('p-e', 'Eva', 'Lund', 'c-e')], 'queue': []}
     vendors = {'verify': {}, 'garbage': {}, 'finds': {}, 'vendor_errors': []}
+    picks = [{'record_id': 'p-e', 'campaign_ids': ['1']}]
     from .http import Response
+    internal = Response(status=400, body={'error': True, 'error_code': 'INTERNAL_ERROR'},
+                        text='{"error": true, "error_code": "INTERNAL_ERROR"}')
+    server = Response(status=500, body={'message': 'Server Error'}, text='')
     asked: list[str] = []
 
     def transport(url, headers, body):
         asked.append(url)
         if 'prospeo.io' in url:
-            return Response(status=500, body={'message': 'Server Error'}, text='')
+            return internal
         if 'findymail' in url:
             return Response(status=200, body={'contact': None}, text='')
         return Response(status=200, body={'email': None, 'email_status': 'not_found'}, text='')
 
-    with tempfile.TemporaryDirectory() as d:
-        fakes, _ = _fakes(attio, vendors, dry_run=True)
-        fakes['transport'] = transport
-        code, report = run_contact(picks=[{'record_id': 'p-e', 'campaign_ids': ['1']}],
-                                   apply=False, label='t', today=TODAY, runs_directory=d, **fakes)
-        _balanced('vendor error', report)
-        row = _rows(report)['p-e']
-        check('vendor error: prospeo asked twice', sum('prospeo.io' in u for u in asked), 2)
-        check('vendor error: api_error, not not_found', (row['outcome'], row['reason']),
-              ('api_error', 'contact:api_error'))
-        check('vendor error: nothing written (no lockout)', row['writes'], None)
-        check('vendor error: the detail names the vendor',
-              'prospeo http_500' in row['detail'], True)
+    def run(transport_fn):
+        """apply=True against the in-memory fakes: what Attio would get."""
+        with tempfile.TemporaryDirectory() as d:
+            fakes, _ = _fakes(attio, vendors, dry_run=False)
+            fakes['transport'] = transport_fn
+            code, report = run_contact(picks=picks, apply=True, label='t', today=TODAY,
+                                       runs_directory=d, **fakes)
+            people = {rid: v for obj, rid, v in fakes['attio'].merge_calls if obj == 'people'}
+            return report, _rows(report)['p-e'], people.get('p-e')
+
+    # one vendor errors, the others say not found: stamped
+    report, row, written = run(transport)
+    _balanced('one vendor error', report)
+    check('one vendor error: prospeo asked twice', sum('prospeo.io' in u for u in asked), 2)
+    check('one vendor error, the rest not found: not_found, stamped',
+          (row['outcome'], row['reason'], row['writes']), ('not_found', 'contact:not_found', CHECKED))
+    check('one vendor error: contact_checked_at written under apply', written, CHECKED)
+    check('one vendor error: the error stays visible on the row',
+          [(c['vendor'], c['http_status'], c['verdict']) for c in row['vendor_calls']],
+          [('findymail', 200, 'not_found'), ('prospeo', 400, 'error'),
+           ('anymailfinder', 200, 'not_found')])
+
+    # every vendor errors: a true outage, api_error, nothing written
+    report, row, written = run(lambda url, headers, body:
+                               internal if 'prospeo.io' in url else server)
+    _balanced('every vendor error', report)
+    check('every vendor errors: api_error, not stamped',
+          (row['outcome'], row['reason'], row['writes'], written),
+          ('api_error', 'contact:api_error', None, None))
+    check('every vendor errors: the detail names the stop',
+          row['detail'].startswith('finder:vendor_error'), True)
+
+    # a vendor errors and another finds an address vulnv rejects: the
+    # errored vendor might have had a better one, so no Invalid, no stamp
+    def transport_found(url, headers, body):
+        if 'findymail' in url:
+            return server
+        if 'prospeo.io' in url:
+            ids = [r['identifier'] for r in body.get('data') or []]
+            return Response(status=200, body={
+                'error': False, 'not_matched': [], 'invalid_datapoints': [],
+                'matched': [{'identifier': i, 'person': {'email': {
+                    'status': 'VERIFIED', 'revealed': True, 'email': 'eva@e.example.com'}}}
+                    for i in ids]}, text='')
+        return Response(status=200, body={'email': None, 'email_status': 'not_found'}, text='')
+
+    report, row, written = run(transport_found)
+    _balanced('error then a rejected find', report)
+    check('error, then a find vulnv rejects: api_error, nothing written',
+          (row['outcome'], row['reason'], written), ('api_error', 'contact:api_error', None))
+    check('error, then a find vulnv rejects: the detail names the error',
+          'findymail http_500' in row['detail'], True)
 
     # Prospeo's invalid_datapoints is a standing answer ("cannot try this
     # record"), not an outage: the others' misses still stamp, or the pick
@@ -1233,20 +1280,52 @@ def test_vendor_error_is_never_stamped():
                                               'invalid_datapoints': ids}, text='')
         return transport(url, headers, body)
 
-    with tempfile.TemporaryDirectory() as d:
-        fakes, _ = _fakes(attio, vendors, dry_run=True)
-        fakes['transport'] = transport_idp
-        code, report = run_contact(picks=[{'record_id': 'p-e', 'campaign_ids': ['1']}],
-                                   apply=False, label='t', today=TODAY, runs_directory=d, **fakes)
-        row = _rows(report)['p-e']
-        check('invalid_datapoints: a miss elsewhere still stamps',
-              (row['outcome'], row['reason'], row['writes']),
-              ('not_found', 'contact:not_found', CHECKED))
+    report, row, written = run(transport_idp)
+    check('invalid_datapoints: a miss elsewhere still stamps',
+          (row['outcome'], row['reason'], row['writes']),
+          ('not_found', 'contact:not_found', CHECKED))
+
+
+def test_incomplete_lookups():
+    """Which vendor errors keep a failed lookup unstamped (`api_error`):
+    only when no vendor answered, or one that answered found an address. A
+    refusal and Prospeo's invalid_datapoints are set aside; a screened-out
+    find is that vendor's miss."""
+    from .contact import _incomplete_lookups
+
+    def call(pid, vendor, verdict, detail=''):
+        return {'person_id': pid, 'vendor': vendor, 'verdict': verdict, 'detail': detail,
+                'http_status': 200}
+
+    calls = [
+        # b17: error + misses -> complete
+        call('a', 'findymail', 'not_found'), call('a', 'prospeo', 'error', 'http_400: X'),
+        call('a', 'anymailfinder', 'not_found'),
+        # errors only -> incomplete
+        call('b', 'findymail', 'error', 'http_500: y'), call('b', 'prospeo', 'error', 'http_400: X'),
+        # error + a real find -> incomplete
+        call('c', 'findymail', 'error', 'http_500: y'), call('c', 'prospeo', 'found'),
+        # error + a refusal + a miss -> complete
+        call('d', 'findymail', 'refused', 'http_402: credits'),
+        call('d', 'prospeo', 'error', 'http_400: X'), call('d', 'anymailfinder', 'not_found'),
+        # error + a screened-out find + a miss -> complete
+        call('e', 'findymail', 'found', 'rejected info@x.com: shared inbox info@'),
+        call('e', 'prospeo', 'error', 'http_400: X'), call('e', 'anymailfinder', 'not_found'),
+        # error + invalid_datapoints only -> incomplete (nobody answered)
+        call('f', 'prospeo', 'error', 'http_200: invalid_datapoints: Prospeo did not try'),
+        call('f', 'anymailfinder', 'error', 'http_500: z'),
+        # no error at all -> never listed
+        call('g', 'findymail', 'not_found'),
+    ]
+    check('incomplete lookups', _incomplete_lookups(calls),
+          {'b': 'findymail http_500: y', 'c': 'findymail http_500: y',
+           'f': 'anymailfinder http_500: z'})
 
 
 def test_short_and_whole_names():
-    """Bug sweep 2026-10-09 #18, #19. "Krystyna M": no paid lookup, no
-    stamp. "Jim Miller" stored whole in first_name: split and looked up."""
+    """Bug sweep 2026-10-09 #18, #19. "Krystyna M": no paid lookup, but
+    stamped (audit 2026-10-10 fix 1), so the planner refills the slot.
+    "Jim Miller" stored whole in first_name: split and looked up."""
     attio = {'companies': [_company('c-n', 'n.example.com', catch_all='No')],
              'people': [_person('p-short', 'Krystyna', 'M.', 'c-n'),
                         _person('p-whole', 'Jim Miller', '', 'c-n')], 'queue': []}
@@ -1261,9 +1340,9 @@ def test_short_and_whole_names():
                                    runs_directory=d, **fakes)
         _balanced('names', report)
         rows = _rows(report)
-        check('short last name: stopped at pick, not stamped',
+        check('short last name: stopped at pick, stamped checked',
               (rows['p-short']['outcome'], rows['p-short']['reason'], rows['p-short']['writes']),
-              ('not_found', 'contact:short_last_name', None))
+              ('not_found', 'contact:short_last_name', CHECKED))
         check('short last name: no vendor asked', 'krystyna' in _vendor_text(fakes, sent), False)
         check('whole name in first_name: split and found',
               (rows['p-whole']['outcome'], rows['p-whole']['email']),
@@ -1332,7 +1411,8 @@ def test_rerun_reuses_saved_finds():
 TESTS = [
     test_invalid_find_gets_the_later_vendors,
     test_shared_inbox_is_not_a_find,
-    test_vendor_error_is_never_stamped,
+    test_vendor_error_stamps_when_the_rest_missed,
+    test_incomplete_lookups,
     test_short_and_whole_names,
     test_retry_failed_skips_email_taken,
     test_rerun_reuses_saved_finds,
