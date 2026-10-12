@@ -1,0 +1,398 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-schermerhorn-realestate-com",
+ "label": "loop-oct12-b24-find-schermerhorn-realestate-com",
+ "started": "2026-10-12T13:14:31Z",
+ "ended": "2026-10-12T13:15:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.372
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:schermerhorn-realestate.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.815
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.671
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.03
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAEMPf0BBxNIfQffCFV468Ove0ryhtNS8Kw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAB8uP84BX1kU_aIr1p3m9QbMYozx6V90keA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAtqpWgBdfy0V2xiQ1NpRuk8SXMdiWSmKvI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAACrvJzwBnDnhZ5zBZ0UD_lEbZ2xf2Z_urSg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAPLP18Byf6sx0m93xnF4qM18T0QQh1fcGw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAD_xngcBNZcwrF5zI-QLGF6IDOA4Aeo_3cc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAiL0oYB59J_nxA5F2zpbpT8Fy8P5xdtJ5Q",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAABhUjiAB_sTkhqKGKie-ZyWdKEZpzDjWCNs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAASb288Biztcs9U5QeqAw0cRxAhPjXpGHMc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAB3aKABLKL9q0TChQis7eoBrkhSe6oicTY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAvoFPUBn3XvaUSck5Exb6suQqsCwC-1iVo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAD6x_gB7QhOCBBAWDccBahAWioNzPmYGJc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAHIwhYB09VOukwgXVBdBtG0WzlYKyeJB-w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAGw9XEBhK30O9j5ERiao8g-YkBUAalYuEs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAjQHY8Bf5H60Usp7EPXitPvwicI39XohKE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAMZ3JIBGRKtIMoC-6v4AHHGrAbcAfBeKgA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:schermerhorn-realestate.com:nicholas-dobrilla",
+     "reason": "label:not_target",
+     "detail": "full charge bookkeeper"
+    },
+    {
+     "id": "web:schermerhorn-realestate.com:gregory-hughes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:schermerhorn-realestate.com:frank-ivic",
+     "reason": "label:not_target",
+     "detail": "property manager"
+    },
+    {
+     "id": "web:schermerhorn-realestate.com:samiye-kinay",
+     "reason": "label:not_target",
+     "detail": "bookkeeper"
+    },
+    {
+     "id": "web:schermerhorn-realestate.com:jennifer-quinlan",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:schermerhorn-realestate.com:joan-schermerhorn",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:schermerhorn-realestate.com:william-schermerhorn",
+     "reason": "label:not_target",
+     "detail": "vice president of construction and redevelopment"
+    },
+    {
+     "id": "web:schermerhorn-realestate.com:michael-wolter",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAA5NlgwBmExiCBy7AwAY-YV2oln-Pem0j88",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAEMPf0BBxNIfQffCFV468Ove0ryhtNS8Kw",
+     "reason": "label:company_mismatch",
+     "detail": "Candace Schermerhorn Productions"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAtqpWgBdfy0V2xiQ1NpRuk8SXMdiWSmKvI",
+     "reason": "label:company_mismatch",
+     "detail": "The Schermerhorn Ranch Vacation rentals"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAPLP18Byf6sx0m93xnF4qM18T0QQh1fcGw",
+     "reason": "label:company_mismatch",
+     "detail": "Schermerhorn Entertainment"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAiL0oYB59J_nxA5F2zpbpT8Fy8P5xdtJ5Q",
+     "reason": "label:company_mismatch",
+     "detail": "John Schermerhorn"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAABhUjiAB_sTkhqKGKie-ZyWdKEZpzDjWCNs",
+     "reason": "label:company_mismatch",
+     "detail": "Schermerhorn Commercial Real Estate"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAASb288Biztcs9U5QeqAw0cRxAhPjXpGHMc",
+     "reason": "label:company_mismatch",
+     "detail": "Bless Our Veterans"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAvoFPUBn3XvaUSck5Exb6suQqsCwC-1iVo",
+     "reason": "label:company_mismatch",
+     "detail": "The Schermerhorn Ranch Vacation home and Hunting ranch"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAHIwhYB09VOukwgXVBdBtG0WzlYKyeJB-w",
+     "reason": "label:company_mismatch",
+     "detail": "Schermerhorn and Associates.LLC"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAjQHY8Bf5H60Usp7EPXitPvwicI39XohKE",
+     "reason": "label:company_mismatch",
+     "detail": "PlugHunter.com"
+    },
+    {
+     "id": "li:schermerhorn-realestate.com:ACwAAAMZ3JIBGRKtIMoC-6v4AHHGrAbcAfBeKgA",
+     "reason": "label:company_mismatch",
+     "detail": "Mark Schermerhorn, Inc"
+    }
+   ],
+   "seconds": 28.927
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:schermerhorn-realestate.com:daniel-schermerhorn",
+     "reason": "merge:duplicate",
+     "detail": "li:schermerhorn-realestate.com:ACwAAAFzOaMBhWEIK-07ycTWYMW-fW_tMOKGh8Y"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1365,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001177,
+  "total_usd": 0.1377,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.1377,
+  "usd_per_person": 0.0229
+ },
+ "timings": {
+  "total_seconds": 83.815,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.372,
+   "linkedin": 10.815,
+   "website": 43.671,
+   "extract": 0.03,
+   "label": 28.927,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-schermerhorn-realestate-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-schermerhorn-realestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1377,
+   "by_kind": {
+    "persona_profile": 0.1365,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 18,
+    "distinct_rows": 18,
+    "batches": 1,
+    "answered": 18,
+    "retried": 0,
+    "usd": 0.000479,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "schermerhorn-realestate.com",
+    "record_id": "8bd1da09-f564-4817-a42d-8a69037b5012",
+    "identity": {
+     "attio_name": "Schermerhorn &",
+     "site_name": "Schermerhorn",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/schermerhorn-&-co-",
+     "linkedin": "https://www.linkedin.com/company/schermerhorn-&-co-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 16
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.schermerhorn-realestate.com/team"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

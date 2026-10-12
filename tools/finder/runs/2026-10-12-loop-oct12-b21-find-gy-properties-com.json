@@ -1,0 +1,422 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-gy-properties-com",
+ "label": "loop-oct12-b21-find-gy-properties-com",
+ "started": "2026-10-12T12:54:59Z",
+ "ended": "2026-10-12T12:59:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.404
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:gy-properties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:gy-properties.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 17.875
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 53.638
+  },
+  {
+   "name": "extract",
+   "arrived": 42,
+   "passed": 42,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.137
+  },
+  {
+   "name": "label",
+   "arrived": 45,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:gy-properties.com:ACwAAAB4svoBpgXJ7XPKf_EzJh8LXH06i3UPDmk",
+     "reason": "label:not_target",
+     "detail": "Director of People Operations"
+    },
+    {
+     "id": "web:gy-properties.com:yonatan-gelfand",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:arthur-ruppin",
+     "reason": "label:not_target",
+     "detail": "VP of Development"
+    },
+    {
+     "id": "web:gy-properties.com:john-lightcap",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:ron-wlaz",
+     "reason": "label:not_target",
+     "detail": "Analyst, Acquisitions & Capital Markets"
+    },
+    {
+     "id": "web:gy-properties.com:danny-gabor",
+     "reason": "label:not_target",
+     "detail": "Analyst, Acquisitions & Capital Markets"
+    },
+    {
+     "id": "web:gy-properties.com:tyler-waddle",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:gy-properties.com:ashley-merin",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:gy-properties.com:kiara-hyman",
+     "reason": "label:not_target",
+     "detail": "Sr. Property Accountant"
+    },
+    {
+     "id": "web:gy-properties.com:haris-karalic",
+     "reason": "label:not_target",
+     "detail": "Sr. Property Accountant"
+    },
+    {
+     "id": "web:gy-properties.com:david-georgadze",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:gy-properties.com:quiana-parks",
+     "reason": "label:not_target",
+     "detail": "Jr. Property Accountant"
+    },
+    {
+     "id": "web:gy-properties.com:amanda-lee",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:tyree-edmonds",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:alisa-gelfand",
+     "reason": "label:not_target",
+     "detail": "Director Of Marketing"
+    },
+    {
+     "id": "web:gy-properties.com:devorah-katz",
+     "reason": "label:not_target",
+     "detail": "Director of People Operations"
+    },
+    {
+     "id": "web:gy-properties.com:lauren-schultz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:lauren-vainberg",
+     "reason": "label:not_target",
+     "detail": "Office/IT Manager"
+    },
+    {
+     "id": "web:gy-properties.com:ory-katzir",
+     "reason": "label:not_target",
+     "detail": "Project Coordinator"
+    },
+    {
+     "id": "web:gy-properties.com:erna-gelfand",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:sharon-pleskovniv",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:gy-properties.com:jessica-richards",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:gy-properties.com:evan-harper",
+     "reason": "label:not_target",
+     "detail": "Multisite Community Manager"
+    },
+    {
+     "id": "web:gy-properties.com:brandon-britt",
+     "reason": "label:not_target",
+     "detail": "Multisite Community Manager"
+    },
+    {
+     "id": "web:gy-properties.com:kimberly-quamina",
+     "reason": "label:not_target",
+     "detail": "Multisite Community Manager"
+    },
+    {
+     "id": "web:gy-properties.com:isaac-king",
+     "reason": "label:not_target",
+     "detail": "Multisite Community Manager"
+    },
+    {
+     "id": "web:gy-properties.com:marlene-jacobs",
+     "reason": "label:not_target",
+     "detail": "Multisite Community Manager"
+    },
+    {
+     "id": "web:gy-properties.com:patricia-nevils",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:gy-properties.com:nicolette-woody",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:gy-properties.com:kleva-dashi",
+     "reason": "label:not_target",
+     "detail": "Asst Community Manager"
+    },
+    {
+     "id": "web:gy-properties.com:shanda-wright",
+     "reason": "label:not_target",
+     "detail": "Asst Community Manager"
+    },
+    {
+     "id": "web:gy-properties.com:kimberly-samuels",
+     "reason": "label:not_target",
+     "detail": "Asst Community Manager"
+    },
+    {
+     "id": "web:gy-properties.com:chris-brooks",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:kobi-zonshtein",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:jorge-canales",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:david-starkey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:brian-james",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:rickey-mcrae",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gy-properties.com:melvin-geathers",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 16.576
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:gy-properties.com:doron-gelfand",
+     "reason": "merge:duplicate",
+     "detail": "li:gy-properties.com:ACwAABjC9L4B6GGoMLCmsjTcgAT8w0N9MpneAFc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0875,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000979,
+  "total_usd": 0.0885,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0885,
+  "usd_per_person": 0.0177
+ },
+ "timings": {
+  "total_seconds": 88.63,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.404,
+   "linkedin": 17.875,
+   "website": 53.638,
+   "extract": 0.137,
+   "label": 16.576,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-gy-properties-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-gy-properties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0885,
+   "by_kind": {
+    "persona_profile": 0.0875,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000273,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "gy-properties.com",
+    "record_id": "7293522b-7a83-4728-bfe3-f18160e47e60",
+    "identity": {
+     "attio_name": "Gy Properties",
+     "site_name": "GY Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/gy-properties",
+     "linkedin": "https://www.linkedin.com/company/gy-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.gy-properties.com/team/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

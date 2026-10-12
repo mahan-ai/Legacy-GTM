@@ -1,0 +1,349 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-foxfieldrealestate-com",
+ "label": "loop-oct12-b23-find-foxfieldrealestate-com",
+ "started": "2026-10-12T13:08:30Z",
+ "ended": "2026-10-12T13:09:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.297
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:foxfieldrealestate.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:foxfieldrealestate.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.787
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:foxfieldrealestate.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 43.557
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.026
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAAVnFgsB--v8_U3mvsuIbkdVoGvXKD2n15Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAAzucqcBoY9aJpF82J-3fBRm7o-ic0-7Fqc",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAAHoOjYBJu-1R1qk4JSBsjq0zohH-3QS_lA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAABd8qIBkg_P-M8pGEfL24ktXl0bMyM50Qg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAApBgPMBtWHY72LqF0DjcsHUApV6Tc1rtIM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAAaTH0MBGnTk4FGifY5cBvNNB81GhBbloBE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAACBsQt8Bd26ITVfEw1Q5yFU5ID9noPRuWWI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAAUgym0B2lWqUXfqmcIyhtzTAAegrcuN8no",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAAmi4fwB_vgqu1bXOKZILAVj6Q7AoWPm9UQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAACBXA2wBPzWPfVbw1BmnTK54ObkVuhKJllQ",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "web:foxfieldrealestate.com:nick-eddy",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Construction"
+    },
+    {
+     "id": "web:foxfieldrealestate.com:garrett-hatton",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Asset Management"
+    },
+    {
+     "id": "web:foxfieldrealestate.com:mark-tang",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Development and Construction"
+    },
+    {
+     "id": "web:foxfieldrealestate.com:jason-richardson",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Property Management"
+    },
+    {
+     "id": "web:foxfieldrealestate.com:walter-cabot",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:foxfieldrealestate.com:vanessa-carbone",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:foxfieldrealestate.com:andrew-cowan",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAABd8qIBkg_P-M8pGEfL24ktXl0bMyM50Qg",
+     "reason": "label:company_mismatch",
+     "detail": "Foxfield Entertainment, LLC"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAApBgPMBtWHY72LqF0DjcsHUApV6Tc1rtIM",
+     "reason": "label:company_mismatch",
+     "detail": "Novaya Ventures"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAAaTH0MBGnTk4FGifY5cBvNNB81GhBbloBE",
+     "reason": "label:company_mismatch",
+     "detail": "Novaya Ventures"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAAUgym0B2lWqUXfqmcIyhtzTAAegrcuN8no",
+     "reason": "label:company_mismatch",
+     "detail": "Novaya Real Estate Ventures"
+    },
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAAmi4fwB_vgqu1bXOKZILAVj6Q7AoWPm9UQ",
+     "reason": "label:company_mismatch",
+     "detail": "Novaya Ventures"
+    }
+   ],
+   "seconds": 30.335
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:foxfieldrealestate.com:jeffrey-harper",
+     "reason": "merge:duplicate",
+     "detail": "li:foxfieldrealestate.com:ACwAAAAvY88BBcLduapBEUtekQaglWv2XdChpfg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:foxfieldrealestate.com:ACwAAAAvY88BBcLduapBEUtekQaglWv2XdChpfg",
+     "reason": "merge:name_variant",
+     "detail": "Jeffrey Harper (web:foxfieldrealestate.com:jeffrey-harper)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.096,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001216,
+  "total_usd": 0.1042,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.1042,
+  "usd_per_person": 0.0208
+ },
+ "timings": {
+  "total_seconds": 85.002,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.297,
+   "linkedin": 10.787,
+   "website": 43.557,
+   "extract": 0.026,
+   "label": 30.335,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-foxfieldrealestate-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-foxfieldrealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1042,
+   "by_kind": {
+    "persona_profile": 0.096,
+    "exa_search": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000406,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "foxfieldrealestate.com",
+    "record_id": "79b17863-e847-4c09-954d-7d6c6f4d11c3",
+    "identity": {
+     "attio_name": "Foxfield",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/foxfield-llc",
+     "linkedin": "https://www.linkedin.com/company/foxfield-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://foxfieldrealestate.com/our-company/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

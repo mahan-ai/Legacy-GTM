@@ -1,0 +1,284 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-tjbc-com",
+ "label": "loop-oct12-b21-find-tjbc-com",
+ "started": "2026-10-12T12:54:59Z",
+ "ended": "2026-10-12T12:59:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.472
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:tjbc.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.75
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.245
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:tjbc.com:ACwAAAh5GOkB4u5JCltVyNHYFxbl4gr_PZuw1Co",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tjbc.com:ACwAAE3IAQ8BuyZG5i8BqW-uUyGPKltqOT49cjM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:tjbc.com:ACwAAALpBFMBRPm18XI8L7eDH8vOG-93pG9xpZI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tjbc.com:ACwAAB4xTAgBeXp3x7dgVusxNp6_eojWzC61MgY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tjbc.com:ACwAAACtQcYBxDnSvxkslwwKv9-HFB_3I_B2PYw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tjbc.com:ACwAAAA-Ng4B444QU_9nIcsqQoqJpKw7f2lNe-A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tjbc.com:ACwAAABXJfsB_Wzebr7TsAAaSqg8khp4Iy6tfK0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tjbc.com:ACwAABYkDAwBGOLHUEbBOZhDd06aJ13OPsNC10o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tjbc.com:ACwAAAHnSFQB-MAEBZPCLmRAjJ6wNQjVZFcSqfc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tjbc.com:ACwAAAQQ-EsBVph0meik8h95gEqDnK9mcTjOhAc",
+     "reason": "label:not_target",
+     "detail": "Vice President - Investment & Development"
+    },
+    {
+     "id": "li:tjbc.com:ACwAAAIcZUUBjUKnA0ShT_mMcAgaZ25EDBBJFf8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tjbc.com:ACwAAAEmTt4BAYR62m3Cn1DBpSUIScNLtIUJAOE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tjbc.com:ACwAABnV1mgBFgnS6qJHGDGlx2lxXvjto1AZTSc",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 31.88
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:tjbc.com:john-buck",
+     "reason": "merge:duplicate",
+     "detail": "li:tjbc.com:ACwAAALfhKQBd-sQMPgNOtHpG63ETLWrLw--UKQ"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1345,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000711,
+  "total_usd": 0.1352,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.1352,
+  "usd_per_person": 0.0225
+ },
+ "timings": {
+  "total_seconds": 82.35,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.472,
+   "linkedin": 16.75,
+   "website": 32.245,
+   "extract": 0.003,
+   "label": 31.88,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-tjbc-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-tjbc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1352,
+   "by_kind": {
+    "persona_profile": 0.1345,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000484,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tjbc.com",
+    "record_id": "7277acb6-52f8-4cba-8967-62cffdbdc1c8",
+    "identity": {
+     "attio_name": "The John Buck Company",
+     "site_name": "The John Buck Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-john-buck-company",
+     "linkedin": "https://www.linkedin.com/company/the-john-buck-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.tjbc.com/about/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

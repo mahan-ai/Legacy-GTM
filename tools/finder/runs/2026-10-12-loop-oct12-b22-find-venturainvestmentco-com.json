@@ -1,0 +1,309 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-venturainvestmentco-com",
+ "label": "loop-oct12-b22-find-venturainvestmentco-com",
+ "started": "2026-10-12T13:03:05Z",
+ "ended": "2026-10-12T13:04:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.167
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:venturainvestmentco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.835
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.757
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:venturainvestmentco.com:ACwAABMLOTEBtGdjEKaR1h3FJa9UgaBb_d7jCkI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:venturainvestmentco.com:michelle-howery",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:venturainvestmentco.com:justin-fox",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:venturainvestmentco.com:andrew-tristan",
+     "reason": "label:not_target",
+     "detail": "Maintenance & Construction Manager"
+    },
+    {
+     "id": "web:venturainvestmentco.com:emily-velasco",
+     "reason": "label:not_target",
+     "detail": "Co-Director of Accounting"
+    },
+    {
+     "id": "web:venturainvestmentco.com:donna-taylor",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:venturainvestmentco.com:george-stern",
+     "reason": "label:not_target",
+     "detail": "Senior Analyst"
+    },
+    {
+     "id": "web:venturainvestmentco.com:sydney-rosen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:venturainvestmentco.com:lauren-smith",
+     "reason": "label:not_target",
+     "detail": "Co-Director of Accounting"
+    },
+    {
+     "id": "web:venturainvestmentco.com:ramona-morales",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant/ Receptionist"
+    },
+    {
+     "id": "web:venturainvestmentco.com:veronica-juarez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:venturainvestmentco.com:curtis-hein",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:venturainvestmentco.com:grace-vasquez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Dispatcher"
+    },
+    {
+     "id": "web:venturainvestmentco.com:veronica-lopez",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:venturainvestmentco.com:tiffani-phillips",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:venturainvestmentco.com:ACwAAAVTYiIBrXtmesTB6uc91SqO7xrNZ2FTZTg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:venturainvestmentco.com:ACwAABMLOTEBtGdjEKaR1h3FJa9UgaBb_d7jCkI",
+     "reason": "label:company_mismatch",
+     "detail": "Cat\u0113na Homes"
+    }
+   ],
+   "seconds": 14.424
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:venturainvestmentco.com:barton-stern",
+     "reason": "merge:duplicate",
+     "detail": "li:venturainvestmentco.com:ACwAAAJM-ekBxfvMMD4xEFuA8DqlkBaBIGrg_Mc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000528,
+  "total_usd": 0.0565,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0565,
+  "usd_per_person": 0.0188
+ },
+ "timings": {
+  "total_seconds": 56.185,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.167,
+   "linkedin": 10.835,
+   "website": 30.757,
+   "extract": 0.002,
+   "label": 14.424,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-venturainvestmentco-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-venturainvestmentco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0565,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000222,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "venturainvestmentco.com",
+    "record_id": "7afe7fe4-c6f1-415a-b1ce-fedc2080d34d",
+    "identity": {
+     "attio_name": "Ventura Investment",
+     "site_name": "Ventura Property Management, Acquisition, Disposition and Investment",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ventura-investment-co",
+     "linkedin": "https://www.linkedin.com/company/ventura-investment-co",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://venturainvestmentco.com/leadership/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

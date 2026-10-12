@@ -1,0 +1,224 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-greentreepmco-com",
+ "label": "loop-oct12-b22-find-greentreepmco-com",
+ "started": "2026-10-12T13:06:11Z",
+ "ended": "2026-10-12T13:06:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.594
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:greentreepmco.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:greentreepmco.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:greentreepmco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.799
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:greentreepmco.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 26.665
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:greentreepmco.com:ACwAACcM2YMBy3JqYRPxnt8RvjmNuamioARb2tw",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.044,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000301,
+  "total_usd": 0.0443,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0443,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 38.061,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.594,
+   "linkedin": 10.799,
+   "website": 26.665,
+   "extract": 0.0,
+   "label": 0.003,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-greentreepmco-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-greentreepmco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0443,
+   "by_kind": {
+    "persona_profile": 0.044,
+    "llm_extract": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "greentreepmco.com",
+    "record_id": "76d0125b-4bbf-4fbd-a400-eb453625bbe9",
+    "identity": {
+     "attio_name": "Greentree Property Management Company",
+     "site_name": "GreenTree Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/greentree-property-management-company",
+     "linkedin": "https://www.linkedin.com/company/greentree-property-management-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,318 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-milfordmgmt-com",
+ "label": "loop-oct12-b23-find-milfordmgmt-com",
+ "started": "2026-10-12T13:06:21Z",
+ "ended": "2026-10-12T13:08:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.08
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:milfordmgmt.com:L",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:milfordmgmt.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.806
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:milfordmgmt.com",
+     "reason": "website:unreadable",
+     "detail": "15"
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:milfordmgmt.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:milfordmgmt.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 20.635
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:milfordmgmt.com:ACwAAAFdpGUBKClnqY9qU8R0gJzJEQxxZGUcyFw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:milfordmgmt.com:ACwAAAUp9QwBjsLUmBW3pfzRE_mCD4E1R9HY0l4",
+     "reason": "label:title_noise",
+     "detail": "Talent Partner"
+    },
+    {
+     "id": "li:milfordmgmt.com:ACwAAALFUjQB652VYkbHXhsLMjDHBKxMsO2HzFg",
+     "reason": "label:not_target",
+     "detail": "Sales Executive"
+    },
+    {
+     "id": "li:milfordmgmt.com:ACwAAAGBU_AB6DRwhCG4PidJdLx-cd13LGxBa70",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President and Managing Director, Residential Properties"
+    },
+    {
+     "id": "li:milfordmgmt.com:ACwAAASINU4BQWGFFyMIC0FEC3hMmSDLPPz0f-4",
+     "reason": "label:not_target",
+     "detail": "EVP | Managing Director of Commercial Real Estate"
+    },
+    {
+     "id": "li:milfordmgmt.com:ACwAAANPggIBfiiZ4O0ShhGfrhZrb5Mho6WTQJ8",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:milfordmgmt.com:ACwAAALBPuoBj6WGcd6IAcp8aPtDEKNaXQQOrLI",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:milfordmgmt.com:ACwAAGhJ_vEBmBqf5-2pM0v4YR1wwg3VvH5CWjE",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:milfordmgmt.com:ACwAABQB34UBDLThB2tcADx5SOOXAGu_55gi3EE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:milfordmgmt.com:ACwAAA_WMS4Bll0ipFTprLRrlccAl4vSegvUCpQ",
+     "reason": "label:company_mismatch",
+     "detail": "Milford Management, Liberty Luxe & Liberty Green"
+    },
+    {
+     "id": "li:milfordmgmt.com:ACwAAA_WMS4Bll0ipFTprLRrlccAl4vSegvUCpQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 39.895
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:milfordmgmt.com:ACwAADJdRYUB0Vmz-LH3z_ge-yVvngo_kT0BFHY",
+     "reason": "merge:duplicate",
+     "detail": "li:milfordmgmt.com:ACwAAC-MvaMBUw54273saUejeNQMlB6Ityk_r8M"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:milfordmgmt.com:ACwAADJdRYUB0Vmz-LH3z_ge-yVvngo_kT0BFHY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:milfordmgmt.com:ACwAAC-MvaMBUw54273saUejeNQMlB6Ityk_r8M"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:milfordmgmt.com",
+     "reason": "result:source_failed",
+     "detail": "website:unreadable"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.126,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00049,
+  "total_usd": 0.1335,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.1335,
+  "usd_per_person": 0.0134
+ },
+ "timings": {
+  "total_seconds": 113.416,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 42.08,
+   "linkedin": 10.806,
+   "website": 20.635,
+   "extract": 0.0,
+   "label": 39.895,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-milfordmgmt-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-milfordmgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1335,
+   "by_kind": {
+    "persona_profile": 0.126,
+    "exa_search": 0.007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.00049,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "milfordmgmt.com",
+    "record_id": "7e62d868-f280-4f2b-9e00-413dce5f1a22",
+    "identity": {
+     "attio_name": "Milford Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/milford-management-corp-",
+     "linkedin": "https://www.linkedin.com/company/milford-management-corp-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "website:unreadable",
+    "pages": [],
+    "people_found": 10,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 10
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "milfordmgmt.com",
+    "detail": "website:unreadable",
+    "people_found": 10
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

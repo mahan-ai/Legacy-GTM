@@ -1,0 +1,166 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-occmgmt-com",
+ "label": "loop-oct12-b22-find-occmgmt-com",
+ "started": "2026-10-12T13:05:44Z",
+ "ended": "2026-10-12T13:05:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:occmgmt.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (202); attio name shares no word with 'occmgmt'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.139
+  },
+  {
+   "name": "linkedin",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "website",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0,
+  "total_usd": 0.0,
+  "accounts_searched": 0,
+  "people": 0,
+  "usd_per_account": null,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 0.139,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.139,
+   "linkedin": 0.0,
+   "website": 0.0,
+   "extract": 0.0,
+   "label": 0.0,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-occmgmt-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-occmgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0,
+   "by_kind": {}
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [],
+  "identity": {
+   "name_actions": {
+    "retry": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [
+    {
+     "domain": "occmgmt.com",
+     "attio_name": "Occidental Management",
+     "detail": "homepage not read (202); attio name shares no word with 'occmgmt'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "confirmed_by": {
+    "none": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

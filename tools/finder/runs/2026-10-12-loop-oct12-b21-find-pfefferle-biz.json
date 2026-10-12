@@ -1,0 +1,390 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-pfefferle-biz",
+ "label": "loop-oct12-b21-find-pfefferle-biz",
+ "started": "2026-10-12T13:01:04Z",
+ "ended": "2026-10-12T13:03:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.694
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:pfefferle.biz:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:pfefferle.biz:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 21.145
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:pfefferle.biz",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 69.06
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:pfefferle.biz:2",
+     "reason": "extract:site_email",
+     "detail": "bschwebs@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:3",
+     "reason": "extract:site_email",
+     "detail": "bwallace@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:4",
+     "reason": "extract:site_email",
+     "detail": "rpolcyn@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:5",
+     "reason": "extract:site_email",
+     "detail": "sisensee@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:6",
+     "reason": "extract:site_email",
+     "detail": "jwheelock@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:7",
+     "reason": "extract:site_email",
+     "detail": "jschuessler@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:8",
+     "reason": "extract:site_email",
+     "detail": "lheimlich@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:9",
+     "reason": "extract:site_email",
+     "detail": "khesser@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:10",
+     "reason": "extract:site_email",
+     "detail": "mringgold@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:11",
+     "reason": "extract:site_email",
+     "detail": "epegel@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:12",
+     "reason": "extract:site_email",
+     "detail": "rhermus@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:13",
+     "reason": "extract:site_email",
+     "detail": "tdeleeuw@pfefferle.biz"
+    },
+    {
+     "id": "xr:pfefferle.biz:14",
+     "reason": "extract:site_email",
+     "detail": "csewell@pfefferle.biz"
+    }
+   ],
+   "seconds": 0.218
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:pfefferle.biz:ACwAAAO8O48BItywQZkDHLv475-sRfOL0s51o-U",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:pfefferle.biz:ACwAAAghUEkBDPh1BEjkhc9dwzcyTLi1p4N1JQQ",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:pfefferle.biz:brian-wallace",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:pfefferle.biz:scott-isensee",
+     "reason": "label:not_target",
+     "detail": "Director of Safety & Security / Director of Human Resources"
+    },
+    {
+     "id": "web:pfefferle.biz:joseph-schuessler",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pfefferle.biz:luke-heimlich",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:pfefferle.biz:karson-hesser",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:pfefferle.biz:mitchell-ringgold",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pfefferle.biz:elliot-pegel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pfefferle.biz:rachel-hermus",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pfefferle.biz:teri-deleeuw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pfefferle.biz:carla-sewell",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pfefferle.biz:ACwAAAECPcwBGi5eaWJA10AMITsThiDk9EyGqRw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pfefferle.biz:ACwAAAJDsOwBq60UbajwJUg9_92tN2vluKf7bzw",
+     "reason": "label:company_mismatch",
+     "detail": "Pfefferle Companies"
+    },
+    {
+     "id": "li:pfefferle.biz:ACwAAAJDsOwBq60UbajwJUg9_92tN2vluKf7bzw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pfefferle.biz:ACwAAAO8O48BItywQZkDHLv475-sRfOL0s51o-U",
+     "reason": "label:company_mismatch",
+     "detail": "Magic Events Party Planning"
+    },
+    {
+     "id": "web:pfefferle.biz:brad-schwebs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:pfefferle.biz:ryan-polcyn",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.85
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:pfefferle.biz:ryan-polcyn",
+     "reason": "merge:duplicate",
+     "detail": "li:pfefferle.biz:ACwAAAECPcwBGi5eaWJA10AMITsThiDk9EyGqRw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001215,
+  "total_usd": 0.0572,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0572,
+  "usd_per_person": 0.0095
+ },
+ "timings": {
+  "total_seconds": 118.967,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.694,
+   "linkedin": 21.145,
+   "website": 69.06,
+   "extract": 0.218,
+   "label": 25.85,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-pfefferle-biz-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-pfefferle-biz-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-pfefferle-biz-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0572,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000419,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pfefferle.biz",
+    "record_id": "6ac8dc3e-ff40-4742-a582-2f16cd7b6a39",
+    "identity": {
+     "attio_name": "Pfefferle Management",
+     "site_name": "Pfefferle Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pfefferle-management",
+     "linkedin": "https://www.linkedin.com/company/pfefferle-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.pfefferle.biz/team/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 4,
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

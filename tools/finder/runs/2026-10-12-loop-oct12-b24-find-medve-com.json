@@ -1,0 +1,404 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-medve-com",
+ "label": "loop-oct12-b24-find-medve-com",
+ "started": "2026-10-12T13:11:30Z",
+ "ended": "2026-10-12T13:16:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.857
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.742
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:medve.com",
+     "reason": "website:fetch_errors",
+     "detail": "5"
+    }
+   ],
+   "seconds": 246.519
+  },
+  {
+   "name": "extract",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.048
+  },
+  {
+   "name": "label",
+   "arrived": 45,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:medve.com:ACwAAAEMje4BR9qt0VgIFeXsbqspb5GNp-umG2A",
+     "reason": "label:no_name",
+     "detail": ""
+    },
+    {
+     "id": "li:medve.com:ACwAAB7WjMkBaJgylLfDi2Skmt88l2XA305Bb58",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:medve.com:ACwAAFpEHToBsqcahq8FEUq4Ksu43JoBXHFDGUw",
+     "reason": "label:not_target",
+     "detail": "Multi-Site Assistant Manager"
+    },
+    {
+     "id": "li:medve.com:ACwAABZu6uIBuPgisK66JtQkWlRhvACayvmxK58",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:medve.com:ACwAAEUz4xgBU-uNNyl14bb4lGMX65vq8qzvukQ",
+     "reason": "label:not_target",
+     "detail": "Assistant Director of Operations"
+    },
+    {
+     "id": "web:medve.com:michael-silverstein",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:medve.com:javier-salas",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:medve.com:brianna-lee",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:medve.com:jason-howard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:medve.com:cassidy-hymel",
+     "reason": "label:not_target",
+     "detail": "Senior Portfolio Manager"
+    },
+    {
+     "id": "web:medve.com:brian-kelley",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:medve.com:stacey-garcia",
+     "reason": "label:not_target",
+     "detail": "Portfolio Administrator"
+    },
+    {
+     "id": "web:medve.com:marc-puente",
+     "reason": "label:not_target",
+     "detail": "Information Technology Director"
+    },
+    {
+     "id": "web:medve.com:eric-bartlett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:medve.com:sheila-rosamond",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:medve.com:germaine-taylor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:medve.com:adrianna-barrow",
+     "reason": "label:not_target",
+     "detail": "AP Manager - Property Accountant"
+    },
+    {
+     "id": "web:medve.com:libby-ponder",
+     "reason": "label:not_target",
+     "detail": "Accounts Receivable - Property Accountant"
+    },
+    {
+     "id": "web:medve.com:brittnie-parker",
+     "reason": "label:not_target",
+     "detail": "Tax Accountant"
+    },
+    {
+     "id": "web:medve.com:joanna-paul",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:medve.com:kaci-franco",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:medve.com:leo-gallego",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:medve.com:steve-ridley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:medve.com:shon-saucedo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:medve.com:keith-coffman",
+     "reason": "label:not_target",
+     "detail": "Assistant Warehouse Manager"
+    },
+    {
+     "id": "web:medve.com:chase-price",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:medve.com:ACwAAAyvwu0Bg-8wEQJ9rkymuGv9t0cIwlcPQnA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:medve.com:ACwAABJA6ygBM5EKDUMsQSzPofemMiBfZJKIBw8",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:medve.com:ACwAAAya42YBK3eyOK2-4dHau3oXI2TPxO8Mh9M",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:medve.com:ACwAAASseyQBPoLcNa4UNI7-rkBpFY5ZtFLBLNg",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:medve.com:ACwAAAKV4oMBjL1EuH6iyhLV3ioux1w_ZWvhjUE",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:medve.com:daniel-medve",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:medve.com:karen-pepper",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 39.844
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:medve.com:nathan-yosten",
+     "reason": "merge:duplicate",
+     "detail": "li:medve.com:ACwAABXP2sYBP9Kx31ZK048hFH8hSyqznqzNfjo"
+    },
+    {
+     "id": "web:medve.com:jake-medve",
+     "reason": "merge:duplicate",
+     "detail": "li:medve.com:ACwAABlkrksBFFX5vg7e7Mp25-oHLgWzskOqc7I"
+    },
+    {
+     "id": "web:medve.com:karen-pepper",
+     "reason": "merge:duplicate",
+     "detail": "li:medve.com:ACwAAASseyQBPoLcNa4UNI7-rkBpFY5ZtFLBLNg"
+    },
+    {
+     "id": "web:medve.com:daniel-medve",
+     "reason": "merge:duplicate",
+     "detail": "li:medve.com:ACwAAAKV4oMBjL1EuH6iyhLV3ioux1w_ZWvhjUE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.12,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00105,
+  "total_usd": 0.121,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.121,
+  "usd_per_person": 0.0081
+ },
+ "timings": {
+  "total_seconds": 298.01,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.857,
+   "linkedin": 10.742,
+   "website": 246.519,
+   "extract": 0.048,
+   "label": 39.844,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-medve-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-medve-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.121,
+   "by_kind": {
+    "persona_profile": 0.12,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 16,
+    "distinct_rows": 16,
+    "batches": 1,
+    "answered": 16,
+    "retried": 0,
+    "usd": 0.000595,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "medve.com",
+    "record_id": "8976c019-6119-467c-808e-8b22de40afd5",
+    "identity": {
+     "attio_name": "The Medve Group",
+     "site_name": "The Medve Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-medve-group-inc",
+     "linkedin": "https://www.linkedin.com/company/the-medve-group-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 13
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.medve.com/our_team/"
+    ],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 3,
+     "Leasing agent": 10
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 3,
+   "Leasing agent": 10
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "linkedin": 11
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

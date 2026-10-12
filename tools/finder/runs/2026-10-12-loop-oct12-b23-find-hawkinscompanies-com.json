@@ -1,0 +1,630 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-hawkinscompanies-com",
+ "label": "loop-oct12-b23-find-hawkinscompanies-com",
+ "started": "2026-10-12T13:08:16Z",
+ "ended": "2026-10-12T13:10:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.402
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:hawkinscompanies.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.066
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 68.851
+  },
+  {
+   "name": "extract",
+   "arrived": 51,
+   "passed": 51,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.084
+  },
+  {
+   "name": "label",
+   "arrived": 71,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAKEU8oBbx3UA33qV3N40vGVc5dFPzXkHq8",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAJSF1ABLAjs2Ubwb8mPzfCCyR0u4d5N2R0",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAMHBeEBRVdReA6PwSF5MYUepbyPvxA27ac",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAGFdZwBpBtUc6EALVw3nVZudi85HsAmhDk",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAA1TMSMBx7XgKw4nnOz-0mFuLdiIwyeJiRE",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAU6lGsBc3Reh3PAQ5bWmTgatsE_7A8S1JM",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAE14j8BZgyCQTnpsOZk-xQdT1ezfWFBrzU",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAACFj-RoBfeiA0_OqpwKzMNN3CPv0WcVbNKw",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:hawkinscompanies.com:mark-hawkins",
+     "reason": "label:title_noise",
+     "detail": "Development Partner, Board Member"
+    },
+    {
+     "id": "web:hawkinscompanies.com:ryan-carlson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:jeff-devoe",
+     "reason": "label:not_target",
+     "detail": "EVP, Head of Development"
+    },
+    {
+     "id": "web:hawkinscompanies.com:angela-ware",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:april-brenisholtz",
+     "reason": "label:not_target",
+     "detail": "Director of HR"
+    },
+    {
+     "id": "web:hawkinscompanies.com:shayna-cox",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:hawkinscompanies.com:mark-mitchell",
+     "reason": "label:not_target",
+     "detail": "Director of Development Services"
+    },
+    {
+     "id": "web:hawkinscompanies.com:devin-throngard",
+     "reason": "label:not_target",
+     "detail": "Director of IT"
+    },
+    {
+     "id": "web:hawkinscompanies.com:stuart-summers",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:hawkinscompanies.com:kendra-stillwaugh",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:hawkinscompanies.com:don-pierotti",
+     "reason": "label:not_target",
+     "detail": "Accounting Operations Manager"
+    },
+    {
+     "id": "web:hawkinscompanies.com:kristine-hunt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:kathy-grubb",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:mike-willett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:andrea-hickey",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant-Cost"
+    },
+    {
+     "id": "web:hawkinscompanies.com:brittney-elliott",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:hawkinscompanies.com:allison-abraham",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:hawkinscompanies.com:brittney-pisano",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:hawkinscompanies.com:courtney-sasser",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:hawkinscompanies.com:jennifer-buseman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:trevor-thompson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:kaylee-durrer",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:hawkinscompanies.com:heather-renk",
+     "reason": "label:not_target",
+     "detail": "Hawkins Homes Group Staff Accountant"
+    },
+    {
+     "id": "web:hawkinscompanies.com:serena-rhuman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:beau-manwaring",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:hawkinscompanies.com:kevin-gannon",
+     "reason": "label:not_target",
+     "detail": "Asset Management Coordinator"
+    },
+    {
+     "id": "web:hawkinscompanies.com:ken-tucker",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:hawkinscompanies.com:nate-crofts",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:hawkinscompanies.com:ryan-sills",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:hawkinscompanies.com:paul-stephens",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "web:hawkinscompanies.com:ryan-manteuffel",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "web:hawkinscompanies.com:tucker-mackenzie",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:bronson-grange",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:jeff-hess",
+     "reason": "label:title_noise",
+     "detail": "Hawkins Homes Development Partner"
+    },
+    {
+     "id": "web:hawkinscompanies.com:rachael-caiazzo",
+     "reason": "label:not_target",
+     "detail": "Development Coordinator"
+    },
+    {
+     "id": "web:hawkinscompanies.com:megan-stephens",
+     "reason": "label:board_or_advisor",
+     "detail": "VP of Design, Board Member"
+    },
+    {
+     "id": "web:hawkinscompanies.com:adam-wheeler",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager - Stabilized Assets & Loans"
+    },
+    {
+     "id": "web:hawkinscompanies.com:molli-prince",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:tamra-frisch",
+     "reason": "label:title_noise",
+     "detail": "Executive Administrative Assistant"
+    },
+    {
+     "id": "web:hawkinscompanies.com:karen-culver",
+     "reason": "label:not_target",
+     "detail": "Office Assistant"
+    },
+    {
+     "id": "web:hawkinscompanies.com:sam-funston",
+     "reason": "label:not_target",
+     "detail": "Systems Administrator"
+    },
+    {
+     "id": "web:hawkinscompanies.com:ethan-mansfield",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:christina-albi",
+     "reason": "label:not_target",
+     "detail": "Property Manager, CPM"
+    },
+    {
+     "id": "web:hawkinscompanies.com:nate-rex",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:hawkinscompanies.com:rachel-nyby",
+     "reason": "label:not_target",
+     "detail": "Associate Property Manager"
+    },
+    {
+     "id": "web:hawkinscompanies.com:noe-devalle",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:rebecca-watson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hawkinscompanies.com:kate-vissotski",
+     "reason": "label:not_target",
+     "detail": "Property Management Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hawkinscompanies.com:ACwAACZMncUBBd6lkeK4Ui-6Q9OE0n75EwyTsro",
+     "reason": "label:company_mismatch",
+     "detail": "Hawkins Companies"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAACZMncUBBd6lkeK4Ui-6Q9OE0n75EwyTsro",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAFVGK8BAlb5_uzjJF49WoOROyw1p3LxTNs",
+     "reason": "label:company_mismatch",
+     "detail": "The Hawkins Companies"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAFVGK8BAlb5_uzjJF49WoOROyw1p3LxTNs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAD6xDaoBmy5RE7c0A4WwO4tVkEsaOnkjM5w",
+     "reason": "label:company_mismatch",
+     "detail": "The Hawkins Companies"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAD6xDaoBmy5RE7c0A4WwO4tVkEsaOnkjM5w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAACC4TWYBmThxdN02dnuZeW4iZig9YwtVwqE",
+     "reason": "label:company_mismatch",
+     "detail": "Hawkins Companies"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAACC4TWYBmThxdN02dnuZeW4iZig9YwtVwqE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAJR6k8BeLGXMDMHyZVsvoSosHXmr3s_5xQ",
+     "reason": "label:company_mismatch",
+     "detail": "Hawkins Companies"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAJR6k8BeLGXMDMHyZVsvoSosHXmr3s_5xQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAJUghQBaxKq1DZBVG0_uIX6uBEjqBubAmk",
+     "reason": "label:company_mismatch",
+     "detail": "Hawkins Companies"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAJUghQBaxKq1DZBVG0_uIX6uBEjqBubAmk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAKCllsBo7T-GEiXRmaMo85CsueW-BVAirI",
+     "reason": "label:company_mismatch",
+     "detail": "Hawkins Companies"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAKCllsBo7T-GEiXRmaMo85CsueW-BVAirI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAaXZCgBK9s8IEQVxHxeSU0k2101gjj22u4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAACfbbgBUbQcLyfnsf9wu6aLCzMgG7JWK6A",
+     "reason": "label:company_mismatch",
+     "detail": "Hawkins Companies"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAACfbbgBUbQcLyfnsf9wu6aLCzMgG7JWK6A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAIwygwBFNpzVIgr9LnQZQ62BW8tOjflCGs",
+     "reason": "label:company_mismatch",
+     "detail": "Hawkins Companies"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAAIwygwBFNpzVIgr9LnQZQ62BW8tOjflCGs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAFLbCKQBb1DuWUwpV102LW_4hi-lJEUpnH0",
+     "reason": "label:company_mismatch",
+     "detail": "Hawkins Companies"
+    },
+    {
+     "id": "li:hawkinscompanies.com:ACwAAFLbCKQBb1DuWUwpV102LW_4hi-lJEUpnH0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.289
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:hawkinscompanies.com:ACwAAD6xDaoBmy5RE7c0A4WwO4tVkEsaOnkjM5w",
+     "reason": "merge:duplicate",
+     "detail": "li:hawkinscompanies.com:ACwAAAFVGK8BAlb5_uzjJF49WoOROyw1p3LxTNs"
+    },
+    {
+     "id": "web:hawkinscompanies.com:brian-huffaker",
+     "reason": "merge:duplicate",
+     "detail": "li:hawkinscompanies.com:ACwAAAJUghQBaxKq1DZBVG0_uIX6uBEjqBubAmk"
+    },
+    {
+     "id": "web:hawkinscompanies.com:dan-sabala",
+     "reason": "merge:duplicate",
+     "detail": "li:hawkinscompanies.com:ACwAACpnuRYBXzYE2e2thXFW1iFrQkqsSjl8iRQ"
+    },
+    {
+     "id": "web:hawkinscompanies.com:shaun-greear",
+     "reason": "merge:duplicate",
+     "detail": "li:hawkinscompanies.com:ACwAAACfbbgBUbQcLyfnsf9wu6aLCzMgG7JWK6A"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hawkinscompanies.com:ACwAAD6xDaoBmy5RE7c0A4WwO4tVkEsaOnkjM5w",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:hawkinscompanies.com:ACwAAAFVGK8BAlb5_uzjJF49WoOROyw1p3LxTNs"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.12,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00164,
+  "total_usd": 0.1216,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1216,
+  "usd_per_person": 0.0111
+ },
+ "timings": {
+  "total_seconds": 110.692,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.402,
+   "linkedin": 11.066,
+   "website": 68.851,
+   "extract": 0.084,
+   "label": 30.289,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-hawkinscompanies-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-hawkinscompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1216,
+   "by_kind": {
+    "persona_profile": 0.12,
+    "llm_extract": 0.0011,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 23,
+    "distinct_rows": 23,
+    "batches": 1,
+    "answered": 23,
+    "retried": 0,
+    "usd": 0.000548,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hawkinscompanies.com",
+    "record_id": "832c2bb1-06fd-40db-90c6-05936be292fb",
+    "identity": {
+     "attio_name": "Hawkins",
+     "site_name": "Hawkins Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hawkins-companies",
+     "linkedin": "https://www.linkedin.com/company/hawkins-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 11
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.hawkinscompanies.com/about/team/"
+    ],
+    "people_found": 11,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of leasing": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of leasing": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 8,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

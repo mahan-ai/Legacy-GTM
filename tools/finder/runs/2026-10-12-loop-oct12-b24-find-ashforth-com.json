@@ -1,0 +1,484 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-ashforth-com",
+ "label": "loop-oct12-b24-find-ashforth-com",
+ "started": "2026-10-12T13:11:58Z",
+ "ended": "2026-10-12T13:13:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.524
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:ashforth.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:ashforth.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.927
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 69.134
+  },
+  {
+   "name": "extract",
+   "arrived": 23,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "xr:ashforth.com:15",
+     "reason": "extract:duplicate",
+     "detail": "David P. Marks / Senior Vice President & Director of Operations"
+    },
+    {
+     "id": "xr:ashforth.com:21",
+     "reason": "extract:duplicate",
+     "detail": "Kim DePra / Vice President and Director of Marketing & Communications"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:ashforth.com:1",
+     "reason": "extract:site_email",
+     "detail": "lhorvath@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:2",
+     "reason": "extract:site_email",
+     "detail": "jgreco@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:3",
+     "reason": "extract:site_email",
+     "detail": "pouellette@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:4",
+     "reason": "extract:site_email",
+     "detail": "jmonge@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:5",
+     "reason": "extract:site_email",
+     "detail": "ivoggel@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:6",
+     "reason": "extract:site_email",
+     "detail": "vramaj@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:7",
+     "reason": "extract:site_email",
+     "detail": "evansh@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:8",
+     "reason": "extract:site_email",
+     "detail": "vlynch@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:9",
+     "reason": "extract:site_email",
+     "detail": "kdepra@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:11",
+     "reason": "extract:site_email",
+     "detail": "agreenfeld@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:12",
+     "reason": "extract:site_email",
+     "detail": "msullivan@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:14",
+     "reason": "extract:site_email",
+     "detail": "hashforth@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:18",
+     "reason": "extract:site_email",
+     "detail": "mdamico@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:19",
+     "reason": "extract:site_email",
+     "detail": "jharvey@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:20",
+     "reason": "extract:site_email",
+     "detail": "sfunk@ashforth.com"
+    },
+    {
+     "id": "xr:ashforth.com:22",
+     "reason": "extract:site_email",
+     "detail": "jcucolo@ashforth.com"
+    }
+   ],
+   "seconds": 0.067
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:ashforth.com:ACwAAAEsca8BMaEH4M-SbqRFxyTMFexa7E7Hmis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ashforth.com:ACwAAAzbAIcBF5sSTeEZ4a1wfJ4__0NHIt0CDEc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ashforth.com:ACwAAAfa8LkBQopgi_38bx6PzPSZ-LNIouEN74s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ashforth.com:ACwAADC7tIYBugLmN1VseghoBf3RZIfdBaffSEw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ashforth.com:ACwAAAazC4IBXXcm9oFifbNjuG8758g_dVMIoNo",
+     "reason": "label:not_target",
+     "detail": "Vice President of Management Services & Property Manager"
+    },
+    {
+     "id": "li:ashforth.com:ACwAACeICj0BUlE9qKKmrHBe6Chl4xYfcSM1xQc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ashforth.com:ACwAAACjFFQB9qPUvzYORMGK_D5VylxNeZ_aTKk",
+     "reason": "label:not_target",
+     "detail": "Vice President and Director of Marketing & Communications"
+    },
+    {
+     "id": "li:ashforth.com:ACwAAAatLbcBzN5WMh2HdkdIuMq6LLHdyTOh4Z8",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Diversified Investments"
+    },
+    {
+     "id": "web:ashforth.com:lisa-horvath",
+     "reason": "label:not_target",
+     "detail": "Vice President & Controller"
+    },
+    {
+     "id": "web:ashforth.com:jennifer-greco",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:ashforth.com:paul-ouellette",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:ashforth.com:jacqueline-monge",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ashforth.com:ingrid-voggel",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ashforth.com:vara-ramaj",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ashforth.com:heather-evans",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:ashforth.com:vicky-lynch",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:ashforth.com:kim-depra",
+     "reason": "label:not_target",
+     "detail": "Vice President, Marketing & Communications"
+    },
+    {
+     "id": "web:ashforth.com:adir-greenfeld",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ashforth.com:henry-ashforth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ashforth.com:thomas-walsh",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ashforth.com:michael-damico",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President & Corporate Controller"
+    },
+    {
+     "id": "web:ashforth.com:john-harvey",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Multifamily Investments"
+    },
+    {
+     "id": "web:ashforth.com:sandra-funk",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Diversified Investments"
+    },
+    {
+     "id": "web:ashforth.com:joanna-cucolo",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources and Administration"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ashforth.com:ACwAAAcRpswBUvUQgtcgbCYEmOseNiueY1_YFKE",
+     "reason": "label:company_mismatch",
+     "detail": "Ashforth Properties Construction, Inc."
+    },
+    {
+     "id": "li:ashforth.com:ACwAAAcRpswBUvUQgtcgbCYEmOseNiueY1_YFKE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ashforth.com:ACwAABHUDkcBQsvYJbMsQsis2v8pRlj2chalV2Q",
+     "reason": "label:company_mismatch",
+     "detail": "Albert B. Ashforth, Inc."
+    },
+    {
+     "id": "li:ashforth.com:ACwAABHUDkcBQsvYJbMsQsis2v8pRlj2chalV2Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.181
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:ashforth.com:ryanharvey",
+     "reason": "merge:duplicate",
+     "detail": "li:ashforth.com:ACwAAACtaPQByOtDie-o5hitHU18offi_QuhYAU"
+    },
+    {
+     "id": "web:ashforth.com:andrew-ashforth",
+     "reason": "merge:duplicate",
+     "detail": "li:ashforth.com:ACwAAAcRpswBUvUQgtcgbCYEmOseNiueY1_YFKE"
+    },
+    {
+     "id": "web:ashforth.com:david-marks",
+     "reason": "merge:duplicate",
+     "detail": "li:ashforth.com:ACwAABHUDkcBQsvYJbMsQsis2v8pRlj2chalV2Q"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ashforth.com:ACwAAACtaPQByOtDie-o5hitHU18offi_QuhYAU",
+     "reason": "merge:name_variant",
+     "detail": "J Ryan Harvey (web:ashforth.com:ryanharvey)"
+    },
+    {
+     "id": "li:ashforth.com:ACwAAAcRpswBUvUQgtcgbCYEmOseNiueY1_YFKE",
+     "reason": "merge:name_variant",
+     "detail": "Andrew Ashforth (web:ashforth.com:andrew-ashforth)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1105,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001232,
+  "total_usd": 0.1117,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.1117,
+  "usd_per_person": 0.0186
+ },
+ "timings": {
+  "total_seconds": 107.833,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.524,
+   "linkedin": 10.927,
+   "website": 69.134,
+   "extract": 0.067,
+   "label": 27.181,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-ashforth-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-ashforth-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-ashforth-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1117,
+   "by_kind": {
+    "persona_profile": 0.1105,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000391,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ashforth.com",
+    "record_id": "8d752b26-523c-4191-80bd-d21c34ac556d",
+    "identity": {
+     "attio_name": "The Ashforth Company",
+     "site_name": "Ashforth",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-ashforth-company",
+     "linkedin": "https://www.linkedin.com/company/the-ashforth-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ashforth.com/ashforth-overview/contact-us/",
+     "https://ashforth.com/ashforth-overview/corporate-team/",
+     "https://ashforth.com/management/our-team/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

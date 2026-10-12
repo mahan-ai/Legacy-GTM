@@ -1,0 +1,263 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-palms-net",
+ "label": "loop-oct12-b23-find-palms-net",
+ "started": "2026-10-12T13:08:17Z",
+ "ended": "2026-10-12T13:10:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.392
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:palms.net:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:palms.net:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.87
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:palms.net",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:palms.net",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:palms.net",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 89.653
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:palms.net:ACwAAAqfb0MBmYVbHI6Ck_Fql1QYT3760yL3rQc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:palms.net:ACwAABZ4cxYBbsjiCuRwArM1o_JRgxy6O7XIhp0",
+     "reason": "label:title_noise",
+     "detail": "HR Business Partner"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:palms.net:ACwAAAqfb0MBmYVbHI6Ck_Fql1QYT3760yL3rQc",
+     "reason": "label:company_mismatch",
+     "detail": "WRH Realty Services, Inc"
+    }
+   ],
+   "seconds": 5.946
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:palms.net:ACwAAGkKlsYBU_RslifBT-7ccFM8aoUhLqGs3cc",
+     "reason": "merge:duplicate",
+     "detail": "li:palms.net:ACwAAGhTrowBRcIeYrr8R8tCX0A5DzI1KOsjlqU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:palms.net:ACwAAGkKlsYBU_RslifBT-7ccFM8aoUhLqGs3cc",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:palms.net:ACwAAGhTrowBRcIeYrr8R8tCX0A5DzI1KOsjlqU"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000236,
+  "total_usd": 0.0752,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0752,
+  "usd_per_person": 0.0188
+ },
+ "timings": {
+  "total_seconds": 147.861,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 41.392,
+   "linkedin": 10.87,
+   "website": 89.653,
+   "extract": 0.0,
+   "label": 5.946,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-palms-net-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-palms-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0752,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 8.6e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "palms.net",
+    "record_id": "85863a66-8c61-47c1-a623-af7e92d4c77b",
+    "identity": {
+     "attio_name": "Palms Associates",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/palms-associates",
+     "linkedin": "https://www.linkedin.com/company/palms-associates",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "by_persona": {
+     "Leasing manager": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Leasing manager": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

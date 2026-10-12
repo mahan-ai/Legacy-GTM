@@ -1,0 +1,269 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-rockwellpm-com",
+ "label": "loop-oct12-b24-find-rockwellpm-com",
+ "started": "2026-10-12T13:11:08Z",
+ "ended": "2026-10-12T13:11:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.391
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:rockwellpm.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rockwellpm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rockwellpm.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.95
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.808
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:rockwellpm.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Todd / Maintenance Tech"
+    },
+    {
+     "id": "xr:rockwellpm.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "DeShawn / Maintenance Tech"
+    },
+    {
+     "id": "xr:rockwellpm.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Jesus / Maintenance Tech"
+    },
+    {
+     "id": "xr:rockwellpm.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Kristy / Maintenance Manager"
+    },
+    {
+     "id": "xr:rockwellpm.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Brittany / Office & Leasing"
+    },
+    {
+     "id": "xr:rockwellpm.com:5",
+     "reason": "extract:incomplete_name",
+     "detail": "Cedric / Accounting"
+    },
+    {
+     "id": "xr:rockwellpm.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "Chad / Property Manager"
+    },
+    {
+     "id": "xr:rockwellpm.com:7",
+     "reason": "extract:incomplete_name",
+     "detail": "Lance / Property Manager"
+    },
+    {
+     "id": "xr:rockwellpm.com:8",
+     "reason": "extract:incomplete_name",
+     "detail": "Mike / Property Manager"
+    },
+    {
+     "id": "xr:rockwellpm.com:9",
+     "reason": "extract:incomplete_name",
+     "detail": "Hayden / Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000582,
+  "total_usd": 0.0646,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0646,
+  "usd_per_person": 0.0108
+ },
+ "timings": {
+  "total_seconds": 45.156,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.391,
+   "linkedin": 10.95,
+   "website": 33.808,
+   "extract": 0.003,
+   "label": 0.004,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-rockwellpm-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-rockwellpm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0646,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rockwellpm.com",
+    "record_id": "87bd94f3-c1fe-4ea2-a50c-63e7627d11da",
+    "identity": {
+     "attio_name": "Rockwell Property Management",
+     "site_name": "Rockwell Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rockwell-property-management",
+     "linkedin": "https://www.linkedin.com/company/rockwell-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 6,
+    "by_persona": {
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

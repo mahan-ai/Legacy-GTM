@@ -1,0 +1,265 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-corvusiq-com",
+ "label": "loop-oct12-b22-find-corvusiq-com",
+ "started": "2026-10-12T13:04:20Z",
+ "ended": "2026-10-12T13:05:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.612
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:corvusiq.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:corvusiq.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.864
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 51.449
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:corvusiq.com:ACwAACqDeCUBXz_b6hQ0ZcHOVPYCYM1Kr1-V5V8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:corvusiq.com:ACwAADSAMwEBvvY45Pw8UoBS-yK70LEO7o13VSM",
+     "reason": "label:not_target",
+     "detail": "Director of Operations and Housing Compliance"
+    },
+    {
+     "id": "web:corvusiq.com:deb-aunkst",
+     "reason": "label:not_target",
+     "detail": "Director of Operations & Compliance"
+    },
+    {
+     "id": "web:corvusiq.com:stuart-alexander",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Advisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:corvusiq.com:ACwAACqDeCUBXz_b6hQ0ZcHOVPYCYM1Kr1-V5V8",
+     "reason": "label:company_mismatch",
+     "detail": "Corvus Property Management"
+    },
+    {
+     "id": "web:corvusiq.com:henry-rodriguez",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:corvusiq.com:ernst-valery",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:corvusiq.com:david-alexander",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.39
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:corvusiq.com:henry-rodriguez",
+     "reason": "merge:duplicate",
+     "detail": "li:corvusiq.com:ACwAAAgBU88BXtBoB_NTcVeXYeLOlxtRbB5YcGU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00083,
+  "total_usd": 0.0528,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0528,
+  "usd_per_person": 0.0176
+ },
+ "timings": {
+  "total_seconds": 82.322,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.612,
+   "linkedin": 10.864,
+   "website": 51.449,
+   "extract": 0.007,
+   "label": 18.39,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-corvusiq-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-corvusiq-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0528,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000272,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "corvusiq.com",
+    "record_id": "6ec103e1-0e01-4879-8049-a1a5d087c81e",
+    "identity": {
+     "attio_name": "Corvus Property Intelligence",
+     "site_name": "CORVUS",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/corvus-property-intelligence",
+     "linkedin": "https://www.linkedin.com/company/corvus-property-intelligence",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.corvusiq.com/about"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

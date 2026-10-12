@@ -1,0 +1,318 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-kcm-com",
+ "label": "loop-oct12-b22-find-kcm-com",
+ "started": "2026-10-12T13:03:04Z",
+ "ended": "2026-10-12T13:08:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.069
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.936
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:kcm.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:kcm.com",
+     "reason": "website:fetch_errors",
+     "detail": "8"
+    }
+   ],
+   "seconds": 292.444
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 28,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:kcm.com:ACwAAAIrUS0BrXfkS-yh_vmAw-JqJXrvS8zJfVs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:kcm.com:ACwAADk3Mf8BGuBHy-byIo5GsVPN_ru_9JGWYW4",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:kcm.com:ACwAAADmvc4BkIp89Xy114ElRXw3VPa4BWoBmQQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:kcm.com:ACwAACVQc3wBzan9VN-Aq_tzJTl_55khI25qxpc",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:kcm.com:ACwAAAkr40kBri4zb0FNFTyk6QOHLv1MHb3RJdA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:kcm.com:ACwAABTGpXkBY4hajZl_XgHAxq8LSXATjmYhYxA",
+     "reason": "label:not_target",
+     "detail": "Regional Controller"
+    },
+    {
+     "id": "li:kcm.com:ACwAAAGuQyoBuMLabiFWylO_s6pJeREHULWnsm4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:kcm.com:ACwAAAPUwh4BIJg-qFZqRZ2lM76DotOH-lJBxB8",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:kcm.com:ACwAAAh50b4BAa9DyEJbZupWtUdpIuB0teCBidA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:kcm.com:ACwAAAzT1S8BwjQjJv_nreaM29RMCulKzYL-9qc",
+     "reason": "label:not_target",
+     "detail": "Vice President, Multifamily Acquisitions"
+    },
+    {
+     "id": "li:kcm.com:ACwAAApv5TQBV7cnIzncdDw9a34nlmD5aM5TXJM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:kcm.com:ACwAAAQoXbsBZdJZqguXvmYcAEnX41wOkblOxJ8",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Property Management and Marketing"
+    },
+    {
+     "id": "li:kcm.com:ACwAABEX05QBzg7YJuPR1V08U6Sz7NwCiB3xCEE",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:kcm.com:ACwAAATCEGYBZDUacNhwHnhElTxVjbC6h0zgRPQ",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Asset Management & IT"
+    },
+    {
+     "id": "li:kcm.com:ACwAAACeRSIBEoSwNMPZBRc7w2xmnCJ1pZP8Fw0",
+     "reason": "label:not_target",
+     "detail": "Vice President, People Team"
+    },
+    {
+     "id": "li:kcm.com:ACwAAA7n9_ABTjiTIfcAg2WJNmMFUVSVwccUOKk",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kcm.com:ACwAAADmvc4BkIp89Xy114ElRXw3VPa4BWoBmQQ",
+     "reason": "label:company_mismatch",
+     "detail": "Klingbeil Medical Partners LLC"
+    }
+   ],
+   "seconds": 19.808
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:kcm.com:ACwAAARkNGABN8voO8r96Kvtmqe2rZ0S3XvbtEY",
+     "reason": "merge:duplicate",
+     "detail": "li:kcm.com:ACwAAE_D0U8B36HSZUP99jibjLi6aZwnxyWAZJ0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kcm.com:ACwAAARkNGABN8voO8r96Kvtmqe2rZ0S3XvbtEY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:kcm.com:ACwAAE_D0U8B36HSZUP99jibjLi6aZwnxyWAZJ0"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.152,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000632,
+  "total_usd": 0.1526,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1526,
+  "usd_per_person": 0.0139
+ },
+ "timings": {
+  "total_seconds": 324.257,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.069,
+   "linkedin": 10.936,
+   "website": 292.444,
+   "extract": 0.0,
+   "label": 19.808,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-kcm-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-kcm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1526,
+   "by_kind": {
+    "persona_profile": 0.152,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000305,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "kcm.com",
+    "record_id": "78c679de-a00d-4c21-b3f2-1bc8501e65da",
+    "identity": {
+     "attio_name": "Klingbeil Capital Management",
+     "site_name": "Klingbeil Capital Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/klingbeilcapitalmanagement",
+     "linkedin": "https://www.linkedin.com/company/klingbeilcapitalmanagement",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 10
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 11,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 11
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-keenermanage-com",
+ "label": "loop-oct12-b24-find-keenermanage-com",
+ "started": "2026-10-12T13:14:16Z",
+ "ended": "2026-10-12T13:15:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.242
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:keenermanage.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.848
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:keenermanage.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 54.308
+  },
+  {
+   "name": "extract",
+   "arrived": 21,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "xr:keenermanage.com:18",
+     "reason": "extract:duplicate",
+     "detail": "Pamela McGlashen / President"
+    },
+    {
+     "id": "xr:keenermanage.com:19",
+     "reason": "extract:duplicate",
+     "detail": "Jerry Smith / Chief Operating Officer and Managing Director"
+    },
+    {
+     "id": "xr:keenermanage.com:20",
+     "reason": "extract:duplicate",
+     "detail": "Stephen Smith / Chief Executive Officer and Managing Director"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.054
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:keenermanage.com:ACwAACh2vbABL_bMLC3mCrWmJkzuYZtTcba-Rbs",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:keenermanage.com:ACwAABLdjioBYAXyHL2upzJHHVFAvXCDp1_6E08",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:keenermanage.com:stephen-smith",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:keenermanage.com:jerry-smith",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:keenermanage.com:katy-myrick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:keenermanage.com:ricky-skaggs",
+     "reason": "label:not_target",
+     "detail": "Vice President of Facilities"
+    },
+    {
+     "id": "web:keenermanage.com:tania-jasso",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:keenermanage.com:jennifer-garcia",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:keenermanage.com:jessica-kastner",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:keenermanage.com:derek-plaisance",
+     "reason": "label:not_target",
+     "detail": "Director of IT"
+    },
+    {
+     "id": "web:keenermanage.com:fernando-ceballos",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:keenermanage.com:jacob-myers",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:keenermanage.com:paola-obispo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:keenermanage.com:romario-amayatrejo",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:keenermanage.com:jacob-hoaglun",
+     "reason": "label:not_target",
+     "detail": "Senior Corporate Accountant"
+    },
+    {
+     "id": "web:keenermanage.com:evelyn-tijerina",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:keenermanage.com:sandra-kainer",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:keenermanage.com:pamela-mcglashen",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.846
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:keenermanage.com:julie-tatom",
+     "reason": "merge:duplicate",
+     "detail": "li:keenermanage.com:ACwAAANyVQ4BEmPJFfWIzwEeHmTPooLaJGZ3QmM"
+    },
+    {
+     "id": "web:keenermanage.com:pamela-mcglashen",
+     "reason": "merge:duplicate",
+     "detail": "li:keenermanage.com:ACwAAAJHW64ByfPDVyvtV_kuNRKcBsSZrp4pcac"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.084,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00106,
+  "total_usd": 0.0921,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0921,
+  "usd_per_person": 0.0092
+ },
+ "timings": {
+  "total_seconds": 80.298,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.242,
+   "linkedin": 10.848,
+   "website": 54.308,
+   "extract": 0.054,
+   "label": 14.846,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-keenermanage-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-keenermanage-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0921,
+   "by_kind": {
+    "persona_profile": 0.084,
+    "exa_search": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000226,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "keenermanage.com",
+    "record_id": "8aae4670-7bac-48cb-b40c-571e1e8ea5c7",
+    "identity": {
+     "attio_name": "Keener Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/keener-management-llc",
+     "linkedin": "https://www.linkedin.com/company/keener-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 8
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "http://keenermanage.com/keener-management-names-sandra-kainer-as-regional-vice-president/",
+     "https://keenermanage.com/about-us/"
+    ],
+    "people_found": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

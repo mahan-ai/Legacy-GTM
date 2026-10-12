@@ -1,0 +1,253 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-parkgrovellc-com",
+ "label": "loop-oct12-b21-find-parkgrovellc-com",
+ "started": "2026-10-12T12:59:39Z",
+ "ended": "2026-10-12T13:00:24Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.178
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:parkgrovellc.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.931
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:parkgrovellc.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 33.463
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:parkgrovellc.com:ACwAAAIaCsUBKE29AykkzSk5_MbHzwqeoXBpyRE",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "web:parkgrovellc.com:timothy-crilly",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    },
+    {
+     "id": "web:parkgrovellc.com:lucin-colakoglumeyer",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:parkgrovellc.com:andrew-crossed",
+     "reason": "merge:duplicate",
+     "detail": "li:parkgrovellc.com:ACwAAD_IU_UBn1IY16J1AKTRkRMKftai2np0zAQ"
+    },
+    {
+     "id": "web:parkgrovellc.com:suzanne-argento",
+     "reason": "merge:duplicate",
+     "detail": "li:parkgrovellc.com:ACwAACVMbv4BNuh5QOdWEZ9b38HFQzqEhn0-zaA"
+    },
+    {
+     "id": "web:parkgrovellc.com:robert-corredine",
+     "reason": "merge:duplicate",
+     "detail": "li:parkgrovellc.com:ACwAAADB7K0B-YHfIHFljX3_QNdww7mppf5DXLo"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.086,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000487,
+  "total_usd": 0.0935,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0935,
+  "usd_per_person": 0.0117
+ },
+ "timings": {
+  "total_seconds": 44.585,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.178,
+   "linkedin": 10.931,
+   "website": 33.463,
+   "extract": 0.009,
+   "label": 0.004,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-parkgrovellc-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-parkgrovellc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0935,
+   "by_kind": {
+    "persona_profile": 0.086,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "parkgrovellc.com",
+    "record_id": "62216208-2bc2-4d18-987c-2af6386e9f43",
+    "identity": {
+     "attio_name": "Park Grove Realty",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/park-grove-realty",
+     "linkedin": "https://www.linkedin.com/company/park-grove-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://parkgrovellc.com/leadership/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 3,
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

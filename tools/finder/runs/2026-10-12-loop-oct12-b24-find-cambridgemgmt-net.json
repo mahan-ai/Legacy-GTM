@@ -1,0 +1,277 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-cambridgemgmt-net",
+ "label": "loop-oct12-b24-find-cambridgemgmt-net",
+ "started": "2026-10-12T13:11:51Z",
+ "ended": "2026-10-12T13:13:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.211
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:cambridgemgmt.net:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:cambridgemgmt.net:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.748
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cambridgemgmt.net",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 39.402
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:cambridgemgmt.net:ACwAAAgJRIoBXnFrV0x6nn2CbRpTJr-O2jLaHl4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cambridgemgmt.net:ACwAAAQzE8sB9Gl5LRsVSrJn4emx8rwGHNvfPU8",
+     "reason": "label:not_target",
+     "detail": "Community Manager "
+    },
+    {
+     "id": "li:cambridgemgmt.net:ACwAABIgbTcBS4rIaTdBZACDps05-2NX0QYLZhU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Training and Compliance"
+    },
+    {
+     "id": "li:cambridgemgmt.net:ACwAAAAfdXgB4oZm366-b_j2uBpMbLrliFSXTfk",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "li:cambridgemgmt.net:ACwAAAZ24Y4BVTo1WF6zwMtfQBtWnXpuzt-ZQJ8",
+     "reason": "label:not_target",
+     "detail": "Vice President Finance"
+    },
+    {
+     "id": "li:cambridgemgmt.net:ACwAAAEdW3sBnfvFnEQ8qsHXZyTipI2hwmVnN4Q",
+     "reason": "label:not_target",
+     "detail": "Senior Director Human Resources "
+    },
+    {
+     "id": "li:cambridgemgmt.net:ACwAAAvdgCIBcxpGgJpTPTHSR2V3ARaTfU0qyuY",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:cambridgemgmt.net:ACwAAAFVJxIBeJFSUN4ywB60ioj0kzW-tjgY2QA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cambridgemgmt.net:ACwAAE46VfEB9_BxzNlKb_iBYWsJGw_OiIhv7Ho",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Property Manager"
+    },
+    {
+     "id": "web:cambridgemgmt.net:jennifer-wood",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 21.349
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.126,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000732,
+  "total_usd": 0.1337,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.1337,
+  "usd_per_person": 0.0149
+ },
+ "timings": {
+  "total_seconds": 71.713,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.211,
+   "linkedin": 10.748,
+   "website": 39.402,
+   "extract": 0.003,
+   "label": 21.349,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-cambridgemgmt-net-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-cambridgemgmt-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1337,
+   "by_kind": {
+    "persona_profile": 0.126,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000259,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cambridgemgmt.net",
+    "record_id": "8d141219-c82c-4280-a9cf-d177bc75d97a",
+    "identity": {
+     "attio_name": "Cambridge Management",
+     "site_name": "Cambridge Management Inc",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cambridge-management-inc",
+     "linkedin": "https://www.linkedin.com/company/cambridge-management-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 10
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cambridgemgmt.net/News.aspx"
+    ],
+    "people_found": 9,
+    "by_persona": {
+     "Head of operations": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of operations": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

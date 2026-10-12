@@ -1,0 +1,575 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-c3-contact",
+ "label": "loop-oct12-b21-c3-contact",
+ "started": "2026-10-12T15:35:12Z",
+ "ended": "2026-10-12T15:42:37Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "173b6e49-1e8e-4612-905f-5de8e77a3728",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'L': no vendor can match it; not looked up, stamped so the slot is refilled"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "3fdaa660-a2e2-43e8-b87c-b3034c5c680f",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "ec664e09-4cc3-4fa1-8005-fe6a1a5e9750",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "b6e93f82-59b9-493b-8115-a10bca9993dd",
+     "reason": "convention:pattern_learned",
+     "detail": "first"
+    },
+    {
+     "id": "ec664e09-4cc3-4fa1-8005-fe6a1a5e9750",
+     "reason": "convention:pattern_learned",
+     "detail": "first.last"
+    }
+   ],
+   "seconds": 5.617
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "3fdaa660-a2e2-43e8-b87c-b3034c5c680f",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "ec664e09-4cc3-4fa1-8005-fe6a1a5e9750",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 69.408
+  },
+  {
+   "name": "verify",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.753
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "3fdaa660-a2e2-43e8-b87c-b3034c5c680f",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "ec664e09-4cc3-4fa1-8005-fe6a1a5e9750",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 68.498
+  },
+  {
+   "name": "write",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.686
+  },
+  {
+   "name": "queue",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 16.724
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0302,
+  "by_kind": {
+   "catch_all_probe": 0.0301,
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 4,
+  "usd_per_found": 0.0076
+ },
+ "timings": {
+  "total_seconds": 170.686,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 5.617,
+   "finders": 69.408,
+   "verify": 5.753,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 68.498,
+   "write": 4.686,
+   "queue": 16.724
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct12-b21-c3-input.json",
+  "today": "2026-10-12",
+  "rows": [
+   {
+    "record_id": "bc576acf-423a-46b6-860b-5b336add5852",
+    "account_id": "72d249ff-4134-4265-b85d-e6da9a514025",
+    "domain": "thedomaincos.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jsantana@thedomaincos.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "jsantana@thedomaincos.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "3fdaa660-a2e2-43e8-b87c-b3034c5c680f",
+    "account_id": "71c1dad8-9856-499a-8055-7438509b87ac",
+    "domain": "fingercompanies.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "cd0b191f-391c-41c0-97ac-d09004133a56",
+    "account_id": "75fccdc6-0d33-4c5f-b461-67162cda1d0f",
+    "domain": "signaturemanagementcorp.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ahanes@signaturemanagementcorp.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "ahanes@signaturemanagementcorp.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "b6e93f82-59b9-493b-8115-a10bca9993dd",
+    "account_id": "68fe8629-b0a4-475f-99a7-5f44d74abbd3",
+    "domain": "guardian.nyc",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "chaim@guardian.nyc",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "chaim@guardian.nyc"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "ec664e09-4cc3-4fa1-8005-fe6a1a5e9750",
+    "account_id": "6c351818-8a5a-49f8-8e92-66ebc4c25734",
+    "domain": "hunterlansing.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "93b193f8-aa3f-4256-9a47-0743948374ce",
+    "account_id": "75fccdc6-0d33-4c5f-b461-67162cda1d0f",
+    "domain": "signaturemanagementcorp.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "kscott@signaturemanagementcorp.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "kscott@signaturemanagementcorp.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "173b6e49-1e8e-4612-905f-5de8e77a3728",
+    "account_id": "71c1dad8-9856-499a-8055-7438509b87ac",
+    "domain": "fingercompanies.com",
+    "level": "L3",
+    "persona": "Head of leasing",
+    "campaign_ids": [
+     "4091651"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'L': no vendor can match it; not looked up, stamped so the slot is refilled",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 4,
+   "found_catch_all": 0,
+   "not_found": 3,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "3fdaa660-a2e2-43e8-b87c-b3034c5c680f",
+   "ec664e09-4cc3-4fa1-8005-fe6a1a5e9750",
+   "173b6e49-1e8e-4612-905f-5de8e77a3728"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.7,
+   "spent_usd": 0.0302,
+   "by_kind": {
+    "catch_all_probe": 0.0301,
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "thedomaincos.com": "No",
+   "fingercompanies.com": "No",
+   "signaturemanagementcorp.com": "No",
+   "guardian.nyc": "No",
+   "hunterlansing.com": "No"
+  },
+  "catch_all_control": {
+   "thedomaincos.com": {
+    "addresses": [
+     "nxqavwuuukpf@thedomaincos.com",
+     "qxcumegybonf@thedomaincos.com",
+     "nizmgbdbrlaz@thedomaincos.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "fingercompanies.com": {
+    "addresses": [
+     "xgjkflsxjzfl@fingercompanies.com",
+     "qyysazoydazx@fingercompanies.com",
+     "nthcfuacwxij@fingercompanies.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "signaturemanagementcorp.com": {
+    "addresses": [
+     "ywkzblklbpby@signaturemanagementcorp.com",
+     "epekdwgpaxfc@signaturemanagementcorp.com",
+     "rdtrmgceuktn@signaturemanagementcorp.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "guardian.nyc": {
+    "addresses": [
+     "jbjwjrguskzk@guardian.nyc",
+     "icbkcszaqnln@guardian.nyc",
+     "fobgyqkzboxj@guardian.nyc"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "hunterlansing.com": {
+    "addresses": [
+     "dksekolgjisn@hunterlansing.com",
+     "cdsdebxtmata@hunterlansing.com",
+     "qfpqzmdzbnbo@hunterlansing.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "guardian.nyc",
+    "record_id": "68fe8629-b0a4-475f-99a7-5f44d74abbd3",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "thedomaincos.com": "flast",
+   "signaturemanagementcorp.com": "flast",
+   "guardian.nyc": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 2
+   },
+   "prospeo": {
+    "400 not_found": 2
+   },
+   "anymailfinder": {
+    "200 not_found": 2
+   },
+   "icypeas": {
+    "200 not_found": 2
+   },
+   "enrow": {
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-buchbinderwarren-com",
+ "label": "loop-oct12-b24-find-buchbinderwarren-com",
+ "started": "2026-10-12T13:11:40Z",
+ "ended": "2026-10-12T13:12:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.032
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:buchbinderwarren.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.795
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 24.045
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:buchbinderwarren.com:ACwAAAABmsUBWGez50qrF0LbFT3Fh6d_npZ18Zw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buchbinderwarren.com:anne-abbott",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buchbinderwarren.com:william-abramson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buchbinderwarren.com:elba-diaz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buchbinderwarren.com:matthew-olden",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buchbinderwarren.com:daniel-rodriguezsains",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buchbinderwarren.com:gigi-vandeckter",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:buchbinderwarren.com:ACwAAArv3rUB0NaP99BcG7nC6orcdDOWJf0yVHw",
+     "reason": "label:company_mismatch",
+     "detail": "Buchbinderwarren.com"
+    },
+    {
+     "id": "li:buchbinderwarren.com:ACwAAArv3rUB0NaP99BcG7nC6orcdDOWJf0yVHw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:buchbinderwarren.com:ACwAAAGAKy8BilUTIrwKrBO5T0k4RaHsWSk2Z6s",
+     "reason": "label:company_mismatch",
+     "detail": "buchbinder and warren"
+    },
+    {
+     "id": "li:buchbinderwarren.com:ACwAAAGAKy8BilUTIrwKrBO5T0k4RaHsWSk2Z6s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.427
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000566,
+  "total_usd": 0.0726,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0726,
+  "usd_per_person": 0.0104
+ },
+ "timings": {
+  "total_seconds": 55.304,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.032,
+   "linkedin": 10.795,
+   "website": 24.045,
+   "extract": 0.005,
+   "label": 19.427,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-buchbinderwarren-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-buchbinderwarren-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0726,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000282,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "buchbinderwarren.com",
+    "record_id": "8a01a165-8402-4a41-a084-e721dfde57e9",
+    "identity": {
+     "attio_name": "Buchbinder & Warren",
+     "site_name": "Buchbinder Warren",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/buchbinder-&-warren-llc",
+     "linkedin": "https://www.linkedin.com/company/buchbinder-&-warren-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://buchbinderwarren.com/Agents"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 2,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 2,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

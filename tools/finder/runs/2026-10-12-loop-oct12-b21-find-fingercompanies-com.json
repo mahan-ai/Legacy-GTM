@@ -1,0 +1,280 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-fingercompanies-com",
+ "label": "loop-oct12-b21-find-fingercompanies-com",
+ "started": "2026-10-12T12:54:59Z",
+ "ended": "2026-10-12T12:58:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.617
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:fingercompanies.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 17.363
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:fingercompanies.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.602
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 47,
+   "passed": 42,
+   "stopped": [
+    {
+     "id": "li:fingercompanies.com:ACwAAEJCU_EBwJMcr5lf3cyZXLhToHILnA1htDM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fingercompanies.com:ACwAAARGjf8BgHKUtOP5IKl8L3354JF7RTCRm7w",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:fingercompanies.com:ACwAAAKCqxUBPufFdTE2rzauUHjFdA9aKcRhcjw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:fingercompanies.com:ACwAAA8vSMMBQLYNfwG1vInobS8j_5LveAykkcQ",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "li:fingercompanies.com:ACwAACx6iBYBzQ9J_AkJ6tXW7az6U9bnspoOkg0",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fingercompanies.com:ACwAAC6VmbwBMJ7ESbJ_GP-inVKbEe_TjxMOr4M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fingercompanies.com:ACwAAAA9ZygB8sKP-bzHuNFYxICUKexAOJMgrxY",
+     "reason": "label:company_mismatch",
+     "detail": "The Finger Group"
+    },
+    {
+     "id": "li:fingercompanies.com:ACwAAAA9ZygB8sKP-bzHuNFYxICUKexAOJMgrxY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fingercompanies.com:ACwAAAQtBXUB-bHqGuZKWHZZPh3zlZ1FTXEEW2w",
+     "reason": "label:company_mismatch",
+     "detail": "The Finger"
+    },
+    {
+     "id": "li:fingercompanies.com:ACwAAAQtBXUB-bHqGuZKWHZZPh3zlZ1FTXEEW2w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fingercompanies.com:ACwAAAoH8IsBODG6KJlVJ4cgreL5a2cPha-qZao",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 18.894
+  },
+  {
+   "name": "merge",
+   "arrived": 42,
+   "passed": 42,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.247,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00042,
+  "total_usd": 0.2474,
+  "accounts_searched": 1,
+  "people": 42,
+  "usd_per_account": 0.2474,
+  "usd_per_person": 0.0059
+ },
+ "timings": {
+  "total_seconds": 56.477,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.617,
+   "linkedin": 17.363,
+   "website": 19.602,
+   "extract": 0.0,
+   "label": 18.894,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-fingercompanies-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-fingercompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2474,
+   "by_kind": {
+    "persona_profile": 0.247,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000272,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fingercompanies.com",
+    "record_id": "71c1dad8-9856-499a-8055-7438509b87ac",
+    "identity": {
+     "attio_name": "The Finger Companies",
+     "site_name": "The Finger Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-finger-companies",
+     "linkedin": "https://www.linkedin.com/company/the-finger-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 38
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 42,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 3,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 33
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 3,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 33
+  },
+  "found_via_counts": {
+   "linkedin": 42
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

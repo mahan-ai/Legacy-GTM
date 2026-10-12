@@ -1,0 +1,266 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-continentalmgt-com",
+ "label": "loop-oct12-b21-find-continentalmgt-com",
+ "started": "2026-10-12T12:58:43Z",
+ "ended": "2026-10-12T12:59:38Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.446
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:continentalmgt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.85
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:continentalmgt.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:continentalmgt.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 17.663
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:continentalmgt.com:ACwAAALGE1MB9OBp09yQqIaOQaVypMmLjlm8Fj0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:continentalmgt.com:ACwAABG3lXUBp0JKyZM6jUCDvMHCHva9miRq2HU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:continentalmgt.com:ACwAAD3_b6ABmAUXuB6F_jd_k__2PPBKeWphMFw",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:continentalmgt.com:ACwAAAd1QJYBgBc3nxy6_RDpqoUet2IPQh-4wDM",
+     "reason": "label:company_mismatch",
+     "detail": "Continental Mgt"
+    },
+    {
+     "id": "li:continentalmgt.com:ACwAAAd1QJYBgBc3nxy6_RDpqoUet2IPQh-4wDM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:continentalmgt.com:ACwAAApuA9kBWlPM_k-bRKGZAocg8lwP_ssAkDg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:continentalmgt.com:ACwAABdkQjQB5JRyftRc5zESEjeK6pAOLFV1sPw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:continentalmgt.com:ACwAABkeQFUBPnXE1ULkNqXetSSZCwfEe6vG5cg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 25.494
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000479,
+  "total_usd": 0.1075,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1075,
+  "usd_per_person": 0.009
+ },
+ "timings": {
+  "total_seconds": 54.453,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.446,
+   "linkedin": 10.85,
+   "website": 17.663,
+   "extract": 0.0,
+   "label": 25.494,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-continentalmgt-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-continentalmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1075,
+   "by_kind": {
+    "persona_profile": 0.1,
+    "exa_search": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000394,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "continentalmgt.com",
+    "record_id": "74c759a2-a484-4918-8b57-25491cf7a44b",
+    "identity": {
+     "attio_name": "Continental Management",
+     "site_name": "Continental Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/continental-management-llc",
+     "linkedin": "https://www.linkedin.com/company/continental-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 11
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 12,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 11
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 11
+  },
+  "found_via_counts": {
+   "linkedin": 12
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

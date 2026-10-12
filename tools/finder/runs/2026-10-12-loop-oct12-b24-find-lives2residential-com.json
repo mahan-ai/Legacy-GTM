@@ -1,0 +1,270 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-lives2residential-com",
+ "label": "loop-oct12-b24-find-lives2residential-com",
+ "started": "2026-10-12T13:12:57Z",
+ "ended": "2026-10-12T13:14:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.111
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:lives2residential.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:lives2residential.com:L",
+     "reason": "linkedin:capped",
+     "detail": "50 items"
+    },
+    {
+     "id": "pull:lives2residential.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 31.464
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.06
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 59,
+   "passed": 56,
+   "stopped": [
+    {
+     "id": "li:lives2residential.com:ACwAAFAEO0MBZ51k2R62lWWugvJnMvlymYYKu5E",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:lives2residential.com:ACwAAB-JOs8BcSUBWIgWuqNWK1Oqc2og_e2Ewss",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:lives2residential.com:ACwAAC301tUB6j6yriTvhwKcgtXzWIqwMovKW-E",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lives2residential.com:ACwAAFUUzEcBbgBM6DJ4LX__zaIe5iRC0-zsUFg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:lives2residential.com:scott-everett",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.214
+  },
+  {
+   "name": "merge",
+   "arrived": 56,
+   "passed": 55,
+   "stopped": [
+    {
+     "id": "li:lives2residential.com:ACwAAElv_H0ByJ_uo3ugSG283NOM2FCREnTT8gk",
+     "reason": "merge:duplicate",
+     "detail": "li:lives2residential.com:ACwAAFOdW0MBjNVW4c0EXUCHWX2t2AX_GoDV-Mo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lives2residential.com:ACwAAElv_H0ByJ_uo3ugSG283NOM2FCREnTT8gk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:lives2residential.com:ACwAAFOdW0MBjNVW4c0EXUCHWX2t2AX_GoDV-Mo"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.276,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000426,
+  "total_usd": 0.2764,
+  "accounts_searched": 1,
+  "people": 55,
+  "usd_per_account": 0.2764,
+  "usd_per_person": 0.005
+ },
+ "timings": {
+  "total_seconds": 63.853,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.111,
+   "linkedin": 31.464,
+   "website": 21.06,
+   "extract": 0.003,
+   "label": 11.214,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-lives2residential-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-lives2residential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2764,
+   "by_kind": {
+    "persona_profile": 0.276,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.00016,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lives2residential.com",
+    "record_id": "8faa7e1a-8a51-4c36-aa0b-b5c61cce6a9a",
+    "identity": {
+     "attio_name": "S2 Residential",
+     "site_name": "S2 Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lives2residential",
+     "linkedin": "https://www.linkedin.com/company/lives2residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 50
+     },
+     "O": {
+      "status": "passed",
+      "people": 8
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://lives2residential.com/about-us/"
+    ],
+    "people_found": 55,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Head of operations": 7,
+     "Leasing manager": 4,
+     "Leasing agent": 42
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Head of operations": 7,
+   "Leasing manager": 4,
+   "Leasing agent": 42
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 54
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,321 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-dakotapacific-com",
+ "label": "loop-oct12-b23-find-dakotapacific-com",
+ "started": "2026-10-12T13:08:56Z",
+ "ended": "2026-10-12T13:10:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.181
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:dakotapacific.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:dakotapacific.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:dakotapacific.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:dakotapacific.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:dakotapacific.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:dakotapacific.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/dakota-pacific-real-estate-partners -> https://www.linkedin.com/company/dakota-pacific"
+    }
+   ],
+   "seconds": 23.992
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:dakotapacific.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 25.77
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:dakotapacific.com:ACwAAAEuNKcBEk2xdoZecO0Vy1nX81Dju9b6wPk",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:dakotapacific.com:ACwAAAATt4MB8gdPmnewQVN2wNnGbfABaAPmkxU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:dakotapacific.com:ACwAADb7lk8BdhusOn4Igxq8vwa9NOKnRlWoD20",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:dakotapacific.com:ACwAAAgfbSYBEXnrUHwiXssvEGDRgiWxxw1xbeA",
+     "reason": "label:not_target",
+     "detail": "Vice President of People and Operations"
+    },
+    {
+     "id": "li:dakotapacific.com:ACwAAAz2QyABGiuFJkzGGdeesA4U1awRqaAB1-M",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development & Construction"
+    },
+    {
+     "id": "li:dakotapacific.com:ACwAAARMDtMB1MKvGXKhF7K5CyjQPHzZVcc0T4w",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:dakotapacific.com:ACwAAAELXOIBAjSfH0fm234mB1wxBJiiIZeiVWM",
+     "reason": "label:not_target",
+     "detail": "Senior Director - Development & Construction"
+    },
+    {
+     "id": "li:dakotapacific.com:ACwAAA2o_H8BHBRtjrHKycP6lQ2h793bZb4Aews",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:dakotapacific.com:john-miller",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dakotapacific.com:ACwAAAATt4MB8gdPmnewQVN2wNnGbfABaAPmkxU",
+     "reason": "label:company_mismatch",
+     "detail": "Six Ridge Partners"
+    },
+    {
+     "id": "li:dakotapacific.com:ACwAAA2o_H8BHBRtjrHKycP6lQ2h793bZb4Aews",
+     "reason": "label:company_mismatch",
+     "detail": "Dakota pacific construction"
+    },
+    {
+     "id": "li:dakotapacific.com:ACwAAADYAT4B6gKKWkcOSHrQrbVjtBogpXvhckc",
+     "reason": "label:company_mismatch",
+     "detail": "Dakota Pacific"
+    },
+    {
+     "id": "li:dakotapacific.com:ACwAAADYAT4B6gKKWkcOSHrQrbVjtBogpXvhckc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.368
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1755,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000425,
+  "total_usd": 0.1899,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.1899,
+  "usd_per_person": 0.095
+ },
+ "timings": {
+  "total_seconds": 64.313,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.181,
+   "linkedin": 23.992,
+   "website": 25.77,
+   "extract": 0.002,
+   "label": 14.368,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-dakotapacific-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-dakotapacific-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1899,
+   "by_kind": {
+    "persona_profile": 0.1755,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000183,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dakotapacific.com",
+    "record_id": "7de46d7c-bb66-433e-8a9f-01979b9bad2d",
+    "identity": {
+     "attio_name": "Dakota Pacific Real Estate",
+     "site_name": "Dakota Pacific",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dakota-pacific-real-estate-partners",
+     "linkedin": "https://www.linkedin.com/company/dakota-pacific",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/dakota-pacific-real-estate-partners -> https://www.linkedin.com/company/dakota-pacific",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://dakotapacific.com/real-estate/real-estate-team/john-r-miller/",
+     "https://dakotapacific.com/real-estate/real-estate-team/marc-stanworth/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "dakotapacific.com",
+     "old": "https://www.linkedin.com/company/dakota-pacific-real-estate-partners",
+     "new": "https://www.linkedin.com/company/dakota-pacific",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

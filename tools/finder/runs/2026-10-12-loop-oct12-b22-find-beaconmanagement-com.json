@@ -1,0 +1,381 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-beaconmanagement-com",
+ "label": "loop-oct12-b22-find-beaconmanagement-com",
+ "started": "2026-10-12T13:02:30Z",
+ "ended": "2026-10-12T13:03:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.475
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:beaconmanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 36.626
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:beaconmanagement.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:beaconmanagement.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 11.084
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 45,
+   "passed": 36,
+   "stopped": [
+    {
+     "id": "li:beaconmanagement.com:ACwAAAE5BBMByNAoXC0Jzt94aki91JFXrNeW5NI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAAkHIRYB-K8j12W173TbgcPDQllFBMa8Wc8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAABRfdX4BzS9QA8M54U4KBVmWrz3cExKitH0",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAADg1yKIBiW1-WvHTS6RVTBg-Y3l1MIkrATg",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAEOd6WABMcKOwJpkFX_58689wj3cEiVPSgY",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant / Leasing Agent"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAANNmfsBZqYXtNyoLt45U5RABh1qrrNTRhk",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAAKKsekBX4tYuvsAHzZ8j8nl47u-sjIuE_0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAA7Gc-4BWyR7UzG6rfWVLouFidhu_Vk0bac",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAA5H0xsBzE8PINtx8LkHiVqfWqXb2usPXPk",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:beaconmanagement.com:ACwAAAYQIdoBpMYzSjdwFrfyvO5QuOPPGcedlXI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAAIJtKkBGsbm2Ia2Pftq4Nhg0jbc2yS3dTU",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Management Worldwide,LLC"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAAIJtKkBGsbm2Ia2Pftq4Nhg0jbc2yS3dTU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAAM9qioBsOxEfZuxedkxwYqKKHSzXWLwBO4",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Management Corporation"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAAM9qioBsOxEfZuxedkxwYqKKHSzXWLwBO4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAABw3AtMBpzdlMVx8Y24ZKqk9ATrKOnyezCc",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Property Management"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAABw3AtMBpzdlMVx8Y24ZKqk9ATrKOnyezCc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAD3Uu00B0-TAoDgiau6iZRHmYYMnYMUlzrs",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Property Management"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAD3Uu00B0-TAoDgiau6iZRHmYYMnYMUlzrs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAECIbmABCLPm1JXflQzci4HNMsDUAVzG92I",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Property Management"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAECIbmABCLPm1JXflQzci4HNMsDUAVzG92I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAADYck24B07v_qaGjV1Wiqkg4g_LM8VpeUDM",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Property Management"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAADYck24B07v_qaGjV1Wiqkg4g_LM8VpeUDM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAEMB8PUB0fG1JEkps7ghFC8ybeZlsMr8AKw",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Property Management"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAEMB8PUB0fG1JEkps7ghFC8ybeZlsMr8AKw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAADxxyb4Bw-N74gpLsrY0TT5VJ34tgy8sB6o",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Property Management"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAADxxyb4Bw-N74gpLsrY0TT5VJ34tgy8sB6o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAC-wNbUBa_3cRBEvHrlVvFGg4cu-vPn0w_E",
+     "reason": "label:company_mismatch",
+     "detail": "Beacon Property Management"
+    },
+    {
+     "id": "li:beaconmanagement.com:ACwAAC-wNbUBa_3cRBEvHrlVvFGg4cu-vPn0w_E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 29.003
+  },
+  {
+   "name": "merge",
+   "arrived": 36,
+   "passed": 35,
+   "stopped": [
+    {
+     "id": "li:beaconmanagement.com:ACwAADxxyb4Bw-N74gpLsrY0TT5VJ34tgy8sB6o",
+     "reason": "merge:duplicate",
+     "detail": "li:beaconmanagement.com:ACwAADxxxmYBez0iEt0KD0MxLTvb40vsgt7odEk"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:beaconmanagement.com:ACwAADxxyb4Bw-N74gpLsrY0TT5VJ34tgy8sB6o",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:beaconmanagement.com:ACwAADxxxmYBez0iEt0KD0MxLTvb40vsgt7odEk"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.228,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000422,
+  "total_usd": 0.2354,
+  "accounts_searched": 1,
+  "people": 35,
+  "usd_per_account": 0.2354,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 78.189,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.475,
+   "linkedin": 36.626,
+   "website": 11.084,
+   "extract": 0.0,
+   "label": 29.003,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-beaconmanagement-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-beaconmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2354,
+   "by_kind": {
+    "persona_profile": 0.228,
+    "exa_search": 0.007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000422,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "beaconmanagement.com",
+    "record_id": "770f4967-0c0c-4364-83b7-da0f15d1e9df",
+    "identity": {
+     "attio_name": "Beacon Management",
+     "site_name": "Beacon Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/beacon-property-managementllc",
+     "linkedin": "https://www.linkedin.com/company/beacon-property-managementllc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 32
+     },
+     "O": {
+      "status": "passed",
+      "people": 4
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 35,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 4,
+     "Leasing manager": 3,
+     "Leasing agent": 25
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 4,
+   "Leasing manager": 3,
+   "Leasing agent": 25
+  },
+  "found_via_counts": {
+   "linkedin": 35
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

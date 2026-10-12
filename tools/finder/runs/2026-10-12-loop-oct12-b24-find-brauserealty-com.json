@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-brauserealty-com",
+ "label": "loop-oct12-b24-find-brauserealty-com",
+ "started": "2026-10-12T13:15:39Z",
+ "ended": "2026-10-12T13:16:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.494
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:brauserealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:brauserealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.933
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.544
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:brauserealty.com:ACwAABRuGB4BvFjVgBF14SuFIM3_GQf6Tv-lhoU",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:brauserealty.com:ACwAACZkQQ4Bxx6zsUHku5np2uCP7O3bzBZmuJo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:brauserealty.com:ACwAABt51BoBZvBeVRppP1gHpclGVZPOxwFHf0U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:brauserealty.com:ACwAAAAJBEUB2R0gOdSdGJyJ672KPG7iYFxaeMw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brauserealty.com:roberta-brause",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brauserealty.com:debbie-brausebunder",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brauserealty.com:jacqueline-brause",
+     "reason": "label:not_target",
+     "detail": "Office Administrator"
+    },
+    {
+     "id": "web:brauserealty.com:mindy-schwartzblatt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brauserealty.com:leo-arreaga",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 25.899
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:brauserealty.com:david-brause",
+     "reason": "merge:duplicate",
+     "detail": "li:brauserealty.com:ACwAAAHXEvABi5dARV8neV7QG7erxWS6C3fJ9Zk"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000851,
+  "total_usd": 0.0649,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0649,
+  "usd_per_person": 0.0108
+ },
+ "timings": {
+  "total_seconds": 71.883,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.494,
+   "linkedin": 10.933,
+   "website": 34.544,
+   "extract": 0.013,
+   "label": 25.899,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-brauserealty-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-brauserealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0649,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.00039,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "brauserealty.com",
+    "record_id": "8df5f127-9969-441d-9050-da743474938f",
+    "identity": {
+     "attio_name": "Brause Realty",
+     "site_name": "Brause Realty Inc.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brause-realty-inc",
+     "linkedin": "https://www.linkedin.com/company/brause-realty-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://brauserealty.com/about/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 2
+  },
+  "found_via_counts": {
+   "website": 4,
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

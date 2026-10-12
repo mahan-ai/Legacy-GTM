@@ -1,0 +1,265 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-parallelcapitalpartners-com",
+ "label": "loop-oct12-b23-find-parallelcapitalpartners-com",
+ "started": "2026-10-12T13:09:57Z",
+ "ended": "2026-10-12T13:11:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.975
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:parallelcapitalpartners.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.143
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.652
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:parallelcapitalpartners.com:ACwAAAW0HhoBsRwmREDKQoh4RDe0WQwM6xQ2dN0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parallelcapitalpartners.com:ACwAADa27FwBIfI05P-h-8rAx5iyPdIl11q_Qpo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:parallelcapitalpartners.com:jenny-butte",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:parallelcapitalpartners.com:heidi-anthony",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager"
+    },
+    {
+     "id": "web:parallelcapitalpartners.com:ryan-barker",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    }
+   ],
+   "flags": [],
+   "seconds": 15.233
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:parallelcapitalpartners.com:ACwAABOKsnYBZpFIZjJrpLvn9ou3XKXWzJQnNzw",
+     "reason": "merge:duplicate",
+     "detail": "li:parallelcapitalpartners.com:ACwAABb1iD8BGtEglqwcprreqF7a2xjeJwdAGag"
+    },
+    {
+     "id": "web:parallelcapitalpartners.com:jim-ingebritsen",
+     "reason": "merge:duplicate",
+     "detail": "li:parallelcapitalpartners.com:ACwAABb1iD8BGtEglqwcprreqF7a2xjeJwdAGag"
+    },
+    {
+     "id": "web:parallelcapitalpartners.com:michael-burer",
+     "reason": "merge:duplicate",
+     "detail": "li:parallelcapitalpartners.com:ACwAAAD7YVMBkoXDrRMBHHYUGwILBZvEBEUZMd0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:parallelcapitalpartners.com:ACwAABOKsnYBZpFIZjJrpLvn9ou3XKXWzJQnNzw",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:parallelcapitalpartners.com:ACwAABb1iD8BGtEglqwcprreqF7a2xjeJwdAGag"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000613,
+  "total_usd": 0.0686,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0686,
+  "usd_per_person": 0.0076
+ },
+ "timings": {
+  "total_seconds": 62.023,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.975,
+   "linkedin": 11.143,
+   "website": 34.652,
+   "extract": 0.019,
+   "label": 15.233,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-parallelcapitalpartners-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-parallelcapitalpartners-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0686,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.00019,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "parallelcapitalpartners.com",
+    "record_id": "811a6969-46cf-4dae-8d92-4354c787600a",
+    "identity": {
+     "attio_name": "Parallel Capital Partners",
+     "site_name": "Parallel Capital Partners",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/parallel-capital-partners",
+     "linkedin": "https://www.linkedin.com/company/parallel-capital-partners",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://parallelcapitalpartners.com/leadership/"
+    ],
+    "people_found": 9,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of leasing": 1,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of leasing": 1,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "website": 5,
+   "linkedin, website": 2,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

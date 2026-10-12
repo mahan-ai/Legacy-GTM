@@ -1,0 +1,60 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-12-loop-oct12-b24-rerender-buchbinder-dry",
+ "label": "loop-oct12-b24-rerender-buchbinder-dry",
+ "started": "2026-10-12T17:33:50Z",
+ "ended": "2026-10-12T17:33:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "2fed115a-3651-4792-aa5c-dd63c3b2bc9d",
+     "reason": "review:reset_to_draft",
+     "detail": "2fed115a-3651-4792-aa5c-dd63c3b2bc9d was approved, render changed"
+    }
+   ],
+   "seconds": 4.221
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 4.221,
+  "by_stage": {
+   "review": 4.221
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 1,
+   "rendered": 1,
+   "would_write": 1,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 1,
+   "by_reason": {},
+   "renders": [
+    {
+     "record_id": "2fed115a-3651-4792-aa5c-dd63c3b2bc9d",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "approved",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "155 East 34th Street, 7-V",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-14"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 155 East 34th Street, 7-V\n\nHi Susan,\n\nOf the twelve rentals you have up in New York, 155 East 34th Street, 7-V is the lowest priced.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 155 East 34th Street, 7-V\n\nHi Susan,\n\nOf the twelve rentals you have up in New York, 155 East 34th Street, 7-V is the lowest priced.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,465 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-ajclarkenyc-com",
+ "label": "loop-oct12-b21-find-ajclarkenyc-com",
+ "started": "2026-10-12T13:00:54Z",
+ "ended": "2026-10-12T13:02:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.201
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:ajclarkenyc.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ajclarkenyc.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ajclarkenyc.com:E:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ajclarkenyc.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ajclarkenyc.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:ajclarkenyc.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/a.j.-clarke-real-estate-corp. -> https://www.linkedin.com/company/aj-clarke-real-estate-corp"
+    }
+   ],
+   "seconds": 23.309
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 50.377
+  },
+  {
+   "name": "extract",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:ajclarkenyc.com:10",
+     "reason": "extract:site_email",
+     "detail": "slee@ajclarkenyc.com"
+    },
+    {
+     "id": "xr:ajclarkenyc.com:12",
+     "reason": "extract:site_email",
+     "detail": "mcerciello@ajclarkenyc.com"
+    },
+    {
+     "id": "xr:ajclarkenyc.com:13",
+     "reason": "extract:site_email",
+     "detail": "cfitzgerald@ajclarkenyc.com"
+    },
+    {
+     "id": "xr:ajclarkenyc.com:14",
+     "reason": "extract:site_email",
+     "detail": "ybonilla@ajclarkenyc.com"
+    },
+    {
+     "id": "xr:ajclarkenyc.com:15",
+     "reason": "extract:site_email",
+     "detail": "mkosz@ajclarkenyc.com"
+    },
+    {
+     "id": "xr:ajclarkenyc.com:16",
+     "reason": "extract:site_email",
+     "detail": "vshah@ajclarkenyc.com"
+    },
+    {
+     "id": "xr:ajclarkenyc.com:17",
+     "reason": "extract:site_email",
+     "detail": "mnegron@ajclarkenyc.com"
+    },
+    {
+     "id": "xr:ajclarkenyc.com:18",
+     "reason": "extract:site_email",
+     "detail": "mdeleon@ajclarkenyc.com"
+    },
+    {
+     "id": "xr:ajclarkenyc.com:19",
+     "reason": "extract:site_email",
+     "detail": "sroman@ajclarkenyc.com"
+    },
+    {
+     "id": "xr:ajclarkenyc.com:21",
+     "reason": "extract:site_email",
+     "detail": "ssoogrim@ajclarkenyc.com"
+    },
+    {
+     "id": "xr:ajclarkenyc.com:22",
+     "reason": "extract:site_email",
+     "detail": "mtoffoli@ajclarkenyc.com"
+    }
+   ],
+   "seconds": 0.069
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:ajclarkenyc.com:ACwAAFqwb6kBxRUxbL9oMVHeQDlw9esLrFU5f-U",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:ajclarkenyc.com:john-economou",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ajclarkenyc.com:angela-cronk",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ajclarkenyc.com:mary-glascock",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ajclarkenyc.com:cynthia-graffeo",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ajclarkenyc.com:kosha-diaz",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ajclarkenyc.com:robert-gordon",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ajclarkenyc.com:robeel-bhatti",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ajclarkenyc.com:arian-biberaj",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ajclarkenyc.com:eddie-cohan",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ajclarkenyc.com:stella-lee",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:ajclarkenyc.com:sandy-katos",
+     "reason": "label:not_target",
+     "detail": "Systems and Operations Manager"
+    },
+    {
+     "id": "web:ajclarkenyc.com:mary-cerciello",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ajclarkenyc.com:christine-fitzgerald",
+     "reason": "label:not_target",
+     "detail": "Executive Administrator/Lease Renewals"
+    },
+    {
+     "id": "web:ajclarkenyc.com:yeraldin-bonilla",
+     "reason": "label:not_target",
+     "detail": "Executive Administrator, Coop/Condo Dept"
+    },
+    {
+     "id": "web:ajclarkenyc.com:magdelena-kosz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ajclarkenyc.com:vaishali-shah",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ajclarkenyc.com:melanie-negron",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ajclarkenyc.com:melinda-deleon",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:ajclarkenyc.com:soby-roman",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    },
+    {
+     "id": "web:ajclarkenyc.com:millie-sanchez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ajclarkenyc.com:sharda-soogrim",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ajclarkenyc.com:ACwAAAVRVdIBuJrogcW1LmpPeL7idTHpq5X1qLs",
+     "reason": "label:company_mismatch",
+     "detail": "AJ Clarke Real Estate Corp"
+    },
+    {
+     "id": "li:ajclarkenyc.com:ACwAAAVRVdIBuJrogcW1LmpPeL7idTHpq5X1qLs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ajclarkenyc.com:ACwAAAbjo4UBrcJY77Ru4ocg8RrCTl_TKRdd9l0",
+     "reason": "label:company_mismatch",
+     "detail": "A.J. Clarke Real Estate Corp."
+    },
+    {
+     "id": "li:ajclarkenyc.com:ACwAAAbjo4UBrcJY77Ru4ocg8RrCTl_TKRdd9l0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ajclarkenyc.com:ACwAAA74NfsBRfgXh40GohfS8pGVHMcAx5VnHJ0",
+     "reason": "label:company_mismatch",
+     "detail": "A.J. Clarke Real Estate Corp."
+    },
+    {
+     "id": "li:ajclarkenyc.com:ACwAAA74NfsBRfgXh40GohfS8pGVHMcAx5VnHJ0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.388
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:ajclarkenyc.com:michael-rothschild",
+     "reason": "merge:duplicate",
+     "detail": "li:ajclarkenyc.com:ACwAAAVRVdIBuJrogcW1LmpPeL7idTHpq5X1qLs"
+    },
+    {
+     "id": "li:ajclarkenyc.com:ACwAAA74NfsBRfgXh40GohfS8pGVHMcAx5VnHJ0",
+     "reason": "merge:duplicate",
+     "detail": "li:ajclarkenyc.com:ACwAAAbjo4UBrcJY77Ru4ocg8RrCTl_TKRdd9l0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ajclarkenyc.com:ACwAAA74NfsBRfgXh40GohfS8pGVHMcAx5VnHJ0",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ajclarkenyc.com:ACwAAAbjo4UBrcJY77Ru4ocg8RrCTl_TKRdd9l0"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.096,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001064,
+  "total_usd": 0.0971,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0971,
+  "usd_per_person": 0.0324
+ },
+ "timings": {
+  "total_seconds": 93.344,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.201,
+   "linkedin": 23.309,
+   "website": 50.377,
+   "extract": 0.069,
+   "label": 19.388,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-ajclarkenyc-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-ajclarkenyc-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-ajclarkenyc-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0971,
+   "by_kind": {
+    "persona_profile": 0.096,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000324,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ajclarkenyc.com",
+    "record_id": "69a3140a-ae56-479c-b047-996244f159f0",
+    "identity": {
+     "attio_name": "AJClarke NYC",
+     "site_name": "AJClarke NYC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/a.j.-clarke-real-estate-corp.",
+     "linkedin": "https://www.linkedin.com/company/aj-clarke-real-estate-corp",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/aj-clarke-real-estate-corp; repair: homepage https://www.linkedin.com/company/a.j.-clarke-real-estate-corp. -> https://www.linkedin.com/company/aj-clarke-real-estate-corp",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ajclarkenyc.com/aj-clarke-administrative-team/",
+     "https://ajclarkenyc.com/aj-clarke-property-management-team/",
+     "https://ajclarkenyc.com/aj-clarkes-team/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "ajclarkenyc.com",
+     "old": "https://www.linkedin.com/company/a.j.-clarke-real-estate-corp.",
+     "new": "https://www.linkedin.com/company/aj-clarke-real-estate-corp",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

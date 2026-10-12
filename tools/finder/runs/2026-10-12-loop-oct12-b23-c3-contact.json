@@ -1,0 +1,413 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-c3-contact",
+ "label": "loop-oct12-b23-c3-contact",
+ "started": "2026-10-12T14:32:55Z",
+ "ended": "2026-10-12T14:34:49Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "4f45c581-b978-4198-acdc-a43439c5f9ad",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "a4e41968-7b95-4cce-99f3-9b26c4658640",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "a4e41968-7b95-4cce-99f3-9b26c4658640",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    }
+   ],
+   "seconds": 10.811
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "4f45c581-b978-4198-acdc-a43439c5f9ad",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "a4e41968-7b95-4cce-99f3-9b26c4658640",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 72.895
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.7
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "4f45c581-b978-4198-acdc-a43439c5f9ad",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "a4e41968-7b95-4cce-99f3-9b26c4658640",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.06
+  },
+  {
+   "name": "write",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.759
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.269
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0002,
+  "by_kind": {
+   "catch_all_probe": 0.0001,
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0002
+ },
+ "timings": {
+  "total_seconds": 99.494,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 10.811,
+   "finders": 72.895,
+   "verify": 5.7,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 1.06,
+   "write": 1.759,
+   "queue": 7.269
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct12-b23-c3-input.json",
+  "today": "2026-10-12",
+  "rows": [
+   {
+    "record_id": "4f45c581-b978-4198-acdc-a43439c5f9ad",
+    "account_id": "801309dc-a8b4-48d3-9be3-62e62175a9ee",
+    "domain": "provencere.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "a4e41968-7b95-4cce-99f3-9b26c4658640",
+    "account_id": "7e8ee4b9-b872-444c-9e01-2f25dd7243af",
+    "domain": "ymcorp.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "ace6b914-1950-4404-947f-007d7421a818",
+    "account_id": "7e39efeb-09c9-4485-a719-019714e25791",
+    "domain": "cigcommunities.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "luis.baldivieso@cigcommunities.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "luis.baldivieso@cigcommunities.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "4f45c581-b978-4198-acdc-a43439c5f9ad",
+   "a4e41968-7b95-4cce-99f3-9b26c4658640"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0002,
+   "by_kind": {
+    "catch_all_probe": 0.0001,
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "provencere.com": "No",
+   "ymcorp.com": "No",
+   "cigcommunities.com": "No"
+  },
+  "catch_all_control": {
+   "provencere.com": {
+    "addresses": [
+     "xtxqfpfekeiv@provencere.com",
+     "awqwfmxjntoq@provencere.com",
+     "jwjjbicfzveb@provencere.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "ymcorp.com": {
+    "addresses": [
+     "rupamcijqkyk@ymcorp.com",
+     "ijskdumhkymf@ymcorp.com",
+     "mpgtangdwozf@ymcorp.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "cigcommunities.com": {
+    "addresses": [
+     "dlgymagtvddo@cigcommunities.com",
+     "siiaijatmrui@cigcommunities.com",
+     "fumhygrbcrek@cigcommunities.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "provencere.com": "flast",
+   "cigcommunities.com": "first.last"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 2
+   },
+   "prospeo": {
+    "400 not_found": 2
+   },
+   "anymailfinder": {
+    "200 not_found": 2
+   },
+   "icypeas": {
+    "200 not_found": 2
+   },
+   "enrow": {
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

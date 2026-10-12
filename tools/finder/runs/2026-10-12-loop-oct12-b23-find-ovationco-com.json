@@ -1,0 +1,431 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-ovationco-com",
+ "label": "loop-oct12-b23-find-ovationco-com",
+ "started": "2026-10-12T13:06:34Z",
+ "ended": "2026-10-12T13:07:50Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.427
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:ovationco.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ovationco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:ovationco.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 14.118
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:ovationco.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 46.258
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.083
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:ovationco.com:ACwAAAyE1j4BA8u51t-VQx-TZwp8Og90NcPr4VA",
+     "reason": "label:not_target",
+     "detail": "Information Technology Support Engineer"
+    },
+    {
+     "id": "web:ovationco.com:armen-hadjimanoukian",
+     "reason": "label:not_target",
+     "detail": "Director of Development"
+    },
+    {
+     "id": "web:ovationco.com:erik-sorensen",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:ovationco.com:lloyd-treyhoppel",
+     "reason": "label:not_target",
+     "detail": "Director of Construction Management"
+    },
+    {
+     "id": "web:ovationco.com:richard-guiry",
+     "reason": "label:not_target",
+     "detail": "Director of Construction Operations"
+    },
+    {
+     "id": "web:ovationco.com:michael-napier",
+     "reason": "label:not_target",
+     "detail": "Controller of Construction & Development"
+    },
+    {
+     "id": "web:ovationco.com:rebecca-corey",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:ovationco.com:cherise-quimby",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "web:ovationco.com:sarah-pruit",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:ovationco.com:shellie-greer",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ovationco.com:ACwAAAQxV1EBJ_ywifkHOiygzedxauq60_Iz2Jc",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAAQxV1EBJ_ywifkHOiygzedxauq60_Iz2Jc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAFZfa3wBGtkcwzWgllb75aSwGL_w3MOk9Go",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAFZfa3wBGtkcwzWgllb75aSwGL_w3MOk9Go",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAADck-qUBrXkplHIwX30LqfvdLnPWU3Q7bj4",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAADck-qUBrXkplHIwX30LqfvdLnPWU3Q7bj4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAE6jo6oBVJVmLbNaVNRn-AzxnOoYX2_YTmA",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAE6jo6oBVJVmLbNaVNRn-AzxnOoYX2_YTmA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAEHkRw8Bv09AMRkBTVY3FhCtf1pI4fSxees",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAEHkRw8Bv09AMRkBTVY3FhCtf1pI4fSxees",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAExQi_4BYS0-SYqDIzcAsBu2sAplT-osyvY",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAExQi_4BYS0-SYqDIzcAsBu2sAplT-osyvY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAABsMMxwBTyjaC1aSxGVZEs0z22egxjvDY1c",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAABsMMxwBTyjaC1aSxGVZEs0z22egxjvDY1c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAAkIxTABd6UPLRZBiJ1tHfwfMbHqPk8AEFw",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAAkIxTABd6UPLRZBiJ1tHfwfMbHqPk8AEFw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAE9a52sBPwU4pIWW-oQn1UWRjMACGwa7Fsw",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAE9a52sBPwU4pIWW-oQn1UWRjMACGwa7Fsw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAA0gUSkBLX2dFI_r10JRD7vMfXk8fsl_0u4",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAA0gUSkBLX2dFI_r10JRD7vMfXk8fsl_0u4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAADbrHYIB5JCPzGPnmoI3CO7lc7le8TDnRAg",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAADbrHYIB5JCPzGPnmoI3CO7lc7le8TDnRAg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAADOOx_sBgkS-IxOo06x4lpVlIRdDuKVKkiA",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAADOOx_sBgkS-IxOo06x4lpVlIRdDuKVKkiA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAFaKx_MB9WSuu7xJag1uKNkgqpheD0fPrmw",
+     "reason": "label:company_mismatch",
+     "detail": "Ovation Property Management"
+    },
+    {
+     "id": "li:ovationco.com:ACwAAFaKx_MB9WSuu7xJag1uKNkgqpheD0fPrmw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:ovationco.com:josie-molasky",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.954
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:ovationco.com:ACwAAFaKx_MB9WSuu7xJag1uKNkgqpheD0fPrmw",
+     "reason": "merge:duplicate",
+     "detail": "li:ovationco.com:ACwAAFZfa3wBGtkcwzWgllb75aSwGL_w3MOk9Go"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ovationco.com:ACwAAFaKx_MB9WSuu7xJag1uKNkgqpheD0fPrmw",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ovationco.com:ACwAAFZfa3wBGtkcwzWgllb75aSwGL_w3MOk9Go"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.096,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000789,
+  "total_usd": 0.1038,
+  "accounts_searched": 1,
+  "people": 18,
+  "usd_per_account": 0.1038,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 72.841,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.427,
+   "linkedin": 14.118,
+   "website": 46.258,
+   "extract": 0.083,
+   "label": 11.954,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-ovationco-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-ovationco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1038,
+   "by_kind": {
+    "persona_profile": 0.096,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000186,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ovationco.com",
+    "record_id": "7eb4f7ec-1208-4d61-815e-4c3e630f19fe",
+    "identity": {
+     "attio_name": "Ovation",
+     "site_name": "Ovation",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ovation-property-management",
+     "linkedin": "https://www.linkedin.com/company/ovation-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 13
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ovationco.com/leadership/"
+    ],
+    "people_found": 18,
+    "by_persona": {
+     "C-suite": 6,
+     "Leasing agent": 12
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Leasing agent": 12
+  },
+  "found_via_counts": {
+   "website": 6,
+   "linkedin": 12
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

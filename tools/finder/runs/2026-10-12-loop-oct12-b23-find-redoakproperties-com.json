@@ -1,0 +1,254 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-redoakproperties-com",
+ "label": "loop-oct12-b23-find-redoakproperties-com",
+ "started": "2026-10-12T13:10:54Z",
+ "ended": "2026-10-12T13:11:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.205
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:redoakproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.779
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.701
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "xr:redoakproperties.com:2",
+     "reason": "extract:duplicate",
+     "detail": "Ron Dupont / President"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:redoakproperties.com:ACwAAB1hZDsBws2Yya4pRThlsSQ1VFziy4-kx6M",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:redoakproperties.com:ACwAABeYcs0BhfNrDBGYwADHbINJUcTnLa6AVUY",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Finance"
+    },
+    {
+     "id": "web:redoakproperties.com:amy-silva",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:redoakproperties.com:ACwAAAumjl8BPsOU7v8orvZbUgeEMVukAzyCPWo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 8.159
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:redoakproperties.com:ron-dupont",
+     "reason": "merge:duplicate",
+     "detail": "li:redoakproperties.com:ACwAAAQ_cW0BJUA6wmRVO58ALud9hKzzJ14xpvM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:redoakproperties.com:ACwAAAQ_cW0BJUA6wmRVO58ALud9hKzzJ14xpvM",
+     "reason": "merge:name_variant",
+     "detail": "Ron Dupont (web:redoakproperties.com:ron-dupont)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.096,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000701,
+  "total_usd": 0.0967,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0967,
+  "usd_per_person": 0.0081
+ },
+ "timings": {
+  "total_seconds": 55.853,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.205,
+   "linkedin": 10.779,
+   "website": 36.701,
+   "extract": 0.009,
+   "label": 8.159,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-redoakproperties-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-redoakproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0967,
+   "by_kind": {
+    "persona_profile": 0.096,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.0001,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "redoakproperties.com",
+    "record_id": "85716e3b-1fe3-44cf-a545-d9a053c1d1dc",
+    "identity": {
+     "attio_name": "Red Oak Apartment Homes",
+     "site_name": "Red Oak Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/red-oak-apartment-homes-inc-",
+     "linkedin": "https://www.linkedin.com/company/red-oak-apartment-homes-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://redoakproperties.com/category/resident-and-staff-spotlight/"
+    ],
+    "people_found": 12,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin": 11,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

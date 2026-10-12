@@ -1,0 +1,1025 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-equuspartners-com",
+ "label": "loop-oct12-b21-find-equuspartners-com",
+ "started": "2026-10-12T12:54:59Z",
+ "ended": "2026-10-12T13:00:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.103
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:equuspartners.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:equuspartners.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "4 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 18.215
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 62.154
+  },
+  {
+   "name": "extract",
+   "arrived": 130,
+   "passed": 129,
+   "stopped": [
+    {
+     "id": "xr:equuspartners.com:8",
+     "reason": "extract:duplicate",
+     "detail": "Daniel M. DiLella, Jr. / Senior Vice President"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.303
+  },
+  {
+   "name": "label",
+   "arrived": 164,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "li:equuspartners.com:ACwAABe73_QBQ0LVzlwRFVQ0z6z7P1CojZP_-XU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAABOArmcBKkmsQzVup72NALCPQf_3VH2_0GI",
+     "reason": "label:board_or_advisor",
+     "detail": "Vice Chair Board of Directors"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAjhDbMBSphT2JWwGDy2x9jOH6I6BH7GLAI",
+     "reason": "label:not_target",
+     "detail": "Vice President and Controller"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAACeCGiABRDf2aVdbsU7muqvBnn4gxxMJXGw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAN4DKQBDHi-jmQLl9_04XqsMmsijDkhqZg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAABL7vtEBbSXvl_FmmEklC6FNrl4aL487vLk",
+     "reason": "label:not_target",
+     "detail": "Vice President & Controller"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAHCfTQBgFRp6d3C4WCJigBvXxYoriYzLYo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAOAhDEB7IFRv8w7ngkZ1Ney5PcAQWqB7gg",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Asset Management & Acquisitions"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAApn7gwBTo8CXehZ3LVdSCGxUVYz_JLTuvE",
+     "reason": "label:not_target",
+     "detail": "Vice President and Director of Construction"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAC4cZE0B5fjtEIrQG0XvBZTvi22tszANZXw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAANp054BDOr81yWBdmN7Hru9xQaPIe6KnX0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAANn9wkBAoMzf-Rl3W4Qux8pxEeq5syw0io",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAE1mtYBf2B0qwx1Tgix9pJJRROn_u8UoPk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAdq8pgBA2mAaZKzctbYnwjnpV-4hIiKxmo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAABBDlsBSu2lRWc8ZCagllJkA3wBd2fiQq0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAABZnOUB9rvsu2_KAk2S-rBJmHhuI24SRO0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAgUo8oBBTTH6zld3vQLst_YEbcY3rIiF5E",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Acquisitions"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAJEBl0BDY56tACTzyx42NVtuh6Bb7z5hN8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development - Equus Development, LP"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAppvDgBmxP_rB5yg1qpSUr1mIi9RBMOE3A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAABRaaxMBiibYUBBwGon7UKLoEyiWTBLcWns",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAUalhkBxWQPZQrThec9b1OSZGazxWAd-vU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAABlc9kB4Eai6QS5ZPRIx21TO_3xuYoqIng",
+     "reason": "label:not_target",
+     "detail": "Controller/Vice President"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAB60aTUBsTU6Hk2iSa8oEMip_mDx2dTWeFU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAABYvxJYBJBqGM_szfrAWWfV1K5-FxXcrdQg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAABMmQZEBDJ9lIZ45c5ehFND-r5jYjeP8BFQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:daniel-dilella",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:equuspartners.com:arthur-pasquarella",
+     "reason": "label:board_or_advisor",
+     "detail": "Vice Chairman"
+    },
+    {
+     "id": "web:equuspartners.com:andrew-brookman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:christopher-locatell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:rebecca-acors",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:sean-albany",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:eric-auslander",
+     "reason": "label:not_target",
+     "detail": "Vice President - Acquisitions"
+    },
+    {
+     "id": "web:equuspartners.com:frederick-babarsky",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:matt-barbera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:connor-behan",
+     "reason": "label:not_target",
+     "detail": "IT Support Specialist"
+    },
+    {
+     "id": "web:equuspartners.com:brooke-bernal",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:nicole-biello",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:scott-bingham",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:john-boehnlein",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:laura-brestelli",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:sharon-brogan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:michael-brower",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:frederic-brown",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:equuspartners.com:michelle-brutschea",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:melissa-buchanan",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:maria-burgio",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:robert-butchenhart",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:joanna-candelora",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper/Property Assistant"
+    },
+    {
+     "id": "web:equuspartners.com:michael-castellente",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:equuspartners.com:anissa-castrofisher",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:brenda-cerkoske",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:gregory-chapin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:adriana-choque",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:lisa-condon",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:matthew-coombs",
+     "reason": "label:not_target",
+     "detail": "Senior Tax Accountant"
+    },
+    {
+     "id": "web:equuspartners.com:joseph-croll",
+     "reason": "label:not_target",
+     "detail": "Enterprise Operations Manager"
+    },
+    {
+     "id": "web:equuspartners.com:charlie-davis",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:gwen-diamond",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:equuspartners.com:jessmarie-donis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:lauren-donofry",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:nichole-eakins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:tyler-ebling",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:lori-ellis",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:joseph-felici",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:timothy-feron",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Acquisitions"
+    },
+    {
+     "id": "web:equuspartners.com:eric-flach",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:equuspartners.com:cheryl-follo",
+     "reason": "label:not_target",
+     "detail": "Tenant Coordinator"
+    },
+    {
+     "id": "web:equuspartners.com:john-forde",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President \u2013 Development"
+    },
+    {
+     "id": "web:equuspartners.com:claire-gallagher",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:neil-gallagher",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:christopher-gallen",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:robin-gallup",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:equuspartners.com:eunice-garcia",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:holly-gorneau",
+     "reason": "label:not_target",
+     "detail": "Lease Administrator/Property Assistant"
+    },
+    {
+     "id": "web:equuspartners.com:david-groves",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:equuspartners.com:anthony-gugluizza",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:julie-hamilton",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:equuspartners.com:caroline-hastings",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:equuspartners.com:alisa-hatfield",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:andrew-holloway",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:keith-hontz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:dawn-jackson",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:evelyn-jacobsen",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:sandra-joseph",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:natalie-judd",
+     "reason": "label:not_target",
+     "detail": "Accounts Payable Specialist/ Assistant Property Accountant"
+    },
+    {
+     "id": "web:equuspartners.com:alex-keszeli",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:tiffany-key",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:john-knott",
+     "reason": "label:not_target",
+     "detail": "Vice President - Development"
+    },
+    {
+     "id": "web:equuspartners.com:keith-knight",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:rachel-lamm",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:coretta-lattimore",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:kimberly-lazar",
+     "reason": "label:not_target",
+     "detail": "Property/Construction Assistant"
+    },
+    {
+     "id": "web:equuspartners.com:marybeth-lord",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant, Legal"
+    },
+    {
+     "id": "web:equuspartners.com:ashley-lynch",
+     "reason": "label:not_target",
+     "detail": "Financial Analyst"
+    },
+    {
+     "id": "web:equuspartners.com:nicholas-matyszczak",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:equuspartners.com:andrea-mavour",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:equuspartners.com:alex-mazur",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:lynn-mcdowell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:dennis-mcginnis",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Construction"
+    },
+    {
+     "id": "web:equuspartners.com:scott-miller",
+     "reason": "label:not_target",
+     "detail": "Vice President \u2013 Acquisitions"
+    },
+    {
+     "id": "web:equuspartners.com:genna-milles",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:olivia-mondragon",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:julie-morton",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:shane-mullen",
+     "reason": "label:not_target",
+     "detail": "Financial Analyst"
+    },
+    {
+     "id": "web:equuspartners.com:christine-murray",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:joseph-nahas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:max-newman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:theo-ott",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:jim-pasquarella",
+     "reason": "label:not_target",
+     "detail": "Vice President - Acquisitions"
+    },
+    {
+     "id": "web:equuspartners.com:andrew-peffall",
+     "reason": "label:not_target",
+     "detail": "Endpoint Engineer"
+    },
+    {
+     "id": "web:equuspartners.com:francesca-pennau",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:kenneth-pennington",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:fiona-perry",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:william-perry",
+     "reason": "label:not_target",
+     "detail": "Property Manager / Project Manager"
+    },
+    {
+     "id": "web:equuspartners.com:tim-ponento",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:mark-ranieri",
+     "reason": "label:not_target",
+     "detail": "Network Engineer"
+    },
+    {
+     "id": "web:equuspartners.com:heidi-richards",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:equuspartners.com:gina-richie",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:heather-riggs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:barbara-rowe",
+     "reason": "label:not_target",
+     "detail": "Property Assistant"
+    },
+    {
+     "id": "web:equuspartners.com:nicole-salaman",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:equuspartners.com:ethan-samuel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:tucker-scaringe",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:lisa-scipio",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:peter-shatz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:bethann-slanker",
+     "reason": "label:not_target",
+     "detail": "Vice President - Senior Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:alexandra-sliwinski",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:equuspartners.com:page-smith",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:equuspartners.com:damaris-soto",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:john-spaeder",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:matthew-stella",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:equuspartners.com:kelly-stoltz",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:equuspartners.com:allison-strickland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:jennifer-thompsonjacobs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:gerald-tuggle",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:equuspartners.com:jacqueline-vanhorn",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:equuspartners.com:richard-vassallo",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:equuspartners.com:thomas-ward",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:courtney-waterbury",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:equuspartners.com:michael-wielgus",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:equuspartners.com:guy-wolfington",
+     "reason": "label:not_target",
+     "detail": "Vice President - Development"
+    },
+    {
+     "id": "web:equuspartners.com:richard-wright",
+     "reason": "label:not_target",
+     "detail": "Senior Development Accountant"
+    },
+    {
+     "id": "web:equuspartners.com:cindy-yukenavitch",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:equuspartners.com:ACwAADK-hnYBwywlIF3XUWlEiXFR9TV7qcUqwWk",
+     "reason": "label:company_mismatch",
+     "detail": "Equus Development Partners"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAADK-hnYBwywlIF3XUWlEiXFR9TV7qcUqwWk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAB3PY2wBfLp2gxu9PGgc3WZazKie6jw_0_w",
+     "reason": "label:company_mismatch",
+     "detail": "Equus Development Partners"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAB3PY2wBfLp2gxu9PGgc3WZazKie6jw_0_w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAAD5vIBZcBn1hoCnlIGiKsSL60X7m6Wz5I",
+     "reason": "label:company_mismatch",
+     "detail": "Equus Capital Management"
+    },
+    {
+     "id": "li:equuspartners.com:ACwAAAAD5vIBZcBn1hoCnlIGiKsSL60X7m6Wz5I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:equuspartners.com:joseph-mullen",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:equuspartners.com:ryan-trifelitti",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 65.705
+  },
+  {
+   "name": "merge",
+   "arrived": 21,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:equuspartners.com:ACwAAB3PY2wBfLp2gxu9PGgc3WZazKie6jw_0_w",
+     "reason": "merge:duplicate",
+     "detail": "li:equuspartners.com:ACwAADK-hnYBwywlIF3XUWlEiXFR9TV7qcUqwWk"
+    },
+    {
+     "id": "web:equuspartners.com:david-carroll",
+     "reason": "merge:duplicate",
+     "detail": "li:equuspartners.com:ACwAAAFYWeYBYNxkR7lj7aMIOZB-5uGR4kfzh_g"
+    },
+    {
+     "id": "web:equuspartners.com:george-haines",
+     "reason": "merge:duplicate",
+     "detail": "li:equuspartners.com:ACwAAAASxUYBQnvtdN9lWFHt98c7rrNWHlaUoIc"
+    },
+    {
+     "id": "web:equuspartners.com:stephen-spaeder",
+     "reason": "merge:duplicate",
+     "detail": "li:equuspartners.com:ACwAAAF-AaUBH8M-JCRV3T-OM5t5k_6FONQWNfo"
+    },
+    {
+     "id": "web:equuspartners.com:kyle-turner",
+     "reason": "merge:duplicate",
+     "detail": "li:equuspartners.com:ACwAAAJ9JVABMcbmu4xlGe91SodRir08scRCnZs"
+    },
+    {
+     "id": "web:equuspartners.com:howard-patent",
+     "reason": "merge:duplicate",
+     "detail": "li:equuspartners.com:ACwAACZ6VUwBjrlGZRTErwRgfrGKBj_uqGC15ww"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:equuspartners.com:ACwAAB3PY2wBfLp2gxu9PGgc3WZazKie6jw_0_w",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:equuspartners.com:ACwAADK-hnYBwywlIF3XUWlEiXFR9TV7qcUqwWk"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.2145,
+  "exa_usd": 0.0,
+  "llm_usd": 0.002075,
+  "total_usd": 0.2166,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.2166,
+  "usd_per_person": 0.0144
+ },
+ "timings": {
+  "total_seconds": 146.481,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.103,
+   "linkedin": 18.215,
+   "website": 62.154,
+   "extract": 0.303,
+   "label": 65.705,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-equuspartners-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-equuspartners-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2166,
+   "by_kind": {
+    "persona_profile": 0.2145,
+    "llm_extract": 0.0011,
+    "llm_persona": 0.001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 51,
+    "distinct_rows": 51,
+    "batches": 2,
+    "answered": 51,
+    "retried": 0,
+    "usd": 0.000953,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "equuspartners.com",
+    "record_id": "73ba5321-a90a-45f8-ac4d-cff4a31a3a54",
+    "identity": {
+     "attio_name": "Equus Capital Partners",
+     "site_name": "Equus Capital Partners",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/equus-capital-partners-ltd-",
+     "linkedin": "https://www.linkedin.com/company/equus-capital-partners-ltd-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 16
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 22
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://equuspartners.com/team/"
+    ],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 12,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 12,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 5,
+   "website": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

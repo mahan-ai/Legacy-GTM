@@ -1,0 +1,397 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-knottrealty-com",
+ "label": "loop-oct12-b23-find-knottrealty-com",
+ "started": "2026-10-12T13:10:02Z",
+ "ended": "2026-10-12T13:11:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.28
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:knottrealty.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:knottrealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:knottrealty.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.837
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.561
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "xr:knottrealty.com:1",
+     "reason": "extract:duplicate",
+     "detail": "James F. Knott, Jr. / President"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:knottrealty.com:6",
+     "reason": "extract:site_email",
+     "detail": "jhayes@knottrealty.com"
+    },
+    {
+     "id": "xr:knottrealty.com:7",
+     "reason": "extract:site_email",
+     "detail": "ksanft@knottrealty.com"
+    },
+    {
+     "id": "xr:knottrealty.com:8",
+     "reason": "extract:site_email",
+     "detail": "dwilliams@knottrealty.com"
+    },
+    {
+     "id": "xr:knottrealty.com:9",
+     "reason": "extract:site_email",
+     "detail": "rdavis@knottrealty.com"
+    },
+    {
+     "id": "xr:knottrealty.com:10",
+     "reason": "extract:site_email",
+     "detail": "cmesa@knottrealty.com"
+    },
+    {
+     "id": "xr:knottrealty.com:11",
+     "reason": "extract:site_email",
+     "detail": "ahawkins@knottrealty.com"
+    },
+    {
+     "id": "xr:knottrealty.com:12",
+     "reason": "extract:site_email",
+     "detail": "jgaylor@knottrealty.com"
+    },
+    {
+     "id": "xr:knottrealty.com:13",
+     "reason": "extract:site_email",
+     "detail": "spalmer@knottrealty.com"
+    },
+    {
+     "id": "xr:knottrealty.com:14",
+     "reason": "extract:site_email",
+     "detail": "dhenkelman@knottrealty.com"
+    },
+    {
+     "id": "xr:knottrealty.com:15",
+     "reason": "extract:site_email",
+     "detail": "ereid@knottrealty.com"
+    },
+    {
+     "id": "xr:knottrealty.com:16",
+     "reason": "extract:site_email",
+     "detail": "horourke@knottrealty.com"
+    }
+   ],
+   "seconds": 0.035
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:knottrealty.com:ACwAAAJVP2MByBciM9TSx3XWU67s7AG9s8ntJF4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:knottrealty.com:ACwAADefzVEB_9PdJB5sxAnYPIc-oXB-meCye3Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:knottrealty.com:ACwAAAaCHioBwx4GZYk_aFnze2w1jFJ5_Eg_QWc",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Construction"
+    },
+    {
+     "id": "li:knottrealty.com:ACwAABunCX0Bn5qhiwhHxAvvpEsRE9Wrbzq7Xe0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:knottrealty.com:ACwAAAH_vycB7JLjchxBR3YfAjOHQcTu-RqMgdA",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "web:knottrealty.com:michael-brodsky",
+     "reason": "label:not_target",
+     "detail": "VP of Property Management"
+    },
+    {
+     "id": "web:knottrealty.com:antonio-cruz",
+     "reason": "label:not_target",
+     "detail": "VP of Construction"
+    },
+    {
+     "id": "web:knottrealty.com:katherine-sanft",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:knottrealty.com:david-williams",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:knottrealty.com:russ-davis",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:knottrealty.com:cesar-mesa",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:knottrealty.com:antonio-hawkins",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:knottrealty.com:james-gaylor",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:knottrealty.com:sue-palmer",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:knottrealty.com:donna-henkelman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:knottrealty.com:eileen-reid",
+     "reason": "label:not_target",
+     "detail": "Lease Administrator"
+    },
+    {
+     "id": "web:knottrealty.com:holly-orourke",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:knottrealty.com:ACwAAAvqIrYBwKz5YZDGUZ5EDBk8HGCBynA0PvA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:knottrealty.com:jannine-hayes",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 29.007
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:knottrealty.com:jannine-hayes",
+     "reason": "merge:duplicate",
+     "detail": "li:knottrealty.com:ACwAAAvqIrYBwKz5YZDGUZ5EDBk8HGCBynA0PvA"
+    },
+    {
+     "id": "web:knottrealty.com:taylor-fields",
+     "reason": "merge:duplicate",
+     "detail": "li:knottrealty.com:ACwAAALe-Q4BTQj8__S0KxxFZZPUMFfAPkK8kKU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000968,
+  "total_usd": 0.073,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.073,
+  "usd_per_person": 0.0182
+ },
+ "timings": {
+  "total_seconds": 70.72,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.28,
+   "linkedin": 10.837,
+   "website": 30.561,
+   "extract": 0.035,
+   "label": 29.007,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-knottrealty-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-knottrealty-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-knottrealty-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.073,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000458,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "knottrealty.com",
+    "record_id": "83823d1a-1fbd-4b38-96b7-09841846413b",
+    "identity": {
+     "attio_name": "Knott Realty Group",
+     "site_name": "Knott",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/knott-realty-group",
+     "linkedin": "https://www.linkedin.com/company/knott-realty-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://knottrealty.com/about"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

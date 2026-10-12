@@ -1,0 +1,339 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-rpmgt-com",
+ "label": "loop-oct12-b22-find-rpmgt-com",
+ "started": "2026-10-12T13:02:01Z",
+ "ended": "2026-10-12T13:03:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.545
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:rpmgt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:rpmgt.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 16.036
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 44.524
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.041
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:rpmgt.com:ACwAAAIkA8UBTFg9xwSlE2rOTDouH3tjnhizBXU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rpmgt.com:ACwAAANhIOEBGiTHz_M1B27ikFPPnY8_4R7pDYo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rpmgt.com:ACwAAAFQtbkBld-W-EaHt_MatvTnE5CTzNadCu8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmgt.com:paul-mizak",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "web:rpmgt.com:grace-wagner",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmgt.com:lorinda-willner",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:rpmgt.com:eric-meese",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:rpmgt.com:wendy-stabulis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmgt.com:megan-muller",
+     "reason": "label:not_target",
+     "detail": "Investment Accounting Manager"
+    },
+    {
+     "id": "web:rpmgt.com:annie-duggan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmgt.com:scott-brannan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rpmgt.com:jacalyn-serratore",
+     "reason": "label:not_target",
+     "detail": "Payroll & Benefits Administrator"
+    },
+    {
+     "id": "web:rpmgt.com:shimaa-zeiber",
+     "reason": "label:not_target",
+     "detail": "Human Resources Administrator"
+    },
+    {
+     "id": "web:rpmgt.com:amanda-meley",
+     "reason": "label:not_target",
+     "detail": "Director of Training & Compliance"
+    },
+    {
+     "id": "web:rpmgt.com:jacqueline-kelly",
+     "reason": "label:not_target",
+     "detail": "Creative Marketing Director"
+    },
+    {
+     "id": "web:rpmgt.com:mikey-banks",
+     "reason": "label:not_target",
+     "detail": "Assistant Director of Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rpmgt.com:ACwAADvCc98BQQ-MSRiYMMksqTL6HWDuNIje5k4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rpmgt.com:ACwAAAVmPQUBFKTkSg_IjAyMvC4EPAP0-q5XEjo",
+     "reason": "label:company_mismatch",
+     "detail": "RP Management Group"
+    },
+    {
+     "id": "li:rpmgt.com:ACwAAAVmPQUBFKTkSg_IjAyMvC4EPAP0-q5XEjo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 26.996
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:rpmgt.com:jonathan-chattley",
+     "reason": "merge:duplicate",
+     "detail": "li:rpmgt.com:ACwAAADadEMBARkgCioc-AchQJ0SjsMGhIXKgLM"
+    },
+    {
+     "id": "li:rpmgt.com:ACwAAG15z-YB3B2VJO6y06uyAqwRy7Heg60sjCY",
+     "reason": "merge:duplicate",
+     "detail": "li:rpmgt.com:ACwAAGMRVLMBUhW4ufBVnG91b6PMiXs2YxsDGdg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rpmgt.com:ACwAAG15z-YB3B2VJO6y06uyAqwRy7Heg60sjCY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rpmgt.com:ACwAAGMRVLMBUhW4ufBVnG91b6PMiXs2YxsDGdg"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.108,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001075,
+  "total_usd": 0.1091,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.1091,
+  "usd_per_person": 0.0073
+ },
+ "timings": {
+  "total_seconds": 88.143,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.545,
+   "linkedin": 16.036,
+   "website": 44.524,
+   "extract": 0.041,
+   "label": 26.996,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-rpmgt-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-rpmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1091,
+   "by_kind": {
+    "persona_profile": 0.108,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000378,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rpmgt.com",
+    "record_id": "760fe2eb-6300-43d8-91ee-3c29ef5031c7",
+    "identity": {
+     "attio_name": "Rp Management",
+     "site_name": "RP Management, Inc.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rp-management-inc",
+     "linkedin": "https://www.linkedin.com/company/rp-management-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 11
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rpmgt.com/leadership"
+    ],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin": 11,
+   "website": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

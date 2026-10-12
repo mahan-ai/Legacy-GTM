@@ -1,0 +1,341 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-hobanmanagement-com",
+ "label": "loop-oct12-b24-find-hobanmanagement-com",
+ "started": "2026-10-12T13:14:05Z",
+ "ended": "2026-10-12T13:15:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.189
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:hobanmanagement.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:hobanmanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:hobanmanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:hobanmanagement.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/hoban-management)"
+    }
+   ],
+   "seconds": 12.499
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 71.032
+  },
+  {
+   "name": "extract",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:hobanmanagement.com:1",
+     "reason": "extract:site_email",
+     "detail": "zachary@hobanmanagement.com"
+    },
+    {
+     "id": "xr:hobanmanagement.com:2",
+     "reason": "extract:site_email",
+     "detail": "anthony@hobanmanagement.com"
+    },
+    {
+     "id": "xr:hobanmanagement.com:18",
+     "reason": "extract:site_email",
+     "detail": "brenda@hobanmanagement.com"
+    }
+   ],
+   "seconds": 0.055
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:hobanmanagement.com:ACwAAAfWdXABGjbEallr1nnevYKuoOKRrYXY9ik",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:zachary-nation",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:anthony-palmeri",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:linda-dion",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:hobanmanagement.com:madelyne-barba",
+     "reason": "label:not_target",
+     "detail": "Human Resources"
+    },
+    {
+     "id": "web:hobanmanagement.com:erika-thompson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:sheila-gonzales",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:laura-castillo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:luis-guzman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:corina-keaton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:steve-cramer",
+     "reason": "label:not_target",
+     "detail": "Sr. Maintenance Supervisor"
+    },
+    {
+     "id": "web:hobanmanagement.com:kyle-springer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:julie-sherman",
+     "reason": "label:not_target",
+     "detail": "Director\u2019s Assistant"
+    },
+    {
+     "id": "web:hobanmanagement.com:kimberly-gonzalez",
+     "reason": "label:not_target",
+     "detail": "Director's Assistant"
+    },
+    {
+     "id": "web:hobanmanagement.com:joyce-knight",
+     "reason": "label:not_target",
+     "detail": "Office Administrator"
+    },
+    {
+     "id": "web:hobanmanagement.com:renee-taylor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:iris-gomez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:stephanie-richardson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hobanmanagement.com:brenda-collins",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 15.425
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.044,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000846,
+  "total_usd": 0.0518,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0518,
+  "usd_per_person": 0.0518
+ },
+ "timings": {
+  "total_seconds": 99.2,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.189,
+   "linkedin": 12.499,
+   "website": 71.032,
+   "extract": 0.055,
+   "label": 15.425,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-hobanmanagement-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-hobanmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0518,
+   "by_kind": {
+    "persona_profile": 0.044,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000201,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hobanmanagement.com",
+    "record_id": "88596070-a66c-4f3c-8ac2-a89cc9f1c84e",
+    "identity": {
+     "attio_name": "Hoban Management",
+     "site_name": "Hoban Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hoban-management",
+     "linkedin": "https://www.linkedin.com/company/hoban-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/hoban-management)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://hobanmanagement.com/contact-us/",
+     "https://hobanmanagement.com/our-team/"
+    ],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

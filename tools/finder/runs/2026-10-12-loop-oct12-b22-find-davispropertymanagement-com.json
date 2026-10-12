@@ -1,0 +1,285 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-davispropertymanagement-com",
+ "label": "loop-oct12-b22-find-davispropertymanagement-com",
+ "started": "2026-10-12T13:04:06Z",
+ "ended": "2026-10-12T13:05:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.168
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:davispropertymanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:davispropertymanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.808
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:davispropertymanagement.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 49.787
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "xr:davispropertymanagement.com:6",
+     "reason": "extract:duplicate",
+     "detail": "Eric D. Davis / President & Founder"
+    },
+    {
+     "id": "xr:davispropertymanagement.com:7",
+     "reason": "extract:duplicate",
+     "detail": "Dustin Moran / Executive Broker and Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:davispropertymanagement.com:ACwAAAns7dgB1LCRAprnAwqxBXARJkdDmUNCId4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:davispropertymanagement.com:jessica-wilson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:davispropertymanagement.com:astara-wright",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:davispropertymanagement.com:ACwAAE0TA54BNh9iFkXkirA4mDK8LP1c2S5AB0Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:davispropertymanagement.com:kiki-sagoian",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:davispropertymanagement.com:dustin-moran",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:davispropertymanagement.com:marko-oblak",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 18.748
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:davispropertymanagement.com:eric-davis",
+     "reason": "merge:duplicate",
+     "detail": "li:davispropertymanagement.com:ACwAAAJCKlEBphXFdbR_p4Ib1j35MaLfM_Kh3Nw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:davispropertymanagement.com:marko-oblak",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/marko-oblak-b6927681"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000862,
+  "total_usd": 0.0679,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0679,
+  "usd_per_person": 0.0097
+ },
+ "timings": {
+  "total_seconds": 79.519,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.168,
+   "linkedin": 10.808,
+   "website": 49.787,
+   "extract": 0.007,
+   "label": 18.748,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-davispropertymanagement-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-davispropertymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0679,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000248,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "davispropertymanagement.com",
+    "record_id": "6e8ec54e-4273-4b59-a6c5-3d6f8feb9718",
+    "identity": {
+     "attio_name": "Davis Property Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/davis-property-management-llc",
+     "linkedin": "https://www.linkedin.com/company/davis-property-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.davispropertymanagement.com/about-us/"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 7
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 1,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

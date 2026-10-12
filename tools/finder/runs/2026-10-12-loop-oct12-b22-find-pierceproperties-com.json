@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-pierceproperties-com",
+ "label": "loop-oct12-b22-find-pierceproperties-com",
+ "started": "2026-10-12T13:04:03Z",
+ "ended": "2026-10-12T13:04:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.609
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:pierceproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.911
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:pierceproperties.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:pierceproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 8.268
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:pierceproperties.com:ACwAAB_q0bMBUB1zPqyc3CqmFKHffEZgSFXQTzU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pierceproperties.com:ACwAABsb0SYBDJnO6FLab2shx0A15vxTOhioUMo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:pierceproperties.com:ACwAABz-YsIBqEfphUjnpipKCvIxU5-iJ3s8jYc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:pierceproperties.com:ACwAABLi91AB_Xs92H8KYRcNTo6tulb-61pO5nk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:pierceproperties.com:ACwAAAN3x5YBIOQwwJbgg58hCDXoStAyv7IsxmM",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pierceproperties.com:ACwAAAo97KIBpb8xSfprkkvefhkrQOeoDRjV3n4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pierceproperties.com:ACwAABLi91AB_Xs92H8KYRcNTo6tulb-61pO5nk",
+     "reason": "label:company_mismatch",
+     "detail": "Parasol Elite Power"
+    }
+   ],
+   "seconds": 11.704
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:pierceproperties.com:ACwAAAo97KIBpb8xSfprkkvefhkrQOeoDRjV3n4",
+     "reason": "merge:duplicate",
+     "detail": "li:pierceproperties.com:ACwAAAhYq4gBjms4-HYAuZ4h3Hyutjay3wXMoIE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pierceproperties.com:ACwAAAo97KIBpb8xSfprkkvefhkrQOeoDRjV3n4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:pierceproperties.com:ACwAAAhYq4gBjms4-HYAuZ4h3Hyutjay3wXMoIE"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.092,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00016,
+  "total_usd": 0.0992,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0992,
+  "usd_per_person": 0.0142
+ },
+ "timings": {
+  "total_seconds": 33.492,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.609,
+   "linkedin": 10.911,
+   "website": 8.268,
+   "extract": 0.0,
+   "label": 11.704,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-pierceproperties-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-pierceproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0992,
+   "by_kind": {
+    "persona_profile": 0.092,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.00016,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "pierceproperties.com",
+    "record_id": "6d7d01e0-a621-41f1-8183-aa1b439257d0",
+    "identity": {
+     "attio_name": "Pierce Properties",
+     "site_name": "Pierce Properties Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pierce-properties",
+     "linkedin": "https://www.linkedin.com/company/pierce-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 11
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

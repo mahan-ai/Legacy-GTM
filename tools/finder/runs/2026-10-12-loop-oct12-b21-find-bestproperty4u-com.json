@@ -1,0 +1,269 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-bestproperty4u-com",
+ "label": "loop-oct12-b21-find-bestproperty4u-com",
+ "started": "2026-10-12T13:00:29Z",
+ "ended": "2026-10-12T13:02:23Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.324
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:bestproperty4u.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:bestproperty4u.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.556
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:bestproperty4u.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 75.417
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.061
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:bestproperty4u.com:ACwAABu9IoMBnLo1G6aD1QxM_ldpshC3UQf9f_o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bestproperty4u.com:ACwAAAFSOYkBZ3VVIIPNGLp10sJmMXWDazoSVto",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:bestproperty4u.com:ACwAAANI-wMBgKm4-UTXYGZ9fqIlsCYMfp2_96Q",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:bestproperty4u.com:ACwAAF_L8AcB5nBQpmZd0OVNk-Auf2GtJewd-dk",
+     "reason": "label:not_target",
+     "detail": "VP of Accounting & Operations"
+    },
+    {
+     "id": "web:bestproperty4u.com:ryan-alter",
+     "reason": "label:not_target",
+     "detail": "Agent / Account Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bestproperty4u.com:ACwAAAFSOYkBZ3VVIIPNGLp10sJmMXWDazoSVto",
+     "reason": "label:company_mismatch",
+     "detail": "Best Property Management of GA"
+    },
+    {
+     "id": "li:bestproperty4u.com:ACwAAANI-wMBgKm4-UTXYGZ9fqIlsCYMfp2_96Q",
+     "reason": "label:company_mismatch",
+     "detail": "Best Property Management Ga"
+    },
+    {
+     "id": "web:bestproperty4u.com:dustin-ventura",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:bestproperty4u.com:robert-ventura",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.258
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000953,
+  "total_usd": 0.057,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.057,
+  "usd_per_person": 0.0143
+ },
+ "timings": {
+  "total_seconds": 111.616,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.324,
+   "linkedin": 11.556,
+   "website": 75.417,
+   "extract": 0.061,
+   "label": 21.258,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-bestproperty4u-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-bestproperty4u-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.057,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000253,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bestproperty4u.com",
+    "record_id": "67543e69-2e87-47b0-ae84-f80588c4ddd1",
+    "identity": {
+     "attio_name": "Best Property Management",
+     "site_name": "Best Property Management, Inc",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/best-property-management-inc",
+     "linkedin": "https://www.linkedin.com/company/best-property-management-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.bestproperty4u.com/about-us/our-agents/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

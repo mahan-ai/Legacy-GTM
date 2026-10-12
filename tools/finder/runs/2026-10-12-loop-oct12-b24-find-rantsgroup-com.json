@@ -1,0 +1,454 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-rantsgroup-com",
+ "label": "loop-oct12-b24-find-rantsgroup-com",
+ "started": "2026-10-12T13:13:07Z",
+ "ended": "2026-10-12T13:14:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.553
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:rantsgroup.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rantsgroup.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.819
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rantsgroup.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 68.695
+  },
+  {
+   "name": "extract",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:rantsgroup.com:2",
+     "reason": "extract:site_email",
+     "detail": "danielle@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:3",
+     "reason": "extract:site_email",
+     "detail": "zeke@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:4",
+     "reason": "extract:site_email",
+     "detail": "jeri@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:5",
+     "reason": "extract:site_email",
+     "detail": "dani@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:6",
+     "reason": "extract:site_email",
+     "detail": "ian@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:7",
+     "reason": "extract:site_email",
+     "detail": "jami@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:8",
+     "reason": "extract:site_email",
+     "detail": "loganr@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:9",
+     "reason": "extract:site_email",
+     "detail": "ceciliav@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:10",
+     "reason": "extract:site_email",
+     "detail": "pierina@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:11",
+     "reason": "extract:site_email",
+     "detail": "tylern@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:12",
+     "reason": "extract:site_email",
+     "detail": "noahw@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:13",
+     "reason": "extract:site_email",
+     "detail": "caram@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:14",
+     "reason": "extract:site_email",
+     "detail": "lisam@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:15",
+     "reason": "extract:site_email",
+     "detail": "ceciliam@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:16",
+     "reason": "extract:site_email",
+     "detail": "trevors@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:17",
+     "reason": "extract:site_email",
+     "detail": "keri@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:18",
+     "reason": "extract:site_email",
+     "detail": "sabrinam@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:19",
+     "reason": "extract:site_email",
+     "detail": "ray@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:20",
+     "reason": "extract:site_email",
+     "detail": "paulm@rantsgroup.com"
+    },
+    {
+     "id": "xr:rantsgroup.com:21",
+     "reason": "extract:site_email",
+     "detail": "darrinr@rantsgroup.com"
+    }
+   ],
+   "seconds": 0.108
+  },
+  {
+   "name": "label",
+   "arrived": 26,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:rantsgroup.com:ACwAABKtIDgBr0gVspO5FMZnaL2RSAvKEIQoaG0",
+     "reason": "label:not_target",
+     "detail": "Director of HR & Administration"
+    },
+    {
+     "id": "web:rantsgroup.com:jeri-snyder",
+     "reason": "label:not_target",
+     "detail": "Residential Rental Department Manager Property Manager"
+    },
+    {
+     "id": "web:rantsgroup.com:dani-pro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rantsgroup.com:ian-zarosinski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rantsgroup.com:jami-topping",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rantsgroup.com:logan-rants",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rantsgroup.com:cecilia-videla",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rantsgroup.com:pierina-olivari",
+     "reason": "label:not_target",
+     "detail": "Property Bookkeeper"
+    },
+    {
+     "id": "web:rantsgroup.com:tyler-nonn",
+     "reason": "label:not_target",
+     "detail": "Residential Marketing & Property Management Assistant"
+    },
+    {
+     "id": "web:rantsgroup.com:noah-wine",
+     "reason": "label:not_target",
+     "detail": "Director of HR & Administration"
+    },
+    {
+     "id": "web:rantsgroup.com:cara-mcneil",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:rantsgroup.com:lisa-mcgrath",
+     "reason": "label:not_target",
+     "detail": "Community Manager Yelm Creek Apartments"
+    },
+    {
+     "id": "web:rantsgroup.com:cecilia-mike",
+     "reason": "label:title_noise",
+     "detail": "Residential Administrative Assistant"
+    },
+    {
+     "id": "web:rantsgroup.com:trevor-swantek",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rantsgroup.com:keri-francisco",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:rantsgroup.com:sabrina-mcclendon",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:rantsgroup.com:ray-jones",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:rantsgroup.com:paul-mathers",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:rantsgroup.com:darrin-race",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rantsgroup.com:ACwAAAk19eQB4ZzapT7VXzYu9yIE5KLT96_ev-I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:rantsgroup.com:danielle-rants",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:rantsgroup.com:zeke-rehn",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.357
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:rantsgroup.com:patrick-rants",
+     "reason": "merge:duplicate",
+     "detail": "li:rantsgroup.com:ACwAAAk19eQB4ZzapT7VXzYu9yIE5KLT96_ev-I"
+    },
+    {
+     "id": "web:rantsgroup.com:danielle-rants",
+     "reason": "merge:duplicate",
+     "detail": "li:rantsgroup.com:ACwAAAkKLDEB2Mji2npgkvKvMoyXHAU_77yogek"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rantsgroup.com:ACwAAAk19eQB4ZzapT7VXzYu9yIE5KLT96_ev-I",
+     "reason": "merge:name_variant",
+     "detail": "Patrick Rants (web:rantsgroup.com:patrick-rants)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001166,
+  "total_usd": 0.0572,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0572,
+  "usd_per_person": 0.0114
+ },
+ "timings": {
+  "total_seconds": 98.532,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.553,
+   "linkedin": 10.819,
+   "website": 68.695,
+   "extract": 0.108,
+   "label": 18.357,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-rantsgroup-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-rantsgroup-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-rantsgroup-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0572,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000311,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rantsgroup.com",
+    "record_id": "8752730e-f8c0-4242-8cd9-c0fce6ab7896",
+    "identity": {
+     "attio_name": "The Rants Group",
+     "site_name": "The Rants Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-rants-group",
+     "linkedin": "https://www.linkedin.com/company/the-rants-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rantsgroup.com/about/our-team/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,327 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-brummelproperties-com",
+ "label": "loop-oct12-b22-find-brummelproperties-com",
+ "started": "2026-10-12T13:06:16Z",
+ "ended": "2026-10-12T13:07:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.642
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:brummelproperties.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:brummelproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.857
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.038
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:brummelproperties.com:0",
+     "reason": "extract:site_email",
+     "detail": "amy@brummelproperties.com"
+    },
+    {
+     "id": "xr:brummelproperties.com:1",
+     "reason": "extract:site_email",
+     "detail": "anthony@brummelproperties.com"
+    },
+    {
+     "id": "xr:brummelproperties.com:2",
+     "reason": "extract:site_email",
+     "detail": "ashley@brummelproperties.com"
+    },
+    {
+     "id": "xr:brummelproperties.com:3",
+     "reason": "extract:site_email",
+     "detail": "cailin@brummelproperties.com"
+    },
+    {
+     "id": "xr:brummelproperties.com:4",
+     "reason": "extract:site_email",
+     "detail": "christopher@brummelproperties.com"
+    },
+    {
+     "id": "xr:brummelproperties.com:6",
+     "reason": "extract:site_email",
+     "detail": "geoff@brummelproperties.com"
+    },
+    {
+     "id": "xr:brummelproperties.com:8",
+     "reason": "extract:site_email",
+     "detail": "has@brummelproperties.com"
+    },
+    {
+     "id": "xr:brummelproperties.com:9",
+     "reason": "extract:site_email",
+     "detail": "heather@brummelproperties.com"
+    }
+   ],
+   "seconds": 0.022
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:brummelproperties.com:ACwAAALROHEBPuz8yIGyOU1D8rFE_l6MVRpOS2U",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "li:brummelproperties.com:ACwAABFt98MBQLU0_d6cUazdkFDhPvo-Qt4bsMk",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "web:brummelproperties.com:geoff-pautsch",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:brummelproperties.com:heather-hernandez",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:brummelproperties.com:ACwAAAZJjCIBM0eBQm0IUTNLLMh4e4PRQ8jSxgw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:brummelproperties.com:amy-biniecki",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:brummelproperties.com:ashley-jungels",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:brummelproperties.com:cailin-leon",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:brummelproperties.com:christopher-holloway",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:brummelproperties.com:ed-warpinski",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:brummelproperties.com:gina-halder",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:brummelproperties.com:has-shah",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:brummelproperties.com:john-dunholter",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 31.955
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000823,
+  "total_usd": 0.0528,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0528,
+  "usd_per_person": 0.0053
+ },
+ "timings": {
+  "total_seconds": 84.515,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.642,
+   "linkedin": 10.857,
+   "website": 41.038,
+   "extract": 0.022,
+   "label": 31.955,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-brummelproperties-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-brummelproperties-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-brummelproperties-com-site-email-facts.json",
+  "site_emails": 6,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0528,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.00041,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "brummelproperties.com",
+    "record_id": "7714a381-176b-404e-86a8-4c159b46b929",
+    "identity": {
+     "attio_name": "Brummel Properties",
+     "site_name": "Brummel Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brummel-properties",
+     "linkedin": "https://www.linkedin.com/company/brummel-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.brummelproperties.com/our-agents/"
+    ],
+    "people_found": 10,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "website": 9,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

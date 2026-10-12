@@ -1,0 +1,381 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-stratprop-com",
+ "label": "loop-oct12-b24-find-stratprop-com",
+ "started": "2026-10-12T13:11:11Z",
+ "ended": "2026-10-12T13:13:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.293
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:stratprop.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:stratprop.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.809
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:stratprop.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 67.111
+  },
+  {
+   "name": "extract",
+   "arrived": 26,
+   "passed": 26,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.162
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:stratprop.com:ACwAABKs-eABXaRK2LHE2Wnd_3Ihr-VtWedmy5w",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "li:stratprop.com:ACwAAAZ5RH8BwyDfBJbbVsG54hbMstPDtEaqAg0",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions and Development"
+    },
+    {
+     "id": "li:stratprop.com:ACwAAAK-OPAB8yCu_hXj-9np97gU0l00f-RpMwI",
+     "reason": "label:not_target",
+     "detail": "Vice President - Human Resources"
+    },
+    {
+     "id": "li:stratprop.com:ACwAAD6egj4Bi3THsS65DkWCMlEKBaDEVoX_7uQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:gary-garcia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:chad-hunt",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:stratprop.com:stormy-lafferty",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:rhonda-lowers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:travis-osborne",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:erik-peckmann",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:dorothy-reyes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:tristina-volesky",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:tom-wilson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:shannon-dulawan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:brandon-loftus",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:brandon-morrissey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:taylor-alves",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:diana-buchheit",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stratprop.com:matt-daniel",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:stratprop.com:conrad-doud",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:stratprop.com:doug-homan",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:stratprop.com:susan-hovey",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:stratprop.com:micheale-mcguire",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:stratprop.com:ashley-montessoro",
+     "reason": "label:not_target",
+     "detail": "Vice President of HR"
+    },
+    {
+     "id": "web:stratprop.com:chloe-oliver",
+     "reason": "label:not_target",
+     "detail": "Marketing Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stratprop.com:ACwAABtgToQBoorT5tnH-6z3OaL7hO_bHIPnSL0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:stratprop.com:brian-foran",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.345
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:stratprop.com:brian-foran",
+     "reason": "merge:duplicate",
+     "detail": "li:stratprop.com:ACwAABtgToQBoorT5tnH-6z3OaL7hO_bHIPnSL0"
+    },
+    {
+     "id": "web:stratprop.com:don-clauson",
+     "reason": "merge:duplicate",
+     "detail": "li:stratprop.com:ACwAAAKwrSsBJncIp59DQsC6auW3bjJZnhbccpI"
+    },
+    {
+     "id": "web:stratprop.com:bob-kosiorek",
+     "reason": "merge:duplicate",
+     "detail": "li:stratprop.com:ACwAAATVUNsB1gYsGBWeQl8CZVuJ9tS370g9hLg"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.086,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0015,
+  "total_usd": 0.0875,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0875,
+  "usd_per_person": 0.0146
+ },
+ "timings": {
+  "total_seconds": 106.72,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.293,
+   "linkedin": 10.809,
+   "website": 67.111,
+   "extract": 0.162,
+   "label": 28.345,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-stratprop-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-stratprop-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0875,
+   "by_kind": {
+    "persona_profile": 0.086,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000457,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "stratprop.com",
+    "record_id": "8882c10a-eca8-4b63-b4e5-910d27a01273",
+    "identity": {
+     "attio_name": "Strat Property Management",
+     "site_name": "Strat Prop",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/strat-property-management-inc.",
+     "linkedin": "https://www.linkedin.com/company/strat-property-management-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://stratprop.com/",
+     "https://stratprop.com/our-team/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,430 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-tarragonpropertyservices-com",
+ "label": "loop-oct12-b23-find-tarragonpropertyservices-com",
+ "started": "2026-10-12T13:06:51Z",
+ "ended": "2026-10-12T13:08:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.182
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:tarragonpropertyservices.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.162
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.214
+  },
+  {
+   "name": "extract",
+   "arrived": 32,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "xr:tarragonpropertyservices.com:16",
+     "reason": "extract:duplicate",
+     "detail": "Brian Pearce / President"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:17",
+     "reason": "extract:duplicate",
+     "detail": "Melinda Wiggs / Senior Regional Manager"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:18",
+     "reason": "extract:duplicate",
+     "detail": "Dave Krueger / Managing Director of Commercial"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:19",
+     "reason": "extract:duplicate",
+     "detail": "Heather Peterson / Director of Compliance and Property Operations"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:20",
+     "reason": "extract:duplicate",
+     "detail": "Bruce Smith / Director of Maintenance"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:21",
+     "reason": "extract:duplicate",
+     "detail": "Kara Thresher / Regional Property Manager"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:22",
+     "reason": "extract:duplicate",
+     "detail": "Michelle Niemeyer / Senior Marketing Manager"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:23",
+     "reason": "extract:duplicate",
+     "detail": "Travis McKenzie / Systems and Technology Platforms Manager"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:24",
+     "reason": "extract:duplicate",
+     "detail": "Temesha Aldridge / Regional Property Manager"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:25",
+     "reason": "extract:duplicate",
+     "detail": "Katy Russell Swan / Regional Property Manager"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:26",
+     "reason": "extract:duplicate",
+     "detail": "Brandi Rider / Commercial Accounting Manager"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:27",
+     "reason": "extract:duplicate",
+     "detail": "Ben Tweet / General Manager- Kent Station & Sunrise Village"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:28",
+     "reason": "extract:duplicate",
+     "detail": "Lori Radniecki / HR Business Partner"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:29",
+     "reason": "extract:duplicate",
+     "detail": "Leilani Banks / Design Associate"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:30",
+     "reason": "extract:duplicate",
+     "detail": "Jennifer Knutsen / Accounts Payable & Residential Accounting Manager"
+    },
+    {
+     "id": "xr:tarragonpropertyservices.com:31",
+     "reason": "extract:duplicate",
+     "detail": "Larry Young / Regional Maintenance Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.066
+  },
+  {
+   "name": "label",
+   "arrived": 35,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:tarragonpropertyservices.com:ACwAABCqFgcBXPimb6KdMxeez9UevtgCAS1YW28",
+     "reason": "label:title_noise",
+     "detail": "Human Resources Business Partner"
+    },
+    {
+     "id": "li:tarragonpropertyservices.com:ACwAABqnKu4BDlnJXRqu1gp4ss61O1WfCYNY8u0",
+     "reason": "label:not_target",
+     "detail": "Managing Director Commercial Division"
+    },
+    {
+     "id": "li:tarragonpropertyservices.com:ACwAAADE8Y8BzIHwHZXSF7QCbJpXz2BK-AHRUKk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tarragonpropertyservices.com:ACwAADh_AFIB1W2--3-B1dQklGTdgmPS9X4w97Y",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance and Property Operations"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:melinda-wiggs",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:dave-krueger",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Commercial"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:heather-peterson",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance and Property Operations"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:bruce-smith",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:kara-thresher",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:michelle-niemeyer",
+     "reason": "label:not_target",
+     "detail": "Senior Marketing Manager"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:travis-mckenzie",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:temesha-aldridge",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:katy-russellswan",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:brandi-rider",
+     "reason": "label:not_target",
+     "detail": "Commercial Accounting Manager"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:ben-tweet",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:lori-radniecki",
+     "reason": "label:title_noise",
+     "detail": "HR Business Partner"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:leilani-banks",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:jennifer-knutsen",
+     "reason": "label:not_target",
+     "detail": "Accounts Payable & Residential Accounting Manager"
+    },
+    {
+     "id": "web:tarragonpropertyservices.com:larry-young",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tarragonpropertyservices.com:ACwAADQ_r8YBNE7IRvHxNyx_Xz5rgS3foZurl3Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tarragonpropertyservices.com:ACwAAD2A3YIBfkuVyxVvKZZwe_dhlPUXOH0hB50",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:tarragonpropertyservices.com:ACwAAGHNPlMB4Gb1zdCsYMBMdLtbDTQNRf4ijXA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:tarragonpropertyservices.com:ACwAAChqn3YBMAMYwiMJ0ZWZfUh88UGstZ50Uy8",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:tarragonpropertyservices.com:ACwAAD7bwHQBeqYyM2KLg0lgqgAMmQRbUku0a5U",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:tarragonpropertyservices.com:ACwAAC90e38Bj_JDspst6z7uTR2DCIAVhubuNrw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 23.036
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:tarragonpropertyservices.com:brian-pearce",
+     "reason": "merge:duplicate",
+     "detail": "li:tarragonpropertyservices.com:ACwAAAF2IBYBDuDt0Myww-akbSGboeCKXAqjtZM"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.12,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001068,
+  "total_usd": 0.1211,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.1211,
+  "usd_per_person": 0.0081
+ },
+ "timings": {
+  "total_seconds": 77.66,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.182,
+   "linkedin": 11.162,
+   "website": 43.214,
+   "extract": 0.066,
+   "label": 23.036,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-tarragonpropertyservices-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-tarragonpropertyservices-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1211,
+   "by_kind": {
+    "persona_profile": 0.12,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000323,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tarragonpropertyservices.com",
+    "record_id": "7f376584-7d30-49d7-8e70-849f97e2bf20",
+    "identity": {
+     "attio_name": "Tarragon Property Services",
+     "site_name": "Tarragon Property Services",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/tarragon-property-services",
+     "linkedin": "https://www.linkedin.com/company/tarragon-property-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 14
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://tarragonpropertyservices.com/about"
+    ],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 12
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 12
+  },
+  "found_via_counts": {
+   "linkedin": 14,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

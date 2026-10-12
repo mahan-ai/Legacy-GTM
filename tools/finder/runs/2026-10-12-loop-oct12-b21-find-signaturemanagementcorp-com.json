@@ -1,0 +1,337 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-signaturemanagementcorp-com",
+ "label": "loop-oct12-b21-find-signaturemanagementcorp-com",
+ "started": "2026-10-12T12:59:25Z",
+ "ended": "2026-10-12T13:00:50Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.353
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:signaturemanagementcorp.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.922
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 47.966
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.025
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:signaturemanagementcorp.com:ACwAAAEaNZIBKAg70sH0c6tILH4gSGw0ojK9CWg",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:signaturemanagementcorp.com:ACwAADvaYm4Bd4amBioCbz3jPN2BTIm5MGHJwp4",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:signaturemanagementcorp.com:ACwAABDnk6kBn2Iw_Fz2ExuF8tyd00FhfqSLpYo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:signaturemanagementcorp.com:ACwAAAHUKFsB3KVzKqSjFi0PTSa-mzES_KiAGH8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:sean-stebbins",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting and Finance"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:mira-roberts",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:kim-fox",
+     "reason": "label:not_target",
+     "detail": "Director of Training and Development"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:jenny-humphries",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:marcus-brooks",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:bobby-reed",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:chrissie-arocho",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant, Tax Credit and Compliance Manager"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:dentrell-hall",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:lauren-smeland",
+     "reason": "label:not_target",
+     "detail": "Lead Bookkeeper"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:jailene-wilson",
+     "reason": "label:not_target",
+     "detail": "Accounts Payable Coordinator"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:jessica-darden",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:signaturemanagementcorp.com:courtney-smith",
+     "reason": "label:not_target",
+     "detail": "Administrative Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:signaturemanagementcorp.com:ACwAACvxiZwBelqytL6pc90EJG9SbZDn27SbHcE",
+     "reason": "label:company_mismatch",
+     "detail": "Signature management group"
+    },
+    {
+     "id": "li:signaturemanagementcorp.com:ACwAACvxiZwBelqytL6pc90EJG9SbZDn27SbHcE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:signaturemanagementcorp.com:ACwAAD8QSiIBYOYqquOqjXVJsWskVQDb47oHvMo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:signaturemanagementcorp.com:ACwAAFEnOFkBoFNl5_PtLIPNer5IRzTt4ZJC56s",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:signaturemanagementcorp.com:ACwAAE9fXKcBB90bam2bc8DbiMXK0LX6itG4SYI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:signaturemanagementcorp.com:ACwAADVQHD0Bh95VaHoJt9XSnM8JcO8C99kNKzo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 23.758
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:signaturemanagementcorp.com:kathy-scott",
+     "reason": "merge:duplicate",
+     "detail": "li:signaturemanagementcorp.com:ACwAAAX9acUBv_hW0NOZq9VYbKezpv5RqaZSlkI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1305,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00081,
+  "total_usd": 0.1313,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.1313,
+  "usd_per_person": 0.0094
+ },
+ "timings": {
+  "total_seconds": 83.024,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.353,
+   "linkedin": 10.922,
+   "website": 47.966,
+   "extract": 0.025,
+   "label": 23.758,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-signaturemanagementcorp-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-signaturemanagementcorp-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1313,
+   "by_kind": {
+    "persona_profile": 0.1305,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.00034,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "signaturemanagementcorp.com",
+    "record_id": "75fccdc6-0d33-4c5f-b461-67162cda1d0f",
+    "identity": {
+     "attio_name": "Signature Management",
+     "site_name": "Signature Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/signature-management-corp",
+     "linkedin": "https://www.linkedin.com/company/signature-management-corp",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 12
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://signaturemanagementcorp.com/leadership/"
+    ],
+    "people_found": 14,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin": 12,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-oxfordcompanies-com",
+ "label": "loop-oct12-b21-find-oxfordcompanies-com",
+ "started": "2026-10-12T12:54:59Z",
+ "ended": "2026-10-12T12:59:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.203
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.397
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:oxfordcompanies.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 41.808
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.128
+  },
+  {
+   "name": "label",
+   "arrived": 28,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:oxfordcompanies.com:ACwAABRScSEBYp8fzTTj2SGmafDF5qSuGnBObQk",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAAOAdQgBLpEz4OhYVxq3bClmVQ5aHf2uPzA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAERaLuoBm-ZwwaWEsiCZnuaq4iAWU2-24Qo",
+     "reason": "label:title_noise",
+     "detail": "Human Resources Business Partner"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAAbqUfYBgkHVL16FPPohoh3Yl7_m86Oxbp0",
+     "reason": "label:board_or_advisor",
+     "detail": "Member of The Board of Advisors"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAADRR-MBNrLCRgeTo8FROTXSLqL2k8BmjQ8",
+     "reason": "label:not_target",
+     "detail": "Leasing Analyst"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAAMXL9gBth4b3YPiqzRHl5blcNn41egpOOc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction Operations"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAABt3KW0Bqwo-WfkqQFPabX1VbAIEmyNSIDE",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAAptuEQB8s6bc1rHRM0xv4q30Pyx00C7T00",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAAXleboB5UM2_rjninUHW29rbc8yv_GxbFQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAABm8mu0BGe9lmONBSRxXRmWSDXrcjZmpLZc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAABwQcwwBAhnRQfvDSWFp_lRi9u-uZ2NJ0zU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAAKnO_kBLSyMCWe6Xw27bomMk8gDbwcKmbw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Real Estate Development"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAABku98BEO1YRRCF6qog2NOsMH0aeALW3Z4",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAB_RgXoByeIeFiulvkt6QT09FfGQsFa_LQQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:oxfordcompanies.com:steve-bokor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:oxfordcompanies.com:terri-brumley",
+     "reason": "label:not_target",
+     "detail": "Commercial Portfolio Manager"
+    },
+    {
+     "id": "web:oxfordcompanies.com:stephanie-neumayer",
+     "reason": "label:not_target",
+     "detail": "Commercial Portfolio Manager"
+    },
+    {
+     "id": "web:oxfordcompanies.com:kris-kolman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:oxfordcompanies.com:terri-boland",
+     "reason": "label:not_target",
+     "detail": "Senior Residential Portfolio Manager"
+    },
+    {
+     "id": "web:oxfordcompanies.com:katie-chase",
+     "reason": "label:not_target",
+     "detail": "Residential Portfolio Manager"
+    },
+    {
+     "id": "web:oxfordcompanies.com:kimberly-spoutz",
+     "reason": "label:not_target",
+     "detail": "Residential Portfolio Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:oxfordcompanies.com:ACwAAAOAdQgBLpEz4OhYVxq3bClmVQ5aHf2uPzA",
+     "reason": "label:company_mismatch",
+     "detail": "Operovia"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAAKh0qsBfh_61P-EBRVMe7pMq7So_ZMg-F8",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAAGk5VUB9lh1qliqeIZSi_O6vJpe36eNex0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:oxfordcompanies.com:ACwAAB_RgXoByeIeFiulvkt6QT09FfGQsFa_LQQ",
+     "reason": "label:company_mismatch",
+     "detail": "Presque Isle Electric & Gas Co-Op"
+    }
+   ],
+   "seconds": 30.343
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:oxfordcompanies.com:neal-warling",
+     "reason": "merge:duplicate",
+     "detail": "li:oxfordcompanies.com:ACwAAAKBwS4B5XCOO10cARvUcylre2WIJ8XOOqI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.131,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001009,
+  "total_usd": 0.132,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.132,
+  "usd_per_person": 0.022
+ },
+ "timings": {
+  "total_seconds": 89.879,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.203,
+   "linkedin": 17.397,
+   "website": 41.808,
+   "extract": 0.128,
+   "label": 30.343,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-oxfordcompanies-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-oxfordcompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.132,
+   "by_kind": {
+    "persona_profile": 0.131,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000489,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "oxfordcompanies.com",
+    "record_id": "748bdfd7-9e0e-4192-bb1a-7872b9cfd008",
+    "identity": {
+     "attio_name": "Oxford Companies",
+     "site_name": "Oxford Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/oxfordcompanies",
+     "linkedin": "https://www.linkedin.com/company/oxfordcompanies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/781811",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://oxfordcompanies.com/",
+     "https://oxfordcompanies.com/commercial-property-management-team/",
+     "https://oxfordcompanies.com/residential-property-management-team/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

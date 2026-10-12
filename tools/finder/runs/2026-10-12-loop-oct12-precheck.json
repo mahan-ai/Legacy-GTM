@@ -1,0 +1,869 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-precheck",
+ "label": "loop-oct12-precheck",
+ "started": "2026-10-12T12:37:21Z",
+ "ended": "2026-10-12T12:53:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 129,
+   "passed": 129,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 129,
+   "passed": 127,
+   "stopped": [
+    {
+     "id": "acct:rentanapt.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (0); attio name shares no word with 'rentanapt'; searched again later, not binned (try 1 of 3)"
+    },
+    {
+     "id": "acct:occmgmt.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (202); attio name shares no word with 'occmgmt'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "flags": [],
+   "seconds": 120.237
+  },
+  {
+   "name": "icp",
+   "arrived": 127,
+   "passed": 103,
+   "stopped": [
+    {
+     "id": "acct:acadiarealty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Soho is a vibrant downtown neighborhood\u2026\""
+    },
+    {
+     "id": "acct:rubensteinpartners.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"focused on office investments throughout the United States.\""
+    },
+    {
+     "id": "acct:sjpproperties.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"Leading real estate developer since 1981.\""
+    },
+    {
+     "id": "acct:avalonhousing.org",
+     "reason": "icp:out_not_pm",
+     "detail": "\"development, construction and management of high-quality, permanently affordable housing\""
+    },
+    {
+     "id": "acct:redico.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"national commercial real estate development, investment, construction, and property management leader\""
+    },
+    {
+     "id": "acct:hertzgroup.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"specializes in the acquisition, marketing and management of exceptional office properties throughout the United States.\""
+    },
+    {
+     "id": "acct:atlanticresi.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"more than a developer\""
+    },
+    {
+     "id": "acct:gaedeke.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"full-service commercial real estate firm\""
+    },
+    {
+     "id": "acct:maconhousing.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"The Macon Housing Authority is a public housing authority chartered under the laws of the State of Georgia in 1938.\""
+    },
+    {
+     "id": "acct:globalholdings-mgmt.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"real estate asset management and investment advisory companies\""
+    },
+    {
+     "id": "acct:keystone-corp.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Keystone Commercial\""
+    },
+    {
+     "id": "acct:tiholdings.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"A leading global commercial real estate investment and development firm with a proven track record of success\""
+    },
+    {
+     "id": "acct:visionrep.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Vision is a fully-integrated commercial real estate investment firm.\""
+    },
+    {
+     "id": "acct:kenwoodmgt.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Kenwood Management owns and manages over 1.4 million square feet of office, flex, and warehouse properties in the Washington, D.C. and Baltimore submarkets.\""
+    },
+    {
+     "id": "acct:hendonproperties.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"A recognized leader in retail development\""
+    },
+    {
+     "id": "acct:jblmgmt.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"commercial real estate company specializing in Retail Shopping Center acquisitions, management, and development.\""
+    },
+    {
+     "id": "acct:premierdevelopment.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"Premier Development is a builder of new homes, luxury apartment rentals, active adult/55+ communities in the Somerset County NJ & Franklin Township areas.\""
+    },
+    {
+     "id": "acct:iacproperties.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Class A industrial warehouse/distribution properties\""
+    },
+    {
+     "id": "acct:mpnashville615.com",
+     "reason": "icp:out_hoa",
+     "detail": "\"Managing Homeowner Associations, Condominium Associations and Commercial Rentals.\""
+    },
+    {
+     "id": "acct:primew.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"developing and managing commercial real estate properties throughout Colorado.\""
+    },
+    {
+     "id": "acct:exdogroup.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Oversees the investment and management of commercial properties throughout the Denver metro area.\""
+    },
+    {
+     "id": "acct:pasterprop.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"At Paster, we\u2019ve owned and developed properties in the Twin Cities for more than 70 years.\""
+    },
+    {
+     "id": "acct:pricere.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Property Type: Industrial\""
+    },
+    {
+     "id": "acct:chiofaro.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"A leading Boston-Based commercial real estate holding group.\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:fingercompanies.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:tjbc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Commercial & Residential Real Estate Services\""
+    },
+    {
+     "id": "acct:gy-properties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:broadmanagementgroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:thedomaincos.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management, and leasing\""
+    },
+    {
+     "id": "acct:equuspartners.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:michelsonrealty.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:oxfordcompanies.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:continentalmgt.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:davidsbrown.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:cornerstoneresidentialmgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Professional Property Management\""
+    },
+    {
+     "id": "acct:signaturemanagementcorp.com",
+     "reason": "icp:in_icp",
+     "detail": "\"regional leader in property management and development\""
+    },
+    {
+     "id": "acct:srsacommercial.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:rpmgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"owner-operated properties employs on-site staff, including qualified leasing and maintenance personnel\""
+    },
+    {
+     "id": "acct:postrents.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:lamarcompanies.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:realtyoperations.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:beaconmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily residential housing sector\""
+    },
+    {
+     "id": "acct:kcm.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:venturainvestmentco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartment Communities that People are Proud to Call Home\""
+    },
+    {
+     "id": "acct:thecapitalrealty.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:vintagerealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Managed Property Portfolio Apartments for Rent\""
+    },
+    {
+     "id": "acct:hbgltd.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We specialize in managing and developing residential and commercial properties.\""
+    },
+    {
+     "id": "acct:linkapm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily property and community association management firm\""
+    },
+    {
+     "id": "acct:milfordmgmt.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:ymcorp.com",
+     "reason": "icp:in_icp",
+     "detail": "\"residential apartment management\""
+    },
+    {
+     "id": "acct:ovationco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Ovation is a Las Vegas-based property management and development company operating apartment communities across the valley\""
+    },
+    {
+     "id": "acct:tarragonpropertyservices.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Pacific Northwest leader in residential and commercial property management\""
+    },
+    {
+     "id": "acct:promarkpartners.com",
+     "reason": "icp:in_icp",
+     "detail": "\"158 unit luxury apartment community\""
+    },
+    {
+     "id": "acct:impactmhc.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:provencere.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in multi-family assets\""
+    },
+    {
+     "id": "acct:nationwidehousingcorporation.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of multifamily residential and commercial properties\""
+    },
+    {
+     "id": "acct:qpmgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential management company that specializes in HUD, tax-credit, and municipal developments.\""
+    },
+    {
+     "id": "acct:hawkinscompanies.com",
+     "reason": "icp:in_icp",
+     "detail": "\"With decades of experience in multifamily, retail, charter schools, hospitality and self-storage\""
+    },
+    {
+     "id": "acct:palms.net",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:q10pa.com",
+     "reason": "icp:in_icp",
+     "detail": "\"provides residents with the best quality, most comforting and exceptional living experience possible.\""
+    },
+    {
+     "id": "acct:flatslife.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of residential properties\""
+    },
+    {
+     "id": "acct:rockwellpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"efficiently managing their properties\""
+    },
+    {
+     "id": "acct:stratprop.com",
+     "reason": "icp:in_icp",
+     "detail": "\"providing residential, commercial, and self storage management services.\""
+    },
+    {
+     "id": "acct:medve.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in multi-family investments and the management of our communities.\""
+    },
+    {
+     "id": "acct:buchbinderwarren.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We offer a wealth of experience in apartment rentals, co-op and condo sales, commercial sales and leasing, as well as building management.\""
+    },
+    {
+     "id": "acct:cambridgemgmt.net",
+     "reason": "icp:in_icp",
+     "detail": "\"provides quality management for affordable housing communities across the United States\""
+    },
+    {
+     "id": "acct:ashforth.com",
+     "reason": "icp:in_icp",
+     "detail": "\"owns, develops, and invests in commercial and multifamily assets, and provides third-party services including asset and property management\""
+    },
+    {
+     "id": "acct:dweckproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Dweck Properties offers apartments for rent in Washington DC metro area.\""
+    },
+    {
+     "id": "acct:livingwellhomes.com",
+     "reason": "icp:in_icp",
+     "detail": "\"providing residents with comfortable and affordable rental homes and apartments\""
+    },
+    {
+     "id": "acct:lives2residential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Discover unique communities, beautifully styled apartments, and stellar service from our seasoned teams.\""
+    },
+    {
+     "id": "acct:newforum.net",
+     "reason": "icp:in_icp",
+     "detail": "\"currently manage over 1 million SF of mixed-use commercial, multi-family, senior living & hospitality.\""
+    },
+    {
+     "id": "acct:ecigroups.com",
+     "reason": "icp:in_icp",
+     "detail": "\"innovation and performance in the multifamily industry.\""
+    },
+    {
+     "id": "acct:balkebrown.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Multi-family\""
+    },
+    {
+     "id": "acct:thayerassociates.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:graycapitalllc.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:parkgrovellc.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:rozeboomcompany.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:weststarproperty.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:woodbranch.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:silverpropertygroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:bestproperty4u.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:guardian.nyc",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:ajclarkenyc.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:pfefferle.biz",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:hunterlansing.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:advantage-management.com",
+     "reason": "icp:unclear",
+     "detail": "reply was not a JSON object: '{\"verdict\": \"unclear\", \"evidence\": \"[j2\\x12!l\"}'"
+    },
+    {
+     "id": "acct:pierceproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"For over 35 years our company has been providing quality apartments and townhomes.\""
+    },
+    {
+     "id": "acct:davispropertymanagement.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:corvusiq.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Excellence in property management, real estate asset management, and affordable housing compliance management.\""
+    },
+    {
+     "id": "acct:mergemanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Merge Management is a professional apartment property management company focused providing a full range of services for market-rate and affordable apartments in the Southeastern region of the United S\""
+    },
+    {
+     "id": "acct:meredithmanagement.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:reddoorcompany.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:harbormgmt.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:scottmanagementinc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"currently manages a portfolio of garden and high rise communities, totaling over 4,200 apartment homes in the Washington Metropolitan Area.\""
+    },
+    {
+     "id": "acct:atlasgroupmgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"supported multifamily and mixed\u2011use properties across Greater Boston\""
+    },
+    {
+     "id": "acct:nrstr.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Our company builds and owns residential properties in New York City.\""
+    },
+    {
+     "id": "acct:greentreepmco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We update our apartments to contemporary standards\""
+    },
+    {
+     "id": "acct:brummelproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:pollardandbagby.com",
+     "reason": "icp:in_icp",
+     "detail": "\"expertise in property management, leasing, and sales solutions for both residential and commercial clients\""
+    },
+    {
+     "id": "acct:foxfieldrealestate.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:rootpg.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specialists for multifamily and mixed-use real estate\""
+    },
+    {
+     "id": "acct:dakotapacific.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:cigcommunities.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We own or manage more than 1,200 multifamily homes\""
+    },
+    {
+     "id": "acct:mainepropertiesllc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manage a full spectrum of day-to-day short term and long term property management needs.\""
+    },
+    {
+     "id": "acct:jg-realestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in leasing and Philadelphia property management\""
+    },
+    {
+     "id": "acct:parallelcapitalpartners.com",
+     "reason": "icp:in_icp",
+     "detail": "\"focused on industrial, multi-family, mixed-use, office and retail opportunities\""
+    },
+    {
+     "id": "acct:knottrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Number of apartments developed / owned / managed / leased by Knott Realty.\""
+    },
+    {
+     "id": "acct:walkerholder.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Finding the perfect apartment home for you and your family is easy.\""
+    },
+    {
+     "id": "acct:brittaincommercial.net",
+     "reason": "icp:in_icp",
+     "detail": "\"management of small to large rental properties.\""
+    },
+    {
+     "id": "acct:eastbanc.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:redoakproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"offers apartment rentals with great amenities.\""
+    },
+    {
+     "id": "acct:firstmidwestgroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"First Midwest Rentals is the Rockford Region\u2019s leader in luxury rental homes.\""
+    },
+    {
+     "id": "acct:rantsgroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Management\""
+    },
+    {
+     "id": "acct:montechristocommunities.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Homes for Rent\""
+    },
+    {
+     "id": "acct:hobanmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multi-family rental property management systems\""
+    },
+    {
+     "id": "acct:landmarkcommunities.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Landmark Communities operate and manage four unique, pet friendly apartment communities located in Allentown, Bethlehem, Emmaus and Macungie.\""
+    },
+    {
+     "id": "acct:keenermanage.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:schermerhorn-realestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Managing Multi-Family Rental Properties, Commercial Properties & Community Associations Since 1967\""
+    },
+    {
+     "id": "acct:vrgmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Upscale apartment communities where residents come first.\""
+    },
+    {
+     "id": "acct:wallackmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"serves a diversified portfolio of high-end luxury residential cooperative, condominium and rental properties\""
+    },
+    {
+     "id": "acct:statestreetproperties.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:eatonrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"With experience managing hundreds of properties, we help landlords minimize vacancies, attract exceptional tenants, and maintain impeccable homes.\""
+    },
+    {
+     "id": "acct:brauserealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"acquisition, management, and development of premium, strategically located commercial and residential real estate assets\""
+    },
+    {
+     "id": "acct:travishyde.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Ithaca, NY Rentals\""
+    },
+    {
+     "id": "acct:thompsonmichie.com",
+     "reason": "icp:in_icp",
+     "detail": "\"16 apartment communities with over 5,000 apartment homes in 6 US states\""
+    },
+    {
+     "id": "acct:dollingerproperties.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:rubenco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"undertaken the development and management of premier commercial and residential properties\""
+    }
+   ],
+   "seconds": 291.099
+  }
+ ],
+ "cost": {
+  "total_usd": 0.019021,
+  "llm_usd": 0.019021,
+  "accounts": 129
+ },
+ "timings": {
+  "total_seconds": 411.336,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 120.237,
+   "icp": 291.099
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 127,
+    "retry": 2
+   },
+   "linkedin_actions": {
+    "keep": 129
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [
+    {
+     "domain": "rentanapt.com",
+     "attio_name": "Management Support",
+     "detail": "homepage not read (0); attio name shares no word with 'rentanapt'; searched again later, not binned (try 1 of 3)"
+    },
+    {
+     "domain": "occmgmt.com",
+     "attio_name": "Occidental Management",
+     "detail": "homepage not read (202); attio name shares no word with 'occmgmt'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "confirmed_by": {
+    "attio_name": 123,
+    "site": 4,
+    "none": 2
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 93,
+   "verdicts": {
+    "in_icp": 64,
+    "out_commercial": 16,
+    "unclear": 5,
+    "out_not_pm": 7,
+    "out_hoa": 1
+   },
+   "not_asked": {
+    "icp_status set": 16,
+    "no text": 18
+   },
+   "out": [
+    {
+     "domain": "acadiarealty.com",
+     "verdict": "out_commercial",
+     "evidence": "Soho is a vibrant downtown neighborhood\u2026"
+    },
+    {
+     "domain": "rubensteinpartners.com",
+     "verdict": "out_commercial",
+     "evidence": "focused on office investments throughout the United States."
+    },
+    {
+     "domain": "sjpproperties.com",
+     "verdict": "out_not_pm",
+     "evidence": "Leading real estate developer since 1981."
+    },
+    {
+     "domain": "avalonhousing.org",
+     "verdict": "out_not_pm",
+     "evidence": "development, construction and management of high-quality, permanently affordable housing"
+    },
+    {
+     "domain": "redico.com",
+     "verdict": "out_commercial",
+     "evidence": "national commercial real estate development, investment, construction, and property management leader"
+    },
+    {
+     "domain": "hertzgroup.com",
+     "verdict": "out_commercial",
+     "evidence": "specializes in the acquisition, marketing and management of exceptional office properties throughout the United States."
+    },
+    {
+     "domain": "atlanticresi.com",
+     "verdict": "out_not_pm",
+     "evidence": "more than a developer"
+    },
+    {
+     "domain": "gaedeke.com",
+     "verdict": "out_commercial",
+     "evidence": "full-service commercial real estate firm"
+    },
+    {
+     "domain": "maconhousing.com",
+     "verdict": "out_not_pm",
+     "evidence": "The Macon Housing Authority is a public housing authority chartered under the laws of the State of Georgia in 1938."
+    },
+    {
+     "domain": "globalholdings-mgmt.com",
+     "verdict": "out_commercial",
+     "evidence": "real estate asset management and investment advisory companies"
+    },
+    {
+     "domain": "keystone-corp.com",
+     "verdict": "out_commercial",
+     "evidence": "Keystone Commercial"
+    },
+    {
+     "domain": "tiholdings.com",
+     "verdict": "out_not_pm",
+     "evidence": "A leading global commercial real estate investment and development firm with a proven track record of success"
+    },
+    {
+     "domain": "visionrep.com",
+     "verdict": "out_commercial",
+     "evidence": "Vision is a fully-integrated commercial real estate investment firm."
+    },
+    {
+     "domain": "kenwoodmgt.com",
+     "verdict": "out_commercial",
+     "evidence": "Kenwood Management owns and manages over 1.4 million square feet of office, flex, and warehouse properties in the Washington, D.C. and Baltimore submarkets."
+    },
+    {
+     "domain": "hendonproperties.com",
+     "verdict": "out_commercial",
+     "evidence": "A recognized leader in retail development"
+    },
+    {
+     "domain": "jblmgmt.com",
+     "verdict": "out_commercial",
+     "evidence": "commercial real estate company specializing in Retail Shopping Center acquisitions, management, and development."
+    },
+    {
+     "domain": "premierdevelopment.com",
+     "verdict": "out_not_pm",
+     "evidence": "Premier Development is a builder of new homes, luxury apartment rentals, active adult/55+ communities in the Somerset County NJ & Franklin Township areas."
+    },
+    {
+     "domain": "iacproperties.com",
+     "verdict": "out_commercial",
+     "evidence": "Class A industrial warehouse/distribution properties"
+    },
+    {
+     "domain": "mpnashville615.com",
+     "verdict": "out_hoa",
+     "evidence": "Managing Homeowner Associations, Condominium Associations and Commercial Rentals."
+    },
+    {
+     "domain": "primew.com",
+     "verdict": "out_commercial",
+     "evidence": "developing and managing commercial real estate properties throughout Colorado."
+    },
+    {
+     "domain": "exdogroup.com",
+     "verdict": "out_commercial",
+     "evidence": "Oversees the investment and management of commercial properties throughout the Denver metro area."
+    },
+    {
+     "domain": "pasterprop.com",
+     "verdict": "out_not_pm",
+     "evidence": "At Paster, we\u2019ve owned and developed properties in the Twin Cities for more than 70 years."
+    },
+    {
+     "domain": "pricere.com",
+     "verdict": "out_commercial",
+     "evidence": "Property Type: Industrial"
+    },
+    {
+     "domain": "chiofaro.com",
+     "verdict": "out_commercial",
+     "evidence": "A leading Boston-Based commercial real estate holding group."
+    }
+   ],
+   "usd": 0.019021,
+   "cap_usd": 0.5
+  }
+ }
+}

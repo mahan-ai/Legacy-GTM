@@ -1,0 +1,336 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-eastbanc-com",
+ "label": "loop-oct12-b23-find-eastbanc-com",
+ "started": "2026-10-12T13:10:39Z",
+ "ended": "2026-10-12T13:12:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.284
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:eastbanc.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.774
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:eastbanc.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:eastbanc.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 64.099
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:eastbanc.com:0",
+     "reason": "extract:site_email",
+     "detail": "alanier@eastbanc.com"
+    }
+   ],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:eastbanc.com:ACwAAA0UGXIBUJR25282Y_KiGlyBIC9V-aw6crw",
+     "reason": "label:not_target",
+     "detail": "Executive Director Marketing"
+    },
+    {
+     "id": "li:eastbanc.com:ACwAAAbSlkYBDB-vfzVBfXlVSCHQu703YtM-0l8",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Development"
+    },
+    {
+     "id": "li:eastbanc.com:ACwAAAMaV0gBybwNL8VBvz_6Ga-KLgppSHL-Iio",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the President"
+    },
+    {
+     "id": "li:eastbanc.com:ACwAAALeo8cBOBtIiXK6CKYqoKFqgVUNRFtfDBw",
+     "reason": "label:title_noise",
+     "detail": "Senior Executive Assistant to the President"
+    },
+    {
+     "id": "li:eastbanc.com:ACwAAATLeSYBXR1weabfHui-dQnYEZhDmRuiuJo",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "li:eastbanc.com:ACwAAAdDS9IBU5DZBEZK6H1g1OieO9YGvVR9DSc",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the President"
+    },
+    {
+     "id": "li:eastbanc.com:ACwAAAV9B1sBQ3-OB56hdkXt-CnKvoWp2VbNahg",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "web:eastbanc.com:nadine-lanierarsenyev",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Marketing"
+    },
+    {
+     "id": "web:eastbanc.com:brian-whitener",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Head of Acquisitions"
+    },
+    {
+     "id": "web:eastbanc.com:hope-richardson",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Development"
+    },
+    {
+     "id": "web:eastbanc.com:stephan-schindler",
+     "reason": "label:not_target",
+     "detail": "Vice President, Construction"
+    },
+    {
+     "id": "web:eastbanc.com:jennifer-rappe",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "web:eastbanc.com:joe-widmayer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:eastbanc.com:alex-smith",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "web:eastbanc.com:george-rizk",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Construction"
+    },
+    {
+     "id": "web:eastbanc.com:sabine-kraut",
+     "reason": "label:not_target",
+     "detail": "Director - Asset Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:eastbanc.com:ACwAAADHsoUBkoH2faCKQXjHNKf834zaSanMcEc",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:eastbanc.com:ACwAAAB8aO0BMRVTL2X-RqqmNhuAh9GjDPRaTkk",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 18.873
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:eastbanc.com:anthony-lanier",
+     "reason": "merge:duplicate",
+     "detail": "li:eastbanc.com:ACwAAAQZ23YBuZBHElLrjeOn_zVFzJQH3SwqOKs"
+    },
+    {
+     "id": "web:eastbanc.com:philippe-lanier",
+     "reason": "merge:duplicate",
+     "detail": "li:eastbanc.com:ACwAAAAe0BkB6rT8d7GyreG_4jNFv7l2t8AoopI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.088,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001058,
+  "total_usd": 0.0961,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0961,
+  "usd_per_person": 0.0192
+ },
+ "timings": {
+  "total_seconds": 135.038,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 41.284,
+   "linkedin": 10.774,
+   "website": 64.099,
+   "extract": 0.008,
+   "label": 18.873,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-eastbanc-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-eastbanc-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-eastbanc-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0961,
+   "by_kind": {
+    "persona_profile": 0.088,
+    "exa_search": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000255,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "eastbanc.com",
+    "record_id": "85493beb-07aa-4a84-b5fb-1d33ce8ca308",
+    "identity": {
+     "attio_name": "Eastbanc",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/eastbanc",
+     "linkedin": "https://www.linkedin.com/company/eastbanc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://eastbanc.com/about",
+     "https://eastbanc.com/about/item/id/7"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,589 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-vintagerealty-com",
+ "label": "loop-oct12-b22-find-vintagerealty-com",
+ "started": "2026-10-12T13:03:33Z",
+ "ended": "2026-10-12T13:06:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.676
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:vintagerealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:vintagerealty.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.868
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:vintagerealty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 156.039
+  },
+  {
+   "name": "extract",
+   "arrived": 47,
+   "passed": 46,
+   "stopped": [
+    {
+     "id": "xr:vintagerealty.com:40",
+     "reason": "extract:duplicate",
+     "detail": "David H. Alexander / General Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:vintagerealty.com:0",
+     "reason": "extract:site_email",
+     "detail": "csusilovich@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:1",
+     "reason": "extract:site_email",
+     "detail": "barmstrong@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:2",
+     "reason": "extract:site_email",
+     "detail": "mberlin@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:3",
+     "reason": "extract:site_email",
+     "detail": "jbrady@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:4",
+     "reason": "extract:site_email",
+     "detail": "hbransford@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:5",
+     "reason": "extract:site_email",
+     "detail": "cchilds@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:6",
+     "reason": "extract:site_email",
+     "detail": "atemery@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:8",
+     "reason": "extract:site_email",
+     "detail": "kgibson@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:9",
+     "reason": "extract:site_email",
+     "detail": "pmassey@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:10",
+     "reason": "extract:site_email",
+     "detail": "mmorrison@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:11",
+     "reason": "extract:site_email",
+     "detail": "aquerbes@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:12",
+     "reason": "extract:site_email",
+     "detail": "msauls@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:13",
+     "reason": "extract:site_email",
+     "detail": "tunderwood@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:22",
+     "reason": "extract:site_email",
+     "detail": "jtrudeau@vintagerealty.com"
+    },
+    {
+     "id": "xr:vintagerealty.com:46",
+     "reason": "extract:site_email",
+     "detail": "kbriggs@vintagerealty.com"
+    }
+   ],
+   "seconds": 0.33
+  },
+  {
+   "name": "label",
+   "arrived": 68,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "li:vintagerealty.com:ACwAAAJl1rgBrmD5hNYFzNMTPWj2q5cXPhy2G-o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:vintagerealty.com:ACwAAE3-dNkBGrv1wF3EP7ViX5-qCI6bTQAun9o",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:vintagerealty.com:ACwAABrMdVEBgy7od_BCfGt00I00ERsH8a62XlA",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development & Acquisitions"
+    },
+    {
+     "id": "li:vintagerealty.com:ACwAADBijUkB4ev6Uj_w6EzOW5qYzSeiU-vdCQg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:brad-armstrong",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:michael-berlin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:jason-brady",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:hilary-bransford",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:claire-childs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:at-emery",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:archerfrierson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:kaylee-gibson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:peyton-massey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:michael-morrison",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:andrew-querbes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:michele-sauls",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:trey-underwood",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:kelly-killian",
+     "reason": "label:not_target",
+     "detail": "Director of Commercial Property Management"
+    },
+    {
+     "id": "web:vintagerealty.com:jan-johnson",
+     "reason": "label:not_target",
+     "detail": "Senior Commercial Property Manager"
+    },
+    {
+     "id": "web:vintagerealty.com:claudia-scott",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:vintagerealty.com:alexis-horton",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:vintagerealty.com:pamela-lewallen",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:vintagerealty.com:joe-trice",
+     "reason": "label:not_target",
+     "detail": "Building Maintenance Engineer Manager"
+    },
+    {
+     "id": "web:vintagerealty.com:caroline-haynes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:jett-trudeau",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:angela-kirkpatrick",
+     "reason": "label:not_target",
+     "detail": "Lease Administrator"
+    },
+    {
+     "id": "web:vintagerealty.com:tristann-longoria",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:laura-brabham",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Property Manager - Multifamily"
+    },
+    {
+     "id": "web:vintagerealty.com:monica-may",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Property Manager - Multifamily"
+    },
+    {
+     "id": "web:vintagerealty.com:micah-brabham",
+     "reason": "label:not_target",
+     "detail": "Director of Multifamily Maintenance"
+    },
+    {
+     "id": "web:vintagerealty.com:grayson-nale",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:ty-touvell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:billy-slagle",
+     "reason": "label:not_target",
+     "detail": "Multifamily Regional Maintenance Supervisor"
+    },
+    {
+     "id": "web:vintagerealty.com:van-simpson",
+     "reason": "label:not_target",
+     "detail": "Multifamily Regional Maintenance Supervisor"
+    },
+    {
+     "id": "web:vintagerealty.com:dedrick-crockett",
+     "reason": "label:not_target",
+     "detail": "Southeast Area Maintenance Supervisor - Multifamily"
+    },
+    {
+     "id": "web:vintagerealty.com:logan-barmore",
+     "reason": "label:not_target",
+     "detail": "Multifamily Operations Manager"
+    },
+    {
+     "id": "web:vintagerealty.com:adam-ward",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vintagerealty.com:imani-linn",
+     "reason": "label:title_noise",
+     "detail": "Multifamily Administrative Assistant"
+    },
+    {
+     "id": "web:vintagerealty.com:tayllor-longoria",
+     "reason": "label:title_noise",
+     "detail": "Multi-Family Administrative Assistant"
+    },
+    {
+     "id": "web:vintagerealty.com:kent-peters",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:vintagerealty.com:robby-davis",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:vintagerealty.com:harlan-chumley",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development and Acquisitions"
+    },
+    {
+     "id": "web:vintagerealty.com:jessica-heyward",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:vintagerealty.com:tamekia-pearson",
+     "reason": "label:not_target",
+     "detail": "HR Coordinator"
+    },
+    {
+     "id": "web:vintagerealty.com:kelsi-briggs",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:vintagerealty.com:ACwAACaJ35IBHvHvokSi5D3Rb_ovNwz9O-ZskgQ",
+     "reason": "label:company_mismatch",
+     "detail": "Vintage Global Realty Ltd"
+    },
+    {
+     "id": "li:vintagerealty.com:ACwAACaJ35IBHvHvokSi5D3Rb_ovNwz9O-ZskgQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vintagerealty.com:ACwAADpyoh0BCMKdDZDqVHSGx2Vu3CvGy4hbBXo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vintagerealty.com:ACwAAAiqN6UBChpWx737ZOzZ-yYxypFHX3VyF4c",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    }
+   ],
+   "seconds": 24.759
+  },
+  {
+   "name": "merge",
+   "arrived": 23,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "web:vintagerealty.com:alvin-childs",
+     "reason": "merge:duplicate",
+     "detail": "li:vintagerealty.com:ACwAAAShvowB7KuYCGDEVx7PM-0XmoF4sieWhGQ"
+    },
+    {
+     "id": "web:vintagerealty.com:spencer-lamb",
+     "reason": "merge:duplicate",
+     "detail": "li:vintagerealty.com:ACwAAAbDgXoBQo63WF3qk6XweYTvzCOFW1QXhWA"
+    },
+    {
+     "id": "web:vintagerealty.com:dan-charchian",
+     "reason": "merge:duplicate",
+     "detail": "li:vintagerealty.com:ACwAAAf8_swBHB56ymTyiqGMjTnMMvte7M71gkA"
+    },
+    {
+     "id": "web:vintagerealty.com:chris-susilovich",
+     "reason": "merge:duplicate",
+     "detail": "li:vintagerealty.com:ACwAAAiqN6UBChpWx737ZOzZ-yYxypFHX3VyF4c"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:vintagerealty.com:ACwAAAf8_swBHB56ymTyiqGMjTnMMvte7M71gkA",
+     "reason": "merge:name_variant",
+     "detail": "Dan Charchian (web:vintagerealty.com:dan-charchian)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.136,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001876,
+  "total_usd": 0.1379,
+  "accounts_searched": 1,
+  "people": 19,
+  "usd_per_account": 0.1379,
+  "usd_per_person": 0.0073
+ },
+ "timings": {
+  "total_seconds": 197.673,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 5.676,
+   "linkedin": 10.868,
+   "website": 156.039,
+   "extract": 0.33,
+   "label": 24.759,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-vintagerealty-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-vintagerealty-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-vintagerealty-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1379,
+   "by_kind": {
+    "persona_profile": 0.136,
+    "llm_extract": 0.0015,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000368,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "vintagerealty.com",
+    "record_id": "7bff82c7-b39d-4a93-adae-7ef66cfda90d",
+    "identity": {
+     "attio_name": "Vintage Realty Company",
+     "site_name": "Vintage Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/vintage-realty-company",
+     "linkedin": "https://www.linkedin.com/company/vintage-realty-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 13
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.vintagerealty.com/full-staff-list/",
+     "https://www.vintagerealty.com/our-staff/brokerage-leasing-agents-2-0/",
+     "https://www.vintagerealty.com/our-staff/property-asset-managers-2-0/"
+    ],
+    "people_found": 19,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of leasing": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of leasing": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 14,
+   "linkedin, website": 4,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

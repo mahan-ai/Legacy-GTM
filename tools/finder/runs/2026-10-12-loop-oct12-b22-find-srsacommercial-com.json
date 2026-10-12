@@ -1,0 +1,392 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-srsacommercial-com",
+ "label": "loop-oct12-b22-find-srsacommercial-com",
+ "started": "2026-10-12T13:01:37Z",
+ "ended": "2026-10-12T13:03:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.244
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.942
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:srsacommercial.com",
+     "reason": "website:unreadable",
+     "detail": "15"
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:srsacommercial.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:srsacommercial.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 10.843
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:srsacommercial.com:ACwAAAzXBakBje5WLJKB_bac_OKsRfm0-UvVjMM",
+     "reason": "label:not_target",
+     "detail": "Sales and Leasing Associate"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAJmf7MBqtiX3XEZmCTAThO8Vs2UPtph7Z4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAA0vZtgBrzx4ffKVxGu-_1MZntWBY88fx04",
+     "reason": "label:not_target",
+     "detail": "Sales and Leasing Associate"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAGMirsBXIA0t1spF0WuS4XoblEIc2Wti58",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:srsacommercial.com:ACwAAAGhZtQBKpnoz13qne_gyvJaMPuHJK0Lw8s",
+     "reason": "label:company_mismatch",
+     "detail": "SRSA Commercial Real Estate"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAGhZtQBKpnoz13qne_gyvJaMPuHJK0Lw8s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAJ2p0EBdJIPhXI67UtR64Qye5D4_0jsnQ8",
+     "reason": "label:company_mismatch",
+     "detail": "SRSA Commercial Real Estate"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAJ2p0EBdJIPhXI67UtR64Qye5D4_0jsnQ8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAADyKlQBx9tfyShrSIkn1PnpDDI1eCvOVRo",
+     "reason": "label:company_mismatch",
+     "detail": "SRSA Commercial Real Estate, Inc."
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAADyKlQBx9tfyShrSIkn1PnpDDI1eCvOVRo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAABJgNsB4va0ZGnsnh5fHQBNxd94HrK1O30",
+     "reason": "label:company_mismatch",
+     "detail": "SRSA Commercial Real Estate, Inc."
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAABJgNsB4va0ZGnsnh5fHQBNxd94HrK1O30",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAEH9MsBWX_55JLnfnmd5QyWf5AHQ5WURso",
+     "reason": "label:company_mismatch",
+     "detail": "SRSA Commercial Real Estate"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAEH9MsBWX_55JLnfnmd5QyWf5AHQ5WURso",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAWbtgQBwHKfTYUSmMPN2CMAyOCHHS9x0zI",
+     "reason": "label:company_mismatch",
+     "detail": "SRSA Commercial Real Estate"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAWbtgQBwHKfTYUSmMPN2CMAyOCHHS9x0zI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAACKt7owBpj88Ovc7XA5o0NVZOdi3HQ985_4",
+     "reason": "label:company_mismatch",
+     "detail": "SRSA Commercial Real Estate"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAACKt7owBpj88Ovc7XA5o0NVZOdi3HQ985_4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAEV-MdUBRJNBKs2D5lW0pTXMongNKHUqWVc",
+     "reason": "label:company_mismatch",
+     "detail": "SRSA Commercial Real Estate"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAEV-MdUBRJNBKs2D5lW0pTXMongNKHUqWVc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAC9_4esBTqAR8f-JXV2X3DFFIYrANhgQxXg",
+     "reason": "label:company_mismatch",
+     "detail": "SRSA Commercial Real Estate"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAC9_4esBTqAR8f-JXV2X3DFFIYrANhgQxXg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAKohXsBA9IKsAC1azXd5H_6zasis_B0Mak",
+     "reason": "label:company_mismatch",
+     "detail": "SRSA Commercial Real Estate"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAKohXsBA9IKsAC1azXd5H_6zasis_B0Mak",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAABkk8hQBlyb3rsPqe7XQAWRYID-5uLXO9U8",
+     "reason": "label:company_mismatch",
+     "detail": "SRSA Commercial Real Estate"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAABkk8hQBlyb3rsPqe7XQAWRYID-5uLXO9U8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAp_73gBIVjoq_M0AvL_CioVBoJUNBK4NoI",
+     "reason": "label:company_mismatch",
+     "detail": "Srsa Gulf South Management"
+    },
+    {
+     "id": "li:srsacommercial.com:ACwAAAp_73gBIVjoq_M0AvL_CioVBoJUNBK4NoI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.982
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:srsacommercial.com:ACwAAABJgNsB4va0ZGnsnh5fHQBNxd94HrK1O30",
+     "reason": "merge:duplicate",
+     "detail": "li:srsacommercial.com:ACwAAADyKlQBx9tfyShrSIkn1PnpDDI1eCvOVRo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:srsacommercial.com:ACwAAABJgNsB4va0ZGnsnh5fHQBNxd94HrK1O30",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:srsacommercial.com:ACwAAADyKlQBx9tfyShrSIkn1PnpDDI1eCvOVRo"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:srsacommercial.com",
+     "reason": "result:source_failed",
+     "detail": "website:unreadable"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.108,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00032,
+  "total_usd": 0.1153,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1153,
+  "usd_per_person": 0.0096
+ },
+ "timings": {
+  "total_seconds": 86.011,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 41.244,
+   "linkedin": 10.942,
+   "website": 10.843,
+   "extract": 0.0,
+   "label": 22.982,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-srsacommercial-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-srsacommercial-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1153,
+   "by_kind": {
+    "persona_profile": 0.108,
+    "exa_search": 0.007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.00032,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "srsacommercial.com",
+    "record_id": "75fd17f5-9918-4f41-9319-34aa7bbf3f8f",
+    "identity": {
+     "attio_name": "Srsa Real Estate",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/srsa-commercial-real-estate",
+     "linkedin": "https://www.linkedin.com/company/srsa-commercial-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 8
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:unreadable",
+    "pages": [],
+    "people_found": 12,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of leasing": 2,
+     "Head of operations": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of leasing": 2,
+   "Head of operations": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 12
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "srsacommercial.com",
+    "detail": "website:unreadable",
+    "people_found": 12
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

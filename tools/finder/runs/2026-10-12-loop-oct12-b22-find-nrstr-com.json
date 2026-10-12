@@ -1,0 +1,252 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-nrstr-com",
+ "label": "loop-oct12-b22-find-nrstr-com",
+ "started": "2026-10-12T13:05:47Z",
+ "ended": "2026-10-12T13:06:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.521
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:nrstr.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:nrstr.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.922
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 44.118
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:nrstr.com:margarat-chao",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nrstr.com:ACwAAA0yScwBdO126cWuAKGj5Dy9RbeTZ9tj4vg",
+     "reason": "label:company_mismatch",
+     "detail": "NorthStar Properties of MN, Inc."
+    },
+    {
+     "id": "li:nrstr.com:ACwAAA0yScwBdO126cWuAKGj5Dy9RbeTZ9tj4vg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:nrstr.com:fredric-leopold",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.21
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:nrstr.com:robert-sulzer",
+     "reason": "merge:duplicate",
+     "detail": "li:nrstr.com:ACwAAAEhgz0BFBWghltyzJd0AQKXfLWeQVvML1g"
+    },
+    {
+     "id": "web:nrstr.com:fredric-leopold",
+     "reason": "merge:duplicate",
+     "detail": "li:nrstr.com:ACwAAAWOgwkB7OBu3NO7BQmo8YauNlFn6fKd4mg"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.064,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00037,
+  "total_usd": 0.0644,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0644,
+  "usd_per_person": 0.0107
+ },
+ "timings": {
+  "total_seconds": 64.774,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.521,
+   "linkedin": 10.922,
+   "website": 44.118,
+   "extract": 0.003,
+   "label": 7.21,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-nrstr-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-nrstr-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0644,
+   "by_kind": {
+    "persona_profile": 0.064,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 9.9e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nrstr.com",
+    "record_id": "762ad3dc-9619-4a57-9e49-ad7d05b20a5f",
+    "identity": {
+     "attio_name": "Northstar Properties",
+     "site_name": "Northstar",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nrstr",
+     "linkedin": "https://www.linkedin.com/company/nrstr",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'nrstr'; the site's title carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://nrstr.com/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

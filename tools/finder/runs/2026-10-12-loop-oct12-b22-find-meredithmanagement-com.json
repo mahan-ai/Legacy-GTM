@@ -1,0 +1,305 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-meredithmanagement-com",
+ "label": "loop-oct12-b22-find-meredithmanagement-com",
+ "started": "2026-10-12T13:04:40Z",
+ "ended": "2026-10-12T13:06:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.188
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:meredithmanagement.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:meredithmanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:meredithmanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:meredithmanagement.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:meredithmanagement.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:meredithmanagement.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:meredithmanagement.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:meredithmanagement.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/meredith-management-corp -> https://www.linkedin.com/company/meredith-management"
+    }
+   ],
+   "seconds": 23.715
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:meredithmanagement.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:meredithmanagement.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 45.188
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:meredithmanagement.com:maureen-berkley",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:meredithmanagement.com:henia-butkiewicz",
+     "reason": "label:not_target",
+     "detail": "Human Resources and Office Manager"
+    },
+    {
+     "id": "web:meredithmanagement.com:deborah-ellis",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:meredithmanagement.com:heather-fillio",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:meredithmanagement.com:jennifer-hopp",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:meredithmanagement.com:nancy-macphee",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:meredithmanagement.com:brian-berkley",
+     "reason": "label:not_target",
+     "detail": "Senior Property and Maintenance Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.094,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000581,
+  "total_usd": 0.1086,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.1086,
+  "usd_per_person": 0.0272
+ },
+ "timings": {
+  "total_seconds": 110.1,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 41.188,
+   "linkedin": 23.715,
+   "website": 45.188,
+   "extract": 0.005,
+   "label": 0.004,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-meredithmanagement-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-meredithmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1086,
+   "by_kind": {
+    "persona_profile": 0.094,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "meredithmanagement.com",
+    "record_id": "712a2368-5755-4eee-a0f5-cae14fb2d5ec",
+    "identity": {
+     "attio_name": "Meredith Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/meredith-management-corp",
+     "linkedin": "https://www.linkedin.com/company/meredith-management",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/meredith-management-corp -> https://www.linkedin.com/company/meredith-management",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://meredithmanagement.com/our-team/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "meredithmanagement.com",
+     "old": "https://www.linkedin.com/company/meredith-management-corp",
+     "new": "https://www.linkedin.com/company/meredith-management",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

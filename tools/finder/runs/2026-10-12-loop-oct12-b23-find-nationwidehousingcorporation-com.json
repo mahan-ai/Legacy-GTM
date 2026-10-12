@@ -1,0 +1,261 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-nationwidehousingcorporation-com",
+ "label": "loop-oct12-b23-find-nationwidehousingcorporation-com",
+ "started": "2026-10-12T13:07:42Z",
+ "ended": "2026-10-12T13:09:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.576
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:nationwidehousingcorporation.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:nationwidehousingcorporation.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:nationwidehousingcorporation.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/nationwide-housing-corporation)"
+    }
+   ],
+   "seconds": 12.935
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:nationwidehousingcorporation.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 35.494
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:nationwidehousingcorporation.com:ACwAAAO3KGwBu70s54k_CX0zQTU9_25MIyICyEc",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nationwidehousingcorporation.com:ACwAADm-ZVEBB0p_X8a46nkDJ2uvRs0ETtKX9co",
+     "reason": "label:company_mismatch",
+     "detail": "Nationwide Housing Development Company Ltd "
+    },
+    {
+     "id": "li:nationwidehousingcorporation.com:ACwAADm-ZVEBB0p_X8a46nkDJ2uvRs0ETtKX9co",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nationwidehousingcorporation.com:ACwAAAO3KGwBu70s54k_CX0zQTU9_25MIyICyEc",
+     "reason": "label:company_mismatch",
+     "detail": "Nationwide Housing Foundation"
+    },
+    {
+     "id": "li:nationwidehousingcorporation.com:ACwAABLjIyQBdsY5kA9U2bn6U-LSPbdPwfYhqww",
+     "reason": "label:company_mismatch",
+     "detail": "Nationwide Housing Corporation"
+    },
+    {
+     "id": "li:nationwidehousingcorporation.com:ACwAABLjIyQBdsY5kA9U2bn6U-LSPbdPwfYhqww",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.704
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.052,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000338,
+  "total_usd": 0.0593,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0593,
+  "usd_per_person": 0.0296
+ },
+ "timings": {
+  "total_seconds": 68.709,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.576,
+   "linkedin": 12.935,
+   "website": 35.494,
+   "extract": 0.0,
+   "label": 18.704,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-nationwidehousingcorporation-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-nationwidehousingcorporation-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0593,
+   "by_kind": {
+    "persona_profile": 0.052,
+    "exa_company": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000221,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nationwidehousingcorporation.com",
+    "record_id": "809edd3b-2281-453a-b0fe-644f0fb1f9dd",
+    "identity": {
+     "attio_name": "Nationwide Housing",
+     "site_name": "Nationwide Housing",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nationwide-housing-corporation",
+     "linkedin": "https://www.linkedin.com/company/nationwide-housing-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/nationwide-housing-corporation)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

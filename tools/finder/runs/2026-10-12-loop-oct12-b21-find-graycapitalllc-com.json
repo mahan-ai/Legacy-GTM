@@ -1,0 +1,386 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-graycapitalllc-com",
+ "label": "loop-oct12-b21-find-graycapitalllc-com",
+ "started": "2026-10-12T12:59:33Z",
+ "ended": "2026-10-12T13:01:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.264
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:graycapitalllc.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.838
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 61.532
+  },
+  {
+   "name": "extract",
+   "arrived": 32,
+   "passed": 32,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.064
+  },
+  {
+   "name": "label",
+   "arrived": 37,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:graycapitalllc.com:ACwAABoY0CUBffbVuepG3aWXY80qvZJlOsfXV-Q",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Finance"
+    },
+    {
+     "id": "web:graycapitalllc.com:kyle-hayward",
+     "reason": "label:not_target",
+     "detail": "Corporate Financial Controller"
+    },
+    {
+     "id": "web:graycapitalllc.com:jasmine-lu",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Finance"
+    },
+    {
+     "id": "web:graycapitalllc.com:megan-gilliam",
+     "reason": "label:not_target",
+     "detail": "senior property accountant"
+    },
+    {
+     "id": "web:graycapitalllc.com:blake-pieroni",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:graycapitalllc.com:griffin-haddad",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:graycapitalllc.com:addison-lubert",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:graycapitalllc.com:matt-sulkowski",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:graycapitalllc.com:teri-hedemark",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:graycapitalllc.com:nicci-tague",
+     "reason": "label:not_target",
+     "detail": "regional property manager"
+    },
+    {
+     "id": "web:graycapitalllc.com:sky-kirkman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:graycapitalllc.com:brittany-carter",
+     "reason": "label:not_target",
+     "detail": "central operations manager"
+    },
+    {
+     "id": "web:graycapitalllc.com:tim-taylor",
+     "reason": "label:not_target",
+     "detail": "portfolio resident experience coordinator"
+    },
+    {
+     "id": "web:graycapitalllc.com:ella-bottorff",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:graycapitalllc.com:aiden-dewitt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:graycapitalllc.com:john-chapman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:graycapitalllc.com:john-skorcik",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:graycapitalllc.com:andre-joseph",
+     "reason": "label:not_target",
+     "detail": "regional maintenance supervisor"
+    },
+    {
+     "id": "web:graycapitalllc.com:michael-allen",
+     "reason": "label:not_target",
+     "detail": "regional maintenance supervisor"
+    },
+    {
+     "id": "web:graycapitalllc.com:dustin-arnold",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:graycapitalllc.com:nate-hall",
+     "reason": "label:not_target",
+     "detail": "property Manager"
+    },
+    {
+     "id": "web:graycapitalllc.com:jessica-cain",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:graycapitalllc.com:erin-longcor",
+     "reason": "label:not_target",
+     "detail": "property manager"
+    },
+    {
+     "id": "web:graycapitalllc.com:sherry-baker",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:graycapitalllc.com:britney-brown",
+     "reason": "label:not_target",
+     "detail": "property manager"
+    },
+    {
+     "id": "web:graycapitalllc.com:mary-lauman",
+     "reason": "label:not_target",
+     "detail": "property manager"
+    },
+    {
+     "id": "web:graycapitalllc.com:lindsey-zurline",
+     "reason": "label:not_target",
+     "detail": "property manager"
+    },
+    {
+     "id": "web:graycapitalllc.com:kalea-bussell",
+     "reason": "label:not_target",
+     "detail": "property manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:graycapitalllc.com:alex-gray",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.273
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:graycapitalllc.com:alex-gray",
+     "reason": "merge:duplicate",
+     "detail": "li:graycapitalllc.com:ACwAAFan7GYBiSNKuXVzeZoUB-YOeSAyaQOLXag"
+    },
+    {
+     "id": "web:graycapitalllc.com:spencer-gray",
+     "reason": "merge:duplicate",
+     "detail": "li:graycapitalllc.com:ACwAAAW9UaQBrwgyOa4kDhBZ_YFU5n0uq87Kk0E"
+    },
+    {
+     "id": "web:graycapitalllc.com:jay-reeder",
+     "reason": "merge:duplicate",
+     "detail": "li:graycapitalllc.com:ACwAAAKwRc4BEOa044BPSPNvsUYJOPuJnhEkDiM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:graycapitalllc.com:ACwAAFan7GYBiSNKuXVzeZoUB-YOeSAyaQOLXag",
+     "reason": "merge:name_variant",
+     "detail": "Alex Gray (web:graycapitalllc.com:alex-gray)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001046,
+  "total_usd": 0.061,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.061,
+  "usd_per_person": 0.0102
+ },
+ "timings": {
+  "total_seconds": 90.971,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.264,
+   "linkedin": 10.838,
+   "website": 61.532,
+   "extract": 0.064,
+   "label": 18.273,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-graycapitalllc-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-graycapitalllc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.061,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000252,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "graycapitalllc.com",
+    "record_id": "614866fa-f74d-409c-8391-3a2e2a7fe080",
+    "identity": {
+     "attio_name": "Gray Capital",
+     "site_name": "Gray Capital",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/graycapitalllc",
+     "linkedin": "https://www.linkedin.com/company/graycapitalllc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.graycapitalllc.com/our-team/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

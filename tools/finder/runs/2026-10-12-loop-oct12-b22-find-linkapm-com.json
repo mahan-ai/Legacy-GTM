@@ -1,0 +1,351 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-linkapm-com",
+ "label": "loop-oct12-b22-find-linkapm-com",
+ "started": "2026-10-12T13:03:54Z",
+ "ended": "2026-10-12T13:05:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.438
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:linkapm.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.837
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 51.737
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "xr:linkapm.com:1",
+     "reason": "extract:duplicate",
+     "detail": "NICK HARPSTER / Managing Partner"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.037
+  },
+  {
+   "name": "label",
+   "arrived": 26,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:linkapm.com:ACwAAARJlZwBtOp5B2WCxR4ZulBCo3KPpk5Uz6I",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAC_XsgwBnZEK6L6cvNepc5HCsbZQ-jPX18s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAF-2PI4B-NkAxHcpt0-kFIK81RZfpiCdh4g",
+     "reason": "label:not_target",
+     "detail": "Assistant property manager "
+    },
+    {
+     "id": "li:linkapm.com:ACwAABt9IpUBX9JoI-hVlK-E45nVToc-Fgi9zLI",
+     "reason": "label:not_target",
+     "detail": "Director of People Operations"
+    },
+    {
+     "id": "li:linkapm.com:ACwAABH2-vQBC63r0SQ9jFMRu8_6Gql_dBQZVhE",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAAZx9BkBzfTJaUqRml3IacG7hb25yKQEghA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAAJSxQUBqFahkDAuBZvEWt_Z8J-ROwNe4Rk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAAApUsYBTyoXP7boe0yflhvrDAG21mkScgY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAApMcfkBOW7Y4Mr0wXvI1ts-h0Ypzdx9LLY",
+     "reason": "label:not_target",
+     "detail": "Sr. Regional Manager"
+    },
+    {
+     "id": "li:linkapm.com:ACwAABCwQSoBgiEI8tcAER61XzLFlcgVCV3T-80",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:linkapm.com:tracy-geier",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:linkapm.com:bo-janakievski",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance & Accounting"
+    },
+    {
+     "id": "web:linkapm.com:jessica-banning",
+     "reason": "label:not_target",
+     "detail": "Director of People Operations"
+    },
+    {
+     "id": "web:linkapm.com:brittany-white",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:linkapm.com:ACwAAARJlZwBtOp5B2WCxR4ZulBCo3KPpk5Uz6I",
+     "reason": "label:company_mismatch",
+     "detail": "Property Link"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAC_XsgwBnZEK6L6cvNepc5HCsbZQ-jPX18s",
+     "reason": "label:company_mismatch",
+     "detail": "City Link Property Management"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAEgvHhEBNa9wOKB8izyZdkC8fdq_NV1wrXw",
+     "reason": "label:company_mismatch",
+     "detail": "Link Property Management Team"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAEgvHhEBNa9wOKB8izyZdkC8fdq_NV1wrXw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAAyGoX8BhPWmWd8O8GdE4jwz1G8Ui4ybTrk",
+     "reason": "label:company_mismatch",
+     "detail": "Link Property Management Team, LLC"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAAyGoX8BhPWmWd8O8GdE4jwz1G8Ui4ybTrk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAEttfU0Br60dYkDUPFD5QGVOTFhy2sPv3wE",
+     "reason": "label:company_mismatch",
+     "detail": "LINK Property Management"
+    },
+    {
+     "id": "li:linkapm.com:ACwAAEttfU0Br60dYkDUPFD5QGVOTFhy2sPv3wE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 29.115
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:linkapm.com:chase-miller",
+     "reason": "merge:duplicate",
+     "detail": "li:linkapm.com:ACwAAADZdaoBBVJxpNxOXlW2RPig_JvDY6IXWIo"
+    },
+    {
+     "id": "web:linkapm.com:nick-harpster",
+     "reason": "merge:duplicate",
+     "detail": "li:linkapm.com:ACwAAABihxIBVDb_U789Snyi1DA3URRdiGZYhmw"
+    },
+    {
+     "id": "web:linkapm.com:jim-ambrosio",
+     "reason": "merge:duplicate",
+     "detail": "li:linkapm.com:ACwAAAWRgbQBnrzYLm6pEk8-xSzsnlgwkmAEdWA"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.12,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001097,
+  "total_usd": 0.1211,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.1211,
+  "usd_per_person": 0.0135
+ },
+ "timings": {
+  "total_seconds": 92.164,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.438,
+   "linkedin": 10.837,
+   "website": 51.737,
+   "extract": 0.037,
+   "label": 29.115,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-linkapm-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-linkapm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1211,
+   "by_kind": {
+    "persona_profile": 0.12,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000428,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "linkapm.com",
+    "record_id": "7d82ca7c-b033-4c5f-ae74-04da96129bae",
+    "identity": {
+     "attio_name": "Link Real Estate Group",
+     "site_name": "LINK Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/link-real-estate-group",
+     "linkedin": "https://www.linkedin.com/company/link-real-estate-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.linkapm.com/",
+     "https://www.linkapm.com/our-people"
+    ],
+    "people_found": 9,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-harbormgmt-com",
+ "label": "loop-oct12-b22-find-harbormgmt-com",
+ "started": "2026-10-12T13:05:27Z",
+ "ended": "2026-10-12T13:06:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.176
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:harbormgmt.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:harbormgmt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.984
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:harbormgmt.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 28.317
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:harbormgmt.com:lester-davis",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:harbormgmt.com:katherine-bryant",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:harbormgmt.com:ej-odonoghue",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:harbormgmt.com:robert-hill",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:harbormgmt.com:tami-hunt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:harbormgmt.com:kim-scheid",
+     "reason": "label:not_target",
+     "detail": "Sr. Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:harbormgmt.com:ACwAAAAE4CgBO1tNAU-Hh4Bqc1mro3OW_BmuO4k",
+     "reason": "label:company_mismatch",
+     "detail": "Harbor Management Systems"
+    },
+    {
+     "id": "li:harbormgmt.com:ACwAAAAE4CgBO1tNAU-Hh4Bqc1mro3OW_BmuO4k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.805
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:harbormgmt.com:ken-redford",
+     "reason": "merge:duplicate",
+     "detail": "li:harbormgmt.com:ACwAAAGIhT4BB6F913kxpv8Cn3QJ6_zZCDVhyNE"
+    },
+    {
+     "id": "li:harbormgmt.com:ACwAAFZMdj4BlAScy1haAbUCBbNVYAIIHK9aUpc",
+     "reason": "merge:duplicate",
+     "detail": "li:harbormgmt.com:ACwAAAWkAz4BgQeidA0WUyA_xoUW1TddAKYoM8Y"
+    },
+    {
+     "id": "web:harbormgmt.com:dean-siflinger",
+     "reason": "merge:duplicate",
+     "detail": "li:harbormgmt.com:ACwAAAWkAz4BgQeidA0WUyA_xoUW1TddAKYoM8Y"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:harbormgmt.com:ACwAAFZMdj4BlAScy1haAbUCBbNVYAIIHK9aUpc",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:harbormgmt.com:ACwAAAWkAz4BgQeidA0WUyA_xoUW1TddAKYoM8Y"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000629,
+  "total_usd": 0.0676,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0676,
+  "usd_per_person": 0.0135
+ },
+ "timings": {
+  "total_seconds": 51.298,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.176,
+   "linkedin": 10.984,
+   "website": 28.317,
+   "extract": 0.016,
+   "label": 11.805,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-harbormgmt-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-harbormgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0676,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.00016,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "harbormgmt.com",
+    "record_id": "72d0aa19-2787-4f7c-aca5-a75f0baf0abc",
+    "identity": {
+     "attio_name": "Harbor Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/chesterfield-builders-div--harbor-companies-inc-",
+     "linkedin": "https://www.linkedin.com/company/chesterfield-builders-div--harbor-companies-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://harbormgmt.com/about-us/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 1,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

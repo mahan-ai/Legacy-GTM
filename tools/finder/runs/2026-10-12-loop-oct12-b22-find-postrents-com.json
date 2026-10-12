@@ -1,0 +1,340 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-find-postrents-com",
+ "label": "loop-oct12-b22-find-postrents-com",
+ "started": "2026-10-12T13:02:03Z",
+ "ended": "2026-10-12T13:03:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.309
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:postrents.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:postrents.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 36.632
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:postrents.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 35.307
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "xr:postrents.com:2",
+     "reason": "extract:name_not_on_page",
+     "detail": "Jonathan Robinson / Chief Financial Officer"
+    },
+    {
+     "id": "xr:postrents.com:3",
+     "reason": "extract:name_not_on_page",
+     "detail": "Yvette Stewart / Senior Vice President of Property Management"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 52,
+   "passed": 42,
+   "stopped": [
+    {
+     "id": "li:postrents.com:ACwAAEa1_QUBgT9tGPSsioTberr1EdfGkUf58CI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:postrents.com:ACwAACzb6LYBaswDioSBzFBhycqxgW_OxIO4Qe4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:postrents.com:ACwAADqlRaEBSlHJkBTHYJkb5pCjbGJFXi7uO14",
+     "reason": "label:not_target",
+     "detail": "Assistant General Manager"
+    },
+    {
+     "id": "li:postrents.com:ACwAAAdMAUgBIA0DxMSCzCyYTqdFP5YC3ag3lAo",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Marketing"
+    },
+    {
+     "id": "li:postrents.com:ACwAABPZ-tMBfSh_S41Bz6EoTkJbj_G2Bd8yEDo",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Construction"
+    },
+    {
+     "id": "li:postrents.com:ACwAAFhAkWcBkIfab-o2HbEXMQdBZ5Q7xIoXRSA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:postrents.com:ACwAAAIszZgBtaD6NOIPXqgARpqdCBISD1Z5uMs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:postrents.com:ACwAABvUSjEBUS6a-UWTfHOzuf074N-WwXfyLgQ",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction, Interior Construction"
+    },
+    {
+     "id": "li:postrents.com:ACwAAAX4P5sBWrz_PfszHxckmPo1XU53aLMRnQ4",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:postrents.com:sarina-rose",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:postrents.com:ACwAABCQ5hUBu_LOySaRMXrfUkHoDjDbVYnYO3I",
+     "reason": "label:company_mismatch",
+     "detail": "Post Brothers Apartments"
+    },
+    {
+     "id": "li:postrents.com:ACwAABCQ5hUBu_LOySaRMXrfUkHoDjDbVYnYO3I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:postrents.com:ACwAAASAX60BYzrEfY-3lhyc51PT8qCub6Bhjgc",
+     "reason": "label:company_mismatch",
+     "detail": "Post Brothers Apartments"
+    },
+    {
+     "id": "li:postrents.com:ACwAAASAX60BYzrEfY-3lhyc51PT8qCub6Bhjgc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:postrents.com:ACwAABa14a4BdNmLaTNcGwEVM2dZgHcVvgBlIB0",
+     "reason": "label:company_mismatch",
+     "detail": "Post Brothers Apartments"
+    },
+    {
+     "id": "li:postrents.com:ACwAABa14a4BdNmLaTNcGwEVM2dZgHcVvgBlIB0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:postrents.com:ACwAAAVpAUcBnl8cVrkpFlmIDb4A1v6f-yD8cjg",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 22.303
+  },
+  {
+   "name": "merge",
+   "arrived": 42,
+   "passed": 40,
+   "stopped": [
+    {
+     "id": "web:postrents.com:michael-pestronk",
+     "reason": "merge:duplicate",
+     "detail": "li:postrents.com:ACwAABCQ5hUBu_LOySaRMXrfUkHoDjDbVYnYO3I"
+    },
+    {
+     "id": "web:postrents.com:matthew-pestronk",
+     "reason": "merge:duplicate",
+     "detail": "li:postrents.com:ACwAAAAxEpMB4P_PemDQp5yI7cM1Qt4Nes_pXuY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.24,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000789,
+  "total_usd": 0.2478,
+  "accounts_searched": 1,
+  "people": 40,
+  "usd_per_account": 0.2478,
+  "usd_per_person": 0.0062
+ },
+ "timings": {
+  "total_seconds": 94.563,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.309,
+   "linkedin": 36.632,
+   "website": 35.307,
+   "extract": 0.011,
+   "label": 22.303,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-postrents-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b22-find-postrents-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2478,
+   "by_kind": {
+    "persona_profile": 0.24,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000321,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "postrents.com",
+    "record_id": "7610a781-0e0e-4cf2-af87-8107450e686e",
+    "identity": {
+     "attio_name": "Post Brothers",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/post-brothers-apartments",
+     "linkedin": "https://www.linkedin.com/company/post-brothers-apartments",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 35
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.postrents.com/about-company"
+    ],
+    "people_found": 40,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of leasing": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 29
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of leasing": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 29
+  },
+  "found_via_counts": {
+   "linkedin": 38,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

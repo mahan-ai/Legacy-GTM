@@ -1,0 +1,342 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-promarkpartners-com",
+ "label": "loop-oct12-b23-find-promarkpartners-com",
+ "started": "2026-10-12T13:06:54Z",
+ "ended": "2026-10-12T13:08:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.6
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:promarkpartners.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 16.005
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 44.264
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "xr:promarkpartners.com:2",
+     "reason": "extract:duplicate",
+     "detail": "Robert L. Eisinger / Principal & Managing Director, Project & Asset Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:promarkpartners.com:12",
+     "reason": "extract:site_email",
+     "detail": "jchapman@promarkpartners.com"
+    }
+   ],
+   "seconds": 0.043
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:promarkpartners.com:ACwAAFPm-eYBGofRS6ndoA5cgWzCQpZKRTKKVPY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:promarkpartners.com:ACwAAB4w7BABILftM579-vndwWzXUYWxaNiU7lE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:promarkpartners.com:ACwAABbw4m8ByV23omLQYwcYeRpnPLlpPhxWo2U",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:promarkpartners.com:ACwAAAPqMD0BIZN1PQVqt0HdWReXWHpxI1K2Qd8",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Marketing & Communications"
+    },
+    {
+     "id": "li:promarkpartners.com:ACwAACaJNrkBbmMOBC49kHthcQxy6e2C_bxjlms",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:promarkpartners.com:ACwAAAQp1FUBku6ZERy9ywY2e3yvsAp60N9xpXE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:promarkpartners.com:ACwAAADTdzgBewoyCGPbjO5SbTER08m7p1UcpiI",
+     "reason": "label:not_target",
+     "detail": "Accounting Supervisor"
+    },
+    {
+     "id": "li:promarkpartners.com:ACwAAANO7xQBorsV2VFoMuStUvMoGg7YaUANaUQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:promarkpartners.com:ACwAAAi88kgBTtLD2775Xnhai3CcbRS79XLEI6g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:promarkpartners.com:seymour-zuckerman",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman, Advisory Committee"
+    },
+    {
+     "id": "web:promarkpartners.com:allison-roseberry",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Corporate Services & Human Resources"
+    },
+    {
+     "id": "web:promarkpartners.com:darryl-dickerson",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Residential Accounting"
+    },
+    {
+     "id": "web:promarkpartners.com:jeanette-mathias",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Commercial Accounting"
+    },
+    {
+     "id": "web:promarkpartners.com:leslie-mazzocco",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Marketing & Communications"
+    },
+    {
+     "id": "web:promarkpartners.com:luis-guevara",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Director of Business Development"
+    },
+    {
+     "id": "web:promarkpartners.com:tim-fauquier",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Commercial Property Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:promarkpartners.com:ACwAAB4w7BABILftM579-vndwWzXUYWxaNiU7lE",
+     "reason": "label:company_mismatch",
+     "detail": "Vanguard Realty Group - National Capital Area"
+    },
+    {
+     "id": "li:promarkpartners.com:ACwAABbw4m8ByV23omLQYwcYeRpnPLlpPhxWo2U",
+     "reason": "label:company_mismatch",
+     "detail": "Vanguard Realty Group - National Capital Area"
+    },
+    {
+     "id": "li:promarkpartners.com:ACwAAAHQjUIBlIsshMByyCeXoq3zLkXNRGAXZj0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:promarkpartners.com:peter-mclaughlin",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:promarkpartners.com:gregory-klein",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 26.999
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:promarkpartners.com:peter-mclaughlin",
+     "reason": "merge:duplicate",
+     "detail": "li:promarkpartners.com:ACwAAAHQjUIBlIsshMByyCeXoq3zLkXNRGAXZj0"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001222,
+  "total_usd": 0.1052,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.1052,
+  "usd_per_person": 0.0132
+ },
+ "timings": {
+  "total_seconds": 87.911,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.6,
+   "linkedin": 16.005,
+   "website": 44.264,
+   "extract": 0.043,
+   "label": 26.999,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-promarkpartners-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-promarkpartners-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-promarkpartners-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1052,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000428,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "promarkpartners.com",
+    "record_id": "7fa60974-cfb9-41c2-9d59-150ecc76e008",
+    "identity": {
+     "attio_name": "Promark Partners",
+     "site_name": "Promark Partners",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/promarkpartners",
+     "linkedin": "https://www.linkedin.com/company/promarkpartners",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.promarkpartners.com/about-promark/leadership-team/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 4,
+   "linkedin": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-guardian-nyc",
+ "label": "loop-oct12-b21-find-guardian-nyc",
+ "started": "2026-10-12T13:00:50Z",
+ "ended": "2026-10-12T13:02:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.298
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:guardian.nyc:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:guardian.nyc:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.184
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.365
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:guardian.nyc:ACwAAAJ7s0YB2xYYIohqVnukg3nQRHoTxfgRQew",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardian.nyc:ACwAACzEzKgBQVeW3Y8INcPreMM-8O8c7eWBYt8",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:guardian.nyc:ACwAAABfF50BiaWp52Ge9PNOCBC7Cnv_BSlhbNk",
+     "reason": "label:company_mismatch",
+     "detail": "Guardian Realty & Management, Inc."
+    },
+    {
+     "id": "li:guardian.nyc:ACwAAABfF50BiaWp52Ge9PNOCBC7Cnv_BSlhbNk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:guardian.nyc:ACwAAAJ7s0YB2xYYIohqVnukg3nQRHoTxfgRQew",
+     "reason": "label:company_mismatch",
+     "detail": "Guardian Realty Center LLC"
+    },
+    {
+     "id": "li:guardian.nyc:ACwAACzEzKgBQVeW3Y8INcPreMM-8O8c7eWBYt8",
+     "reason": "label:company_mismatch",
+     "detail": "Fontana Tires"
+    }
+   ],
+   "seconds": 17.889
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:guardian.nyc:ACwAAALdtugB-poFKpP_56zFQkBKtqBG8HAXxos",
+     "reason": "merge:duplicate",
+     "detail": "li:guardian.nyc:ACwAAEvLni0BHtFhZl6ln3GxQ3mcG1vBAGQ-Xgs"
+    },
+    {
+     "id": "web:guardian.nyc:chaim-simkowitz",
+     "reason": "merge:duplicate",
+     "detail": "li:guardian.nyc:ACwAAEvLni0BHtFhZl6ln3GxQ3mcG1vBAGQ-Xgs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:guardian.nyc:ACwAAALdtugB-poFKpP_56zFQkBKtqBG8HAXxos",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:guardian.nyc:ACwAAEvLni0BHtFhZl6ln3GxQ3mcG1vBAGQ-Xgs"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.072,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00062,
+  "total_usd": 0.0726,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0726,
+  "usd_per_person": 0.0145
+ },
+ "timings": {
+  "total_seconds": 71.74,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.298,
+   "linkedin": 12.184,
+   "website": 40.365,
+   "extract": 0.004,
+   "label": 17.889,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-guardian-nyc-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-guardian-nyc-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0726,
+   "by_kind": {
+    "persona_profile": 0.072,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.00023,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "guardian.nyc",
+    "record_id": "68fe8629-b0a4-475f-99a7-5f44d74abbd3",
+    "identity": {
+     "attio_name": "Guardian Realty",
+     "site_name": "Providing real estate investment, development and management expertise.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/guardian-realty-management",
+     "linkedin": "https://www.linkedin.com/company/guardian-realty-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.guardian.nyc/about-guardian/"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

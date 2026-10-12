@@ -1,0 +1,641 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-thayerassociates-com",
+ "label": "loop-oct12-b21-find-thayerassociates-com",
+ "started": "2026-10-12T12:59:32Z",
+ "ended": "2026-10-12T13:01:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.98
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:thayerassociates.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.773
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 56.893
+  },
+  {
+   "name": "extract",
+   "arrived": 45,
+   "passed": 45,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:thayerassociates.com:0",
+     "reason": "extract:site_email",
+     "detail": "cmorse@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:1",
+     "reason": "extract:site_email",
+     "detail": "djohnson@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:2",
+     "reason": "extract:site_email",
+     "detail": "kobrien@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:3",
+     "reason": "extract:site_email",
+     "detail": "mthayer@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:4",
+     "reason": "extract:site_email",
+     "detail": "dthayer@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:5",
+     "reason": "extract:site_email",
+     "detail": "sleary@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:6",
+     "reason": "extract:site_email",
+     "detail": "ngopin@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:7",
+     "reason": "extract:site_email",
+     "detail": "jmacdonald@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:8",
+     "reason": "extract:site_email",
+     "detail": "smangano@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:9",
+     "reason": "extract:site_email",
+     "detail": "tweitz@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:11",
+     "reason": "extract:site_email",
+     "detail": "ymartinez@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:13",
+     "reason": "extract:site_email",
+     "detail": "lmaranda@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:14",
+     "reason": "extract:site_email",
+     "detail": "wpollard@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:15",
+     "reason": "extract:site_email",
+     "detail": "rreisch@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:17",
+     "reason": "extract:site_email",
+     "detail": "cduprey@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:18",
+     "reason": "extract:site_email",
+     "detail": "nbergdoll@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:21",
+     "reason": "extract:site_email",
+     "detail": "alennon@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:24",
+     "reason": "extract:site_email",
+     "detail": "tmerino@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:25",
+     "reason": "extract:site_email",
+     "detail": "agoncalves@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:26",
+     "reason": "extract:site_email",
+     "detail": "bgarrido@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:27",
+     "reason": "extract:site_email",
+     "detail": "ccruz@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:29",
+     "reason": "extract:site_email",
+     "detail": "rbrian@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:31",
+     "reason": "extract:site_email",
+     "detail": "mciciotte@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:32",
+     "reason": "extract:site_email",
+     "detail": "sjackson@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:33",
+     "reason": "extract:site_email",
+     "detail": "rlaliberte@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:34",
+     "reason": "extract:site_email",
+     "detail": "ftam@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:35",
+     "reason": "extract:site_email",
+     "detail": "lmoreira@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:36",
+     "reason": "extract:site_email",
+     "detail": "sgarvin@thayerassociates.com"
+    },
+    {
+     "id": "xr:thayerassociates.com:37",
+     "reason": "extract:site_email",
+     "detail": "klintang@thayerassociates.com"
+    }
+   ],
+   "seconds": 0.195
+  },
+  {
+   "name": "label",
+   "arrived": 53,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:thayerassociates.com:ACwAAALVF48BMxNJQJfaAkJMm64Pq9bsh0NWvA0",
+     "reason": "label:not_current",
+     "detail": "Retired"
+    },
+    {
+     "id": "li:thayerassociates.com:ACwAAAbHeJQBVBFiJlMcRZX5KF9DCpLDj6YrvTA",
+     "reason": "label:not_current",
+     "detail": "Retired CEO"
+    },
+    {
+     "id": "li:thayerassociates.com:ACwAADv76gkBNAtxXCp3Zy-Af8vLA4P5FaS4PUI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thayerassociates.com:ACwAAAHdH_YBuYsX059OFCHRLH_XB0uDt4E6F9o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thayerassociates.com:dwight-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thayerassociates.com:kenneth-obrien",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "web:thayerassociates.com:mark-thayer",
+     "reason": "label:not_target",
+     "detail": "Portfolio Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:douglas-thayer",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman, Board of Directors"
+    },
+    {
+     "id": "web:thayerassociates.com:shawn-leary",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:norman-gopin",
+     "reason": "label:not_target",
+     "detail": "Portfolio Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:jamie-macdonald",
+     "reason": "label:not_target",
+     "detail": "Senior Portfolio Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:steve-mangano",
+     "reason": "label:not_target",
+     "detail": "Portfolio Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:thea-weitz",
+     "reason": "label:not_target",
+     "detail": "Senior Portfolio Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:joseph-gabriele",
+     "reason": "label:not_target",
+     "detail": "Portfolio Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:yajaira-martinez",
+     "reason": "label:not_target",
+     "detail": "Portfolio Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:marissa-roy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thayerassociates.com:lee-maranda",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:wayne-pollard",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:robert-reisch",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:rochelle-stephenson",
+     "reason": "label:not_target",
+     "detail": "Property Administrator"
+    },
+    {
+     "id": "web:thayerassociates.com:chris-duprey",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:nicholas-bergdoll",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:jill-evans",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Licensed Real Estate Salesperson"
+    },
+    {
+     "id": "web:thayerassociates.com:anela-marjanovic",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thayerassociates.com:alyssa-lennon",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:henry-weld",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:andrea-savoia",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:tania-merino",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:angie-goncalves",
+     "reason": "label:not_target",
+     "detail": "Assistance Property Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:braulio-garrido",
+     "reason": "label:not_target",
+     "detail": "Maintenance Director Cabot Estate Condominium"
+    },
+    {
+     "id": "web:thayerassociates.com:cesar-cruz",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:joel-faretra",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:ron-brian",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:leroy-harrison",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:maryanne-ciciotte",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:thayerassociates.com:sheryl-jackson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thayerassociates.com:rosemary-laliberte",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:thayerassociates.com:fancy-tam",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thayerassociates.com:liz-moreira",
+     "reason": "label:not_target",
+     "detail": "Accounts Payable/Sales or Refinance Coordinator"
+    },
+    {
+     "id": "web:thayerassociates.com:sterlin-garvin",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:thayerassociates.com:kit-lintang",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thayerassociates.com:mark-tucker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thayerassociates.com:paul-schmidt",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:rich-medeiros",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:anthony-savoia",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:manny-tavares",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:mark-gorman",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:thayerassociates.com:dan-cohen",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thayerassociates.com:ACwAACcnBDkBmAwjIgQ4180pVP7yu-nra6QGbrk",
+     "reason": "label:company_mismatch",
+     "detail": "Thayer and Associates, Inc."
+    },
+    {
+     "id": "li:thayerassociates.com:ACwAACcnBDkBmAwjIgQ4180pVP7yu-nra6QGbrk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thayerassociates.com:ACwAACHn6TQBh3T9ah2Ntix1V3IoBsB61v2cY10",
+     "reason": "label:company_mismatch",
+     "detail": "Thayer & associates"
+    },
+    {
+     "id": "li:thayerassociates.com:ACwAACHn6TQBh3T9ah2Ntix1V3IoBsB61v2cY10",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thayerassociates.com:ACwAAAI3aTgBGNx-emdn0IkLg7YD0Muf9EeuPGQ",
+     "reason": "label:company_mismatch",
+     "detail": "Thayer and Associates"
+    },
+    {
+     "id": "li:thayerassociates.com:ACwAAAI3aTgBGNx-emdn0IkLg7YD0Muf9EeuPGQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thayerassociates.com:ACwAADv76gkBNAtxXCp3Zy-Af8vLA4P5FaS4PUI",
+     "reason": "label:company_mismatch",
+     "detail": "Davenport Associates"
+    }
+   ],
+   "seconds": 31.821
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:thayerassociates.com:candice-morse",
+     "reason": "merge:duplicate",
+     "detail": "li:thayerassociates.com:ACwAAA0aElYB1lbWUYKf1J7OxeVGktjUudY8hC8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0865,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00128,
+  "total_usd": 0.0878,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0878,
+  "usd_per_person": 0.022
+ },
+ "timings": {
+  "total_seconds": 100.662,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.98,
+   "linkedin": 10.773,
+   "website": 56.893,
+   "extract": 0.195,
+   "label": 31.821,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-thayerassociates-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-thayerassociates-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-thayerassociates-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0878,
+   "by_kind": {
+    "persona_profile": 0.0865,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000475,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "thayerassociates.com",
+    "record_id": "613dbc79-53fe-4e93-9ef1-abc1ac033f58",
+    "identity": {
+     "attio_name": "Thayer & Associates, ., Amo",
+     "site_name": "Thayer & Associates",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/thayer-&-associates-inc--amo",
+     "linkedin": "https://www.linkedin.com/company/thayer-&-associates-inc--amo",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.thayerassociates.com/about/our-team/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

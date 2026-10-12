@@ -1,0 +1,306 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-qpmgmt-com",
+ "label": "loop-oct12-b23-find-qpmgmt-com",
+ "started": "2026-10-12T13:07:50Z",
+ "ended": "2026-10-12T13:09:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.681
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:qpmgmt.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:qpmgmt.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.915
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.8
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.061
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:qpmgmt.com:ACwAAA4x2MEBKtHYUvCcO7yRIsrybCK5n1rinwE",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "li:qpmgmt.com:ACwAAASy88YBcfmFfXERulhJlkQiUfub38qCAFI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:qpmgmt.com:ACwAAB70VaEBF5MjNs_2R249svTS-HOM1amB8DA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:qpmgmt.com:ACwAAAJlfhMBCEvWrDWOABxFi9z1rpWT8EwMMWI",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance"
+    },
+    {
+     "id": "li:qpmgmt.com:ACwAACPMB40BtxbwDKu-zmq8J2NaVWFAnLaMrL0",
+     "reason": "label:not_target",
+     "detail": "Technician"
+    },
+    {
+     "id": "web:qpmgmt.com:andrew-drier",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:qpmgmt.com:margaret-callaway",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance"
+    },
+    {
+     "id": "web:qpmgmt.com:brian-alexander",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:qpmgmt.com:florence-richards",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:qpmgmt.com:victor-kflu",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:qpmgmt.com:giancarlo-raffo",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:qpmgmt.com:stacy-ringgold",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:qpmgmt.com:noy-purcell",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:qpmgmt.com:jeffrey-rohrer",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:qpmgmt.com:melody-stanford",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:qpmgmt.com:jimeen-doles",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:qpmgmt.com:jovan-gouldcoleman",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 15.69
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000869,
+  "total_usd": 0.0689,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0689,
+  "usd_per_person": 0.0172
+ },
+ "timings": {
+  "total_seconds": 64.147,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.681,
+   "linkedin": 10.915,
+   "website": 36.8,
+   "extract": 0.061,
+   "label": 15.69,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-qpmgmt-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-qpmgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0689,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000228,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "qpmgmt.com",
+    "record_id": "816e8bfa-5ebf-47fe-8acb-c5c46ebfc07a",
+    "identity": {
+     "attio_name": "Quantum Real Estate Management, Amo\u00ae",
+     "site_name": "Quantum Real Estate Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/quantum-real-estate-management-llc",
+     "linkedin": "https://www.linkedin.com/company/quantum-real-estate-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'qpmgmt'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.qpmgmt.com/about/leadership/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

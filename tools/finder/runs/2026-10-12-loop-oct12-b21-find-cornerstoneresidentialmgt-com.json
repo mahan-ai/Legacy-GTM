@@ -1,0 +1,355 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b21-find-cornerstoneresidentialmgt-com",
+ "label": "loop-oct12-b21-find-cornerstoneresidentialmgt-com",
+ "started": "2026-10-12T12:59:00Z",
+ "ended": "2026-10-12T13:00:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.987
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:cornerstoneresidentialmgt.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.829
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.877
+  },
+  {
+   "name": "extract",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 46,
+   "passed": 26,
+   "stopped": [
+    {
+     "id": "li:cornerstoneresidentialmgt.com:ACwAACRHjHEBhAx2SCo5II8Kjrn8evfc46ynUD4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cornerstoneresidentialmgt.com:ACwAACH4-8sBJynwWMqffnhCmrwx6GRTuN0EypM",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:cornerstoneresidentialmgt.com:ACwAACEAuogBVonJRD-GpEfnC4-h86RHvDu3ogY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cornerstoneresidentialmgt.com:ACwAACtfhgMB922Lg0R4V2aOq_M2t5Z5HsP1Lq8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:josh-cote",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:mandy-lythgoe",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:tammy-godfrey",
+     "reason": "label:not_target",
+     "detail": "Compliance Director"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:sarah-kind",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:jacqueline-ponce",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:gg-tefera",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:marques-shaw",
+     "reason": "label:not_target",
+     "detail": "Technology Director"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:april-pond",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:reba-terry",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:scott-english",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:jetsy-colon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:candace-walker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:jill-schaefer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:meara-short",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:gidget-harris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:patty-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cornerstoneresidentialmgt.com:ACwAABYhuV8BixmsjTTZMxGSxqa1cTugBJO7IQw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cornerstoneresidentialmgt.com:ACwAAAYHalABttz1Lr1SnYMoXbNhHZpJFu_ZrmI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:laura-christensen",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.271
+  },
+  {
+   "name": "merge",
+   "arrived": 26,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "web:cornerstoneresidentialmgt.com:melissa-clay",
+     "reason": "merge:duplicate",
+     "detail": "li:cornerstoneresidentialmgt.com:ACwAAC8abCsBI18dNYklud_rPfd2UFsXw7x1ENE"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:devyn-mann",
+     "reason": "merge:duplicate",
+     "detail": "li:cornerstoneresidentialmgt.com:ACwAAC0RybkB6jgfnzL8blYGJsCDvsTHweTRY5k"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:jared-barton",
+     "reason": "merge:duplicate",
+     "detail": "li:cornerstoneresidentialmgt.com:ACwAABYhuV8BixmsjTTZMxGSxqa1cTugBJO7IQw"
+    },
+    {
+     "id": "web:cornerstoneresidentialmgt.com:laura-christensen",
+     "reason": "merge:duplicate",
+     "detail": "li:cornerstoneresidentialmgt.com:ACwAAAYHalABttz1Lr1SnYMoXbNhHZpJFu_ZrmI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.144,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000843,
+  "total_usd": 0.1448,
+  "accounts_searched": 1,
+  "people": 22,
+  "usd_per_account": 0.1448,
+  "usd_per_person": 0.0066
+ },
+ "timings": {
+  "total_seconds": 77.974,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.987,
+   "linkedin": 10.829,
+   "website": 33.877,
+   "extract": 0.009,
+   "label": 30.271,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-cornerstoneresidentialmgt-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b21-find-cornerstoneresidentialmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1448,
+   "by_kind": {
+    "persona_profile": 0.144,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000462,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cornerstoneresidentialmgt.com",
+    "record_id": "7583d382-52c3-415e-b013-cf8c6de76959",
+    "identity": {
+     "attio_name": "Cornerstone Residential",
+     "site_name": "Cornerstone Residential Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cornerstone-residential-ut",
+     "linkedin": "https://www.linkedin.com/company/cornerstone-residential-ut",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 15
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://cornerstoneresidentialmgt.com/about-us/"
+    ],
+    "people_found": 22,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 3,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 3,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 4,
+   "linkedin": 16
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

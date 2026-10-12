@@ -1,0 +1,597 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b23-find-jg-realestate-com",
+ "label": "loop-oct12-b23-find-jg-realestate-com",
+ "started": "2026-10-12T13:09:31Z",
+ "ended": "2026-10-12T13:11:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.123
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:jg-realestate.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.155
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:jg-realestate.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 60.849
+  },
+  {
+   "name": "extract",
+   "arrived": 37,
+   "passed": 37,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:jg-realestate.com:0",
+     "reason": "extract:site_email",
+     "detail": "jared@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:1",
+     "reason": "extract:site_email",
+     "detail": "gwen@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:2",
+     "reason": "extract:site_email",
+     "detail": "pat@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:3",
+     "reason": "extract:site_email",
+     "detail": "claire@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:4",
+     "reason": "extract:site_email",
+     "detail": "kathleen@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:5",
+     "reason": "extract:site_email",
+     "detail": "johnb@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:6",
+     "reason": "extract:site_email",
+     "detail": "rachel@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:7",
+     "reason": "extract:site_email",
+     "detail": "kristen@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:8",
+     "reason": "extract:site_email",
+     "detail": "ariel@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:10",
+     "reason": "extract:site_email",
+     "detail": "chris@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:11",
+     "reason": "extract:site_email",
+     "detail": "mark@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:13",
+     "reason": "extract:site_email",
+     "detail": "bryanc@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:14",
+     "reason": "extract:site_email",
+     "detail": "lawrence@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:15",
+     "reason": "extract:site_email",
+     "detail": "michael@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:16",
+     "reason": "extract:site_email",
+     "detail": "heather@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:17",
+     "reason": "extract:site_email",
+     "detail": "bridgett@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:19",
+     "reason": "extract:site_email",
+     "detail": "orlando@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:21",
+     "reason": "extract:site_email",
+     "detail": "andreanna@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:22",
+     "reason": "extract:site_email",
+     "detail": "casey@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:23",
+     "reason": "extract:site_email",
+     "detail": "torey@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:24",
+     "reason": "extract:site_email",
+     "detail": "charles@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:25",
+     "reason": "extract:site_email",
+     "detail": "brielle@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:26",
+     "reason": "extract:site_email",
+     "detail": "alexist@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:27",
+     "reason": "extract:site_email",
+     "detail": "andrew@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:28",
+     "reason": "extract:site_email",
+     "detail": "emily@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:29",
+     "reason": "extract:site_email",
+     "detail": "asa@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:30",
+     "reason": "extract:site_email",
+     "detail": "madeline@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:31",
+     "reason": "extract:site_email",
+     "detail": "jen@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:32",
+     "reason": "extract:site_email",
+     "detail": "caroliney@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:33",
+     "reason": "extract:site_email",
+     "detail": "lisa@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:34",
+     "reason": "extract:site_email",
+     "detail": "mike@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:35",
+     "reason": "extract:site_email",
+     "detail": "anna@jg-realestate.com"
+    },
+    {
+     "id": "xr:jg-realestate.com:36",
+     "reason": "extract:site_email",
+     "detail": "jim@jg-realestate.com"
+    }
+   ],
+   "seconds": 0.271
+  },
+  {
+   "name": "label",
+   "arrived": 50,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:jg-realestate.com:ACwAAB4fcbcB9H7vKW7rozyfBrIiYMDa5t1yFWU",
+     "reason": "label:not_target",
+     "detail": "Leasing Operations Specialist & Realtor"
+    },
+    {
+     "id": "li:jg-realestate.com:ACwAABDkQkMBLZr4SyRc4oJglFXo4PCwKktmgU4",
+     "reason": "label:not_target",
+     "detail": "Maintenance Director"
+    },
+    {
+     "id": "li:jg-realestate.com:ACwAAAzJTGUBTKWNsb4Syzvo09kB4g-xHYa4xVM",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "li:jg-realestate.com:ACwAAAyTcJQBRSxn2k7rpI3bR0Vlh_so9ZWzIp8",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager | Vendor Management & Construction Operations"
+    },
+    {
+     "id": "web:jg-realestate.com:pat-fenstermaker",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management | Licensed Agent"
+    },
+    {
+     "id": "web:jg-realestate.com:claire-quaranta",
+     "reason": "label:not_target",
+     "detail": "Director of Accounts | Licensed Agent"
+    },
+    {
+     "id": "web:jg-realestate.com:john-buonadonna",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:jg-realestate.com:rachel-fink",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:jg-realestate.com:kristen-knight",
+     "reason": "label:not_target",
+     "detail": "Assistant Director | Licensed Agent"
+    },
+    {
+     "id": "web:jg-realestate.com:ariel-morgenstein",
+     "reason": "label:not_target",
+     "detail": "Sales Operations Manager"
+    },
+    {
+     "id": "web:jg-realestate.com:allura-hipper",
+     "reason": "label:title_noise",
+     "detail": "Senior Executive Assistant | Licensed Agent"
+    },
+    {
+     "id": "web:jg-realestate.com:chris-sytko",
+     "reason": "label:not_target",
+     "detail": "Maintenance Director | Licensed Agent"
+    },
+    {
+     "id": "web:jg-realestate.com:mark-caples",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:jg-realestate.com:nicholas-pomante",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:jg-realestate.com:bryan-cairns",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jg-realestate.com:lawrence-wargo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jg-realestate.com:michael-corey",
+     "reason": "label:not_target",
+     "detail": "Property Management Coordinator"
+    },
+    {
+     "id": "web:jg-realestate.com:heather-lopez",
+     "reason": "label:not_target",
+     "detail": "Inspection Assistant"
+    },
+    {
+     "id": "web:jg-realestate.com:bridgett-mcfadden",
+     "reason": "label:not_target",
+     "detail": "Inspection Assistant"
+    },
+    {
+     "id": "web:jg-realestate.com:matthew-stroup",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:jg-realestate.com:orlando-garcia",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:jg-realestate.com:christofer-macklin",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:jg-realestate.com:casey-heimbach",
+     "reason": "label:not_target",
+     "detail": "Client Services Associate | Licensed Agent"
+    },
+    {
+     "id": "web:jg-realestate.com:torey-magdziak",
+     "reason": "label:not_target",
+     "detail": "Lease Renewal Coordinator | Licensed Agent"
+    },
+    {
+     "id": "web:jg-realestate.com:emily-cicchetti",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jg-realestate.com:asa-zucco",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jg-realestate.com:madeline-muller",
+     "reason": "label:not_target",
+     "detail": "Accounts Receivable Coordinator"
+    },
+    {
+     "id": "web:jg-realestate.com:jen-cuba",
+     "reason": "label:not_target",
+     "detail": "Marketing Coordinator | Licensed Agent"
+    },
+    {
+     "id": "web:jg-realestate.com:caroline-young",
+     "reason": "label:not_target",
+     "detail": "Marketing Coordinator"
+    },
+    {
+     "id": "web:jg-realestate.com:lisa-sticco",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:jg-realestate.com:mike-schiffman",
+     "reason": "label:not_target",
+     "detail": "Licensed Agent | Builder Sales"
+    },
+    {
+     "id": "web:jg-realestate.com:anna-zoniosmathew",
+     "reason": "label:not_target",
+     "detail": "Licensed Agent"
+    },
+    {
+     "id": "web:jg-realestate.com:jim-armstrong",
+     "reason": "label:not_target",
+     "detail": "Licensed Agent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jg-realestate.com:ACwAAAam_IcBgpP3UCKeJZxqIWrgFdkSKwXAh-I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:jg-realestate.com:gwen-perseghin",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:jg-realestate.com:andreanna-kremser",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 15.0
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:jg-realestate.com:jared-gruber",
+     "reason": "merge:duplicate",
+     "detail": "li:jg-realestate.com:ACwAAAF91dcBp_oQ8V-WBKyhDRVMWouw4teCLxg"
+    },
+    {
+     "id": "web:jg-realestate.com:andrew-desumma",
+     "reason": "merge:duplicate",
+     "detail": "li:jg-realestate.com:ACwAACU7bo0B_xmva93ZoEcCUGRQFqPGR4uWUUg"
+    },
+    {
+     "id": "web:jg-realestate.com:kathleen-vecchia",
+     "reason": "merge:duplicate",
+     "detail": "li:jg-realestate.com:ACwAAAQbuMUB4LnuAfMhi14kk9TC3NDQe_hOeAU"
+    },
+    {
+     "id": "web:jg-realestate.com:alexis-thompson",
+     "reason": "merge:duplicate",
+     "detail": "li:jg-realestate.com:ACwAAD1NJPsBra0_cRb587lkchHX6p5K0LOuuQU"
+    },
+    {
+     "id": "web:jg-realestate.com:gwen-perseghin",
+     "reason": "merge:duplicate",
+     "detail": "li:jg-realestate.com:ACwAAAam_IcBgpP3UCKeJZxqIWrgFdkSKwXAh-I"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0985,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001237,
+  "total_usd": 0.0997,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0997,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 87.399,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.123,
+   "linkedin": 11.155,
+   "website": 60.849,
+   "extract": 0.271,
+   "label": 15.0,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-jg-realestate-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-jg-realestate-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b23-find-jg-realestate-com-site-email-facts.json",
+  "site_emails": 8,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0997,
+   "by_kind": {
+    "persona_profile": 0.0985,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000249,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jg-realestate.com",
+    "record_id": "80cb2c51-e93d-4e4e-839a-05771e2547f0",
+    "identity": {
+     "attio_name": "Jg Real Estate",
+     "site_name": "JG Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/jg-real-estate-llc",
+     "linkedin": "https://www.linkedin.com/company/jg-real-estate-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://jg-realestate.com/about-us/"
+    ],
+    "people_found": 12,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 5,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

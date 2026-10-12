@@ -1,0 +1,249 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-dweckproperties-com",
+ "label": "loop-oct12-b24-find-dweckproperties-com",
+ "started": "2026-10-12T13:12:08Z",
+ "ended": "2026-10-12T13:13:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.536
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:dweckproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.929
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:dweckproperties.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.521
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:dweckproperties.com:ACwAAAFNQ5UBfI-wDBR0UvmatgBEDwwKcKm28rE",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:dweckproperties.com:ACwAAC3V3d4BGcR9bDudEFX595FFxZYZCbge8FE",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:dweckproperties.com:ACwAAAodrWgBOGS2nk-1D7yMwhwLtoeqYX6UEyk",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Property Management"
+    },
+    {
+     "id": "li:dweckproperties.com:ACwAAAEJZ5UBtUg8YXEI40R8CTfzRxZkblHa6Qc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dweckproperties.com:ACwAADftVE0BIpbTA8MTEGAMMN9vKrrSzH4CRHA",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Accounting"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dweckproperties.com:ACwAADgcgDQBYRCz8Bf5Dj4cqjWu-cUpiotda7M",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 19.85
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.12,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000416,
+  "total_usd": 0.1204,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.1204,
+  "usd_per_person": 0.008
+ },
+ "timings": {
+  "total_seconds": 53.836,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.536,
+   "linkedin": 10.929,
+   "website": 22.521,
+   "extract": 0.0,
+   "label": 19.85,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-dweckproperties-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-dweckproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1204,
+   "by_kind": {
+    "persona_profile": 0.12,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000246,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dweckproperties.com",
+    "record_id": "8eb4b594-39e2-4b03-814f-ae3f2af44d21",
+    "identity": {
+     "attio_name": "Dweck Properties",
+     "site_name": "Dweck Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dweck-properties",
+     "linkedin": "https://www.linkedin.com/company/dweck-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 13
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 11
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 11
+  },
+  "found_via_counts": {
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

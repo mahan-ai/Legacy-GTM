@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b24-find-flatslife-com",
+ "label": "loop-oct12-b24-find-flatslife-com",
+ "started": "2026-10-12T13:11:02Z",
+ "ended": "2026-10-12T13:12:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.438
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:flatslife.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.069
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 24.376
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:flatslife.com:ACwAAB6c1h4BIoIB0vzDh_B6kQM_0RTzAkav8yI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:flatslife.com:ACwAAARFg7ABJT8FDRQRHuc4modvdtsfkSnargs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:flatslife.com:ACwAACrqf-8BAyMfXOzbGkx3jDZlzr2A_eDH7a4",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:flatslife.com:ACwAADQoT8sBOjWmgNZxIQ6wXirRyVy3O9AXWdM",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:flatslife.com:ACwAACQUBswBuOAq-cfPLm3gyyb6gR1Z-Ms7c-I",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:flatslife.com:ACwAAF35Z-cBGJ13EsUMw9elVpeo6g1W8YVn7DA",
+     "reason": "label:not_target",
+     "detail": "Vice President Marketing"
+    },
+    {
+     "id": "web:flatslife.com:jennifer-jones",
+     "reason": "label:not_target",
+     "detail": "Corporate Operations Manager"
+    },
+    {
+     "id": "web:flatslife.com:nick-pinto",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:flatslife.com:ACwAAARYUnwBfNaE5_mRLqQ2drTjFXJ-cbZ9shs",
+     "reason": "label:company_mismatch",
+     "detail": "Chicago Green Flats, LLC"
+    },
+    {
+     "id": "li:flatslife.com:ACwAAARYUnwBfNaE5_mRLqQ2drTjFXJ-cbZ9shs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:flatslife.com:ACwAAAJ3ldkBDTxAwbDKCUfM9UvFoBWMsVbA7s4",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 27.34
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00069,
+  "total_usd": 0.1047,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.1047,
+  "usd_per_person": 0.0105
+ },
+ "timings": {
+  "total_seconds": 63.225,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.438,
+   "linkedin": 11.069,
+   "website": 24.376,
+   "extract": 0.002,
+   "label": 27.34,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-flatslife-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b24-find-flatslife-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1047,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000412,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "flatslife.com",
+    "record_id": "8702f2b6-7a16-43b2-be0c-fa5c567344fe",
+    "identity": {
+     "attio_name": "Flats",
+     "site_name": "FLATS\u00ae",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/flats-chicago",
+     "linkedin": "https://www.linkedin.com/company/flats-chicago",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/flatslife",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 11
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.flatslife.com/"
+    ],
+    "people_found": 10,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}
