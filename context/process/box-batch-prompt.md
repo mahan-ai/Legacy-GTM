@@ -155,9 +155,13 @@ If a batch misses a bar, say which one and why, with evidence from its run repor
 - Print or commit `.env`.
 - Run `git add -A`.
 
-## 7. When the round is done
+## 7. Commit as you go, and when the round is done
 
-- Commit and push this round's files only:
+- **Commit and push each batch's run files twice: when it reaches Luka's review, and right
+  after its dispatch** (Luka, 2026-10-13: the run files are the log). Same file set as below,
+  that batch's label only. On 10-12, b25/b26's files were still uncommitted after dispatch,
+  so another machine could have picked their 50 accounts again.
+- At the end, commit and push this round's files only:
   - `tools/*/runs/*loop-oct12*`
   - the cohort files
   - `context/history/batch-index.jsonl`
