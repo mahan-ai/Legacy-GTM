@@ -1,0 +1,152 @@
+# Cursor round v3: a dynamic workflow inside ONE cloud agent (design, 2026-10-13)
+
+Supersedes DESIGN-v2. Constraints from Luka (2026-10-13):
+- Cursor runs **only through the subscription**: no Cursor API or SDK.
+- **Grok Bot is the front door.**
+- Output, volume and speed as good as Claude Code.
+
+Status: design, not built.
+
+## Why Claude Code works: four properties, not the model
+
+The 10-09 round (4 batches, 155 emails, about 3 h) worked because of how it ran:
+
+1. **One machine, one checkout.** Shared files are protected by a plain file lock (`planlock.sh`).
+2. **Shared steps run once.** One pick ranks all 4 batches, then one people search and one bank.
+3. **A script is the workflow.** `batch-to-review-v5.js` decides what runs next, in code. Agents
+   are only workers, and the script launches them in parallel and waits for them.
+4. **The workers are narrow.** Each agent gets one bounded job (research these 5 accounts,
+   write these openers) and returns.
+
+The 10-13 Cursor runs broke properties 1 and 2:
+- **Property 1 broke:** 5 batch agents on 5 VMs had no shared lock and no shared view, so
+  they picked the same accounts and overloaded Attio together.
+- **Property 2 broke:** every batch picked and banked by itself.
+- **Property 3 half held:** `batch.py` was the script, but per batch only.
+
+A single batch alone kept all four properties, and that's why b1 was clean and fast.
+
+## The design: keep all four properties inside one Cursor cloud agent
+
+```mermaid
+flowchart TD
+  L[Luka -> Grok Bot: run round L] --> A[Grok launches ONE Cursor cloud agent: Grok 4.7, repo on main]
+  subgraph VM[One Cursor VM: the workflow engine is round.py]
+    P[round.py prepare: check, sweep, pick 4 batches in one ranking, find 100 accounts 8-way, bank once]
+    P --> N{round.py next}
+    N -->|advances every batch in parallel: plans under the file lock, lookups, freezes, stamps, renders| N
+    N -->|returns pending tasks: listings, openers, identify, write, judge| T[agent fans tasks out to Cursor subagents, up to 6 at a time]
+    T --> N
+    N -->|all 4 batches in review| R[round report + commit; agent ends: WAITING FOR APPROVAL]
+  end
+  A --> P
+  R --> G[Grok is woken when the agent finishes, sends Luka the report]
+  G --> AP[Luka: approved round L]
+  AP --> F[Grok: follow-up to the SAME agent: dispatch]
+  F --> D[round.py dispatch: approve, dry-run gate, 4 dispatches one at a time, commit]
+  D --> G2[Grok: report pushed counts; box runs writeback]
+```
+
+### The pieces
+
+1. **One cloud agent per round**, launched by Grok Bot through its built-in Cursor integration
+   (subscription). One VM, one checkout, so property 1 holds again.
+2. **`round.py` is the workflow engine**, in the role `batch-to-review-v5.js` played in
+   Claude Code. In code, it:
+   - runs the shared steps once (`prepare`: check, sweep, **one pick for 4 batches**, one
+     `find.sh` over 100 accounts, **one bank**)
+   - then drives the 4 batch pipelines **in parallel**, as 4 background `batch.py` processes
+     in the same checkout. Each plan and freeze runs under the same file lock v5 used, so the
+     shared plan files never collide and Attio sees at most one plan at a time.
+   - holds the conditionals: the second listings round only when a re-plan uncovers
+     accounts, the hooks branch only for podcast and mentorship picks, retries
+   - writes a self-contained prompt file for every judgment job it needs. Those are the
+     dynamic `agent()` calls.
+3. **The cloud agent is only the worker launcher.** Its whole loop:
+   - run `round.py next`, which advances everything it can, waits up to 9 minutes, and
+     prints the pending tasks
+   - launch one Cursor subagent per task, in parallel (`.cursor/agents/batch-*.md`,
+     `model: inherit`, so it stays in the Grok pool)
+   - run `round.py next` again, and repeat until it prints DONE
+
+   It never decides what comes next. `round.py` checks every response file and re-issues
+   a task whose answer is missing or invalid (at most 2 retries, then it holds those picks).
+4. **Grok Bot is the front door only:**
+   - it launches the round agent
+   - it is woken automatically when the agent ends (Cursor staff, forum 172009)
+   - if the agent ended early (its last line isn't `WAITING FOR APPROVAL` or `DISPATCHED`),
+     it sends one follow-up, "continue the round", and every step is idempotent
+   - it relays Luka's approval as a follow-up to the same agent
+   - it never polls, runs commands or reports from memory
+
+### Why one VM, and not a VM per batch
+
+| | One VM (v3) | VM per batch (v1/v2) |
+|---|---|---|
+| Shared files and lock | a file lock works | no shared lock; needs the API or an external store |
+| Pick and bank once | natural | needs a separate round agent plus hand-offs |
+| Attio load | serialised by the lock | 4 at once, so 429s |
+| Orchestration | code inside the VM | Grok or the API between VMs |
+| Cost of a lost VM | the round resumes from its commits | one batch resumes |
+| Speed ceiling | the VM's CPU (the work is I/O-bound) | higher in theory, but collisions ate it on 10-13 |
+
+The claim to verify is that one Cursor VM can run 4 batch pipelines and 6 subagents at
+once. The work is network-bound (vendors, Attio, Exa). The box and the laptop ran exactly
+this load on one machine.
+
+## How it maps to Claude Code's dynamic workflows
+
+| Claude Code Workflow tool | v3 on Cursor (subscription only) |
+|---|---|
+| The JS workflow script | `round.py` (Python, deterministic, resumable) |
+| `agent(prompt)` | a task file plus one Cursor subagent run on it |
+| `parallel([...])` | the agent launching up to 6 subagents in one turn |
+| `await` | `round.py next` blocking until progress or a pending task |
+| A schema-checked agent result | `round.py` checking each response file (JSON, required keys) |
+| Workflow journal and resume | round and batch state files, committed after every step |
+| Its own background shells | `batch.py` processes started by `round.py`, never by an agent |
+
+## Robustness
+
+| Failure | Handling |
+|---|---|
+| The agent stops early (a known Grok 4.7 habit) | Grok is woken and sends "continue"; `round.py next` picks up where it stopped |
+| VM lost (has happened on Cursor) | Grok relaunches with "resume round L". The state on main, plus idempotent stages and re-issued tasks, means nothing paid is lost |
+| A subagent writes bad or no output | `round.py` re-issues the task once or twice, then holds those picks (named in the report) |
+| A vendor or setup problem | `check` blocks before spend: secrets, Apify concurrency, Exa credits, git push, label |
+| Attio 429 | the lock serialises plans; jittered retries (to build) |
+| Duplicate accounts | impossible: one pick for the round, pushed at once |
+| Secret-scanner blocks | settings aren't secrets (built) |
+
+## Volume and speed (from 10-12 and 10-13 numbers)
+
+| Step | Minutes |
+|---|---|
+| Launch → check → pick (4 batches) → people search (100 accounts) → bank | 40–50 |
+| 4 batches in parallel to review (writing in parallel waves) | 60–80 |
+| **Launch → round in review** | **about 1 h 45 – 2 h 10** |
+| Approval → dispatched (4 batches one at a time) | 20–30 |
+
+That's about 150 leads per round. Two rounds a day is possible if capacity allows. Mailbox
+capacity (630 a day minus follow-ups) is the ceiling, not the pipeline.
+
+## What to build (about 4 hours, then one live round)
+
+1. **`round.py`:**
+   - `init`, `prepare`, `next`, `status` and `dispatch`
+   - it runs `batch.py` per batch as subprocesses (each with its own state pointer) and
+     writes and validates the task files
+2. **`batch.py`:**
+   - honour a round's shared pick, find and bank (skip them, which it mostly does already)
+   - take the plan lock when it runs inside a round
+   - accept the round cap
+3. **`AGENT-round.md`:** the agent's loop, as short as possible.
+4. **Grok prompt:** launch, the "continue" rule, approval relay, and the writeback hand-off.
+5. **Tests:** a simulated round with 4 fake batches, tasks re-issued on bad output,
+   resume after a lost process, lock contention.
+
+## Decisions for Luka
+
+1. **Cap the email-lookup rounds at 3 + final?** It saves about 20–30 min per batch.
+2. **One approval per round?**
+3. **Writing model:** Grok 4.7 subagents, A/B'd against Claude on the first round?
