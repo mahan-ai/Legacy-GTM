@@ -1,0 +1,926 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-precheck",
+ "label": "cursor-oct14a-precheck",
+ "started": "2026-10-13T23:03:56Z",
+ "ended": "2026-10-13T23:12:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 129,
+   "passed": 129,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 129,
+   "passed": 128,
+   "stopped": [
+    {
+     "id": "acct:tandhinvestments.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (202); attio name shares no word with 'tandhinvestments'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:axisresidential.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Axis-Residential"
+    },
+    {
+     "id": "acct:summitpmg.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Summit Properties"
+    }
+   ],
+   "seconds": 44.003
+  },
+  {
+   "name": "icp",
+   "arrived": 128,
+   "passed": 97,
+   "stopped": [
+    {
+     "id": "acct:amacon.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"Amacon | Real Estate Development & Construction\""
+    },
+    {
+     "id": "acct:sealynet.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"industrial/flex, regional distribution warehouse, and other industrial properties\""
+    },
+    {
+     "id": "acct:kinproperties.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"A Privately-Held Commercial Real Estate Investment Company Focused on Retail and Industrial Holdings.\""
+    },
+    {
+     "id": "acct:rfr.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"RFR is a privately held international real estate investment, development and management firm based in New York City with a core focus on select urban markets in the United States and Europe.\""
+    },
+    {
+     "id": "acct:hillmgt.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"With over four-million square feet of office, industrial, and retail space\""
+    },
+    {
+     "id": "acct:amtrustre.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"serve the needs of the world's most innovative companies.\""
+    },
+    {
+     "id": "acct:lauth.net",
+     "reason": "icp:out_commercial",
+     "detail": "\"Lauth is a commercial real estate development, construction, property management and facility maintenance firm\""
+    },
+    {
+     "id": "acct:majesticrealty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"portfolio that includes industrial, office, and retail space\""
+    },
+    {
+     "id": "acct:mcclellanpark.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"McClellan Park includes a wide array of facilities, with ample office space, warehousing, retail space, and manufacturing areas.\""
+    },
+    {
+     "id": "acct:mountaindevelopment.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"developing, acquiring, building, repositioning, managing, leasing and financing commercial property.\""
+    },
+    {
+     "id": "acct:farleywhite.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"owner of commercial real estate\""
+    },
+    {
+     "id": "acct:emerson-us.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Emerson International is an Orlando commercial real estate company that specializes in offering top Orlando commercial real estate properties.\""
+    },
+    {
+     "id": "acct:warehamdevelopment.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"owner-operator of R&D campuses\""
+    },
+    {
+     "id": "acct:hamiltonpartners.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Commercial real estate developer and owner since 1987 \u2014 over 17 million SF of office, industrial, and retail space across greater Chicago and the Mountain West.\""
+    },
+    {
+     "id": "acct:dilweg.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Our balance of office, hospitality, and short-term rentals combine the flexibility you need\""
+    },
+    {
+     "id": "acct:hullpg.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Hull Property Group is a retail real estate management and redevelopment firm specializing in enclosed malls and shopping centers across the United States.\""
+    },
+    {
+     "id": "acct:wentworthproperty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Our expertise lies in the acquisition, development, and management of commercial real estate assets across major growth markets.\""
+    },
+    {
+     "id": "acct:midtown-capital.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"operates a diverse portfolio of commercial assets\""
+    },
+    {
+     "id": "acct:paredim.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"Offering superior multifamily real estate investment opportunities in New York, Connecticut and the surrounding areas.\""
+    },
+    {
+     "id": "acct:nassimirealty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Nassimi Realty is a privately held commercial real estate investment and management firm\""
+    },
+    {
+     "id": "acct:harrodproperties.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Commercial real estate development company that designs, builds, leases and manages office and industrial buildings.\""
+    },
+    {
+     "id": "acct:gartcompanies.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"grocery-anchored, open-air retail center\""
+    },
+    {
+     "id": "acct:hillcrestdevelopment.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"OFFICE | CREATIVE OFFICE | RETAIL | STORAGE | WAREHOUSE | PRODUCTION/ASSEMBLY\""
+    },
+    {
+     "id": "acct:r2.me",
+     "reason": "icp:out_not_pm",
+     "detail": "\"R2 is a private equity real estate firm\""
+    },
+    {
+     "id": "acct:terramarcenters.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"TRC is a privately held retail real estate operating company that owns, develops and operates shopping centers, located across the western united states.\""
+    },
+    {
+     "id": "acct:redhillventures.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"commercial real estate investment, development and management firm\""
+    },
+    {
+     "id": "acct:bendetti.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"We are focused on creating value through the acquisition and strategic repositioning of industrial assets throughout the Western United States.\""
+    },
+    {
+     "id": "acct:griffinpartners.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Griffin Partners is a commercial real estate investment, development, and property management firm.\""
+    },
+    {
+     "id": "acct:spigelproperties.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"manages 2.5M sq ft of commercial retail across six states.\""
+    },
+    {
+     "id": "acct:legacypro.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"nation\u2019s leader in convenience retail\""
+    },
+    {
+     "id": "acct:secondstory.properties",
+     "reason": "icp:out_commercial",
+     "detail": "\"Commercial / multi-family properties, admin and relations\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:clk-properties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:blvdresidential.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:palladiumres.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:baldwinrealestatecorp.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:johnflatleyco.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:madisonapartmentgroup.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:resideliving.com",
+     "reason": "icp:in_icp",
+     "detail": "\"flexible lease terms\""
+    },
+    {
+     "id": "acct:fdimgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Multifamily\""
+    },
+    {
+     "id": "acct:capanomanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Communities Under Management\""
+    },
+    {
+     "id": "acct:redpeak.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Denver's Multifamily Owner, Developer & Manager\""
+    },
+    {
+     "id": "acct:fmgnj.com",
+     "reason": "icp:in_icp",
+     "detail": "\"owner and property manager of real estate holdings\""
+    },
+    {
+     "id": "acct:spgroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We also own and manage 534 apartment units in central Ohio.\""
+    },
+    {
+     "id": "acct:axisresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Axis Residential is an owner-managed property management organization focused on our Market Rate and Active Adult brands.\""
+    },
+    {
+     "id": "acct:primecompanies.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartment Communities\""
+    },
+    {
+     "id": "acct:collegetowncommunities.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:mckinneyproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"McKinney Properties is a vertically integrated investor, owner & operator of multifamily properties.\""
+    },
+    {
+     "id": "acct:thebernsteincompanies.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management team utilizes a proactive, hands-on approach\""
+    },
+    {
+     "id": "acct:mandelgroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"the leader in the development and management of luxury apartment communities\""
+    },
+    {
+     "id": "acct:lovettrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Managing Residential Properties in New York City\""
+    },
+    {
+     "id": "acct:lemlewolff.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartment Rentals\""
+    },
+    {
+     "id": "acct:zarembamanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"ZMC manages over 4,800 apartment units.\""
+    },
+    {
+     "id": "acct:comstock.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:prescottgroup.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:naiemoryhill.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:triplecrowncorp.com",
+     "reason": "icp:in_icp",
+     "detail": "\"offers a wide range of apartments and rentals in Central PA.\""
+    },
+    {
+     "id": "acct:gbtrealty.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:schochet.com",
+     "reason": "icp:in_icp",
+     "detail": "\"owns and/or manages over 6,000 apartments\""
+    },
+    {
+     "id": "acct:marcushawaii.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Whether you\u2019re a renter, or a property owner looking to take the burden out of managing your investment, Marcus Property Management can help.\""
+    },
+    {
+     "id": "acct:fciresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"FCI Residential builds, manages and develops luxurious, multifamily resort-style communities\""
+    },
+    {
+     "id": "acct:jcmliving.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Explore our apartments for rent in NJ, PA & CT\""
+    },
+    {
+     "id": "acct:ardentcommunities.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We\u2019ve provided living spaces to renters like you for years.\""
+    },
+    {
+     "id": "acct:dreyfuss.net",
+     "reason": "icp:in_icp",
+     "detail": "\"manages multi-family residential, community associations and commercial properties\""
+    },
+    {
+     "id": "acct:fosheeresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Foshee Residential offers property management with community in mind.\""
+    },
+    {
+     "id": "acct:americanassets.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing premier retail, office and residential properties\""
+    },
+    {
+     "id": "acct:rpmgroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"RPM Group's Property Management Division is a full service management company for Commercial properties, Apartment Homes, Rental Homes, Condominium Associations, and Horizontal Regimes throughout the \""
+    },
+    {
+     "id": "acct:quadrangledevelopment.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in office, multi-family, hotel, and mixed-use properties.\""
+    },
+    {
+     "id": "acct:ogdencapproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartments for rent in NYC\""
+    },
+    {
+     "id": "acct:induscommunities.com",
+     "reason": "icp:in_icp",
+     "detail": "\"living at an Indus apartment community\""
+    },
+    {
+     "id": "acct:stonehengeadvisors.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:davidsonrealtyinc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We create mutually beneficial relationships between property owners and their tenants\""
+    },
+    {
+     "id": "acct:crawfordhoying.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:pghnexus.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in multifamily property management\""
+    },
+    {
+     "id": "acct:cullinanproperties.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:landmarknational.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manages over 7,600 units with 70 properties nationwide\""
+    },
+    {
+     "id": "acct:firstrealtymgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"apartment and condominium communities\""
+    },
+    {
+     "id": "acct:rivercrestrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in the acquisition, long-term ownership and management of shopping centers, office buildings, and apartments throughout the eastern United States.\""
+    },
+    {
+     "id": "acct:bartlein.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:ozzyproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:excelsiorcomm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:trlawing.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management Services\""
+    },
+    {
+     "id": "acct:collegetownproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in the brokerage, development and property management of high-quality student housing.\""
+    },
+    {
+     "id": "acct:bridgehomes.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Bridge Homes offers thousands of new and beautifully renovated rental homes across the United States.\""
+    },
+    {
+     "id": "acct:hakimian.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Commercial Retail\""
+    },
+    {
+     "id": "acct:mynicheapartments.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage and develop apartment communities with heart and grit.\""
+    },
+    {
+     "id": "acct:ahpm.biz",
+     "reason": "icp:in_icp",
+     "detail": "\"We oversee single-family homes, apartment buildings, townhouses and commercial units\""
+    },
+    {
+     "id": "acct:accreditedpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential and Commercial Property Management\""
+    },
+    {
+     "id": "acct:sacdelt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"SPECIALIZING IN Single Family Homes\""
+    },
+    {
+     "id": "acct:birgorealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Rental Properties Across America's Midwest\""
+    },
+    {
+     "id": "acct:countrysidepm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"successfully managing residential and investment properties.\""
+    },
+    {
+     "id": "acct:beanstalkres.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Properties\""
+    },
+    {
+     "id": "acct:bronsteinproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Our leasing team is happy to arrange a visit for you.\""
+    },
+    {
+     "id": "acct:rainieratx.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Austin, TX Rentals & Property Management / Apartments for Rent\""
+    },
+    {
+     "id": "acct:lakeviewassociates.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We specialize in managing beautifully restored historic buildings in Lincoln Park, East Lakeview, and other convenient locations.\""
+    },
+    {
+     "id": "acct:tandeminc.net",
+     "reason": "icp:in_icp",
+     "detail": "\"We're experts at development, construction and property management\""
+    },
+    {
+     "id": "acct:tessiergroup.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:wilmingtonforrent.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Full-service property management is our specialty and our services are catered to investment property owners\""
+    },
+    {
+     "id": "acct:summitpmg.com",
+     "reason": "icp:in_icp",
+     "detail": "\"develops, builds and manages residential communities\""
+    },
+    {
+     "id": "acct:rlpmg.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Serving Experienced Residential Single-Family and Multi-Family Investors throughout Franklin County and the Greater Columbus Metro Area\""
+    },
+    {
+     "id": "acct:hhredstone.com",
+     "reason": "icp:in_icp",
+     "detail": "\"off-campus student housing and luxury apartments\""
+    },
+    {
+     "id": "acct:kendev.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Kenmore Development offers affordable studio, 1-bedroom and 2-bedroom apartments for rent in Buffalo, NY, Niagara Falls, Tonawanda & surrounding suburbs.\""
+    },
+    {
+     "id": "acct:investekmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"apartment and townhome communities\""
+    },
+    {
+     "id": "acct:sheehancompanies.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Sheehan Property Management\""
+    },
+    {
+     "id": "acct:cflpropmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"handle all rental properties, tenants, and property management services\""
+    },
+    {
+     "id": "acct:whitneymgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full-service multi-family management company\""
+    },
+    {
+     "id": "acct:eyde.com",
+     "reason": "icp:in_icp",
+     "detail": "\"The Eyde-owned and managed Knapp\u2019s Centre in Downtown Lansing.\""
+    },
+    {
+     "id": "acct:rosenblumcompanies.com",
+     "reason": "icp:in_icp",
+     "detail": "\"developing and meticulously managing innovative properties.\""
+    },
+    {
+     "id": "acct:calibratemanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"expertise in all facets of residential property management\""
+    },
+    {
+     "id": "acct:michaeldevelopment.com",
+     "reason": "icp:in_icp",
+     "detail": "\"lease-up to long-term management\""
+    },
+    {
+     "id": "acct:sympaticorealestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"With a vertically integrated platform spanning leasing, management, and construction.\""
+    },
+    {
+     "id": "acct:sunstatesmgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Conventional Apartments, Senior Living, and Affordable Housing in Mississippi\""
+    },
+    {
+     "id": "acct:reedypropertygroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management, commercial and residential real estate\""
+    },
+    {
+     "id": "acct:specializedreg.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management company\""
+    },
+    {
+     "id": "acct:canvaspg.com",
+     "reason": "icp:in_icp",
+     "detail": "\"operate multifamily real estate\""
+    },
+    {
+     "id": "acct:wtprops.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Responsive, friendly and thorough residential, commercial, healthcare and municipal property services in the Philadelphia area.\""
+    },
+    {
+     "id": "acct:shannonpropertymanagement.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:wattsgroupiowa.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:wilburproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manages over 300 residential and commercial properties\""
+    },
+    {
+     "id": "acct:jmsred.com",
+     "reason": "icp:in_icp",
+     "detail": "\"buying, managing, and selling small multi-family apartment buildings in Long Beach on behalf of investors since 2011\""
+    },
+    {
+     "id": "acct:realestateop.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manage and sell commercial and low income MFR real estate\""
+    },
+    {
+     "id": "acct:bergmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management firm in the business of leasing and renting both commercial and residential properties in Waukesha.\""
+    },
+    {
+     "id": "acct:meccapm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily property management in Utah & Idaho\""
+    },
+    {
+     "id": "acct:rentalsamerica.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full-service residential property management\""
+    },
+    {
+     "id": "acct:cororealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Mixed-Use, Residential (single and multifamily)\""
+    },
+    {
+     "id": "acct:appletoncorporation.com",
+     "reason": "icp:in_icp",
+     "detail": "\"provides comprehensive property, facilities, accounting and financial services to owners of commercial and residential properties\""
+    },
+    {
+     "id": "acct:hovdeproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"developer, owner, and manager of commercial & residential real estate throughout Wisconsin\""
+    },
+    {
+     "id": "acct:mvhp-llc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management solutions for a wide range of residential properties, including student housing and multifamily homes\""
+    },
+    {
+     "id": "acct:unitedresidentialproperties.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    }
+   ],
+   "seconds": 323.017
+  }
+ ],
+ "cost": {
+  "total_usd": 0.024604,
+  "llm_usd": 0.024604,
+  "accounts": 129
+ },
+ "timings": {
+  "total_seconds": 367.02,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 44.003,
+   "icp": 323.017
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 126,
+    "write": 2,
+    "retry": 1
+   },
+   "linkedin_actions": {
+    "keep": 127,
+    "none": 2
+   },
+   "name_changes": [
+    {
+     "domain": "axisresidential.com",
+     "old": null,
+     "new": "Axis-Residential",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "summitpmg.com",
+     "old": null,
+     "new": "Summit Properties",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "retry": [
+    {
+     "domain": "tandhinvestments.com",
+     "attio_name": "T&h Investment Properties",
+     "detail": "homepage not read (202); attio name shares no word with 'tandhinvestments'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "confirmed_by": {
+    "attio_name": 118,
+    "site_name": 2,
+    "site": 7,
+    "none": 1,
+    "site_text": 1
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 115,
+   "verdicts": {
+    "in_icp": 79,
+    "out_not_pm": 3,
+    "out_commercial": 28,
+    "unclear": 5
+   },
+   "not_asked": {
+    "icp_status set": 7,
+    "no text": 6
+   },
+   "out": [
+    {
+     "domain": "amacon.com",
+     "verdict": "out_not_pm",
+     "evidence": "Amacon | Real Estate Development & Construction"
+    },
+    {
+     "domain": "sealynet.com",
+     "verdict": "out_commercial",
+     "evidence": "industrial/flex, regional distribution warehouse, and other industrial properties"
+    },
+    {
+     "domain": "kinproperties.com",
+     "verdict": "out_commercial",
+     "evidence": "A Privately-Held Commercial Real Estate Investment Company Focused on Retail and Industrial Holdings."
+    },
+    {
+     "domain": "rfr.com",
+     "verdict": "out_commercial",
+     "evidence": "RFR is a privately held international real estate investment, development and management firm based in New York City with a core focus on select urban markets in the United States and Europe."
+    },
+    {
+     "domain": "hillmgt.com",
+     "verdict": "out_commercial",
+     "evidence": "With over four-million square feet of office, industrial, and retail space"
+    },
+    {
+     "domain": "amtrustre.com",
+     "verdict": "out_commercial",
+     "evidence": "serve the needs of the world's most innovative companies."
+    },
+    {
+     "domain": "lauth.net",
+     "verdict": "out_commercial",
+     "evidence": "Lauth is a commercial real estate development, construction, property management and facility maintenance firm"
+    },
+    {
+     "domain": "majesticrealty.com",
+     "verdict": "out_commercial",
+     "evidence": "portfolio that includes industrial, office, and retail space"
+    },
+    {
+     "domain": "mcclellanpark.com",
+     "verdict": "out_commercial",
+     "evidence": "McClellan Park includes a wide array of facilities, with ample office space, warehousing, retail space, and manufacturing areas."
+    },
+    {
+     "domain": "mountaindevelopment.com",
+     "verdict": "out_commercial",
+     "evidence": "developing, acquiring, building, repositioning, managing, leasing and financing commercial property."
+    },
+    {
+     "domain": "farleywhite.com",
+     "verdict": "out_commercial",
+     "evidence": "owner of commercial real estate"
+    },
+    {
+     "domain": "emerson-us.com",
+     "verdict": "out_commercial",
+     "evidence": "Emerson International is an Orlando commercial real estate company that specializes in offering top Orlando commercial real estate properties."
+    },
+    {
+     "domain": "warehamdevelopment.com",
+     "verdict": "out_commercial",
+     "evidence": "owner-operator of R&D campuses"
+    },
+    {
+     "domain": "hamiltonpartners.com",
+     "verdict": "out_commercial",
+     "evidence": "Commercial real estate developer and owner since 1987 \u2014 over 17 million SF of office, industrial, and retail space across greater Chicago and the Mountain West."
+    },
+    {
+     "domain": "dilweg.com",
+     "verdict": "out_commercial",
+     "evidence": "Our balance of office, hospitality, and short-term rentals combine the flexibility you need"
+    },
+    {
+     "domain": "hullpg.com",
+     "verdict": "out_commercial",
+     "evidence": "Hull Property Group is a retail real estate management and redevelopment firm specializing in enclosed malls and shopping centers across the United States."
+    },
+    {
+     "domain": "wentworthproperty.com",
+     "verdict": "out_commercial",
+     "evidence": "Our expertise lies in the acquisition, development, and management of commercial real estate assets across major growth markets."
+    },
+    {
+     "domain": "midtown-capital.com",
+     "verdict": "out_commercial",
+     "evidence": "operates a diverse portfolio of commercial assets"
+    },
+    {
+     "domain": "paredim.com",
+     "verdict": "out_not_pm",
+     "evidence": "Offering superior multifamily real estate investment opportunities in New York, Connecticut and the surrounding areas."
+    },
+    {
+     "domain": "nassimirealty.com",
+     "verdict": "out_commercial",
+     "evidence": "Nassimi Realty is a privately held commercial real estate investment and management firm"
+    },
+    {
+     "domain": "harrodproperties.com",
+     "verdict": "out_commercial",
+     "evidence": "Commercial real estate development company that designs, builds, leases and manages office and industrial buildings."
+    },
+    {
+     "domain": "gartcompanies.com",
+     "verdict": "out_commercial",
+     "evidence": "grocery-anchored, open-air retail center"
+    },
+    {
+     "domain": "hillcrestdevelopment.com",
+     "verdict": "out_commercial",
+     "evidence": "OFFICE | CREATIVE OFFICE | RETAIL | STORAGE | WAREHOUSE | PRODUCTION/ASSEMBLY"
+    },
+    {
+     "domain": "r2.me",
+     "verdict": "out_not_pm",
+     "evidence": "R2 is a private equity real estate firm"
+    },
+    {
+     "domain": "terramarcenters.com",
+     "verdict": "out_commercial",
+     "evidence": "TRC is a privately held retail real estate operating company that owns, develops and operates shopping centers, located across the western united states."
+    },
+    {
+     "domain": "redhillventures.com",
+     "verdict": "out_commercial",
+     "evidence": "commercial real estate investment, development and management firm"
+    },
+    {
+     "domain": "bendetti.com",
+     "verdict": "out_commercial",
+     "evidence": "We are focused on creating value through the acquisition and strategic repositioning of industrial assets throughout the Western United States."
+    },
+    {
+     "domain": "griffinpartners.com",
+     "verdict": "out_commercial",
+     "evidence": "Griffin Partners is a commercial real estate investment, development, and property management firm."
+    },
+    {
+     "domain": "spigelproperties.com",
+     "verdict": "out_commercial",
+     "evidence": "manages 2.5M sq ft of commercial retail across six states."
+    },
+    {
+     "domain": "legacypro.com",
+     "verdict": "out_commercial",
+     "evidence": "nation\u2019s leader in convenience retail"
+    },
+    {
+     "domain": "secondstory.properties",
+     "verdict": "out_commercial",
+     "evidence": "Commercial / multi-family properties, admin and relations"
+    }
+   ],
+   "usd": 0.024604,
+   "cap_usd": 0.5
+  }
+ }
+}
