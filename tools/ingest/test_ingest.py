@@ -2467,6 +2467,19 @@ def test_attio_batches() -> None:
           ([], []))
 
 
+
+def test_attio_query_drops_a_record_repeated_across_pages() -> None:
+    """Offset pages shift when records are created mid-read (10-13): the
+    record at the page boundary comes back on the next page too."""
+    from .attio import Attio
+
+    a = Attio(api_key="k", dry_run=True)
+    pages = [[{"id": {"record_id": f"r{i}"}} for i in range(3)],
+             [{"id": {"record_id": "r2"}}, {"id": {"record_id": "r3"}}]]
+    a._request = lambda method, path, body=None, retries=5: {"data": pages[body["offset"] // 3]}
+    out = a.query("people", limit=3)
+    check("each record once", [Attio.record_id(r) for r in out], ["r0", "r1", "r2", "r3"])
+
 def test_preload_threshold() -> None:
     from .resolve import PRELOAD_THRESHOLD, should_preload
 
@@ -5762,6 +5775,7 @@ def main() -> int:
                    test_instantly_client, test_attio_batches, test_dispatch_gate,
                    test_planner_writeback, test_dispatch_lead_cap_integration,
                    test_dispatch_capacity_counts_live_mailboxes_only,
+                   test_attio_query_drops_a_record_repeated_across_pages,
                    test_preload_threshold, test_resolver_live_paths,
                    test_resolver_linkedin_case, test_resolver_company_of,
                    test_writer_names, test_preflight_cli,

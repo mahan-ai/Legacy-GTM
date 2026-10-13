@@ -111,14 +111,25 @@ class Attio:
     # -------------------------------------------------------------------- reads
 
     def query(self, obj: str, filter: dict | None = None, limit: int = 500) -> list[dict]:
-        """All records matching a filter, paged out."""
-        out, offset = [], 0
+        """All records matching a filter, paged out, each record once.
+
+        Pages are by offset in no fixed order, so records another process
+        creates mid-read shift rows across pages and one can come back twice
+        (2026-10-13: four batches banking at once; the planner then raised
+        "fill: row ... arrived twice"). A repeat is dropped here."""
+        out, offset, seen = [], 0, set()
         while True:
             body: dict[str, Any] = {"limit": limit, "offset": offset}
             if filter:
                 body["filter"] = filter
             page = self._request("POST", f"/objects/{obj}/records/query", body)["data"]
-            out.extend(page)
+            for rec in page:
+                rid = (rec.get("id") or {}).get("record_id")
+                if rid is not None and rid in seen:
+                    continue
+                if rid is not None:
+                    seen.add(rid)
+                out.append(rec)
             if len(page) < limit:
                 return out
             offset += limit
