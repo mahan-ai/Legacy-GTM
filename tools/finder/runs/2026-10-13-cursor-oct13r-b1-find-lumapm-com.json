@@ -1,0 +1,422 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r-b1-find-lumapm-com",
+ "label": "cursor-oct13r-b1-find-lumapm-com",
+ "started": "2026-10-13T16:56:19Z",
+ "ended": "2026-10-13T16:57:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.914
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:lumapm.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:lumapm.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 12.535
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 51.208
+  },
+  {
+   "name": "extract",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.028
+  },
+  {
+   "name": "label",
+   "arrived": 42,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "li:lumapm.com:ACwAACVv9mcBfj_76i4qE69q58RpAQbJPfoITJY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAAMh7TQBMicT7VQHzo4qzF3RHmatdZ6d7O8",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Accounting"
+    },
+    {
+     "id": "li:lumapm.com:ACwAACeu_U4B2VsCI4glMxqSi8VQhLvGaAQApqk",
+     "reason": "label:not_target",
+     "detail": "Analyst/Transaction Manager"
+    },
+    {
+     "id": "web:lumapm.com:jennifer-grabham",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "web:lumapm.com:allison-hamrick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:chelsey-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:lauren-lyons",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:paul-beckingham",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:patricia-torresortega",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:patti-gaugh",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:chris-faddoul",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:robert-wiser",
+     "reason": "label:not_target",
+     "detail": "Director of Construction and Asset Preservation"
+    },
+    {
+     "id": "web:lumapm.com:bill-taylor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:lanie-lile",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing and Brand Management"
+    },
+    {
+     "id": "web:lumapm.com:kristi-decarlo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:georgina-juarez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:yamil-turner",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    },
+    {
+     "id": "web:lumapm.com:jimmy-mcclung",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:lumapm.com:kim-moncibais",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:lumapm.com:corean-rhodes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:angie-mccalment",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lumapm.com:ACwAABC26BoBDmYhIV4D6Ie_Krhrnb2jeHV3Wts",
+     "reason": "label:company_mismatch",
+     "detail": "Luma Corp."
+    },
+    {
+     "id": "li:lumapm.com:ACwAABC26BoBDmYhIV4D6Ie_Krhrnb2jeHV3Wts",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAAPKMRABdHcrzDLuvyKfIZq-k73aVOEzFJ8",
+     "reason": "label:company_mismatch",
+     "detail": "LumaCorp"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAAPKMRABdHcrzDLuvyKfIZq-k73aVOEzFJ8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAAcIqhkBZwxsl7SViyg31P9hrZKiBw8syew",
+     "reason": "label:company_mismatch",
+     "detail": "LumaCorp, Inc"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAAcIqhkBZwxsl7SViyg31P9hrZKiBw8syew",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAAT-svgBnhIeVH4exqp-nm5a_7F9GMDZS9k",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 24.776
+  },
+  {
+   "name": "merge",
+   "arrived": 21,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "web:lumapm.com:anita-hord",
+     "reason": "merge:duplicate",
+     "detail": "li:lumapm.com:ACwAABUufqYBMiecPw0Kbw2w7c9-QkGkF7sj5BA"
+    },
+    {
+     "id": "web:lumapm.com:ian-mattingly",
+     "reason": "merge:duplicate",
+     "detail": "li:lumapm.com:ACwAAACfrXkBwhDP5-C-pCKt68cMSvnQitTird0"
+    },
+    {
+     "id": "web:lumapm.com:mike-stephenson",
+     "reason": "merge:duplicate",
+     "detail": "li:lumapm.com:ACwAAAELgj4B9VDfUpikRw1CfLAAX8ykS90Z-co"
+    },
+    {
+     "id": "web:lumapm.com:chantal-matteson",
+     "reason": "merge:duplicate",
+     "detail": "li:lumapm.com:ACwAABhO1JcBpyo2mAoZeZs62J2e5p-v4mD_WcI"
+    },
+    {
+     "id": "web:lumapm.com:jim-mattingly",
+     "reason": "merge:duplicate",
+     "detail": "li:lumapm.com:ACwAAGvWxvsBjvGTILkcj_NtmZ9xX97XtxsuksI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lumapm.com:ACwAAGvWxvsBjvGTILkcj_NtmZ9xX97XtxsuksI",
+     "reason": "merge:name_variant",
+     "detail": "Jim Mattingly (web:lumapm.com:jim-mattingly)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1285,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000942,
+  "total_usd": 0.1294,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.1294,
+  "usd_per_person": 0.0081
+ },
+ "timings": {
+  "total_seconds": 90.462,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.914,
+   "linkedin": 12.535,
+   "website": 51.208,
+   "extract": 0.028,
+   "label": 24.776,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-lumapm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-lumapm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1294,
+   "by_kind": {
+    "persona_profile": 0.1285,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000408,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lumapm.com",
+    "record_id": "a70ed78d-ae9d-40b8-9132-dfc625de4b39",
+    "identity": {
+     "attio_name": "Luma Residential",
+     "site_name": "LUMA Residential",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lumapm",
+     "linkedin": "https://www.linkedin.com/company/lumapm",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lumapm.com/about-us"
+    ],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 4,
+     "Leasing manager": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 4,
+   "Leasing manager": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 5,
+   "linkedin": 9,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,93 @@
+
+$ bash context/process/workflows/batch/find.sh tools/planner/runs/2026-10-06-cursor-oct13r-find.txt   [2026-10-13T16:56:19Z]
+cursor-oct13r-b1 fortispropertygroup.com exit 0
+cursor-oct13r-b1 drexelproperties.com exit 0
+cursor-oct13r-b1 henryturley.com exit 0
+cursor-oct13r-b1 hillsproperties.com exit 0
+cursor-oct13r-b1 gciresidential.com exit 0
+cursor-oct13r-b1 burkentinerentals.com exit 0
+cursor-oct13r-b1 lumapm.com exit 0
+cursor-oct13r-b1 boyle.com exit 0
+cursor-oct13r-b1 metesbounds.com exit 0
+cursor-oct13r-b1 severncompanies.com exit 0
+cursor-oct13r-b1 ratnerpropertymanagement.com exit 0
+cursor-oct13r-b1 paramountassets.com exit 0
+cursor-oct13r-b1 wolfeandtaylor.com exit 0
+cursor-oct13r-b1 zakhemrealestate.com exit 0
+finder: 14 ok / 0 failed
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct13r-find.txt --apply   [2026-10-13T16:59:10Z]
+14 accounts, missing [], people 101, accounts rows 13, team-page facts 6, finder spend $1.37
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    101 rows -> 100 kept, 1 dropped
+           team-page emails: 6 matched of 6 facts (2026-10-13-cursor-oct13r-site-email-facts.json)
+                  1  not_a_person
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  100 rows: resolving row by row (CRM index starts at 200 rows)
+
+2 MATCH    100 people -> 100 matched, 0 new, 0 review
+                 26  matched_name_company
+                  9  matched_linkedin
+
+3 ENRICH   100/100 person rows classified
+                 83  lookup table — no model call
+                 17  model tail (qwen/qwen3.7-flash), 17 sent
+
+4 SCREEN   80 eligible, 20 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+                 20  no reachable channel
+
+5 WRITE    companies  0 created, 0 updated, 100 unchanged
+           people     65 created, 10 updated, 25 unchanged, 0 skipped (review)
+           blank fields that would be filled:
+                  7  linkedin
+           team-page emails banked Unknown: 0, skipped {'record_has_email': 6}
+
+6 QUEUE    0 queued, 7 already there, 20 suppressed
+
+7 STAMP    13 accounts, 13 stamped people_found_at = 2026-10-13
+
+run report: /Users/lukaeric/.superset/projects/gtm-hub/tools/ingest/runs/2026-10-13-cursor-oct13r-bank.json
+ledger: balanced — 101 rows in, 0 queued, 101 stopped with a reason
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct13r-b1-cohort.txt --date 2026-10-06 --today 2026-10-13 --label cursor-oct13r-b1-p2   [2026-10-13T17:13:57Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 14  passed 14  stopped 0  BALANCED
+fill  arrived 129  passed 28  stopped 101  BALANCED
+route  arrived 28  passed 28  stopped 0  BALANCED
+research  arrived 6  passed 0  stopped 6  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:no_persona  (14)  796e27dc-f1d4-45b7-b933-9f2dc2cad9b2, 08bd682d-226a-45bd-b9e7-9e926f197619, 4428cdce-8c91-458b-9e79-6ec40551a9db, a7a2536c-a759-4462-92c5-8f2c1ba6a3eb, b562fd1f-4812-45b7-a1e9-dc4693e1375c
+  fill:level_taken  (68)  02c8f69d-d335-4ef5-a904-f44f7a1c77eb, 0e89048f-5353-47b5-82b0-fd7f7bb767c1, 4fc1fdbd-5fd7-4502-b631-bf10f0fb3d32, b8c4ddc1-c3ba-4c52-890f-49474c1a39c3, be427263-02f6-43d2-ba6f-636c526ddad7
+  fill:lookup_failed  (19)  063dd535-6c5b-4032-b9c1-538ae89a73d0, 20259eaf-786a-4a63-97ab-6bb7f0052eb3, 3cedfb85-c1f7-4340-94c0-c0b191477331, 3eda1cf8-9f50-4fb8-b388-3f53dc99418a, 760d3264-831b-4643-955b-75350ccb8daa
+-- research stopped, by reason --
+  research:hook_pending  (6)  a33e0fd5-4dcb-4af4-b88c-07cd03cb1c6b, 2099c3af-849f-4853-9667-eab682bb3812, 78a48e70-3984-479c-89c1-a851c17d7d19, 36d07c9c-b064-4c29-bf31-c99aac7de70d, 5d1d65a2-5a68-4280-b914-e73322bb8035
+plan: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-plan.json
+routing: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-routing.json
+research: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-research.json
+refill: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-refill.json
+contact: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct13r-b1-p2-contact.json
+facts-needed: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct13r-b1-p2-facts-needed.json
+presence-needed: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct13r-b1-p2-presence-needed.json (36 to read)
+picks by channel: Email 28, LinkedIn 0
+accounts by size: 11-50 6, 51-250 8
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct13r-b1-p2-facts-needed.json --label cursor-oct13r-b1-listings   [2026-10-13T17:14:13Z]
+run 2026-10-13-cursor-oct13r-b1-listings
+/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings/prompts/listings-01.md
+/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings/prompts/listings-02.md
+listings  arrived 10  passed 10  stopped 0  BALANCED
+report /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings-listings-prepare.json
+[exit 0]

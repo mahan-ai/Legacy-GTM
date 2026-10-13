@@ -1,0 +1,304 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r-b1-find-zakhemrealestate-com",
+ "label": "cursor-oct13r-b1-find-zakhemrealestate-com",
+ "started": "2026-10-13T16:57:51Z",
+ "ended": "2026-10-13T16:59:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.119
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:zakhemrealestate.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:zakhemrealestate.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:zakhemrealestate.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.509
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.565
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:zakhemrealestate.com:ACwAABnQBeYBmkUd1uWMZBvy1VcDfrtwRBN2_Kw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:zakhemrealestate.com:ACwAAAZHzsYBLec-DnMnL_BokBgMFdMV2Axv6D8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zakhemrealestate.com:dino-bardossas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zakhemrealestate.com:alain-safieddine",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zakhemrealestate.com:alden-schiller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zakhemrealestate.com:matthew-oliver",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:zakhemrealestate.com:ACwAAAN1rHgBKKYyhMQGp90RnTrhZOSAt3_htec",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zakhemrealestate.com:ACwAABnQBeYBmkUd1uWMZBvy1VcDfrtwRBN2_Kw",
+     "reason": "label:company_mismatch",
+     "detail": "Renteria Real Estate"
+    },
+    {
+     "id": "li:zakhemrealestate.com:ACwAAAZHzsYBLec-DnMnL_BokBgMFdMV2Axv6D8",
+     "reason": "label:company_mismatch",
+     "detail": "Zakhem and Company,"
+    }
+   ],
+   "seconds": 22.225
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:zakhemrealestate.com:john-zakhem",
+     "reason": "merge:duplicate",
+     "detail": "li:zakhemrealestate.com:ACwAAAN1rHgBKKYyhMQGp90RnTrhZOSAt3_htec"
+    },
+    {
+     "id": "web:zakhemrealestate.com:linda-andrus",
+     "reason": "merge:duplicate",
+     "detail": "li:zakhemrealestate.com:ACwAAAn3OCcBB227rDYR9N1Qx4Cq0KNNLw7yf7s"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.066,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000928,
+  "total_usd": 0.0669,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0669,
+  "usd_per_person": 0.0223
+ },
+ "timings": {
+  "total_seconds": 76.432,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.119,
+   "linkedin": 13.509,
+   "website": 40.565,
+   "extract": 0.013,
+   "label": 22.225,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-zakhemrealestate-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-zakhemrealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0669,
+   "by_kind": {
+    "persona_profile": 0.066,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000363,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "zakhemrealestate.com",
+    "record_id": "a766011c-ca71-4752-9c0d-db898433bc21",
+    "identity": {
+     "attio_name": "Zakhem Real Estate / Property Management Group",
+     "site_name": "Zakhem Real Estate Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/zakhem-real-estate-property-management",
+     "linkedin": "https://www.linkedin.com/company/zakhem-real-estate-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://zakhemrealestate.com/our-team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

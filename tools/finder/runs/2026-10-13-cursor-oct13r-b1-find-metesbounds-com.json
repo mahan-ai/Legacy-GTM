@@ -1,0 +1,326 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r-b1-find-metesbounds-com",
+ "label": "cursor-oct13r-b1-find-metesbounds-com",
+ "started": "2026-10-13T16:56:57Z",
+ "ended": "2026-10-13T16:58:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.937
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:metesbounds.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:metesbounds.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:metesbounds.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.62
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:metesbounds.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 21.691
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:metesbounds.com:ACwAABDIdZgBQYA2QVqePV5CG5MbpBnXdEZMTC0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAFqHa2QBFJ2awOCVEreobjnPgafMsecxgJI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAA27cSwBJrXtcqX4tqAaQuduxm53s7qGFCM",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:metesbounds.com:ACwAAAav89wBwo-_R8f1ptmfIie1kwmOPm9v-ig",
+     "reason": "label:company_mismatch",
+     "detail": "Metes & Bounds"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAAav89wBwo-_R8f1ptmfIie1kwmOPm9v-ig",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAABLK430B6BzdsBfFv5bLY8aGUSkBbOnVaEc",
+     "reason": "label:company_mismatch",
+     "detail": "Metes & Bounds Management Company"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAABLK430B6BzdsBfFv5bLY8aGUSkBbOnVaEc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAAVDGBsBZm6FLP3GI0O1Kaw7e4CI4anW-Bw",
+     "reason": "label:company_mismatch",
+     "detail": "Metes and Bounds Surveying"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAAVDGBsBZm6FLP3GI0O1Kaw7e4CI4anW-Bw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAAK_9kEBOpkfDt4iG7ZH-OSw9TFdERSWnLk",
+     "reason": "label:company_mismatch",
+     "detail": "Metes& Bounds Real Estate"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAAK_9kEBOpkfDt4iG7ZH-OSw9TFdERSWnLk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAA6aVzIBVell3mDS3r4P_oBeO21IcvBusgE",
+     "reason": "label:company_mismatch",
+     "detail": "Metes & Bounds, Inc."
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAA6aVzIBVell3mDS3r4P_oBeO21IcvBusgE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAApdP30B0NDrx4DPNKCkwc6kD41K1uS4Tts",
+     "reason": "label:company_mismatch",
+     "detail": "Metes & Bounds Valuation Services"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAApdP30B0NDrx4DPNKCkwc6kD41K1uS4Tts",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.97
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.106,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000631,
+  "total_usd": 0.1066,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.1066,
+  "usd_per_person": 0.0178
+ },
+ "timings": {
+  "total_seconds": 63.219,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.937,
+   "linkedin": 11.62,
+   "website": 21.691,
+   "extract": 0.0,
+   "label": 28.97,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-metesbounds-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-metesbounds-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1066,
+   "by_kind": {
+    "persona_profile": 0.106,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000447,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "metesbounds.com",
+    "record_id": "a90879e0-472a-4b29-b890-9c320c87b4ac",
+    "identity": {
+     "attio_name": "Metes And Bounds",
+     "site_name": "Metes & Bounds Management Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/metes-and-bounds",
+     "linkedin": "https://www.linkedin.com/company/metes-and-bounds",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 6
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

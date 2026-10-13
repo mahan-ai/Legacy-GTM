@@ -1,0 +1,335 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r-b1-find-paramountassets-com",
+ "label": "cursor-oct13r-b1-find-paramountassets-com",
+ "started": "2026-10-13T16:57:18Z",
+ "ended": "2026-10-13T16:58:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.112
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:paramountassets.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:paramountassets.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.462
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 54.956
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.015
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:paramountassets.com:richard-dunn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:paramountassets.com:howard-berman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:paramountassets.com:joseph-alesso",
+     "reason": "label:not_target",
+     "detail": "Director of Development"
+    },
+    {
+     "id": "web:paramountassets.com:deborah-vukek",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:paramountassets.com:javier-vera",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:paramountassets.com:deborah-romagnolo",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:paramountassets.com:james-snyder",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:paramountassets.com:jeffrey-beyer",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:paramountassets.com:mayura-ramakrishnan",
+     "reason": "label:not_target",
+     "detail": "Director of Corporate Accounting"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8",
+     "reason": "label:company_mismatch",
+     "detail": "Urban Realty Trends LLC / Paramount Assets"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAdCvrEBLfk1fM_YaFirNVBVYpy_1qpzBh8",
+     "reason": "label:company_mismatch",
+     "detail": "Paramount Property Management Inc"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAdCvrEBLfk1fM_YaFirNVBVYpy_1qpzBh8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.394
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:paramountassets.com:samir-guzman",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8"
+    },
+    {
+     "id": "web:paramountassets.com:jeffrey-goldstein",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAAF0tCkBwSLGZV5zKEGhCjpOuexIJwjAA6Y"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:paramountassets.com:ACwAAAF0tCkBwSLGZV5zKEGhCjpOuexIJwjAA6Y",
+     "reason": "merge:name_variant",
+     "detail": "Jeffrey Goldstein (web:paramountassets.com:jeffrey-goldstein)"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of leasing"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001088,
+  "total_usd": 0.0711,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0711,
+  "usd_per_person": 0.0142
+ },
+ "timings": {
+  "total_seconds": 86.939,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.112,
+   "linkedin": 11.462,
+   "website": 54.956,
+   "extract": 0.015,
+   "label": 20.394,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-paramountassets-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-paramountassets-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0711,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000331,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "paramountassets.com",
+    "record_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+    "identity": {
+     "attio_name": "Paramount Assets",
+     "site_name": "Paramount Assets",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/paramountassets",
+     "linkedin": "https://www.linkedin.com/company/paramountassets",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://paramountassets.com/about/",
+     "https://paramountassets.com/team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r-b1-find-hillsproperties-com",
+ "label": "cursor-oct13r-b1-find-hillsproperties-com",
+ "started": "2026-10-13T16:56:19Z",
+ "ended": "2026-10-13T16:57:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.144
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:hillsproperties.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 12.577
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 45.141
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:hillsproperties.com:ACwAACrpitoBIIbfIVXCdSDtNdLIXc-PBdQTD7c",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:hillsproperties.com:ACwAAALV_IMBA4hMMgSUeY7L9Fnf1PKRZU8qlxE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:ACwAAADoS5ABu79zyYHE0NhvcUL25im44yxv6L4",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "li:hillsproperties.com:ACwAAAVgUoQBE770WKssNwNUvo9Z0NcDie8FQZ8",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:hillsproperties.com:ACwAADSidFAB7pIBayh8V-ruiFYsP8lOiBjbDGc",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:hillsproperties.com:ACwAABNcMjABhToZpw4zu2qeaZAS5Bbq-NS87DY",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:hillsproperties.com:ACwAAAFwOGMBpi4oPJTFCNZz6iBoG7OLFZiHSS4",
+     "reason": "label:not_target",
+     "detail": "Vice President, Land and Development"
+    },
+    {
+     "id": "li:hillsproperties.com:ACwAAAPX55oBHMm9aSFib36UA5ZmKYQg2zFgajQ",
+     "reason": "label:not_current",
+     "detail": "Retired"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hillsproperties.com:ACwAACWrUcQBSYP7Y2ZlK4Ew6Qr0-fLOO-pwm5A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hillsproperties.com:ACwAAALV_IMBA4hMMgSUeY7L9Fnf1PKRZU8qlxE",
+     "reason": "label:company_mismatch",
+     "detail": "Hills Communities"
+    }
+   ],
+   "seconds": 15.761
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.126,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000746,
+  "total_usd": 0.1267,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1267,
+  "usd_per_person": 0.0106
+ },
+ "timings": {
+  "total_seconds": 75.635,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.144,
+   "linkedin": 12.577,
+   "website": 45.141,
+   "extract": 0.011,
+   "label": 15.761,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-hillsproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-hillsproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1267,
+   "by_kind": {
+    "persona_profile": 0.126,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000239,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hillsproperties.com",
+    "record_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+    "identity": {
+     "attio_name": "Hills Properties",
+     "site_name": "HILLS Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hills-properties",
+     "linkedin": "https://www.linkedin.com/company/hills-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.hillsproperties.com/about/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 11,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r-b1-find-henryturley-com",
+ "label": "cursor-oct13r-b1-find-henryturley-com",
+ "started": "2026-10-13T16:56:19Z",
+ "ended": "2026-10-13T16:57:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.341
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.634
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.897
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:henryturley.com:ACwAAAe0tqEBXklNIqOatDa1eZjaZrIisdI4aAE",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:henryturley.com:ACwAAAJoF7QBoZ3pvaJJD09JKO3VMz09_teMyw4",
+     "reason": "label:not_target",
+     "detail": "VP Construction and Operations"
+    },
+    {
+     "id": "li:henryturley.com:ACwAAAJ2AdkBkZft3SakuCHgWtybs-T8xVXlRh4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:henryturley.com:lori-gabbard",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:henryturley.com:gary-smith",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:henryturley.com:ACwAAAJ2AdkBkZft3SakuCHgWtybs-T8xVXlRh4",
+     "reason": "label:company_mismatch",
+     "detail": "Turley Cotton Co. Inc"
+    },
+    {
+     "id": "web:henryturley.com:kevin-clarkson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.832
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:henryturley.com:alex-turley",
+     "reason": "merge:duplicate",
+     "detail": "li:henryturley.com:ACwAAAtn0XUBra8kVXcFb8HVuNNOC2LsivDTUNg"
+    },
+    {
+     "id": "web:henryturley.com:brian-boone",
+     "reason": "merge:duplicate",
+     "detail": "li:henryturley.com:ACwAAAMAZB8BpCpJxUf3z3KBze8Nx4t3QZboZUA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:henryturley.com:ACwAAAtn0XUBra8kVXcFb8HVuNNOC2LsivDTUNg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAtn0XUBra8kVXcFb8HVuNNOC2LsivDTUNg -> https://www.linkedin.com/in/alex-turley-98510054"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000552,
+  "total_usd": 0.1031,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1031,
+  "usd_per_person": 0.0094
+ },
+ "timings": {
+  "total_seconds": 66.714,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.341,
+   "linkedin": 11.634,
+   "website": 41.897,
+   "extract": 0.008,
+   "label": 11.832,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-henryturley-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-henryturley-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1031,
+   "by_kind": {
+    "persona_profile": 0.1025,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.00016,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "henryturley.com",
+    "record_id": "a1b1090c-3e2e-4e54-bee9-3409e1f80b61",
+    "identity": {
+     "attio_name": "Henry Turley Company",
+     "site_name": "Henry Turley Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/henry-turley-comany",
+     "linkedin": "https://www.linkedin.com/company/henry-turley-comany",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.henryturley.com/about/our-team/"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 6,
+     "Leasing manager": 2,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Leasing manager": 2,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 2,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}
