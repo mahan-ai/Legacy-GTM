@@ -581,7 +581,8 @@ def checkpoint(s: dict, msg: str) -> str:
     c = g('commit', '-m', f"{s['B']} (cursor experiment): {msg}", '-m',
           'Run files only, written by context/process/workflows/batch-cursor/batch.py.')
     if c.returncode != 0:
-        return f'commit failed: {c.stderr.strip()[:200]}'
+        # Full text, one line: Cursor's secret scanner names the file it objects to.
+        return 'commit failed: ' + ' '.join((c.stderr + ' ' + c.stdout).split())[:1500]
     if s.get('no_push'):
         return 'committed (no push)'
     branch = g('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
@@ -727,6 +728,22 @@ def cmd_check(a) -> int:
     print(f'sheet: {"real gsheets helper" if real else "snapshot " + a.sheet_snapshot if snap else "NONE (pass --sheet-snapshot)"}')
     if not (real or snap):
         bad.append('sheet')
+    # find.sh runs 8 accounts at once, 5 LinkedIn pulls each: the Apify account
+    # must allow 40 concurrent runs. On 10-13 the Cursor secret held another
+    # account's token (limit 5) and 14 of 25 accounts lost their whole search.
+    try:
+        import urllib.request
+        req = urllib.request.Request('https://api.apify.com/v2/users/me/limits',
+                                     headers={'Authorization': f"Bearer {e.get('APIFY_TOKEN', '')}"})
+        lim = (json.load(urllib.request.urlopen(req, timeout=30)).get('data') or {}).get('limits') or {}
+        conc = lim.get('maxConcurrentActorRuns')
+        print(f'apify: concurrent runs limit {conc if conc is not None else "none"}')
+        if conc is not None and conc < 40:
+            print('apify: this token allows fewer than 40 concurrent runs; use the account in the box .env')
+            bad.append('APIFY_TOKEN')
+    except Exception as ex:  # noqa: BLE001
+        print(f'apify: limits not readable ({type(ex).__name__})')
+        bad.append('APIFY_TOKEN')
     push = subprocess.run(['git', 'push', '--dry-run', '-q', 'origin', 'HEAD:main'], cwd=ROOT, text=True,
                           capture_output=True)
     print(f'git push to main: {"ok" if push.returncode == 0 else "FAILS: " + push.stderr.strip()[:160]}')
