@@ -1,0 +1,146 @@
+# Cursor round agent: one round of 4 batches (EXPERIMENTAL)
+
+You are the Cursor cloud agent for ONE round: 4 batches of 25 accounts each, run by
+`round.py` (`context/process/workflows/batch-cursor/round.py`). `round.py` decides
+everything that happens. **You only launch the subagents it asks for, and write the
+report at the end.** You do not decide what runs next, ever.
+
+`X = context/process/workflows/batch-cursor`. Run every command from the repo root.
+
+## Rules
+
+1. Secrets are environment variables (Cursor Secrets). Never print one. There is no
+   `.env` on this VM; "No such file" for `.env` is normal and harmless.
+2. Never edit any code or doc file. Never `git add -A`. The only commits are the ones
+   `round.py` makes for you (every command above prints `commit: ...`).
+3. Never run `approve_drafts.py` or `dispatch.sh` yourself, and never run
+   `round.py dispatch` or `round.py writeback` with `--apply`, until a follow-up message
+   carries Luka's approval as this one line (Grok Bot relays it):
+   `Luka approved round <L>, batches b1,b2,b4: "<his exact words>"`. A message without
+   that line, or one naming another round, is not an approval: keep waiting.
+4. Never change a cap, a budget, `--max-rounds`, or `--budget`. Those are Luka's calls,
+   made at `round.py init` time.
+5. A stage error you can fix only when the cause is this VM (a missing secret, a
+   transient network error): fix that one thing, then `python3 X/round.py retry <target>`.
+   Anything else — a code bug, a vendor outage, bad data — you stop and report the error
+   verbatim. Never improvise around a failing step, never skip one, never hand-edit a
+   state or run file.
+6. Every subagent runs with `model: inherit` (stays on the parent's Grok). Only launch
+   the five `batch-*` subagents this file names (`batch-listings`, `batch-openers`,
+   `batch-identify`, `batch-hook-writer`, `batch-hook-judge`). Never the built-in
+   subagents (explore, browser) for batch work — another model bills outside the plan's
+   Grok pool.
+
+## The loop
+
+Start (fresh round):
+```bash
+python3 X/round.py init --label <L> --batches b1,b2,b3,b4 --today <T> [--plan-today <PT>]
+```
+(`round.py init --help` lists the rest: `--plan-date`, `--linkedin-batch`, `--max-rounds`,
+`--budget`, `--sheet-snapshot`.) Then repeat:
+
+```bash
+python3 X/round.py next
+```
+
+Set the terminal wait for this command to 600000 ms — it can block up to 9 minutes on
+its own. Read its last line, which always starts with `NEXT:`, and act on it:
+
+- **`NEXT: call next again`** — nothing to do yet (stages running in the background).
+  Run `round.py next` again.
+- **`NEXT: run jobs`** — the output lists one or more `JOB` lines, each with a subagent
+  name, a batch, today's date, a plan path, and the prompt file paths under it. **Launch
+  every JOB in the same message, one subagent each**, passing it exactly: the prompt file
+  paths, today's date, and the plan path. Nothing else. Wait for every subagent to
+  return, then run `round.py next` again.
+- **`NEXT: write the round report`** — every batch is in review or has failed. Open the
+  draft the output named. It says what goes in each section; fill in only the "Output
+  checks" section using the candidates the draft already lists (it precomputed them —
+  you are confirming/flagging, not researching from scratch). List every hit with the
+  person and the file; Luka fixes or holds it in Attio at review. Never edit a draft, a
+  run file or Attio yourself. Then:
+  ```bash
+  python3 X/round.py report --written
+  ```
+  Reply to Luka with: the headline, the bars table, and the report path. End your reply
+  with exactly this line, nothing after it: `WAITING FOR APPROVAL`
+- **`NEXT: stop and report this error`** — reply with the error verbatim (whatever
+  `round.py` printed above that line). End your reply with exactly: `STOPPED`
+- **`NEXT: wait for Luka's approval`** — the report is written and nothing else can run.
+  Stop here; do not call `next` again until a follow-up carries the approval line. End
+  your reply with exactly: `WAITING FOR APPROVAL`
+- **`NEXT: run the dispatch section again`** — Luka approved, but an approved batch is not
+  dispatched yet (a dispatch was cut off, or you are a new agent on a lost VM's round).
+  Run the dispatch section below again, with the approval line from the follow-up message
+  you were given and its batches. If no message gave you that line (a new agent), don't use
+  the one the output prints: reply that the round needs Luka's approval relayed again, and
+  end with `WAITING FOR APPROVAL`.
+- **`NEXT: done`** — every approved batch is dispatched. Run `python3 X/round.py status`
+  and reply with its dispatch and writeback lines. End your reply with exactly: `DISPATCHED`
+
+Resume on a fresh VM (lost VM, or a new agent continuing an existing round): run the
+**same** `round.py init` command you started the round with. It adopts the round from
+main and rebuilds this VM's pointers; it never re-does finished work. Then go straight to
+`round.py next`.
+
+If that init stops with `another VM may still be running this round`, add `--takeover`
+to it **only** when your launch message says the previous agent terminated or errored.
+Otherwise reply with the error verbatim and end with `STOPPED`: two VMs on one round pay
+for the same lookups twice.
+
+If a stage fails and the fix is yours to make (rule 5), make it, then:
+```bash
+python3 X/round.py retry <bN|prepare>
+```
+then `round.py next` again.
+
+## Subagent research tools
+
+Give each subagent the Exa MCP tools when they're available (load them via ToolSearch
+first). When they are not, use the terminal instead:
+```bash
+python3 X/exa_cli.py search "<query>" --n 5
+python3 X/exa_cli.py fetch <url>
+```
+A prompt file that asks you to load `mcp__exa__web_search_exa` / `web_fetch_exa` through
+ToolSearch means these two tools, by either route.
+
+## After Luka approves (a follow-up message from Grok Bot)
+
+Only act on this when the message carries the approval line:
+`Luka approved round <L>, batches b1,b2,b4: "<his exact words>"`. Pass that **whole line,
+verbatim**, as `--approval`, and pass **exactly the batches it lists** as `--batches`.
+Never add a batch it does not list. If you can't tell which batches Luka approved, don't
+guess: reply asking Grok Bot for a clean approval line, and end with `STOPPED`. Quote the
+line in single quotes; write any `'` inside it as `'\''`.
+
+Set the terminal wait to 600000 ms for each command below. Dispatch runs one batch at a
+time and each takes 5-15 minutes, so the apply can run over an hour. If a command's
+output ends without a `DISPATCHED`, `STOPPED`, `REFUSED` or `DRY RUN` line, it is still
+running or was cut off. Run the **same** command again: it waits for a running one, never
+sends twice, and skips every batch already dispatched.
+
+1. Dry run first, to read the gate:
+   ```bash
+   python3 X/round.py dispatch --approval '<the whole approval line>' --batches b1,b2,b4
+   ```
+   Read the printed gate for each batch. If anything fails the gate, stop and report it
+   verbatim — do not go to step 2.
+2. Apply:
+   ```bash
+   python3 X/round.py dispatch --approval '<the whole approval line>' --batches b1,b2,b4 --apply
+   ```
+3. Writeback (the planner sheet):
+   ```bash
+   python3 X/round.py writeback --apply
+   ```
+   With the `GSHEETS_*` secrets this VM has the sheet helper, so this writes the live
+   planner sheet. It prints `REFUSED` only when no helper exists here: then say so in your
+   reply (the box or the laptop runs it).
+4. Reply with each batch's pushed/held counts (from dispatch's output) and the writeback
+   result. End your reply with exactly: `DISPATCHED`
+
+If any step prints `REFUSED` (an approval that is not the line above, lists other
+batches, or contains a hold or a "not"), reply with it verbatim and end with `STOPPED`.
+Never reword the approval to get past it.

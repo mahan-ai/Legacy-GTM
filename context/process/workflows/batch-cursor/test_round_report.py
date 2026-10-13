@@ -1,0 +1,664 @@
+"""Offline tests for round_report.py and round_dispatch.py: a fake 2-batch
+round in a temp repo root (fake run files, fake shared scripts, fake git),
+plus a read-only render over the real cursor-oct13r-b1 files when they exist.
+Nothing is approved, sent, committed or written outside the temp dirs.
+
+    python3 context/process/workflows/batch-cursor/test_round_report.py
+"""
+from __future__ import annotations
+
+import csv
+import importlib.util
+import io
+import json
+import glob
+import os
+import sys
+import tempfile
+import time
+import types
+from contextlib import redirect_stdout
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, f'{name}.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+rr = load('round_report')
+rd = load('round_dispatch')
+
+FAILURES: list[str] = []
+
+
+def check(label, got, want):
+    if got != want:
+        FAILURES.append(f'{label}: got {got!r}, want {want!r}')
+
+
+def has(label, text, needle):
+    if needle not in text:
+        FAILURES.append(f'{label}: {needle!r} not in output')
+
+
+D, T, L = '2026-10-06', '2026-10-13', 'tst-r1'
+RUNS = 'tools/planner/runs'
+
+
+# ------------------------------------------------------------------ fixture
+
+def w(root, rel, obj):
+    full = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w') as f:
+        f.write(obj if isinstance(obj, str) else json.dumps(obj))
+    return rel
+
+
+def pid(b, i):
+    return f'{b}-p{i}'
+
+
+def make_round(root, batches=('b1', 'b2')):
+    """Per batch: 3 accounts (2 at 51-250, 1 at 11-50), 2+3+4 people found and
+    one bank row stopped, 6 picks (3 rendered emails, 1 content, 1 without an
+    email, 1 LinkedIn), a judge hold, a dash and a banned phrase in the copy."""
+    cands, find_lines = [], []
+    rows_total, bank_stops, row = 0, [], 0
+    for b in batches:
+        B = f'{L}-{b}'
+        accts = [(f'{b}-a{i}', f'acc{i}-{b}.com') for i in range(3)]
+        for i, (aid, dom) in enumerate(accts):
+            cands.append({'record_id': aid, 'name': f'Acct {i} {b}', 'domain': dom,
+                          'employee_range': '51-250' if i < 2 else '11-50'})
+            find_lines.append(f'{B} {dom}')
+            n = 2 + i
+            people = f'tools/finder/runs/{T}-{B}-find-{rr.slug(dom)}-people.csv'
+            buf = io.StringIO()
+            wr = csv.DictWriter(buf, fieldnames=['full_name', 'persona'])
+            wr.writeheader()
+            for k in range(n):
+                wr.writerow({'full_name': f'x{k}', 'persona': 'C-suite'})
+            w(root, people, buf.getvalue())
+            # an absolute path from another machine, re-rooted by round_report.local
+            w(root, f'tools/finder/runs/{T}-{B}-find-{rr.slug(dom)}.json',
+              {'cost': {'total_usd': 0.10}, 'report': {'people_csv': '/workspace/' + people}})
+            if i == 0:
+                bank_stops.append({'id': f'row:{row}', 'reason': 'write:conflicting_identity'})
+            row += n
+            rows_total += n
+        w(root, f'{RUNS}/{D}-{B}-cohort.txt', ''.join(f'{a}\t{d}\t{d}\n' for a, d in accts))
+        plan = f'{RUNS}/{D}-{B}-final-plan.json'
+        routing = f'{RUNS}/{D}-{B}-final-routing.json'
+        picks = [
+            {'record_id': pid(b, 1), 'account_id': accts[0][0], 'name': 'Ann Lee', 'email': f'ann@acc0-{b}.com',
+             'verification': 'Verified', 'channel': 'Email', 'lane': 'sales', 'level': 'L4', 'use_case': 'slow-listing',
+             'company_domain': accts[0][1], 'campaign_ids': ['c1']},
+            {'record_id': pid(b, 2), 'account_id': accts[0][0], 'name': 'B Smith', 'email': f'b@acc0-{b}.com',
+             'verification': 'Verified', 'channel': 'Email', 'lane': 'sales', 'level': 'L3', 'use_case': 'slow-listing',
+             'company_domain': accts[0][1], 'campaign_ids': ['c1']},
+            {'record_id': pid(b, 3), 'account_id': accts[1][0], 'name': 'Cara Diaz', 'email': 'cara@other.com',
+             'verification': 'Verified', 'channel': 'Email', 'lane': 'sales', 'level': 'L2', 'use_case': 'slow-listing',
+             'company_domain': accts[1][1], 'campaign_ids': ['c1']},
+            {'record_id': pid(b, 4), 'account_id': accts[1][0], 'name': 'Dan Wu', 'email': f'dan@acc1-{b}.com',
+             'verification': 'Verified', 'channel': 'Email', 'lane': 'content', 'level': 'L1', 'use_case': 'advice',
+             'company_domain': accts[1][1], 'campaign_ids': ['c2']},
+            {'record_id': pid(b, 5), 'account_id': accts[1][0], 'name': 'Eve Ng', 'email': None, 'channel': 'Email',
+             'lane': 'sales', 'level': 'L1', 'use_case': 'intro', 'company_domain': accts[1][1], 'campaign_ids': ['c1']},
+            {'record_id': pid(b, 6), 'account_id': accts[0][0], 'name': 'Fay Oz', 'email': None, 'channel': 'LinkedIn',
+             'lane': 'podcast', 'level': 'L4', 'use_case': 'guest-invite', 'company_domain': accts[0][1],
+             'campaign_ids': ['li1']},
+        ]
+        w(root, plan, {'cohort_path': f'{RUNS}/{D}-{B}-cohort.txt', 'picks': picks,
+                       'accounts': [{'record_id': a, 'name': f'Acct {i} {b}', 'domain': d}
+                                    for i, (a, d) in enumerate(accts[:2])]})
+        w(root, routing, {'people': [p['record_id'] for p in picks],
+                          'person_campaign': {p['record_id']: p['campaign_ids'][0] for p in picks}})
+        facts = w(root, f'tools/research/runs/{T}-{B}-listings-facts.json', {'facts': [
+            {'account_id': accts[0][0], 'name': 'listing_category', 'value': 'with_days'},
+            {'account_id': accts[1][0], 'name': 'listing_category', 'value': 'none'}]})
+        hk = f'{T}-{B}-hooks'
+        w(root, f'tools/research/runs/{hk}/state.json', {'cost': {'exa_usd': 0.03}, 'people': {
+            'gus': {'status': 'stopped', 'person': {'name': 'Gus Hale'},
+                    'stop': {'stage': 'judge', 'reason': 'judge:hold',
+                             'detail': 'firm outside the ICP: grocery-anchored retail centers only'}},
+            pid(b, 6): {'status': 'stamped', 'person': {'name': 'Fay Oz'},
+                        'outreach_hook': 'your panel – loved it. Want to come on my podcast?'}}})
+        w(root, f'tools/research/runs/{T}-{B}-openers-openers-stamp.json',
+          {'report': {'writes': [{'record_id': pid(b, 1), 'outreach_hook': 'The Lenox floor plan is up for rent.'}]}})
+        w(root, f'tools/ingest/runs/{T}-{B}-review.json', {'applied': True, 'stages': [{'name': 'review', 'stopped': [
+            {'id': pid(b, 4), 'reason': 'review:not_personalized', 'detail': 'c2'},
+            {'id': pid(b, 5), 'reason': 'review:no_email', 'detail': pid(b, 5)},
+            {'id': pid(b, 6), 'reason': 'review:not_email', 'detail': 'li1'}]}],
+            'report': {'review': {'rendered': 3, 'renders': [
+                {'record_id': pid(b, 1), 'text': 'Campaign: c1\n\nSubject: hi\n\nHi Ann,\n\nI came across the Lenox '
+                                                 '— nice.\n\nBest,\nLuka'},
+                {'record_id': pid(b, 2), 'text': 'Campaign: c1\n\nSubject: hi\n\nHi B,\n\nThe Lenox is up.'},
+                {'record_id': pid(b, 3), 'text': 'Campaign: c1\n\nSubject: hi\n\nHi Cara,\n\nThe Lenox is up.'}]}}})
+        w(root, f'{RUNS}/{T}-{B}-final.json', {'ended': '2026-10-13T12:00:00Z', 'stages': [
+            {'name': 'accounts', 'stopped': [{'id': accts[2][0], 'reason': 'accounts:out_of_icp',
+                                              'detail': 'icp_status Out - Not PM'}]}]})
+        w(root, f'tools/finder/runs/{T}-{B}-c1-contact.json',
+          {'started': '2026-10-13T11:00:00Z', 'cost': {'total_usd': 0.05}, 'report': {'outcome_counts': {'found_verified': 3}}})
+        w(root, f'tools/finder/runs/{T}-{B}-c2-contact.json',
+          {'started': '2026-10-13T12:05:00Z', 'cost': {'total_usd': 0.01}, 'report': {'outcome_counts': {'found_verified': 1}}})
+        stages = {'prepare': ('10:00:00', '10:10:00'), 'contact': ('10:30:00', '12:00:00'),
+                  'hooks-write': ('12:20:00', '12:21:00'), 'hooks-judge': ('12:40:00', '12:41:00'),
+                  'finish': ('13:00:00', '13:02:00')}
+        w(root, f'{RUNS}/{D}-{B}-cursor-state.json', {
+            'label': L, 'batch': b, 'B': B, 'plan_date': D, 'today': T, 'cohort': f'{RUNS}/{D}-{B}-cohort.txt',
+            'final': {'plan': plan, 'routing': routing}, 'facts': ['/workspace/' + facts], 'next': None,
+            'push_main': True, 'no_push': False,
+            'writes': {'hooks': {'run_id': hk}},
+            'contact': {'rounds': 2, 'spend': 0.06, 'found': 4},
+            'stages': {k: {'status': 'done', 'started': f'{T}T{a}Z', 'ended': f'{T}T{e}Z'} for k, (a, e) in stages.items()}})
+    w(root, f'{RUNS}/{D}-{L}-candidates.json', {'refill_accounts': cands})
+    w(root, f'{RUNS}/{D}-{L}-find.txt', '\n'.join(find_lines) + '\n')
+    w(root, f'tools/ingest/runs/{T}-{L}-bank.json', {'applied': True, 'stages': [
+        {'name': 'clean', 'arrived': rows_total, 'stopped': []},
+        {'name': 'write', 'arrived': rows_total, 'stopped': bank_stops},
+        {'name': 'queue', 'arrived': rows_total, 'stopped': [{'id': f'row:{i}'} for i in range(rows_total)]}]})
+    buf = io.StringIO()
+    wr = csv.DictWriter(buf, fieldnames=['record_id', 'company_domain', 'icp_verdict', 'icp_evidence'])
+    wr.writeheader()
+    wr.writerow({'record_id': 'b1-a1', 'company_domain': 'acc1-b1.com', 'icp_verdict': 'unclear',
+                 'icp_evidence': 'office and multifamily'})
+    wr.writerow({'record_id': 'zz', 'company_domain': 'other.com', 'icp_verdict': 'out_commercial'})
+    w(root, f'tools/finder/runs/{T}-{L}-precheck-identity.csv', buf.getvalue())
+    # round.py's shape: each step stamped `at` when it ends, plus the commit
+    w(root, f'{RUNS}/{D}-{L}-round-prepare.json', {'status': 'done', 'started': f'{T}T09:00:00Z',
+                                                    'ended': f'{T}T09:46:00Z', 'steps': {
+        'check': {'status': 'done', 'at': f'{T}T09:01:00Z'}, 'sweep': {'status': 'done', 'at': f'{T}T09:02:00Z'},
+        'pick': {'status': 'done', 'at': f'{T}T09:05:00Z'}, 'find': {'status': 'done', 'at': f'{T}T09:25:00Z'},
+        'bank': {'status': 'done', 'at': f'{T}T09:45:00Z'}, 'commit': {'result': 'committed', 'at': f'{T}T09:46:00Z'}}})
+    return {'label': L, 'batches': list(batches), 'linkedin_batch': 'b1', 'plan_date': D, 'today': T,
+            'plan_today': T, 'created': f'{T}T08:59:00Z',
+            'state_paths': {b: f'{RUNS}/{D}-{L}-{b}-cursor-state.json' for b in batches},
+            'prepare_path': f'{RUNS}/{D}-{L}-round-prepare.json',
+            'runs': {b: {'stage': 'finish', 'failed': False} for b in batches},
+            'prompt_attempts': {'tools/research/runs/x/prompts/openers-01.md': 2},
+            'gave_up': [], 'waves': [{'at': f'{T}T10:12:00Z', 'jobs': ['a', 'b']}],
+            'report': {'status': 'pending', 'path': None}, 'approval': None, 'dispatch': {}, 'writeback': None}
+
+
+# ------------------------------------------------------------------ round_report
+
+def test_report_fake_round():
+    with tempfile.TemporaryDirectory() as root:
+        rs = make_round(root)
+        path = rr.draft(rs, root)
+        check('report path', path, f'{RUNS}/{D}-{L}-round-report.md')
+        text = open(os.path.join(root, path)).read()
+        has('system header', text, f'# Round {L}: Cursor round v3 (Grok 4.7)')
+        # accounts: 3 per batch, so missed with the split
+        has('accounts bar', text, '| missed | 3 accounts (2 at 51-250, 1 at 11-50) |')
+        # banked: b1 rows 0-8 (row 0 stopped) -> 8 of 9; b2 rows 9-17 (row 9 stopped) -> 8 of 9
+        has('banked from the one bank', text, '8 banked of 9 found')
+        has('picks bar', text, '| Picks in the final plan ≥ 48 | missed | 6 |')
+        has('verified incl. post-freeze find', text, '5 (4 in the frozen plan + 1 verified by the last lookup round')
+        has('rendered', text, '| missed | 3; 1 stopped review:no_email |')
+        # spend: finder 3 x 0.10 + lookups 0.06 + hooks Exa 0.03
+        has('spend', text, '$0.39 (finder $0.30 · lookups $0.06 · presence $0.00 · hooks Exa $0.03)')
+        has('linkedin bar on b1', text, '| LinkedIn picks 4-12 (LinkedIn batch only) | missed | 1 |')
+        has('linkedin n/a on b2', text, 'n/a · not the LinkedIn batch (1)')
+        has('stage minutes', text, '| contact | done | 90.0 |')
+        has('waits between stages', text, 'prepare → contact 20.0')
+        has('round wall clock from prepare start', text, '| Round wall clock (prepare start to last batch in review) '
+                                                         '| 4 h 02 m |')
+        has('prepare steps', text, '| find | done | 20.0 |')
+        has('retried prompts', text, 'Prompts re-issued: 1.')
+        has('holds: review stop', text, '| Eve Ng | review:no_email |')
+        has('holds: judge', text, '| Gus Hale | judge:hold | firm outside the ICP')
+        has('holds: planner account stop', text, '| Acct 2 b1 | accounts:out_of_icp | icp_status Out - Not PM |')
+        has('group table', text, '| 1 · Listing with days | 1: Acct 0 b1 |')
+        has('group none', text, '| 3 · No listing of their own (goes to content) | 1: Acct 1 b1 |')
+        has('not researched', text, '| Not researched | 1: Acct 2 b1 |')
+        has('plan table', text, '| L4 | sales | slow-listing | 1 |')
+        has('linkedin row', text, '| L4 | podcast (LinkedIn) | guest-invite | 1 |')
+        has('lane totals', text, 'Lane totals: sales 4, podcast 1, mentorship 0, content 1. Channel: Email 5, LinkedIn 1.')
+        has('checks section', text, '## Output checks (agent fills this in)')
+        has('checks leave fixes to Luka in Attio', text, 'Luka fixes or holds it in Attio at review')
+        check('checks never tell the agent to fix or hold a pick', 'fix it or hold the pick' in text, False)
+        has('greeting candidate', text, "| B Smith | 'B' | rendered |")
+        has('domain mismatch', text, '| Cara Diaz | other.com | acc1-b1.com | Luka decides |')
+        has('icp: pre-check', text, '| Acct 1 b1 | pre-check unclear | office and multifamily | Luka decides |')
+        has('icp: judge', text, '| Gus Hale | judge:hold |')
+        has('copy: em dash in a render', text, '| em dash |')
+        has('copy: banned phrase', text, '| "came across" |')
+        has('copy: en dash in an unrendered LinkedIn hook', text, '| en dash | your panel')
+        check('pre-check row of another round account ignored', 'other.com | pre-check' in text, False)
+        check('content and LinkedIn are not holds', '| Dan Wu |' in text, False)
+
+
+def test_prepare_rerun_minutes():
+    """A rerun on a new VM overwrote the prepare's start: older steps show no
+    minutes, and the round clock starts at the round's creation."""
+    with tempfile.TemporaryDirectory() as root:
+        rs = make_round(root)
+        w(root, rs['prepare_path'], {'status': 'done', 'started': f'{T}T09:30:00Z', 'steps': {
+            'check': {'status': 'done', 'at': f'{T}T09:31:00Z'}, 'pick': {'status': 'done', 'at': f'{T}T09:05:00Z'},
+            'bank': {'status': 'done', 'at': f'{T}T09:50:00Z'}}})
+        rows, _ = rr.prepare_steps(rs, root)
+        check('rerun step minutes', [(n, m) for n, _, m, _ in rows], [('check', 1.0), ('pick', None), ('bank', 19.0)])
+        has('clock from the round creation', rr.text(rs, root),
+            '| Round wall clock (prepare start to last batch in review) | 4 h 03 m |')
+
+
+def test_bank_rows_not_attributable():
+    with tempfile.TemporaryDirectory() as root:
+        rs = make_round(root)
+        w(root, f'tools/ingest/runs/{T}-{L}-bank.json', {'applied': True, 'stages': [{'name': 'clean', 'arrived': 99}]})
+        bank = rr.bank_rows(rs, root)
+        check('no per-batch numbers on a row mismatch', bank['by_batch'], {})
+        has('mismatch is named', bank['note'], 'finder rows 18 != bank rows 99')
+        text = rr.text(rs, root)
+        has('banked bar n/a with the reason', text, '| n/a | not attributable per batch: finder rows 18')
+
+
+def test_real_b1_read_only():
+    """The real 10-13 cursor-oct13r-b1 files render without writing anything."""
+    state = f'{RUNS}/2026-10-06-cursor-oct13r-b1-cursor-state.json'
+    if not os.path.exists(os.path.join(REPO, state)):
+        print('  (real cursor-oct13r-b1 files not present: skipped)')
+        return
+    rs = {'label': 'cursor-oct13r', 'batches': ['b1'], 'linkedin_batch': None, 'plan_date': '2026-10-06',
+          'today': '2026-10-13', 'plan_today': '2026-10-13', 'state_paths': {'b1': state},
+          'runs': {}, 'prompt_attempts': {}, 'gave_up': [], 'waves': [], 'dispatch': {}}
+    out = os.path.join(REPO, RUNS, '2026-10-06-cursor-oct13r-round-report.md')
+    existed = os.path.exists(out)
+    text = rr.text(rs, REPO)
+    check('text() writes no report', os.path.exists(out), existed)
+    has('real: picks', text, '| Picks in the final plan ≥ 48 | missed | 10 |')
+    has('real: banked from the bank report', text, '100 banked of 101 found')
+    has('real: one-letter first name found', text, "| B Redden | 'B' | review:missing_variable |")
+    has('real: domain mismatch found', text, '| Justin Seger | hillsinc.com | hillsproperties.com | Luka decides |')
+    has('real: writer hold', text, 'openers:held_by_writer')
+    has('real: rendered', text, '| missed | 4; 0 stopped review:no_email |')
+    has('real: spend', text, 'finder $1.37')
+    has('real: group table', text, '| 2 · Listing, no days | 9:')
+
+
+# ------------------------------------------------------------------ round_dispatch
+
+class FakeScripts:
+    """approve_drafts.py, dispatch.sh (dry and apply) and writeback.py, as
+    files written into the temp root. `bad` = batches whose dry run shows a
+    surprise hold; `no_apply_report` = batches whose dispatch writes nothing."""
+
+    def __init__(self, root, bad=(), no_apply_report=(), enrolled=()):
+        self.root, self.bad, self.no_apply_report = root, set(bad), set(no_apply_report)
+        self.enrolled = set(enrolled)     # batches a lost run already pushed p1 and p2 of
+        self.calls: list[tuple[list[str], dict]] = []
+        self.approved: set[str] = set()
+        self.n = 0
+
+    def report(self, B, *, applied, dry):
+        b = B.rsplit('-', 1)[1]
+        approved = B in self.approved
+        stopped = [{'id': 'other', 'reason': 'dispatch:not_in_batch'}]
+        pre = []
+        push = [{'id': pid(b, i), 'reason': 'push:review_pending'} for i in (1, 2, 3)] if not approved else []
+        if approved and B.endswith(tuple(self.enrolled)):
+            push = [{'id': pid(b, i), 'reason': 'push:already_enrolled'} for i in (1, 2)]
+        if B.endswith(tuple(self.bad)):
+            pre.append({'id': pid(b, 1), 'reason': 'preflight:in_campaign'})
+        passed = (3 if approved else 0) + 1 - len(pre) - (len(push) if approved else 0)
+        self.n += 1
+        suffix = '-dispatch-dry-check' if dry else '-dispatch'
+        path = f'tools/ingest/runs/{T}-{B}{suffix}' + (f'-{self.n}' if self.n > 1 else '') + '.json'
+        w(self.root, path, {'applied': applied, 'balanced': True, 'ended': f'{T}T15:00:00Z', 'stages': [
+            {'name': 'dispatch', 'stopped': stopped}, {'name': 'preflight', 'stopped': pre},
+            {'name': 'push', 'passed': passed, 'stopped': push}],
+            'report': {'provider': 'smartlead', 'pushed': passed if applied else 0, 'routed': passed,
+                       'picks_not_in_queue': [pid(b, 5), pid(b, 6)], 'needs_activation': [],
+                       'preflight': {'campaigns': {'c1': {'name': 'sales', 'status': 'active'},
+                                                   'c2': {'name': 'content', 'status': 'active'},
+                                                   'li1': {'name': 'li/podcast', 'status': 'active'}}}}})
+
+    def __call__(self, cmd, root, extra_env=None):
+        self.calls.append((list(cmd), dict(extra_env or {})))
+        joined = ' '.join(cmd)
+        if 'approve_drafts.py' in joined:
+            B = cmd[cmd.index(D) + 1]
+            if '--apply' in cmd:
+                self.approved.add(B)
+                return 0, f"{B} approved now 3 | read-back {{'approved': 3}}\nTOTAL {{'approved': 3}}\n"
+            if B in self.approved:
+                return 0, f"{B} would approve 0 | read-back {{'approved': 3}}\n"
+            return 0, f"{B} would approve 3 | read-back {{'draft': 3}}\n"
+        if 'dispatch.sh' in joined:
+            B = cmd[-1]
+            time.sleep(0.01)
+            if (extra_env or {}).get('DRY_ONLY') == '1':
+                self.report(B, applied=False, dry=True)
+                return 0, f'== {B} (dry run only): exit 0'
+            if B.endswith(tuple(self.no_apply_report)):
+                return 0, f'== {B}: NO REPORT'
+            self.report(B, applied=True, dry=False)
+            return 0, f'== {B}: tools/ingest/runs/x.json'
+        if 'writeback.py' in joined:
+            return 0, f'{cmd[2]} enrollments 8\n'
+        raise AssertionError(f'unexpected command {joined}')
+
+    def kinds(self):
+        """(what ran, its batch or day) per call, in order."""
+        out = []
+        for cmd, env_ in self.calls:
+            j = ' '.join(cmd)
+            if 'approve_drafts.py' in j:
+                out.append(('approve-apply' if '--apply' in cmd else 'approve-dry', cmd[3]))
+            elif 'dispatch.sh' in j:
+                out.append(('dispatch-dry' if env_.get('DRY_ONLY') == '1' else 'dispatch', cmd[-1]))
+            else:
+                out.append(('writeback-apply' if '--apply' in cmd else 'writeback', cmd[2]))
+        return out
+
+
+class Env:
+    """A fake batch.py: env(), batch_files(), commit_and_push()."""
+
+    def __init__(self, gsheets=None):
+        self.commits: list[tuple] = []
+        self.gsheets = gsheets
+
+    def module(self):
+        m = types.SimpleNamespace()
+        m.env = lambda: {'SENDING_PROVIDER': 'smartlead', 'GSHEETS_BIN': self.gsheets or '/nonexistent/gsheets'}
+        m.batch_files = lambda s: [f"tools/planner/runs/{s['plan_date']}-{s['B']}-cursor-state.json"]
+        m.commit_and_push = lambda files, title, body='', push=True, target='main': (
+            self.commits.append((tuple(files), title, push, target)) or 'committed and pushed to main')
+        return m
+
+
+def setup(root, **kw):
+    rs = make_round(root)
+    scripts, env = FakeScripts(root, **kw), Env()
+    rd.run, rd._BATCH = scripts, env.module()
+    saves = []
+    return rs, scripts, env, (lambda r: saves.append(json.loads(json.dumps(r)))), saves
+
+
+def quiet(fn, *a):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        rc = fn(*a)
+    return rc, buf.getvalue()
+
+
+def gate_case(root, b='b1', approved=3, before=False, **mut):
+    """The gate on one fake dry-run report, with one field changed."""
+    B = f'{L}-{b}'
+    scripts = FakeScripts(root)
+    if not before:
+        scripts.approved.add(B)
+    scripts.report(B, applied=False, dry=True)
+    path = sorted(glob.glob(os.path.join(root, f'tools/ingest/runs/*-{B}-dispatch-dry-check*.json')),
+                  key=os.path.getmtime)[-1]
+    rep = json.load(open(path))
+    plan = json.load(open(os.path.join(root, f'{RUNS}/{D}-{B}-final-plan.json')))
+    routing = json.load(open(os.path.join(root, f'{RUNS}/{D}-{B}-final-routing.json')))
+    review = json.load(open(os.path.join(root, f'tools/ingest/runs/{T}-{B}-review.json')))
+    provider_env = mut.pop('provider_env', 'smartlead')
+    for k, v in mut.items():
+        if k == 'campaign_status':
+            rep['report']['preflight']['campaigns']['c1']['status'] = v
+        elif k == 'provider':
+            rep['report']['provider'] = v
+        elif k == 'balanced':
+            rep['balanced'] = v
+        elif k == 'people':
+            routing['people'] = v
+        elif k == 'same_company':
+            for x in plan['picks']:
+                x['account_id'] = 'one'
+        elif k == 'hold':
+            rep['stages'][2]['stopped'].append({'id': pid(b, v[0]), 'reason': v[1]})
+            rep['stages'][2]['passed'] -= 1
+    g = rd.gate(rep, plan=plan, routing=routing, review=review, approved=approved,
+                before_approval=before, provider_env=provider_env)
+    return g['ok'], [c['check'] for c in g['checks'] if not c['ok']]
+
+
+def test_gate_checks_one_at_a_time():
+    with tempfile.TemporaryDirectory() as root:
+        make_round(root)
+        check('clean report passes', gate_case(root), (True, []))
+        check('push count off by one', gate_case(root, approved=2), (False, ['push count = approved + content picks']))
+        check('approved count unreadable', gate_case(root, approved=None),
+              (False, ['push count = approved + content picks']))
+        check('inactive campaign', gate_case(root, campaign_status='paused'), (False, ['every routed campaign active']))
+        check('wrong provider', gate_case(root, provider='instantly'), (False, ['provider smartlead']))
+        check('redacted provider, env says smartlead', gate_case(root, provider='redacted'), (True, []))
+        check('redacted provider, env says other', gate_case(root, provider='redacted', provider_env='instantly'),
+              (False, ['provider smartlead']))
+        check('unbalanced', gate_case(root, balanced=False), (False, ['balanced']))
+        check('no allowlist = whole queue', 'routing bounded to this batch' in gate_case(root, people=[])[1], True)
+        check('over 4 at one company', gate_case(root, same_company=True), (False, ['at most 4 people per company']))
+        check('a Luka rejection is not a surprise (count still checked)',
+              gate_case(root, approved=2, hold=(1, 'push:review_rejected')), (True, []))
+        check('a held approved person is a surprise',
+              gate_case(root, approved=2, hold=(1, 'push:missing_variable')), (False, ['no unexpected holds']))
+        check('before approval: drafts held review_pending are expected', gate_case(root, approved=0, before=True),
+              (True, []))
+        check('after approval: a review_pending hold is a surprise',
+              gate_case(root, approved=2, hold=(1, 'push:review_pending')), (False, ['no unexpected holds']))
+
+
+def ok_line(*batches, words='yes send them'):
+    """Grok Bot's relay line (prompt-for-grok-round.md step 5), as the agent passes it."""
+    return f'Luka approved round {L}, batches {",".join(batches)}: "{words}"'
+
+
+def test_approval_refusals():
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root)
+        bad = ('', None, 'approved round tst-r10', 'tst-r1 looks fine', 'hold tst-r1', 'yes send it', 'approved',
+               'approved round tst-r1',                                   # free text, not the relay line
+               ok_line('b1', 'b2').replace(L, 'tst-r10'),                 # another round
+               ok_line('b1', 'b2', words='all except b2'), ok_line('b1', 'b2', words='no, do not send, hold b2'),
+               ok_line('b1', 'b2', words="I haven't approved b2"), ok_line('b1', 'b2', words='not approved yet'),
+               ok_line('b1'))                                             # names fewer batches than dispatched
+        for text in bad:
+            rc, out = quiet(rd.dispatch, rs, save, ['b1', 'b2'], True, text, root)
+            check(f'refused {text!r}', rc, 1)
+            has(f'refusal printed {text!r}', out, 'REFUSED')
+        rc, out = quiet(rd.dispatch, rs, save, [], True, ok_line('b1', 'b2'), root)
+        check('no batches named: refused', (rc, 'no batches named' in out), (1, True))
+        check('refusals ran nothing', scripts.calls, [])
+        check('refusals saved nothing', saves, [])
+        check('no approval recorded', rs.get('approval'), None)
+        check('the exact Grok template passes', rd.refuse_approval(
+            f'Luka approved round `{L}`, batches b1,b2: "yes send them". Run the dispatch section of AGENT-round.md.',
+            L, ['b1', 'b2']), None)
+        check('<L>-bN names work in the line', rd.approval_batches(ok_line(f'{L}-b1', 'b2'), L), ['b1', 'b2'])
+
+
+def test_not_in_review_refusal():
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root)
+        p = os.path.join(root, rs['state_paths']['b2'])
+        s = json.load(open(p))
+        s['stages']['finish']['status'] = 'running'
+        json.dump(s, open(p, 'w'))
+        rc, out = quiet(rd.dispatch, rs, save, ['b1', 'b2'], True, ok_line('b1', 'b2'), root)
+        check('batch not in review refused', rc, 1)
+        has('names the batch', out, 'not in review yet: tst-r1-b2')
+        check('nothing ran', scripts.calls, [])
+        rc, out = quiet(rd.dispatch, rs, save, ['b9'], True, ok_line('b9'), root)
+        check('unknown batch refused', rc, 1)
+
+
+def test_gate_stop_holds_later_batches():
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root, bad=('b1',))
+        rc, out = quiet(rd.dispatch, rs, save, ['b1', 'b2'], True, ok_line('b1', 'b2'), root)
+        check('gate failure returns 1', rc, 1)
+        has('stop reason printed', out, 'STOPPED at tst-r1-b1: gate failed')
+        has('the surprise is named', out, 'Ann Lee preflight:in_campaign')
+        check('b1 approved, gated, never dispatched; b2 untouched', scripts.kinds(),
+              [('approve-apply', 'tst-r1-b1'), ('dispatch-dry', 'tst-r1-b1')])
+        check('b1 recorded stopped', rs['dispatch']['b1']['status'], 'stopped')
+        check('b2 has no dispatch record', 'b2' in rs['dispatch'], False)
+        check('approval recorded with its batches', (rs['approval']['text'], rs['approval']['batches']),
+              (ok_line('b1', 'b2'), ['b1', 'b2']))
+        check('nothing committed', env.commits, [])
+
+
+def test_apply_then_resume_is_idempotent():
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root)
+        rc, out = quiet(rd.dispatch, rs, save, ['b1', 'b2'], True, ok_line('b1', 'b2'), root)
+        check('dispatch ok', rc, 0)
+        has('final line', out, 'DISPATCHED 2 batches (2 this run, 0 already done)')
+        has('gate passed', out, 'tst-r1-b1 gate: PASS')
+        has('pushed/held printed', out, 'tst-r1-b1: pushed 4, held 2')
+        check('one batch at a time, in order', [k for k, _ in scripts.kinds()],
+              ['approve-apply', 'dispatch-dry', 'dispatch', 'approve-apply', 'dispatch-dry', 'dispatch'])
+        check('both done', [rs['dispatch'][b]['status'] for b in ('b1', 'b2')], ['done', 'done'])
+        check('pushed recorded', rs['dispatch']['b2']['pushed'], 4)
+        check('day recorded (local date, as dispatch stamps it)', rs['dispatch']['b1']['day'],
+              time.strftime('%Y-%m-%d'))
+        check('a commit per batch', [c[1] for c in env.commits],
+              ['tst-r1 (cursor round): tst-r1-b1 dispatched', 'tst-r1 (cursor round): tst-r1-b2 dispatched'])
+        first = rs['approval']
+        n_calls = len(scripts.calls)
+        again = ok_line('b1', 'b2', words='send them, go')
+        rc, out = quiet(rd.dispatch, rs, save, ['b1', 'b2'], True, again, root)
+        check('re-run ok', rc, 0)
+        check('re-run ran no script', len(scripts.calls), n_calls)
+        has('re-run skips', out, 'already dispatched, skipped')
+        has('re-run final line', out, 'DISPATCHED 2 batches (0 this run, 2 already done)')
+        check('first approval kept, the second line recorded too',
+              (rs['approval']['text'], rs['approval']['at'], rs['approval']['texts']),
+              (first['text'], first['at'], [ok_line('b1', 'b2'), again]))
+
+
+def test_missing_dispatch_report_stops():
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root, no_apply_report=('b1',))
+        rc, out = quiet(rd.dispatch, rs, save, ['b1', 'b2'], True, ok_line('b1', 'b2'), root)
+        check('no applied report returns 1', rc, 1)
+        check('b1 failed', rs['dispatch']['b1']['status'], 'failed')
+        check('b2 never started', 'b2' in rs['dispatch'], False)
+
+
+def test_adopt_report_of_lost_run():
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root)
+        rs['dispatch']['b1'] = {'status': 'dispatching', 'dispatch_started': time.time() - 5}
+        scripts.approved.add('tst-r1-b1')
+        scripts.report('tst-r1-b1', applied=True, dry=False)
+        rc, out = quiet(rd.dispatch, rs, save, ['b1'], True, ok_line('b1'), root)
+        check('adopted ok', rc, 0)
+        has('adoption printed', out, 'adopting the dispatch report a lost run wrote')
+        check('nothing re-run', scripts.calls, [])
+        check('done', rs['dispatch']['b1']['status'], 'done')
+
+
+def test_resume_after_kill_inside_dispatch():
+    """Killed inside dispatch.sh before its report: the re-run gates again,
+    and the people the lost run pushed (push:already_enrolled) count as pushed,
+    not as surprises. Without that history they still fail the gate."""
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root, enrolled=('b1',))
+        rs['dispatch']['b1'] = {'status': 'dispatching', 'dispatch_started': time.time() - 5}
+        rc, out = quiet(rd.dispatch, rs, save, ['b1'], True, ok_line('b1'), root)
+        check('resumed dispatch passes the gate and finishes', (rc, rs['dispatch']['b1']['status']), (0, 'done'))
+        has('the lost run named', out, '2 already pushed by the lost run')
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root, enrolled=('b1',))
+        rc, out = quiet(rd.dispatch, rs, save, ['b1'], True, ok_line('b1'), root)
+        check('already-enrolled on a fresh dispatch is still a surprise', (rc, rs['dispatch']['b1']['status']),
+              (1, 'stopped'))
+
+
+def test_dry_mode_previews_only():
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root)
+        rc, out = quiet(rd.dispatch, rs, save, ['tst-r1-b1'], False, ok_line('b1'), root)
+        check('dry gate passes before approval', rc, 0)
+        has('drafts awaiting approval are expected', out, '3 drafts awaiting approval')
+        has('dry final line', out, 'DRY RUN: gate passed for 1 of 1 batches')
+        check('dry: approve without --apply and DRY_ONLY dispatch only', [k for k, _ in scripts.kinds()],
+              ['approve-dry', 'dispatch-dry'])
+        check('dry recorded, not done', rs['dispatch']['b1']['status'], 'dry')
+        check('no commit', env.commits, [])
+
+
+def test_dispatch_lock_refuses_second():
+    import fcntl
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root)
+        lock = os.environ['DISPATCH_LOCK_PATH']
+        with open(lock, 'a+') as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX)
+            rc, out = quiet(rd.dispatch, rs, save, ['b1', 'b2'], True, ok_line('b1', 'b2'), root)
+            fcntl.flock(fh, fcntl.LOCK_UN)
+        check('second dispatch refused', rc, 1)
+        has('lock named', out, 'another dispatch is running')
+        check('nothing ran under the lock', scripts.calls, [])
+
+
+def test_writeback():
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root)
+        rc, out = quiet(rd.writeback, rs, save, False, root)
+        check('writeback refused before any dispatch', rc, 1)
+        has('refusal', out, 'no batch of this round is dispatched yet')
+        check('nothing ran', scripts.calls, [])
+        rs['dispatch'] = {'b1': {'status': 'done', 'day': '2026-10-13', 'report': 'x'},
+                          'b2': {'status': 'stopped'}}
+        rc, out = quiet(rd.writeback, rs, save, True, root)
+        check('--apply refused without a gsheets helper', rc, 1)
+        check('still nothing ran', scripts.calls, [])
+        rc, out = quiet(rd.writeback, rs, save, False, root)
+        check('dry writeback ok', rc, 0)
+        check('writeback for the dispatch day, dry', scripts.kinds(), [('writeback', '2026-10-13')])
+        check('recorded', (rs['writeback']['status'], rs['writeback']['day']), ('dry', '2026-10-13'))
+        has('tail kept', rs['writeback']['tail'], 'enrollments 8')
+        helper = os.path.join(root, 'gsheets')
+        open(helper, 'w').close()
+        env.gsheets = helper
+        rd._BATCH = env.module()
+        rc, out = quiet(rd.writeback, rs, save, True, root)
+        check('apply with a helper', (rc, scripts.kinds()[-1]), (0, ('writeback-apply', '2026-10-13')))
+        check('written', rs['writeback']['status'], 'written')
+
+
+TESTS = [test_report_fake_round, test_prepare_rerun_minutes, test_bank_rows_not_attributable, test_real_b1_read_only, test_gate_checks_one_at_a_time,
+         test_approval_refusals, test_not_in_review_refusal, test_gate_stop_holds_later_batches,
+         test_apply_then_resume_is_idempotent, test_missing_dispatch_report_stops, test_adopt_report_of_lost_run,
+         test_resume_after_kill_inside_dispatch,
+         test_dry_mode_previews_only, test_dispatch_lock_refuses_second, test_writeback]
+
+
+def main() -> int:
+    real_run, real_batch = rd.run, rd._BATCH
+    real_lock = os.environ.get('DISPATCH_LOCK_PATH')
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ['DISPATCH_LOCK_PATH'] = os.path.join(tmp, 'dispatch.flock')
+        try:
+            for t in TESTS:
+                t()
+        finally:
+            rd.run, rd._BATCH = real_run, real_batch
+            if real_lock is None:
+                os.environ.pop('DISPATCH_LOCK_PATH', None)
+            else:
+                os.environ['DISPATCH_LOCK_PATH'] = real_lock
+    if FAILURES:
+        print(f'{len(FAILURES)} FAILED')
+        for f in FAILURES:
+            print('  -', f)
+        return 1
+    print(f'all {len(TESTS)} round report + dispatch tests passed')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

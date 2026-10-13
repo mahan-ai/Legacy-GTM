@@ -2480,6 +2480,184 @@ def test_attio_query_drops_a_record_repeated_across_pages() -> None:
     out = a.query("people", limit=3)
     check("each record once", [Attio.record_id(r) for r in out], ["r0", "r1", "r2", "r3"])
 
+
+@contextlib.contextmanager
+def _patched_transport(urlopen, uniform=None):
+    """Swap `urllib.request.urlopen` and (optionally) `random.uniform` for the
+    duration of a real `Attio._request` call, restoring both after. These are
+    stdlib names, not ingest-module names, so `_swap()` (which only knows how
+    to set attributes on one of our own modules) doesn't fit here."""
+    import random as random_mod
+    import urllib.request as urllib_request_mod
+
+    real_urlopen = urllib_request_mod.urlopen
+    real_uniform = random_mod.uniform
+    urllib_request_mod.urlopen = urlopen
+    if uniform is not None:
+        random_mod.uniform = uniform
+    try:
+        yield
+    finally:
+        urllib_request_mod.urlopen = real_urlopen
+        random_mod.uniform = real_uniform
+
+
+def test_attio_retry_429_then_success() -> None:
+    """429 x3 then success: the call returns the body and backs off three
+    times, once per failed attempt, never after the attempt that succeeds."""
+    import io
+    import time
+    import urllib.error
+
+    attempts = {"n": 0}
+
+    def fake_urlopen(req, timeout=None):
+        attempts["n"] += 1
+        if attempts["n"] <= 3:
+            raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, None)
+        return io.BytesIO(b'{"ok": true}')
+
+    sleeps: list[float] = []
+    real_sleep = time.sleep
+    time.sleep = lambda s: sleeps.append(s)
+    try:
+        # random.uniform pinned to its upper bound (1.5) so the three sleeps
+        # are an exact, checkable sequence rather than "somewhere in range" —
+        # the formula itself (min(30, 2**attempt) * uniform(0.5, 1.5)) is
+        # exercised for real, only the dice are loaded.
+        with _patched_transport(fake_urlopen, uniform=lambda lo, hi: hi):
+            from .attio import Attio
+            a = Attio(api_key="k", dry_run=True)
+            out = a._request("GET", "/objects/people/records/query")
+    finally:
+        time.sleep = real_sleep
+
+    check("429 x3 then success: returns the decoded body", out, {"ok": True})
+    check("429 x3 then success: four urlopen calls (3 failed + 1 ok)", attempts["n"], 4)
+    check("429 x3 then success: backs off exactly three times", len(sleeps), 3)
+    check("429 x3 then success: full-jitter upper bound per attempt (2**attempt * 1.5)",
+          sleeps, [1.5, 3.0, 6.0])
+
+
+@contextlib.contextmanager
+def _attio_env(**kv):
+    """ATTIO_RETRIES / ATTIO_MAX_WAIT_S for one Attio() construction (None removes)."""
+    old = {k: os.environ.get(k) for k in kv}
+    for k, v in kv.items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
+    try:
+        yield
+    finally:
+        for k, v in old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def test_attio_retry_after_honoured() -> None:
+    """A 429 with a Retry-After header is Attio telling us the wait, and it
+    wins over the jittered guess — capped at 60s so a huge value can't stall
+    a batch, and never past the call's total wait budget (30 s by default,
+    the Lambdas' bound; the batch CLIs set ATTIO_MAX_WAIT_S=150)."""
+    import io
+    import time
+    import urllib.error
+
+    for header, want_sleep, budget in (("5", 5.0, None), ("120", 60.0, "150"), ("120", 30.0, None)):
+        attempts = {"n": 0}
+
+        def fake_urlopen(req, timeout=None, header=header):
+            attempts["n"] += 1
+            if attempts["n"] == 1:
+                raise urllib.error.HTTPError(
+                    req.full_url, 429, "Too Many Requests", {"Retry-After": header}, None)
+            return io.BytesIO(b'{"ok": true}')
+
+        sleeps: list[float] = []
+        real_sleep = time.sleep
+        time.sleep = lambda s: sleeps.append(s)
+        try:
+            with _patched_transport(fake_urlopen), _attio_env(ATTIO_RETRIES=None, ATTIO_MAX_WAIT_S=budget):
+                from .attio import Attio
+                a = Attio(api_key="k", dry_run=True)
+                a._request("GET", "/objects/people/records/query")
+        finally:
+            time.sleep = real_sleep
+        check(f"Retry-After {header!r} honoured (60s cap, budget {budget or 'default 30'})", sleeps, [want_sleep])
+
+
+def test_attio_retries_exhausted_raises_after_eight_attempts() -> None:
+    """The default stays 5 attempts inside a 30 s sleep budget: the Lambdas
+    (webhook inline, reply agent at a 300 s timeout) must fail with a
+    catchable AttioError, not be killed. The batch CLIs opt into 8 attempts
+    and 150 s through the environment (batch-cursor's batch.env()); a budget
+    spent early stops the retries. Never a sleep after the last attempt."""
+    import time
+    import urllib.error
+
+    for env_, want_attempts, want_sleeps in (
+            ({"ATTIO_RETRIES": None, "ATTIO_MAX_WAIT_S": None}, 5, [1.0, 2.0, 4.0, 8.0]),
+            ({"ATTIO_RETRIES": "8", "ATTIO_MAX_WAIT_S": "150"}, 8, [1.0, 2.0, 4.0, 8.0, 16.0, 30.0, 30.0]),
+            ({"ATTIO_RETRIES": "8", "ATTIO_MAX_WAIT_S": None}, 6, [1.0, 2.0, 4.0, 8.0, 15.0])):
+        attempts = {"n": 0}
+
+        def fake_urlopen(req, timeout=None):
+            attempts["n"] += 1
+            raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, None)
+
+        sleeps: list[float] = []
+        real_sleep = time.sleep
+        time.sleep = lambda s: sleeps.append(s)
+        tag = f"retries {env_['ATTIO_RETRIES'] or 'default'}, budget {env_['ATTIO_MAX_WAIT_S'] or 'default'}"
+        try:
+            with _patched_transport(fake_urlopen, uniform=lambda lo, hi: 1.0), _attio_env(**env_):
+                from .attio import Attio, AttioError
+                a = Attio(api_key="k", dry_run=True)
+                try:
+                    a._request("GET", "/objects/people/records/query")
+                    check(f"{tag}: exhausted retries raise", "no raise", "AttioError")
+                except AttioError as e:
+                    check(f"{tag}: message names the attempt count",
+                          f"failed after {want_attempts} attempts" in str(e), True)
+        finally:
+            time.sleep = real_sleep
+        check(f"{tag}: attempts", attempts["n"], want_attempts)
+        check(f"{tag}: sleeps (none after the last attempt)", sleeps, want_sleeps)
+
+
+def test_attio_400_raises_immediately_no_sleep() -> None:
+    """A 4xx other than 429 means we sent something wrong; retrying just
+    sends it wrong again, so it raises on the first attempt with no sleep."""
+    import time
+    import urllib.error
+
+    attempts = {"n": 0}
+
+    def fake_urlopen(req, timeout=None):
+        attempts["n"] += 1
+        raise urllib.error.HTTPError(req.full_url, 400, "Bad Request", {}, None)
+
+    sleeps: list[float] = []
+    real_sleep = time.sleep
+    time.sleep = lambda s: sleeps.append(s)
+    try:
+        with _patched_transport(fake_urlopen):
+            from .attio import Attio, AttioError
+            a = Attio(api_key="k", dry_run=True)
+            try:
+                a._request("GET", "/objects/people/records/query")
+                check("400 raises", "no raise", "AttioError")
+            except AttioError as e:
+                check("400: raises with the status in the message", "400" in str(e), True)
+    finally:
+        time.sleep = real_sleep
+    check("400: exactly one attempt, no retry", attempts["n"], 1)
+    check("400: never slept", sleeps, [])
+
 def test_preload_threshold() -> None:
     from .resolve import PRELOAD_THRESHOLD, should_preload
 
@@ -5776,6 +5954,10 @@ def main() -> int:
                    test_planner_writeback, test_dispatch_lead_cap_integration,
                    test_dispatch_capacity_counts_live_mailboxes_only,
                    test_attio_query_drops_a_record_repeated_across_pages,
+                   test_attio_retry_429_then_success,
+                   test_attio_retry_after_honoured,
+                   test_attio_retries_exhausted_raises_after_eight_attempts,
+                   test_attio_400_raises_immediately_no_sleep,
                    test_preload_threshold, test_resolver_live_paths,
                    test_resolver_linkedin_case, test_resolver_company_of,
                    test_writer_names, test_preflight_cli,

@@ -1,0 +1,590 @@
+"""Cursor round v3: dispatch a round's batches after Luka's approval, and the
+writeback hand-off. round.py imports this lazily inside its commands.
+
+    dispatch(rs, save, batches, apply, approval, root) -> int   # 0 ok, 1 refused/stopped
+    writeback(rs, save, apply, root) -> int
+
+Why code and not the agent: dispatch is the one step that sends email, and on
+10-12/10-13 the gate between the dry run and the real push was read by eye.
+Here the gate is evaluated from the dry-run report's fields, every batch goes
+one at a time, a failed check stops this batch and every later one, and a
+re-run skips what is already dispatched (dispatch itself is idempotent too:
+already-enrolled people are skipped). The shared scripts in
+context/process/workflows/batch/ are called exactly as the Claude Code system
+calls them.
+
+Per batch (apply): approve_drafts.py --apply, then the gate (DRY_ONLY=1
+dispatch.sh, report checked in code), then dispatch.sh, then a commit of the
+batch's run files. Without apply: approve_drafts.py and DRY_ONLY=1 dispatch.sh
+only, gate printed.
+
+The approval is one structured line Grok Bot relays and the agent passes
+verbatim, naming the round and exactly the batches Luka approved:
+
+    Luka approved round <L>, batches b1,b2,b4: "<his exact words>"
+
+The batches dispatched must be exactly that list, and words that hold or
+negate anything (not, hold, except, wait...) refuse it: a partial or unclear
+approval stops and asks Luka, it never sends a batch he held.
+"""
+from __future__ import annotations
+
+import ast
+import contextlib
+import fcntl
+import glob
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from collections import Counter
+from datetime import date, datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+W = 'context/process/workflows/batch'
+RUNS = 'tools/planner/runs'
+MAX_PER_COMPANY = 4
+# Holds that are Luka's own call, never a surprise.
+LUKA_HOLDS = ('push:review_rejected',)
+# Before approve_drafts --apply, every draft is held one of these two ways.
+APPROVAL_HOLDS = ('push:review_pending', 'gate:hook_not_approved')
+# Review stops that still go out (content: template copy) or go elsewhere
+# (LinkedIn: the engine). Every other review stop is a person Luka never saw,
+# so dispatch holding them is expected.
+REVIEW_PASS_THROUGH = ('review:not_personalized',)
+
+_BATCH = None
+
+
+def batch_mod(root: str | None = None):
+    """batch.py, loaded by path (it is a script, not a package), rooted where
+    round.py says the repo is (they differ only under round.py's tests)."""
+    global _BATCH
+    if _BATCH is None:
+        spec = importlib.util.spec_from_file_location('batch_cursor_batch', os.path.join(HERE, 'batch.py'))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _BATCH = mod
+    if root and hasattr(_BATCH, 'ROOT'):
+        _BATCH.ROOT = os.path.abspath(root)
+    return _BATCH
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def run(cmd: list[str], root: str, extra_env: dict | None = None) -> tuple[int, str]:
+    """One shared script from the repo root, with batch.py's environment
+    (Cursor secrets, PYTHONPATH). Tests replace this."""
+    e = batch_mod(root).env()
+    e.update(extra_env or {})
+    p = subprocess.run(cmd, cwd=root, env=e, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    return p.returncode, p.stdout
+
+
+def tail(out: str, n: int = 25) -> str:
+    return '\n'.join((out or '').strip().splitlines()[-n:])
+
+
+@contextlib.contextmanager
+def dispatch_lock():
+    """Never two dispatches at once on this machine (coexistence rule 3): a
+    second `round.py dispatch` while one runs is refused, not queued."""
+    path = os.environ.get('DISPATCH_LOCK_PATH', '/tmp/gtm-hub-dispatch.flock')
+    fh = open(path, 'a+')
+    try:
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            yield False
+            return
+        try:
+            yield True
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)
+    finally:
+        fh.close()
+
+
+# ------------------------------------------------------------------ files
+
+def readj(root: str, p: str | None, default=None):
+    if not p:
+        return default
+    full = p if os.path.isabs(p) else os.path.join(root, p)
+    try:
+        with open(full) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def newest_since(root: str, pattern: str, since: float, *, dry: bool | None = None) -> str | None:
+    """The newest report matching pattern written at or after `since` (a
+    report from an earlier run must never pass for this one's)."""
+    hits = [h for h in glob.glob(os.path.join(root, pattern)) if os.path.getmtime(h) >= since - 1]
+    if dry is not None:
+        hits = [h for h in hits if ('dry' in os.path.basename(h)) == dry]
+    return os.path.relpath(max(hits, key=os.path.getmtime), root) if hits else None
+
+
+def batch_state(rs: dict, root: str, b: str) -> dict:
+    D, L = rs['plan_date'], rs['label']
+    return readj(root, (rs.get('state_paths') or {}).get(b) or f'{RUNS}/{D}-{L}-{b}-cursor-state.json', {}) or {}
+
+
+def in_review(s: dict) -> bool:
+    return ((s.get('stages') or {}).get('finish') or {}).get('status') == 'done' and s.get('next') is None
+
+
+def review_report(root: str, B: str) -> dict:
+    hits = sorted(glob.glob(os.path.join(root, f'tools/ingest/runs/*-{B}-review*.json')), key=os.path.getmtime)
+    return readj(root, hits[-1], {}) if hits else {}
+
+
+# ------------------------------------------------------------------ approval
+
+APPROVAL_LINE = re.compile(
+    r'^\s*Luka approved round\s+[`\'"]?(?P<label>[\w.-]+?)[`\'"]?\s*,\s*batches\s+[`\'"]?(?P<batches>[\w\s,-]+?)'
+    r'[`\'"]?\s*:\s*[“"](?P<words>.*)[”"]', re.I | re.S)
+# Words that hold or negate: fail closed and ask for a clean approval.
+NEGATION = re.compile(r"\b(not|no|never|hold|holding|wait|except|exclude|excluding|skip|stop|cancel|pause|"
+                      r"don'?t|dont)\b|n['’]t\b", re.I)
+
+
+def approval_batches(text: str | None, L: str) -> list[str] | None:
+    """The batch names the approval line lists ('b2' or '<L>-b2'), or None."""
+    m = APPROVAL_LINE.match(text or '')
+    if not m:
+        return None
+    out = []
+    for x in re.split(r'[\s,]+', m.group('batches').strip()):
+        if x:
+            out.append(x[len(L) + 1:] if x.lower().startswith(L.lower() + '-') else x)
+    return out
+
+
+def refuse_approval(text: str | None, L: str, batches: list[str] | None = None) -> str | None:
+    """Why this text is not Luka's approval of these batches of round L, or
+    None. It must be the structured relay line (module docstring), name L
+    exactly (cursor-r1 is not cursor-r10), list exactly `batches`, and hold
+    no negation or hold word anywhere: 'approved, but hold b3' never sends."""
+    t = (text or '').strip()
+    if not t:
+        return 'no approval text'
+    m = APPROVAL_LINE.match(t)
+    if not m:
+        return ('the approval is not the relay line \'Luka approved round <L>, batches b1,b2: "<his words>"\'; '
+                'ask Grok Bot to relay it in that form')
+    if m.group('label').lower() != L.lower():
+        return f'the approval names round {m.group("label")}, not {L}'
+    named = approval_batches(t, L) or []
+    if not named:
+        return 'the approval names no batches'
+    if batches is not None and sorted(set(batches)) != sorted(set(named)):
+        return (f"--batches {','.join(batches)} is not the list Luka approved ({','.join(named)}); "
+                f"pass exactly that list")
+    hit = NEGATION.search(t[m.end('label'):])
+    if hit:
+        return (f'his words contain "{hit.group(0)}": a hold or a negation is not a clean approval; '
+                'ask Luka which batches go')
+    return None
+
+
+def parse_approved(out: str, B: str) -> tuple[int | None, int]:
+    """(approved after this run, flipped by it) from approve_drafts.py's line
+    '<B> approved now N | read-back {...}' (dry: 'would approve N'). In a dry
+    run nothing flips, so the approved count is what Attio holds now."""
+    m = re.search(rf'^{re.escape(B)} (approved now|would approve) (\d+) \| read-back (\{{.*\}})\s*$', out or '', re.M)
+    if not m:
+        return None, 0
+    try:
+        back = ast.literal_eval(m.group(3))
+    except (ValueError, SyntaxError):
+        return None, int(m.group(2))
+    return int(back.get('approved', 0)), int(m.group(2))
+
+
+# ------------------------------------------------------------------ the gate
+
+def holds(rep: dict) -> list[tuple[str, str]]:
+    """(person id, reason) for everyone of this batch dispatch did not push."""
+    out = [(x.get('id'), x.get('reason')) for st in rep.get('stages') or [] for x in st.get('stopped') or []
+           if x.get('reason') != 'dispatch:not_in_batch']     # the queue's other batches, not this one
+    out += [(i, 'dispatch:not_in_queue') for i in (rep.get('report') or {}).get('picks_not_in_queue') or []]
+    return out
+
+
+def would_push(rep: dict) -> int:
+    """Dry: what passed the push stage. Applied: what the provider accepted."""
+    if rep.get('applied'):
+        return int((rep.get('report') or {}).get('pushed') or 0)
+    for st in rep.get('stages') or []:
+        if st.get('name') == 'push':
+            return int(st.get('passed') or 0)
+    return int((rep.get('report') or {}).get('routed') or 0)
+
+
+def gate(rep: dict, *, plan: dict, routing: dict, review: dict, approved: int | None,
+         before_approval: bool, provider_env: str | None, resumed: bool = False) -> dict:
+    """Every Claude Code gate check that the dry-run report (plus the frozen
+    plan, routing and review files) can answer. ok is False when any check
+    fails; `manual` lists what only the agent can confirm. `resumed`: a lost
+    run already got into dispatch.sh, so people it pushed read as
+    push:already_enrolled holds; they count as pushed, not as surprises."""
+    checks: list[dict] = []
+
+    def add(name: str, ok: bool, detail: str) -> None:
+        checks.append({'check': name, 'ok': bool(ok), 'detail': detail})
+
+    body = rep.get('report') or {}
+    add('balanced', rep.get('balanced') is True,
+        f"balanced {rep.get('balanced')}" + (f"; {'; '.join(map(str, rep.get('unbalanced') or []))[:300]}"
+                                              if rep.get('unbalanced') else ''))
+    prov = body.get('provider')
+    if prov == 'redacted':
+        # Cursor's secret scanner rewrites a secret's value in run files; the
+        # environment still says which provider dispatch used.
+        add('provider smartlead', provider_env == 'smartlead',
+            f'report says redacted; SENDING_PROVIDER in the environment is {provider_env!r}')
+    else:
+        add('provider smartlead', prov == 'smartlead', f'provider {prov!r}')
+
+    picks = {p.get('record_id'): p for p in plan.get('picks') or [] if isinstance(p, dict)}
+    people = [str(x) for x in routing.get('people') or []]
+    pinned = routing.get('person_campaign') if isinstance(routing.get('person_campaign'), dict) else {}
+    used = sorted({str(v) for k, v in pinned.items() if isinstance(v, str) and v and (not people or k in people)})
+    if not used:            # an older routing file: every segment's campaigns
+        used = sorted({str(c) for v in routing.values() if isinstance(v, dict) for c in v.get('campaigns') or []})
+    camps = ((body.get('preflight') or {}).get('campaigns')) or {}
+    bad = []
+    for cid in used:
+        c = camps.get(cid)
+        if c is None:
+            bad.append(f'{cid} not judged by pre-flight')
+        elif str(c.get('status') or '').lower() != 'active' or c.get('failures') or c.get('blocking_codes'):
+            bad.append(f"{cid} {c.get('name')}: {c.get('status_name') or c.get('status')}"
+                       + (f", failures {c.get('failures') or c.get('blocking_codes')}"
+                          if c.get('failures') or c.get('blocking_codes') else ''))
+    if body.get('needs_activation'):
+        bad.append(f"needs activation: {body.get('needs_activation')}")
+    add('every routed campaign active', not bad and bool(used),
+        '; '.join(bad) if bad else f'{len(used)} campaigns, all active' if used else 'no routed campaign')
+
+    # Without the `people` allowlist dispatch sweeps the whole queue (791
+    # people on one batch, 2026-09-15), so its absence fails the gate.
+    add('routing bounded to this batch', bool(people), f'{len(people)} people on the allowlist')
+    unpinned = [p for p in people if p not in pinned]
+    multi = [r for r, p in picks.items() if r in people and len(p.get('campaign_ids') or []) > 1]
+    dupes = [p for p, n in Counter(people).items() if n > 1]
+    add('one campaign per person', not (unpinned or multi or dupes),
+        f'{len(people)} people, each pinned to one campaign' if not (unpinned or multi or dupes) else
+        f'unpinned {len(unpinned)}, several campaign ids {len(multi)}, listed twice {len(dupes)}')
+
+    per = Counter((picks.get(p) or {}).get('account_id') or (picks.get(p) or {}).get('company_domain') or '?'
+                  for p in people)
+    over = {a: n for a, n in per.items() if n > MAX_PER_COMPANY}
+    add(f'at most {MAX_PER_COMPANY} people per company', not over,
+        f'max {max(per.values(), default=0)} at one company' if not over else f'over: {over}')
+
+    stops = [x for st in review.get('stages') or [] for x in st.get('stopped') or []]
+    unseen = {x.get('id'): x.get('reason') for x in stops if x.get('reason') not in REVIEW_PASS_THROUGH}
+    rendered = {r.get('record_id') for r in ((review.get('report') or {}).get('review') or {}).get('renders') or []}
+    surprise, luka, waiting, expected = [], [], 0, 0
+    enrolled = {i for i, r in holds(rep) if resumed and r == 'push:already_enrolled'}
+    for pid, reason in holds(rep):
+        if pid in unseen:
+            expected += 1
+        elif pid in enrolled:
+            pass
+        elif reason in LUKA_HOLDS:
+            luka.append(pid)
+        elif before_approval and reason in APPROVAL_HOLDS and pid in rendered:
+            waiting += 1
+        else:
+            surprise.append(f"{(picks.get(pid) or {}).get('name') or pid} {reason}")
+    add('no unexpected holds', not surprise,
+        (f'unexpected: {"; ".join(surprise)[:600]}' if surprise else 'none unexpected')
+        + f' ({expected} held as the review already stopped them, {len(luka)} rejected by Luka'
+        + (f', {waiting} drafts awaiting approval' if before_approval else '')
+        + (f', {len(enrolled)} already pushed by the lost run' if enrolled else '') + ')')
+
+    # Everyone on the allowlist is either held (a stage stop, or not in the
+    # queue) or pushed, so the pushes split by channel exactly; the email
+    # side must be the approved drafts plus the content picks.
+    content = sum(1 for x in stops if x.get('reason') == 'review:not_personalized')
+    chan = routing.get('person_channel') if isinstance(routing.get('person_channel'), dict) else {}
+    held_ids = {i for i, _ in holds(rep)} - enrolled
+    is_li = {p: (chan.get(p) or (picks.get(p) or {}).get('channel')) == 'LinkedIn' for p in set(people)}
+    email_push = sum(1 for p, li in is_li.items() if not li and p not in held_ids)
+    li_push = sum(1 for p, li in is_li.items() if li and p not in held_ids)
+    li_total = sum(is_li.values())
+    n = would_push(rep) + len(enrolled)
+    if approved is None:
+        add('push count = approved + content picks', False,
+            f'would push {n}; the approved count is not readable from approve_drafts.py output')
+    else:
+        ok = email_push == approved + content and email_push + li_push == n
+        add('push count = approved + content picks', ok,
+            f'would push {n}: email {email_push} vs approved {approved} + content {content}'
+            + (f', LinkedIn {li_push}' if li_total else '')
+            + ('' if email_push + li_push == n else f'; the report pushes {n}, not {email_push + li_push}'))
+    manual = [f'{content} content picks go out with this push: if Luka said to hold the content lane, stop']
+    if li_total:
+        manual.insert(0, f'{li_push} of {li_total} LinkedIn picks go to the engine: confirm they are the ones '
+                         f'linkedin_approve_queue.py queued (the judge passed them)')
+    return {'ok': all(c['ok'] for c in checks), 'checks': checks, 'would_push': n, 'manual': manual,
+            'holds': dict(Counter(r for _, r in holds(rep)))}
+
+
+def print_gate(B: str, g: dict, report: str | None) -> None:
+    print(f"== {B} gate: {'PASS' if g['ok'] else 'FAIL'} ({report or 'no dry-run report'})")
+    for c in g['checks']:
+        print(f"  [{'ok' if c['ok'] else 'FAIL'}] {c['check']}: {c['detail']}")
+    for m in g.get('manual') or []:
+        print(f'  [agent] {m}')
+
+
+def gate_for(rs: dict, root: str, b: str, *, approved: int | None, before_approval: bool,
+             resumed: bool = False) -> tuple[dict, str | None]:
+    """DRY_ONLY=1 dispatch.sh for one batch, then the gate on its report."""
+    D, L = rs['plan_date'], rs['label']
+    B = f'{L}-{b}'
+    s = batch_state(rs, root, b)
+    fin = s.get('final') or {}
+    t0 = time.time()
+    code, out = run(['bash', f'{W}/dispatch.sh', D, B], root, {'DRY_ONLY': '1'})
+    path = newest_since(root, f'tools/ingest/runs/*-{B}-dispatch-dry-check*.json', t0)
+    if not path:
+        return {'ok': False, 'checks': [{'check': 'dry-run report', 'ok': False,
+                                         'detail': f'no dry-run report written (exit {code}): {tail(out, 8)}'}],
+                'would_push': None, 'manual': [], 'holds': {}}, None
+    g = gate(readj(root, path, {}) or {},
+             plan=readj(root, fin.get('plan') or f'{RUNS}/{D}-{B}-final-plan.json', {}) or {},
+             routing=readj(root, fin.get('routing') or f'{RUNS}/{D}-{B}-final-routing.json', {}) or {},
+             review=review_report(root, B), approved=approved, before_approval=before_approval,
+             provider_env=batch_mod(root).env().get('SENDING_PROVIDER'), resumed=resumed)
+    return g, path
+
+
+# ------------------------------------------------------------------ dispatch
+
+def wanted(rs: dict, batches: list[str] | None) -> tuple[list[str], list[str]]:
+    """(batches in round order, unknown names). 'b2' and '<L>-b2' both work."""
+    L = rs['label']
+    names = [x[len(L) + 1:] if x.startswith(L + '-') else x for x in (batches or rs.get('batches') or [])]
+    unknown = [x for x in names if x not in (rs.get('batches') or [])]
+    return [b for b in rs.get('batches') or [] if b in names], unknown
+
+
+def already_done(rs: dict, root: str, b: str) -> bool:
+    d = (rs.get('dispatch') or {}).get(b) or {}
+    return d.get('status') == 'done' and bool(d.get('report')) and os.path.exists(os.path.join(root, d['report']))
+
+
+def dispatch(rs: dict, save, batches: list[str], apply: bool, approval: str | None, root: str) -> int:
+    """Refuse without Luka's approval for this round or with a batch not in
+    review; else dry-run every batch, or (apply) dispatch them one at a time."""
+    L, D = rs['label'], rs['plan_date']
+    if not batches:
+        print('REFUSED: no batches named; pass exactly the batches Luka approved')
+        return 1
+    order, unknown = wanted(rs, batches)
+    if unknown:
+        print(f"REFUSED: not batches of round {L}: {', '.join(unknown)}")
+        return 1
+    why = refuse_approval(approval, L, order)
+    if why:
+        print(f'REFUSED: {why}. Dispatch needs Luka\'s approval of round {L}, relayed by Grok Bot.')
+        return 1
+    todo = [b for b in order if not already_done(rs, root, b)]
+    not_ready = [b for b in todo if not in_review(batch_state(rs, root, b))]
+    if not_ready:
+        print(f"REFUSED: not in review yet: {', '.join(f'{L}-{b}' for b in not_ready)}")
+        return 1
+    with dispatch_lock() as got:
+        if not got:
+            print('REFUSED: another dispatch is running on this machine; wait for it to finish')
+            return 1
+        # Every approval line is kept; the batches approved so far are their
+        # union (Luka can approve b3 later, in its own line).
+        ap = rs.get('approval') or {}
+        texts = list(ap.get('texts') or ([ap['text']] if ap.get('text') else []))
+        if approval not in texts:
+            texts.append(approval)
+        rs['approval'] = {'text': ap.get('text') or approval, 'at': ap.get('at') or now(), 'texts': texts,
+                          'batches': [b for b in rs.get('batches') or []
+                                      if b in set(ap.get('batches') or []) | set(order)]}
+        save(rs)
+        rs.setdefault('dispatch', {})
+        for b in order:
+            if b not in todo:
+                d = rs['dispatch'][b]
+                print(f"== {L}-{b}: already dispatched, skipped (pushed {d.get('pushed')}, held {d.get('held')}, "
+                      f"{d.get('report')})")
+        if not apply:
+            return dry_run(rs, save, root, todo)
+        for b in todo:
+            if not dispatch_one(rs, save, root, b):
+                return 1
+        n = sum(1 for b in order if already_done(rs, root, b))
+        print(f'DISPATCHED {n} batches ({len(todo)} this run, {n - len(todo)} already done)')
+        return 0
+
+
+def dry_run(rs: dict, save, root: str, todo: list[str]) -> int:
+    """Preview only: approve_drafts.py and DRY_ONLY dispatch.sh write nothing."""
+    D, L = rs['plan_date'], rs['label']
+    passed = 0
+    for b in todo:
+        B = f'{L}-{b}'
+        code, out = run([sys.executable, f'{W}/approve_drafts.py', D, B], root)
+        print(f'== {B} approve (dry): exit {code}\n{tail(out, 6)}')
+        approved, pending = parse_approved(out, B) if code == 0 else (None, 0)
+        g, path = gate_for(rs, root, b, approved=approved, before_approval=True)
+        print_gate(B, g, path)
+        if pending:
+            print(f'  [note] {pending} drafts would be approved; the apply run re-checks the gate after approving')
+        passed += g['ok']
+        rs['dispatch'][b] = {'status': 'dry', 'gate': g, 'report': path, 'at': now()}
+        save(rs)
+    print(f"DRY RUN: gate passed for {passed} of {len(todo)} batches; nothing was approved or sent")
+    return 0 if passed == len(todo) else 1
+
+
+def dispatch_one(rs: dict, save, root: str, b: str) -> bool:
+    """approve -> gate -> dispatch -> commit for one batch. False stops the round's dispatch."""
+    D, L = rs['plan_date'], rs['label']
+    B = f'{L}-{b}'
+    d = rs['dispatch'].setdefault(b, {})
+
+    def stop(status: str, reason: str) -> bool:
+        d.update(status=status, error=reason[:2000], at=now())
+        save(rs)
+        print(f'STOPPED at {B}: {reason}\nNothing more was dispatched; later batches were not touched.')
+        return False
+
+    if d.get('status') == 'dispatching':
+        # A lost run got as far as dispatch.sh: adopt the report it wrote
+        # rather than gate again (the people it pushed would read as holds).
+        path = newest_since(root, f'tools/ingest/runs/*-{B}-dispatch*.json', d.get('dispatch_started') or 0, dry=False)
+        if path and (readj(root, path, {}) or {}).get('applied'):
+            print(f'== {B}: adopting the dispatch report a lost run wrote ({path})')
+            return record_done(rs, save, root, b, path)
+        d['resumed'] = True          # killed inside dispatch.sh, no report: some people may be pushed already
+    code, out = run([sys.executable, f'{W}/approve_drafts.py', D, B, '--apply'], root)
+    print(f'== {B} approve: exit {code}\n{tail(out, 6)}')
+    if code != 0:
+        return stop('failed', f'approve_drafts.py exited {code}: {tail(out, 8)}')
+    approved, flipped = parse_approved(out, B)
+    d.update(approved=approved, flipped=flipped)
+    g, path = gate_for(rs, root, b, approved=approved, before_approval=False, resumed=bool(d.get('resumed')))
+    print_gate(B, g, path)
+    d.update(status='gate', gate=g, dry_report=path, at=now())
+    save(rs)
+    if not g['ok']:
+        failed = '; '.join(f"{c['check']}: {c['detail']}" for c in g['checks'] if not c['ok'])
+        return stop('stopped', f'gate failed: {failed}')
+
+    t1 = time.time()
+    d.update(status='dispatching', dispatch_started=t1, at=now())
+    save(rs)
+    code, out = run(['bash', f'{W}/dispatch.sh', D, B], root)
+    print(f'== {B} dispatch: exit {code}\n{tail(out, 12)}')
+    path = newest_since(root, f'tools/ingest/runs/*-{B}-dispatch*.json', t1, dry=False)
+    if not path or not (readj(root, path, {}) or {}).get('applied'):
+        return stop('failed', f'dispatch.sh wrote no applied report (see /tmp/gtm-disp-{B}.log): {tail(out, 8)}')
+    return record_done(rs, save, root, b, path, day=date.today().isoformat())
+
+
+def record_done(rs: dict, save, root: str, b: str, path: str, day: str | None = None) -> bool:
+    """Record a dispatched batch from its applied report, then commit its files."""
+    L = rs['label']
+    B = f'{L}-{b}'
+    d = rs['dispatch'].setdefault(b, {})
+    rep = readj(root, path, {}) or {}
+    if not day:
+        end = rep.get('ended') or now()
+        day = datetime.fromisoformat(end.replace('Z', '+00:00')).astimezone().date().isoformat()
+    hb = dict(Counter(r for _, r in holds(rep)))
+    # dispatch.py stamps enrolled_date with the machine's local date
+    # (date.today()), and writeback counts by that date.
+    d.update(status='done', report=path, pushed=would_push(rep), held=len(holds(rep)), held_by_reason=hb,
+             balanced=rep.get('balanced'), day=day or date.today().isoformat(), at=now(), error=None)
+    save(rs)
+    print(f"{B}: pushed {d['pushed']}, held {d['held']}" + (f" {hb}" if hb else '') + f' ({path})')
+    d['commit'] = commit(rs, root, b, f'{L} (cursor round): {B} dispatched')
+    save(rs)
+    print(d['commit'])
+    return True
+
+
+def commit(rs: dict, root: str, b: str, title: str) -> str:
+    """This batch's run files (batch_files: never `git add -A`), under the git lock."""
+    bm = batch_mod(root)
+    s = batch_state(rs, root, b)
+    try:
+        files = bm.batch_files(s) if s else []
+        if not files:
+            return 'nothing to commit'
+        target = 'main' if s.get('push_main', True) else \
+            subprocess.run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], cwd=root, text=True,
+                           capture_output=True).stdout.strip() or 'main'
+        return bm.commit_and_push(files, title, 'Run files only, written by '
+                                  'context/process/workflows/batch-cursor/round_dispatch.py.',
+                                  push=not s.get('no_push'), target=target)
+    except Exception as e:  # noqa: BLE001 - a failed commit never undoes a dispatch; it is reported
+        return f'commit failed: {type(e).__name__}: {e}'[:500]
+
+
+# ------------------------------------------------------------------ writeback
+
+def writeback(rs: dict, save, apply: bool, root: str) -> int:
+    """The day's executed numbers to the planner sheet (writeback.py), for
+    every day a batch of this round was dispatched on. Refused before any
+    dispatch, and --apply refused where no sheet helper exists. A Cursor VM
+    with the GSHEETS_* oauth secrets has one (batch.env() points GSHEETS_BIN
+    at gsheets_oauth.py), so there --apply writes the live sheet; without
+    them the box or the laptop runs it."""
+    done = {b: d for b, d in (rs.get('dispatch') or {}).items() if d.get('status') == 'done'}
+    if not done:
+        print('REFUSED: no batch of this round is dispatched yet; writeback comes after dispatch')
+        return 1
+    e = batch_mod(root).env()
+    real = os.path.exists(e.get('GSHEETS_BIN') or os.path.expanduser('~/bin/gsheets'))
+    if not days(rs):
+        print('REFUSED: the dispatched batches carry no dispatch day')
+        return 1
+    if apply and not real:
+        print('REFUSED: writeback --apply writes the planner sheet and this machine has no gsheets helper; '
+              f"run it on the box or the laptop: python3 {W}/writeback.py {sorted(days(rs))[0]} --apply")
+        return 1
+    rc = 0
+    tails = []
+    for day in sorted(days(rs)):
+        code, out = run([sys.executable, f'{W}/writeback.py', day] + (['--apply'] if apply else []), root)
+        print(f'== writeback {day}{"" if apply else " (dry)"}: exit {code}\n{tail(out, 12)}')
+        tails.append(tail(out, 12))
+        rc = rc or (1 if code else 0)
+    rs['writeback'] = {'status': ('written' if apply else 'dry') if rc == 0 else 'failed',
+                       'day': ','.join(sorted(days(rs))), 'tail': '\n'.join(tails)[-3000:], 'at': now()}
+    save(rs)
+    return rc
+
+
+def days(rs: dict) -> set[str]:
+    """The enrolled_date of every dispatched batch: recorded at dispatch, else
+    the local date of its report's end (dispatch stamps the local date)."""
+    out = set()
+    for d in (rs.get('dispatch') or {}).values():
+        if d.get('status') != 'done':
+            continue
+        if d.get('day'):
+            out.add(d['day'])
+        elif d.get('at'):
+            out.add(datetime.fromisoformat(d['at'].replace('Z', '+00:00')).astimezone().date().isoformat())
+    return out

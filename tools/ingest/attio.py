@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import threading
 import time
 import urllib.error
@@ -43,6 +44,30 @@ _OR_BATCH = 100
 
 class AttioError(RuntimeError):
     pass
+
+
+def _backoff_seconds(attempt: int, retry_after: float | None) -> float:
+    """Seconds to sleep before the next retry.
+
+    10-13: several batches hit Attio 429s at once and all backed off on the
+    same clock, so they kept colliding on the retry too. A 429's Retry-After
+    header (seconds) is Attio telling us exactly how long to wait, capped at
+    60s so a huge value can't stall a batch; with no header (5xx, network
+    blips), full jitter on an exponential base spreads parallel processes'
+    retries apart instead of lockstepping them.
+    """
+    if retry_after is not None:
+        return min(retry_after, 60.0)
+    return min(30, 2 ** attempt) * random.uniform(0.5, 1.5)
+
+
+def _env_number(name: str, default, cast):
+    """A positive number from the environment, else the default (a bad value never crashes a caller)."""
+    try:
+        v = cast(os.environ.get(name) or default)
+    except ValueError:
+        return default
+    return v if v > 0 else default
 
 
 class _Limiter:
@@ -74,13 +99,36 @@ class Attio:
         self.writes_skipped = 0
         self._read = _Limiter(_READ_QPS)
         self._write = _Limiter(_WRITE_QPS)
+        # How patient a 429/5xx makes one call. The default keeps the old bound
+        # (5 attempts, about 30 s of sleep) for the Lambdas: a webhook wants a
+        # fast 200, and the reply agent has 300 s for several calls plus an LLM.
+        # The batch CLIs opt in to more through the environment (10-13: four
+        # parallel batches on one workspace; batch-cursor's batch.env() sets
+        # ATTIO_RETRIES=8, ATTIO_MAX_WAIT_S=150).
+        self._retries = _env_number("ATTIO_RETRIES", 5, int)
+        self._max_wait = _env_number("ATTIO_MAX_WAIT_S", 30.0, float)
 
     # ---------------------------------------------------------------- transport
 
-    def _request(self, method: str, path: str, body: Any = None, retries: int = 5):
+    def _request(self, method: str, path: str, body: Any = None, retries: int | None = None):
         (self._write if method in ("POST", "PUT", "PATCH", "DELETE") else self._read).wait()
         data = json.dumps(body).encode() if body is not None else None
+        retries = retries or self._retries
         last = ""
+        waited = 0.0
+
+        def backoff(attempt: int, retry_after: float | None) -> bool:
+            """Sleep before the next attempt, inside the total wait budget;
+            False when the budget is spent (stop retrying)."""
+            nonlocal waited
+            left = self._max_wait - waited
+            if left <= 0:
+                return False
+            t = min(_backoff_seconds(attempt, retry_after), left)
+            time.sleep(t)
+            waited += t
+            return True
+
         for attempt in range(retries):
             req = urllib.request.Request(
                 f"{BASE}{path}",
@@ -100,13 +148,24 @@ class Attio:
                 # and retrying just sends it wrong again.
                 if e.code == 429 or e.code >= 500:
                     last = f"{e.code}: {detail}"
-                    time.sleep(min(2**attempt, 15))
+                    if attempt < retries - 1:
+                        retry_after = None
+                        if e.code == 429:
+                            header = e.headers.get("Retry-After") if e.headers else None
+                            if header is not None:
+                                try:
+                                    retry_after = float(header)
+                                except ValueError:
+                                    retry_after = None
+                        if not backoff(attempt, retry_after):
+                            break
                     continue
                 raise AttioError(f"{method} {path} -> {e.code}: {detail}") from None
             except Exception as e:  # network blip
                 last = str(e)
-                time.sleep(min(2**attempt, 15))
-        raise AttioError(f"{method} {path} failed after {retries} attempts: {last}")
+                if attempt < retries - 1 and not backoff(attempt, None):
+                    break
+        raise AttioError(f"{method} {path} failed after {attempt + 1} attempts: {last}")
 
     # -------------------------------------------------------------------- reads
 

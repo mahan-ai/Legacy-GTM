@@ -11,13 +11,13 @@ research, hook writing, the judge, and the report. Each stage is idempotent,
 writes its state, and checkpoint-commits this batch's run files, so a lost VM
 loses nothing that was pushed.
 
-    batch.py init  --label exp-oct13 --batch b1 --today 2026-10-13 [--plan-today D] ...
+    batch.py init  --label exp-oct13 --batch b1 --today 2026-10-13 [--plan-today D] [--round] [--linkedin] ...
     batch.py go    <stage>          # start a stage in the background, return at once
     batch.py wait  [--max-seconds 540]   # exit 0 done, 3 still running, 1 failed
     batch.py run   <stage>          # same stage in the foreground
     batch.py status                 # where the batch is and the next task
     batch.py commit                 # checkpoint commit + push of this batch's files
-    batch.py check [--sheet-snapshot PATH]   # secrets, python, sheet source, git push
+    batch.py check [--sheet-snapshot PATH] [--linkedin]   # secrets, python, sheet source, engine, git push
     batch.py snapshot-sheet --out PATH --month 'Oct 2026'   # on a machine with gsheets
 
 Stages, in order (status prints which comes next):
@@ -32,10 +32,18 @@ Stages, in order (status prints which comes next):
     hooks-judge  ingest write, prepare judge     -> task: judge
     finish       ingest judge, stamp openers + hooks, render to Attio review,
                  batch-index row, summary  -> task: report
+
+Round mode (DESIGN-v3, `init --round`): round.py runs the shared steps once for
+4 batches (one pick, one find.sh, one bank), then 4 of these pipelines run in
+parallel in ONE checkout. prepare then never picks, finds, banks or pulls; every
+plan holds the plan lock (the plan files are shared) and every commit the git
+lock (one index). `--linkedin` adds the presence read and the LinkedIn queue.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
+import fcntl
 import glob
 import json
 import math
@@ -43,6 +51,7 @@ import os
 import re
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import time
@@ -61,6 +70,11 @@ STAGES = ('prepare', 'contact', 'contact2', 'hooks-write', 'hooks-judge', 'finis
 MAX_ROUNDS_DEFAULT = 6        # the round cap in force (a 3-round cap is proposed, not approved)
 BUDGET_DEFAULT = 2.00         # email-lookup dollars per batch, all rounds
 CAP_PER_PICK = 0.10           # lookup cap per pick in a round (5-vendor waterfall)
+PRESENCE_CAP_USD = '0.25'     # the LinkedIn presence read's cap, as in v5
+PRESENCE_POLL_S = 10          # contact waits for the background presence read...
+PRESENCE_WAIT_S = 25 * 60     # ...at most this long (a read normally takes 1-3 min)
+PUSH_RETRY_S = 3
+CHECKPOINT_BODY = 'Run files only, written by context/process/workflows/batch-cursor/batch.py.'
 
 
 def now() -> str:
@@ -96,8 +110,12 @@ def save(s: dict) -> None:
 
 def mark(s: dict, stage: str, status: str, **extra) -> None:
     st = s['stages'].setdefault(stage, {})
+    if status == 'running':
+        st.pop('error', None)      # a re-run after a failure: the old error no longer applies
     st['status'] = status
     st[{'running': 'started', 'done': 'ended', 'failed': 'ended'}.get(status, 'at')] = now()
+    if status == 'running':
+        st['host'] = host_id()     # round.py trusts a running pid only on the host that recorded it
     st.update(extra)
     s['current'] = stage
     save(s)
@@ -107,7 +125,8 @@ def mark(s: dict, stage: str, status: str, **extra) -> None:
 
 def env() -> dict:
     """os.environ (Cursor secrets land here), plus .env when present, plus the
-    sheet snapshot stub when no real gsheets helper is configured."""
+    oauth sheet helper on a machine with no other (sh_code adds the snapshot
+    stub only when no real helper exists)."""
     e = dict(os.environ)
     dot = os.path.join(ROOT, '.env')
     if os.path.exists(dot):
@@ -121,16 +140,37 @@ def env() -> dict:
     # written into run files (cursor-oct13r5-b5, 10-13). Same values as the box .env.
     for k, v in NON_SECRET_DEFAULTS.items():
         e.setdefault(k, v)
+    # 4 parallel batches share one Attio workspace and hit 429s together: the
+    # batch tools opt into more patience. The Lambdas keep attio.py's shorter
+    # default (a webhook wants a fast 200; the reply agent has 300 s in all).
+    for k, v in ATTIO_BATCH_RETRY.items():
+        e.setdefault(k, v)
+    # A Cursor VM has no ~/bin/gsheets; with a crm@ refresh token in its secrets
+    # the oauth helper reads the live sheet, so no snapshot goes stale mid-day.
+    if (not e.get('GSHEETS_BIN') and not os.path.exists(os.path.expanduser('~/bin/gsheets'))
+            and e.get('GSHEETS_REFRESH_TOKEN')):
+        e['GSHEETS_BIN'] = oauth_bin()
     e['PYTHONPATH'] = ROOT + (os.pathsep + e['PYTHONPATH'] if e.get('PYTHONPATH') else '')
     e['PYTHONUNBUFFERED'] = '1'
     return e
+
+
+def oauth_bin() -> str:
+    return os.path.join(ROOT, X, 'gsheets_oauth.py')
+
+
+def real_sheet_bin(e: dict) -> str | None:
+    """The live-sheet helper the planner would run here (it falls back to
+    ~/bin/gsheets exactly like this), or None."""
+    b = e.get('GSHEETS_BIN') or os.path.expanduser('~/bin/gsheets')
+    return b if os.path.exists(b) else None
 
 
 def sh_code(s: dict, cmd: list[str]) -> tuple[int, str]:
     """One command from the repo root; output appended to the batch log."""
     env_ = env()
     snap = s.get('sheet_snapshot')
-    if snap and not env_.get('GSHEETS_BIN'):
+    if snap and not real_sheet_bin(env_):        # the real sheet beats the snapshot
         env_['GSHEETS_BIN'] = os.path.join(ROOT, X, 'gsheets_replay.py')
         env_['GSHEETS_SNAPSHOT'] = os.path.join(ROOT, snap)
     with open(log_path(s), 'a') as log:
@@ -170,6 +210,105 @@ class StageError(RuntimeError):
 
 def py(*args) -> list[str]:
     return [sys.executable, '-u', *args]
+
+
+def log_line(s: dict, text: str) -> None:
+    with open(log_path(s), 'a') as log:
+        log.write(f'{text}   [{now()}]\n')
+
+
+# ------------------------------------------------------------------ locks
+
+@contextlib.contextmanager
+def _flock(path: str, s: dict | None, what: str):
+    """flock, not mkdir: the kernel drops it when the holder dies, so a killed
+    process never leaves a stale lock. Re-entering it in the same process
+    deadlocks (a second fd is a second lock), so callers take it once."""
+    t0 = time.time()
+    fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o666)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        if s and time.time() - t0 > 1:
+            log_line(s, f'[{what}: waited {time.time() - t0:.0f}s]')
+        yield
+    finally:
+        os.close(fd)
+
+
+def plan_lock(s: dict | None = None):
+    """Every plan rewrites the shared <D>-plan/-routing/-research.json, and in a
+    round 4 batches plan from one checkout: one plan at a time (also one Attio
+    load at a time). Harmless for a lone batch."""
+    return _flock(os.environ.get('PLAN_LOCK_PATH') or '/tmp/gtm-hub-plan.flock', s, 'plan lock')
+
+
+def git_lock(s: dict | None = None):
+    """4 batch processes commit from one checkout: one index, one .git/index.lock."""
+    return _flock(os.environ.get('GIT_LOCK_PATH') or '/tmp/gtm-hub-git.flock', s, 'git lock')
+
+
+def stage_lock_path(B: str) -> str:
+    return os.path.join(os.environ.get('STAGE_LOCK_DIR') or '/tmp', f'gtm-hub-{B}-stage.flock')
+
+
+def try_stage_lock(B: str) -> int | None:
+    """One stage process per batch per machine, whatever the state file says:
+    a stale run record in round.py (or a second `run`) must never start a
+    second paid contact stage beside a live one. Returns the held fd, or None
+    when another process holds it; the kernel drops it when the holder dies."""
+    fd = os.open(stage_lock_path(B), os.O_RDWR | os.O_CREAT, 0o666)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return fd
+    except BlockingIOError:
+        os.close(fd)
+        return None
+
+
+# ------------------------------------------------------------------ hosts and processes
+
+def host_id() -> str:
+    """This machine and this boot: a pid recorded on a lost VM (or before a
+    reboot) is never mistaken for a live process here."""
+    h = socket.gethostname()
+    try:
+        with open('/proc/sys/kernel/random/boot_id') as f:
+            h += ':' + f.read().strip()
+    except OSError:
+        pass
+    return h
+
+
+def proc_alive(pid) -> bool:
+    """alive(), but a zombie is dead: our own exited child is reaped first,
+    and an orphan nobody reaps (a container whose PID 1 never waits) is
+    caught by its ps state, since it still answers kill(pid, 0)."""
+    try:
+        if os.waitpid(int(pid), os.WNOHANG)[0]:
+            return False
+    except ChildProcessError:
+        pass
+    except (OSError, TypeError, ValueError):
+        return False
+    if not alive(pid):
+        return False
+    try:
+        stat = subprocess.run(['ps', '-o', 'stat=', '-p', str(int(pid))], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return True
+    return bool(stat) and not stat.startswith('Z')
+
+
+def spawn_detached(cmd: list[str], log_rel: str) -> int:
+    """Start cmd in its own session so it outlives the stage process that
+    started it; its exit code lands as the log's last line."""
+    with open(os.path.join(ROOT, log_rel), 'a') as log:
+        log.write(f'\n$ {" ".join(cmd)}   [{now()}]\n')
+        log.flush()
+        p = subprocess.Popen(['sh', '-c', '"$@"; echo "[exit $?]"', 'sh', *cmd], cwd=ROOT, env=env(),
+                             stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                             start_new_session=True)
+    return p.pid
 
 
 # ------------------------------------------------------------------ parsing (pure)
@@ -242,6 +381,47 @@ def newest(pattern: str) -> str | None:
     return hits[-1] if hits else None
 
 
+def gave_up_prompts() -> set[str]:
+    """The repo-relative prompts round.py gave up on (env BATCH_GAVE_UP, set
+    when it launches a stage); empty outside a round."""
+    try:
+        v = json.loads(os.environ.get('BATCH_GAVE_UP') or '[]')
+    except ValueError:
+        return set()
+    return {str(x) for x in v} if isinstance(v, list) else set()
+
+
+def all_given_up(prompts: list[str]) -> bool:
+    """round.py gave up on every prompt of this task, so the stage runs with
+    what exists instead of failing the batch. Prompts here are absolute (the
+    VM that prepared them), the round's list repo-relative."""
+    gu = gave_up_prompts()
+    return bool(prompts) and all(any(p == g or p.endswith('/' + g) for g in gu) for p in prompts)
+
+
+def gave_up_note(s: dict, text: str) -> None:
+    """Recorded for the summary (the round report names the held picks)."""
+    notes = s.setdefault('gave_up_notes', [])
+    if text not in notes:
+        notes.append(text)
+    log_line(s, f'[{text}]')
+
+
+def parseable(s: dict, files: list[str]) -> list[str]:
+    """The response files that are JSON. A given-up prompt can leave a broken
+    one behind; the hook ingest would crash on it, where a missing file is
+    that batch's own unparseable_response stop (its picks held)."""
+    good = []
+    for f in files:
+        try:
+            with open(f) as fh:
+                json.load(fh)
+            good.append(f)
+        except (OSError, ValueError):
+            log_line(s, f'[left out {os.path.relpath(f, ROOT)}: not valid JSON]')
+    return good
+
+
 def contact_report(s: dict, k: str) -> dict:
     p = newest(f"tools/finder/runs/*-{s['B']}-c{k}-contact*.json")
     return readj(p, {}) if p else {}
@@ -249,7 +429,8 @@ def contact_report(s: dict, k: str) -> dict:
 
 # ------------------------------------------------------------------ steps
 
-def plan(s: dict, label: str, facts: list[str]) -> str:
+def _plan(s: dict, label: str, facts: list[str]) -> str:
+    """The plan itself; the caller holds plan_lock."""
     cmd = py('-m', 'tools.planner', 'plan', '--cohort', s['cohort'], '--date', s['plan_date'],
              '--today', s['plan_today'], '--label', label)
     for f in facts:
@@ -257,19 +438,33 @@ def plan(s: dict, label: str, facts: list[str]) -> str:
     return sh(s, cmd)
 
 
+def plan(s: dict, label: str, facts: list[str]) -> str:
+    with plan_lock(s):
+        return _plan(s, label, facts)
+
+
 def freeze(s: dict, label: str, facts: list[str]) -> dict:
-    """Plan, then copy the shared plan files to this batch's frozen copies. One
-    batch per checkout, so no lock: nobody else writes the shared files here."""
-    plan(s, label, facts)
+    """Plan, then copy the shared plan files to this batch's frozen copies, all
+    inside ONE plan lock: a sibling batch's plan in between would overwrite the
+    shared files before they are copied."""
     D, f = s['plan_date'], s['final']
-    for src, dst in ((f'{RUNS}/{D}-plan.json', f['plan']), (f'{RUNS}/{D}-routing.json', f['routing']),
-                     (f'{RUNS}/{D}-research.json', f['research'])):
-        shutil.copyfile(os.path.join(ROOT, src), os.path.join(ROOT, dst))
-    fp = readj(f['plan'], {})
-    if fp.get('cohort_path') != s['cohort']:
-        raise StageError(f"frozen plan's cohort_path is {fp.get('cohort_path')}, not {s['cohort']}")
+    with plan_lock(s):
+        _plan(s, label, facts)
+        for src, dst in ((f'{RUNS}/{D}-plan.json', f['plan']), (f'{RUNS}/{D}-routing.json', f['routing']),
+                         (f'{RUNS}/{D}-research.json', f['research'])):
+            shutil.copyfile(os.path.join(ROOT, src), os.path.join(ROOT, dst))
+        fp = readj(f['plan'], {})
+        if fp.get('cohort_path') != s['cohort']:
+            raise StageError(f"frozen plan's cohort_path is {fp.get('cohort_path')}, not {s['cohort']}")
     picks = fp.get('picks') or []
     return {'final_picks': len(picks), 'with_email': sum(1 for p in picks if p.get('email'))}
+
+
+def plan_facts(s: dict) -> list[str]:
+    """Listing facts plus the LinkedIn presence verdicts, for f1, the re-plans
+    and the final plans. Not p2 (it runs before the read) and not the openers
+    (they read listing facts only), as in v5."""
+    return s['facts'] + ([s['presence_facts']] if s.get('presence_facts') else [])
 
 
 def tried_ids(s: dict) -> set[str]:
@@ -361,15 +556,106 @@ def listings_prepare(s: dict, accounts_path: str, label: str) -> dict:
     return {'run_id': run_id(out, paths), 'prompts': paths}
 
 
-def listings_ingest(s: dict, rid: str) -> str:
+def listings_ingest(s: dict, rid: str, prompts: list[str]) -> str | None:
+    """The facts file, or None when round.py gave up on every listings prompt."""
     files = sorted(glob.glob(os.path.join(ROOT, f'tools/research/runs/{rid}/responses/listings-*.json')))
     if not files:
+        if all_given_up(prompts):
+            gave_up_note(s, f'listings run {rid}: every prompt given up, no listing facts')
+            return None
         raise StageError(f'listings run {rid}: no response files yet (the listings task is not done)')
     out = sh(s, py('-m', 'tools.research', 'listings', 'ingest', *files, '--run', rid))
     fp = facts_path(out)
     if not fp:
         raise StageError('listings ingest printed no facts path')
     return fp
+
+
+def last_exit(log_rel: str) -> int | None:
+    """The exit code spawn_detached's wrapper wrote, None while it runs (or never wrote one)."""
+    full = os.path.join(ROOT, log_rel)
+    codes = re.findall(r'^\[exit (\d+)\]', open(full).read(), re.M) if os.path.exists(full) else []
+    return int(codes[-1]) if codes else None
+
+
+def presence_needed_path(s: dict) -> str:
+    return f"{RUNS}/{s['plan_date']}-{s['B']}-p2-presence-needed.json"
+
+
+def presence_cmd(s: dict, label: str) -> list[str]:
+    return py('-m', 'tools.finder', 'presence', '--needed', presence_needed_path(s), '--label', label,
+              '--cap-usd', PRESENCE_CAP_USD, '--today', s['today'])
+
+
+def presence_facts_file(s: dict) -> str | None:
+    """The newest facts file any presence read of this batch wrote (<B>-presence
+    or the <B>-presence2 retry), repo-relative."""
+    exact = re.compile(rf"\d{{4}}-\d{{2}}-\d{{2}}-{re.escape(s['B'])}-presence\d*-presence-facts\.json")
+    hits = [x for x in glob.glob(os.path.join(ROOT, 'tools/finder/runs', f"*-{s['B']}-presence*-presence-facts.json"))
+            if exact.fullmatch(os.path.basename(x))]
+    return os.path.relpath(max(hits, key=os.path.getmtime), ROOT) if hits else None
+
+
+def presence_start(s: dict) -> None:
+    """In the background, so it runs alongside the listings task (v5 ran the
+    two in parallel); stage_contact collects it before the f1 plan."""
+    need = readj(presence_needed_path(s))
+    if not isinstance(need, list):
+        s['presence'] = {'skipped': f'no presence-needed list from the p2 plan ({presence_needed_path(s)})'}
+        return
+    if not need:
+        s['presence'] = {'skipped': 'the p2 plan needs no presence read'}
+        return
+    fp = presence_facts_file(s)
+    if fp:
+        s['presence'], s['presence_facts'] = {'facts': fp, 'ok': True, 'reused': True}, fp
+        return
+    pr = s.get('presence') or {}
+    if pr.get('pid') and pr.get('host') == host_id() and proc_alive(pr['pid']):
+        return                                  # a re-run of prepare: the read is still going
+    label, log = f"{s['B']}-presence", f"{RUNS}/{s['plan_date']}-{s['B']}-presence.log"
+    pid = spawn_detached(presence_cmd(s, label), log)
+    s['presence'] = {'pid': pid, 'host': host_id(), 'label': label, 'started': now(), 'log': log}
+
+
+def presence_collect(s: dict) -> None:
+    """Wait for the background read, take its facts, else retry once in the
+    foreground; still nothing -> carry on without LinkedIn, as v5 does. The
+    retry is a new label: the finder refuses a label whose facts file exists,
+    and the 30-day cache in those files means nobody is paid for twice."""
+    if not s.get('linkedin'):
+        return
+    pr = s.setdefault('presence', {})
+    if pr.get('skipped') or 'ok' in pr:
+        return
+    pid = pr.get('pid')
+    if pid and pr.get('host') == host_id():
+        deadline = time.time() + PRESENCE_WAIT_S
+
+        def finished() -> bool:      # the wrapper's '[exit N]' or the facts file: done, whatever ps says
+            return (pr.get('log') and last_exit(pr['log']) is not None) or bool(presence_facts_file(s))
+        while proc_alive(pid) and not finished() and time.time() < deadline:
+            time.sleep(PRESENCE_POLL_S)
+        if proc_alive(pid) and not finished():
+            with contextlib.suppress(OSError):
+                os.killpg(int(pid), signal.SIGTERM)
+            pr['note'] = f'the presence read was still running after {PRESENCE_WAIT_S // 60} min: stopped'
+    elif pid:
+        pr['note'] = 'the presence read started on another machine (lost VM)'
+    if pr.get('log'):
+        pr['exit'] = last_exit(pr['log'])
+    fp = presence_facts_file(s)
+    if not fp:
+        code, out = sh_code(s, presence_cmd(s, f"{s['B']}-presence2"))
+        pr['retry'] = {'label': f"{s['B']}-presence2", 'exit': code, 'tail': tail(out, 4)}
+        fp = presence_facts_file(s)
+    if fp:
+        pr['ok'], s['presence_facts'] = True, fp
+    else:
+        pr['ok'] = False
+        pr['note'] = (pr.get('note', '') + '; ' if pr.get('note') else '') + \
+            'no presence facts: LinkedIn picks wait for the next batch'
+    save(s)
 
 
 def prep_writes(s: dict) -> None:
@@ -408,7 +694,43 @@ def prep_writes(s: dict) -> None:
 
 # ------------------------------------------------------------------ stages
 
+def round_outputs_missing(s: dict) -> list[str]:
+    """What a round's shared prepare (round.py) must have written for this batch."""
+    L, B = s['label'], s['B']
+    miss = []
+    if not os.path.exists(os.path.join(ROOT, s['cohort'])):
+        miss.append(f"the cohort {s['cohort']}")
+    if not glob.glob(os.path.join(ROOT, 'tools/finder/runs', f'*-{B}-find-*.json')):
+        miss.append(f'finder reports tools/finder/runs/*-{B}-find-*.json')
+    if not glob.glob(os.path.join(ROOT, 'tools/ingest/runs', f'*-{L}-bank*.json')):
+        miss.append(f'the bank report tools/ingest/runs/*-{L}-bank*.json')
+    return miss
+
+
 def stage_prepare(s: dict) -> None:
+    D, B = s['plan_date'], s['B']
+    if s.get('round'):
+        # The round picked, found and banked all 4 batches once; a batch doing
+        # any of it again would re-pick or re-pay (10-13: parallel picks).
+        miss = round_outputs_missing(s)
+        if miss:
+            raise StageError('round prepare has not finished: ' + '; '.join(miss))
+    else:
+        prepare_alone(s)
+    with plan_lock(s):
+        _plan(s, f'{B}-p2', [])
+        p2 = readj(f'{RUNS}/{D}-plan.json', {})     # read under the lock: a sibling's plan overwrites it
+    s['p2_picks'] = len(p2.get('picks') or [])
+    lp = listings_prepare(s, f'{RUNS}/{D}-{B}-p2-facts-needed.json', f'{B}-listings')
+    s['listings'] = [lp]
+    s['tasks'] = [{'kind': 'listings', 'prompts': lp['prompts']}] if lp['prompts'] else []
+    if s.get('linkedin'):
+        presence_start(s)
+    s['next'] = 'contact'
+
+
+def prepare_alone(s: dict) -> None:
+    """v1, one batch on its own: sweep, pick, find and bank it here."""
     D, L, b, B = s['plan_date'], s['label'], s['batch'], s['B']
     if not s['skip_sweep']:
         sh(s, py('-m', 'tools.ingest.sweep_completed', '--apply'))
@@ -417,8 +739,8 @@ def stage_prepare(s: dict) -> None:
         # GitHub first, and publish this one the moment it exists (10-13: four
         # agents launched together; a list pushed only at the end of prepare,
         # 20-40 min later, would let the next batch pick the same accounts).
-        subprocess.run(['git', 'pull', '--rebase', '--autostash', '-q', 'origin', 'main'], cwd=ROOT,
-                       capture_output=True, text=True)
+        with git_lock(s):
+            merge_upstream('main')
         # --apply straight away: a dry run pre-checks every candidate too and
         # burns the pre-check label, so --apply then refuses it (10-12).
         sh(s, py(f'{W}/pick.py', '--label', L, '--batches', b, '--plan-date', D, '--apply'))
@@ -430,31 +752,27 @@ def stage_prepare(s: dict) -> None:
     bank_reports = glob.glob(os.path.join(ROOT, 'tools/ingest/runs', f'*-{L}-bank*.json'))
     if not bank_reports:
         sh(s, py(f'{W}/bank.py', find_list, '--apply'))
-    plan(s, f'{B}-p2', [])
-    p2 = readj(f'{RUNS}/{D}-plan.json', {})
-    s['p2_picks'] = len(p2.get('picks') or [])
-    lp = listings_prepare(s, f'{RUNS}/{D}-{B}-p2-facts-needed.json', f'{B}-listings')
-    s['listings'] = [lp]
-    s['tasks'] = [{'kind': 'listings', 'prompts': lp['prompts']}] if lp['prompts'] else []
-    s['next'] = 'contact'
 
 
 def stage_contact(s: dict) -> None:
     D, B = s['plan_date'], s['B']
     lp = s['listings'][0]
-    if lp['run_id'] and lp['prompts'] and not s['facts']:
-        s['facts'] = [listings_ingest(s, lp['run_id'])]
+    if lp['run_id'] and lp['prompts'] and not s['facts'] and not lp.get('ingested'):
+        fp = listings_ingest(s, lp['run_id'], lp['prompts'])
+        lp['ingested'] = True
+        s['facts'] = [fp] if fp else []
         save(s)
     c = s['contact']
     c.setdefault('replanned', 0)
     if not c.get('f1_done'):
-        plan(s, f'{B}-f1', s['facts'])
+        presence_collect(s)
+        plan(s, f'{B}-f1', plan_facts(s))
         c['f1_done'] = True
         save(s)
     while not c.get('rounds_closed'):
         done = c['rounds_attempted']
         if done > c.get('replanned', 0):           # a round ran but its re-plan did not (restart)
-            plan(s, f'{B}-r{done}', s['facts'])
+            plan(s, f'{B}-r{done}', plan_facts(s))
             c['replanned'] = done
             save(s)
         k = done + 1
@@ -477,7 +795,7 @@ def stage_contact(s: dict) -> None:
         save(s)
     c['rounds_closed'] = True
     save(s)
-    c.update(freeze(s, f'{B}-final', s['facts']))
+    c.update(freeze(s, f'{B}-final', plan_facts(s)))
     save(s)
     last_round_and_coverage(s, f'{B}-final')
     if s['uncovered']:
@@ -493,20 +811,29 @@ def stage_contact(s: dict) -> None:
 def stage_contact2(s: dict) -> None:
     B = s['B']
     lp2 = s['listings'][-1]
-    if lp2['run_id'] and len(s['facts']) < len(s['listings']):
-        s['facts'].append(listings_ingest(s, lp2['run_id']))
+    if lp2['run_id'] and not lp2.get('ingested') and len(s['facts']) < len(s['listings']):
+        fp = listings_ingest(s, lp2['run_id'], lp2['prompts'])
+        lp2['ingested'] = True
+        if fp:
+            s['facts'].append(fp)
         save(s)
-    s['contact'].update(freeze(s, f'{B}-final2', s['facts']))
+    s['contact'].update(freeze(s, f'{B}-final2', plan_facts(s)))
     save(s)
     last_round_and_coverage(s, f'{B}-final2')
     prep_writes(s)
 
 
 def stage_hooks_write(s: dict) -> None:
-    rid = s['writes']['hooks']['run_id']
-    files = sorted(glob.glob(os.path.join(ROOT, f'tools/research/runs/{rid}/responses/identify-*.json')))
+    hk = s['writes']['hooks']
+    rid = hk['run_id']
+    files = parseable(s, sorted(glob.glob(os.path.join(ROOT, f'tools/research/runs/{rid}/responses/identify-*.json'))))
     if not files:
-        raise StageError('no identify responses yet (the identify task is not done)')
+        if not all_given_up(hk['identify']):
+            raise StageError('no identify responses yet (the identify task is not done)')
+        gave_up_note(s, 'identify: every prompt given up, no hooks this batch (openers and content still go)')
+        hk.update(write=[], judge=[], skipped='every identify prompt given up')
+        s['tasks'], s['next'] = [], 'finish'
+        return
     sh(s, py('-m', 'tools.research', 'ingest', 'identify', *files, '--run', rid))
     out = sh_prepare(s, py('-m', 'tools.research', 'prepare', 'write', '--run', rid))
     paths = prompt_paths(out)
@@ -522,9 +849,14 @@ def stage_hooks_write(s: dict) -> None:
 
 def stage_hooks_judge(s: dict) -> None:
     rid = s['writes']['hooks']['run_id']
-    files = sorted(glob.glob(os.path.join(ROOT, f'tools/research/runs/{rid}/responses/write-*.json')))
+    files = parseable(s, sorted(glob.glob(os.path.join(ROOT, f'tools/research/runs/{rid}/responses/write-*.json'))))
     if not files:
-        raise StageError('no write responses yet (the write task is not done)')
+        if not all_given_up(s['writes']['hooks'].get('write') or []):
+            raise StageError('no write responses yet (the write task is not done)')
+        gave_up_note(s, 'write: every prompt given up, no hooks written this batch')
+        s['writes']['hooks']['judge'] = []
+        s['tasks'], s['next'] = [], 'finish'
+        return
     sh(s, py('-m', 'tools.research', 'ingest', 'write', *files, '--run', rid))
     out = sh_prepare(s, py('-m', 'tools.research', 'prepare', 'judge', '--run', rid))
     paths = prompt_paths(out)
@@ -538,19 +870,35 @@ def stage_finish(s: dict) -> None:
     w = s.get('writes') or {}
     hk, op = w.get('hooks') or {}, w.get('openers') or {}
     if hk.get('judge'):
-        files = sorted(glob.glob(os.path.join(ROOT, f"tools/research/runs/{hk['run_id']}/responses/judge-*.json")))
-        if not files:
+        files = parseable(s, sorted(glob.glob(os.path.join(
+            ROOT, f"tools/research/runs/{hk['run_id']}/responses/judge-*.json"))))
+        if files:
+            sh(s, py('-m', 'tools.research', 'ingest', 'judge', *files, '--run', hk['run_id']))
+        elif all_given_up(hk['judge']):
+            gave_up_note(s, 'judge: every prompt given up, no hook passed the judge this batch')
+        else:
             raise StageError('no judge responses yet (the judge task is not done)')
-        sh(s, py('-m', 'tools.research', 'ingest', 'judge', *files, '--run', hk['run_id']))
     if op.get('run_id') and op.get('prompts'):
         files = sorted(glob.glob(os.path.join(ROOT, f"tools/research/runs/{op['run_id']}/responses/openers-*.json")))
-        if not files:
+        if files:
+            sh(s, py('-m', 'tools.research', 'openers', 'ingest', *files, '--run', op['run_id']))
+            sh(s, py('-m', 'tools.research', 'openers', 'stamp', '--run', op['run_id'], '--apply'))
+        elif all_given_up(op['prompts']):
+            gave_up_note(s, 'openers: every prompt given up, no openers this batch')
+        else:
             raise StageError('no opener responses yet (the openers task is not done)')
-        sh(s, py('-m', 'tools.research', 'openers', 'ingest', *files, '--run', op['run_id']))
-        sh(s, py('-m', 'tools.research', 'openers', 'stamp', '--run', op['run_id'], '--apply'))
-    if hk.get('run_id') and hk.get('identify'):
+    if hk.get('run_id') and hk.get('identify') and not hk.get('skipped'):
         sh(s, py('-m', 'tools.research', 'stamp', '--run', hk['run_id'], '--apply'))
     out = sh(s, py('-m', 'tools.ingest.review', 'render', f['routing'], '--label', f'{B}-review', '--apply'))
+    if s.get('linkedin') and not s.get('linkedin_queued'):
+        # The judge's pass is LinkedIn's approval (Luka 10-09); the script needs
+        # this batch's hooks run. Once only: a re-run of finish must not re-queue.
+        if glob.glob(os.path.join(ROOT, f'tools/research/runs/*-{B}-hooks/state.json')):
+            q = sh(s, py(f'{W}/linkedin_approve_queue.py', D, B, '--apply'))
+            s['linkedin_queued'], s['linkedin_queue_tail'] = True, tail(q, 8)
+        else:
+            s['linkedin_queue_tail'] = 'no hooks run for this batch: nothing to queue'
+        save(s)
     sh(s, py('-m', 'tools.planner.batch_index', '--batch', B, '--plan-date', D, '--today', s['plan_today'],
              '--append'))
     fp = readj(f['plan'], {})
@@ -560,6 +908,12 @@ def stage_finish(s: dict) -> None:
         'contact_spend_usd': s['contact']['spend'], 'contact_rounds': s['contact']['rounds'],
         'review_render_tail': '\n'.join(out.strip().splitlines()[-12:]),
     }
+    if s.get('gave_up_notes'):
+        s['summary']['gave_up'] = s['gave_up_notes']
+    if s.get('linkedin'):
+        pr = s.get('presence') or {}
+        s['summary']['presence'] = {k: pr[k] for k in ('ok', 'skipped', 'note') if k in pr}
+        s['summary']['linkedin_queue'] = s.get('linkedin_queue_tail')
     s['tasks'] = [{'kind': 'report', 'prompts': []}]
     s['next'] = None
 
@@ -583,52 +937,101 @@ def batch_files(s: dict) -> list[str]:
     return sorted(set(out))
 
 
-def checkpoint(s: dict, msg: str) -> str:
-    files = batch_files(s)
+def git(*args) -> subprocess.CompletedProcess:
+    return subprocess.run(['git', *args], cwd=ROOT, text=True, capture_output=True)
+
+
+def merge_upstream(target: str) -> str | None:
+    """Fetch `target` and merge it in when it moved: None when HEAD now holds
+    it, else why not. Never a stash or a rebase: in a round 4 batch processes,
+    the presence read and round.py write tracked files in this one checkout
+    the whole time, and --autostash resets them to HEAD and can fail to put
+    them back (reviewer repro, 10-13: a sibling's state silently reverted).
+    A merge needs no clean tree: git refuses, touching nothing, when upstream
+    changed a file that is dirty here, and run files have unique names. The
+    caller holds git_lock."""
+    if git('fetch', '-q', 'origin', target).returncode != 0:
+        return 'fetch failed'
+    if git('merge-base', '--is-ancestor', 'FETCH_HEAD', 'HEAD').returncode == 0:
+        return None
+    # A merge refuses an index that differs from HEAD; anything staged here is
+    # a leftover of a failed commit (its owner re-adds it). Index only: the
+    # files on disk are not touched.
+    git('reset', '-q')
+    m = git('merge', '--no-edit', '-q', 'FETCH_HEAD')
+    if m.returncode != 0:
+        git('merge', '--abort')            # never leave the shared checkout mid-merge
+        return 'merge refused: ' + ' '.join((m.stderr + ' ' + m.stdout).split())[:300]
+    return None
+
+
+def commit_and_push(files: list[str], title: str, body: str = '', push: bool = True, target: str = 'main') -> str:
+    """Commit exactly `files` and push, all under the git lock (in a round 4
+    batch processes share one index). Only the files staged here go into the
+    commit, so anything another process left staged stays out of it. When
+    upstream moved, it is merged in first (merge_upstream: never a stash);
+    a refused merge is retried, and the commit stays local for the next push."""
     if not files:
         return 'nothing to commit'
-    g = lambda *a, **k: subprocess.run(['git', *a], cwd=ROOT, text=True, capture_output=True, **k)
-    g('add', '--', *files)
-    if g('diff', '--cached', '--quiet').returncode == 0:
-        return 'nothing new to commit'
-    c = g('commit', '-m', f"{s['B']} (cursor experiment): {msg}", '-m',
-          'Run files only, written by context/process/workflows/batch-cursor/batch.py.')
-    if c.returncode != 0:
-        # Full text, one line: Cursor's secret scanner names the file it objects to.
-        return 'commit failed: ' + ' '.join((c.stderr + ' ' + c.stdout).split())[:1500]
-    if s.get('no_push'):
-        return 'committed (no push)'
-    branch = g('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
-    target = 'main' if s.get('push_main') else branch
-    for _ in range(3):
-        g('pull', '--rebase', '--autostash', '-q', 'origin', target)
-        p = g('push', '-q', 'origin', f'HEAD:{target}')
-        if p.returncode == 0:
-            return f'committed and pushed to {target}'
-        time.sleep(3)
-    return f'committed, push to {target} failed: {p.stderr.strip()[:200]}'
+    with git_lock():
+        git('--literal-pathspecs', 'add', '--', *files)
+        staged = [p for p in git('--literal-pathspecs', 'diff', '--cached', '--name-only', '-z', '--',
+                                 *files).stdout.split('\0') if p]
+        if not staged:
+            return 'nothing new to commit'
+        c = git('--literal-pathspecs', 'commit', '-m', title, *(['-m', body] if body else []), '--', *staged)
+        if c.returncode != 0:
+            # Full text, one line: Cursor's secret scanner names the file it objects to.
+            return 'commit failed: ' + ' '.join((c.stderr + ' ' + c.stdout).split())[:1500]
+        if not push:
+            return 'committed (no push)'
+        err = ''
+        for i in range(3):
+            if i:
+                time.sleep(PUSH_RETRY_S)
+            why = merge_upstream(target)
+            # A failed fetch (no such branch upstream yet, a network blip): try the push anyway.
+            if why and why != 'fetch failed':
+                err = why
+                continue
+            p = git('push', '-q', 'origin', f'HEAD:{target}')
+            if p.returncode == 0:
+                return f'committed and pushed to {target}'
+            err = p.stderr
+        return f'committed, push to {target} failed: {err.strip()[:200]}'
+
+
+def checkpoint(s: dict, msg: str) -> str:
+    push = not s.get('no_push')
+    target = 'main' if s.get('push_main') or not push else git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
+    return commit_and_push(batch_files(s), f"{s['B']} (cursor experiment): {msg}", CHECKPOINT_BODY,
+                           push=push, target=target)
 
 
 # ------------------------------------------------------------------ commands
 
 def cmd_init(a) -> int:
     B = f'{a.label}-{a.batch}'
+    in_round = bool(getattr(a, 'round', False))
     s = {'label': a.label, 'batch': a.batch, 'B': B, 'plan_date': a.plan_date, 'today': a.today,
          'plan_today': a.plan_today or a.today, 'cohort': f'{RUNS}/{a.plan_date}-{a.label}-{a.batch}-cohort.txt',
-         'max_rounds': a.max_rounds, 'budget': a.budget, 'skip_sweep': a.skip_sweep,
+         'max_rounds': a.max_rounds, 'budget': a.budget, 'skip_sweep': a.skip_sweep or in_round,
          'sheet_snapshot': a.sheet_snapshot, 'no_push': a.no_push, 'push_main': not a.no_push_main,
+         'round': in_round, 'linkedin': bool(getattr(a, 'linkedin', False)), 'presence': {},
          'final': {k: f'{RUNS}/{a.plan_date}-{B}-final-{k}.json' for k in ('plan', 'routing', 'research')},
          'stages': {}, 'facts': [], 'listings': [], 'tasks': [], 'next': 'prepare', 'current': None,
          'contact': {'rounds': 0, 'rounds_attempted': 0, 'spend': 0.0, 'found': 0, 'failed': 0, 'by_round': [],
                      'notes': []},
-         'created': now()}
+         'summary': {}, 'created': now()}
     s['final']['emailable'] = f'{RUNS}/{a.plan_date}-{B}-final-research-emailable.json'
     # One label = one batch: the pre-check, the finder job list and the bank are
     # named by the label, so a second batch on it would be refused by the finder
-    # (cursor-oct13-b2, 10-13) or silently skip its bank.
-    used = (glob.glob(os.path.join(ROOT, 'tools/finder/runs', f'*-{a.label}-precheck*'))
-            + glob.glob(os.path.join(ROOT, 'tools/ingest/runs', f'*-{a.label}-bank*'))
-            + glob.glob(os.path.join(ROOT, RUNS, f'{a.plan_date}-{a.label}-b*-cohort.txt')))
+    # (cursor-oct13-b2, 10-13) or silently skip its bank. A round owns its label
+    # and its 4 sibling cohorts, so the guard does not apply there.
+    used = [] if in_round else (
+        glob.glob(os.path.join(ROOT, 'tools/finder/runs', f'*-{a.label}-precheck*'))
+        + glob.glob(os.path.join(ROOT, 'tools/ingest/runs', f'*-{a.label}-bank*'))
+        + glob.glob(os.path.join(ROOT, RUNS, f'{a.plan_date}-{a.label}-b*-cohort.txt')))
     used = [u for u in used if f'{a.label}-{a.batch}-cohort' not in u]
     if used and not a.force:
         print(f'label {a.label} is already used by another batch ({os.path.relpath(used[0], ROOT)}): '
@@ -638,8 +1041,9 @@ def cmd_init(a) -> int:
         print(f'state exists: {os.path.relpath(state_path(s), ROOT)} (use --force to start over)')
         return 1
     save(s)
+    os.makedirs(os.path.dirname(POINTER), exist_ok=True)     # a round's pointers live in .cursor-round/
     writej(POINTER, {'state': os.path.relpath(state_path(s), ROOT), 'B': B})
-    print(f'initialised {B}; next stage: prepare')
+    print(f'initialised {B}{" (round mode)" if in_round else ""}; next stage: prepare')
     return 0
 
 
@@ -651,19 +1055,26 @@ def run_stage(stage: str) -> int:
     if s.get('next') and stage != s['next'] and (s['stages'].get(stage) or {}).get('status') != 'failed':
         print(f'next stage is {s["next"]}, not {stage}')
         return 2
-    mark(s, stage, 'running', pid=os.getpid())
+    lock = try_stage_lock(s['B'])
+    if lock is None:
+        print(f"stage already running: another process on this machine runs a stage of {s['B']}")
+        return 2
     try:
-        s['tasks'] = []
-        RUNNERS[stage](s)
-        mark(s, stage, 'done')
-        print(checkpoint(s, f'{stage} done'))
-        status_print(s)
-        return 0
-    except Exception as e:  # noqa: BLE001 - every failure is recorded, then re-raised as exit 1
-        mark(s, stage, 'failed', error=str(e)[:2000])
-        print(checkpoint(s, f'{stage} FAILED'))
-        print(f'FAILED {stage}: {e}')
-        return 1
+        mark(s, stage, 'running', pid=os.getpid())
+        try:
+            s['tasks'] = []
+            RUNNERS[stage](s)
+            mark(s, stage, 'done')
+            print(checkpoint(s, f'{stage} done'))
+            status_print(s)
+            return 0
+        except Exception as e:  # noqa: BLE001 - every failure is recorded, then re-raised as exit 1
+            mark(s, stage, 'failed', error=str(e)[:2000])
+            print(checkpoint(s, f'{stage} FAILED'))
+            print(f'FAILED {stage}: {e}')
+            return 1
+    finally:
+        os.close(lock)
 
 
 def cmd_go(a) -> int:
@@ -713,6 +1124,12 @@ def status_print(s: dict) -> None:
         print(f"error: {st['error']}")
     c = s['contact']
     print(f"contact: {c['rounds']} rounds, ${c['spend']:.2f} of ${s['budget']:.2f}, {c['found']} found")
+    if s.get('linkedin'):
+        pr = s.get('presence') or {}
+        state = ('skipped: ' + pr['skipped'] if pr.get('skipped') else 'ok' if pr.get('ok')
+                 else 'NOT read: ' + pr.get('note', '') if pr.get('ok') is False
+                 else 'running' if pr.get('pid') else 'not started')
+        print(f'linkedin presence: {state}')
     for t in s.get('tasks') or []:
         print(f"TASK {t['kind']}: {len(t['prompts'])} prompt file(s)")
         for p in t['prompts']:
@@ -730,15 +1147,55 @@ def cmd_commit(a) -> int:
 
 
 NON_SECRET_DEFAULTS = {'SENDING_PROVIDER': 'smartlead', 'OPENROUTER_MODEL': 'qwen/qwen3.7-flash'}
+ATTIO_BATCH_RETRY = {'ATTIO_RETRIES': '8', 'ATTIO_MAX_WAIT_S': '150'}
 
 REQUIRED_ENV = ('ATTIO_API_KEY', 'APIFY_TOKEN', 'OPENROUTER_API_KEY', 'OPENROUTER_MODEL', 'FINDYMAIL_API_KEY',
                 'PROSPEO_API_KEY', 'ANYMAILFINDER_API_KEY', 'ICYPEAS_API_KEY', 'ENROW_API_KEY', 'EXA_API_KEY',
                 'SENDING_PROVIDER', 'SMARTLEAD_API_KEY')
 
 
+ENGINE_ENV = ('ENGINE_URL', 'ENGINE_FACADE_KEY')
+
+
+def sheet_ids() -> tuple[str, str]:
+    """The planner's sheet id and Campaigns range, from the code (not ROOT,
+    which the tests point at a temp dir)."""
+    code_root = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+    if code_root not in sys.path:
+        sys.path.insert(0, code_root)
+    from tools.planner import sheet as sheet_mod
+    return sheet_mod.DEFAULT_SHEET_ID, sheet_mod.CAMPAIGNS_RANGE
+
+
+def redact(text: str) -> str:
+    """First line of a helper's stderr, with anything token-shaped cut out."""
+    line = next((x.strip() for x in (text or '').splitlines() if x.strip()), '')
+    return re.sub(r'[A-Za-z0-9_\-./+=]{24,}', '[redacted]', line)[:160]
+
+
+def sheet_status(e: dict, snapshot: str | None) -> tuple[str, bool]:
+    """Which sheet the planner reads here, the same way sh_code decides, and
+    for the oauth helper one read-only probe (a refresh token can be revoked)."""
+    b = real_sheet_bin(e)
+    if b and b == oauth_bin():
+        sid, rng = sheet_ids()
+        try:
+            p = subprocess.run([b, 'get', sid, rng], cwd=ROOT, env=e, capture_output=True, text=True, timeout=90)
+        except (OSError, subprocess.TimeoutExpired) as ex:
+            return f'oauth helper: probe FAILS ({type(ex).__name__})', False
+        if p.returncode != 0:
+            return f'oauth helper: probe FAILS (exit {p.returncode}: {redact(p.stderr)})', False
+        return 'oauth helper (read probe ok)', True
+    if b:
+        return 'real gsheets helper', True
+    if snapshot and os.path.exists(os.path.join(ROOT, snapshot)):
+        return f'snapshot {snapshot}', True
+    return 'NONE (pass --sheet-snapshot, or set GSHEETS_REFRESH_TOKEN for the oauth helper)', False
+
+
 def cmd_check(a) -> int:
     """Before anything is paid: secret names present (values never printed),
-    Python, a sheet source, and that git can push."""
+    Python, a sheet source, the LinkedIn engine (--linkedin), and that git can push."""
     e, bad = env(), []
     missing = [k for k in REQUIRED_ENV if not e.get(k)]
     print(f'secrets: {"all " + str(len(REQUIRED_ENV)) + " set" if not missing else "MISSING " + ", ".join(missing)}')
@@ -749,11 +1206,14 @@ def cmd_check(a) -> int:
     print(f'python: {sys.version.split()[0]}')
     if sys.version_info < (3, 10):
         bad.append('python>=3.10')
-    real = os.path.exists(e.get('GSHEETS_BIN') or os.path.expanduser('~/bin/gsheets'))
-    snap = a.sheet_snapshot and os.path.exists(os.path.join(ROOT, a.sheet_snapshot))
-    print(f'sheet: {"real gsheets helper" if real else "snapshot " + a.sheet_snapshot if snap else "NONE (pass --sheet-snapshot)"}')
-    if not (real or snap):
+    where, ok = sheet_status(e, a.sheet_snapshot)
+    print(f'sheet: {where}')
+    if not ok:
         bad.append('sheet')
+    if getattr(a, 'linkedin', False):
+        miss = [k for k in ENGINE_ENV if not e.get(k)]
+        print(f'linkedin engine: {"ENGINE_URL and ENGINE_FACADE_KEY set" if not miss else "MISSING " + ", ".join(miss)}')
+        bad += miss
     # find.sh runs 8 accounts at once, 5 LinkedIn pulls each: the Apify account
     # must allow 40 concurrent runs. On 10-13 the Cursor secret held another
     # account's token (limit 5) and 14 of 25 accounts lost their whole search.
@@ -821,6 +1281,8 @@ def main(argv=None) -> int:
     i.add_argument('--no-push', action='store_true')
     i.add_argument('--no-push-main', action='store_true')
     i.add_argument('--force', action='store_true')
+    i.add_argument('--round', action='store_true', help="round mode: round.py picks, finds and banks")
+    i.add_argument('--linkedin', action='store_true', help='presence read + LinkedIn approve/queue')
     for name in ('go', 'run'):
         p = sub.add_parser(name)
         p.add_argument('stage', choices=STAGES)
@@ -831,6 +1293,7 @@ def main(argv=None) -> int:
     cm.add_argument('--message', default='checkpoint')
     ck = sub.add_parser('check')
     ck.add_argument('--sheet-snapshot')
+    ck.add_argument('--linkedin', action='store_true', help='also require the LinkedIn engine settings')
     sn = sub.add_parser('snapshot-sheet')
     sn.add_argument('--out', required=True)
     sn.add_argument('--month', required=True, help="the planner tab, e.g. 'Oct 2026'")

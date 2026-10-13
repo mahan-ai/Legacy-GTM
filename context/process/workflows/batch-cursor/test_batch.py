@@ -1,21 +1,28 @@
-"""Offline tests for batch.py: pure helpers plus a simulated contact stage
-(fake planner and finder, a temp repo root, nothing paid, nothing pushed).
+"""Offline tests for batch.py: pure helpers plus simulated stages (fake planner
+and finder, a temp repo root, temp git repos, nothing paid, nothing pushed to
+GitHub).
 
     python3 context/process/workflows/batch-cursor/test_batch.py
 """
 from __future__ import annotations
 
+import contextlib
+import fcntl
 import importlib.util
 import json
+import multiprocessing
 import os
 import re
+import subprocess
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('batch', os.path.join(HERE, 'batch.py'))
 batch = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(batch)
+REAL_SH_CODE = batch.sh_code
 
 FAILURES: list[str] = []
 
@@ -23,6 +30,63 @@ FAILURES: list[str] = []
 def check(label, got, want):
     if got != want:
         FAILURES.append(f'{label}: got {got!r}, want {want!r}')
+
+
+@contextlib.contextmanager
+def patched(**attrs):
+    """Set batch.<name> for the block, then put the originals back."""
+    old = {k: getattr(batch, k) for k in attrs}
+    for k, v in attrs.items():
+        setattr(batch, k, v)
+    try:
+        yield
+    finally:
+        for k, v in old.items():
+            setattr(batch, k, v)
+
+
+@contextlib.contextmanager
+def environ(**kv):
+    """os.environ overrides for the block; None removes the key."""
+    old = {k: os.environ.get(k) for k in kv}
+    for k, v in kv.items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
+    try:
+        yield
+    finally:
+        for k, v in old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def write(root, rel, text='{}'):
+    full = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w') as f:
+        f.write(text)
+
+
+def lock_is_held(path):
+    """A second open file description: flock refuses it while anyone, this
+    process included, holds the lock."""
+    fd = os.open(path, os.O_RDWR | os.O_CREAT)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        return False
+    except BlockingIOError:
+        return True
+    finally:
+        os.close(fd)
+
+
+def labels_of(calls, needle):
+    return [re.search(r'--label (\S+)', x).group(1) for x in calls if needle in x and '--label' in x]
 
 
 # ------------------------------------------------------------------ pure
@@ -52,9 +116,12 @@ class Sim:
     every other person it is given; a re-plan's contact file holds the current
     picks still without an email plus one fresh colleague (the refill)."""
 
-    def __init__(self, root, s, crash_after_round=None, crash_before_report=None):
+    def __init__(self, root, s, crash_after_round=None, crash_before_report=None, presence_needed=None,
+                 presence_sync=False, on_plan=None, queue_fail_once=False):
         self.root, self.s, self.crash_after_round = root, s, crash_after_round
         self.crash_before_report = crash_before_report
+        self.presence_needed, self.presence_sync, self.on_plan = presence_needed, presence_sync, on_plan
+        self.queue_fail_once = queue_fail_once
         self.emails: set[str] = set()
         self.picks = [f'p{i}' for i in range(10)]
         self.next_fresh = 10
@@ -67,8 +134,23 @@ class Sim:
         D, B = s['plan_date'], s['B']
         joined = ' '.join(cmd)
         self.calls.append(joined)
+        if ' tools.finder presence ' in f' {joined} ':
+            label = cmd[cmd.index('--label') + 1]
+            if not self.presence_sync:
+                return 1, 'presence: actor failed\n'
+            write(self.root, f'tools/finder/runs/2026-10-13-{label}-presence-facts.json', '{"facts": []}')
+            return 0, f'facts: tools/finder/runs/2026-10-13-{label}-presence-facts.json\n'
+        if 'linkedin_approve_queue.py' in joined:
+            if self.queue_fail_once:
+                self.queue_fail_once = False
+                return 1, 'Attio 502\n'
+            return 0, f'{B}: 2 of 3 LinkedIn picks approved and queued\n'
         if ' tools.planner plan ' in f' {joined} ':
             label = cmd[cmd.index('--label') + 1]
+            if self.on_plan:
+                self.on_plan(label)
+            if self.presence_needed is not None:
+                json.dump(self.presence_needed, open(self.path(f'tools/planner/runs/{D}-{label}-presence-needed.json'), 'w'))
             if label != f'{B}-f1' and not label.endswith(('-final', '-final2')):
                 self.picks.append(f'p{self.next_fresh}')      # the refill colleague
                 self.next_fresh += 1
@@ -108,16 +190,20 @@ class Sim:
         return 0, ''
 
 
+def init_args(**over):
+    d = dict(label='exp', batch='b1', today='2026-10-13', plan_today=None, plan_date='2026-10-06', max_rounds=6,
+             budget=2.0, skip_sweep=True, sheet_snapshot=None, no_push=True, no_push_main=True, force=True)
+    d.update(over)
+    return type('A', (), d)
+
+
 def fresh_state(root, **over):
     for d in ('tools/planner/runs', 'tools/finder/runs', 'tools/research/runs', 'tools/ingest/runs',
               'context/history'):
         os.makedirs(os.path.join(root, d), exist_ok=True)
     batch.ROOT = root
     batch.POINTER = os.path.join(root, 'tools/planner/runs/cursor-batch-current.json')
-    a = type('A', (), dict(label='exp', batch='b1', today='2026-10-13', plan_today=None, plan_date='2026-10-06',
-                           max_rounds=over.get('max_rounds', 6), budget=over.get('budget', 2.0), skip_sweep=True,
-                           sheet_snapshot=None, no_push=True, no_push_main=True, force=True))
-    batch.cmd_init(a)
+    batch.cmd_init(init_args(**over))
     s = batch.load()
     s['listings'] = [{'run_id': None, 'prompts': []}]
     batch.save(s)
@@ -221,17 +307,610 @@ def test_prepare_exit_rules():
             pass
 
 
+# ------------------------------------------------------------------ round mode and v1 prepare
+
+def round_outputs(root, B='exp-b1', L='exp'):
+    write(root, f'tools/planner/runs/2026-10-06-{B}-cohort.txt', 'a.com\n')
+    write(root, f'tools/finder/runs/2026-10-13-{B}-find-a-com.json')
+    write(root, f'tools/ingest/runs/2026-10-13-{L}-bank.json')
+
+
+def spy_subprocess_git():
+    """Every git command anything runs, without running it."""
+    seen = []
+    real = subprocess.run
+
+    def run(cmd, *a, **k):
+        if cmd and cmd[0] == 'git':
+            seen.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, '', '')
+        return real(cmd, *a, **k)
+    return seen, real, run
+
+
+def test_round_prepare_uses_the_rounds_outputs():
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root, round=True)
+        check('round mode recorded', (s['round'], s['skip_sweep'], s['linkedin']), (True, True, False))
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        seen, real_run, spy = spy_subprocess_git()
+        subprocess.run = spy
+        try:
+            try:
+                batch.stage_prepare(batch.load())
+                check('round prepare without the round outputs raises', 'no raise', 'StageError')
+            except batch.StageError as e:
+                msg = str(e)
+                check('error says the round prepare is unfinished', msg.startswith('round prepare has not finished'), True)
+                check('error names all three missing outputs',
+                      all(w in msg for w in ('cohort', 'find', 'bank')), True)
+            check('nothing ran before the refusal', sim.calls, [])
+            round_outputs(root)
+            s = batch.load()
+            batch.stage_prepare(s)
+        finally:
+            subprocess.run = real_run
+        joined = ' | '.join(sim.calls)
+        for what in ('pick.py', 'find.sh', 'bank.py', 'sweep_completed'):
+            check(f'round prepare never runs {what}', what in joined, False)
+        check('round prepare runs no git (no pull)', seen, [])
+        check('round prepare plans p2', labels_of(sim.calls, 'tools.planner plan'), ['exp-b1-p2'])
+        check('round prepare prepares listings', any('listings prepare' in x for x in sim.calls), True)
+        check('next is contact', s['next'], 'contact')
+        # the round owns its label: a sibling cohort does not block init in round mode
+        batch.POINTER = os.path.join(root, '.cursor-round/exp-b3.json')
+        check('v1 init refuses a label with sibling cohorts', batch.cmd_init(init_args(batch='b3', force=False)), 1)
+        check('round init accepts it', batch.cmd_init(init_args(batch='b3', force=False, round=True)), 0)
+        check('round pointer dir created', os.path.exists(batch.POINTER), True)
+
+
+def test_v1_prepare_unchanged():
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root, skip_sweep=False)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        gits, cps = [], []
+        with patched(git=lambda *a: gits.append(a) or subprocess.CompletedProcess(a, 0, '', ''),
+                     checkpoint=lambda s, msg: cps.append(msg) or 'stub'):
+            batch.stage_prepare(s)
+        order = []
+        for x in sim.calls:
+            for key in ('sweep_completed', 'pick.py', 'find.sh', 'bank.py', 'tools.planner plan', 'listings prepare'):
+                if key in x:
+                    order.append(key)
+        check('v1 prepare order', order,
+              ['sweep_completed', 'pick.py', 'find.sh', 'bank.py', 'tools.planner plan', 'listings prepare'])
+        check('v1 fetches before picking, never a pull/stash/rebase', ([g[0] for g in gits][:1],
+              [g for g in gits if g[0] in ('pull', 'stash', 'rebase')]), (['fetch'], []))
+        check('v1 publishes the account list at once', cps, ['accounts picked'])
+        check('no presence read without --linkedin', s.get('presence'), {})
+
+
+# ------------------------------------------------------------------ locks
+
+def _hold_plan_lock(lock_path, out_path, hold, ready_path=None):
+    os.environ['PLAN_LOCK_PATH'] = lock_path
+    with batch.plan_lock():
+        t0 = time.time()
+        if ready_path:
+            open(ready_path, 'w').close()
+        time.sleep(hold)
+        t1 = time.time()
+    with open(out_path, 'w') as f:
+        json.dump([t0, t1], f)
+
+
+def wait_for(path, seconds=30):
+    deadline = time.time() + seconds
+    while not os.path.exists(path) and time.time() < deadline:
+        time.sleep(0.05)
+    return os.path.exists(path)
+
+
+def test_plan_lock_serialises_processes():
+    ctx = multiprocessing.get_context('spawn')
+    with tempfile.TemporaryDirectory() as tmp:
+        lock = os.path.join(tmp, 'plan.flock')
+        ps = [ctx.Process(target=_hold_plan_lock, args=(lock, os.path.join(tmp, f'{i}.json'), 0.6)) for i in range(2)]
+        for p in ps:
+            p.start()
+        for p in ps:
+            p.join(60)
+        spans = sorted(json.load(open(os.path.join(tmp, f'{i}.json'))) for i in range(2))
+        check('two processes never hold the plan lock at once', spans[0][1] <= spans[1][0], True)
+        # a waiter writes its wait to the batch log
+        s = fresh_state(os.path.join(tmp, 'root'))
+        p = ctx.Process(target=_hold_plan_lock, args=(lock, os.path.join(tmp, 'h.json'), 1.6, os.path.join(tmp, 'ready')))
+        p.start()
+        check('holder started', wait_for(os.path.join(tmp, 'ready')), True)
+        with environ(PLAN_LOCK_PATH=lock):
+            with batch.plan_lock(s):
+                pass
+        p.join(60)
+        check('a wait over 1 s is logged', 'plan lock: waited' in open(batch.log_path(s)).read(), True)
+        # a killed holder releases it (flock, not a lock dir)
+        os.remove(os.path.join(tmp, 'ready'))
+        p = ctx.Process(target=_hold_plan_lock, args=(lock, os.path.join(tmp, 'k.json'), 60, os.path.join(tmp, 'ready')))
+        p.start()
+        wait_for(os.path.join(tmp, 'ready'))
+        check('held while the holder lives', lock_is_held(lock), True)
+        p.kill()
+        p.join(30)
+        check('released when the holder dies', lock_is_held(lock), False)
+
+
+def test_freeze_holds_the_plan_lock_once():
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        lock = os.environ['PLAN_LOCK_PATH']
+        held = {}
+        sim = Sim(root, s, on_plan=lambda label: held.__setitem__(label, lock_is_held(lock)))
+        batch.sh_code = sim
+        taken = []
+        real = batch.plan_lock
+
+        @contextlib.contextmanager
+        def counting(s=None):
+            taken.append(1)
+            with real(s):
+                yield
+        copies = []
+        real_copy = batch.shutil.copyfile
+
+        def copy(src, dst):
+            copies.append(lock_is_held(lock))
+            return real_copy(src, dst)
+        batch.shutil.copyfile = copy
+        try:
+            with patched(plan_lock=counting):
+                batch.plan(s, 'exp-b1-f1', [])
+                n_plan = len(taken)
+                out = batch.freeze(s, 'exp-b1-final', [])
+        finally:
+            batch.shutil.copyfile = real_copy
+        check('plan() takes the lock once', n_plan, 1)
+        check('freeze takes it once (plan + copies + check inside, no deadlock)', len(taken) - n_plan, 1)
+        check('f1 plan ran under the lock', held.get('exp-b1-f1'), True)
+        check('final plan ran under the lock', held.get('exp-b1-final'), True)
+        check('all three copies ran under that same lock', copies, [True, True, True])
+        check('freeze still copies and counts', out['final_picks'] > 0, True)
+        check('lock free afterwards', lock_is_held(lock), False)
+
+
+def test_commit_and_push_paths():
+    with tempfile.TemporaryDirectory() as tmp, environ(
+            GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1', GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@x',
+            GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@x'):
+        def g(cwd, *a):
+            return subprocess.run(['git', *a], cwd=cwd, capture_output=True, text=True, check=True).stdout
+        bare, work, other = (os.path.join(tmp, x) for x in ('origin.git', 'work', 'other'))
+        g(tmp, 'init', '-q', '--bare', '-b', 'main', bare)
+        g(tmp, 'init', '-q', '-b', 'main', work)
+        g(work, 'remote', 'add', 'origin', bare)
+        write(work, 'seed.txt', 'seed')
+        g(work, 'add', 'seed.txt')
+        g(work, 'commit', '-q', '-m', 'seed')
+        g(work, 'push', '-q', 'origin', 'main')
+        g(tmp, 'clone', '-q', bare, other)
+        calls = []
+        real_git = batch.git
+
+        def spy(*a):
+            calls.append(a)
+            return real_git(*a)
+        with patched(ROOT=work, git=spy):
+            check('no files', batch.commit_and_push([], 'x'), 'nothing to commit')
+            write(work, 'a.txt', '1')
+            write(work, 'z.txt', 'another batch, staged')
+            g(work, 'add', 'z.txt')
+            check('fast-forward push', batch.commit_and_push(['a.txt'], 'one', 'body'), 'committed and pushed to main')
+            check('fast-forward path never rebases', any(c[0] == 'pull' for c in calls), False)
+            check('only the given files committed', g(work, 'show', '--name-only', '--format=', 'HEAD').split(), ['a.txt'])
+            check('the other staged file left staged', g(work, 'diff', '--cached', '--name-only').split(), ['z.txt'])
+            check('body kept', g(work, 'log', '-1', '--format=%b').strip(), 'body')
+            g(work, 'rm', '-q', '--cached', 'z.txt')
+            check('unchanged file', batch.commit_and_push(['a.txt'], 'again'), 'nothing new to commit')
+            g(other, 'pull', '-q', 'origin', 'main')      # another machine, up to date, pushes in between
+            write(other, 'b.txt', '2')
+            g(other, 'add', 'b.txt')
+            g(other, 'commit', '-q', '-m', 'upstream')
+            g(other, 'push', '-q', 'origin', 'main')
+            calls.clear()
+            write(work, 'c.txt', '3')
+            check('push after upstream moved', batch.commit_and_push(['c.txt'], 'two'), 'committed and pushed to main')
+            check('upstream moved -> merge path, never a stash or rebase',
+                  ([c[0] for c in calls if c[0] in ('merge', 'pull', 'stash', 'rebase')]), ['merge'])
+            check('origin has every commit, ours on top', g(bare, 'log', '--no-merges', '--format=%s', 'main').split(),
+                  ['two', 'upstream', 'one', 'seed'])
+            write(work, 'd.txt', '4')
+            check('push=False', batch.commit_and_push(['d.txt'], 'three', push=False), 'committed (no push)')
+            # checkpoint is a thin wrapper: this batch's files, the same title and body
+            write(work, 'tools/planner/runs/2026-10-06-exp-b1-cursor-state.json')
+            s = {'plan_date': '2026-10-06', 'label': 'exp', 'B': 'exp-b1', 'no_push': True}
+            check('checkpoint commits', batch.checkpoint(s, 'prepare done'), 'committed (no push)')
+            check('checkpoint title', g(work, 'log', '-1', '--format=%s').strip(), 'exp-b1 (cursor experiment): prepare done')
+            check('checkpoint body', g(work, 'log', '-1', '--format=%b').strip(), batch.CHECKPOINT_BODY)
+
+
+def test_commit_never_reverts_sibling_files():
+    """Upstream moved while sibling processes have tracked files half-written
+    (dirty): the merge keeps them byte for byte and leaves no stash; when
+    upstream changed one of those dirty files the merge is refused, nothing
+    on disk changes, and the commit stays local for the next push."""
+    with tempfile.TemporaryDirectory() as tmp, environ(
+            GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1', GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@x',
+            GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@x'):
+        def g(cwd, *a):
+            return subprocess.run(['git', *a], cwd=cwd, capture_output=True, text=True, check=True).stdout
+        bare, work, other = (os.path.join(tmp, x) for x in ('origin.git', 'work', 'other'))
+        g(tmp, 'init', '-q', '--bare', '-b', 'main', bare)
+        g(tmp, 'init', '-q', '-b', 'main', work)
+        g(work, 'remote', 'add', 'origin', bare)
+        for f in ('state1.json', 'round.json', 'shared.json'):
+            write(work, f, f'{f}-v1')
+        g(work, 'add', '.')
+        g(work, 'commit', '-q', '-m', 'seed')
+        g(work, 'push', '-q', 'origin', 'main')
+        g(tmp, 'clone', '-q', bare, other)
+
+        def upstream(name, text, msg):
+            write(other, name, text)
+            g(other, 'add', name)
+            g(other, 'commit', '-q', '-m', msg)
+            g(other, 'push', '-q', 'origin', 'main')
+        with patched(ROOT=work, PUSH_RETRY_S=0):
+            upstream('elsewhere.txt', 'x', 'another machine')
+            write(work, 'state1.json', 'sibling-dirty')        # a sibling batch's save(), not committed yet
+            write(work, 'round.json', 'round-dirty')            # round.py's save_round()
+            write(work, 'stray.txt', 'staged by a failed commit')
+            g(work, 'add', 'stray.txt')
+            write(work, 'mine.txt', 'mine')
+            check('push after upstream moved', batch.commit_and_push(['mine.txt'], 'mine'), 'committed and pushed to main')
+            check('dirty sibling files kept exactly', [open(os.path.join(work, f)).read() for f in ('state1.json', 'round.json')],
+                  ['sibling-dirty', 'round-dirty'])
+            check('no stash left behind', g(work, 'stash', 'list'), '')
+            check('upstream file merged in', os.path.exists(os.path.join(work, 'elsewhere.txt')), True)
+            check('a stray staged file is not committed, still on disk', (
+                'stray.txt' in g(bare, 'show', '--name-only', '--format=', 'main~1'),
+                open(os.path.join(work, 'stray.txt')).read()), (False, 'staged by a failed commit'))
+            # upstream changes a file that is dirty here: refused, nothing on disk touched
+            g(other, 'pull', '-q', 'origin', 'main')
+            upstream('shared.json', 'upstream-v2', 'shared changed upstream')
+            write(work, 'shared.json', 'local-dirty')
+            write(work, 'mine2.txt', 'mine2')
+            r = batch.commit_and_push(['mine2.txt'], 'mine2')
+            check('overlap: push reported failed, commit kept local', (r.startswith('committed, push to main failed'),
+                  g(work, 'log', '-1', '--format=%s').strip()), (True, 'mine2'))
+            check('overlap: dirty files untouched', [open(os.path.join(work, f)).read()
+                                                     for f in ('shared.json', 'state1.json', 'round.json')],
+                  ['local-dirty', 'sibling-dirty', 'round-dirty'])
+            check('overlap: not left mid-merge, no stash',
+                  (os.path.exists(os.path.join(work, '.git', 'MERGE_HEAD')), g(work, 'stash', 'list')), (False, ''))
+
+
+# ------------------------------------------------------------------ LinkedIn presence
+
+def presence_state(root, needed):
+    s = fresh_state(root, round=True, linkedin=True)
+    round_outputs(root)
+    return s, needed
+
+
+def fake_bg_presence(delay, write_facts):
+    """presence_cmd stand-in: a real detached process that writes the facts file
+    after `delay` seconds (or never)."""
+    def cmd(s, label):
+        body = (f"import json,time; time.sleep({delay}); "
+                + (f"json.dump({{'facts': []}}, open('tools/finder/runs/2026-10-13-{label}-presence-facts.json', 'w'))"
+                   if write_facts else "raise SystemExit(1)"))
+        return [sys.executable, '-c', body]
+    return cmd
+
+
+def prepare_then_contact(root, s, sim, listing_facts=True):
+    batch.sh_code = sim
+    batch.stage_prepare(s)
+    batch.save(s)
+    s = batch.load()
+    if listing_facts:
+        write(root, 'tools/research/runs/r1/facts.json', json.dumps({'facts': [{'account_id': 'acc1', 'name': 'listing_category'}]}))
+        s['facts'] = ['tools/research/runs/r1/facts.json']
+        batch.save(s)
+    batch.stage_contact(s)
+    return batch.load()
+
+
+PRESENCE_FACTS = 'tools/finder/runs/2026-10-13-exp-b1-presence-presence-facts.json'
+
+
+def test_presence_background_read_feeds_f1_and_final_not_p2():
+    with tempfile.TemporaryDirectory() as root:
+        s, _ = presence_state(root, None)
+        sim = Sim(root, s, presence_needed=[{'record_id': 'p1', 'linkedin': 'https://www.linkedin.com/in/p1'}])
+        with patched(presence_cmd=fake_bg_presence(1.0, True), PRESENCE_POLL_S=0.05):
+            t0 = time.time()
+            s = prepare_then_contact(root, s, sim)
+        pr = s['presence']
+        check('presence read started in the background', bool(pr.get('pid')) and pr.get('label') == 'exp-b1-presence', True)
+        check('contact waited for it (no foreground retry)', any('presence2' in x for x in sim.calls), False)
+        check('presence ok', (pr.get('ok'), pr.get('exit')), (True, 0))
+        check('facts path stored', s.get('presence_facts'), PRESENCE_FACTS)
+        plans = {re.search(r'--label (\S+)', x).group(1): x for x in sim.calls if 'tools.planner plan' in x}
+        check('p2 plan has no presence facts', PRESENCE_FACTS in plans['exp-b1-p2'], False)
+        for label in ('exp-b1-f1', 'exp-b1-r1', 'exp-b1-final'):
+            check(f'{label} plan has the presence facts', f'--facts {PRESENCE_FACTS}' in plans.get(label, ''), True)
+        check('listing facts still passed too', 'tools/research/runs/r1/facts.json' in plans['exp-b1-f1'], True)
+        openers = [x for x in sim.calls if 'openers prepare' in x]
+        check('openers read listing facts only', bool(openers) and 'presence' not in openers[0], True)
+        check('it took about the read time, not the 25-min cap', time.time() - t0 < 20, True)
+
+
+def test_presence_fallbacks():
+    needed = [{'record_id': 'p1', 'linkedin': 'https://www.linkedin.com/in/p1'}]
+    # 1. the background read wrote nothing, the foreground retry neither: carry on without LinkedIn
+    with tempfile.TemporaryDirectory() as root:
+        s, _ = presence_state(root, None)
+        sim = Sim(root, s, presence_needed=needed, presence_sync=False)
+        # the background read is a real detached process that exits 1; the retry
+        # goes through sh_code (the Sim), built by the real presence_cmd
+        with patched(spawn_detached=lambda cmd, log: real_spawn(fake_bg_presence(0, False)(None, 'x'), log),
+                     PRESENCE_POLL_S=0.05):
+            s = prepare_then_contact(root, s, sim)
+        pr = s['presence']
+        check('one foreground retry, under a new label', labels_of(sim.calls, 'tools.finder presence'), ['exp-b1-presence2'])
+        check('the background exit code recorded', pr.get('exit'), 1)
+        check('presence not ok, with a note', (pr.get('ok'), 'next batch' in pr.get('note', '')), (False, True))
+        check('no presence facts in any plan', any('presence-facts' in x for x in sim.calls if 'tools.planner plan' in x), False)
+        check('contact still finished', s['next'] in ('finish', 'hooks-write'), True)
+    # 2. the foreground retry works: its facts feed the plans
+    with tempfile.TemporaryDirectory() as root:
+        s, _ = presence_state(root, None)
+        sim = Sim(root, s, presence_needed=needed, presence_sync=True)
+        with patched(spawn_detached=lambda cmd, log: real_spawn(fake_bg_presence(0, False)(None, 'x'), log),
+                     PRESENCE_POLL_S=0.05):
+            s = prepare_then_contact(root, s, sim)
+        retry = 'tools/finder/runs/2026-10-13-exp-b1-presence2-presence-facts.json'
+        check('retry facts used', (s['presence'].get('ok'), s.get('presence_facts')), (True, retry))
+        check('f1 plan has the retry facts', any(f'--facts {retry}' in x for x in sim.calls if '--label exp-b1-f1' in x), True)
+    # 3. a pid recorded on a lost VM is never waited on, even when that pid is alive here
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root, linkedin=True)
+        s['presence'] = {'pid': os.getpid(), 'host': 'lost-vm:boot', 'label': 'exp-b1-presence',
+                         'started': batch.now(), 'log': 'tools/planner/runs/2026-10-06-exp-b1-presence.log'}
+        batch.save(s)
+        sim = Sim(root, s, presence_sync=False)
+        with patched(PRESENCE_WAIT_S=30, PRESENCE_POLL_S=0.05):
+            t0 = time.time()
+            s = run_contact(sim)
+        check('no wait on another host\'s pid', time.time() - t0 < 10, True)
+        check('lost VM noted', 'another machine' in s['presence'].get('note', ''), True)
+    # 4. nobody to read: skipped, no process, no retry
+    for needed_list, why in ((None, 'no presence-needed'), ([], 'needs no presence read')):
+        with tempfile.TemporaryDirectory() as root:
+            s, _ = presence_state(root, None)
+            sim = Sim(root, s, presence_needed=needed_list)
+            spawned = []
+            with patched(spawn_detached=lambda cmd, log: spawned.append(cmd) or 0):
+                s = prepare_then_contact(root, s, sim, listing_facts=False)
+            check(f'skipped ({why})', why in s['presence'].get('skipped', ''), True)
+            check(f'no read started ({why})', (spawned, labels_of(sim.calls, 'tools.finder presence')), ([], []))
+
+
+real_spawn = batch.spawn_detached
+
+
+def test_presence_wait_ends_on_exit_line_and_zombies_are_dead():
+    """An orphaned presence read that nobody reaps stays a zombie and still
+    answers kill(pid, 0): proc_alive must call it dead, and the wait must end
+    on the wrapper's '[exit N]' line, not stall the full 25 minutes."""
+    mid = subprocess.Popen([sys.executable, '-c', 'import subprocess, time; p = subprocess.Popen(["true"]); '
+                            'print(p.pid, flush=True); time.sleep(20)'], stdout=subprocess.PIPE, text=True)
+    try:
+        zpid = int(mid.stdout.readline())
+        time.sleep(0.5)                       # 'true' has exited; its parent never waits on it
+        check('zombie answers kill 0', batch.alive(zpid), True)
+        check('proc_alive calls a zombie dead', batch.proc_alive(zpid), False)
+    finally:
+        mid.kill()
+        mid.wait()
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root, linkedin=True)
+        sleeper = subprocess.Popen(['sleep', '30'], start_new_session=True)
+        log = 'tools/planner/runs/2026-10-06-exp-b1-presence.log'
+        write(root, log, '$ presence\n[exit 0]\n')
+        write(root, PRESENCE_FACTS, '{"facts": []}')
+        s['presence'] = {'pid': sleeper.pid, 'host': batch.host_id(), 'label': 'exp-b1-presence', 'log': log}
+        try:
+            with patched(proc_alive=lambda pid: True, PRESENCE_WAIT_S=30, PRESENCE_POLL_S=0.05):
+                t0 = time.time()
+                batch.presence_collect(s)
+            check('the wait ended on the exit line', time.time() - t0 < 5, True)
+            check('a finished read is not stopped', sleeper.poll(), None)
+            check('presence ok from its facts', (s['presence'].get('ok'), s.get('presence_facts')), (True, PRESENCE_FACTS))
+        finally:
+            sleeper.kill()
+            sleeper.wait()
+
+
+# ------------------------------------------------------------------ one stage process per batch
+
+def test_stage_lock_refuses_a_second_run():
+    with tempfile.TemporaryDirectory() as root:
+        fresh_state(root)
+        held = batch.try_stage_lock('exp-b1')        # a live `run contact` of this batch
+        check('first lock taken', held is not None, True)
+        try:
+            buf = __import__('io').StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = batch.run_stage('prepare')
+            check('a second run of the batch exits 2', rc, 2)
+            check('it says why', 'stage already running' in buf.getvalue(), True)
+            check('it never marked the stage', batch.load()['stages'], {})
+        finally:
+            os.close(held)
+        s = batch.load()
+        batch.mark(s, 'prepare', 'running', pid=os.getpid())
+        check('a running stage records its host', batch.load()['stages']['prepare'].get('host'), batch.host_id())
+        fd = batch.try_stage_lock('exp-b1')
+        check('the lock is free again once released', fd is not None, True)
+        os.close(fd)
+
+
+# ------------------------------------------------------------------ given-up prompts
+
+def test_given_up_tasks_run_with_what_exists():
+    """round.py gave up on prompts (BATCH_GAVE_UP): a kind with every prompt
+    given up is skipped, a broken response file is left out of the ingest,
+    and anything not given up still fails the stage when its response is missing."""
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        hk_dir = 'tools/research/runs/h1'
+        pr = lambda kind, n: os.path.join(root, hk_dir, 'prompts', f'{kind}-{n:02d}.md')
+        rs_ = lambda kind, n: f'{hk_dir}/responses/{kind}-{n:02d}.json'
+        rel_of = lambda p: os.path.relpath(p, root)
+        s['writes'] = {'hooks': {'run_id': 'h1', 'identify': [pr('identify', 1), pr('identify', 2)]},
+                       'openers': {'run_id': 'o1', 'prompts': [os.path.join(root, 'tools/research/runs/o1/prompts/openers-01.md')]}}
+        batch.save(s)
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        with environ(BATCH_GAVE_UP=None):
+            try:
+                batch.stage_hooks_write(batch.load())
+                check('missing identify responses fail without a give-up', 'no raise', 'StageError')
+            except batch.StageError:
+                pass
+        # one given up (it left a broken file), one answered
+        write(root, rs_('identify', 1), '{"truncated": ')
+        write(root, rs_('identify', 2), '{"batch": 2, "people": []}')
+        with environ(BATCH_GAVE_UP=json.dumps([rel_of(pr('identify', 1))])):
+            s = batch.load()
+            batch.stage_hooks_write(s)
+        ing = [x for x in sim.calls if 'ingest identify' in x]
+        check('the broken response is left out of the ingest', (len(ing), 'identify-01.json' in ing[0],
+                                                               'identify-02.json' in ing[0]), (1, False, True))
+        # every identify prompt given up, no files at all: straight to finish
+        for n in (1, 2):
+            os.remove(os.path.join(root, rs_('identify', n)))
+        sim.calls.clear()
+        with environ(BATCH_GAVE_UP=json.dumps([rel_of(pr('identify', 1)), rel_of(pr('identify', 2))])):
+            s = batch.load()
+            batch.stage_hooks_write(s)
+            batch.save(s)
+        check('all identify given up -> finish, no ingest', (s['next'], s['tasks'], sim.calls), ('finish', [], []))
+        check('noted', any('identify' in n for n in s.get('gave_up_notes', [])), True)
+        # finish: openers and judge all given up -> skipped, render still runs, the summary says so
+        s['writes']['hooks'].pop('skipped')
+        s['writes']['hooks']['judge'] = [pr('judge', 1)]
+        batch.save(s)
+        gave = [rel_of(pr('judge', 1)), rel_of(s['writes']['openers']['prompts'][0])]
+        with environ(BATCH_GAVE_UP=json.dumps(gave)):
+            s = batch.load()
+            batch.stage_finish(s)
+        joined = ' | '.join(sim.calls)
+        check('no judge or openers ingest', ('ingest judge' in joined, 'openers ingest' in joined), (False, False))
+        check('render still ran', 'review render' in joined, True)
+        check('summary names the skips', len(s['summary'].get('gave_up') or []), 3)
+        with environ(BATCH_GAVE_UP=None):
+            try:
+                batch.stage_finish(batch.load())
+                check('without the give-up a missing judge response still fails', 'no raise', 'StageError')
+            except batch.StageError:
+                pass
+        # listings: every prompt given up -> no facts, no failure
+        with environ(BATCH_GAVE_UP=json.dumps(['tools/research/runs/l1/prompts/listings-01.md'])):
+            check('listings all given up -> None', batch.listings_ingest(
+                s, 'l1', [os.path.join(root, 'tools/research/runs/l1/prompts/listings-01.md')]), None)
+
+
+# ------------------------------------------------------------------ LinkedIn queue
+
+def test_linkedin_queue_runs_once():
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root, linkedin=True)
+        s['writes'] = {'hooks': {'run_id': '2026-10-13-exp-b1-hooks', 'identify': [], 'judge': []},
+                       'openers': {'run_id': None, 'prompts': []}}
+        write(root, 'tools/research/runs/2026-10-13-exp-b1-hooks/state.json')
+        batch.save(s)
+        sim = Sim(root, s, queue_fail_once=True)
+        batch.sh_code = sim
+        try:
+            batch.stage_finish(batch.load())
+            check('a failed queue fails finish', 'no raise', 'StageError')
+        except batch.StageError:
+            pass
+        check('not marked queued after a failure', batch.load().get('linkedin_queued'), None)
+        for _ in range(2):
+            s = batch.load()
+            batch.stage_finish(s)
+            batch.save(s)
+        runs = [x for x in sim.calls if 'linkedin_approve_queue.py' in x]
+        check('queue ran twice in all (the failure + one success), never after', len(runs), 2)
+        check('queue command', runs[-1].endswith('linkedin_approve_queue.py 2026-10-06 exp-b1 --apply'), True)
+        first = lambda needle: next(i for i, x in enumerate(sim.calls) if needle in x)
+        check('render ran before the queue', first('review render') < first('linkedin_approve_queue'), True)
+        check('queue tail in the summary', 'approved and queued' in (s['summary'].get('linkedin_queue') or ''), True)
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)                  # no --linkedin: never queued
+        s['writes'] = {'hooks': {'run_id': 'h', 'identify': [], 'judge': []}, 'openers': {}}
+        write(root, 'tools/research/runs/2026-10-13-exp-b1-hooks/state.json')
+        sim = Sim(root, s)
+        batch.sh_code = sim
+        batch.stage_finish(s)
+        check('no queue without --linkedin', any('linkedin_approve_queue' in x for x in sim.calls), False)
+
+
+# ------------------------------------------------------------------ sheet source
+
+def test_sheet_source():
+    with tempfile.TemporaryDirectory() as root, environ(HOME=root, GSHEETS_BIN=None, GSHEETS_REFRESH_TOKEN='fake'):
+        s = fresh_state(root)
+        oauth = os.path.join(root, batch.X, 'gsheets_oauth.py')
+        check('env picks the oauth helper', batch.env().get('GSHEETS_BIN'), oauth)
+        s['sheet_snapshot'] = 'tools/planner/runs/snap.json'
+        write(root, s['sheet_snapshot'])
+        probe = [sys.executable, '-c', 'import os; print(os.environ["GSHEETS_BIN"])']
+        check('no oauth file yet -> the snapshot', REAL_SH_CODE(s, probe)[1].strip().endswith('gsheets_replay.py'), True)
+        check('status says snapshot', batch.sheet_status(batch.env(), s['sheet_snapshot']),
+              (f"snapshot {s['sheet_snapshot']}", True))
+        write(root, os.path.relpath(oauth, root), '#!/bin/sh\n[ "$1" = get ] && echo "[]"\n')
+        os.chmod(oauth, 0o755)
+        check('the real sheet beats the snapshot', REAL_SH_CODE(s, probe)[1].strip(), oauth)
+        check('oauth probe ok', batch.sheet_status(batch.env(), s['sheet_snapshot']), ('oauth helper (read probe ok)', True))
+        token = 'ya29.' + 'x' * 40
+        write(root, os.path.relpath(oauth, root), f'#!/bin/sh\necho "invalid_grant {token}" >&2\nexit 3\n')
+        where, ok = batch.sheet_status(batch.env(), None)
+        check('oauth probe failure is not ok', ok, False)
+        check('failure names the exit, never the token', ('exit 3' in where, token in where), (True, False))
+        with environ(GSHEETS_REFRESH_TOKEN=None):
+            os.remove(oauth)
+            check('no source at all', batch.sheet_status(batch.env(), None)[1], False)
+        with environ(GSHEETS_BIN=os.path.join(root, 'mine')):
+            write(root, 'mine')
+            check('an explicit GSHEETS_BIN wins', batch.env().get('GSHEETS_BIN'), os.path.join(root, 'mine'))
+
+
 TESTS = (test_pure, test_contact_rounds_freeze_last_round, test_budget_stops_rounds,
          test_resume_after_vm_loss_between_round_and_replan, test_resume_after_vm_loss_mid_round,
          test_batch_files_never_touch_other_files,
-         test_prepare_exit_rules)
+         test_prepare_exit_rules,
+         test_round_prepare_uses_the_rounds_outputs, test_v1_prepare_unchanged,
+         test_plan_lock_serialises_processes, test_freeze_holds_the_plan_lock_once, test_commit_and_push_paths,
+         test_commit_never_reverts_sibling_files,
+         test_presence_background_read_feeds_f1_and_final_not_p2, test_presence_fallbacks,
+         test_linkedin_queue_runs_once, test_sheet_source, test_presence_wait_ends_on_exit_line_and_zombies_are_dead,
+         test_stage_lock_refuses_a_second_run, test_given_up_tasks_run_with_what_exists)
 
 
 def main() -> int:
     real_root, real_ptr, real_sh = batch.ROOT, batch.POINTER, batch.sh_code
+    locks = tempfile.mkdtemp()
     try:
-        for t in TESTS:
-            t()
+        # Never the real /tmp locks: a live batch on this machine would block the tests.
+        with environ(PLAN_LOCK_PATH=os.path.join(locks, 'plan.flock'), GIT_LOCK_PATH=os.path.join(locks, 'git.flock'),
+                     STAGE_LOCK_DIR=locks):
+            for t in TESTS:
+                t()
     finally:
         batch.ROOT, batch.POINTER, batch.sh_code = real_root, real_ptr, real_sh
     if FAILURES:

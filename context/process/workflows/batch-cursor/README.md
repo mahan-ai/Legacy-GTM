@@ -1,3 +1,18 @@
+## v3 round (one cloud agent, 4 batches) — read this first if you're running a round
+
+`round.py` runs a whole round (4 batches) inside ONE Cursor cloud agent, instead of one
+agent per batch (below). Start with `DESIGN-v3.md` for the why, then:
+- the Cursor agent follows `AGENT-round.md`
+- what Luka pastes to Grok Bot is `prompt-for-grok-round.md`
+- dispatch needs Grok's one approval line, `Luka approved round <L>, batches b1,b2,b4: "<his
+  words>"`, and `--batches` with exactly that list; anything else is REFUSED
+- a lost VM is relaunched only when Cursor shows the agent terminated; `round.py init` then
+  needs `--takeover` while the old VM was active in the last 30 minutes
+
+Everything below this point is the v1 single-batch design (still here, not replaced).
+
+---
+
 # Batch on Cursor cloud agents with Grok (EXPERIMENTAL, 2026-10-13)
 
 One 25-account batch, from fresh accounts to Luka's Attio review, run by a **Cursor cloud

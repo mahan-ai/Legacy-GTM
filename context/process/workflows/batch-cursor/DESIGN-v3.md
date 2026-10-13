@@ -5,7 +5,7 @@ Supersedes DESIGN-v2. Constraints from Luka (2026-10-13):
 - **Grok Bot is the front door.**
 - Output, volume and speed as good as Claude Code.
 
-Status: design, not built.
+Status: built 2026-10-13, offline tests pass; first live test = one full round of 4 batches.
 
 ## Why Claude Code works: four properties, not the model
 
@@ -42,9 +42,9 @@ flowchart TD
   A --> P
   R --> G[Grok is woken when the agent finishes, sends Luka the report]
   G --> AP[Luka: approved round L]
-  AP --> F[Grok: follow-up to the SAME agent: dispatch]
-  F --> D[round.py dispatch: approve, dry-run gate, 4 dispatches one at a time, commit]
-  D --> G2[Grok: report pushed counts; box runs writeback]
+  AP --> F[Grok: follow-up to the SAME agent: the approval line, naming the batches]
+  F --> D[round.py dispatch: approve, dry-run gate, the named batches one at a time, commit]
+  D --> G2[Grok: report pushed counts; the agent runs writeback with the oauth helper]
 ```
 
 ### The pieces
@@ -70,13 +70,19 @@ flowchart TD
    - run `round.py next` again, and repeat until it prints DONE
 
    It never decides what comes next. `round.py` checks every response file and re-issues
-   a task whose answer is missing or invalid (at most 2 retries, then it holds those picks).
+   a task whose answer is missing or invalid (at most 2 retries, then it holds those picks
+   and the stage runs with what exists). A `next` called again before any answer was
+   written re-prints the task without counting it, for 20 minutes.
 4. **Grok Bot is the front door only:**
    - it launches the round agent
    - it is woken automatically when the agent ends (Cursor staff, forum 172009)
    - if the agent ended early (its last line isn't `WAITING FOR APPROVAL` or `DISPATCHED`),
      it sends one follow-up, "continue the round", and every step is idempotent
-   - it relays Luka's approval as a follow-up to the same agent
+   - it relays Luka's approval as a follow-up to the same agent, as one line naming the round
+     and exactly the batches he approved: `Luka approved round L, batches b1,b2,b4: "<his
+     words>"`. `round.py dispatch` refuses any other shape, a batch list that differs from
+     `--batches`, and words that hold or negate ("not", "hold", "except")
+   - it relaunches an agent only when Cursor shows it errored or terminated, never on silence
    - it never polls, runs commands or reports from memory
 
 ### Why one VM, and not a VM per batch
@@ -111,10 +117,12 @@ this load on one machine.
 | Failure | Handling |
 |---|---|
 | The agent stops early (a known Grok 4.7 habit) | Grok is woken and sends "continue"; `round.py next` picks up where it stopped |
-| VM lost (has happened on Cursor) | Grok relaunches with "resume round L". The state on main, plus idempotent stages and re-issued tasks, means nothing paid is lost |
+| VM lost (has happened on Cursor) | Grok relaunches only when Cursor shows the agent errored or terminated. The state on main, plus idempotent stages and re-issued tasks, means nothing paid is lost. `init` refuses while another host touched the round in the last 30 min, unless `--takeover` (the launch text says the old agent terminated) |
+| Two stage processes for one batch | a per-batch flock in `batch.py run`, and `round.py` trusts the batch's own record of a live stage pid on this host |
+| Git sync in the shared checkout | fetch + merge, never a stash or rebase: a merge leaves every half-written sibling file alone, and refuses without touching anything when upstream changed a dirty file |
 | A subagent writes bad or no output | `round.py` re-issues the task once or twice, then holds those picks (named in the report) |
 | A vendor or setup problem | `check` blocks before spend: secrets, Apify concurrency, Exa credits, git push, label |
-| Attio 429 | the lock serialises plans; jittered retries (to build) |
+| Attio 429 | the lock serialises plans; jittered retries honouring Retry-After (built). The batch tools opt into 8 attempts and 150 s per call through `batch.env()`; the Lambdas keep 5 attempts and 30 s |
 | Duplicate accounts | impossible: one pick for the round, pushed at once |
 | Secret-scanner blocks | settings aren't secrets (built) |
 
@@ -177,12 +185,16 @@ v3 is a second front end over the **same tools**. Neither replaces the other.
    - the dispatch pre-check fix
    - the plan lock
 5. **Same gates for both:** Luka's approval, the dry-run gate, the quality bars and writeback
-   on the box.
+   (on the box, or on the Cursor VM through the oauth helper).
 6. **The comparison is the point.** Each round's report names its system, so the two can
    be compared on time, manual saves, bars, spend and copy.
 
-## Decisions for Luka
+## Decisions Luka made
 
-1. **Cap the email-lookup rounds at 3 + final?** It saves about 20–30 min per batch.
-2. **One approval per round?**
-3. **Writing model:** Grok 4.7 subagents, A/B'd against Claude on the first round?
+1. **Lookup rounds:** keep 6 + final (not cut to 3 + final).
+2. **One approval per round** — not per batch. The approval line names the batches it
+   covers (normally all four), so a batch Luka holds is never sent with the others.
+3. **Writing model:** Grok 4.7 writes; compared against Claude on the first round.
+4. **LinkedIn:** on, in batch 1 only, for the first round.
+5. **Sheet access:** the Cursor agent has it — reads and writeback both.
+6. **Round triggering:** Luka's and Grok's call, not on a fixed schedule.
