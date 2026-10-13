@@ -1,0 +1,360 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13-b1-find-lumapm-com",
+ "label": "cursor-oct13-b1-find-lumapm-com",
+ "started": "2026-10-13T15:02:59Z",
+ "ended": "2026-10-13T15:04:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.031
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:lumapm.com:E",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:lumapm.com:L",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:lumapm.com:A",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:lumapm.com:O",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:lumapm.com:X",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.106
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.983
+  },
+  {
+   "name": "extract",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:lumapm.com:jennifer-grabham",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "web:lumapm.com:allison-hamrick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:chelsey-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:lauren-lyons",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:paul-beckingham",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:patricia-torresortega",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:patti-gaugh",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:chris-faddoul",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:robert-wiser",
+     "reason": "label:not_target",
+     "detail": "Director of Construction and Asset Preservation"
+    },
+    {
+     "id": "web:lumapm.com:bill-taylor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:lanie-lile",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing and Brand Management"
+    },
+    {
+     "id": "web:lumapm.com:kristi-decarlo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:georgina-juarez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:yamil-turner",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    },
+    {
+     "id": "web:lumapm.com:jimmy-mcclung",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:lumapm.com:kim-moncibais",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:lumapm.com:corean-rhodes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:angie-mccalment",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 22.702
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:lumapm.com",
+     "reason": "result:source_failed",
+     "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000879,
+  "total_usd": 0.0509,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0509,
+  "usd_per_person": 0.0073
+ },
+ "timings": {
+  "total_seconds": 65.839,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.031,
+   "linkedin": 0.106,
+   "website": 41.983,
+   "extract": 0.016,
+   "label": 22.702,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-lumapm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-lumapm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0509,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000399,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lumapm.com",
+    "record_id": "a70ed78d-ae9d-40b8-9132-dfc625de4b39",
+    "identity": {
+     "attio_name": "Luma Residential",
+     "site_name": "LUMA Residential",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lumapm",
+     "linkedin": "https://www.linkedin.com/company/lumapm",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lumapm.com/about-us"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 3
+  },
+  "found_via_counts": {
+   "website": 7
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "lumapm.com",
+    "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed",
+    "people_found": 7
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

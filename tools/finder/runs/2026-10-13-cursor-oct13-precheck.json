@@ -1,0 +1,288 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13-precheck",
+ "label": "cursor-oct13-precheck",
+ "started": "2026-10-13T15:01:09Z",
+ "ended": "2026-10-13T15:02:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 35,
+   "passed": 35,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 35,
+   "passed": 34,
+   "stopped": [
+    {
+     "id": "acct:rtresi.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (403); attio name shares no word with 'rtresi'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "flags": [],
+   "seconds": 2.39
+  },
+  {
+   "name": "icp",
+   "arrived": 34,
+   "passed": 31,
+   "stopped": [
+    {
+     "id": "acct:gildredco.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"portfolio of business and industrial parks throughout Southern California\""
+    },
+    {
+     "id": "acct:quasarrealestate.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"QUASAR: Commercial Real Estate Private Equity\""
+    },
+    {
+     "id": "acct:lbalogistics.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"diverse portfolio of office properties\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:risere.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managers, and investors of multifamily, student housing, and 55+ Active Living communities\""
+    },
+    {
+     "id": "acct:burkentinerentals.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:lumapm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:paramountassets.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:fortispropertygroup.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:boyle.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:hillsproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:henryturley.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:eaglerockproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:gciresidential.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:manhattanskyline.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:westwoodresidential.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:urbanamerican.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:phoenix-ri.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:cjapts.com",
+     "reason": "icp:in_icp",
+     "detail": "\"CMJ Apartments\""
+    },
+    {
+     "id": "acct:bnerealestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"The BNE property management division is firmly committed to providing the highest level of customer service to our residents\""
+    },
+    {
+     "id": "acct:surewaypropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:zakhemrealestate.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:goaltos.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:brownstonenyc.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:wolfeandtaylor.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:ratnerpropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:metesbounds.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:dlrproperties.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:wearep3.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Through our in-house management and leasing platforms\""
+    },
+    {
+     "id": "acct:mangoldproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage over 2,500 residential units\""
+    },
+    {
+     "id": "acct:drexelproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management, Tailored to Your Building Type\""
+    },
+    {
+     "id": "acct:severncompanies.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we specialize in professionally managing both HUD property management services and market rate properties.\""
+    },
+    {
+     "id": "acct:pilotnw.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in value-add multifamily\""
+    },
+    {
+     "id": "acct:choosepriority.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Single-Family Homes\""
+    },
+    {
+     "id": "acct:leadequitygroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily property management\""
+    }
+   ],
+   "seconds": 46.255
+  }
+ ],
+ "cost": {
+  "total_usd": 0.00268,
+  "llm_usd": 0.00268,
+  "accounts": 35
+ },
+ "timings": {
+  "total_seconds": 48.645,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.39,
+   "icp": 46.255
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 34,
+    "retry": 1
+   },
+   "linkedin_actions": {
+    "keep": 34,
+    "none": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [
+    {
+     "domain": "rtresi.com",
+     "attio_name": "Red Tail Residential",
+     "detail": "homepage not read (403); attio name shares no word with 'rtresi'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "confirmed_by": {
+    "attio_name": 33,
+    "none": 1,
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "redacted",
+   "asked": 14,
+   "verdicts": {
+    "in_icp": 10,
+    "unclear": 1,
+    "out_commercial": 3
+   },
+   "not_asked": {
+    "icp_status set": 19,
+    "no text": 1
+   },
+   "out": [
+    {
+     "domain": "gildredco.com",
+     "verdict": "out_commercial",
+     "evidence": "portfolio of business and industrial parks throughout Southern California"
+    },
+    {
+     "domain": "quasarrealestate.com",
+     "verdict": "out_commercial",
+     "evidence": "QUASAR: Commercial Real Estate Private Equity"
+    },
+    {
+     "domain": "lbalogistics.com",
+     "verdict": "out_commercial",
+     "evidence": "diverse portfolio of office properties"
+    }
+   ],
+   "usd": 0.00268,
+   "cap_usd": 0.5
+  }
+ }
+}

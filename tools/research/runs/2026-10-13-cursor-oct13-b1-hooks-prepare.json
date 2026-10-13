@@ -1,0 +1,117 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-13-cursor-oct13-b1-hooks-prepare",
+ "label": "cursor-oct13-b1-hooks-prepare",
+ "started": "2026-10-13T15:43:49Z",
+ "ended": "2026-10-13T15:44:13Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "a33e0fd5-4dcb-4af4-b88c-07cd03cb1c6b",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "dc7bc169-765d-437c-904d-1abed48392ed",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "36d07c9c-b064-4c29-bf31-c99aac7de70d",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "19cb6201-7fc8-4e44-991a-72bf6fe8de4b",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "06ef4ccf-94df-464e-aeba-0cd61f2534c4",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "d66cc850-0315-4c09-ae37-27c6288a281b",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "a33e0fd5-4dcb-4af4-b88c-07cd03cb1c6b",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "dc7bc169-765d-437c-904d-1abed48392ed",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "36d07c9c-b064-4c29-bf31-c99aac7de70d",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "19cb6201-7fc8-4e44-991a-72bf6fe8de4b",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "06ef4ccf-94df-464e-aeba-0cd61f2534c4",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "d66cc850-0315-4c09-ae37-27c6288a281b",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    }
+   ],
+   "seconds": 18.231
+  }
+ ],
+ "cost": {
+  "exa_searches": 12,
+  "exa_usd": 0.084,
+  "exa_usd_by_person": {
+   "a33e0fd5-4dcb-4af4-b88c-07cd03cb1c6b": 0.014,
+   "dc7bc169-765d-437c-904d-1abed48392ed": 0.014,
+   "36d07c9c-b064-4c29-bf31-c99aac7de70d": 0.014,
+   "19cb6201-7fc8-4e44-991a-72bf6fe8de4b": 0.014,
+   "06ef4ccf-94df-464e-aeba-0cd61f2534c4": 0.014,
+   "d66cc850-0315-4c09-ae37-27c6288a281b": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.014
+ },
+ "timings": {
+  "total_seconds": 18.231,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 18.231
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "researched": 6
+  },
+  "dig_list": []
+ }
+}

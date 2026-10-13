@@ -1,0 +1,528 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13-b1-c3-contact",
+ "label": "cursor-oct13-b1-c3-contact",
+ "started": "2026-10-13T15:36:44Z",
+ "ended": "2026-10-13T15:38:03Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 6,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "869d33f2-54d3-4b08-8af1-6c40be950930",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "547eb07d-642f-42db-a691-e5d452a7685f",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "fa2709d8-65aa-47f3-a913-c005c7aab5b7",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "58bae556-b619-41b1-8b7f-2b62e8285425",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "547eb07d-642f-42db-a691-e5d452a7685f",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    },
+    {
+     "id": "fa2709d8-65aa-47f3-a913-c005c7aab5b7",
+     "reason": "convention:pattern_learned",
+     "detail": "first.last"
+    },
+    {
+     "id": "c0e637c0-b204-4f3c-a36d-877217d78717",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    },
+    {
+     "id": "676e7a3a-85d5-4ed3-a710-9de006b1ee0b",
+     "reason": "convention:pattern_learned",
+     "detail": "first"
+    }
+   ],
+   "seconds": 20.469
+  },
+  {
+   "name": "finders",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "869d33f2-54d3-4b08-8af1-6c40be950930",
+     "reason": "finder:off_domain",
+     "detail": ""
+    },
+    {
+     "id": "547eb07d-642f-42db-a691-e5d452a7685f",
+     "reason": "finder:off_domain",
+     "detail": ""
+    }
+   ],
+   "seconds": 3.988
+  },
+  {
+   "name": "verify",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "58bae556-b619-41b1-8b7f-2b62e8285425",
+     "reason": "verify:unknown",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "676e7a3a-85d5-4ed3-a710-9de006b1ee0b",
+     "reason": "verify:catch_all_unknown",
+     "detail": ""
+    }
+   ],
+   "seconds": 5.294
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "58bae556-b619-41b1-8b7f-2b62e8285425",
+     "reason": "contact:unverifiable",
+     "detail": "verify:unknown"
+    }
+   ],
+   "flags": [],
+   "seconds": 5.127
+  },
+  {
+   "name": "write",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.609
+  },
+  {
+   "name": "queue",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.312
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0785,
+  "by_kind": {
+   "catch_all_probe": 0.004,
+   "verify": 0.0081,
+   "findymail_find": 0.0664
+  },
+  "found": 5,
+  "usd_per_found": 0.0157
+ },
+ "timings": {
+  "total_seconds": 52.799,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 20.469,
+   "finders": 3.988,
+   "verify": 5.294,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 5.127,
+   "write": 6.609,
+   "queue": 11.312
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct13-b1-c3-input.json",
+  "today": "2026-10-13",
+  "rows": [
+   {
+    "record_id": "547eb07d-642f-42db-a691-e5d452a7685f",
+    "account_id": "70cd42d7-9911-40a9-a9bd-d4187b47973a",
+    "domain": "burkentinerentals.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "bryan@burkentine.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "email_addresses": [
+      "bryan@burkentine.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "fa2709d8-65aa-47f3-a913-c005c7aab5b7",
+    "account_id": "a70ed78d-ae9d-40b8-9132-dfc625de4b39",
+    "domain": "lumapm.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4091651"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ahamrick@lumapm.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "email_addresses": [
+      "ahamrick@lumapm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "c0e637c0-b204-4f3c-a36d-877217d78717",
+    "account_id": "aae68bad-8b10-49fd-929f-d2098cb719fe",
+    "domain": "surewaypropertymanagement.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "wstawaris@surewaypm.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "wstawaris@surewaypm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "869d33f2-54d3-4b08-8af1-6c40be950930",
+    "account_id": "b0dbf77d-2a49-4ca4-9a0b-2c613012e254",
+    "domain": "severncompanies.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "karynb@severncos.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "karynb@severncos.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "58bae556-b619-41b1-8b7f-2b62e8285425",
+    "account_id": "a70ed78d-ae9d-40b8-9132-dfc625de4b39",
+    "domain": "lumapm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:unverifiable",
+    "detail": "verify:unknown",
+    "email": "rkelly@lumapm.com",
+    "email_source": "findymail",
+    "email_verification": "Unknown",
+    "cost_usd_est": 0.0206,
+    "writes": {
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "676e7a3a-85d5-4ed3-a710-9de006b1ee0b",
+    "account_id": "aa79ee60-fbf3-4d2f-933c-dc48f7a8d855",
+    "domain": "goaltos.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "arend@goaltos.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "arend@goaltos.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 5,
+   "found_catch_all": 0,
+   "not_found": 1,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "58bae556-b619-41b1-8b7f-2b62e8285425"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0785,
+   "by_kind": {
+    "catch_all_probe": 0.004,
+    "verify": 0.0081,
+    "findymail_find": 0.0664
+   }
+  },
+  "catch_all": {
+   "burkentinerentals.com": "No",
+   "lumapm.com": "No",
+   "surewaypropertymanagement.com": "Unknown",
+   "severncompanies.com": "Unknown",
+   "goaltos.com": "Unknown"
+  },
+  "catch_all_control": {
+   "burkentinerentals.com": {
+    "addresses": [
+     "zgqatdiwjjef@burkentinerentals.com",
+     "gbawhzkppwtb@burkentinerentals.com",
+     "hunxtgwvxsyk@burkentinerentals.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "lumapm.com": {
+    "addresses": [
+     "jvvypztndmoj@lumapm.com",
+     "oimpdgsbeyih@lumapm.com",
+     "dycawiijkltp@lumapm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "unknown"
+    ]
+   },
+   "surewaypropertymanagement.com": {
+    "addresses": [
+     "uqiahtyfiipv@surewaypropertymanagement.com",
+     "rjbhvsjbjyug@surewaypropertymanagement.com",
+     "flubfosudjvm@surewaypropertymanagement.com"
+    ],
+    "verdicts": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   },
+   "severncompanies.com": {
+    "addresses": [
+     "zybuyxyjotmr@severncompanies.com",
+     "plkyizksyihp@severncompanies.com",
+     "zxgrhsiufuai@severncompanies.com"
+    ],
+    "verdicts": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   },
+   "goaltos.com": {
+    "addresses": [
+     "rggdajyctmyo@goaltos.com",
+     "indqzifdbdec@goaltos.com",
+     "tabrhvvzyycs@goaltos.com"
+    ],
+    "verdicts": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "lumapm.com",
+    "record_id": "a70ed78d-ae9d-40b8-9132-dfc625de4b39",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "goaltos.com",
+    "record_id": "aa79ee60-fbf3-4d2f-933c-dc48f7a8d855",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "lumapm.com": "flast",
+   "goaltos.com": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 4
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

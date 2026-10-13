@@ -1,0 +1,49 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "b0dbf77d-2a49-4ca4-9a0b-2c613012e254",
+      "domain": "severncompanies.com",
+      "name": "The Severn Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.severncompanies.com/properties",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Sharpe Square",
+        "address_full": "820 Motter Ave, Frederick, MD 21701",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/frederick-md/sharpe-square/Cjgw9x/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Sharpe Square is on The Severn Companies properties page (severncompanies.com/properties/sharpe-square-senior-apartments) and the community email is sharpesquare@severncompanies.com. Zillow's Sharpe Square building page shows 5 available units, including 1-beds from $1,090."
+      },
+      "evidence": "severncompanies.com/properties lists 22 communities, including Sharpe Square in Frederick (1- and 2-bedroom senior apartments). Zillow's Sharpe Square page (820 Motter Ave, Frederick, MD 21701) shows 5 available units (1 bed from $1,090, 2 bed from $1,300). Apartment-community operator, so no per-unit days.",
+      "unknowns": "No days-on-market figure for a specific Sharpe Square unit. The rest of the 22-community site was not unit-counted. Apartments.com also shows a 3BR/1.5BA at Prospect Heights in Hurlock marked Available Now under The Severn Companies PMC, but that community is not on severncompanies.com/properties, so it was not used."
+    },
+    {
+      "account_id": "b13ae1a7-5a02-44c9-b518-ffb793fc84c6",
+      "domain": "pilotnw.com",
+      "name": "Pilot Property Management",
+      "listing_model": "per-address",
+      "live_listings": 37,
+      "feed_url": "https://pilotnw.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "845 NE 66th St #506",
+        "address_full": "845 NE 66th St #506, Seattle, WA 98115",
+        "days": 48,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-26",
+        "source_url": "https://www.zillow.com/homes/845-NE-66th-St-Unit-506-Seattle,-WA-98115_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Unit 506 is on Pilot Property Management's AppFolio feed today at $1,955 (available now), and the listing page names Pilot Property Management. Zillow shows the same Seattle address and a 10/12/2026 price change to $1,955."
+      },
+      "evidence": "pilotnw.appfolio.com/listings lists 37 residential units, sorted by date posted. Zillow price history for 845 NE 66th St APT 506, Seattle, WA 98115 has latest Listed for rent on 2026-08-26 ($2,025), then price changes through $1,955 on 2026-10-12. Today 2026-10-13 minus 2026-08-26 is 48 days. Two other dated units are newer: 12728 33rd Ave NE #302 and 10295 NE 189th St #203, both Listed for rent 2026-08-28 (46 days).",
+      "unknowns": "Three AppFolio posts older than unit 506 did not yield a Listed-for-rent date: 815 S 9th St #502, Tacoma (price changes back to 2026-08-24, listed row behind Show more), 400 S 152nd St #B23, Burien, and 8225 11th Dr W #A-7, Everett (Zillow URLs did not resolve to the rental). 14309 NE Woodinville Duvall Rd #K21 shows only price changes back to 2026-07-25, so that cycle is older than 70 days and was not used."
+    }
+  ]
+}

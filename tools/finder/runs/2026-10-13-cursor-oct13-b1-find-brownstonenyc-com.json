@@ -1,0 +1,318 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13-b1-find-brownstonenyc-com",
+ "label": "cursor-oct13-b1-find-brownstonenyc-com",
+ "started": "2026-10-13T15:04:08Z",
+ "ended": "2026-10-13T15:05:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.125
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:brownstonenyc.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:brownstonenyc.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:brownstonenyc.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:brownstonenyc.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:brownstonenyc.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:brownstonenyc.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 6.844
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.994
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.033
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:brownstonenyc.com:arsene-remy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brownstonenyc.com:peter-drinkwater",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brownstonenyc.com:gustavo-dominguez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brownstonenyc.com:stephane-assoumou",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brownstonenyc.com:josh-injarit",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brownstonenyc.com:monica-jannack",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brownstonenyc.com:amadou-sanankoua",
+     "reason": "label:not_target",
+     "detail": "Managing Director, OnPoint Africa Group"
+    },
+    {
+     "id": "web:brownstonenyc.com:david-boaretto",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:brownstonenyc.com:nvalaye-kourouma",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:brownstonenyc.com:frank-mercado",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Fair Market Value Consultants"
+    },
+    {
+     "id": "web:brownstonenyc.com:bruno-surpris",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 23.25
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00086,
+  "total_usd": 0.0579,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0579,
+  "usd_per_person": 0.029
+ },
+ "timings": {
+  "total_seconds": 67.246,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.125,
+   "linkedin": 6.844,
+   "website": 36.994,
+   "extract": 0.033,
+   "label": 23.25,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-brownstonenyc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-brownstonenyc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0579,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000309,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "brownstonenyc.com",
+    "record_id": "ac9ebe32-5987-4b83-8acf-d46e0e1c3b49",
+    "identity": {
+     "attio_name": "Brownstone Nyc",
+     "site_name": "Brownstone NYC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brownstone-nyc",
+     "linkedin": "https://www.linkedin.com/company/brownstone-nyc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://brownstonenyc.com/about/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

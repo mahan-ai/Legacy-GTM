@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "a6b57100-e564-4675-8436-84aef7093c8d",
+      "domain": "risere.com",
+      "name": "RISE: A Real Estate Company",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://risesereno.com/floor-plans/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Hutchinson 1-bed at RISE Sereno",
+        "address_full": "4902 Cosmos Circle, Wimauma, FL 33598",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://leasing.risesereno.com/wimauma/rise-sereno/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "RISE Sereno's leasing page lists the Hutchinson (1 bd / 1 ba, 777 sq ft, $1,528–$1,615) and its FAQ names it among floor plans currently available. risesereno.com says the community is developed, built, and managed by RISE: A Real Estate Company, and risere.com/portfolio includes RISE Sereno."
+      },
+      "evidence": "On 2026-10-13 the RISE Sereno leasing page (embedded from risesereno.com/floor-plans/) said currently available floor plans are the Hutchinson, the Brice, the Britto, the Garde, and the Perkins. The page gives rents and a 10-weeks-free special, not a listed date.",
+      "unknowns": "No per-unit days-on-market. RISE Viera (riseviera.com) is also leasing; its floor plans were not counted. risere.com itself has no unit-level vacancy feed."
+    },
+    {
+      "account_id": "70cd42d7-9911-40a9-a9bd-d4187b47973a",
+      "domain": "burkentinerentals.com",
+      "name": "Burkentine",
+      "listing_model": "apartment-community",
+      "live_listings": 30,
+      "feed_url": "https://burkentine.com/homes-for-rent/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1 Bedroom A at Station 280",
+        "address_full": "280 Salmon Brook Street, Granby, CT 06035",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://rentstation280.com/floorplans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "burkentine.com/homes-for-rent/ lists Station 280 as for rent at 280 Salmon Brook St, Granby, CT 06035, with website https://rentstation280.com. That floor-plans page shows 1 Bedroom A (1 bed, 1 bath, 755 sq ft, starting at $2,008). The community site uses Burkentine photos and the Live Different slogan."
+      },
+      "evidence": "The homes-for-rent page's property data, read 2026-10-13, has 30 communities with listing_type for_rent. Station 280's floor-plans page is titled as available 1-, 2-, and 3-bedroom apartments and lists 10 floor plans with starting rents, with no list date.",
+      "unknowns": "No days-on-market. Only Station 280 was opened to a floor plan; the other 29 for-rent communities were not checked unit by unit. Direct requests to burkentinerentals.com returned Cloudflare 403; Exa returned the Burkentine marketing homepage for that URL, and older burkentinerentals.com community pages (Lexington, Gettysburg Ridge) describe the same communities now on burkentine.com."
+    },
+    {
+      "account_id": "a70ed78d-ae9d-40b8-9132-dfc625de4b39",
+      "domain": "lumapm.com",
+      "name": "LUMA Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.lumapm.com/communities",
+      "category": "no_days",
+      "listing": {
+        "name": "apartment 0335 at Wind Dance",
+        "address_full": "1220 Indian Run Drive, Carrollton, TX 75010",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.winddanceliving.com/floorplans/bandera",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "lumapm.com/communities lists Wind Dance in Carrollton, TX and links to winddanceliving.com, on a page that says LUMA Residential manages apartment communities. The Bandera floor plan shows apartment 0335, 1 bedroom, starting at $1,256, date available 10/8/2026."
+      },
+      "evidence": "Fetched 2026-10-13, the Bandera plan at Wind Dance lists five available apartments (0334, 0335, 0437, 1427, 0911) with future or current date-available figures and no days-on-market. The Everra Midtown Park D plan on the same day showed 0 apartments available.",
+      "unknowns": "The 10/8/2026 figure is a date available, not a listed-for-rent date, so days were not computed. Other Wind Dance floor plans and Carmel Creekside and The Brazos were not counted. The Wind Dance homepage text retrieved did not itself print the LUMA name."
+    },
+    {
+      "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+      "domain": "paramountassets.com",
+      "name": "Paramount Assets",
+      "listing_model": "mixed",
+      "live_listings": 6,
+      "feed_url": "https://paramountassets.com/availability/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 210 at Frontier Flats",
+        "address_full": "171 East Front Street, Plainfield, NJ 07060",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.frontierflats.com/floor-plans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "paramountassets.com/availability/ lists Frontier Flats as a residential vacancy, and frontierflats.com/floor-plans marks unit 210 Available and says By: Paramount Assets LLC. The same page also marks unit 216 Available."
+      },
+      "evidence": "On 2026-10-13 the Frontier Flats floor-plan grid showed units 210 and 216 Available and the other numbered units Not Available. Netherwood Flats, also on the availability page and marked By: Paramount Assets LLC, showed four Available slots. No list date is printed.",
+      "unknowns": "No days-on-market on the community sites. Central Flats, Clinton Flats, William Flats, and Halston Flats floor-plan pages did not expose unit-level availability in static HTML. Commercial spaces on the availability page were not used."
+    },
+    {
+      "account_id": "6ef9afa6-3915-40c6-8bd3-3f5b7014acc7",
+      "domain": "fortispropertygroup.com",
+      "name": "Fortis",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "fortispropertygroup.com (site name Fortis Corporate) portfolio features new-development residential projects, including Polhemus Residences described as 17 condominiums and Polhemus Townhouses as eight townhomes for sale. The about page describes Fortis as an owner, operator, and developer. No public residential rental feed was found.",
+      "unknowns": "The site is a JavaScript app, so paths like /rentals and /availability returned the same shell rather than a real page. Searches for Fortis-managed apartments returned unrelated Fort Avenue and Forte Living listings, not this firm."
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-13-cursor-oct13-precheck",
+ "label": "cursor-oct13-precheck",
+ "started": "2026-10-13T15:02:48Z",
+ "ended": "2026-10-13T15:02:58Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "identity",
+   "input": "identity",
+   "arrived": 35,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "acct:1",
+     "reason": "identity:nothing_to_write",
+     "detail": "70cd42d7-9911-40a9-a9bd-d4187b47973a name keep, linkedin keep"
+    },
+    {
+     "id": "acct:2",
+     "reason": "identity:nothing_to_write",
+     "detail": "a70ed78d-ae9d-40b8-9132-dfc625de4b39 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:3",
+     "reason": "identity:nothing_to_write",
+     "detail": "a7607ef7-df29-4032-a206-e49b0d1bca88 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:4",
+     "reason": "identity:nothing_to_write",
+     "detail": "6ef9afa6-3915-40c6-8bd3-3f5b7014acc7 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:5",
+     "reason": "identity:nothing_to_write",
+     "detail": "a2967aba-33b9-4958-84f5-c17897109edf name keep, linkedin keep"
+    },
+    {
+     "id": "acct:6",
+     "reason": "identity:nothing_to_write",
+     "detail": "a6244dfb-368e-4d29-a261-8cdb96368717 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:7",
+     "reason": "identity:nothing_to_write",
+     "detail": "a1b1090c-3e2e-4e54-bee9-3409e1f80b61 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:8",
+     "reason": "identity:nothing_to_write",
+     "detail": "a4e4b0b1-d9f6-4fa8-96c7-e7f50336c26e name keep, linkedin keep"
+    },
+    {
+     "id": "acct:9",
+     "reason": "identity:nothing_to_write",
+     "detail": "a598cb86-07e8-4e53-b8b9-a6159d601290 name retry, linkedin keep"
+    },
+    {
+     "id": "acct:10",
+     "reason": "identity:nothing_to_write",
+     "detail": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:11",
+     "reason": "identity:nothing_to_write",
+     "detail": "aa2cc6a0-a5f3-485b-a6b2-ba8219875425 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:12",
+     "reason": "identity:nothing_to_write",
+     "detail": "aafdceb7-1e8f-41c2-8d98-c894c60ab479 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:13",
+     "reason": "identity:nothing_to_write",
+     "detail": "ac1cb63c-302f-477c-9c2e-3a53f420bea7 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:14",
+     "reason": "identity:nothing_to_write",
+     "detail": "ace7710b-7c1d-43a3-8127-603d0d17b679 name keep, linkedin none"
+    },
+    {
+     "id": "acct:17",
+     "reason": "identity:nothing_to_write",
+     "detail": "aae68bad-8b10-49fd-929f-d2098cb719fe name keep, linkedin keep"
+    },
+    {
+     "id": "acct:19",
+     "reason": "identity:nothing_to_write",
+     "detail": "a766011c-ca71-4752-9c0d-db898433bc21 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:20",
+     "reason": "identity:nothing_to_write",
+     "detail": "aa79ee60-fbf3-4d2f-933c-dc48f7a8d855 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:22",
+     "reason": "identity:nothing_to_write",
+     "detail": "ac9ebe32-5987-4b83-8acf-d46e0e1c3b49 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:23",
+     "reason": "identity:nothing_to_write",
+     "detail": "ae0c0e1a-6efa-4e06-b2bc-1b28c350b245 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:24",
+     "reason": "identity:nothing_to_write",
+     "detail": "a3744ec9-4a3f-49e4-b03e-67656f285e7e name keep, linkedin keep"
+    },
+    {
+     "id": "acct:25",
+     "reason": "identity:nothing_to_write",
+     "detail": "a90879e0-472a-4b29-b890-9c320c87b4ac name keep, linkedin keep"
+    },
+    {
+     "id": "acct:26",
+     "reason": "identity:nothing_to_write",
+     "detail": "aa53dfa6-8998-450e-b477-9d01d0dceabb name keep, linkedin keep"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:0",
+     "reason": "identity:icp_set",
+     "detail": "a6b57100-e564-4675-8436-84aef7093c8d icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:15",
+     "reason": "identity:icp_set",
+     "detail": "aed5ed57-778b-4c23-9ede-ff8ee1be496f icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:16",
+     "reason": "identity:icp_set",
+     "detail": "b06f539c-3402-4fab-b7f3-389f31384d51 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:18",
+     "reason": "identity:icp_set",
+     "detail": "5e29a058-8e2d-433e-b557-c2e339bcda99 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:21",
+     "reason": "identity:icp_set",
+     "detail": "abdecc2e-86cb-430a-ac60-4b9b001bbc83 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:27",
+     "reason": "identity:icp_set",
+     "detail": "b055609a-e940-448d-bf32-c12f4e6bacde icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:28",
+     "reason": "identity:icp_set",
+     "detail": "b05d9a5c-ffcd-4a58-b14b-6cd7df959ad1 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:29",
+     "reason": "identity:icp_set",
+     "detail": "b09e5a40-ea25-4dba-8288-72e75593089b icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:30",
+     "reason": "identity:icp_set",
+     "detail": "b0dbf77d-2a49-4ca4-9a0b-2c613012e254 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:31",
+     "reason": "identity:icp_set",
+     "detail": "b13ae1a7-5a02-44c9-b518-ffb793fc84c6 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:32",
+     "reason": "identity:icp_set",
+     "detail": "b1d31085-3121-4153-9f54-dea630d158a7 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:33",
+     "reason": "identity:icp_set",
+     "detail": "b1e2de5a-3764-4940-ad40-713cbbe9bf13 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:34",
+     "reason": "identity:icp_set",
+     "detail": "b27ce829-b854-4bde-a12c-3b183f62a1cb icp_status - -> In ICP (in_icp)"
+    }
+   ],
+   "seconds": 10.201
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 10.201,
+  "by_stage": {
+   "identity": 10.201
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity": {
+   "accounts": 35,
+   "written": 13,
+   "names_fixed": 0,
+   "linkedins_fixed": 0,
+   "binned": 0,
+   "icp_set": 13,
+   "stale": 0,
+   "by_reason": {
+    "identity:nothing_to_write": 22
+   }
+  }
+ }
+}

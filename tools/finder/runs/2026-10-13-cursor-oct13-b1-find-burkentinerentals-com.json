@@ -1,0 +1,299 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13-b1-find-burkentinerentals-com",
+ "label": "cursor-oct13-b1-find-burkentinerentals-com",
+ "started": "2026-10-13T15:02:59Z",
+ "ended": "2026-10-13T15:03:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.351
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:burkentinerentals.com:E",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:burkentinerentals.com:L",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:burkentinerentals.com:A",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:burkentinerentals.com:O",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:burkentinerentals.com:X",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.132
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:burkentinerentals.com",
+     "reason": "website:redirected",
+     "detail": "burkentine.com"
+    }
+   ],
+   "seconds": 49.231
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.02
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:burkentinerentals.com:colby-swartz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:burkentinerentals.com:jesse-snyder",
+     "reason": "label:not_target",
+     "detail": "VP of Asset Management"
+    },
+    {
+     "id": "web:burkentinerentals.com:josh-fry",
+     "reason": "label:not_target",
+     "detail": "VP of Development & Construction"
+    },
+    {
+     "id": "web:burkentinerentals.com:matt-flickinger",
+     "reason": "label:not_target",
+     "detail": "VP of Land Development & Entitlement"
+    },
+    {
+     "id": "web:burkentinerentals.com:ray-grudi",
+     "reason": "label:not_target",
+     "detail": "VP of Finance & Accounting"
+    }
+   ],
+   "flags": [],
+   "seconds": 5.192
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:burkentinerentals.com",
+     "reason": "result:source_failed",
+     "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000675,
+  "total_usd": 0.0507,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0507,
+  "usd_per_person": 0.0127
+ },
+ "timings": {
+  "total_seconds": 54.926,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.351,
+   "linkedin": 0.132,
+   "website": 49.231,
+   "extract": 0.02,
+   "label": 5.192,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-burkentinerentals-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-burkentinerentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0507,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 7.3e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "burkentinerentals.com",
+    "record_id": "70cd42d7-9911-40a9-a9bd-d4187b47973a",
+    "identity": {
+     "attio_name": "Burkentine Property Management",
+     "site_name": "Burkentine",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/burkentine-builders",
+     "linkedin": "https://www.linkedin.com/company/burkentine-builders",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://burkentine.com/who-we-are/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "website": 4
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "burkentinerentals.com",
+    "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed",
+    "people_found": 4
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

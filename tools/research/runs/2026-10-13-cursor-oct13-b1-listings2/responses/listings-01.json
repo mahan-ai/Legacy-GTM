@@ -1,0 +1,39 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "a2967aba-33b9-4958-84f5-c17897109edf",
+      "domain": "boyle.com",
+      "name": "Boyle Investment Company",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://boyle.com/availability/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Boyle's availability page on 2026-10-13 lists office and retail suites plus for-sale homesites (Spring Creek Ranch Grand Manor: two homesites left). The residential filter also shows apartment communities Boyle developed: The Carrington leasing is handled by Greystar, McEwen Northside apartments are managed by Northwood Ravin (livemcewennorthside.com), Residences at Capitol View are NWR Management / Northwood Ravin, and Berry Farms' residential team was hired with Greystar. No Boyle AppFolio listings site exists.",
+      "unknowns": "The Avilla community page was not opened. Boyle's HTML pages are Cloudflare-blocked to direct fetch; availability text came from Exa. No Zillow dates were pulled because no residential rental was attributable to Boyle."
+    },
+    {
+      "account_id": "b055609a-e940-448d-bf32-c12f4e6bacde",
+      "domain": "wearep3.com",
+      "name": "P3 Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://wearep3.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 3-bed at The Pennington",
+        "address_full": "211 Pennington Avenue, Passaic, NJ 07055",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://thepenningtonnj.com/floorplans.html",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "wearep3.com's Pennington portfolio card links to https://thepenningtonnj.com/floorplans.html, and that page's footer says The Pennington is a P3 Properties community."
+      },
+      "evidence": "On 2026-10-13 the Pennington floor-plan page lists a studio available now, 4 one-bedroom units, 4 two-bedroom units, and 1 three-bedroom unit (from $4,275). No list date is shown. Riverbend at Port Imperial floor plans are also linked from wearep3.com, with several 1- and 2-bed plans priced from about $2,999, but that page does not number open units.",
+      "unknowns": "No days-on-market figure for any P3 unit. The Pennington studio is marked available now without a unit count, so it is counted as one floor plan in live_listings. Henson Creek (Temple Hills, MD) and Heron Lakes (Columbia, SC) are on the P3 portfolio, but no P3-branded unit feed was confirmed for them, so they are not in the count."
+    }
+  ]
+}

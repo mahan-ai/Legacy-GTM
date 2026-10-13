@@ -1,0 +1,273 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13-b1-find-drexelproperties-com",
+ "label": "cursor-oct13-b1-find-drexelproperties-com",
+ "started": "2026-10-13T15:05:02Z",
+ "ended": "2026-10-13T15:05:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.171
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:drexelproperties.com:E",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:drexelproperties.com:L",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:drexelproperties.com:A",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:drexelproperties.com:O",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:drexelproperties.com:X",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.103
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:drexelproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 35.629
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:drexelproperties.com",
+     "reason": "result:source_failed",
+     "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000494,
+  "total_usd": 0.0575,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0575,
+  "usd_per_person": 0.0575
+ },
+ "timings": {
+  "total_seconds": 35.911,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.171,
+   "linkedin": 0.103,
+   "website": 35.629,
+   "extract": 0.004,
+   "label": 0.004,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-drexelproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-drexelproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0575,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "drexelproperties.com",
+    "record_id": "b09e5a40-ea25-4dba-8288-72e75593089b",
+    "identity": {
+     "attio_name": "Drexel Properties",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/drexel-properties-llc",
+     "linkedin": "https://www.linkedin.com/company/drexel-properties-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.drexelproperties.com/about-drexel-properties/jeff-weinberg-bio/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "drexelproperties.com",
+    "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed",
+    "people_found": 1
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

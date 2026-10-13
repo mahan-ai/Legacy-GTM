@@ -1,0 +1,316 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13-b1-find-paramountassets-com",
+ "label": "cursor-oct13-b1-find-paramountassets-com",
+ "started": "2026-10-13T15:02:59Z",
+ "ended": "2026-10-13T15:04:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.133
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:paramountassets.com:E",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:paramountassets.com:L",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:paramountassets.com:A",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:paramountassets.com:O",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:paramountassets.com:X",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.228
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 50.795
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.025
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:paramountassets.com:richard-dunn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:paramountassets.com:howard-berman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:paramountassets.com:joseph-alesso",
+     "reason": "label:not_target",
+     "detail": "Director of Development"
+    },
+    {
+     "id": "web:paramountassets.com:deborah-vukek",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:paramountassets.com:javier-vera",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:paramountassets.com:deborah-romagnolo",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:paramountassets.com:james-snyder",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:paramountassets.com:jeffrey-beyer",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:paramountassets.com:mayura-ramakrishnan",
+     "reason": "label:not_target",
+     "detail": "Director of Corporate Accounting"
+    }
+   ],
+   "flags": [],
+   "seconds": 9.661
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:paramountassets.com",
+     "reason": "result:source_failed",
+     "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000812,
+  "total_usd": 0.0508,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0508,
+  "usd_per_person": 0.0254
+ },
+ "timings": {
+  "total_seconds": 60.842,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.133,
+   "linkedin": 0.228,
+   "website": 50.795,
+   "extract": 0.025,
+   "label": 9.661,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-paramountassets-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-paramountassets-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0508,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000143,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "paramountassets.com",
+    "record_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+    "identity": {
+     "attio_name": "Paramount Assets",
+     "site_name": "Paramount Assets",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/paramountassets",
+     "linkedin": "https://www.linkedin.com/company/paramountassets",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://paramountassets.com/about/",
+     "https://paramountassets.com/team/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "website": 2
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "paramountassets.com",
+    "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed",
+    "people_found": 2
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

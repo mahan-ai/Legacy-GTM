@@ -1,0 +1,352 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13-b1-find-wolfeandtaylor-com",
+ "label": "cursor-oct13-b1-find-wolfeandtaylor-com",
+ "started": "2026-10-13T15:04:11Z",
+ "ended": "2026-10-13T15:05:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.056
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:wolfeandtaylor.com:E",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:wolfeandtaylor.com:L",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:wolfeandtaylor.com:A",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:wolfeandtaylor.com:O",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:wolfeandtaylor.com:X",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.091
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.943
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:wolfeandtaylor.com:0",
+     "reason": "extract:site_email",
+     "detail": "sandy@wolfeandtaylor.com"
+    },
+    {
+     "id": "xr:wolfeandtaylor.com:2",
+     "reason": "extract:site_email",
+     "detail": "melissa@wolfeandtaylor.com"
+    },
+    {
+     "id": "xr:wolfeandtaylor.com:4",
+     "reason": "extract:site_email",
+     "detail": "betsy@wolfeandtaylor.com"
+    },
+    {
+     "id": "xr:wolfeandtaylor.com:5",
+     "reason": "extract:site_email",
+     "detail": "shiela@wolfeandtaylor.com"
+    },
+    {
+     "id": "xr:wolfeandtaylor.com:6",
+     "reason": "extract:site_email",
+     "detail": "steve@wolfeandtaylor.com"
+    },
+    {
+     "id": "xr:wolfeandtaylor.com:7",
+     "reason": "extract:site_email",
+     "detail": "dana@wolfeandtaylor.com"
+    }
+   ],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:wolfeandtaylor.com:sandy-bernier",
+     "reason": "label:not_target",
+     "detail": "Sales Coordinator"
+    },
+    {
+     "id": "web:wolfeandtaylor.com:ashley-christmas",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:wolfeandtaylor.com:melissa-niezabytowski",
+     "reason": "label:not_target",
+     "detail": "Rental Property Manager"
+    },
+    {
+     "id": "web:wolfeandtaylor.com:tim-scully",
+     "reason": "label:not_target",
+     "detail": "Rental Maintenance"
+    },
+    {
+     "id": "web:wolfeandtaylor.com:betsy-taylor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wolfeandtaylor.com:shiela-wall",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:wolfeandtaylor.com:steve-taylor",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:wolfeandtaylor.com:dana-wolfe",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.988
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "web:wolfeandtaylor.com:steve-taylor",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/steve-taylor-63780453"
+    },
+    {
+     "id": "web:wolfeandtaylor.com:dana-wolfe",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/dana-wolfe-71772931"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:wolfeandtaylor.com",
+     "reason": "result:source_failed",
+     "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000684,
+  "total_usd": 0.0507,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0507,
+  "usd_per_person": 0.0254
+ },
+ "timings": {
+  "total_seconds": 45.097,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.056,
+   "linkedin": 0.091,
+   "website": 30.943,
+   "extract": 0.019,
+   "label": 13.988,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-wolfeandtaylor-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-wolfeandtaylor-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-wolfeandtaylor-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0507,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000166,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wolfeandtaylor.com",
+    "record_id": "ae0c0e1a-6efa-4e06-b2bc-1b28c350b245",
+    "identity": {
+     "attio_name": "Wolfe & Taylor",
+     "site_name": "Wolfe and Taylor",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/wolfe-and-taylor-inc",
+     "linkedin": "https://www.linkedin.com/company/wolfe-and-taylor-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://wolfeandtaylor.com/our-people/",
+     "https://wolfeandtaylor.com/our-people/staff/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "website": 2
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "wolfeandtaylor.com",
+    "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed",
+    "people_found": 2
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

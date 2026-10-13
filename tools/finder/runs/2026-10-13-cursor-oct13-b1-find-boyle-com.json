@@ -1,0 +1,547 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13-b1-find-boyle-com",
+ "label": "cursor-oct13-b1-find-boyle-com",
+ "started": "2026-10-13T15:02:59Z",
+ "ended": "2026-10-13T15:04:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.128
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:boyle.com:E",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:boyle.com:L",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:boyle.com:A",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:boyle.com:O",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    },
+    {
+     "id": "pull:boyle.com:X",
+     "reason": "linkedin:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 402: {\n  \"error\": {\n    \"type\": \"concurrent-runs-limit-exceeded\",\n    \"message\": \"By launching this job you will exceed your limit of 5 concurr"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.108
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:boyle.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 44.138
+  },
+  {
+   "name": "extract",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:boyle.com:1",
+     "reason": "extract:site_email",
+     "detail": "paul@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:2",
+     "reason": "extract:site_email",
+     "detail": "bayard@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:3",
+     "reason": "extract:site_email",
+     "detail": "pfawcett@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:5",
+     "reason": "extract:site_email",
+     "detail": "mhayden@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:6",
+     "reason": "extract:site_email",
+     "detail": "henry@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:7",
+     "reason": "extract:site_email",
+     "detail": "bayardm@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:8",
+     "reason": "extract:site_email",
+     "detail": "denaf@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:9",
+     "reason": "extract:site_email",
+     "detail": "deeanneh@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:10",
+     "reason": "extract:site_email",
+     "detail": "jerraleeh@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:11",
+     "reason": "extract:site_email",
+     "detail": "tomh@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:12",
+     "reason": "extract:site_email",
+     "detail": "judl@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:13",
+     "reason": "extract:site_email",
+     "detail": "noahm@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:14",
+     "reason": "extract:site_email",
+     "detail": "sharonmc@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:15",
+     "reason": "extract:site_email",
+     "detail": "kathyp@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:16",
+     "reason": "extract:site_email",
+     "detail": "danielp@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:17",
+     "reason": "extract:site_email",
+     "detail": "jasonw@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:18",
+     "reason": "extract:site_email",
+     "detail": "ksmith@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:19",
+     "reason": "extract:site_email",
+     "detail": "garyt@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:21",
+     "reason": "extract:site_email",
+     "detail": "kevinc@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:22",
+     "reason": "extract:site_email",
+     "detail": "blessley@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:23",
+     "reason": "extract:site_email",
+     "detail": "zacht@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:24",
+     "reason": "extract:site_email",
+     "detail": "theresal@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:25",
+     "reason": "extract:site_email",
+     "detail": "kirstend@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:26",
+     "reason": "extract:site_email",
+     "detail": "mmurphy@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:27",
+     "reason": "extract:site_email",
+     "detail": "rong@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:28",
+     "reason": "extract:site_email",
+     "detail": "nickm@boyle.com"
+    }
+   ],
+   "seconds": 0.241
+  },
+  {
+   "name": "label",
+   "arrived": 30,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:boyle.com:russell-bloodworth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:paul-boyle",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:boyle.com:bayard-boyle",
+     "reason": "label:not_current",
+     "detail": "Co-Chairman Emeritus"
+    },
+    {
+     "id": "web:boyle.com:henry-morgan",
+     "reason": "label:board_or_advisor",
+     "detail": "Vice Chairman"
+    },
+    {
+     "id": "web:boyle.com:bayard-morgan",
+     "reason": "label:board_or_advisor",
+     "detail": "Vice Chairman"
+    },
+    {
+     "id": "web:boyle.com:dena-forbes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:deeanne-holland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:jerralee-hopper",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:tom-hutton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:jud-lindsey",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:boyle.com:noah-mckinney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:sharon-mitchellcocita",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:kathy-pampuro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:daniel-parker",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:boyle.com:jason-walters",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:kent-smith",
+     "reason": "label:not_target",
+     "detail": "Development Manager, and Engineer"
+    },
+    {
+     "id": "web:boyle.com:gary-thompson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:les-binkley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:kevin-clynes",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:boyle.com:zach-terhune",
+     "reason": "label:not_target",
+     "detail": "Assistant Treasurer"
+    },
+    {
+     "id": "web:boyle.com:theresa-locastro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:kirsten-desiderio",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:boyle.com:marina-murphy",
+     "reason": "label:not_target",
+     "detail": "Statewide Marketing Director"
+    },
+    {
+     "id": "web:boyle.com:nick-moorehead",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:james-toner",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:boyle.com:bo-lessley",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.103
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "web:boyle.com:phil-fawcett",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/phil-fawcett-12421211"
+    },
+    {
+     "id": "web:boyle.com:matt-hayden",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/matt-hayden-45063513"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:boyle.com",
+     "reason": "result:source_failed",
+     "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001399,
+  "total_usd": 0.0514,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0514,
+  "usd_per_person": 0.0103
+ },
+ "timings": {
+  "total_seconds": 68.718,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.128,
+   "linkedin": 0.108,
+   "website": 44.138,
+   "extract": 0.241,
+   "label": 24.103,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-boyle-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-boyle-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13-b1-find-boyle-com-site-email-facts.json",
+  "site_emails": 4,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0514,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000438,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "boyle.com",
+    "record_id": "a2967aba-33b9-4958-84f5-c17897109edf",
+    "identity": {
+     "attio_name": "Boyle Investment Company",
+     "site_name": "Boyle Investment Company",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/boyle-investment-co-tn",
+     "linkedin": "https://www.linkedin.com/company/boyle-investment-co-tn",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:actor_failed",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://boyle.com/about/memphis-team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "website": 5
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "boyle.com",
+    "detail": "linkedin:E actor_failed; linkedin:L actor_failed; linkedin:A actor_failed; linkedin:O actor_failed; linkedin:X actor_failed",
+    "people_found": 5
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

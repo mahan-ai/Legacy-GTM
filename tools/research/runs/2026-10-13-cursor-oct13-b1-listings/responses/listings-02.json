@@ -1,0 +1,105 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "aae68bad-8b10-49fd-929f-d2098cb719fe",
+      "domain": "surewaypropertymanagement.com",
+      "name": "SureWay Property Management and Realty",
+      "listing_model": "per-address",
+      "live_listings": 21,
+      "feed_url": "https://www.surewaypropertymanagement.com/new-jersey-and-pennsylvania-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "13 Grist Mill Ct",
+        "address_full": "13 Grist Mill Ct, Pemberton, NJ 08068",
+        "days": 56,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-18",
+        "source_url": "https://www.zillow.com/homes/13-Grist-Mill-Ct-Pemberton,-NJ-08068_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On SureWay's homes-for-rent page today at $4,500, 5 bed / 3.5 bath. Zillow's latest Listed for rent row is 8/18/2026 at $4,500, and the description opens 'Welcome to 13 Grist Mill Court!' which matches the firm's listing."
+      },
+      "evidence": "Zillow price history for 13 Grist Mill Ct, Pemberton, NJ 08068 shows Listed for rent on 8/18/2026 at $4,500; 2026-10-13 minus that date is 56 days. The same house is listing id 678 on SureWay's rentals page today. Older dated homes on that feed (224 Rutland Ave, 2008 Maple Ave, 16 Union St, 4521 Province Line Rd, 142 Kenwood Dr) are 70+ days.",
+      "unknowns": "126 Nathan Dr resolved on Zillow as off market, and 1034 Collings Ave and 212 E Broad St did not return a rental price history, so those three have no listed date."
+    },
+    {
+      "account_id": "aa79ee60-fbf3-4d2f-933c-dc48f7a8d855",
+      "domain": "goaltos.com",
+      "name": "Altos Realty Advisors",
+      "listing_model": "mixed",
+      "live_listings": 85,
+      "feed_url": "https://altospm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "4719 W 7th Avenue",
+        "address_full": "4719 W 7th Avenue, Denver, CO 80204",
+        "days": 32,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-11",
+        "source_url": "https://www.zillow.com/homes/4719-W-7th-Ave-Denver,-CO-80204_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listing 1193 on altospm.appfolio.com today, $2,350, 3 bd / 2.5 ba, contact Altos Realty & Property Management at wagny@goaltos.com. The Zillow page repeats that listing text, including the same fee list, and the 10/5/2026 price change to $2,350 matches the feed."
+      },
+      "evidence": "Zillow price history for 4719 W 7th Ave, Denver, CO 80204 has Listed for rent on 9/11/2026 ($2,400) and a price change to $2,350 on 10/5/2026. Days are from the latest Listed for rent row: 2026-10-13 minus 2026-09-11 is 32. Other dated Altos homes were either under 30 days (1230 Lynn Way, 9/18/2026) or 70+ days (8154 W 54th Ln listed 6/2/2026).",
+      "unknowns": "CA commercial-looking cards on altosrealty.appfolio.com (Clyde Avenue Business Park suite, 182 S Murphy 2nd floor, 690 W Fremont suite) were not counted. Several Colorado houses on the feed are off market on Zillow, so they have no listed date. goaltos.appfolio.com also shows six Des Moines apartments branded Altos Realty Advisors IA LLC."
+    },
+    {
+      "account_id": "ac9ebe32-5987-4b83-8acf-d46e0e1c3b49",
+      "domain": "brownstonenyc.com",
+      "name": "Brownstone NYC",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://brownstonenyc.com/current-opportunities/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Brownstone NYC's current-opportunities page says it has 2–4 family homes for sale and rent in Queens, Brooklyn, the Bronx, and Mt. Vernon, and the Check Listings button goes to a password page. The sales-rentals and property-management pages have no public addresses. Searches for Brownstone rentals returned other firms (brownstone.nyc, Brownstone Real Estate LLC, brownstonelistings.com), not this site.",
+      "unknowns": "Whatever is behind https://brownstonenyc.com/password/ is not visible. No public AppFolio listings subdomain was found."
+    },
+    {
+      "account_id": "a3744ec9-4a3f-49e4-b03e-67656f285e7e",
+      "domain": "ratnerpropertymanagement.com",
+      "name": "Ratner Property Management",
+      "listing_model": "per-address",
+      "live_listings": 24,
+      "feed_url": "https://ratner.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "5266 Corteen Place",
+        "address_full": "5266 Corteen Place, Unit #306, Valley Village, CA 91607",
+        "days": 25,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-18",
+        "source_url": "https://www.zillow.com/homes/5266-Corteen-Place-Valley-Village,-CA-91607_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Lowest-id card on ratner.appfolio.com today, $2,295, 2 bd / 2 ba. The listing contact is Ratner Property Management, Inc., matching the Studio City firm on ratnerpropertymanagement.com. Zillow's description states Rent: $2295 for unit 306."
+      },
+      "evidence": "Zillow price history for 5266 Corteen Pl #306, Valley Village, CA 91607 shows Listed for rent on 9/18/2026. 2026-10-13 minus that date is 25 days, under the 30-day floor, so the listing is named without a with_days claim. 4216 Mary Ellen Ave #9, also on the feed, was listed 9/22/2026 (21 days).",
+      "unknowns": "Zillow sent 12444 Chandler Blvd to the wrong city and 7141 De Longpre Ave unit 3 had no rental price history, so those units are undated. The firm's site says average days on market is 15; that is a company statistic, not a list date."
+    },
+    {
+      "account_id": "b09e5a40-ea25-4dba-8288-72e75593089b",
+      "domain": "drexelproperties.com",
+      "name": "Drexel Properties",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://drexel.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "5458 W Byron St",
+        "address_full": "5458 W Byron St, Apt 1, Chicago, IL 60641",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://drexel.appfolio.com/listings/detail/72e87ff1-63b2-45a2-b675-512a66cd68ff",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On drexel.appfolio.com today at $1,650, 2 bd / 1 ba, and the same rent and address are on drexelproperties.com/rental-listings. The AppFolio detail includes www.DrexelProperties.com."
+      },
+      "evidence": "Drexel Properties' AppFolio feed, linked from drexelproperties.com, showed 14 Chicago apartment rentals today, including 5458 W Byron St Apt 1. Zillow unit pages for those addresses returned sale estimates or the wrong city and no Listed for rent row, and Domu lists the Byron unit with no list date.",
+      "unknowns": "No listed date for any Drexel unit. The public rental-listings page also shows addresses that were not in the AppFolio HTML (for example 4850 W Henderson and 4611 N Dover), so the two pages do not fully match. HotPads results for Byron were a different building, 5354 W Byron St."
+    }
+  ]
+}
