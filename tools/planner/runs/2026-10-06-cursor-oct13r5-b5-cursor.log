@@ -1,0 +1,32 @@
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-13T17:39:28Z]
+sweep  arrived 11086  passed 0  stopped 11086
+close  arrived 0  passed 0  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-13-sweep-completed.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct13r5 --batches b5 --plan-date 2026-10-06 --apply   [2026-10-13T17:40:23Z]
+Traceback (most recent call last):
+  File "/workspace/context/process/workflows/batch/pick.py", line 121, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/context/process/workflows/batch/pick.py", line 67, in main
+    picked, _ = accounts_mod.pick_accounts(attio, 400, today=date.fromisoformat(a.plan_date), stage=stage,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tools/planner/accounts.py", line 425, in pick_accounts
+    universe = load_universe(attio)
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tools/planner/accounts.py", line 64, in load_universe
+    people = attio.referencing(PEOPLE, 'company', ids, target_object=COMPANIES)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tools/ingest/attio.py", line 165, in referencing
+    out.extend(self.query(obj, {"$or": [
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tools/ingest/attio.py", line 120, in query
+    page = self._request("POST", f"/objects/{obj}/records/query", body)["data"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tools/ingest/attio.py", line 109, in _request
+    raise AttioError(f"{method} {path} failed after {retries} attempts: {last}")
+tools.ingest.attio.AttioError: POST /objects/people/records/query failed after 5 attempts: 429: {"status_code":429,"type":"rate_limit_error","code":"rate_limit_exceeded","message":"Query complexity rate limit exceeded. Please reduce the frequency at which complex filters and sorts are used."}
+[exit 1]
