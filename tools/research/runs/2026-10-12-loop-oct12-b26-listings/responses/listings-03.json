@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "9d0e759c-8369-42e4-b46b-bd9f08faeacd",
+      "domain": "choosegreco.com",
+      "name": "Greco",
+      "listing_model": "apartment-community",
+      "live_listings": 13,
+      "feed_url": "https://www.revelapts.com/floorplans",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Revel",
+        "address_full": "1300 West Lake Street, Minneapolis, MN 55408",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.revelapts.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Revel is listed as a Greco-managed community on choosegreco.com/revel; Revel's own site (revelapts.com) and RentCafe/Apartments.com both show several 1-bed units available now."
+      },
+      "evidence": "Greco's site lists Revel (1300 West Lake Street, Minneapolis) as one of its managed communities; Revel's own floor plans page and third-party aggregators (RentCafe, Apartments.com) show several 1-bed units available now, with no per-unit days-on-market figure since it is an apartment community.",
+      "unknowns": "No explicit days-on-market figure exists for apartment-community unit listings; exact current unit count fluctuates day to day."
+    },
+    {
+      "account_id": "9f365087-d356-4996-96e4-f5ce1b4722ec",
+      "domain": "walk2campus.com",
+      "name": "Walk2Campus Properties",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://www.walk2campus.com/Chattanooga",
+      "category": "no_days",
+      "listing": {
+        "name": "418 Vine St",
+        "address_full": "418 Vine St, Chattanooga, TN 37403",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.walk2campus.com/Chattanooga",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Walk2Campus's own Chattanooga market page (walk2campus.com/Chattanooga) without a 'LEASED' tag, alongside their other off-campus student housing addresses."
+      },
+      "evidence": "walk2campus.com/Chattanooga lists 418 Vine St as an available off-campus property (1, 2 & 3 Bedroom) with no 'LEASED' banner, unlike 615 Houston St and 908 Oak St which are marked leased on the same page. Zillow shows 418 Vine St #5 as currently off-market with no active rental price history, so no days-on-market figure could be sourced.",
+      "unknowns": "No explicit listed-date or days-on-market source was found for any Walk2Campus address checked; could not determine which of their many live per-address listings (across multiple college markets) is actually the oldest."
+    },
+    {
+      "account_id": "9f41e0c8-24a0-4703-877b-6fb756236115",
+      "domain": "lakestoneproperties.com",
+      "name": "Lakestone Properties",
+      "listing_model": "mixed",
+      "live_listings": 35,
+      "feed_url": "https://www.fizbo.me/pm/fab0fb8a-b95c-4e35-a2b8-807f527aa640",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Waubesa Villages",
+        "address_full": "4608 Siggelkow Rd, McFarland, WI 53558",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.lakestoneproperties.com/waubesa-villages",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Fizbo aggregator lists 4608 Siggelkow Rd units as 'via Lakestone', and Lakestone's own site (lakestoneproperties.com/waubesa-villages) lists 4604/4606/4608 Siggelkow Rd, McFarland WI as its Waubesa Villages community."
+      },
+      "evidence": "Fizbo's Lakestone feed (37 listings, 35 available now) shows multiple available 2-bed/2-bath units at 4608 Siggelkow Rd, which is Lakestone's own Waubesa Villages community per lakestoneproperties.com/waubesa-villages. Zillow resolves 4608 Siggelkow Rd #103 to 'Off market' with no active rental price history, so no days figure could be sourced.",
+      "unknowns": "Could not source an explicit listed-date or days-on-market figure for any Lakestone unit; Zillow pages for 4608 Siggelkow Rd and 1601 Hoel Ave returned no matching live rental listing data."
+    },
+    {
+      "account_id": "a04cb9fa-c17e-4a97-b5d1-dc00dc84b57d",
+      "domain": "ansoniapm.com",
+      "name": "Ansonia Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://villagesatcanterfield.com/floorplans/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Villages at Canterfield",
+        "address_full": "50 Canterfield Pkwy E, West Dundee, IL 60118",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://villagesatcanterfield.com/floorplans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Villages at Canterfield is listed on ansoniaproperties.com/portfolio (same site/firm as ansoniapm.com - identical title, description and Property Management page) as a current Ansonia-managed residential community with a link to its own Community Website, which shows 1-bed (floor plan A) units available now."
+      },
+      "evidence": "ansoniapm.com's homepage content (title, meta description, Property Management page) is identical to ansoniaproperties.com, confirming the same firm. That firm's portfolio page lists Villages at Canterfield (50 Canterfield Pkwy E, West Dundee, IL) as a current residential community; its own leasing site (villagesatcanterfield.com) and Zillow's community page both show 1-bed floor plan A units available now, with no per-unit days-on-market figure since it is an apartment community.",
+      "unknowns": "ansoniapm.com's own /portfolio and /current-offerings subpages timed out on direct fetch (CRAWL_TIMEOUT), so the portfolio list was confirmed via the ansoniaproperties.com mirror of the same site; exact current unit count at Villages at Canterfield fluctuates."
+    },
+    {
+      "account_id": "a0dfe766-b767-4c58-87ad-cb22af68db7d",
+      "domain": "rentwithheirloom.com",
+      "name": "Heirloom Property Management",
+      "listing_model": "per-address",
+      "live_listings": 62,
+      "feed_url": "https://heirloompm.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2507 Branch St",
+        "address_full": "2507 Branch St, Duluth, MN 55812",
+        "days": 46,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-27",
+        "source_url": "https://www.zillow.com/homes/2507-Branch-St-Duluth,-MN-55812_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "2507 Branch St, Duluth, MN 55812 appears on Heirloom's own AppFolio listings feed (heirloompm.appfolio.com/listings/listings), with the exact address matching."
+      },
+      "evidence": "Heirloom's AppFolio feed (62 live listings) includes 2507 Branch St, Duluth, MN 55812 as a current available listing (available Nov 10 2026, short-term lease). Zillow's price history for that address shows 'Listed for rent' on 8/27/2026 at $2,550 (later a price change to $2,495 on 9/17/2026), giving 46 days as of 2026-10-12, under the 70-day cutoff. A second checked candidate, 1310 E 10th St, was listed 9/2/2026 (40 days), making Branch St the older of the two confirmed, dated candidates.",
+      "unknowns": "Only checked days for a handful of Heirloom's 62 live addresses; 607 Leicester Ave, 901 W 6th St, 507 N 1st Ave W, 104 Morley Pkwy, 622 E 8th St and 1703 N 22nd St all returned no matching Zillow rental price-history data, so an even older under-70-day listing may exist among the untested addresses."
+    }
+  ]
+}

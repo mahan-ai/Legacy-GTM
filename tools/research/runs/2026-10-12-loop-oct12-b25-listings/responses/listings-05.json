@@ -1,0 +1,27 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "99bb69d8-706b-4a11-86d5-73a463dc78dc",
+      "domain": "clintonmanagement.com",
+      "name": "Clinton Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.clintonmanagement.com/project/ohm/",
+      "category": "no_days",
+      "listing": {
+        "name": "Ohm",
+        "address_full": "312 11th Avenue, New York, NY 10001",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://streeteasy.com/building/ohm-312-11th-avenue-new_york?unit_type=rentals",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "clintonmanagement.com/project/ohm/ names OHM (312 11th Ave, West Chelsea) as one of its own managed buildings, with an 'Availabilities' link out to ohmny.com. StreetEasy's Ohm building page lists multiple currently available rental units each marked 'Listing by Clinton Management', with the leasing team shown as 'Clinton Management' at the same 312 11th Avenue office."
+      },
+      "evidence": "clintonmanagement.com/project/ohm/ describes OHM as a 369-unit mixed-income rental building in West Chelsea with an Availabilities link; streeteasy.com/building/ohm-312-11th-avenue-new_york (checked today) lists several available units attributed to leasing team 'Clinton Management' at that address; a separate aggregator, nybits.com/managers/clinton_mgmt.html, independently listed a '1-Bedroom at Ohm' no-fee ad at $5,695/month 'Posted 3 days ago', corroborating that Ohm has live turnover under Clinton Management.",
+      "unknowns": "No explicit 30-69 day listed-date signal was found for Ohm or any other Clinton Management building. The only day-counts seen (via nybits.com: 3, 4, 4, 5, and 8 days ago across Clinton Management's buildings) are all under 30, so per the field rule this falls to no_days rather than with_days. A direct Zillow fetch for 312 11th Ave, NY 10001 returned a Zestimate page with no price-history 'Listed for rent' date. Did not check Clinton Management's other individual buildings (e.g. at 42-06 235th Street, Douglaston) for an older, 30-69-day listing."
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-balkebrown-com",
+ "label": "loop-oct12-b25-find-balkebrown-com",
+ "started": "2026-10-12T19:02:39Z",
+ "ended": "2026-10-12T19:03:50Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.536
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:balkebrown.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:balkebrown.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:balkebrown.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.853
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 45.751
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.026
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:balkebrown.com:ACwAAAPAvLoBJ6sSoagt8lHyMIJMtEJwfA4MYIc",
+     "reason": "label:not_target",
+     "detail": "Vice President - Accounting and Finance"
+    },
+    {
+     "id": "li:balkebrown.com:ACwAAAKOJH4BXY0GUOGSz8qCsgKRSa2bCI5ahok",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:balkebrown.com:ACwAAAtvMosBg6GcqBMSQ3OyMKiIWhlNKymr-L4",
+     "reason": "label:not_target",
+     "detail": "Senior Commercial Property Manager"
+    },
+    {
+     "id": "web:balkebrown.com:liz-behan",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:balkebrown.com:peggy-steck",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:balkebrown.com:quinton-latimeryoung",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:balkebrown.com:shelly-miller",
+     "reason": "label:not_target",
+     "detail": "Client Relations Coordinator/Property Administrator"
+    },
+    {
+     "id": "web:balkebrown.com:stacey-bealke",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:balkebrown.com:ken-eveker",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:balkebrown.com:rene-pellerin",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:balkebrown.com:tom-fakonas",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "web:balkebrown.com:guy-todd",
+     "reason": "label:not_target",
+     "detail": "Commercial Controller"
+    },
+    {
+     "id": "web:balkebrown.com:phillip-caldwell",
+     "reason": "label:not_target",
+     "detail": "2B Residential Controller"
+    },
+    {
+     "id": "web:balkebrown.com:laura-pellegrini",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:balkebrown.com:dave-smith",
+     "reason": "label:not_target",
+     "detail": "Lead Service Technician"
+    },
+    {
+     "id": "web:balkebrown.com:kelly-hunyar",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 10.858
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:balkebrown.com:mike-donovan",
+     "reason": "merge:duplicate",
+     "detail": "li:balkebrown.com:ACwAAAHv-DcBWSnBtloajFwTaxGyxIPfPBWfJJU"
+    },
+    {
+     "id": "web:balkebrown.com:steve-brown",
+     "reason": "merge:duplicate",
+     "detail": "li:balkebrown.com:ACwAAAYgWq0BhlhLM5bNOXo8C1MmHBxb3l2jOWY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:balkebrown.com:ACwAAAYgWq0BhlhLM5bNOXo8C1MmHBxb3l2jOWY",
+     "reason": "merge:name_variant",
+     "detail": "Steve Brown (web:balkebrown.com:steve-brown)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.086,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000701,
+  "total_usd": 0.0867,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0867,
+  "usd_per_person": 0.0144
+ },
+ "timings": {
+  "total_seconds": 69.025,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.536,
+   "linkedin": 10.853,
+   "website": 45.751,
+   "extract": 0.026,
+   "label": 10.858,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-balkebrown-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-balkebrown-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0867,
+   "by_kind": {
+    "persona_profile": 0.086,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000189,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "balkebrown.com",
+    "record_id": "91f99a6b-9425-43ef-a86e-4bdaf3b92077",
+    "identity": {
+     "attio_name": "Balke Brown Transwestern",
+     "site_name": "Balke Brown Transwestern",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/balke-brown-associates",
+     "linkedin": "https://www.linkedin.com/company/balke-brown-associates",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.balkebrown.com/contact/",
+     "https://www.balkebrown.com/team/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,490 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-utopiamanagement-com",
+ "label": "loop-oct12-b26-find-utopiamanagement-com",
+ "started": "2026-10-12T19:07:56Z",
+ "ended": "2026-10-12T19:09:17Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.55
+  },
+  {
+   "name": "linkedin",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:utopiamanagement.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:utopiamanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:utopiamanagement.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:utopiamanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:utopiamanagement.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:utopiamanagement.com:E:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:utopiamanagement.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:utopiamanagement.com:A:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:utopiamanagement.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:utopiamanagement.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:utopiamanagement.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/utopia-management -> https://www.linkedin.com/company/utopiamanagementsd"
+    }
+   ],
+   "seconds": 16.637
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:utopiamanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 54.44
+  },
+  {
+   "name": "extract",
+   "arrived": 39,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "xr:utopiamanagement.com:1",
+     "reason": "extract:title_not_near_name",
+     "detail": "Stephanie Hartsook / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:2",
+     "reason": "extract:title_not_near_name",
+     "detail": "Kelly Maloney / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:3",
+     "reason": "extract:title_not_near_name",
+     "detail": "Autumn Sweeney / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:4",
+     "reason": "extract:title_not_near_name",
+     "detail": "Troy Harsh / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:5",
+     "reason": "extract:title_not_near_name",
+     "detail": "Michael Olsen / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:6",
+     "reason": "extract:title_not_near_name",
+     "detail": "Sara Miller / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:7",
+     "reason": "extract:title_not_near_name",
+     "detail": "Colin Keating / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:8",
+     "reason": "extract:title_not_near_name",
+     "detail": "Evan Shaddle / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:9",
+     "reason": "extract:title_not_near_name",
+     "detail": "Saul Salcedo / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:10",
+     "reason": "extract:title_not_near_name",
+     "detail": "Lindsey Sawyer / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:11",
+     "reason": "extract:title_not_near_name",
+     "detail": "Ryan Schlesier / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:12",
+     "reason": "extract:title_not_near_name",
+     "detail": "Pete Evering / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:13",
+     "reason": "extract:title_not_near_name",
+     "detail": "Reeanne Chavez / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:14",
+     "reason": "extract:title_not_near_name",
+     "detail": "Kim Sutton / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:15",
+     "reason": "extract:title_not_near_name",
+     "detail": "Korin Gower / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:16",
+     "reason": "extract:title_not_near_name",
+     "detail": "Vanessa Palacios / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:17",
+     "reason": "extract:title_not_near_name",
+     "detail": "Danielle Jones / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:18",
+     "reason": "extract:title_not_near_name",
+     "detail": "Jason Payne / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:19",
+     "reason": "extract:title_not_near_name",
+     "detail": "Samantha Middleton / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:20",
+     "reason": "extract:title_not_near_name",
+     "detail": "Grant Moseley / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:21",
+     "reason": "extract:title_not_near_name",
+     "detail": "Nicole Knight / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:22",
+     "reason": "extract:title_not_near_name",
+     "detail": "Brian Nicolson / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:23",
+     "reason": "extract:title_not_near_name",
+     "detail": "Denny Valentine / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:24",
+     "reason": "extract:title_not_near_name",
+     "detail": "Karen McKenzie / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:25",
+     "reason": "extract:title_not_near_name",
+     "detail": "Amy Breting-Krutsinger / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:26",
+     "reason": "extract:title_not_near_name",
+     "detail": "Marissa Garcia / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:27",
+     "reason": "extract:title_not_near_name",
+     "detail": "Amanda Green / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:28",
+     "reason": "extract:title_not_near_name",
+     "detail": "Nancy Lopez / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:29",
+     "reason": "extract:title_not_near_name",
+     "detail": "Makenzie Salcedo / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:30",
+     "reason": "extract:title_not_near_name",
+     "detail": "Susan Schwartz / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:31",
+     "reason": "extract:title_not_near_name",
+     "detail": "Alexandra Dapkus / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:32",
+     "reason": "extract:title_not_near_name",
+     "detail": "Emma Hughes / Office Managers"
+    },
+    {
+     "id": "xr:utopiamanagement.com:34",
+     "reason": "extract:title_not_near_name",
+     "detail": "Tim Cairns / Real Estate Agents"
+    },
+    {
+     "id": "xr:utopiamanagement.com:35",
+     "reason": "extract:title_not_near_name",
+     "detail": "Melinda Del Conte / Real Estate Agents"
+    },
+    {
+     "id": "xr:utopiamanagement.com:36",
+     "reason": "extract:title_not_near_name",
+     "detail": "Sarah Gillen / Real Estate Agents"
+    },
+    {
+     "id": "xr:utopiamanagement.com:37",
+     "reason": "extract:title_not_near_name",
+     "detail": "Ryan Donigan / Real Estate Agents"
+    },
+    {
+     "id": "xr:utopiamanagement.com:38",
+     "reason": "extract:title_not_near_name",
+     "detail": "Melina Daniels / Real Estate Agents"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.059
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "web:utopiamanagement.com:jennifer-mydland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:utopiamanagement.com:eric-olsen",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 8.06
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000911,
+  "total_usd": 0.1009,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.1009,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 79.746,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.55,
+   "linkedin": 16.637,
+   "website": 54.44,
+   "extract": 0.059,
+   "label": 8.06,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-utopiamanagement-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-utopiamanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1009,
+   "by_kind": {
+    "persona_profile": 0.1,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000111,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "utopiamanagement.com",
+    "record_id": "a06c6b25-9295-4198-97ae-efd463d77087",
+    "identity": {
+     "attio_name": "Utopia Management",
+     "site_name": "Utopia Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/utopia-management",
+     "linkedin": "https://www.linkedin.com/company/utopiamanagementsd",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/utopiamanagementsd; repair: homepage https://www.linkedin.com/company/utopia-management -> https://www.linkedin.com/company/utopiamanagementsd",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://utopiamanagement.com/about-us"
+    ],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "utopiamanagement.com",
+     "old": "https://www.linkedin.com/company/utopia-management",
+     "new": "https://www.linkedin.com/company/utopiamanagementsd",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

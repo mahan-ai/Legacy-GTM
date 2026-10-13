@@ -1,0 +1,288 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-jmrealty-org",
+ "label": "loop-oct12-b25-find-jmrealty-org",
+ "started": "2026-10-12T19:04:53Z",
+ "ended": "2026-10-12T19:07:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.511
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:jmrealty.org:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:jmrealty.org:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:jmrealty.org:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:jmrealty.org:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:jmrealty.org:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/j)"
+    }
+   ],
+   "seconds": 68.199
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:jmrealty.org",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:jmrealty.org",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 60.804
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:jmrealty.org:ACwAAABs5bYBt8E37rEiNhD6SCv6sr2wMPrYTuE",
+     "reason": "label:company_mismatch",
+     "detail": "J&M Realty corp"
+    },
+    {
+     "id": "li:jmrealty.org:ACwAAABs5bYBt8E37rEiNhD6SCv6sr2wMPrYTuE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jmrealty.org:ACwAAAEsgGYBqNrLwQ8KlZKnWM4omgL30WSRkOw",
+     "reason": "label:company_mismatch",
+     "detail": "J&M Realty "
+    },
+    {
+     "id": "li:jmrealty.org:ACwAAAEsgGYBqNrLwQ8KlZKnWM4omgL30WSRkOw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 4.57
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000257,
+  "total_usd": 0.0723,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0723,
+  "usd_per_person": 0.0362
+ },
+ "timings": {
+  "total_seconds": 134.084,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.511,
+   "linkedin": 68.199,
+   "website": 60.804,
+   "extract": 0.0,
+   "label": 4.57,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-jmrealty-org-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-jmrealty-org-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0723,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "exa_company": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 7.1e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jmrealty.org",
+    "record_id": "95adc899-75dc-4584-9506-df65cb95e318",
+    "identity": {
+     "attio_name": "J&m Realty Services",
+     "site_name": "J&M Realty Services Corp.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/j&m-realty-services",
+     "linkedin": "https://www.linkedin.com/company/j&m-realty-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/j)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

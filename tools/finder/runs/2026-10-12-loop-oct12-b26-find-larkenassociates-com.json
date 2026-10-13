@@ -1,0 +1,318 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-larkenassociates-com",
+ "label": "loop-oct12-b26-find-larkenassociates-com",
+ "started": "2026-10-12T19:07:04Z",
+ "ended": "2026-10-12T19:08:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.53
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:larkenassociates.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:larkenassociates.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:larkenassociates.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.954
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.707
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:larkenassociates.com:ACwAABK6quYBoQ_RTcOc3_w_knB4wkWvYepytjs",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "li:larkenassociates.com:ACwAAA4MUw8Bw2Gw4mlCBd72-EmRe6lY9ouJTLA",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Marketing"
+    },
+    {
+     "id": "web:larkenassociates.com:larry-gardner",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:larkenassociates.com:melissa-nascimento",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Marketing"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:larkenassociates.com:ACwAAALzHFUBJn-Z5bujiXVrepjwAko9z_CmRPE",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:larkenassociates.com:ACwAAAJuu9IBz4Sjqe_bfNPir6NC7BiZxlArYKA",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 16.987
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:larkenassociates.com:david-eickmeyer",
+     "reason": "merge:duplicate",
+     "detail": "li:larkenassociates.com:ACwAAAFGfbUBdTez5i8gPrUFPY8xDTLDOjamX1o"
+    },
+    {
+     "id": "web:larkenassociates.com:david-gardner",
+     "reason": "merge:duplicate",
+     "detail": "li:larkenassociates.com:ACwAAASyt4sB2no1crgvITeDTD-WoAfdBHrE8XQ"
+    },
+    {
+     "id": "web:larkenassociates.com:victor-kelly",
+     "reason": "merge:duplicate",
+     "detail": "li:larkenassociates.com:ACwAAAJuu9IBz4Sjqe_bfNPir6NC7BiZxlArYKA"
+    },
+    {
+     "id": "web:larkenassociates.com:david-iacobucci",
+     "reason": "merge:duplicate",
+     "detail": "li:larkenassociates.com:ACwAAAFZ0L4BcN67QhAoZ6s5hsMtW9J5ZujrK3Y"
+    },
+    {
+     "id": "web:larkenassociates.com:jessica-heckman",
+     "reason": "merge:duplicate",
+     "detail": "li:larkenassociates.com:ACwAABQeMV0BXtzEGukaIE4_bgeg1WEir4Nz-wA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:larkenassociates.com:ACwAAAJuu9IBz4Sjqe_bfNPir6NC7BiZxlArYKA",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of leasing"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.106,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000686,
+  "total_usd": 0.1067,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.1067,
+  "usd_per_person": 0.0082
+ },
+ "timings": {
+  "total_seconds": 60.2,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.53,
+   "linkedin": 10.954,
+   "website": 31.707,
+   "extract": 0.021,
+   "label": 16.987,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-larkenassociates-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-larkenassociates-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1067,
+   "by_kind": {
+    "persona_profile": 0.106,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000214,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "larkenassociates.com",
+    "record_id": "9d67a25e-84f4-4d4c-8592-c97803cf8444",
+    "identity": {
+     "attio_name": "Larken Associates",
+     "site_name": "Larken Associates",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/larken-associates",
+     "linkedin": "https://www.linkedin.com/company/larken-associates",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.larkenassociates.com/leadership"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 5,
+   "linkedin": 6,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

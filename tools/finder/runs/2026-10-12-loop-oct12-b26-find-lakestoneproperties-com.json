@@ -1,0 +1,349 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-lakestoneproperties-com",
+ "label": "loop-oct12-b26-find-lakestoneproperties-com",
+ "started": "2026-10-12T19:09:20Z",
+ "ended": "2026-10-12T19:10:17Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.437
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:lakestoneproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:lakestoneproperties.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:lakestoneproperties.com:O",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:lakestoneproperties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.982
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.425
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:lakestoneproperties.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Brian / Real Estate Development"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Cody / Security"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Simon / Security"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Brett / Acquisitions and Development"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Alyssa / Director of Operations"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:5",
+     "reason": "extract:incomplete_name",
+     "detail": "Chad / General Contractor"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "Renee / Property Management"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:7",
+     "reason": "extract:incomplete_name",
+     "detail": "Jess / Property Management"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:8",
+     "reason": "extract:incomplete_name",
+     "detail": "Aaron / Accounting"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:9",
+     "reason": "extract:incomplete_name",
+     "detail": "Mitch / Maintenance Manager"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:10",
+     "reason": "extract:incomplete_name",
+     "detail": "Brooke / Lakestone Storage Manager"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:11",
+     "reason": "extract:incomplete_name",
+     "detail": "Kim / Accounting"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:12",
+     "reason": "extract:incomplete_name",
+     "detail": "Leslie / Marketing and Events"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:13",
+     "reason": "extract:incomplete_name",
+     "detail": "Tim / Maintenance"
+    },
+    {
+     "id": "xr:lakestoneproperties.com:14",
+     "reason": "extract:incomplete_name",
+     "detail": "Norm / Maintenance"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:lakestoneproperties.com:ACwAAGhEUsQB8wI4U2mWe_SCV8L7B8rrC2i19CQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lakestoneproperties.com:ACwAAAPAuOIBJPdeoloGCbkQwlooWlX520RxU0w",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lakestoneproperties.com:ACwAAAPAuOIBJPdeoloGCbkQwlooWlX520RxU0w",
+     "reason": "label:company_mismatch",
+     "detail": "SHL Ventures, Inc."
+    },
+    {
+     "id": "li:lakestoneproperties.com:ACwAAAFNoBoBPGt0489WEkH5IWCgFWzV9puaZno",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.182
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.082,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000716,
+  "total_usd": 0.0827,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0827,
+  "usd_per_person": 0.0207
+ },
+ "timings": {
+  "total_seconds": 55.03,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.437,
+   "linkedin": 10.982,
+   "website": 30.425,
+   "extract": 0.004,
+   "label": 13.182,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-lakestoneproperties-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-lakestoneproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0827,
+   "by_kind": {
+    "persona_profile": 0.082,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000181,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lakestoneproperties.com",
+    "record_id": "9f41e0c8-24a0-4703-877b-6fb756236115",
+    "identity": {
+     "attio_name": "Lakestone Properties",
+     "site_name": "Lakestone Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lakestoneproperties",
+     "linkedin": "https://www.linkedin.com/company/lakestoneproperties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

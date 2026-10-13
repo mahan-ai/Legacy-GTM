@@ -1,0 +1,302 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-apartmentsinportlandmaine-com",
+ "label": "loop-oct12-b25-find-apartmentsinportlandmaine-com",
+ "started": "2026-10-12T19:05:46Z",
+ "ended": "2026-10-12T19:06:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.713
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:apartmentsinportlandmaine.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:apartmentsinportlandmaine.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 16.016
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.317
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:apartmentsinportlandmaine.com:ACwAAGIV17UBlqrgBDjldnDvOAJcf2PomCMVcVs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:apartmentsinportlandmaine.com:ACwAAAHajTEBvTjqs6Z7ICkolLqUWaTP6RPECMQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:apartmentsinportlandmaine.com:ACwAADIskrAB6A3p1Ob70idpR4AULuwttvWyzFw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:apartmentsinportlandmaine.com:ACwAAAp7JR4B7ynFsFI_DRbApQd9DjpPpTb-E5I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:apartmentsinportlandmaine.com:kathryn-wallace",
+     "reason": "label:board_or_advisor",
+     "detail": "Chair Manager"
+    },
+    {
+     "id": "web:apartmentsinportlandmaine.com:jerry-edwards",
+     "reason": "label:not_target",
+     "detail": "Sales Manager"
+    },
+    {
+     "id": "web:apartmentsinportlandmaine.com:virginia-holland",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "web:apartmentsinportlandmaine.com:donald-douglas",
+     "reason": "label:not_target",
+     "detail": "Marketing Strategist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:apartmentsinportlandmaine.com:ACwAABlvsYABfD0KWuvDK6Ua0hBa9IdHJiXy1B8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.87
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:apartmentsinportlandmaine.com:ACwAAGoW3oAB-rmSnzIl6Y2WRX24XeUnbNOPv8w",
+     "reason": "merge:duplicate",
+     "detail": "li:apartmentsinportlandmaine.com:ACwAAAQcza0BUp_z6hPCYBqBZ3W50kY42s6ZnYY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:apartmentsinportlandmaine.com:ACwAAGoW3oAB-rmSnzIl6Y2WRX24XeUnbNOPv8w",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:apartmentsinportlandmaine.com:ACwAAAQcza0BUp_z6hPCYBqBZ3W50kY42s6ZnYY"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.09,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000544,
+  "total_usd": 0.0905,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0905,
+  "usd_per_person": 0.0226
+ },
+ "timings": {
+  "total_seconds": 61.92,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.713,
+   "linkedin": 16.016,
+   "website": 25.317,
+   "extract": 0.004,
+   "label": 19.87,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-apartmentsinportlandmaine-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-apartmentsinportlandmaine-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0905,
+   "by_kind": {
+    "persona_profile": 0.09,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000285,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "apartmentsinportlandmaine.com",
+    "record_id": "99821f23-2e0c-4094-adfc-9276ec810433",
+    "identity": {
+     "attio_name": "Dirigo Management Company",
+     "site_name": "Dirigo Management Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dirigo-management-company",
+     "linkedin": "https://www.linkedin.com/company/dirigo-management-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'apartmentsinportlandmaine'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.apartmentsinportlandmaine.com/team/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

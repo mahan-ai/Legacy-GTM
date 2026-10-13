@@ -1,0 +1,1828 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-12-loop-oct12-b26-openers",
+ "label": "loop-oct12-b26-openers",
+ "started": "2026-10-12T22:06:46Z",
+ "today": "2026-10-12",
+ "source": "tools/planner/runs/2026-10-06-loop-oct12-b26-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-12-loop-oct12-b26-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "6168ac0d-c475-45d2-9642-65386b530c34": {
+   "record_id": "6168ac0d-c475-45d2-9642-65386b530c34",
+   "account_id": "9e3c0000-6281-4acf-9c0d-bd89c14a49c5",
+   "first_name": "Dennis",
+   "job_title": "owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rossmanrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "4710 SE 6th Ave #3",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9e3c0000-6281-4acf-9c0d-bd89c14a49c5",
+     "domain": "rossmanrealty.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Rossman's AppFolio feed shows ~15 live listings (duplexes, apartments, single-family homes) in Cape Coral/Lehigh Acres/Fort Myers, FL, each naming Rossman Realty Property Management as manager. Checked Zillow price history for 7 of the oldest-looking units: 4710 SE 6th Ave #3 last 'Listed for rent' 9/22/2026 (20 days, under the 30-day with_days floor); 708 SE 47th St #2 last listed 2/10/2026 (244 days, excluded); 3514 NE 12th Ct last listed 5/20/2026 (145 days, excluded); 17 NE 16th Pl last listed 7/21/2026 (83 days, excluded, 70+); 1350 Hanton Ave listed today 10/12/2026 (0 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9e3c0000-6281-4acf-9c0d-bd89c14a49c5",
+     "domain": "rossmanrealty.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "4710 SE 6th Ave #3",
+     "source_url": "https://www.zillow.com/homes/4710-SE-6th-Ave-203-Cape-Coral,-FL-33904_rb/",
+     "evidence": "Listed on Rossman's own AppFolio feed (rossmanrealty.appfolio.com/listings/listings), which names 'Rossman Realty Property Management' in the listing description; Zillow's rental listing for the same address/unit carries the same manager-attribution text. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "12",
+    "15",
+    "16",
+    "17",
+    "20",
+    "21",
+    "22",
+    "30",
+    "47",
+    "70",
+    "83",
+    "145",
+    "244",
+    "708",
+    "1350",
+    "2026",
+    "3514",
+    "4710"
+   ],
+   "body": ""
+  },
+  "0961e9ac-7ecb-42c9-91e5-22b6b5ede1c1": {
+   "record_id": "0961e9ac-7ecb-42c9-91e5-22b6b5ede1c1",
+   "account_id": "9d0e759c-8369-42e4-b46b-bd9f08faeacd",
+   "first_name": "Michelle",
+   "job_title": "Property & Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "choosegreco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Revel",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9d0e759c-8369-42e4-b46b-bd9f08faeacd",
+     "domain": "choosegreco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Greco's site lists Revel (1300 West Lake Street, Minneapolis) as one of its managed communities; Revel's own floor plans page and third-party aggregators (RentCafe, Apartments.com) show several 1-bed units available now, with no per-unit days-on-market figure since it is an apartment community."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9d0e759c-8369-42e4-b46b-bd9f08faeacd",
+     "domain": "choosegreco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 1-bed at Revel",
+     "source_url": "https://www.revelapts.com/floorplans",
+     "evidence": "Revel is listed as a Greco-managed community on choosegreco.com/revel; Revel's own site (revelapts.com) and RentCafe/Apartments.com both show several 1-bed units available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "1300"
+   ],
+   "body": ""
+  },
+  "25d7593d-23b5-4ca6-ac46-fa25cdf10b60": {
+   "record_id": "25d7593d-23b5-4ca6-ac46-fa25cdf10b60",
+   "account_id": "9bd0e247-97ea-49a7-84a3-fdc7bf8bbf61",
+   "first_name": "Zach",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "assetmgmtgrp.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Royal Park Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9bd0e247-97ea-49a7-84a3-fdc7bf8bbf61",
+     "domain": "assetmgmtgrp.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; assetmgmtgrp.com/property/royal-park-apartments/ is one of AMG's own listed multifamily properties; rentamg.com, AMG's RENTCafe leasing site sharing the same 6320 Lamar Avenue, Overland Park address, is the firm's own live feed but renders featured-property availability via JavaScript, so no per-unit days figure could be extracted."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9bd0e247-97ea-49a7-84a3-fdc7bf8bbf61",
+     "domain": "assetmgmtgrp.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "Royal Park Apartments",
+     "source_url": "https://assetmgmtgrp.com/property/royal-park-apartments/",
+     "evidence": "Royal Park Apartments has its own property page on assetmgmtgrp.com, and AMG's RENTCafe consumer site rentamg.com (same Overland Park, KS corporate address, 6320 Lamar Ave) is AMG's own live apartment-leasing feed. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "6320"
+   ],
+   "body": ""
+  },
+  "414a1320-26ab-4271-b867-a4ca8f06be0d": {
+   "record_id": "414a1320-26ab-4271-b867-a4ca8f06be0d",
+   "account_id": "9f9f519c-a7f2-4eb7-9284-51317684695c",
+   "first_name": "Stacy",
+   "job_title": "Regional Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "polingerco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "2401 Pennsylvania Avenue Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9f9f519c-a7f2-4eb7-9284-51317684695c",
+     "domain": "polingerco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; polingerco.com/apartments/ lists Polinger's DC-metro apartment communities; 2401pennave.com (the community's own site, cross-linked from a Polinger Company Spotlight post) advertises current 1 & 2 bedroom availability with no specific unit/floor-plan page dated, consistent with an apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9f9f519c-a7f2-4eb7-9284-51317684695c",
+     "domain": "polingerco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "2401 Pennsylvania Avenue Apartments",
+     "source_url": "https://2401pennave.com/",
+     "evidence": "2401 Pennsylvania Avenue Apartments is listed on polingerco.com's own apartments page and its branded site 2401pennave.com advertises 'apartments for rent are now available.' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "2401"
+   ],
+   "body": ""
+  },
+  "757c2ac8-2b69-45d1-bcbd-4c7cb0975ef1": {
+   "record_id": "757c2ac8-2b69-45d1-bcbd-4c7cb0975ef1",
+   "account_id": "a128fdc9-4292-4c0f-af4b-a0c2652b8e63",
+   "first_name": "Kat",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "nexusproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Poplar Square Luxury Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a128fdc9-4292-4c0f-af4b-a0c2652b8e63",
+     "domain": "nexusproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Nexus Properties is primarily a commercial/parking developer (4M+ sq ft commercial, parking garages), but also develops multi-family residential in Glassboro/Camden/Burlington County, NJ. Poplar Square Luxury Apartments (125 units, 1-2BR) has its own live leasing site with floor plans and an active application page; Nexus's availability page (nexusglassboro.com/availability-1) offers an interest-check specifically for Poplar Square, Park Place North/South and 220 Rowan Boulevard."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a128fdc9-4292-4c0f-af4b-a0c2652b8e63",
+     "domain": "nexusproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "Poplar Square Luxury Apartments",
+     "source_url": "https://www.poplarsquareapts.com/",
+     "evidence": "Poplar Square is Nexus Properties' own named community (per nexusproperties.com's portfolio list) with its own dedicated leasing site, poplarsquareapts.com, run under Nexus's Glassboro availability-checker page and contact email poplarsquare@nexusproperties.com, with a live 'Apply Now' flow. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "125",
+    "220"
+   ],
+   "body": ""
+  },
+  "0cf684d8-4d39-47ef-9fca-02a9afd41700": {
+   "record_id": "0cf684d8-4d39-47ef-9fca-02a9afd41700",
+   "account_id": "a1643e75-a160-463d-afb4-00811c0c46dd",
+   "first_name": "Jackson",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "vanrooy.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Van Rooy Downtown Leasing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a1643e75-a160-463d-afb4-00811c0c46dd",
+     "domain": "vanrooy.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartments.com shows a 2 Bed/1 Bath floor plan at $2,500 marked 'Available Soon' at 1030 N College Ave, the corporate leasing address on vanrooy.com; vanrooy.com/apartment-listing is Van Rooy's own live apartment-listing feed (JS-rendered, confirmed to exist via curl/Exa) covering its 30+ managed communities (Colmar, Garden Arch, Genesee, Traymore, etc.)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a1643e75-a160-463d-afb4-00811c0c46dd",
+     "domain": "vanrooy.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 2-bed at Van Rooy Downtown Leasing",
+     "source_url": "https://www.apartments.com/van-rooy-downtown-leasing-indianapolis-in/ffsywws/",
+     "evidence": "Apartments.com's 'Van Rooy Downtown Leasing' listing is at 1030 N College Ave, the exact address and phone exchange (463-777-2525 / corporate office) used by vanrooy.com's own leasing office, and the listing description is Van Rooy's own corporate copy ('Van Rooy Properties offers the finest collection of apartments for downtown living...'). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "30",
+    "463",
+    "500",
+    "777",
+    "1030",
+    "2525"
+   ],
+   "body": ""
+  },
+  "14172f99-211d-4720-ac00-4f64578a2f0a": {
+   "record_id": "14172f99-211d-4720-ac00-4f64578a2f0a",
+   "account_id": "9d67a25e-84f4-4d4c-8592-c97803cf8444",
+   "first_name": "Nelly",
+   "job_title": "Leasing Consultant, apt manager",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "larkenassociates.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Garden Apartment at Trailside Village",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9d67a25e-84f4-4d4c-8592-c97803cf8444",
+     "domain": "larkenassociates.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Larken Associates' own site lists 20+ Larken Living communities (garden/elevator apartments, townhomes) in NJ/PA with live unit-availability counts shown directly on the firm's own page, but no listed dates per unit."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9d67a25e-84f4-4d4c-8592-c97803cf8444",
+     "domain": "larkenassociates.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the Garden Apartment at Trailside Village",
+     "source_url": "https://www.larkenassociates.com/residential-rentals",
+     "evidence": "Listed directly on larkenassociates.com/residential-rentals, Larken's own page, which shows 'Garden Apartment: 24 units available' and 'Garage Apartment: 3 units available' at Trailside Village, one of the Larken Living communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "20",
+    "24"
+   ],
+   "body": ""
+  },
+  "4598b501-614c-4c83-8cef-df976777862e": {
+   "record_id": "4598b501-614c-4c83-8cef-df976777862e",
+   "account_id": "a26fed14-9747-499c-b1d5-c3d50722f434",
+   "first_name": "Tina",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "zgproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Hummingbird Pointe & The Gardens",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a26fed14-9747-499c-b1d5-c3d50722f434",
+     "domain": "zgproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; ZG Properties' own homepage lists 20 named apartment communities across Northeast Ohio (Canton, Willoughby, Elyria, Parma, Mentor, etc.), confirming an apartment-community model. Zillow shows Hummingbird Pointe & The Gardens at 6871 Ames Rd, Parma, OH with multiple 1BR and 2BR units available (e.g. unit 0301 available now, others Oct 8/9/20/21, Dec 21) but no listed/days-on-market date for the building itself."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a26fed14-9747-499c-b1d5-c3d50722f434",
+     "domain": "zgproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 1-bed at Hummingbird Pointe & The Gardens",
+     "source_url": "https://www.zillow.com/apartments/parma-oh/hummingbird-pointe-and-the-gardens/5Xt94S/",
+     "evidence": "Community name and city ('Hummingbird Pointe Apartments', Parma, Ohio) match ZG Properties' own portfolio list on zgproperties.com exactly; the community's dedicated site hummingbirdapartments.com and Zillow both show the same address (6871 Ames Rd) with multiple units available today. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "8",
+    "9",
+    "20",
+    "21",
+    "0301",
+    "6871"
+   ],
+   "body": ""
+  },
+  "37c197c8-68f2-46b5-8827-668b5ddea137": {
+   "record_id": "37c197c8-68f2-46b5-8827-668b5ddea137",
+   "account_id": "9d52b33f-5c64-45e9-b5a2-5754d0214842",
+   "first_name": "Scott",
+   "job_title": "Founder/ceo",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "kellerinvestmentproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Keller Cactus Hills",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9d52b33f-5c64-45e9-b5a2-5754d0214842",
+     "domain": "kellerinvestmentproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Keller Investment Properties operates ~18 apartment communities across UT/NV/AZ per Apartments.com's PMC page; Keller Cactus Hills shows 20 units currently available (per Rentable.co, 'Updated 1 hour ago') with move-in dates but no per-unit days-on-market figure, consistent with the apartment-community model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9d52b33f-5c64-45e9-b5a2-5754d0214842",
+     "domain": "kellerinvestmentproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 1-bed at Keller Cactus Hills",
+     "source_url": "https://www.rentable.co/las-vegas-nv/keller-cactus-hills",
+     "evidence": "Rentable.co's listing page for this address names 'Keller Investment Properties' as the property manager, and 10650 Dean Martin Dr, Las Vegas, NV 89141 also appears on kellerinvestmentproperties.com/properties as one of their owned communities (acquired 2021). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "18",
+    "20",
+    "2021",
+    "10650",
+    "89141"
+   ],
+   "body": ""
+  },
+  "3d10fe5d-8dce-473d-b8fa-b9a7c26e7c10": {
+   "record_id": "3d10fe5d-8dce-473d-b8fa-b9a7c26e7c10",
+   "account_id": "9da2d6ed-f25c-4cc7-8489-7907ecbc2831",
+   "first_name": "Shane",
+   "job_title": "Founder / President and Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "udctn.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "389 Bowman Ford Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9da2d6ed-f25c-4cc7-8489-7907ecbc2831",
+     "domain": "udctn.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; UDC's for-rent page lists 31 apartment communities, 3 condo communities, and 4 individual houses (North Creek Duplex, 505 N Pickens Bridge Rd, 495 N Pickens Bridge Rd, 389 Bowman Ford Rd), all in TN/NC/SC, confirmed live today. Checked Zillow for the three dated-street-address houses: 505 N Pickens Bridge Rd, 495 N Pickens Bridge Rd (both resolved to sale-Zestimate/off-market pages, no rental price history), and 389 Bowman Ford Rd (also resolved to a sale-Zestimate page, no rental price history/listed-for-rent date)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9da2d6ed-f25c-4cc7-8489-7907ecbc2831",
+     "domain": "udctn.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "389 Bowman Ford Rd",
+     "source_url": "https://udctn.com/projects/389-bowman-ford-road/",
+     "evidence": "389 Bowman Ford Road is listed in the 'Houses' section of UDC's own for-rent page (udctn.com/residential/for-rent/) with a dedicated project page at udctn.com/projects/389-bowman-ford-road/, carrying UDC's address and contact info (2304 Silverdale Drive Ste. 300, Johnson City, TN 37601; leasing@udctn.com). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "4",
+    "31",
+    "300",
+    "389",
+    "495",
+    "505",
+    "2304",
+    "37601"
+   ],
+   "body": ""
+  },
+  "8d339e2e-c737-419a-a2bf-8889e3d759d8": {
+   "record_id": "8d339e2e-c737-419a-a2bf-8889e3d759d8",
+   "account_id": "9a7d9ae9-3331-4a0e-9118-8e80257a5998",
+   "first_name": "Shelley",
+   "job_title": "Founder and Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "banyanequitymgmt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Skye Ridge Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9a7d9ae9-3331-4a0e-9118-8e80257a5998",
+     "domain": "banyanequitymgmt.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Banyan is a multifamily property manager with 24 apartment communities totaling 3,201 units across the Houston, TX area per its Apartments.com PMC page; its own site's Communities page lists the same addresses (e.g. Skye Ridge, 655 N Sam Houston Pkwy E). This is an apartment-community operator with floor-plan-level pricing only, no per-unit days-on-market data."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9a7d9ae9-3331-4a0e-9118-8e80257a5998",
+     "domain": "banyanequitymgmt.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "Skye Ridge Apartments",
+     "source_url": "https://www.apartments.com/pmc/banyan-equity-management-llc/09xxe71/",
+     "evidence": "Skye Ridge Apartments (655 N Sam Houston Pkwy E, Houston, TX 77060) appears on Banyan Equity Management LLC's Apartments.com PMC portfolio page (24 communities, 3,201 units) and the same address/city appears on Banyan's own 'Communities' page (banyanequitymgmt.com/communities). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "24",
+    "201",
+    "655",
+    "77060"
+   ],
+   "body": ""
+  },
+  "a54834cb-3319-49d9-aced-7a8397da2396": {
+   "record_id": "a54834cb-3319-49d9-aced-7a8397da2396",
+   "account_id": "9d67a25e-84f4-4d4c-8592-c97803cf8444",
+   "first_name": "Rob",
+   "job_title": "Executive Vice President of Commercial Leasing Division",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "larkenassociates.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Garden Apartment at Trailside Village",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9d67a25e-84f4-4d4c-8592-c97803cf8444",
+     "domain": "larkenassociates.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Larken Associates' own site lists 20+ Larken Living communities (garden/elevator apartments, townhomes) in NJ/PA with live unit-availability counts shown directly on the firm's own page, but no listed dates per unit."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9d67a25e-84f4-4d4c-8592-c97803cf8444",
+     "domain": "larkenassociates.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the Garden Apartment at Trailside Village",
+     "source_url": "https://www.larkenassociates.com/residential-rentals",
+     "evidence": "Listed directly on larkenassociates.com/residential-rentals, Larken's own page, which shows 'Garden Apartment: 24 units available' and 'Garage Apartment: 3 units available' at Trailside Village, one of the Larken Living communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "20",
+    "24"
+   ],
+   "body": ""
+  },
+  "1c43ece1-38dc-401c-ac20-4e13c7558470": {
+   "record_id": "1c43ece1-38dc-401c-ac20-4e13c7558470",
+   "account_id": "a1a01859-b0d8-4b5e-b26f-dad3ebd90053",
+   "first_name": "Kate",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "thebreedencompany.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Pinnacle on 31st Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a1a01859-b0d8-4b5e-b26f-dad3ebd90053",
+     "domain": "thebreedencompany.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; thebreedencompany.com/residential/ lists dozens of Breeden-branded communities; The Pinnacle on 31st Street's own page (thebreedencompany.com/residential-property/the-pinnacle-on-31st/) describes it as Breeden's newest luxury oceanfront community, with no per-unit availability or days figure published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a1a01859-b0d8-4b5e-b26f-dad3ebd90053",
+     "domain": "thebreedencompany.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "The Pinnacle on 31st Street",
+     "source_url": "https://thebreedencompany.com/residential-property/the-pinnacle-on-31st/",
+     "evidence": "The Pinnacle on 31st Street's own property page on thebreedencompany.com identifies it as 'The Breeden Company's newest Enriched Lifestyle Community,' and it is listed on the firm's residential communities page. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "31"
+   ],
+   "body": ""
+  },
+  "13eb22ce-fa9b-40c2-9e26-a09af2da867e": {
+   "record_id": "13eb22ce-fa9b-40c2-9e26-a09af2da867e",
+   "account_id": "9d67a25e-84f4-4d4c-8592-c97803cf8444",
+   "first_name": "David",
+   "job_title": "President/Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "larkenassociates.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Garden Apartment at Trailside Village",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9d67a25e-84f4-4d4c-8592-c97803cf8444",
+     "domain": "larkenassociates.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Larken Associates' own site lists 20+ Larken Living communities (garden/elevator apartments, townhomes) in NJ/PA with live unit-availability counts shown directly on the firm's own page, but no listed dates per unit."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9d67a25e-84f4-4d4c-8592-c97803cf8444",
+     "domain": "larkenassociates.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the Garden Apartment at Trailside Village",
+     "source_url": "https://www.larkenassociates.com/residential-rentals",
+     "evidence": "Listed directly on larkenassociates.com/residential-rentals, Larken's own page, which shows 'Garden Apartment: 24 units available' and 'Garage Apartment: 3 units available' at Trailside Village, one of the Larken Living communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "20",
+    "24"
+   ],
+   "body": ""
+  },
+  "d97b6895-e928-49ab-a4ff-e935e3c25cb1": {
+   "record_id": "d97b6895-e928-49ab-a4ff-e935e3c25cb1",
+   "account_id": "9f365087-d356-4996-96e4-f5ce1b4722ec",
+   "first_name": "Brian",
+   "job_title": "Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "walk2campus.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "418 Vine St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9f365087-d356-4996-96e4-f5ce1b4722ec",
+     "domain": "walk2campus.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; walk2campus.com/Chattanooga lists 418 Vine St as an available off-campus property (1, 2 & 3 Bedroom) with no 'LEASED' banner, unlike 615 Houston St and 908 Oak St which are marked leased on the same page. Zillow shows 418 Vine St #5 as currently off-market with no active rental price history, so no days-on-market figure could be sourced."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9f365087-d356-4996-96e4-f5ce1b4722ec",
+     "domain": "walk2campus.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "418 Vine St",
+     "source_url": "https://www.walk2campus.com/Chattanooga",
+     "evidence": "Listed on Walk2Campus's own Chattanooga market page (walk2campus.com/Chattanooga) without a 'LEASED' tag, alongside their other off-campus student housing addresses. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "418",
+    "615",
+    "908"
+   ],
+   "body": ""
+  },
+  "68e2e9f5-b602-49e9-8550-13b30c6b4e7a": {
+   "record_id": "68e2e9f5-b602-49e9-8550-13b30c6b4e7a",
+   "account_id": "9f9f519c-a7f2-4eb7-9284-51317684695c",
+   "first_name": "John",
+   "job_title": "President, Polinger Development",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "polingerco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "2401 Pennsylvania Avenue Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9f9f519c-a7f2-4eb7-9284-51317684695c",
+     "domain": "polingerco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; polingerco.com/apartments/ lists Polinger's DC-metro apartment communities; 2401pennave.com (the community's own site, cross-linked from a Polinger Company Spotlight post) advertises current 1 & 2 bedroom availability with no specific unit/floor-plan page dated, consistent with an apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9f9f519c-a7f2-4eb7-9284-51317684695c",
+     "domain": "polingerco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "2401 Pennsylvania Avenue Apartments",
+     "source_url": "https://2401pennave.com/",
+     "evidence": "2401 Pennsylvania Avenue Apartments is listed on polingerco.com's own apartments page and its branded site 2401pennave.com advertises 'apartments for rent are now available.' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "2401"
+   ],
+   "body": ""
+  },
+  "6d379a3a-1c61-41bd-b4a0-272285fdb872": {
+   "record_id": "6d379a3a-1c61-41bd-b4a0-272285fdb872",
+   "account_id": "a0dfe766-b767-4c58-87ad-cb22af68db7d",
+   "first_name": "Mike",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rentwithheirloom.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2507 Branch St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a0dfe766-b767-4c58-87ad-cb22af68db7d",
+     "domain": "rentwithheirloom.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Heirloom's AppFolio feed (62 live listings) includes 2507 Branch St, Duluth, MN 55812 as a current available listing (available Nov 10 2026, short-term lease). Zillow's price history for that address shows 'Listed for rent' on 8/27/2026 at $2,550 (later a price change to $2,495 on 9/17/2026), giving 46 days as of 2026-10-12, under the 70-day cutoff. A second checked candidate, 1310 E 10th St, was listed 9/2/2026 (40 days), making Branch St the older of the two confirmed, dated candidates."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a0dfe766-b767-4c58-87ad-cb22af68db7d",
+     "domain": "rentwithheirloom.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "2507 Branch St",
+     "source_url": "https://www.zillow.com/homes/2507-Branch-St-Duluth,-MN-55812_rb/",
+     "evidence": "2507 Branch St, Duluth, MN 55812 appears on Heirloom's own AppFolio listings feed (heirloompm.appfolio.com/listings/listings), with the exact address matching. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "a0dfe766-b767-4c58-87ad-cb22af68db7d",
+     "domain": "rentwithheirloom.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_days",
+     "value": "46",
+     "source_url": "https://www.zillow.com/homes/2507-Branch-St-Duluth,-MN-55812_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-12 minus listed 2026-08-27"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "8",
+    "9",
+    "08",
+    "10",
+    "12",
+    "17",
+    "27",
+    "40",
+    "46",
+    "62",
+    "70",
+    "495",
+    "550",
+    "1310",
+    "2026",
+    "2507",
+    "55812"
+   ],
+   "body": ""
+  },
+  "4c70e090-81e1-4329-b045-ed53c5ba8275": {
+   "record_id": "4c70e090-81e1-4329-b045-ed53c5ba8275",
+   "account_id": "a128fdc9-4292-4c0f-af4b-a0c2652b8e63",
+   "first_name": "Ronda",
+   "job_title": "Vice President of Leasing & Marketing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "nexusproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Poplar Square Luxury Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a128fdc9-4292-4c0f-af4b-a0c2652b8e63",
+     "domain": "nexusproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Nexus Properties is primarily a commercial/parking developer (4M+ sq ft commercial, parking garages), but also develops multi-family residential in Glassboro/Camden/Burlington County, NJ. Poplar Square Luxury Apartments (125 units, 1-2BR) has its own live leasing site with floor plans and an active application page; Nexus's availability page (nexusglassboro.com/availability-1) offers an interest-check specifically for Poplar Square, Park Place North/South and 220 Rowan Boulevard."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a128fdc9-4292-4c0f-af4b-a0c2652b8e63",
+     "domain": "nexusproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "Poplar Square Luxury Apartments",
+     "source_url": "https://www.poplarsquareapts.com/",
+     "evidence": "Poplar Square is Nexus Properties' own named community (per nexusproperties.com's portfolio list) with its own dedicated leasing site, poplarsquareapts.com, run under Nexus's Glassboro availability-checker page and contact email poplarsquare@nexusproperties.com, with a live 'Apply Now' flow. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "125",
+    "220"
+   ],
+   "body": ""
+  },
+  "c75bc4ad-9e82-4ffe-82f4-213b4e861ddd": {
+   "record_id": "c75bc4ad-9e82-4ffe-82f4-213b4e861ddd",
+   "account_id": "9f9f519c-a7f2-4eb7-9284-51317684695c",
+   "first_name": "Kimberly",
+   "job_title": "Vice President of Marketing & Residential Leasing Operations",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "polingerco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "2401 Pennsylvania Avenue Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9f9f519c-a7f2-4eb7-9284-51317684695c",
+     "domain": "polingerco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; polingerco.com/apartments/ lists Polinger's DC-metro apartment communities; 2401pennave.com (the community's own site, cross-linked from a Polinger Company Spotlight post) advertises current 1 & 2 bedroom availability with no specific unit/floor-plan page dated, consistent with an apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9f9f519c-a7f2-4eb7-9284-51317684695c",
+     "domain": "polingerco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "2401 Pennsylvania Avenue Apartments",
+     "source_url": "https://2401pennave.com/",
+     "evidence": "2401 Pennsylvania Avenue Apartments is listed on polingerco.com's own apartments page and its branded site 2401pennave.com advertises 'apartments for rent are now available.' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "2401"
+   ],
+   "body": ""
+  },
+  "d8a9eadf-e234-4c46-b671-c2e765ae7754": {
+   "record_id": "d8a9eadf-e234-4c46-b671-c2e765ae7754",
+   "account_id": "9f479702-295e-41aa-9d41-e83a7ba68b2a",
+   "first_name": "Bryce",
+   "job_title": "Vice President, Rentals",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "rhomepm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2341 Exeter Dr APT D",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9f479702-295e-41aa-9d41-e83a7ba68b2a",
+     "domain": "rhomepm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 2341 Exeter Dr APT D shows the latest 'Listed for rent' event on 8/26/2026 at $1,150 (now $1,095 after a 9/11/2026 price change); today is 2026-10-12, giving 47 days since listed (within 30-69). Other RHOME Las Vegas listings checked: Unit C at the same address (listed 5/8/2026 = 157 days, too old, excluded), 4730 E Craig Rd #1145 (listed 7/6/2026 = 98 days, too old, excluded), 49 Strada Principale (listed 10/1/2026 = 11 days, too new for with_days). Unit D is the oldest live listing under 70 days with a verifiable signal."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9f479702-295e-41aa-9d41-e83a7ba68b2a",
+     "domain": "rhomepm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "2341 Exeter Dr APT D",
+     "source_url": "https://www.zillow.com/homes/2341-Exeter-Unit-D-Las-Vegas,-NV-89156_rb/",
+     "evidence": "Listed on RHOME's own Las Vegas branch feed (lasvegas.rhomepm.com/las-vegas-homes-for-rent) at $1,095/mo, 2bd/2ba; the matching Zillow rental listing for the same address/price states 'This property is professionally managed by RHOME.' Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "9f479702-295e-41aa-9d41-e83a7ba68b2a",
+     "domain": "rhomepm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_days",
+     "value": "47",
+     "source_url": "https://www.zillow.com/homes/2341-Exeter-Unit-D-Las-Vegas,-NV-89156_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-12 minus listed 2026-08-26"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "08",
+    "10",
+    "11",
+    "12",
+    "26",
+    "30",
+    "47",
+    "49",
+    "69",
+    "70",
+    "98",
+    "095",
+    "150",
+    "157",
+    "1145",
+    "2026",
+    "2341",
+    "4730"
+   ],
+   "body": ""
+  },
+  "ea26d5b3-adae-4651-8f1a-74b22d83c5ad": {
+   "record_id": "ea26d5b3-adae-4651-8f1a-74b22d83c5ad",
+   "account_id": "9f365087-d356-4996-96e4-f5ce1b4722ec",
+   "first_name": "Julie",
+   "job_title": "Vice President of Leasing and Marketing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "walk2campus.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "418 Vine St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9f365087-d356-4996-96e4-f5ce1b4722ec",
+     "domain": "walk2campus.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; walk2campus.com/Chattanooga lists 418 Vine St as an available off-campus property (1, 2 & 3 Bedroom) with no 'LEASED' banner, unlike 615 Houston St and 908 Oak St which are marked leased on the same page. Zillow shows 418 Vine St #5 as currently off-market with no active rental price history, so no days-on-market figure could be sourced."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9f365087-d356-4996-96e4-f5ce1b4722ec",
+     "domain": "walk2campus.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "418 Vine St",
+     "source_url": "https://www.walk2campus.com/Chattanooga",
+     "evidence": "Listed on Walk2Campus's own Chattanooga market page (walk2campus.com/Chattanooga) without a 'LEASED' tag, alongside their other off-campus student housing addresses. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "418",
+    "615",
+    "908"
+   ],
+   "body": ""
+  },
+  "55ab6108-f3d8-435a-b3d0-c71e2078ef6f": {
+   "record_id": "55ab6108-f3d8-435a-b3d0-c71e2078ef6f",
+   "account_id": "9d52b33f-5c64-45e9-b5a2-5754d0214842",
+   "first_name": "Mandy",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "kellerinvestmentproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Keller Cactus Hills",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9d52b33f-5c64-45e9-b5a2-5754d0214842",
+     "domain": "kellerinvestmentproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Keller Investment Properties operates ~18 apartment communities across UT/NV/AZ per Apartments.com's PMC page; Keller Cactus Hills shows 20 units currently available (per Rentable.co, 'Updated 1 hour ago') with move-in dates but no per-unit days-on-market figure, consistent with the apartment-community model."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9d52b33f-5c64-45e9-b5a2-5754d0214842",
+     "domain": "kellerinvestmentproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 1-bed at Keller Cactus Hills",
+     "source_url": "https://www.rentable.co/las-vegas-nv/keller-cactus-hills",
+     "evidence": "Rentable.co's listing page for this address names 'Keller Investment Properties' as the property manager, and 10650 Dean Martin Dr, Las Vegas, NV 89141 also appears on kellerinvestmentproperties.com/properties as one of their owned communities (acquired 2021). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "18",
+    "20",
+    "2021",
+    "10650",
+    "89141"
+   ],
+   "body": ""
+  },
+  "65510b00-be36-4173-a9e7-518475b0cfdb": {
+   "record_id": "65510b00-be36-4173-a9e7-518475b0cfdb",
+   "account_id": "a1643e75-a160-463d-afb4-00811c0c46dd",
+   "first_name": "Bruce",
+   "job_title": "Vice President of Managment Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "vanrooy.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Van Rooy Downtown Leasing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a1643e75-a160-463d-afb4-00811c0c46dd",
+     "domain": "vanrooy.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartments.com shows a 2 Bed/1 Bath floor plan at $2,500 marked 'Available Soon' at 1030 N College Ave, the corporate leasing address on vanrooy.com; vanrooy.com/apartment-listing is Van Rooy's own live apartment-listing feed (JS-rendered, confirmed to exist via curl/Exa) covering its 30+ managed communities (Colmar, Garden Arch, Genesee, Traymore, etc.)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a1643e75-a160-463d-afb4-00811c0c46dd",
+     "domain": "vanrooy.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 2-bed at Van Rooy Downtown Leasing",
+     "source_url": "https://www.apartments.com/van-rooy-downtown-leasing-indianapolis-in/ffsywws/",
+     "evidence": "Apartments.com's 'Van Rooy Downtown Leasing' listing is at 1030 N College Ave, the exact address and phone exchange (463-777-2525 / corporate office) used by vanrooy.com's own leasing office, and the listing description is Van Rooy's own corporate copy ('Van Rooy Properties offers the finest collection of apartments for downtown living...'). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "30",
+    "463",
+    "500",
+    "777",
+    "1030",
+    "2525"
+   ],
+   "body": ""
+  },
+  "7f29f775-6bf4-4dfc-8cf5-6214e444de9e": {
+   "record_id": "7f29f775-6bf4-4dfc-8cf5-6214e444de9e",
+   "account_id": "a1a01859-b0d8-4b5e-b26f-dad3ebd90053",
+   "first_name": "Heather",
+   "job_title": "Regional Vice President, Multifamily",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "thebreedencompany.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Pinnacle on 31st Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a1a01859-b0d8-4b5e-b26f-dad3ebd90053",
+     "domain": "thebreedencompany.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; thebreedencompany.com/residential/ lists dozens of Breeden-branded communities; The Pinnacle on 31st Street's own page (thebreedencompany.com/residential-property/the-pinnacle-on-31st/) describes it as Breeden's newest luxury oceanfront community, with no per-unit availability or days figure published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a1a01859-b0d8-4b5e-b26f-dad3ebd90053",
+     "domain": "thebreedencompany.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "The Pinnacle on 31st Street",
+     "source_url": "https://thebreedencompany.com/residential-property/the-pinnacle-on-31st/",
+     "evidence": "The Pinnacle on 31st Street's own property page on thebreedencompany.com identifies it as 'The Breeden Company's newest Enriched Lifestyle Community,' and it is listed on the firm's residential communities page. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "31"
+   ],
+   "body": ""
+  },
+  "519144b2-5457-4ce7-b2ca-58baf068e5db": {
+   "record_id": "519144b2-5457-4ce7-b2ca-58baf068e5db",
+   "account_id": "9f365087-d356-4996-96e4-f5ce1b4722ec",
+   "first_name": "Delaney",
+   "job_title": "Leasing Coordinator",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "walk2campus.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "418 Vine St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9f365087-d356-4996-96e4-f5ce1b4722ec",
+     "domain": "walk2campus.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; walk2campus.com/Chattanooga lists 418 Vine St as an available off-campus property (1, 2 & 3 Bedroom) with no 'LEASED' banner, unlike 615 Houston St and 908 Oak St which are marked leased on the same page. Zillow shows 418 Vine St #5 as currently off-market with no active rental price history, so no days-on-market figure could be sourced."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9f365087-d356-4996-96e4-f5ce1b4722ec",
+     "domain": "walk2campus.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "418 Vine St",
+     "source_url": "https://www.walk2campus.com/Chattanooga",
+     "evidence": "Listed on Walk2Campus's own Chattanooga market page (walk2campus.com/Chattanooga) without a 'LEASED' tag, alongside their other off-campus student housing addresses. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "418",
+    "615",
+    "908"
+   ],
+   "body": ""
+  },
+  "c5d7f1f1-62d5-4284-9f31-8271f56ebb5c": {
+   "record_id": "c5d7f1f1-62d5-4284-9f31-8271f56ebb5c",
+   "account_id": "9f41e0c8-24a0-4703-877b-6fb756236115",
+   "first_name": "Leslie",
+   "job_title": "VP of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "lakestoneproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Waubesa Villages",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9f41e0c8-24a0-4703-877b-6fb756236115",
+     "domain": "lakestoneproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Fizbo's Lakestone feed (37 listings, 35 available now) shows multiple available 2-bed/2-bath units at 4608 Siggelkow Rd, which is Lakestone's own Waubesa Villages community per lakestoneproperties.com/waubesa-villages. Zillow resolves 4608 Siggelkow Rd #103 to 'Off market' with no active rental price history, so no days figure could be sourced."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9f41e0c8-24a0-4703-877b-6fb756236115",
+     "domain": "lakestoneproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 2-bed at Waubesa Villages",
+     "source_url": "https://www.lakestoneproperties.com/waubesa-villages",
+     "evidence": "The Fizbo aggregator lists 4608 Siggelkow Rd units as 'via Lakestone', and Lakestone's own site (lakestoneproperties.com/waubesa-villages) lists 4604/4606/4608 Siggelkow Rd, McFarland WI as its Waubesa Villages community. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "35",
+    "37",
+    "103",
+    "4604",
+    "4606",
+    "4608"
+   ],
+   "body": ""
+  },
+  "5eeb0988-99f1-4f7b-bd25-96231b7d2240": {
+   "record_id": "5eeb0988-99f1-4f7b-bd25-96231b7d2240",
+   "account_id": "a128fdc9-4292-4c0f-af4b-a0c2652b8e63",
+   "first_name": "Dante",
+   "job_title": "Chief Operating Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "nexusproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Poplar Square Luxury Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a128fdc9-4292-4c0f-af4b-a0c2652b8e63",
+     "domain": "nexusproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Nexus Properties is primarily a commercial/parking developer (4M+ sq ft commercial, parking garages), but also develops multi-family residential in Glassboro/Camden/Burlington County, NJ. Poplar Square Luxury Apartments (125 units, 1-2BR) has its own live leasing site with floor plans and an active application page; Nexus's availability page (nexusglassboro.com/availability-1) offers an interest-check specifically for Poplar Square, Park Place North/South and 220 Rowan Boulevard."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a128fdc9-4292-4c0f-af4b-a0c2652b8e63",
+     "domain": "nexusproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "Poplar Square Luxury Apartments",
+     "source_url": "https://www.poplarsquareapts.com/",
+     "evidence": "Poplar Square is Nexus Properties' own named community (per nexusproperties.com's portfolio list) with its own dedicated leasing site, poplarsquareapts.com, run under Nexus's Glassboro availability-checker page and contact email poplarsquare@nexusproperties.com, with a live 'Apply Now' flow. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "125",
+    "220"
+   ],
+   "body": ""
+  },
+  "01776150-d239-4d9d-90cd-b46b5547ea7b": {
+   "record_id": "01776150-d239-4d9d-90cd-b46b5547ea7b",
+   "account_id": "9bd0e247-97ea-49a7-84a3-fdc7bf8bbf61",
+   "first_name": "Jake",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "assetmgmtgrp.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Royal Park Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9bd0e247-97ea-49a7-84a3-fdc7bf8bbf61",
+     "domain": "assetmgmtgrp.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; assetmgmtgrp.com/property/royal-park-apartments/ is one of AMG's own listed multifamily properties; rentamg.com, AMG's RENTCafe leasing site sharing the same 6320 Lamar Avenue, Overland Park address, is the firm's own live feed but renders featured-property availability via JavaScript, so no per-unit days figure could be extracted."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9bd0e247-97ea-49a7-84a3-fdc7bf8bbf61",
+     "domain": "assetmgmtgrp.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "Royal Park Apartments",
+     "source_url": "https://assetmgmtgrp.com/property/royal-park-apartments/",
+     "evidence": "Royal Park Apartments has its own property page on assetmgmtgrp.com, and AMG's RENTCafe consumer site rentamg.com (same Overland Park, KS corporate address, 6320 Lamar Ave) is AMG's own live apartment-leasing feed. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "6320"
+   ],
+   "body": ""
+  },
+  "78ef44a8-76ec-496e-951b-54bcc689b287": {
+   "record_id": "78ef44a8-76ec-496e-951b-54bcc689b287",
+   "account_id": "a04cb9fa-c17e-4a97-b5d1-dc00dc84b57d",
+   "first_name": "Mike",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "ansoniapm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Villages at Canterfield",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a04cb9fa-c17e-4a97-b5d1-dc00dc84b57d",
+     "domain": "ansoniapm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; ansoniapm.com's homepage content (title, meta description, Property Management page) is identical to ansoniaproperties.com, confirming the same firm. That firm's portfolio page lists Villages at Canterfield (50 Canterfield Pkwy E, West Dundee, IL) as a current residential community; its own leasing site (villagesatcanterfield.com) and Zillow's community page both show 1-bed floor plan A units available now, with no per-unit days-on-market figure since it is an apartment community."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a04cb9fa-c17e-4a97-b5d1-dc00dc84b57d",
+     "domain": "ansoniapm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 1-bed at Villages at Canterfield",
+     "source_url": "https://villagesatcanterfield.com/floorplans/",
+     "evidence": "Villages at Canterfield is listed on ansoniaproperties.com/portfolio (same site/firm as ansoniapm.com - identical title, description and Property Management page) as a current Ansonia-managed residential community with a link to its own Community Website, which shows 1-bed (floor plan A) units available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "50"
+   ],
+   "body": ""
+  },
+  "e380dc09-c958-455f-9dbe-d328b0787c02": {
+   "record_id": "e380dc09-c958-455f-9dbe-d328b0787c02",
+   "account_id": "a2d9c7b4-4711-4ff3-b2a5-74b916dba992",
+   "first_name": "Tyler",
+   "job_title": "Deputy Chief Financial Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "larkindg.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Millrace Commons",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a2d9c7b4-4711-4ff3-b2a5-74b916dba992",
+     "domain": "larkindg.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Larkin Development Group (Buffalo, NY) owns/operates office, retail and residential buildings in the Larkin District ('Larkinville'). Millrace Commons (799 Seneca St, 70 market-rate apartments) shows two live 1-bedroom floor plans on Rent.com with move-in availability but no explicit listed/days-on-market date. By contrast, Larkin's other residential building, City Clubhouse (696 Seneca St), is marked 'Fully leased' on the firm's own leasing site (liveinlarkinville.com/city-clubhouse) and was excluded."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a2d9c7b4-4711-4ff3-b2a5-74b916dba992",
+     "domain": "larkindg.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 1-bed at Millrace Commons",
+     "source_url": "https://www.rent.com/apartment/millrace-commons-buffalo-ny-lc5926693",
+     "evidence": "Rent.com's listing page for 799 Seneca St explicitly states 'Managed By: Larkin Development Group', matching larkindg.com's own description of Millrace Commons as a mixed-use building it developed and operates in the Larkin District. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "70",
+    "696",
+    "799"
+   ],
+   "body": ""
+  },
+  "1bc45732-fa05-420b-90cf-2c668b53a937": {
+   "record_id": "1bc45732-fa05-420b-90cf-2c668b53a937",
+   "account_id": "9f41e0c8-24a0-4703-877b-6fb756236115",
+   "first_name": "Brett",
+   "job_title": "Partner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "lakestoneproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Waubesa Villages",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9f41e0c8-24a0-4703-877b-6fb756236115",
+     "domain": "lakestoneproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Fizbo's Lakestone feed (37 listings, 35 available now) shows multiple available 2-bed/2-bath units at 4608 Siggelkow Rd, which is Lakestone's own Waubesa Villages community per lakestoneproperties.com/waubesa-villages. Zillow resolves 4608 Siggelkow Rd #103 to 'Off market' with no active rental price history, so no days figure could be sourced."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9f41e0c8-24a0-4703-877b-6fb756236115",
+     "domain": "lakestoneproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 2-bed at Waubesa Villages",
+     "source_url": "https://www.lakestoneproperties.com/waubesa-villages",
+     "evidence": "The Fizbo aggregator lists 4608 Siggelkow Rd units as 'via Lakestone', and Lakestone's own site (lakestoneproperties.com/waubesa-villages) lists 4604/4606/4608 Siggelkow Rd, McFarland WI as its Waubesa Villages community. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "35",
+    "37",
+    "103",
+    "4604",
+    "4606",
+    "4608"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "6168ac0d-c475-45d2-9642-65386b530c34",
+    "0961e9ac-7ecb-42c9-91e5-22b6b5ede1c1",
+    "25d7593d-23b5-4ca6-ac46-fa25cdf10b60",
+    "414a1320-26ab-4271-b867-a4ca8f06be0d",
+    "757c2ac8-2b69-45d1-bcbd-4c7cb0975ef1",
+    "0cf684d8-4d39-47ef-9fca-02a9afd41700",
+    "14172f99-211d-4720-ac00-4f64578a2f0a",
+    "4598b501-614c-4c83-8cef-df976777862e",
+    "37c197c8-68f2-46b5-8827-668b5ddea137",
+    "3d10fe5d-8dce-473d-b8fa-b9a7c26e7c10"
+   ],
+   [
+    "8d339e2e-c737-419a-a2bf-8889e3d759d8",
+    "a54834cb-3319-49d9-aced-7a8397da2396",
+    "1c43ece1-38dc-401c-ac20-4e13c7558470",
+    "13eb22ce-fa9b-40c2-9e26-a09af2da867e",
+    "d97b6895-e928-49ab-a4ff-e935e3c25cb1",
+    "68e2e9f5-b602-49e9-8550-13b30c6b4e7a",
+    "6d379a3a-1c61-41bd-b4a0-272285fdb872",
+    "4c70e090-81e1-4329-b045-ed53c5ba8275",
+    "c75bc4ad-9e82-4ffe-82f4-213b4e861ddd",
+    "d8a9eadf-e234-4c46-b671-c2e765ae7754"
+   ],
+   [
+    "ea26d5b3-adae-4651-8f1a-74b22d83c5ad",
+    "55ab6108-f3d8-435a-b3d0-c71e2078ef6f",
+    "65510b00-be36-4173-a9e7-518475b0cfdb",
+    "7f29f775-6bf4-4dfc-8cf5-6214e444de9e",
+    "519144b2-5457-4ce7-b2ca-58baf068e5db",
+    "c5d7f1f1-62d5-4284-9f31-8271f56ebb5c",
+    "5eeb0988-99f1-4f7b-bd25-96231b7d2240",
+    "01776150-d239-4d9d-90cd-b46b5547ea7b",
+    "78ef44a8-76ec-496e-951b-54bcc689b287",
+    "e380dc09-c958-455f-9dbe-d328b0787c02"
+   ],
+   [
+    "1bc45732-fa05-420b-90cf-2c668b53a937"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "79a9dd33-d4f6-4549-b25f-56b2e079d778",
+   "reason": "openers:held",
+   "detail": "row 2 (choosegreco.com): pick is held"
+  },
+  {
+   "id": "1fbe77c4-c21c-43ee-876d-9ebbffc9f9c0",
+   "reason": "openers:not_sales",
+   "detail": "row 4 (walk2campus.com): lane content"
+  },
+  {
+   "id": "11d42254-e51f-43a4-a5c1-6bc880539d8c",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (waboston.com): lane content"
+  },
+  {
+   "id": "2171fd8c-e9e1-4474-bc66-e07a6177c867",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (solari-ent.com): lane content"
+  },
+  {
+   "id": "0ff29dc8-355c-4a21-912d-5f37eb11af74",
+   "reason": "openers:held",
+   "detail": "row 13 (oceanwestcp.com): pick is held"
+  },
+  {
+   "id": "46de369f-2190-4e9f-97ca-15b9c7ad0708",
+   "reason": "openers:not_sales",
+   "detail": "row 16 (ansoniapm.com): lane content"
+  },
+  {
+   "id": "c1611946-b5ea-4564-be5b-72f2d25be002",
+   "reason": "openers:held",
+   "detail": "row 18 (thebreedencompany.com): pick is held"
+  },
+  {
+   "id": "090734bc-bd9e-4253-9fc2-06b01dd938b0",
+   "reason": "openers:not_sales",
+   "detail": "row 20 (banyanequitymgmt.com): lane content"
+  },
+  {
+   "id": "6030463d-f9fb-44c9-8495-a1b6607036d8",
+   "reason": "openers:held",
+   "detail": "row 21 (acentopartners.com): pick is held"
+  },
+  {
+   "id": "1731c34a-6bea-4ce3-89c1-1e9103242593",
+   "reason": "openers:not_sales",
+   "detail": "row 25 (rhomepm.com): lane content"
+  },
+  {
+   "id": "080a60f4-8286-4f47-b14a-e5d72a2745b2",
+   "reason": "openers:held",
+   "detail": "row 26 (solari-ent.com): pick is held"
+  },
+  {
+   "id": "5b18bf9a-c52b-4776-86fb-a2aff99175e6",
+   "reason": "openers:held",
+   "detail": "row 27 (rhomepm.com): pick is held"
+  },
+  {
+   "id": "d64b0313-d3b7-49df-a465-799496fee8e3",
+   "reason": "openers:not_sales",
+   "detail": "row 30 (washproperty.com): lane content"
+  },
+  {
+   "id": "3599b264-2d28-465e-815d-2859e366c7dd",
+   "reason": "openers:held",
+   "detail": "row 42 (acentopartners.com): pick is held"
+  },
+  {
+   "id": "aa53fa7f-230d-4020-876c-8bbec96a3676",
+   "reason": "openers:held",
+   "detail": "row 44 (solari-ent.com): pick is held"
+  },
+  {
+   "id": "4f839721-39d6-40f0-a1ae-6d3bc54c035d",
+   "reason": "openers:held",
+   "detail": "row 45 (choosegreco.com): pick is held"
+  },
+  {
+   "id": "f7074be6-dcb9-4a6c-b2d1-6dc8f0321687",
+   "reason": "openers:held",
+   "detail": "row 46 (assetmgmtgrp.com): pick is held"
+  },
+  {
+   "id": "1fc987b9-74b2-4f3d-be7c-839c95f3bdc0",
+   "reason": "openers:held",
+   "detail": "row 47 (vanrooy.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-12T23:33:45Z"
+}

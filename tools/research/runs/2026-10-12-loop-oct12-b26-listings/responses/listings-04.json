@@ -1,0 +1,71 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "a128fdc9-4292-4c0f-af4b-a0c2652b8e63",
+      "domain": "nexusproperties.com",
+      "name": "Nexus Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.nexusglassboro.com/availability-1",
+      "category": "no_days",
+      "listing": {
+        "name": "Poplar Square Luxury Apartments",
+        "address_full": "15 South Poplar Street, Glassboro, NJ 08028",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.poplarsquareapts.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Poplar Square is Nexus Properties' own named community (per nexusproperties.com's portfolio list) with its own dedicated leasing site, poplarsquareapts.com, run under Nexus's Glassboro availability-checker page and contact email poplarsquare@nexusproperties.com, with a live 'Apply Now' flow."
+      },
+      "evidence": "Nexus Properties is primarily a commercial/parking developer (4M+ sq ft commercial, parking garages), but also develops multi-family residential in Glassboro/Camden/Burlington County, NJ. Poplar Square Luxury Apartments (125 units, 1-2BR) has its own live leasing site with floor plans and an active application page; Nexus's availability page (nexusglassboro.com/availability-1) offers an interest-check specifically for Poplar Square, Park Place North/South and 220 Rowan Boulevard.",
+      "unknowns": "Could not confirm a specific open unit count or a days-on-market figure for Poplar Square; the fetched floor-plans/apply pages did not show per-unit availability counts or listed dates. Other Nexus residential communities (The Highlands, The Villages at Berlin, Chester Woods, Holiday City) were not checked for live availability given call budget."
+    },
+    {
+      "account_id": "a26fed14-9747-499c-b1d5-c3d50722f434",
+      "domain": "zgproperties.com",
+      "name": "ZG Properties, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.zgproperties.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Hummingbird Pointe & The Gardens",
+        "address_full": "6871 Ames Rd, Parma, OH 44129",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/parma-oh/hummingbird-pointe-and-the-gardens/5Xt94S/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Community name and city ('Hummingbird Pointe Apartments', Parma, Ohio) match ZG Properties' own portfolio list on zgproperties.com exactly; the community's dedicated site hummingbirdapartments.com and Zillow both show the same address (6871 Ames Rd) with multiple units available today."
+      },
+      "evidence": "ZG Properties' own homepage lists 20 named apartment communities across Northeast Ohio (Canton, Willoughby, Elyria, Parma, Mentor, etc.), confirming an apartment-community model. Zillow shows Hummingbird Pointe & The Gardens at 6871 Ames Rd, Parma, OH with multiple 1BR and 2BR units available (e.g. unit 0301 available now, others Oct 8/9/20/21, Dec 21) but no listed/days-on-market date for the building itself.",
+      "unknowns": "Could not verify a days-on-market figure since this is a per-unit apartment community (no address-level MLS/Zillow rental listing exists, only a building availability grid with move-in dates, not list dates). Other ZG communities (Hallwood Manor Mentor OH, Garfield Villa Garfield Heights OH) were also seen with live units but not used as the primary pick."
+    },
+    {
+      "account_id": "a2d9c7b4-4711-4ff3-b2a5-74b916dba992",
+      "domain": "larkindg.com",
+      "name": "Larkin Development Group",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://larkindg.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Millrace Commons",
+        "address_full": "799 Seneca St, Buffalo, NY 14210",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rent.com/apartment/millrace-commons-buffalo-ny-lc5926693",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Rent.com's listing page for 799 Seneca St explicitly states 'Managed By: Larkin Development Group', matching larkindg.com's own description of Millrace Commons as a mixed-use building it developed and operates in the Larkin District."
+      },
+      "evidence": "Larkin Development Group (Buffalo, NY) owns/operates office, retail and residential buildings in the Larkin District ('Larkinville'). Millrace Commons (799 Seneca St, 70 market-rate apartments) shows two live 1-bedroom floor plans on Rent.com with move-in availability but no explicit listed/days-on-market date. By contrast, Larkin's other residential building, City Clubhouse (696 Seneca St), is marked 'Fully leased' on the firm's own leasing site (liveinlarkinville.com/city-clubhouse) and was excluded.",
+      "unknowns": "Could not get a days-on-market figure for Millrace Commons (apartment-community style availability grid, not an address-level MLS/Zillow listing with price history). Did not check 864/872 Seneca St or other smaller residential buildings in the Larkin portfolio given call budget."
+    }
+  ]
+}

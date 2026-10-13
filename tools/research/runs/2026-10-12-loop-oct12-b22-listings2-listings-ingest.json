@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-12-loop-oct12-b22-listings2-listings-ingest",
+ "label": "loop-oct12-b22-listings2-listings-ingest",
+ "started": "2026-10-12T19:48:45Z",
+ "ended": "2026-10-12T19:48:45Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-12-loop-oct12-b22-listings2",
+  "today": "2026-10-12",
+  "facts_path": "/home/box/src/gtm-hub/tools/research/runs/2026-10-12-loop-oct12-b22-listings2-facts.json",
+  "facts_written": 4,
+  "by_category": {
+   "with_days": 0,
+   "no_days": 2,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "6e8ec54e-4273-4b59-a6c5-3d6f8feb9718",
+    "domain": "davispropertymanagement.com",
+    "name": "Davis Property Management",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "72d0aa19-2787-4f7c-aca5-a75f0baf0abc",
+    "domain": "harbormgmt.com",
+    "name": "Harbor Management",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

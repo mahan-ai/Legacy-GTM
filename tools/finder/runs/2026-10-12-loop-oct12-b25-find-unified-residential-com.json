@@ -1,0 +1,318 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-unified-residential-com",
+ "label": "loop-oct12-b25-find-unified-residential-com",
+ "started": "2026-10-12T19:02:39Z",
+ "ended": "2026-10-12T19:07:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.703
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:unified-residential.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:unified-residential.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.886
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:unified-residential.com",
+     "reason": "website:fetch_errors",
+     "detail": "5"
+    }
+   ],
+   "seconds": 233.623
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:unified-residential.com:ACwAAC4HFc8BI2SWMXvTMcNV2dgGijHyG1EgiZo",
+     "reason": "label:not_target",
+     "detail": "Regional Project Coordinator"
+    },
+    {
+     "id": "li:unified-residential.com:ACwAACXeNioBkQdROSi6TUZz31eKCZm9RUGkAAc",
+     "reason": "label:not_target",
+     "detail": "Regionl Maintenance Director"
+    },
+    {
+     "id": "web:unified-residential.com:araceli-santiago",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:unified-residential.com:dalia-kalgreen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:unified-residential.com:jessica-friedsam",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:unified-residential.com:jenna-maciejeski",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:unified-residential.com:tabitha-langley",
+     "reason": "label:title_noise",
+     "detail": "Construction Administrative Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:unified-residential.com:ACwAAA2dFHAByxVPYetu9FST7TrW6hZj2__BH2Y",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:unified-residential.com:angela-baker",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:unified-residential.com:clarissa-douglass",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:unified-residential.com:ashley-brown",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 18.343
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:unified-residential.com:brenda-crawford",
+     "reason": "merge:duplicate",
+     "detail": "li:unified-residential.com:ACwAACsF9iMBwJmF--ulMG7EROawqW08Uo-aP9c"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.094,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000521,
+  "total_usd": 0.0945,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0945,
+  "usd_per_person": 0.0079
+ },
+ "timings": {
+  "total_seconds": 263.565,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.703,
+   "linkedin": 10.886,
+   "website": 233.623,
+   "extract": 0.009,
+   "label": 18.343,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-unified-residential-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-unified-residential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0945,
+   "by_kind": {
+    "persona_profile": 0.094,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000258,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "unified-residential.com",
+    "record_id": "95dc7319-09e5-4900-b897-1cde8c0de24c",
+    "identity": {
+     "attio_name": "Unified Residential Management",
+     "site_name": "Unified Residential Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/unified-residential-management",
+     "linkedin": "https://www.linkedin.com/company/unified-residential-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.unified-residential.com/leadership/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 4,
+     "Leasing manager": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 4,
+   "Leasing manager": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 8,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

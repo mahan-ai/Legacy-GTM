@@ -1,0 +1,396 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-kellerinvestmentproperties-com",
+ "label": "loop-oct12-b26-find-kellerinvestmentproperties-com",
+ "started": "2026-10-12T19:06:51Z",
+ "ended": "2026-10-12T19:08:23Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.29
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:kellerinvestmentproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:kellerinvestmentproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:kellerinvestmentproperties.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.83
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 64.502
+  },
+  {
+   "name": "extract",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.015
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:kellerinvestmentproperties.com:ACwAAAb6SBMB6FWgwm3lgzjUSxsTMh4S4BfxCTU",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:jeremy-hanks",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:carrissa-rose",
+     "reason": "label:not_target",
+     "detail": "Senior REGIONAL MANAGER"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:andy-prestridge",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:juventino-luna",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:derrek-espinosa",
+     "reason": "label:not_target",
+     "detail": "Community Services Assistant"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:mindi-hix",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:constance-islami",
+     "reason": "label:not_target",
+     "detail": "Corporate Accountant"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:nuri-rodriguezjordan",
+     "reason": "label:not_target",
+     "detail": "rEGIONAL mANAGER"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:jaxon-keller",
+     "reason": "label:not_target",
+     "detail": "ACQUISITION ANALYST"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:mindy-mann",
+     "reason": "label:title_noise",
+     "detail": "EXECUTIVE ASSISTANT"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:glenn-alvarez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:camille-homolya",
+     "reason": "label:not_target",
+     "detail": "HR Director"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:abril-obrien",
+     "reason": "label:not_target",
+     "detail": "software Administrator"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:michelle-stoppenhagen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:amelia-perales",
+     "reason": "label:not_target",
+     "detail": "Corporate accountant"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:camille-hough",
+     "reason": "label:not_target",
+     "detail": "Marketing coordinator"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:masha-mwanganyi",
+     "reason": "label:not_target",
+     "detail": "Recruiter"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:heather-rooker",
+     "reason": "label:not_target",
+     "detail": "Corporate accountant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kellerinvestmentproperties.com:ACwAAAxXdWIB6LPENTnQuGHZ-Nzk4hdOYV8JCsU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:kellerinvestmentproperties.com:ACwAAAF3pb0BxI2CW-gCCFBmNAiXIn4RLmc8JiM",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:matt-bowen",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 15.195
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:kellerinvestmentproperties.com:ACwAAC9PbPABCFkN1_UWgvWumSeXxVsH4_ly-Z4",
+     "reason": "merge:duplicate",
+     "detail": "li:kellerinvestmentproperties.com:ACwAAEDs_SgBXkZ4iMJhRvUsJmfu_ojKVI8bw4E"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:cory-hanks",
+     "reason": "merge:duplicate",
+     "detail": "li:kellerinvestmentproperties.com:ACwAAEDs_SgBXkZ4iMJhRvUsJmfu_ojKVI8bw4E"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:scott-keller",
+     "reason": "merge:duplicate",
+     "detail": "li:kellerinvestmentproperties.com:ACwAAAxXdWIB6LPENTnQuGHZ-Nzk4hdOYV8JCsU"
+    },
+    {
+     "id": "web:kellerinvestmentproperties.com:matt-bowen",
+     "reason": "merge:duplicate",
+     "detail": "li:kellerinvestmentproperties.com:ACwAAAF3pb0BxI2CW-gCCFBmNAiXIn4RLmc8JiM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kellerinvestmentproperties.com:ACwAAC9PbPABCFkN1_UWgvWumSeXxVsH4_ly-Z4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:kellerinvestmentproperties.com:ACwAAEDs_SgBXkZ4iMJhRvUsJmfu_ojKVI8bw4E"
+    },
+    {
+     "id": "li:kellerinvestmentproperties.com:ACwAAAF3pb0BxI2CW-gCCFBmNAiXIn4RLmc8JiM",
+     "reason": "merge:name_variant",
+     "detail": "Matt Bowen (web:kellerinvestmentproperties.com:matt-bowen)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.094,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001494,
+  "total_usd": 0.0955,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0955,
+  "usd_per_person": 0.0087
+ },
+ "timings": {
+  "total_seconds": 90.833,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.29,
+   "linkedin": 10.83,
+   "website": 64.502,
+   "extract": 0.015,
+   "label": 15.195,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-kellerinvestmentproperties-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-kellerinvestmentproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0955,
+   "by_kind": {
+    "persona_profile": 0.094,
+    "llm_extract": 0.0012,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.00033,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "kellerinvestmentproperties.com",
+    "record_id": "9d52b33f-5c64-45e9-b5a2-5754d0214842",
+    "identity": {
+     "attio_name": "Keller Investment Properties",
+     "site_name": "Keller Investment Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/keller-investment-properties",
+     "linkedin": "https://www.linkedin.com/company/keller-investment-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://kellerinvestmentproperties.com/executive-team"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "linkedin, website": 3,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

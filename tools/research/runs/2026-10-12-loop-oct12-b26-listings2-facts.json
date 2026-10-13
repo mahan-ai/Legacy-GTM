@@ -1,0 +1,72 @@
+{
+ "run_id": "2026-10-12-loop-oct12-b26-listings2",
+ "generated_at": "2026-10-12T22:05:08Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "9e3c0000-6281-4acf-9c0d-bd89c14a49c5",
+   "domain": "rossmanrealty.com",
+   "found_at": "2026-10-12",
+   "expires_at": "2026-10-14",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Rossman's AppFolio feed shows ~15 live listings (duplexes, apartments, single-family homes) in Cape Coral/Lehigh Acres/Fort Myers, FL, each naming Rossman Realty Property Management as manager. Checked Zillow price history for 7 of the oldest-looking units: 4710 SE 6th Ave #3 last 'Listed for rent' 9/22/2026 (20 days, under the 30-day with_days floor); 708 SE 47th St #2 last listed 2/10/2026 (244 days, excluded); 3514 NE 12th Ct last listed 5/20/2026 (145 days, excluded); 17 NE 16th Pl last listed 7/21/2026 (83 days, excluded, 70+); 1350 Hanton Ave listed today 10/12/2026 (0 days)."
+  },
+  {
+   "scope": "account",
+   "account_id": "9e3c0000-6281-4acf-9c0d-bd89c14a49c5",
+   "domain": "rossmanrealty.com",
+   "found_at": "2026-10-12",
+   "expires_at": "2026-10-14",
+   "name": "listing_name",
+   "value": "4710 SE 6th Ave #3",
+   "source_url": "https://www.zillow.com/homes/4710-SE-6th-Ave-203-Cape-Coral,-FL-33904_rb/",
+   "evidence": "Listed on Rossman's own AppFolio feed (rossmanrealty.appfolio.com/listings/listings), which names 'Rossman Realty Property Management' in the listing description; Zillow's rental listing for the same address/unit carries the same manager-attribution text. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "9a7d9ae9-3331-4a0e-9118-8e80257a5998",
+   "domain": "banyanequitymgmt.com",
+   "found_at": "2026-10-12",
+   "expires_at": "2026-10-14",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Banyan is a multifamily property manager with 24 apartment communities totaling 3,201 units across the Houston, TX area per its Apartments.com PMC page; its own site's Communities page lists the same addresses (e.g. Skye Ridge, 655 N Sam Houston Pkwy E). This is an apartment-community operator with floor-plan-level pricing only, no per-unit days-on-market data."
+  },
+  {
+   "scope": "account",
+   "account_id": "9a7d9ae9-3331-4a0e-9118-8e80257a5998",
+   "domain": "banyanequitymgmt.com",
+   "found_at": "2026-10-12",
+   "expires_at": "2026-10-14",
+   "name": "listing_name",
+   "value": "Skye Ridge Apartments",
+   "source_url": "https://www.apartments.com/pmc/banyan-equity-management-llc/09xxe71/",
+   "evidence": "Skye Ridge Apartments (655 N Sam Houston Pkwy E, Houston, TX 77060) appears on Banyan Equity Management LLC's Apartments.com PMC portfolio page (24 communities, 3,201 units) and the same address/city appears on Banyan's own 'Communities' page (banyanequitymgmt.com/communities). Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "9da2d6ed-f25c-4cc7-8489-7907ecbc2831",
+   "domain": "udctn.com",
+   "found_at": "2026-10-12",
+   "expires_at": "2026-10-14",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model mixed; UDC's for-rent page lists 31 apartment communities, 3 condo communities, and 4 individual houses (North Creek Duplex, 505 N Pickens Bridge Rd, 495 N Pickens Bridge Rd, 389 Bowman Ford Rd), all in TN/NC/SC, confirmed live today. Checked Zillow for the three dated-street-address houses: 505 N Pickens Bridge Rd, 495 N Pickens Bridge Rd (both resolved to sale-Zestimate/off-market pages, no rental price history), and 389 Bowman Ford Rd (also resolved to a sale-Zestimate page, no rental price history/listed-for-rent date)."
+  },
+  {
+   "scope": "account",
+   "account_id": "9da2d6ed-f25c-4cc7-8489-7907ecbc2831",
+   "domain": "udctn.com",
+   "found_at": "2026-10-12",
+   "expires_at": "2026-10-14",
+   "name": "listing_name",
+   "value": "389 Bowman Ford Rd",
+   "source_url": "https://udctn.com/projects/389-bowman-ford-road/",
+   "evidence": "389 Bowman Ford Road is listed in the 'Houses' section of UDC's own for-rent page (udctn.com/residential/for-rent/) with a dedicated project page at udctn.com/projects/389-bowman-ford-road/, carrying UDC's address and contact info (2304 Silverdale Drive Ste. 300, Johnson City, TN 37601; leasing@udctn.com). Still on the firm feed today."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "9f9f519c-a7f2-4eb7-9284-51317684695c",
+      "domain": "polingerco.com",
+      "name": "Polinger Company",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.polingerco.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "2401 Pennsylvania Avenue Apartments",
+        "address_full": "2401 Pennsylvania Avenue NW, Washington, DC 20037",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://2401pennave.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "2401 Pennsylvania Avenue Apartments is listed on polingerco.com's own apartments page and its branded site 2401pennave.com advertises 'apartments for rent are now available.'"
+      },
+      "evidence": "polingerco.com/apartments/ lists Polinger's DC-metro apartment communities; 2401pennave.com (the community's own site, cross-linked from a Polinger Company Spotlight post) advertises current 1 & 2 bedroom availability with no specific unit/floor-plan page dated, consistent with an apartment-community operator.",
+      "unknowns": "No per-unit floor plan or explicit days-on-market figure was found; Polinger is an apartment-community operator so no per-unit days exist."
+    },
+    {
+      "account_id": "a1643e75-a160-463d-afb4-00811c0c46dd",
+      "domain": "vanrooy.com",
+      "name": "Van Rooy Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://vanrooy.com/apartment-listing",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Van Rooy Downtown Leasing",
+        "address_full": "1030 N College Ave, Indianapolis, IN 46202",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/van-rooy-downtown-leasing-indianapolis-in/ffsywws/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Apartments.com's 'Van Rooy Downtown Leasing' listing is at 1030 N College Ave, the exact address and phone exchange (463-777-2525 / corporate office) used by vanrooy.com's own leasing office, and the listing description is Van Rooy's own corporate copy ('Van Rooy Properties offers the finest collection of apartments for downtown living...')."
+      },
+      "evidence": "Apartments.com shows a 2 Bed/1 Bath floor plan at $2,500 marked 'Available Soon' at 1030 N College Ave, the corporate leasing address on vanrooy.com; vanrooy.com/apartment-listing is Van Rooy's own live apartment-listing feed (JS-rendered, confirmed to exist via curl/Exa) covering its 30+ managed communities (Colmar, Garden Arch, Genesee, Traymore, etc.).",
+      "unknowns": "No explicit days-on-market number for this floor plan; Van Rooy operates many individual rowhouse/apartment buildings as an apartment-community-style portfolio, so no per-unit days figure was found."
+    },
+    {
+      "account_id": "a1a01859-b0d8-4b5e-b26f-dad3ebd90053",
+      "domain": "thebreedencompany.com",
+      "name": "The Breeden Company",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://thebreedencompany.com/residential/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Pinnacle on 31st Street",
+        "address_full": "521 Laskin Rd, Virginia Beach, VA 23451",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://thebreedencompany.com/residential-property/the-pinnacle-on-31st/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Pinnacle on 31st Street's own property page on thebreedencompany.com identifies it as 'The Breeden Company's newest Enriched Lifestyle Community,' and it is listed on the firm's residential communities page."
+      },
+      "evidence": "thebreedencompany.com/residential/ lists dozens of Breeden-branded communities; The Pinnacle on 31st Street's own page (thebreedencompany.com/residential-property/the-pinnacle-on-31st/) describes it as Breeden's newest luxury oceanfront community, with no per-unit availability or days figure published.",
+      "unknowns": "No explicit days-on-market number was found for any specific unit; The Breeden Company is an apartment-community operator across 30+ properties, so no per-unit days exist."
+    },
+    {
+      "account_id": "9bd0e247-97ea-49a7-84a3-fdc7bf8bbf61",
+      "domain": "assetmgmtgrp.com",
+      "name": "Asset Management Group",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.rentamg.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Royal Park Apartments",
+        "address_full": "Overland Park, KS",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://assetmgmtgrp.com/property/royal-park-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Royal Park Apartments has its own property page on assetmgmtgrp.com, and AMG's RENTCafe consumer site rentamg.com (same Overland Park, KS corporate address, 6320 Lamar Ave) is AMG's own live apartment-leasing feed."
+      },
+      "evidence": "assetmgmtgrp.com/property/royal-park-apartments/ is one of AMG's own listed multifamily properties; rentamg.com, AMG's RENTCafe leasing site sharing the same 6320 Lamar Avenue, Overland Park address, is the firm's own live feed but renders featured-property availability via JavaScript, so no per-unit days figure could be extracted.",
+      "unknowns": "No explicit days-on-market figure found for any specific unit at AMG's communities (page content is JS-rendered); AMG manages multifamily as an apartment-community operator, so no per-unit days exist there."
+    },
+    {
+      "account_id": "9c5c46b1-f50e-4f59-8f8a-08b0dd94226d",
+      "domain": "washproperty.com",
+      "name": "Washington Property Company",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.washproperty.com/properties/residential-acquisitions/the-mark.php",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at The Mark by Solaire",
+        "address_full": "100 S Reynolds Street, Alexandria, VA 22304",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentable.co/alexandria-va/the-mark-by-solaire",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "washproperty.com's own residential-acquisitions page for The Mark states 'WPC acquired The Mark in 2021' and gives the same 100 S. Reynolds Street, Alexandria, VA address shown on the community's leasing listings."
+      },
+      "evidence": "washproperty.com/properties/residential-acquisitions/the-mark.php confirms WPC owns The Mark by Solaire; Rentable's listing for the same address shows multiple studio units (e.g. Unit 512, Unit 600, Unit 108) marked 'Available Now' with no single days-on-market figure, consistent with an apartment-community feed.",
+      "unknowns": "No explicit days-on-market number for any unit; The Mark by Solaire is an apartment community so no per-unit days figure exists. Rent/availability figures on third-party aggregators (Rentable, Zillow, HotPads) were used only to confirm the listing is live, not for attribution of days."
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-solari-ent-com",
+ "label": "loop-oct12-b26-find-solari-ent-com",
+ "started": "2026-10-12T19:06:45Z",
+ "ended": "2026-10-12T19:07:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.408
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:solari-ent.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.788
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:solari-ent.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 17.124
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:solari-ent.com:ACwAAAv1esQBmJx6in6krI7KrRfHjtINeiLyEOQ",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "li:solari-ent.com:ACwAABKxG7YBEvouKoNvkFxhIfx0A7Q4peT3WG0",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:solari-ent.com:ACwAAC3SmVoBWx9nLc64oXXg_7PpZzbrwLNYwx4",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:solari-ent.com:ACwAAAmiE9kBBtvHdIkjGcqJlZYrIeBM2PwZcC4",
+     "reason": "label:title_noise",
+     "detail": "Security Operations and Assistant to CEO"
+    },
+    {
+     "id": "li:solari-ent.com:ACwAAD_d4KwB3y0FJ4AU4VXE8KvT4527jJrh9qs",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:solari-ent.com:ACwAAA8iSnoBsCc-k3_X0UmzmdheGwS_R0mIBQw",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:solari-ent.com:ACwAAF22lPwBzEuR1xIO3JWTIJ1wxXVIYBOyecs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.96
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:solari-ent.com:ACwAAFV8Q2ABGvPts-3JNoI0eMEhpZ2rYVb9u3Q",
+     "reason": "merge:duplicate",
+     "detail": "li:solari-ent.com:ACwAAFNh_4QBSk3QICSsZ-hF39CrIIv49jLe9O0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:solari-ent.com:ACwAAFV8Q2ABGvPts-3JNoI0eMEhpZ2rYVb9u3Q",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:solari-ent.com:ACwAAFNh_4QBSk3QICSsZ-hF39CrIIv49jLe9O0"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.11,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000431,
+  "total_usd": 0.1104,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.1104,
+  "usd_per_person": 0.0138
+ },
+ "timings": {
+  "total_seconds": 48.28,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.408,
+   "linkedin": 10.788,
+   "website": 17.124,
+   "extract": 0.0,
+   "label": 19.96,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-solari-ent-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-solari-ent-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1104,
+   "by_kind": {
+    "persona_profile": 0.11,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000268,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "solari-ent.com",
+    "record_id": "9ce229ff-4c7d-4a41-8a6b-9c05f4c23a06",
+    "identity": {
+     "attio_name": "Solari Enterprises",
+     "site_name": "Trusted Solari Enterprises Inc",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/solari-enterprises",
+     "linkedin": "https://www.linkedin.com/company/solari-enterprises",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

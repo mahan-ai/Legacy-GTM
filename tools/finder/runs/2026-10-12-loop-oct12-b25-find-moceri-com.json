@@ -1,0 +1,390 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-moceri-com",
+ "label": "loop-oct12-b25-find-moceri-com",
+ "started": "2026-10-12T19:02:39Z",
+ "ended": "2026-10-12T19:04:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.488
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:moceri.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.949
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:moceri.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 49.702
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "xr:moceri.com:2",
+     "reason": "extract:duplicate",
+     "detail": "DOMINIC J. MOCERI / Partner, Finance/Acquisition"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:moceri.com:ACwAAALlFQIBCofJYn_xpGvU8DUtyo0Ae_IPY5M",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAI0GzMBqiTsS0RRmtFBYYiFD5OCZW87wB0",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:moceri.com:ACwAAACt8BgBzjiu0OJTUDep5N_XSJQbTXvQJWs",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAIbJhgBa7Tlh7G8WOatRCLzIHmf7_Qe61o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAbpLh8BTxDSIPkvT9xXQHGyQFwTOAhKpdU",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:moceri.com:ACwAAABSweEBp1feoomRf_9kJrSlB0CazQyBMjo",
+     "reason": "label:not_target",
+     "detail": "sales mgr."
+    },
+    {
+     "id": "li:moceri.com:ACwAACB2-toB-qkFX2dBW93nev3iuab1W7GRkD4",
+     "reason": "label:not_target",
+     "detail": "Director Of Finance And Operations"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAG1CUUB7Ks-efNXDsQ8aGuOfeNo62BKOuQ",
+     "reason": "label:not_target",
+     "detail": "Vice-President of Property Management"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAExmVUBaHYzQdm0yRz1TXuP_Rqhu8O4zoU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:moceri.com:dominic-moceri",
+     "reason": "label:not_current",
+     "detail": "model"
+    },
+    {
+     "id": "web:moceri.com:frank-moceri",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:moceri.com:mario-moceri",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:moceri.com:paul-moceri",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:moceri.com:frances-frankiemoceri",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:moceri.com:ACwAABIH4YEBjrQvJm4pGW0AvoIgZWCMEBb0BXc",
+     "reason": "label:company_mismatch",
+     "detail": "Moceri Residential Services"
+    },
+    {
+     "id": "li:moceri.com:ACwAABIH4YEBjrQvJm4pGW0AvoIgZWCMEBb0BXc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:moceri.com:ACwAAALlFQIBCofJYn_xpGvU8DUtyo0Ae_IPY5M",
+     "reason": "label:company_mismatch",
+     "detail": "Moceri Travel"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAI0GzMBqiTsS0RRmtFBYYiFD5OCZW87wB0",
+     "reason": "label:company_mismatch",
+     "detail": "Michael Moceri, Inc"
+    },
+    {
+     "id": "li:moceri.com:ACwAAACt8BgBzjiu0OJTUDep5N_XSJQbTXvQJWs",
+     "reason": "label:company_mismatch",
+     "detail": "Moceri Moceri L.L.C."
+    },
+    {
+     "id": "li:moceri.com:ACwAAAIbJhgBa7Tlh7G8WOatRCLzIHmf7_Qe61o",
+     "reason": "label:company_mismatch",
+     "detail": "Novo Lodging Partners"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAbpLh8BTxDSIPkvT9xXQHGyQFwTOAhKpdU",
+     "reason": "label:company_mismatch",
+     "detail": "F Moceri Construction Services LLC"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAtQ5XoBN1JSBWH_nVSayOOdgDEKzeoTE_g",
+     "reason": "label:company_mismatch",
+     "detail": "Moceri Management Company"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAtQ5XoBN1JSBWH_nVSayOOdgDEKzeoTE_g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAvHymkBoBfybXVFbcq54WfY5Pp-d2vfWGw",
+     "reason": "label:company_mismatch",
+     "detail": "Moceri"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAvHymkBoBfybXVFbcq54WfY5Pp-d2vfWGw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:moceri.com:ACwAAAExmVUBaHYzQdm0yRz1TXuP_Rqhu8O4zoU",
+     "reason": "label:company_mismatch",
+     "detail": "Women's Council of Realtors"
+    },
+    {
+     "id": "web:moceri.com:frances-moceri",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.806
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.11,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00116,
+  "total_usd": 0.1182,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.1182,
+  "usd_per_person": 0.0197
+ },
+ "timings": {
+  "total_seconds": 84.956,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.488,
+   "linkedin": 10.949,
+   "website": 49.702,
+   "extract": 0.011,
+   "label": 23.806,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-moceri-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-moceri-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1182,
+   "by_kind": {
+    "persona_profile": 0.11,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000482,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "moceri.com",
+    "record_id": "94268102-7489-4550-81cf-0ea1d30d924b",
+    "identity": {
+     "attio_name": "Moceri Companies",
+     "site_name": "Moceri",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/moceri-co",
+     "linkedin": "https://www.linkedin.com/company/moceri-co",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.moceri.com/moceri-story/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

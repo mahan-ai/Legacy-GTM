@@ -1,0 +1,458 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-rhomepm-com",
+ "label": "loop-oct12-b26-find-rhomepm-com",
+ "started": "2026-10-12T19:07:26Z",
+ "ended": "2026-10-12T19:09:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.647
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:rhomepm.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rhomepm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.907
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rhomepm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 53.745
+  },
+  {
+   "name": "extract",
+   "arrived": 27,
+   "passed": 27,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.271
+  },
+  {
+   "name": "label",
+   "arrived": 41,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:rhomepm.com:ACwAAALk7L8BQFkf86LYsaG2eczFFoSOj2zALLA",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Consignment Advisor"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAACyRMkYBXy52eatt3s6K1l1Xr1hrIsPGeYQ",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAAAhrNloByW8aWnnDNCFEmAZYYj5-JdxtCoM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAABuP17AB74FbOcrRue2ntMRtiYCZFkbAi0s",
+     "reason": "label:not_target",
+     "detail": "Branch Rental Manager/Realtor"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAAAN5BQABtv83zgk4CzlB9wxaQ-B6NQBBP2g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAABRNK18BZpmZ-Nf0Sc5_GUoEJ0x8bHfFVQg",
+     "reason": "label:not_target",
+     "detail": "Realtor, Vice President Real Estate Services"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAAFzLQoQBXbdQdeBNXoFdCKtMygmYefvDSCk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAAAHI6M0BhQokmLf8vDFPBnaalJLmuOjDXKg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Acquisitions at Rhome by Associa"
+    },
+    {
+     "id": "web:rhomepm.com:cheryl-henderson",
+     "reason": "label:not_target",
+     "detail": "Vice President, Accounting and Finance"
+    },
+    {
+     "id": "web:rhomepm.com:daniel-madison",
+     "reason": "label:not_target",
+     "detail": "National Director of Revenue and Sales"
+    },
+    {
+     "id": "web:rhomepm.com:iliahi-mclean",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:rhomepm.com:matt-fuller",
+     "reason": "label:not_target",
+     "detail": "Real Estate Coordinator/Lease Division Lead"
+    },
+    {
+     "id": "web:rhomepm.com:kevin-antonelli",
+     "reason": "label:not_target",
+     "detail": "Portfolio / Property Manager"
+    },
+    {
+     "id": "web:rhomepm.com:betsy-dilling",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rhomepm.com:bethany-baty",
+     "reason": "label:not_target",
+     "detail": "Rental Department Manager/ Realtor"
+    },
+    {
+     "id": "web:rhomepm.com:peter-ayala",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:rhomepm.com:anita-valdez",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:rhomepm.com:elena-tropp",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:rhomepm.com:erika-bruns",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Branch Manager, Realtor\u00ae"
+    },
+    {
+     "id": "web:rhomepm.com:michelle-minor",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:rhomepm.com:alysia-willis",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management-Asheville, NC"
+    },
+    {
+     "id": "web:rhomepm.com:brittni-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Regional Operations Manager"
+    },
+    {
+     "id": "web:rhomepm.com:ashlee-borkowski",
+     "reason": "label:not_target",
+     "detail": "Regional Operations Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rhomepm.com:ACwAAAAtmFcBA8eQYIvEAh8tJJff5utiTxtKzeU",
+     "reason": "label:company_mismatch",
+     "detail": "Rhome Assett Management Corp."
+    },
+    {
+     "id": "li:rhomepm.com:ACwAAAAtmFcBA8eQYIvEAh8tJJff5utiTxtKzeU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAABQFUw8BSfPz8Esmq_3dn9UQSQYANkLGqjM",
+     "reason": "label:company_mismatch",
+     "detail": "Rhome elite"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAABQFUw8BSfPz8Esmq_3dn9UQSQYANkLGqjM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAACyRMkYBXy52eatt3s6K1l1Xr1hrIsPGeYQ",
+     "reason": "label:company_mismatch",
+     "detail": "RHome \u2014 STYLE"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAAAhrNloByW8aWnnDNCFEmAZYYj5-JdxtCoM",
+     "reason": "label:company_mismatch",
+     "detail": "Rhome Cares (RCFE & ARF)"
+    },
+    {
+     "id": "li:rhomepm.com:ACwAABNnr_sBo70GD18bXrqtpHZCYNlRMEdiOHc",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    },
+    {
+     "id": "web:rhomepm.com:kirk-gillespie",
+     "reason": "label:model_disagreed",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:rhomepm.com:ashley-cates",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    },
+    {
+     "id": "web:rhomepm.com:valkyrie-smith",
+     "reason": "label:model_disagreed",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:rhomepm.com:crystal-parker",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "web:rhomepm.com:courtney-curto",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:rhomepm.com:ilana-roberts",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    },
+    {
+     "id": "web:rhomepm.com:michelle-mcdermott",
+     "reason": "label:model_disagreed",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 36.145
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "web:rhomepm.com:kirk-gillespie",
+     "reason": "merge:duplicate",
+     "detail": "li:rhomepm.com:ACwAAACvV5QBgrsXmSX2c3IOUDjFrYKXJx7gdY4"
+    },
+    {
+     "id": "web:rhomepm.com:bryce-ross",
+     "reason": "merge:duplicate",
+     "detail": "li:rhomepm.com:ACwAABNnr_sBo70GD18bXrqtpHZCYNlRMEdiOHc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rhomepm.com:ACwAABNnr_sBo70GD18bXrqtpHZCYNlRMEdiOHc",
+     "reason": "merge:persona_conflict",
+     "detail": "Head of leasing vs Head of operations"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.106,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00164,
+  "total_usd": 0.1076,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.1076,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 101.716,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.647,
+   "linkedin": 10.907,
+   "website": 53.745,
+   "extract": 0.271,
+   "label": 36.145,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-rhomepm-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-rhomepm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1076,
+   "by_kind": {
+    "persona_profile": 0.106,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000651,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rhomepm.com",
+    "record_id": "9f479702-295e-41aa-9d41-e83a7ba68b2a",
+    "identity": {
+     "attio_name": "Rhome",
+     "site_name": "Smarter Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rhomepropertymanagement",
+     "linkedin": "https://www.linkedin.com/company/rhomepropertymanagement",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rhomepm.com/about"
+    ],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of leasing": 3,
+     "Head of operations": 3,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of leasing": 3,
+   "Head of operations": 3,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "website": 10,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

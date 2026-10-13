@@ -1,0 +1,454 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-ansoniapm-com",
+ "label": "loop-oct12-b26-find-ansoniapm-com",
+ "started": "2026-10-12T19:09:34Z",
+ "ended": "2026-10-12T19:10:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.865
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:ansoniapm.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ansoniapm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:ansoniapm.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 12.447
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:ansoniapm.com",
+     "reason": "website:redirected",
+     "detail": "ansoniaproperties.com"
+    },
+    {
+     "id": "site:ansoniapm.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 29.693
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:ansoniapm.com:0",
+     "reason": "extract:site_email",
+     "detail": "rkaplan@ansoniaproperties.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:1",
+     "reason": "extract:site_email",
+     "detail": "dstevens@ansoniaproperties.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:2",
+     "reason": "extract:site_email",
+     "detail": "mmckenna@ansoniapm.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:3",
+     "reason": "extract:site_email",
+     "detail": "pvdovets@ansoniaproperties.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:4",
+     "reason": "extract:site_email",
+     "detail": "lthomas@ansoniaproperties.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:5",
+     "reason": "extract:site_email",
+     "detail": "swisler@ansoniapm.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:6",
+     "reason": "extract:site_email",
+     "detail": "tstewart@ansoniapm.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:7",
+     "reason": "extract:site_email",
+     "detail": "cwiner@ansoniaproperties.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:8",
+     "reason": "extract:site_email",
+     "detail": "eanderson@ansoniapm.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:9",
+     "reason": "extract:site_email",
+     "detail": "vpeneschi@ansoniapm.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:10",
+     "reason": "extract:site_email",
+     "detail": "okaras@ansoniapm.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:12",
+     "reason": "extract:site_email",
+     "detail": "aarteaga@ansoniapm.com"
+    },
+    {
+     "id": "xr:ansoniapm.com:13",
+     "reason": "extract:site_email",
+     "detail": "ckaplan@ansoniaproperties.com"
+    }
+   ],
+   "seconds": 0.045
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:ansoniapm.com:phillip-vdovets",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ansoniapm.com:lindsey-thomas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ansoniapm.com:scott-wisler",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:ansoniapm.com:tamika-stewart",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:ansoniapm.com:cody-winer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ansoniapm.com:erik-anderson",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:ansoniapm.com:vincent-peneschi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ansoniapm.com:oksana-karas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ansoniapm.com:rubi-soler",
+     "reason": "label:not_target",
+     "detail": "Regional Manager, Multifamily"
+    },
+    {
+     "id": "web:ansoniapm.com:andrea-arteaga",
+     "reason": "label:not_target",
+     "detail": "Regional Manager, Multifamily"
+    },
+    {
+     "id": "web:ansoniapm.com:chase-kaplan",
+     "reason": "label:not_target",
+     "detail": "Analyst"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ansoniapm.com:ACwAACez2D0Bv3NvRYQ4gog3fKPrbw4sbKEmAYU",
+     "reason": "label:company_mismatch",
+     "detail": "Ansonia Properties, LLC"
+    },
+    {
+     "id": "li:ansoniapm.com:ACwAACez2D0Bv3NvRYQ4gog3fKPrbw4sbKEmAYU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ansoniapm.com:ACwAACN3W2oBP5sm88ra_qKEPXRfN_YIz3_BjJA",
+     "reason": "label:company_mismatch",
+     "detail": "Ansonia Properties, LLC"
+    },
+    {
+     "id": "li:ansoniapm.com:ACwAACN3W2oBP5sm88ra_qKEPXRfN_YIz3_BjJA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ansoniapm.com:ACwAAAdUFo4BImhDmc2pU9zxrIa7JUwlbpCUdWg",
+     "reason": "label:company_mismatch",
+     "detail": "Ansonia Properties, LLC"
+    },
+    {
+     "id": "li:ansoniapm.com:ACwAAAdUFo4BImhDmc2pU9zxrIa7JUwlbpCUdWg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ansoniapm.com:ACwAACK4AmcBTclO7BRmHR0biv_yfwQ9010k8fo",
+     "reason": "label:company_mismatch",
+     "detail": "ansonia"
+    },
+    {
+     "id": "li:ansoniapm.com:ACwAACK4AmcBTclO7BRmHR0biv_yfwQ9010k8fo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ansoniapm.com:ACwAAANrF-ABeRfX1DyaFJS-sJaCtJ-kkc7fJRo",
+     "reason": "label:company_mismatch",
+     "detail": "Ansonia Properties, LLC"
+    },
+    {
+     "id": "li:ansoniapm.com:ACwAAANrF-ABeRfX1DyaFJS-sJaCtJ-kkc7fJRo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:ansoniapm.com:daniel-stevens",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.311
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:ansoniapm.com:daniel-stevens",
+     "reason": "merge:duplicate",
+     "detail": "li:ansoniapm.com:ACwAAAdUFo4BImhDmc2pU9zxrIa7JUwlbpCUdWg"
+    },
+    {
+     "id": "web:ansoniapm.com:robert-kaplan",
+     "reason": "merge:duplicate",
+     "detail": "li:ansoniapm.com:ACwAAANrF-ABeRfX1DyaFJS-sJaCtJ-kkc7fJRo"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0785,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000915,
+  "total_usd": 0.0934,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0934,
+  "usd_per_person": 0.0156
+ },
+ "timings": {
+  "total_seconds": 56.361,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.865,
+   "linkedin": 12.447,
+   "website": 29.693,
+   "extract": 0.045,
+   "label": 13.311,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-ansoniapm-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-ansoniapm-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-ansoniapm-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0934,
+   "by_kind": {
+    "persona_profile": 0.0785,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000283,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ansoniapm.com",
+    "record_id": "a04cb9fa-c17e-4a97-b5d1-dc00dc84b57d",
+    "identity": {
+     "attio_name": "Ansonia Property Management",
+     "site_name": "Ansonia Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ansonia-properties-llc",
+     "linkedin": "https://www.linkedin.com/company/ansonia-properties-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ansoniaproperties.com/leadership"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

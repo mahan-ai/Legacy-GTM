@@ -1,0 +1,386 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-assetmgmtgrp-com",
+ "label": "loop-oct12-b26-find-assetmgmtgrp-com",
+ "started": "2026-10-12T19:09:10Z",
+ "ended": "2026-10-12T19:10:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.183
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.858
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 19.841
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:assetmgmtgrp.com:0",
+     "reason": "extract:site_email",
+     "detail": "816-666-8662zbatson@assetmgmtgrp.com"
+    },
+    {
+     "id": "xr:assetmgmtgrp.com:1",
+     "reason": "extract:site_email",
+     "detail": "913-495-5477jmccain@assetmgmtgrp.com"
+    },
+    {
+     "id": "xr:assetmgmtgrp.com:2",
+     "reason": "extract:site_email",
+     "detail": "913-498-9863jdouglas@assetmgmtgrp.com"
+    },
+    {
+     "id": "xr:assetmgmtgrp.com:3",
+     "reason": "extract:site_email",
+     "detail": "913-303-0170fbohn@assetmgmtgrp.com"
+    }
+   ],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAGqSx8sBwpjXCEz1MoelW1HXgdvKjdnNNRc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAC1r17cBQ_qG6D9_i3RvLtduDCKsemd4tZ0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAAk2k98BWSMPbIddCNAhOTKrq0OFLdJJkwA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAChFUxMB1Hr0vhi8nedhWdKzDRDo1xFpCng",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAAAdgk4BHN6elGAbGwlAECw-5biIJndQrrM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAAI1r6QBYUzTFPOXo3yXCvlMKfGdf3YFUEg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAAuQgUQBu4ngkZfQo5f1vZvmcFV3jI7KabA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAADjItSkBSQrvCX9qE_l6G5_cXLczi8UxG5g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAABkloG4BxMfUhObU9WeaxOqP8jTBC0OiQys",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAABq6TNUBCkztpJugMRc6wV6aZajKdNy1uC8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAAtt79QB5uVygTMZayjIRU5km6mXo7Q2268",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAAUB4SIBYAvSFxmgM_qGqlrnuJdS3KtSsMA",
+     "reason": "label:not_target",
+     "detail": "Vice President of Business Development"
+    },
+    {
+     "id": "web:assetmgmtgrp.com:jake-mccain",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:assetmgmtgrp.com:fred-bohn",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities Management"
+    },
+    {
+     "id": "web:assetmgmtgrp.com:mike-rivera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:assetmgmtgrp.com:steve-biafore",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:assetmgmtgrp.com:fred-dickinson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:assetmgmtgrp.com:wyatt-durland",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAGqSx8sBwpjXCEz1MoelW1HXgdvKjdnNNRc",
+     "reason": "label:company_mismatch",
+     "detail": "ASSET MANAGEMENT ICB&G GROUP CO., LTD."
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAAwsSooBGxCDhHdVDA2RBsmT2Ly0Cn7dVWI",
+     "reason": "label:company_mismatch",
+     "detail": "Asset Management"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAAwsSooBGxCDhHdVDA2RBsmT2Ly0Cn7dVWI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAChzwkABkGZF1PU0EavvWPb5wB2Ww_QTjPw",
+     "reason": "label:company_mismatch",
+     "detail": "Asset Management"
+    },
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAChzwkABkGZF1PU0EavvWPb5wB2Ww_QTjPw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.479
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAGPJSr4BCOFEcbW8O3UMMAsxhSNIcz9Yehg",
+     "reason": "merge:duplicate",
+     "detail": "li:assetmgmtgrp.com:ACwAAGNCNQ4BW1DypWEOvSyiVxNvLQoY2mbEZYc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:assetmgmtgrp.com:ACwAAGPJSr4BCOFEcbW8O3UMMAsxhSNIcz9Yehg",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:assetmgmtgrp.com:ACwAAGNCNQ4BW1DypWEOvSyiVxNvLQoY2mbEZYc"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1465,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000799,
+  "total_usd": 0.1473,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.1473,
+  "usd_per_person": 0.0147
+ },
+ "timings": {
+  "total_seconds": 52.365,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.183,
+   "linkedin": 10.858,
+   "website": 19.841,
+   "extract": 0.004,
+   "label": 21.479,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-assetmgmtgrp-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-assetmgmtgrp-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-assetmgmtgrp-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1473,
+   "by_kind": {
+    "persona_profile": 0.1465,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.00048,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "assetmgmtgrp.com",
+    "record_id": "9bd0e247-97ea-49a7-84a3-fdc7bf8bbf61",
+    "identity": {
+     "attio_name": "Asset Management Group",
+     "site_name": "Asset Management Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/asset-mgmt-grp",
+     "linkedin": "https://www.linkedin.com/company/asset-mgmt-grp",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 14
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://assetmgmtgrp.com/contact-us/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 8,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

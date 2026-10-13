@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "7d7ec840-88d7-408f-820e-b3d4d2783c5f",
+      "domain": "hbgltd.com",
+      "name": "Halverson and Blaiser Group, Ltd.",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.hbgltd.com/apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Marshall Avenue Flats",
+        "address_full": "1606 Marshall Ave, St Paul, MN 55104",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.sunny.com/mn/st-paul/marshall-avenue-flats",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Marshall Avenue Flats is listed on HBG's own developments/apartments pages (hbgltd.com) at 1606 Marshall Ave, St Paul, MN; the Sunny.com listing for the same address explicitly states 'Managed by HBG - Halverson & Blaiser Group' and shows multiple 1-bed units (e.g. Unit 112, Unit 108) available now, updated within the last day."
+      },
+      "evidence": "hbgltd.com/apartments and hbgltd.com/developments both list Marshall Avenue Flats, 1606 Marshall Ave, St Paul, MN as an HBG property; sunny.com's listing for that exact address attributes management to HBG and shows several 1-bedroom (C 60) units as 'Available now' with no explicit days-on-market figure, last updated 1 day ago.",
+      "unknowns": "No per-unit days-on-market figure exists for an apartment-community operator; could not confirm a Zillow or MLS page for this address (Zillow blocks small multifamily feeds). Could not verify which specific unit numbers are still open as of today beyond Sunny's 1-day-old snapshot."
+    },
+    {
+      "account_id": "7d82ca7c-b033-4c5f-ae74-04da96129bae",
+      "domain": "linkapm.com",
+      "name": "LINK Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.linkapm.com/realtor-referrals",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at The Cove at Atlantic Beach",
+        "address_full": "2160 Mayport Rd, Jacksonville, FL 32233",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/the-cove-at-atlantic-beach-atlantic-beach-fl/9f7m2r4/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "LINK Property Management's own Realtor Referrals page (linkapm.com) names 'The Cove at Atlantic Beach, Jacksonville, Florida' as one of its communities; Apartments.com and Dwellsy both list the manager of this same address as 'Link Real Estate Group', matching LINK's Ohio/Florida footprint. Not to be confused with the unrelated national 'Link Apartments' (Grubb Properties) chain, a different company."
+      },
+      "evidence": "linkapm.com/realtor-referrals features The Cove at Atlantic Beach, 2160 Mayport Rd, Jacksonville FL as a LINK-managed community. Apartments.com's current listing for that address shows multiple 1-bedroom units (e.g. Unit 17-1701, Unit 11-1103) with availability 'Now' and no explicit days-on-market figure.",
+      "unknowns": "No dated days-on-market signal exists for this apartment-community operator; could not confirm current occupancy counts beyond the aggregator's live unit grid. Flats on East Gay (also LINK-managed, Columbus OH) was checked but is still under construction per its own site (flatsoneastgay.com), so it was not used."
+    },
+    {
+      "account_id": "6d7d01e0-a621-41f1-8183-aa1b439257d0",
+      "domain": "pierceproperties.com",
+      "name": "Pierce Properties Management",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://pierceproperties.com/availability/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Campus Corner Apartments",
+        "address_full": "700 N. Garland Avenue, Fayetteville, AR 72701",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://pierceproperties.com/availability/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Pierce Properties Management's own availability page (pierceproperties.com/availability) and property page (pierceproperties.com/properties/campus-corner-apartments), which give the address and specials under the Pierce Properties name."
+      },
+      "evidence": "pierceproperties.com/availability lists Campus Corner Apartments (Two Bedrooms) and Cleveland Place Apartments (Two Bedrooms) both as 'AVAILABLE NOW - $200 off for 2 Months'; everything else on the page is marked FULL / advance-deposit-for-2027. Neither carries an explicit listed date or days count, and both complexes are too small/local to appear on Zillow, Redfin, or MLS mirrors as of this check.",
+      "unknowns": "Cannot rank Campus Corner vs. Cleveland Place by age since both show identical 'AVAILABLE NOW' status with no date; picked Campus Corner as it appears first on the firm's own availability page. No days-on-market source was found for either."
+    },
+    {
+      "account_id": "70b64493-0225-421e-b87f-7851e8775ca5",
+      "domain": "mergemanagement.com",
+      "name": "Merge Management",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.mergemanagement.com/Portfolio.html",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Clarewood Apartments",
+        "address_full": "1400 Clarewood, San Marcos, TX 78666",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.clarewoodapts.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Clarewood Apartments, 1400 Clarewood, San Marcos TX 78666, phone (512) 392-1400, is listed on Merge Management's own Portfolio page (mergemanagement.com/Portfolio.html) with the identical address and phone number as the community's own site, clarewoodapts.com."
+      },
+      "evidence": "clarewoodapts.com/floorplans (the community's own site, matching Merge Management's portfolio entry by address and phone) shows the One Bedroom/One Bath floor plan as 'Only 2 Left' at $899/month today, with no explicit listed date or days count. Woodcreek Apartments (Wimberley, TX), also on Merge's portfolio, similarly shows its Oak (1-bed) and Cypress (2-bed) plans as 'Only 2 Left' with no date.",
+      "unknowns": "No days-on-market figure exists for either community (apartment-community operator, no Zillow/MLS per-unit page). Could not determine which of Clarewood or Woodcreek has been open longer; picked Clarewood as the one checked first with current live availability."
+    },
+    {
+      "account_id": "712a2368-5755-4eee-a0f5-cae14fb2d5ec",
+      "domain": "meredithmanagement.com",
+      "name": "Meredith Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://meredithmanagement.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Riverboat Village",
+        "address_full": "173 Riverboat Rd, South Hadley, MA 01075",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartmenthomeliving.com/apartment-finder/Riverboat-Village-South-Hadley-MA-01075-1914029",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Riverboat Village, South Hadley MA, is listed on Meredith Management's own properties page (meredithmanagement.com/properties and meredithmanagement.com/envira/riverboat-village); the community's own site (riverboatvillage.com) and third-party aggregators (ApartmentHomeLiving, AffordableSearch) confirm it is 'professionally managed by Meredith Management Corporation'."
+      },
+      "evidence": "meredithmanagement.com/properties lists Riverboat Village among Meredith's own properties. ApartmentHomeLiving.com's current listing for 173 Riverboat Rd, South Hadley MA shows the Two Bedroom floor plan as 'Available Now' ($1,700-$1,800/mo) with no explicit listed date; riverboatvillage.com itself (the community's own site) does not publish per-unit availability or dates.",
+      "unknowns": "Could not find a days-on-market figure anywhere for this unit. Note: meredithmanagement.com (Beverly, MA, the given domain, founded by Sidney Rosenthal) is a different company from the similarly named 'Meredith Management' at meredithmgmt.com (Norfolk, VA) -- that Norfolk firm's extensive available-rentals feed was deliberately excluded as a name collision, not this account's firm."
+    }
+  ]
+}

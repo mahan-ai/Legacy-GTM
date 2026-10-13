@@ -1,0 +1,491 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12r2d-precheck",
+ "label": "loop-oct12r2d-precheck",
+ "started": "2026-10-12T18:49:28Z",
+ "ended": "2026-10-12T18:54:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 66,
+   "passed": 66,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 66,
+   "passed": 65,
+   "stopped": [
+    {
+     "id": "acct:forrentcleveland.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (403); attio name shares no word with 'forrentcleveland'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "flags": [],
+   "seconds": 83.81
+  },
+  {
+   "name": "icp",
+   "arrived": 65,
+   "passed": 53,
+   "stopped": [
+    {
+     "id": "acct:dalfen.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"specializing in the acquisition, development and operation of last mile industrial properties in key U.S. markets.\""
+    },
+    {
+     "id": "acct:frpltd.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"one of the largest commercial real estate companies in Texas, specializing in retail, multifamily, industrial, and build-to-suit.\""
+    },
+    {
+     "id": "acct:tritecre.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"TRITEC delivers integrated commercial real estate development, construction, and property management services\""
+    },
+    {
+     "id": "acct:nevadahand.org",
+     "reason": "icp:out_not_pm",
+     "detail": "\"501(c)(3) non-profit partner\""
+    },
+    {
+     "id": "acct:marcrealty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"exclusive inventory of commercial real estate properties in Chicago\""
+    },
+    {
+     "id": "acct:morningsideusa.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"leader in the design and construction of highly acclaimed urban buildings\""
+    },
+    {
+     "id": "acct:signetre.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"The primary mission of Signet Real Estate Group is to create value for partners by delivering customized real estate development and finance solutions to institutions in the higher education, healthca\""
+    },
+    {
+     "id": "acct:intelicacre.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Intelica delivers full-service commercial real estate solutions across brokerage, property management, occupier services, and multi-family services.\""
+    },
+    {
+     "id": "acct:kspartnersllc.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"managing commercial properties in New England\""
+    },
+    {
+     "id": "acct:shiftcapital.us",
+     "reason": "icp:out_not_pm",
+     "detail": "\"We are real estate developers who do things differently.\""
+    },
+    {
+     "id": "acct:plazarealtymgmt.com",
+     "reason": "icp:out_hoa",
+     "detail": "\"HOA, Condo, and Co-op Property Management\""
+    },
+    {
+     "id": "acct:minkoffdev.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"built homes for businesses\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:ecigroups.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:balkebrown.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:rentindyapartments.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Muesing Management is a locally owned and managed property management company.\""
+    },
+    {
+     "id": "acct:maxusprop.com",
+     "reason": "icp:in_icp",
+     "detail": "\"providing full apartment management property services\""
+    },
+    {
+     "id": "acct:moceri.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Luxury Rentals\""
+    },
+    {
+     "id": "acct:arkhomesforrent.com",
+     "reason": "icp:in_icp",
+     "detail": "\"dedicated to providing the best in single-family luxury homes for rent.\""
+    },
+    {
+     "id": "acct:alterraproperty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Alterra currently manages 4,000+ upscale residential apartments under our residential management division APG Living.\""
+    },
+    {
+     "id": "acct:unified-residential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"expertly trained property managers approach each community\""
+    },
+    {
+     "id": "acct:bonnercarrington.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we design, develop, construct, own, and operate high quality apartment home communities\""
+    },
+    {
+     "id": "acct:ventronmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Explore our apartment communities in Georgia and Florida today!\""
+    },
+    {
+     "id": "acct:accessopartners.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily experience that we deliver for our tenants\""
+    },
+    {
+     "id": "acct:ripheat.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Our properties are managed by a professional team whose sole purpose is to assure satisfaction for you and your neighbors.\""
+    },
+    {
+     "id": "acct:bampm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"BAM Management specializes in the acquisition and management of multifamily apartment communities.\""
+    },
+    {
+     "id": "acct:waboston.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We own and manage 30 residential communities\""
+    },
+    {
+     "id": "acct:solari-ent.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in multi-family affordable housing\""
+    },
+    {
+     "id": "acct:kellerinvestmentproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"providing quality homes to thousands of families\""
+    },
+    {
+     "id": "acct:larkenassociates.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Browse Larken\u2019s available apartment and townhomes for rent to find your new home.\""
+    },
+    {
+     "id": "acct:acentopartners.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:rossmanrealty.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:rhomepm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of single family, multifamily, and commercial properties.\""
+    },
+    {
+     "id": "acct:polingerco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential / Commercial Management\""
+    },
+    {
+     "id": "acct:utopiamanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:vanrooy.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Full Service residential and commercial management\""
+    },
+    {
+     "id": "acct:thebreedencompany.com",
+     "reason": "icp:in_icp",
+     "detail": "\"over 15,000 apartments and over 2 million square feet of retail and office space that have been owned, managed and developed.\""
+    },
+    {
+     "id": "acct:henryturley.com",
+     "reason": "icp:in_icp",
+     "detail": "\"focused on developing residential and commercial properties\""
+    },
+    {
+     "id": "acct:boyle.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in commercial and residential properties.\""
+    },
+    {
+     "id": "acct:thompsonmichie.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:dollingerproperties.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:rubenco.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:greenlinemanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Start Your Apartment Search\""
+    },
+    {
+     "id": "acct:jmrealty.org",
+     "reason": "icp:in_icp",
+     "detail": "\"management of residential properties\""
+    },
+    {
+     "id": "acct:reipropertymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Leasing and Property Management for Rental Homes in the greater Minneapolis and St. Paul Twin Cities Area\""
+    },
+    {
+     "id": "acct:worcestercommunities.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:successrealtyrentals.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:eastwestrentals.com",
+     "reason": "icp:in_icp",
+     "detail": "\"third party that manages the leasing and maintenance of the property\""
+    },
+    {
+     "id": "acct:kassmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Management\""
+    },
+    {
+     "id": "acct:lisamgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"whether rental, condominium, or cooperative\""
+    },
+    {
+     "id": "acct:apartmentsinportlandmaine.com",
+     "reason": "icp:in_icp",
+     "detail": "\"market leader in both commercial and residential property management\""
+    },
+    {
+     "id": "acct:clintonmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Clinton Management is a full service property management company providing comprehensive property management services.\""
+    },
+    {
+     "id": "acct:banyanequitymgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily management firm\""
+    },
+    {
+     "id": "acct:assetmgmtgrp.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manages over 5,000 multifamily doors\""
+    },
+    {
+     "id": "acct:washproperty.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:choosegreco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property manager focused on multifamily communities\""
+    },
+    {
+     "id": "acct:udctn.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in the construction and management of multifamily communities\""
+    },
+    {
+     "id": "acct:walk2campus.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Pedestrian to campus off-campus housing\""
+    },
+    {
+     "id": "acct:lakestoneproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"As seasoned property managers, we offer comprehensive services that cover every aspect of property management.\""
+    },
+    {
+     "id": "acct:ansoniapm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in multifamily properties across high-growth U.S. markets.\""
+    },
+    {
+     "id": "acct:rentwithheirloom.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Long-Term Rentals\""
+    },
+    {
+     "id": "acct:nexusproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multi-family communities\""
+    },
+    {
+     "id": "acct:oceanwestcp.com",
+     "reason": "icp:in_icp",
+     "detail": "\"6185 residential beds/units managed\""
+    },
+    {
+     "id": "acct:zgproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Our one, two, and three bedroom units are spacious, affordable, and beautiful!\""
+    },
+    {
+     "id": "acct:larkindg.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:ratnerpropertymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"providing professional property management services to the Los Angeles area\""
+    }
+   ],
+   "seconds": 154.118
+  }
+ ],
+ "cost": {
+  "total_usd": 0.012347,
+  "llm_usd": 0.012347,
+  "accounts": 66
+ },
+ "timings": {
+  "total_seconds": 237.928,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 83.81,
+   "icp": 154.118
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12r2d-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 65,
+    "retry": 1
+   },
+   "linkedin_actions": {
+    "keep": 66
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [
+    {
+     "domain": "forrentcleveland.com",
+     "attio_name": "Integrity Realty Group",
+     "detail": "homepage not read (403); attio name shares no word with 'forrentcleveland'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "confirmed_by": {
+    "attio_name": 58,
+    "site": 5,
+    "none": 1,
+    "linkedin": 1,
+    "site_text": 1
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 57,
+   "verdicts": {
+    "in_icp": 42,
+    "out_commercial": 7,
+    "unclear": 3,
+    "out_not_pm": 4,
+    "out_hoa": 1
+   },
+   "not_asked": {
+    "icp_status set": 4,
+    "no text": 4
+   },
+   "out": [
+    {
+     "domain": "dalfen.com",
+     "verdict": "out_commercial",
+     "evidence": "specializing in the acquisition, development and operation of last mile industrial properties in key U.S. markets."
+    },
+    {
+     "domain": "frpltd.com",
+     "verdict": "out_commercial",
+     "evidence": "one of the largest commercial real estate companies in Texas, specializing in retail, multifamily, industrial, and build-to-suit."
+    },
+    {
+     "domain": "tritecre.com",
+     "verdict": "out_commercial",
+     "evidence": "TRITEC delivers integrated commercial real estate development, construction, and property management services"
+    },
+    {
+     "domain": "nevadahand.org",
+     "verdict": "out_not_pm",
+     "evidence": "501(c)(3) non-profit partner"
+    },
+    {
+     "domain": "marcrealty.com",
+     "verdict": "out_commercial",
+     "evidence": "exclusive inventory of commercial real estate properties in Chicago"
+    },
+    {
+     "domain": "morningsideusa.com",
+     "verdict": "out_not_pm",
+     "evidence": "leader in the design and construction of highly acclaimed urban buildings"
+    },
+    {
+     "domain": "signetre.com",
+     "verdict": "out_not_pm",
+     "evidence": "The primary mission of Signet Real Estate Group is to create value for partners by delivering customized real estate development and finance solutions to institutions in the higher education, healthca"
+    },
+    {
+     "domain": "intelicacre.com",
+     "verdict": "out_commercial",
+     "evidence": "Intelica delivers full-service commercial real estate solutions across brokerage, property management, occupier services, and multi-family services."
+    },
+    {
+     "domain": "kspartnersllc.com",
+     "verdict": "out_commercial",
+     "evidence": "managing commercial properties in New England"
+    },
+    {
+     "domain": "shiftcapital.us",
+     "verdict": "out_not_pm",
+     "evidence": "We are real estate developers who do things differently."
+    },
+    {
+     "domain": "plazarealtymgmt.com",
+     "verdict": "out_hoa",
+     "evidence": "HOA, Condo, and Co-op Property Management"
+    },
+    {
+     "domain": "minkoffdev.com",
+     "verdict": "out_commercial",
+     "evidence": "built homes for businesses"
+    }
+   ],
+   "usd": 0.012347,
+   "cap_usd": 0.5
+  }
+ }
+}

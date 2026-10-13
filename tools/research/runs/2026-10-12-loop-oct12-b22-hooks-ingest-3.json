@@ -1,0 +1,98 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-12-loop-oct12-b22-hooks-ingest-3",
+ "label": "loop-oct12-b22-hooks-ingest",
+ "started": "2026-10-12T20:14:33Z",
+ "ended": "2026-10-12T20:14:33Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "judge",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "fb9fbba8-d930-4962-9c3a-c4120c877452",
+     "reason": "judge:hold",
+     "detail": "identity does not hold: 'M Post' is an initial-only name that appears only in scraped lead directories and a company-page exec listing, with no full name anywhere; Post Brothers' named owners are the Pestronks; the address post@postrents.com is a generic company inbox, not a person's mailbox; the hook claims 'found your profile on linkedin' when research found no personal profile, so the one line in the email would be false"
+    }
+   ],
+   "flags": [
+    {
+     "id": "3b224001-136c-4acf-aea9-01670b34db66",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "3b224001-136c-4acf-aea9-01670b34db66",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "76970978-5865-4080-acda-384aec4b7f1f",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "76970978-5865-4080-acda-384aec4b7f1f",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "7e0ca62b-4267-446d-80d7-5793a52b8cc3",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "7e0ca62b-4267-446d-80d7-5793a52b8cc3",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "b7a0a655-4a05-4d47-8555-dc5a03fcfcad",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "b7a0a655-4a05-4d47-8555-dc5a03fcfcad",
+     "reason": "judge:model_reject",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.003
+  }
+ ],
+ "cost": {
+  "exa_searches": 22,
+  "exa_usd": 0.154,
+  "exa_usd_by_person": {
+   "a366c065-9510-4e79-b2e8-ab72a0f3375e": 0.014,
+   "fb9fbba8-d930-4962-9c3a-c4120c877452": 0.021,
+   "7e0ca62b-4267-446d-80d7-5793a52b8cc3": 0.014,
+   "b7a0a655-4a05-4d47-8555-dc5a03fcfcad": 0.021,
+   "5e8b1412-429b-4aa8-99b9-925d930dcbe0": 0.014,
+   "76970978-5865-4080-acda-384aec4b7f1f": 0.014,
+   "3b224001-136c-4acf-aea9-01670b34db66": 0.014,
+   "0f56a9eb-2ace-4c75-8366-b54a05112573": 0.014,
+   "07ef4825-ef64-4188-9437-b61d02a5cfd8": 0.014,
+   "7ee40edd-dea8-4e60-8e60-7ab0f6179b9b": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.0154
+ },
+ "timings": {
+  "total_seconds": 0.003,
+  "by_stage": {
+   "judge": 0.003
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "judged": 9,
+   "stopped": 1
+  },
+  "dig_list": []
+ }
+}

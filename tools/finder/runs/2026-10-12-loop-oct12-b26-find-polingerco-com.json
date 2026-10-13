@@ -1,0 +1,463 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-polingerco-com",
+ "label": "loop-oct12-b26-find-polingerco-com",
+ "started": "2026-10-12T19:07:36Z",
+ "ended": "2026-10-12T19:09:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.217
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:polingerco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:polingerco.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:polingerco.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.953
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 49.44
+  },
+  {
+   "name": "extract",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.081
+  },
+  {
+   "name": "label",
+   "arrived": 46,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:polingerco.com:ACwAAEGI05sBw_QOusGAvDGyOuCsqZKdYb8i0hs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAEFn0akBihSnutu3RiYumenENRJDsQwgfNM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAAocQvQBBofbBADxCspyxwa2svmqfMsTV-g",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Construction Services"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAGtYGO8BaNtcJL9I9FLKMEpeJ0u7wgHxvFY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAF-93PIBNAqzp5gfbfRTINvnQAv4oPGvyqw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAFBCOQ0B2Ijw7wL836JIwywWChlKbxHLZ04",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAC4PvIYBaHzUtnA4UfCAXoBUGON8_JdjPY8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAAVwYbsB2_wGJ05vkx2wmw3tLtnEHRKGc9k",
+     "reason": "label:not_target",
+     "detail": "Vice President Corporate Finance"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAGIGdrsByqAyLcXVMseyAqaMQP-8HIwCguY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAA_IXWkBUDLxT7wVoAMimthUNmr5bS5UCm0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAAMOBSEBTErpJmd54kjvjglCuXjGmzDfDkU",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Construction"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAGANeJcB5VD6dTrUlsu3u_ll845IvlkmFpQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:polingerco.com:ACwAAAHuS-0BNEiiqJyK82uWfw4j2XsFU8bylN0",
+     "reason": "label:not_current",
+     "detail": "Former Senior Vice President, Retired September 2014"
+    },
+    {
+     "id": "web:polingerco.com:elliot-schnitzer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:polingerco.com:rebecca-stallone",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:polingerco.com:tiaudra-taylor",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "web:polingerco.com:john-phillips",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources Operations"
+    },
+    {
+     "id": "web:polingerco.com:brian-danhauser",
+     "reason": "label:not_target",
+     "detail": "Vice President Corporate Finance"
+    },
+    {
+     "id": "web:polingerco.com:inessa-jacobs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:polingerco.com:pamela-wright",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "web:polingerco.com:dawn-watson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:polingerco.com:zubeida-elhindi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:polingerco.com:ewan-campbell",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:polingerco.com:jesse-martinez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:polingerco.com:chris-modica",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:polingerco.com:chris-sant",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:polingerco.com:jeff-stallone",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:polingerco.com:gaoussou-coulibaly",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "web:polingerco.com:aminat-oladele",
+     "reason": "label:not_target",
+     "detail": "Director of IT & Systems"
+    },
+    {
+     "id": "web:polingerco.com:antoin-thompson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:polingerco.com:randal-stites",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:polingerco.com:ACwAAAPCio4BQoPkPsA3v-Sec3Lj0KtM-Mzli70",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:polingerco.com:ACwAACHYTM8B0r77WlPjGTkxa94mb1fzQJFp0K8",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:polingerco.com:ACwAABAFLFIBw1ckROfffHCdhXSnQkDFSEIh45w",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:polingerco.com:john-gordon",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:polingerco.com:melissa-tutko",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 42.072
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:polingerco.com:john-gordon",
+     "reason": "merge:duplicate",
+     "detail": "li:polingerco.com:ACwAAAPCio4BQoPkPsA3v-Sec3Lj0KtM-Mzli70"
+    },
+    {
+     "id": "web:polingerco.com:arnold-polinger",
+     "reason": "merge:duplicate",
+     "detail": "li:polingerco.com:ACwAAA0ZmkIB3JNtt4qDJGXIjIX_wMfJr3JtV5E"
+    },
+    {
+     "id": "web:polingerco.com:julie-polinger",
+     "reason": "merge:duplicate",
+     "detail": "li:polingerco.com:ACwAAE48EZYBZFT1wiRntBdx0A7doXyXnEd8tIY"
+    },
+    {
+     "id": "web:polingerco.com:kimberly-cueva",
+     "reason": "merge:duplicate",
+     "detail": "li:polingerco.com:ACwAAAJFQvgBfSP_Zv4OWnjMD5anoMy_LxPHGzk"
+    },
+    {
+     "id": "web:polingerco.com:melissa-tutko",
+     "reason": "merge:duplicate",
+     "detail": "li:polingerco.com:ACwAABAFLFIBw1ckROfffHCdhXSnQkDFSEIh45w"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.146,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001456,
+  "total_usd": 0.1475,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.1475,
+  "usd_per_person": 0.0147
+ },
+ "timings": {
+  "total_seconds": 102.764,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.217,
+   "linkedin": 10.953,
+   "website": 49.44,
+   "extract": 0.081,
+   "label": 42.072,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-polingerco-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-polingerco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1475,
+   "by_kind": {
+    "persona_profile": 0.146,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 17,
+    "distinct_rows": 17,
+    "batches": 1,
+    "answered": 17,
+    "retried": 0,
+    "usd": 0.000708,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "polingerco.com",
+    "record_id": "9f9f519c-a7f2-4eb7-9284-51317684695c",
+    "identity": {
+     "attio_name": "Polinger Company",
+     "site_name": "Polinger Company",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/polinger-company",
+     "linkedin": "https://www.linkedin.com/company/polinger-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.polingerco.com/leadership/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 5,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

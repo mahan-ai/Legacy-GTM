@@ -1,0 +1,105 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "770f4967-0c0c-4364-83b7-da0f15d1e9df",
+      "domain": "beaconmanagement.com",
+      "name": "Beacon Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.beaconmanagement.com/find-your-new-home/",
+      "category": "no_days",
+      "listing": {
+        "name": "Augusta Farms Apartments",
+        "address_full": null,
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.beaconmanagement.com/property/augusta-farms-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed as one of Beacon Management's ~35 managed apartment communities on its own 'Find Your New Home' page, with an on-page Availability section."
+      },
+      "evidence": "beaconmanagement.com/find-your-new-home/ lists dozens of Michigan apartment communities it manages, each with its own /property/ page (e.g. augusta-farms-apartments) showing an Availability section today.",
+      "unknowns": "No per-unit days-on-market figures exist for apartment communities; could not verify a specific unit's listed date."
+    },
+    {
+      "account_id": "78c679de-a00d-4c21-b3f2-1bc8501e65da",
+      "domain": "kcm.com",
+      "name": "Klingbeil Capital Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.kcm.com",
+      "category": "no_days",
+      "listing": {
+        "name": "The Ashberry",
+        "address_full": "8017 Ashberry Lane, Pasadena, MD 21122",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.theashberry.com",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "kcm.com homepage links directly to theashberry.com as one of Klingbeil Capital Management's own communities; the community site advertises 'spacious one and two bedroom floor plans for rent' today."
+      },
+      "evidence": "kcm.com's homepage footer links to ~35 apartment-community sites it manages, including theashberry.com, which markets available 1- and 2-bedroom floor plans as of today.",
+      "unknowns": "No per-unit days-on-market figures exist for apartment communities; could not confirm a specific unit number or move-in date for The Ashberry."
+    },
+    {
+      "account_id": "7afe7fe4-c6f1-415a-b1ce-fedc2080d34d",
+      "domain": "venturainvestmentco.com",
+      "name": "Ventura Investment Co.",
+      "listing_model": "mixed",
+      "live_listings": 6,
+      "feed_url": "https://venturainvestmentco.com/residential/",
+      "category": "no_days",
+      "listing": {
+        "name": "300-306 Arcade Drive",
+        "address_full": "300-306 Arcade Dr, Ventura, CA 93003",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://venturainvestmentco.com/residential/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed today on Ventura Investment Co.'s own residential rentals page with a securecafe.com 'apply' link specific to this address, alongside 5 other individually addressed small rental buildings."
+      },
+      "evidence": "venturainvestmentco.com/residential/ shows 6 individually addressed rental buildings (incl. 300-306 Arcade Drive, Ventura, CA) each with its own securecafe.com application link, plus links to several separate apartment-community sites (e.g. villasatthepark.com) the firm also manages.",
+      "unknowns": "Checked Zillow for 300-306 Arcade Dr, 608 Empire Ave, 3707-3715 Birch St, 410 S Ventura St, and 409-411 S Signal St via Exa fetch; none returned an active for-rent listing with 'Listed for rent' price history (only Zestimate/for-sale pages, or mis-resolved to other cities), so no explicit days-on-market figure could be sourced for any of the 6 addresses. Could not determine which is oldest."
+    },
+    {
+      "account_id": "7bc8cc32-3144-4717-97b8-ef0ad40b913b",
+      "domain": "thecapitalrealty.com",
+      "name": "The Capital Realty Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "The Capital Realty Group is a private-equity affordable-housing operator (Section 8 HAP/LIHTC) with ~8,000-10,000 units nationwide; its site (thecapitalrealty.com/properties/) shows only acquisition/redevelopment announcements and performance PDFs, with no public per-unit or per-community vacancy/rental-application listings.",
+      "unknowns": "Could not find any public-facing live rental listing (own feed, Zillow, MLS, Zumper, or HotPads) attributable to this firm; its units appear to be subsidized-housing waitlists rather than open-market listings."
+    },
+    {
+      "account_id": "7bff82c7-b39d-4a93-adae-7ef66cfda90d",
+      "domain": "vintagerealty.com",
+      "name": "Vintage Realty",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.vintagerealty.com/properties/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Reserve at Shoe Creek",
+        "address_full": "14150 Grand Settlement Blvd, Central, LA 70818",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.vintagerealty.com/property/the-reserve-at-shoe-creek-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed today on Vintage Realty's own 'Apartments for Rent' portfolio page, with its property page pointing to the community's own leasing site (reserveatshoecreek.com)."
+      },
+      "evidence": "vintagerealty.com/properties/apartments/ lists ~18 managed Louisiana/Texas apartment communities it runs, including The Reserve at Shoe Creek, whose own page describes current resort-style apartment living and links to reserveatshoecreek.com.",
+      "unknowns": "No per-unit days-on-market figures exist for apartment communities; could not confirm a specific available unit or floor plan at The Reserve at Shoe Creek."
+    }
+  ]
+}

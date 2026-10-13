@@ -1,0 +1,105 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "960ca0d5-a3b3-4c4b-a782-900546a928b1",
+      "domain": "reipropertymanagement.com",
+      "name": "REI Real Estate & Property Management",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://www.reipropertymanagement.com/rentallistings",
+      "category": "none",
+      "listing": null,
+      "evidence": "REI's own rental-listings page (reipropertymanagement.com/rentallistings) is a JS-rendered widget that returned no listing content on fetch. Sample REI-managed single-family/duplex units found via the rentable.co mirror (e.g. 2219 W 61st St Minneapolis, 500 Wildflower Burnsville, 18216 Warbler Ln Eden Prairie, Beautiful Townhome in Eden Prairie, 2114 Randolph Ave St Paul) were every one marked 'Rented', i.e. not currently live; REI's Zillow profile (zillow.com/profile/REIProp) lists service areas but no current rental listings.",
+      "unknowns": "Could not render REI's own listings widget to see current live units directly; relied on a third-party rentable.co mirror of REI's feed, which may lag the firm's actual current vacancies, but every REI-attributed unit sampled there showed as already rented, and no other live REI listing was found."
+    },
+    {
+      "account_id": "9684030e-be81-44e4-ba67-1e643b5b5bd6",
+      "domain": "worcestercommunities.com",
+      "name": "Worcester Communities",
+      "listing_model": "apartment-community",
+      "live_listings": 20,
+      "feed_url": "https://www.worcestercommunities.com/websites",
+      "category": "no_days",
+      "listing": {
+        "name": "Flashcube Luxury Apartments",
+        "address_full": "Flashcube Luxury Apartments, Kansas City, MO",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.worcestercommunities.com/websites",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed by name on Worcester Communities' own Residential Properties page (worcestercommunities.com/websites) under its Kansas City, MO portfolio."
+      },
+      "evidence": "Worcester Communities' own Residential Properties directory lists roughly 20 apartment communities it owns/operates across Kansas City, Lee's Summit, Overland Park, Warrensburg, Columbia, St. Louis, Wichita and Little Rock, including Flashcube Luxury Apartments (Kansas City, MO - Downtown); the directory gives community names and areas only, no street addresses, per-unit availability, or days-on-market data.",
+      "unknowns": "No street address, specific open unit, or listed date was confirmed for Flashcube Luxury Apartments beyond its listing on Worcester's own directory page; no days-on-market figure exists for any Worcester community."
+    },
+    {
+      "account_id": "972e7f5d-a426-4382-836f-e070c2c4b79f",
+      "domain": "kassmanagement.com",
+      "name": "Kass Management Services",
+      "listing_model": "mixed",
+      "live_listings": 6,
+      "feed_url": "https://www.showmojo.com/9e36e7d0d1/listings/mapsearch",
+      "category": "no_days",
+      "listing": {
+        "name": "1714 W Roscoe St - 507",
+        "address_full": "1714 W Roscoe St, Unit 507, Chicago, IL 60657",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.showmojo.com/9e36e7d0d1/listings/mapsearch",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ShowMojo listing feed is branded 'Kass Management Services Inc.'; individual Kass unit pages on ShowMojo (e.g. 1714 W Roscoe St - 302) explicitly state 'This apartment is listed with Kass Management Services, Inc.'"
+      },
+      "evidence": "Kass Management's ShowMojo feed (showmojo.com/9e36e7d0d1/listings/mapsearch) shows live Chicago apartments including 1714 W Roscoe St - 507, a 1-bed in Lakeview marked 'Available now'; no listed date or days-on-market figure is shown on any ShowMojo unit page for Kass.",
+      "unknowns": "No explicit listed-date or days-on-market number for this or any Kass unit; kassmanagement.com's own 'Find An Apartment' page and the chicagoapartmentrentals.kassmanagement.com RentCafe portal are search-only interfaces that don't themselves display open units, so the firm's ShowMojo feed was used instead as the attributable live source."
+    },
+    {
+      "account_id": "9793c649-3bde-4fc0-953a-7a2789616cce",
+      "domain": "lisamgmt.com",
+      "name": "Lisa Management",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://www.lisamgmt.com/property/the-lois",
+      "category": "no_days",
+      "listing": {
+        "name": "The Lois",
+        "address_full": "350 Clarkson Ave, Brooklyn, NY",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.lisamgmt.com/property/the-lois",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Property page is hosted directly on lisamgmt.com, Lisa Management's own domain, naming The Lois as one of its managed buildings with an active leasing incentive."
+      },
+      "evidence": "Lisa Management's own site lists The Lois (350 Clarkson Ave, Brooklyn, NY) with a current move-in incentive (up to $1,000 covered moving costs, reduced security deposit options), consistent with a currently-leasing building; the firm's residential listings search page (lisamgmt.com/residential) is JS-rendered and did not return individual-unit data, and no listed-date or days-on-market figure is published anywhere on the domain for The Lois.",
+      "unknowns": "No specific open unit, listed date, or days-on-market number found for The Lois or any other Lisa Management property; a separate listing for The Arcadian describes income-restricted 'affordable housing' terms and so was not used, since it could not be confirmed as an open-market listing rather than a subsidized program."
+    },
+    {
+      "account_id": "99821f23-2e0c-4094-adfc-9276ec810433",
+      "domain": "apartmentsinportlandmaine.com",
+      "name": "Dirigo Management Company",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://www.apartmentsinportlandmaine.com/status/for-rent/",
+      "category": "no_days",
+      "listing": {
+        "name": "537 Congress St Unit 304",
+        "address_full": "537 Congress St, Unit 304, Portland, ME 04101",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartmentsinportlandmaine.com/property/537-congress-st-unit-304-portland-me-04101/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Dirigo Management Company's own apartmentsinportlandmaine.com site, both on the 'For Rent Archives' feed and on its own dedicated property page."
+      },
+      "evidence": "Dirigo's 'For Rent Archives' page (apartmentsinportlandmaine.com/status/for-rent/) shows 537 Congress St Unit 304 and 329 Main St #102 Biddeford as its oldest entries, both tagged '3 weeks ago' (roughly 21 days) -- under the 30-day floor for an explicit with_days figure. The unit's own property page shows only a page-update timestamp ('Updated on September 9, 2026') and a future lease-start date (December 4, 2026), neither of which is an original listed date, so no reliable days number could be computed.",
+      "unknowns": "No listed date 30+ days old could be confirmed for 537 Congress St Unit 304 or any other Dirigo listing; '3 weeks ago' is Dirigo's own relative-time label rather than a specific date, and no older (4+ week) residential listing was found on the first page of the archive within the Exa-call budget."
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-c6-contact",
+ "label": "loop-oct12-b22-c6-contact",
+ "started": "2026-10-12T19:38:14Z",
+ "ended": "2026-10-12T19:40:08Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "54ea2754-8c4b-4abd-a795-4869c564e699",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "eda0648c-a83b-455c-9168-a6cf35645069",
+     "reason": "convention:pattern_learned",
+     "detail": "first"
+    }
+   ],
+   "seconds": 21.165
+  },
+  {
+   "name": "finders",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "54ea2754-8c4b-4abd-a795-4869c564e699",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 46.802
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.774
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "54ea2754-8c4b-4abd-a795-4869c564e699",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.324
+  },
+  {
+   "name": "write",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.976
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.289
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0081,
+  "by_kind": {
+   "catch_all_probe": 0.006,
+   "verify": 0.0021,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0081
+ },
+ "timings": {
+  "total_seconds": 87.33,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 21.165,
+   "finders": 46.802,
+   "verify": 5.774,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 1.324,
+   "write": 0.976,
+   "queue": 11.289
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct12-b22-c6-input.json",
+  "today": "2026-10-12",
+  "rows": [
+   {
+    "record_id": "54ea2754-8c4b-4abd-a795-4869c564e699",
+    "account_id": "770f4967-0c0c-4364-83b7-da0f15d1e9df",
+    "domain": "beaconmanagement.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "eda0648c-a83b-455c-9168-a6cf35645069",
+    "account_id": "6d7d01e0-a621-41f1-8183-aa1b439257d0",
+    "domain": "pierceproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jeffrey@pierceproperties.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "jeffrey@pierceproperties.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 1,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "54ea2754-8c4b-4abd-a795-4869c564e699"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0081,
+   "by_kind": {
+    "catch_all_probe": 0.006,
+    "verify": 0.0021,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "beaconmanagement.com": "No",
+   "pierceproperties.com": "No"
+  },
+  "catch_all_control": {
+   "beaconmanagement.com": {
+    "addresses": [
+     "axexwuiqfoiy@beaconmanagement.com",
+     "grcwbvvzqwge@beaconmanagement.com",
+     "xknpyxhyfsbj@beaconmanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "pierceproperties.com": {
+    "addresses": [
+     "zdsfycbgrvvt@pierceproperties.com",
+     "djdhdjervpws@pierceproperties.com",
+     "ttsrvaqdljlc@pierceproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "pierceproperties.com",
+    "record_id": "6d7d01e0-a621-41f1-8183-aa1b439257d0",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "beaconmanagement.com": "flast",
+   "pierceproperties.com": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 1
+   },
+   "prospeo": {
+    "400 not_found": 1
+   },
+   "anymailfinder": {
+    "200 not_found": 1
+   },
+   "icypeas": {
+    "200 not_found": 1
+   },
+   "enrow": {
+    "200 not_found": 1
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

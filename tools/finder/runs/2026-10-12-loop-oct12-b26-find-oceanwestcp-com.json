@@ -1,0 +1,310 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-oceanwestcp-com",
+ "label": "loop-oct12-b26-find-oceanwestcp-com",
+ "started": "2026-10-12T19:10:17Z",
+ "ended": "2026-10-12T19:11:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.181
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:oceanwestcp.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:oceanwestcp.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:oceanwestcp.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.798
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 27.685
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.035
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:oceanwestcp.com:ACwAAAWS2ZQBwYBMSHhAjPfSD3JA3QT_ct5xj4E",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "li:oceanwestcp.com:ACwAAAr1iD8BpdwamtPMY_mCNdq3bS8SNNN5KuA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:oceanwestcp.com:ACwAACmN1S8BJp4x9sywIEd3-gSJr-hDoT0xxwA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:oceanwestcp.com:ACwAAAFjiAwBoX0HiyQQxQw8uCH0E_thZagCxLs",
+     "reason": "label:not_target",
+     "detail": "Vice President of Acquisitions"
+    },
+    {
+     "id": "web:oceanwestcp.com:sam-hooker",
+     "reason": "label:not_target",
+     "detail": "Managing Director - Pacific Northwest"
+    },
+    {
+     "id": "web:oceanwestcp.com:alex-bender",
+     "reason": "label:not_target",
+     "detail": "Managing Director - New York"
+    },
+    {
+     "id": "web:oceanwestcp.com:kevin-lee",
+     "reason": "label:not_target",
+     "detail": "Managing Director - Korea"
+    },
+    {
+     "id": "web:oceanwestcp.com:john-kennedy",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:oceanwestcp.com:anthony-duong",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:oceanwestcp.com:tracy-childress",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:oceanwestcp.com:ACwAAAYZ1hsBTK_a5s4FY3rfTWKzZYWbY4wVcAU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 9.284
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:oceanwestcp.com:phil-choi",
+     "reason": "merge:duplicate",
+     "detail": "li:oceanwestcp.com:ACwAAAXKknAB7GECOSd7WcqF75bJwivI6tGAqeg"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.074,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000565,
+  "total_usd": 0.0746,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0746,
+  "usd_per_person": 0.0186
+ },
+ "timings": {
+  "total_seconds": 47.983,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.181,
+   "linkedin": 10.798,
+   "website": 27.685,
+   "extract": 0.035,
+   "label": 9.284,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-oceanwestcp-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-oceanwestcp-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0746,
+   "by_kind": {
+    "persona_profile": 0.074,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000127,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "oceanwestcp.com",
+    "record_id": "a16b2c73-66a2-40a7-8e13-2d6b805a6de0",
+    "identity": {
+     "attio_name": "Ocean West Capital Partners",
+     "site_name": "Ocean",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ocean-west-capital-partners",
+     "linkedin": "https://www.linkedin.com/company/ocean-west-capital-partners",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://oceanwestcp.com/team/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

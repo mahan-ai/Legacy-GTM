@@ -1,0 +1,85 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "9a3e2e3e-c7b6-44dd-b419-4efdc451a7f6",
+      "domain": "bampm.com",
+      "name": "BAM Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://bampm.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Summit at Heritage Apartments",
+        "address_full": "Grimes, IA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://bampm.com/communities/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed under 'Our Communities' on bampm.com, BAM Management's own site, as one of their managed multifamily communities (Grimes, IA)."
+      },
+      "evidence": "bampm.com/communities/ lists 'The Summit at Heritage Apartments' in Grimes, IA among BAM Management's own communities; BAM is a multifamily apartment-community operator (per bampm.com homepage), so no per-unit days figure exists.",
+      "unknowns": "Exact street address and any specific available unit/floor plan at this community; no explicit days-on-market number exists for apartment-community listings."
+    },
+    {
+      "account_id": "8fa91e80-7c9e-4a91-9ba8-a9fde3fa7f51",
+      "domain": "thompsonmichie.com",
+      "name": "Thompson Michie Communities",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://thompsonmichie.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the available unit at Arcadia Green Apartments",
+        "address_full": "4545 S Arcadia Green Way, Murray, UT 84107",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentler.com/places-for-rent/ut/murray/4545-s-arcadia-green-way/1850817",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "Rentler listing is branded 'Thompson MIchie' for this address; Arcadia Green Apartments (Murray, UT) is one of Thompson Michie's 16 managed communities per thompsonmichie.com/communities/ and the apartmentratings.com portfolio list of Thompson Michie Associates."
+      },
+      "evidence": "thompsonmichie.com/communities/ lists Arcadia Green Apartments in Murray, UT as one of their 16 communities; a Rentler listing for 4545 S Arcadia Green Way, Murray, UT 84107 is posted under the name 'Thompson MIchie' with no explicit days-on-market figure, consistent with their apartment-community model.",
+      "unknowns": "Whether this specific unit is still live today (checked via Rentler, not Thompson Michie's own feed, which could not be located); exact bed count of the specific available unit."
+    },
+    {
+      "account_id": "91bdb73a-c93e-4455-a60c-d904c97e0e52",
+      "domain": "dollingerproperties.com",
+      "name": "Dollinger Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.dollingerproperties.com/lease.html",
+      "category": "none",
+      "listing": null,
+      "evidence": "dollingerproperties.com/lease.html and dollingerproperties.com/overview.html describe Dollinger Properties' portfolio as Industrial/R&D flex, Class A office, and retail space only (featured listings: 'Sprouts @ Brokaw' retail center, 'Brokaw Commons' retail center, 'The Creekview' R&D/office building); no residential rental listings were found anywhere on the site.",
+      "unknowns": "Whether any of their ~90 California properties include residential units; the site's 'Space Available list' link (an external document) was not independently checked, but all named listings on the leasing page are commercial."
+    },
+    {
+      "account_id": "9256fc1b-ad73-4e50-b302-619be82ec5ef",
+      "domain": "rubenco.com",
+      "name": "Ruben Companies",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://rubenco.com/properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "rubenco.com/properties/ lists several residential buildings (One Hill South, 10K Hill South, Devonshire, Wynwood 25), but each property page shows a 'Managed by' credit to a different operator (e.g., Devonshire's page lists 'Managed by Bozzuto'); Ruben Companies is the developer/investor (often with joint-venture partner Related Companies), not the manager, for its residential assets.",
+      "unknowns": "The exact manager names for One Hill South and 10K Hill South were truncated in the source text, but both pages carry the same 'Managed by' structure as Devonshire, indicating third-party management in all cases checked."
+    },
+    {
+      "account_id": "93194308-33fc-49e1-a60f-e5a523085703",
+      "domain": "greenlinemanagement.com",
+      "name": "Greenline Apartment Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.greenlinemanagement.com/properties-houston",
+      "category": "none",
+      "listing": null,
+      "evidence": "greenlinemanagement.com/properties-houston and /properties are JS-rendered pages with no visible property list or own listing feed in fetched HTML. 'Greenline North' (San Antonio) and 'Greenline Apartments' (Memphis) are same-named but unrelated properties managed by Franklin Apartment Management and Stella Maris PM respectively, not this firm. Chateaux Dijon Apartments, which a 2023 LinkedIn post said Greenline Apartment Management had just acquired/would manage, now appears on third-party listing sites rebranded as 'Brisa Galeria' with no current page attributing it to Greenline.",
+      "unknowns": "Greenline Apartment Management's actual current property list and any live, attributable availability; could not find an AppFolio/Buildium/Rentvine-style feed under their own domain, and could not confirm whether they still manage Chateaux Dijon/Brisa Galeria today."
+    }
+  ]
+}

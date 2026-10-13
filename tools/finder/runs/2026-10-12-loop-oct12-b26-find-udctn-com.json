@@ -1,0 +1,290 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-udctn-com",
+ "label": "loop-oct12-b26-find-udctn-com",
+ "started": "2026-10-12T19:09:16Z",
+ "ended": "2026-10-12T19:10:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.26
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:udctn.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:udctn.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.013
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.471
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:udctn.com:ACwAABOGfHMBC6MIuwdOSLBvhU7hV8MLxXvgNGc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:udctn.com:ACwAAA2ivWsBoLUqmM0dXLkWsDXkM5wcC2Olt8M",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Operations and Asset Management"
+    },
+    {
+     "id": "li:udctn.com:ACwAACzAkaABMR-wPrXVzXkpNEfvoEBL1dO0Am8",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:udctn.com:ACwAAAfVWcIBiV-5zYExgXZeqL_KI2wzfa43tr0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:udctn.com:sarah-sims",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:udctn.com:ACwAAG0ZqqoBf-73mW9YLkhRRNyx-Kin8wCSNww",
+     "reason": "label:company_mismatch",
+     "detail": "Universal development and construction Inc."
+    },
+    {
+     "id": "li:udctn.com:ACwAAG0ZqqoBf-73mW9YLkhRRNyx-Kin8wCSNww",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:udctn.com:ACwAABOGfHMBC6MIuwdOSLBvhU7hV8MLxXvgNGc",
+     "reason": "label:company_mismatch",
+     "detail": "Universal Maintenance & Construction LLC"
+    }
+   ],
+   "seconds": 13.053
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:udctn.com:david-henderson",
+     "reason": "merge:duplicate",
+     "detail": "li:udctn.com:ACwAABcrLeoBNMfFYZax155K7WpbobbE8v7LWCE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000514,
+  "total_usd": 0.103,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.103,
+  "usd_per_person": 0.0343
+ },
+ "timings": {
+  "total_seconds": 57.804,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.26,
+   "linkedin": 11.013,
+   "website": 30.471,
+   "extract": 0.007,
+   "label": 13.053,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-udctn-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-udctn-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.103,
+   "by_kind": {
+    "persona_profile": 0.1025,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000224,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "udctn.com",
+    "record_id": "9da2d6ed-f25c-4cc7-8489-7907ecbc2831",
+    "identity": {
+     "attio_name": "Universal Development & Construction",
+     "site_name": "Universal Development & Construction",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/universal-development-&-construction",
+     "linkedin": "https://www.linkedin.com/company/universal-development-&-construction",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://udctn.com/about/our-team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

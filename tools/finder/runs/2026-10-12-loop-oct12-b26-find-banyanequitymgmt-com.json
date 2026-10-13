@@ -1,0 +1,279 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-banyanequitymgmt-com",
+ "label": "loop-oct12-b26-find-banyanequitymgmt-com",
+ "started": "2026-10-12T19:08:23Z",
+ "ended": "2026-10-12T19:09:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.243
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:banyanequitymgmt.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:banyanequitymgmt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:banyanequitymgmt.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.957
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.702
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "xr:banyanequitymgmt.com:1",
+     "reason": "extract:title_not_near_name",
+     "detail": "Lisa Harrison / Vice President"
+    },
+    {
+     "id": "xr:banyanequitymgmt.com:2",
+     "reason": "extract:title_not_near_name",
+     "detail": "Andrea Salazar / Director of Employee Resources"
+    },
+    {
+     "id": "xr:banyanequitymgmt.com:4",
+     "reason": "extract:title_not_near_name",
+     "detail": "Jessica Avila / Regional Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:banyanequitymgmt.com:april-conway",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:banyanequitymgmt.com:natalie-torres",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:banyanequitymgmt.com:alyssa-broussard",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0805,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000613,
+  "total_usd": 0.0811,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0811,
+  "usd_per_person": 0.0203
+ },
+ "timings": {
+  "total_seconds": 48.918,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.243,
+   "linkedin": 10.957,
+   "website": 37.702,
+   "extract": 0.012,
+   "label": 0.004,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-banyanequitymgmt-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-banyanequitymgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0811,
+   "by_kind": {
+    "persona_profile": 0.0805,
+    "llm_extract": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "banyanequitymgmt.com",
+    "record_id": "9a7d9ae9-3331-4a0e-9118-8e80257a5998",
+    "identity": {
+     "attio_name": "Banyan Equity Management",
+     "site_name": "Banyan Equity Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/banyan-equity-management-llc",
+     "linkedin": "https://www.linkedin.com/company/banyan-equity-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://banyanequitymgmt.com/our-team"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,315 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-arkhomesforrent-com",
+ "label": "loop-oct12-b25-find-arkhomesforrent-com",
+ "started": "2026-10-12T19:02:39Z",
+ "ended": "2026-10-12T19:03:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.393
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:arkhomesforrent.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.767
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.685
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.031
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:arkhomesforrent.com:ACwAAAFyqzABArd1AfCGFusXacVyayc2Qi-S1jM",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:arkhomesforrent.com:ACwAABZJl_8Bv7LIrd6UqBfu8QFOc19VNONiYAk",
+     "reason": "label:not_target",
+     "detail": "Renewal Coordinator"
+    },
+    {
+     "id": "li:arkhomesforrent.com:ACwAABZzj1QBgFa_bIXQgDVkgFx9bmIGSjBOtKw",
+     "reason": "label:not_target",
+     "detail": "National Director of Maintenance Operations"
+    },
+    {
+     "id": "li:arkhomesforrent.com:ACwAAALH7O4BCPx0JHRVHw6NaP0vx8HzJK9Zxjo",
+     "reason": "label:not_target",
+     "detail": "Sr. Director of Property & Operations Accounting"
+    },
+    {
+     "id": "li:arkhomesforrent.com:ACwAAAwpADIBP-SLOlT2K3zuMaVebTEgvjQPLiM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:arkhomesforrent.com:ACwAAEwkEhIBtb0o7OHU3FDBMxpMwdonMzdIW5Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:arkhomesforrent.com:ACwAAApSgCIBLbxGoSlf9ZsBjCTNsvGMN-4D5WQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:arkhomesforrent.com:jaekwon-soh",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:arkhomesforrent.com:ashley-cooper",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Property Management"
+    },
+    {
+     "id": "web:arkhomesforrent.com:kimmi-lepharmd",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 17.788
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:arkhomesforrent.com:miles-adams",
+     "reason": "merge:duplicate",
+     "detail": "li:arkhomesforrent.com:ACwAAADRIScBnkiHUXxdi2kZX4m-SxE2iP4ymuo"
+    },
+    {
+     "id": "web:arkhomesforrent.com:wendy-gill",
+     "reason": "merge:duplicate",
+     "detail": "li:arkhomesforrent.com:ACwAABEWGD4Bn6QCwkGlerWKpYDqJ2Bhshc0qZY"
+    },
+    {
+     "id": "web:arkhomesforrent.com:amanda-mckinney",
+     "reason": "merge:duplicate",
+     "detail": "li:arkhomesforrent.com:ACwAAADArP0B4l5_9n7OZX6uwaH6WFI_BvL77gg"
+    },
+    {
+     "id": "web:arkhomesforrent.com:john-isakson",
+     "reason": "merge:duplicate",
+     "detail": "li:arkhomesforrent.com:ACwAAAEZ-8MB4I-4PV-LAuzWDfMHvG0mXvuVdLc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.122,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00065,
+  "total_usd": 0.1227,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.1227,
+  "usd_per_person": 0.0123
+ },
+ "timings": {
+  "total_seconds": 65.664,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.393,
+   "linkedin": 10.767,
+   "website": 36.685,
+   "extract": 0.031,
+   "label": 17.788,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-arkhomesforrent-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-arkhomesforrent-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1227,
+   "by_kind": {
+    "persona_profile": 0.122,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000253,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "arkhomesforrent.com",
+    "record_id": "9586e74b-0be7-4116-8bde-5d4ace45f138",
+    "identity": {
+     "attio_name": "Ark Homes For Rent",
+     "site_name": "ARK Homes",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ark-homesforrent",
+     "linkedin": "https://www.linkedin.com/company/ark-homesforrent",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 4
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.arkhomesforrent.com/leadership"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 2,
+     "Head of operations": 2,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 2,
+   "Head of operations": 2,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 4,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

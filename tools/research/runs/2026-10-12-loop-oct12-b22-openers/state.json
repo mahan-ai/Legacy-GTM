@@ -1,0 +1,1271 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-12-loop-oct12-b22-openers",
+ "label": "loop-oct12-b22-openers",
+ "started": "2026-10-12T19:51:57Z",
+ "today": "2026-10-12",
+ "source": "tools/planner/runs/2026-10-06-loop-oct12-b22-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-12-loop-oct12-b22-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "54130202-70eb-445d-badb-7172409eea17": {
+   "record_id": "54130202-70eb-445d-badb-7172409eea17",
+   "account_id": "6e8ec54e-4273-4b59-a6c5-3d6f8feb9718",
+   "first_name": "Joshua",
+   "job_title": "Business Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "davispropertymanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "12642 NE 109th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6e8ec54e-4273-4b59-a6c5-3d6f8feb9718",
+     "domain": "davispropertymanagement.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Davis Property Management's vacancies feed (davispropertymanagement.com/vacancies/) lists 12642 NE 109th St, Kirkland, WA 98033 among current rentals. Zillow's price history for that address shows the latest 'Listed for rent' event on 9/22/2026 ($4,550), 20 days before today (2026-10-12), via https://www.zillow.com/homes/12642-NE-109th-St,-Kirkland,-WA-98033_rb/. Other dated listings on the same feed were newer (5917 Fauntleroy Way SW: listed 10/2/2026, 10 days; 2213B NW 63rd St: listed 10/7/2026, 5 days; 1414 S King St Apt 18: listed 10/7/2026, 5 days; 526 W Mercer Pl Apt 102: listed 9/28/2026, 14 days; 2408 Grand Ave Apt 3: listed 9/28/2026, 14 days; 17614 28th Ave SE: listed 9/23/2026, 19 days; 8718 57th Dr NE: listed 10/10/2026, 2 days), so 12642 NE 109th St at 20 days is the oldest dated listing under 70 days. Three other addresses on the feed are 70+ days and excluded: 301 26th Ave S (latest 'Listed for rent' 6/22/2026, 112 days), 19208 NE 66th Way (latest 'Listed for rent' 7/15/2026, 89 days), and 2401 NW 63rd St Apt B (latest 'Listed for rent' 7/9/2026, 95 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6e8ec54e-4273-4b59-a6c5-3d6f8feb9718",
+     "domain": "davispropertymanagement.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "12642 NE 109th St",
+     "source_url": "https://www.zillow.com/homes/12642-NE-109th-St,-Kirkland,-WA-98033_rb/",
+     "evidence": "This address is named directly on Davis Property Management's own vacancies feed (davispropertymanagement.com/vacancies/); Zillow's listing for the same address (region: Kirkland, matching ZIP 98033) shows it is managed as a rental, Available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "12",
+    "14",
+    "15",
+    "18",
+    "19",
+    "20",
+    "22",
+    "23",
+    "26",
+    "28",
+    "57",
+    "63",
+    "66",
+    "70",
+    "89",
+    "95",
+    "102",
+    "109",
+    "112",
+    "301",
+    "526",
+    "550",
+    "1414",
+    "2026",
+    "2213",
+    "2401",
+    "2408",
+    "5917",
+    "8718",
+    "12642",
+    "17614",
+    "19208",
+    "98033"
+   ],
+   "body": ""
+  },
+  "58393b0f-7060-4d70-82e3-0353bd91dea5": {
+   "record_id": "58393b0f-7060-4d70-82e3-0353bd91dea5",
+   "account_id": "7610a781-0e0e-4cf2-af87-8107450e686e",
+   "first_name": "Victoria",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "postrents.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the one-bedroom at Rittenhouse Hill",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7610a781-0e0e-4cf2-af87-8107450e686e",
+     "domain": "postrents.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Post Brothers (postrents.com) is a vertically integrated Philadelphia apartment owner-developer-manager that does not do 3rd-party management. Its Rittenhouse Hill building (633 W. Rittenhouse St) has a live availability page at rittenhousehill.com/availability/ showing open one- and two-bedroom units with current pricing and offers (e.g. 1-2 months free); no per-unit days-on-market figure is published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7610a781-0e0e-4cf2-af87-8107450e686e",
+     "domain": "postrents.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the one-bedroom at Rittenhouse Hill",
+     "source_url": "https://rittenhousehill.com/availability/",
+     "evidence": "Rittenhouse Hill is listed as one of Post Brothers' own managed buildings on postrents.com/buildings/rittenhouse-hill/ and on the postrents.com contact page's 'Management requests' list; rittenhousehill.com is its dedicated leasing/availability site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "633"
+   ],
+   "body": ""
+  },
+  "883bb4a9-0771-488a-a192-96c030b17824": {
+   "record_id": "883bb4a9-0771-488a-a192-96c030b17824",
+   "account_id": "7afe7fe4-c6f1-415a-b1ce-fedc2080d34d",
+   "first_name": "Jean-Paul",
+   "job_title": "Assistant Property Manager/ Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "venturainvestmentco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "300-306 Arcade Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7afe7fe4-c6f1-415a-b1ce-fedc2080d34d",
+     "domain": "venturainvestmentco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; venturainvestmentco.com/residential/ shows 6 individually addressed rental buildings (incl. 300-306 Arcade Drive, Ventura, CA) each with its own securecafe.com application link, plus links to several separate apartment-community sites (e.g. villasatthepark.com) the firm also manages."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7afe7fe4-c6f1-415a-b1ce-fedc2080d34d",
+     "domain": "venturainvestmentco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "300-306 Arcade Drive",
+     "source_url": "https://venturainvestmentco.com/residential/",
+     "evidence": "Listed today on Ventura Investment Co.'s own residential rentals page with a securecafe.com 'apply' link specific to this address, alongside 5 other individually addressed small rental buildings. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "5",
+    "6",
+    "300",
+    "306"
+   ],
+   "body": ""
+  },
+  "0dc19edf-aeaa-4b40-acdd-b4e1abd4e509": {
+   "record_id": "0dc19edf-aeaa-4b40-acdd-b4e1abd4e509",
+   "account_id": "760fe2eb-6300-43d8-91ee-3c29ef5031c7",
+   "first_name": "Tanice",
+   "job_title": "Property Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "rpmgt.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Cedar Glen Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "760fe2eb-6300-43d8-91ee-3c29ef5031c7",
+     "domain": "rpmgt.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; RP Management is an owner-operator of 60+ apartment communities across PA and southern NY (rpmgt.com). Cedar Glen Apartments, one of its listed Allentown communities, shows an 'Available Now' 2-bed/1.5-bath unit (The Lafayette, $1,964-$3,222) on apartments.com, plus other floor plans with future move-in dates; no per-unit days-on-market figure is published for this apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "760fe2eb-6300-43d8-91ee-3c29ef5031c7",
+     "domain": "rpmgt.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 2-bed at Cedar Glen Apartments",
+     "source_url": "https://www.apartments.com/cedar-glen-apartments-allentown-pa/29mzfgc/",
+     "evidence": "Cedar Glen Apartments, 1166 S. Cedar Crest Blvd, Allentown, is listed on RP Management's own 'Market Rate' communities page (rpmgt.com/communities) under Allentown, PA, and the community's own site is rpcedarglen.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "60",
+    "222",
+    "964",
+    "1166"
+   ],
+   "body": ""
+  },
+  "64f4674e-98fa-47d8-b76f-a3cb1f83ba29": {
+   "record_id": "64f4674e-98fa-47d8-b76f-a3cb1f83ba29",
+   "account_id": "78c679de-a00d-4c21-b3f2-1bc8501e65da",
+   "first_name": "Shanera",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "kcm.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Ashberry",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "78c679de-a00d-4c21-b3f2-1bc8501e65da",
+     "domain": "kcm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; kcm.com's homepage footer links to ~35 apartment-community sites it manages, including theashberry.com, which markets available 1- and 2-bedroom floor plans as of today."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "78c679de-a00d-4c21-b3f2-1bc8501e65da",
+     "domain": "kcm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "The Ashberry",
+     "source_url": "https://www.theashberry.com",
+     "evidence": "kcm.com homepage links directly to theashberry.com as one of Klingbeil Capital Management's own communities; the community site advertises 'spacious one and two bedroom floor plans for rent' today. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "35"
+   ],
+   "body": ""
+  },
+  "bcd2882a-54cd-4038-8f30-78cfea819b37": {
+   "record_id": "bcd2882a-54cd-4038-8f30-78cfea819b37",
+   "account_id": "7bff82c7-b39d-4a93-adae-7ef66cfda90d",
+   "first_name": "David",
+   "job_title": "Founder and Managing Partner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "vintagerealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Reserve at Shoe Creek",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7bff82c7-b39d-4a93-adae-7ef66cfda90d",
+     "domain": "vintagerealty.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; vintagerealty.com/properties/apartments/ lists ~18 managed Louisiana/Texas apartment communities it runs, including The Reserve at Shoe Creek, whose own page describes current resort-style apartment living and links to reserveatshoecreek.com."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7bff82c7-b39d-4a93-adae-7ef66cfda90d",
+     "domain": "vintagerealty.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "The Reserve at Shoe Creek",
+     "source_url": "https://www.vintagerealty.com/property/the-reserve-at-shoe-creek-apartments/",
+     "evidence": "Listed today on Vintage Realty's own 'Apartments for Rent' portfolio page, with its property page pointing to the community's own leasing site (reserveatshoecreek.com). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "18"
+   ],
+   "body": ""
+  },
+  "c1cefc41-fb3e-475a-84bc-e7e0cf7c4d7f": {
+   "record_id": "c1cefc41-fb3e-475a-84bc-e7e0cf7c4d7f",
+   "account_id": "7d82ca7c-b033-4c5f-ae74-04da96129bae",
+   "first_name": "Nick",
+   "job_title": "Founder & Managing Partner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "linkapm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at The Cove at Atlantic Beach",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7d82ca7c-b033-4c5f-ae74-04da96129bae",
+     "domain": "linkapm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; linkapm.com/realtor-referrals features The Cove at Atlantic Beach, 2160 Mayport Rd, Jacksonville FL as a LINK-managed community. Apartments.com's current listing for that address shows multiple 1-bedroom units (e.g. Unit 17-1701, Unit 11-1103) with availability 'Now' and no explicit days-on-market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7d82ca7c-b033-4c5f-ae74-04da96129bae",
+     "domain": "linkapm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 1-bed at The Cove at Atlantic Beach",
+     "source_url": "https://www.apartments.com/the-cove-at-atlantic-beach-atlantic-beach-fl/9f7m2r4/",
+     "evidence": "LINK Property Management's own Realtor Referrals page (linkapm.com) names 'The Cove at Atlantic Beach, Jacksonville, Florida' as one of its communities; Apartments.com and Dwellsy both list the manager of this same address as 'Link Real Estate Group', matching LINK's Ohio/Florida footprint. Not to be confused with the unrelated national 'Link Apartments' (Grubb Properties) chain, a different company. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "11",
+    "17",
+    "1103",
+    "1701",
+    "2160"
+   ],
+   "body": ""
+  },
+  "0f40cd0d-7552-4c61-a57c-98bd5c9e63aa": {
+   "record_id": "0f40cd0d-7552-4c61-a57c-98bd5c9e63aa",
+   "account_id": "7bff82c7-b39d-4a93-adae-7ef66cfda90d",
+   "first_name": "Archer",
+   "job_title": "Sales and Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "vintagerealty.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Reserve at Shoe Creek",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7bff82c7-b39d-4a93-adae-7ef66cfda90d",
+     "domain": "vintagerealty.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; vintagerealty.com/properties/apartments/ lists ~18 managed Louisiana/Texas apartment communities it runs, including The Reserve at Shoe Creek, whose own page describes current resort-style apartment living and links to reserveatshoecreek.com."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7bff82c7-b39d-4a93-adae-7ef66cfda90d",
+     "domain": "vintagerealty.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "The Reserve at Shoe Creek",
+     "source_url": "https://www.vintagerealty.com/property/the-reserve-at-shoe-creek-apartments/",
+     "evidence": "Listed today on Vintage Realty's own 'Apartments for Rent' portfolio page, with its property page pointing to the community's own leasing site (reserveatshoecreek.com). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "18"
+   ],
+   "body": ""
+  },
+  "16c3e2a0-2464-4497-918d-478e3209dcc8": {
+   "record_id": "16c3e2a0-2464-4497-918d-478e3209dcc8",
+   "account_id": "7d7ec840-88d7-408f-820e-b3d4d2783c5f",
+   "first_name": "Noah",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "hbgltd.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Marshall Avenue Flats",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7d7ec840-88d7-408f-820e-b3d4d2783c5f",
+     "domain": "hbgltd.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; hbgltd.com/apartments and hbgltd.com/developments both list Marshall Avenue Flats, 1606 Marshall Ave, St Paul, MN as an HBG property; sunny.com's listing for that exact address attributes management to HBG and shows several 1-bedroom (C 60) units as 'Available now' with no explicit days-on-market figure, last updated 1 day ago."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7d7ec840-88d7-408f-820e-b3d4d2783c5f",
+     "domain": "hbgltd.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 1-bed at Marshall Avenue Flats",
+     "source_url": "https://www.sunny.com/mn/st-paul/marshall-avenue-flats",
+     "evidence": "Marshall Avenue Flats is listed on HBG's own developments/apartments pages (hbgltd.com) at 1606 Marshall Ave, St Paul, MN; the Sunny.com listing for the same address explicitly states 'Managed by HBG - Halverson & Blaiser Group' and shows multiple 1-bed units (e.g. Unit 112, Unit 108) available now, updated within the last day. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "60",
+    "108",
+    "112",
+    "1606"
+   ],
+   "body": ""
+  },
+  "3b248fbd-0929-4c01-8e19-3b23bd956631": {
+   "record_id": "3b248fbd-0929-4c01-8e19-3b23bd956631",
+   "account_id": "7d7ec840-88d7-408f-820e-b3d4d2783c5f",
+   "first_name": "James",
+   "job_title": "President & CEO of HBG Development",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "hbgltd.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Marshall Avenue Flats",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7d7ec840-88d7-408f-820e-b3d4d2783c5f",
+     "domain": "hbgltd.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; hbgltd.com/apartments and hbgltd.com/developments both list Marshall Avenue Flats, 1606 Marshall Ave, St Paul, MN as an HBG property; sunny.com's listing for that exact address attributes management to HBG and shows several 1-bedroom (C 60) units as 'Available now' with no explicit days-on-market figure, last updated 1 day ago."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7d7ec840-88d7-408f-820e-b3d4d2783c5f",
+     "domain": "hbgltd.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 1-bed at Marshall Avenue Flats",
+     "source_url": "https://www.sunny.com/mn/st-paul/marshall-avenue-flats",
+     "evidence": "Marshall Avenue Flats is listed on HBG's own developments/apartments pages (hbgltd.com) at 1606 Marshall Ave, St Paul, MN; the Sunny.com listing for the same address explicitly states 'Managed by HBG - Halverson & Blaiser Group' and shows multiple 1-bed units (e.g. Unit 112, Unit 108) available now, updated within the last day. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "60",
+    "108",
+    "112",
+    "1606"
+   ],
+   "body": ""
+  },
+  "b68747a4-0a6e-4caa-8588-8f2b536726a4": {
+   "record_id": "b68747a4-0a6e-4caa-8588-8f2b536726a4",
+   "account_id": "72d0aa19-2787-4f7c-aca5-a75f0baf0abc",
+   "first_name": "Jeffrey",
+   "job_title": "Principal and Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "harbormgmt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at The Willows",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "72d0aa19-2787-4f7c-aca5-a75f0baf0abc",
+     "domain": "harbormgmt.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Harbor Management's browse-properties feed (harbormgmt.com/browse-properties/) links to harbormgmt.com/property/the-willows-323-stillwater-avenue-bangor-me/, which shows 'Specifications: 950 SqFt Apartment, 2 Beds, For Rent 1' and a description giving a market rent of $1,200/month with no income-eligibility language. No days-on-market or listed-date figure is published for this or any other Harbor Management community."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "72d0aa19-2787-4f7c-aca5-a75f0baf0abc",
+     "domain": "harbormgmt.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 2-bed at The Willows",
+     "source_url": "https://harbormgmt.com/property/the-willows-323-stillwater-avenue-bangor-me/",
+     "evidence": "Listed directly on Harbor Management's own property page under their Browse Properties feed (harbormgmt.com/browse-properties/), showing 'For Rent 1' for a 2-bed, 950 SqFt townhouse apartment at $1,200/month, with no subsidy/income restriction stated in the listing description. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "200",
+    "323",
+    "950"
+   ],
+   "body": ""
+  },
+  "856a2c44-5388-47cb-bc44-ce2ac92009ba": {
+   "record_id": "856a2c44-5388-47cb-bc44-ce2ac92009ba",
+   "account_id": "760fe2eb-6300-43d8-91ee-3c29ef5031c7",
+   "first_name": "S",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rpmgt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Cedar Glen Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "760fe2eb-6300-43d8-91ee-3c29ef5031c7",
+     "domain": "rpmgt.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; RP Management is an owner-operator of 60+ apartment communities across PA and southern NY (rpmgt.com). Cedar Glen Apartments, one of its listed Allentown communities, shows an 'Available Now' 2-bed/1.5-bath unit (The Lafayette, $1,964-$3,222) on apartments.com, plus other floor plans with future move-in dates; no per-unit days-on-market figure is published for this apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "760fe2eb-6300-43d8-91ee-3c29ef5031c7",
+     "domain": "rpmgt.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 2-bed at Cedar Glen Apartments",
+     "source_url": "https://www.apartments.com/cedar-glen-apartments-allentown-pa/29mzfgc/",
+     "evidence": "Cedar Glen Apartments, 1166 S. Cedar Crest Blvd, Allentown, is listed on RP Management's own 'Market Rate' communities page (rpmgt.com/communities) under Allentown, PA, and the community's own site is rpcedarglen.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "60",
+    "222",
+    "964",
+    "1166"
+   ],
+   "body": ""
+  },
+  "b09e05d0-ae16-46fe-aaff-ac861bb1dbd3": {
+   "record_id": "b09e05d0-ae16-46fe-aaff-ac861bb1dbd3",
+   "account_id": "7afe7fe4-c6f1-415a-b1ce-fedc2080d34d",
+   "first_name": "Barton",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "venturainvestmentco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "300-306 Arcade Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7afe7fe4-c6f1-415a-b1ce-fedc2080d34d",
+     "domain": "venturainvestmentco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; venturainvestmentco.com/residential/ shows 6 individually addressed rental buildings (incl. 300-306 Arcade Drive, Ventura, CA) each with its own securecafe.com application link, plus links to several separate apartment-community sites (e.g. villasatthepark.com) the firm also manages."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7afe7fe4-c6f1-415a-b1ce-fedc2080d34d",
+     "domain": "venturainvestmentco.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "300-306 Arcade Drive",
+     "source_url": "https://venturainvestmentco.com/residential/",
+     "evidence": "Listed today on Ventura Investment Co.'s own residential rentals page with a securecafe.com 'apply' link specific to this address, alongside 5 other individually addressed small rental buildings. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "5",
+    "6",
+    "300",
+    "306"
+   ],
+   "body": ""
+  },
+  "eda0648c-a83b-455c-9168-a6cf35645069": {
+   "record_id": "eda0648c-a83b-455c-9168-a6cf35645069",
+   "account_id": "6d7d01e0-a621-41f1-8183-aa1b439257d0",
+   "first_name": "Jeffrey",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "pierceproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Campus Corner Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6d7d01e0-a621-41f1-8183-aa1b439257d0",
+     "domain": "pierceproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; pierceproperties.com/availability lists Campus Corner Apartments (Two Bedrooms) and Cleveland Place Apartments (Two Bedrooms) both as 'AVAILABLE NOW - $200 off for 2 Months'; everything else on the page is marked FULL / advance-deposit-for-2027. Neither carries an explicit listed date or days count, and both complexes are too small/local to appear on Zillow, Redfin, or MLS mirrors as of this check."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6d7d01e0-a621-41f1-8183-aa1b439257d0",
+     "domain": "pierceproperties.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 2-bed at Campus Corner Apartments",
+     "source_url": "https://pierceproperties.com/availability/",
+     "evidence": "Listed directly on Pierce Properties Management's own availability page (pierceproperties.com/availability) and property page (pierceproperties.com/properties/campus-corner-apartments), which give the address and specials under the Pierce Properties name. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "200",
+    "2027"
+   ],
+   "body": ""
+  },
+  "12fd061f-02bd-4a6d-b31e-06b8afe82691": {
+   "record_id": "12fd061f-02bd-4a6d-b31e-06b8afe82691",
+   "account_id": "7610a781-0e0e-4cf2-af87-8107450e686e",
+   "first_name": "Melissa",
+   "job_title": "Vice President of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "postrents.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the one-bedroom at Rittenhouse Hill",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7610a781-0e0e-4cf2-af87-8107450e686e",
+     "domain": "postrents.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Post Brothers (postrents.com) is a vertically integrated Philadelphia apartment owner-developer-manager that does not do 3rd-party management. Its Rittenhouse Hill building (633 W. Rittenhouse St) has a live availability page at rittenhousehill.com/availability/ showing open one- and two-bedroom units with current pricing and offers (e.g. 1-2 months free); no per-unit days-on-market figure is published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7610a781-0e0e-4cf2-af87-8107450e686e",
+     "domain": "postrents.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the one-bedroom at Rittenhouse Hill",
+     "source_url": "https://rittenhousehill.com/availability/",
+     "evidence": "Rittenhouse Hill is listed as one of Post Brothers' own managed buildings on postrents.com/buildings/rittenhouse-hill/ and on the postrents.com contact page's 'Management requests' list; rittenhousehill.com is its dedicated leasing/availability site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "633"
+   ],
+   "body": ""
+  },
+  "16167f7d-681a-4014-9304-898f1ceb3a1c": {
+   "record_id": "16167f7d-681a-4014-9304-898f1ceb3a1c",
+   "account_id": "770f4967-0c0c-4364-83b7-da0f15d1e9df",
+   "first_name": "Max",
+   "job_title": "Vice President, Head of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "beaconmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Augusta Farms Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "770f4967-0c0c-4364-83b7-da0f15d1e9df",
+     "domain": "beaconmanagement.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; beaconmanagement.com/find-your-new-home/ lists dozens of Michigan apartment communities it manages, each with its own /property/ page (e.g. augusta-farms-apartments) showing an Availability section today."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "770f4967-0c0c-4364-83b7-da0f15d1e9df",
+     "domain": "beaconmanagement.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "Augusta Farms Apartments",
+     "source_url": "https://www.beaconmanagement.com/property/augusta-farms-apartments/",
+     "evidence": "Listed as one of Beacon Management's ~35 managed apartment communities on its own 'Find Your New Home' page, with an on-page Availability section. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "35"
+   ],
+   "body": ""
+  },
+  "5ba9c24a-8b7b-414c-a0f9-29d06a9a0567": {
+   "record_id": "5ba9c24a-8b7b-414c-a0f9-29d06a9a0567",
+   "account_id": "712a2368-5755-4eee-a0f5-cae14fb2d5ec",
+   "first_name": "Jerry",
+   "job_title": "General Counsel and Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "meredithmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Riverboat Village",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "712a2368-5755-4eee-a0f5-cae14fb2d5ec",
+     "domain": "meredithmanagement.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; meredithmanagement.com/properties lists Riverboat Village among Meredith's own properties. ApartmentHomeLiving.com's current listing for 173 Riverboat Rd, South Hadley MA shows the Two Bedroom floor plan as 'Available Now' ($1,700-$1,800/mo) with no explicit listed date; riverboatvillage.com itself (the community's own site) does not publish per-unit availability or dates."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "712a2368-5755-4eee-a0f5-cae14fb2d5ec",
+     "domain": "meredithmanagement.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 2-bed at Riverboat Village",
+     "source_url": "https://www.apartmenthomeliving.com/apartment-finder/Riverboat-Village-South-Hadley-MA-01075-1914029",
+     "evidence": "Riverboat Village, South Hadley MA, is listed on Meredith Management's own properties page (meredithmanagement.com/properties and meredithmanagement.com/envira/riverboat-village); the community's own site (riverboatvillage.com) and third-party aggregators (ApartmentHomeLiving, AffordableSearch) confirm it is 'professionally managed by Meredith Management Corporation'. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "173",
+    "700",
+    "800"
+   ],
+   "body": ""
+  },
+  "4648f46e-bd75-4b69-8646-442222473886": {
+   "record_id": "4648f46e-bd75-4b69-8646-442222473886",
+   "account_id": "760fe2eb-6300-43d8-91ee-3c29ef5031c7",
+   "first_name": "Heidi",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "rpmgt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Cedar Glen Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "760fe2eb-6300-43d8-91ee-3c29ef5031c7",
+     "domain": "rpmgt.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; RP Management is an owner-operator of 60+ apartment communities across PA and southern NY (rpmgt.com). Cedar Glen Apartments, one of its listed Allentown communities, shows an 'Available Now' 2-bed/1.5-bath unit (The Lafayette, $1,964-$3,222) on apartments.com, plus other floor plans with future move-in dates; no per-unit days-on-market figure is published for this apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "760fe2eb-6300-43d8-91ee-3c29ef5031c7",
+     "domain": "rpmgt.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 2-bed at Cedar Glen Apartments",
+     "source_url": "https://www.apartments.com/cedar-glen-apartments-allentown-pa/29mzfgc/",
+     "evidence": "Cedar Glen Apartments, 1166 S. Cedar Crest Blvd, Allentown, is listed on RP Management's own 'Market Rate' communities page (rpmgt.com/communities) under Allentown, PA, and the community's own site is rpcedarglen.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "60",
+    "222",
+    "964",
+    "1166"
+   ],
+   "body": ""
+  },
+  "6fa58d0e-60c9-429a-96d6-868b86374422": {
+   "record_id": "6fa58d0e-60c9-429a-96d6-868b86374422",
+   "account_id": "7d82ca7c-b033-4c5f-ae74-04da96129bae",
+   "first_name": "Jim",
+   "job_title": "Regional Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "linkapm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at The Cove at Atlantic Beach",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7d82ca7c-b033-4c5f-ae74-04da96129bae",
+     "domain": "linkapm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; linkapm.com/realtor-referrals features The Cove at Atlantic Beach, 2160 Mayport Rd, Jacksonville FL as a LINK-managed community. Apartments.com's current listing for that address shows multiple 1-bedroom units (e.g. Unit 17-1701, Unit 11-1103) with availability 'Now' and no explicit days-on-market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7d82ca7c-b033-4c5f-ae74-04da96129bae",
+     "domain": "linkapm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "the 1-bed at The Cove at Atlantic Beach",
+     "source_url": "https://www.apartments.com/the-cove-at-atlantic-beach-atlantic-beach-fl/9f7m2r4/",
+     "evidence": "LINK Property Management's own Realtor Referrals page (linkapm.com) names 'The Cove at Atlantic Beach, Jacksonville, Florida' as one of its communities; Apartments.com and Dwellsy both list the manager of this same address as 'Link Real Estate Group', matching LINK's Ohio/Florida footprint. Not to be confused with the unrelated national 'Link Apartments' (Grubb Properties) chain, a different company. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "11",
+    "17",
+    "1103",
+    "1701",
+    "2160"
+   ],
+   "body": ""
+  },
+  "f1181c8f-c8a0-4786-aa15-45477b4a8ac7": {
+   "record_id": "f1181c8f-c8a0-4786-aa15-45477b4a8ac7",
+   "account_id": "78c679de-a00d-4c21-b3f2-1bc8501e65da",
+   "first_name": "Maarit",
+   "job_title": "Director of Operations Support and Pricing",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "kcm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Ashberry",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "78c679de-a00d-4c21-b3f2-1bc8501e65da",
+     "domain": "kcm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; kcm.com's homepage footer links to ~35 apartment-community sites it manages, including theashberry.com, which markets available 1- and 2-bedroom floor plans as of today."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "78c679de-a00d-4c21-b3f2-1bc8501e65da",
+     "domain": "kcm.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "The Ashberry",
+     "source_url": "https://www.theashberry.com",
+     "evidence": "kcm.com homepage links directly to theashberry.com as one of Klingbeil Capital Management's own communities; the community site advertises 'spacious one and two bedroom floor plans for rent' today. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "35"
+   ],
+   "body": ""
+  },
+  "1b801fb7-6b7e-489a-af11-3f7238c70321": {
+   "record_id": "1b801fb7-6b7e-489a-af11-3f7238c70321",
+   "account_id": "7bff82c7-b39d-4a93-adae-7ef66cfda90d",
+   "first_name": "Chris",
+   "job_title": "Director of Brokerage & Leasing, Associate Broker",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "vintagerealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Reserve at Shoe Creek",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7bff82c7-b39d-4a93-adae-7ef66cfda90d",
+     "domain": "vintagerealty.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; vintagerealty.com/properties/apartments/ lists ~18 managed Louisiana/Texas apartment communities it runs, including The Reserve at Shoe Creek, whose own page describes current resort-style apartment living and links to reserveatshoecreek.com."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7bff82c7-b39d-4a93-adae-7ef66cfda90d",
+     "domain": "vintagerealty.com",
+     "found_at": "2026-10-12",
+     "expires_at": "2026-10-14",
+     "name": "listing_name",
+     "value": "The Reserve at Shoe Creek",
+     "source_url": "https://www.vintagerealty.com/property/the-reserve-at-shoe-creek-apartments/",
+     "evidence": "Listed today on Vintage Realty's own 'Apartments for Rent' portfolio page, with its property page pointing to the community's own leasing site (reserveatshoecreek.com). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "18"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "54130202-70eb-445d-badb-7172409eea17",
+    "58393b0f-7060-4d70-82e3-0353bd91dea5",
+    "883bb4a9-0771-488a-a192-96c030b17824",
+    "0dc19edf-aeaa-4b40-acdd-b4e1abd4e509",
+    "64f4674e-98fa-47d8-b76f-a3cb1f83ba29",
+    "bcd2882a-54cd-4038-8f30-78cfea819b37",
+    "c1cefc41-fb3e-475a-84bc-e7e0cf7c4d7f",
+    "0f40cd0d-7552-4c61-a57c-98bd5c9e63aa",
+    "16c3e2a0-2464-4497-918d-478e3209dcc8",
+    "3b248fbd-0929-4c01-8e19-3b23bd956631"
+   ],
+   [
+    "b68747a4-0a6e-4caa-8588-8f2b536726a4",
+    "856a2c44-5388-47cb-bc44-ce2ac92009ba",
+    "b09e05d0-ae16-46fe-aaff-ac861bb1dbd3",
+    "eda0648c-a83b-455c-9168-a6cf35645069",
+    "12fd061f-02bd-4a6d-b31e-06b8afe82691",
+    "16167f7d-681a-4014-9304-898f1ceb3a1c",
+    "5ba9c24a-8b7b-414c-a0f9-29d06a9a0567",
+    "4648f46e-bd75-4b69-8646-442222473886",
+    "6fa58d0e-60c9-429a-96d6-868b86374422",
+    "f1181c8f-c8a0-4786-aa15-45477b4a8ac7"
+   ],
+   [
+    "1b801fb7-6b7e-489a-af11-3f7238c70321"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "a366c065-9510-4e79-b2e8-ab72a0f3375e",
+   "reason": "openers:held",
+   "detail": "row 2 (reddoorcompany.com): pick is held"
+  },
+  {
+   "id": "fb9fbba8-d930-4962-9c3a-c4120c877452",
+   "reason": "openers:held",
+   "detail": "row 3 (postrents.com): pick is held"
+  },
+  {
+   "id": "77d9a23a-d88f-4c52-aa6d-ac340d4ee7e2",
+   "reason": "openers:not_sales",
+   "detail": "row 5 (lamarcompanies.com): lane content"
+  },
+  {
+   "id": "c15e96ed-6176-44a9-803d-3d742dcd26de",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (thecapitalrealty.com): lane content"
+  },
+  {
+   "id": "28ff3127-bd89-4bc6-897f-5db89c86e3e4",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (postrents.com): lane content"
+  },
+  {
+   "id": "5c4c33bf-3a83-4062-8b28-6177f526b20a",
+   "reason": "openers:no_email",
+   "detail": "row 11 (beaconmanagement.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "10a67465-dcdf-466e-8fe8-c3e06ace1d02",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (srsacommercial.com): lane content"
+  },
+  {
+   "id": "2c5531d8-de29-447d-b5f2-73ee2b0ff789",
+   "reason": "openers:not_sales",
+   "detail": "row 17 (thecapitalrealty.com): lane content"
+  },
+  {
+   "id": "01d49bb4-b699-48b9-a3af-f378dc81d6ec",
+   "reason": "openers:not_sales",
+   "detail": "row 18 (scottmanagementinc.com): lane content"
+  },
+  {
+   "id": "7e0ca62b-4267-446d-80d7-5793a52b8cc3",
+   "reason": "openers:held",
+   "detail": "row 20 (corvusiq.com): pick is held"
+  },
+  {
+   "id": "b7a0a655-4a05-4d47-8555-dc5a03fcfcad",
+   "reason": "openers:held",
+   "detail": "row 21 (kcm.com): pick is held"
+  },
+  {
+   "id": "282d7eee-646f-4678-ae26-ee71b40ce124",
+   "reason": "openers:not_sales",
+   "detail": "row 23 (srsacommercial.com): lane content"
+  },
+  {
+   "id": "5e8b1412-429b-4aa8-99b9-925d930dcbe0",
+   "reason": "openers:held",
+   "detail": "row 24 (mergemanagement.com): pick is held"
+  },
+  {
+   "id": "76970978-5865-4080-acda-384aec4b7f1f",
+   "reason": "openers:held",
+   "detail": "row 25 (lamarcompanies.com): pick is held"
+  },
+  {
+   "id": "b2e12417-bad8-4c92-a9be-5d7bdae6dd3e",
+   "reason": "openers:not_sales",
+   "detail": "row 28 (meredithmanagement.com): lane content"
+  },
+  {
+   "id": "0f715c33-16d3-4d5c-abcf-902759dbcccb",
+   "reason": "openers:not_sales",
+   "detail": "row 32 (brummelproperties.com): lane content"
+  },
+  {
+   "id": "3b224001-136c-4acf-aea9-01670b34db66",
+   "reason": "openers:held",
+   "detail": "row 33 (nrstr.com): pick is held"
+  },
+  {
+   "id": "0f56a9eb-2ace-4c75-8366-b54a05112573",
+   "reason": "openers:held",
+   "detail": "row 34 (atlasgroupmgt.com): pick is held"
+  },
+  {
+   "id": "07ef4825-ef64-4188-9437-b61d02a5cfd8",
+   "reason": "openers:held",
+   "detail": "row 36 (srsacommercial.com): pick is held"
+  },
+  {
+   "id": "742b3521-f577-4d9c-a87a-94b10a843815",
+   "reason": "openers:not_sales",
+   "detail": "row 40 (thecapitalrealty.com): lane content"
+  },
+  {
+   "id": "7ee40edd-dea8-4e60-8e60-7ab0f6179b9b",
+   "reason": "openers:held",
+   "detail": "row 41 (thecapitalrealty.com): pick is held"
+  },
+  {
+   "id": "f01504df-8d76-44c7-8ff0-82ae3b9ecfe3",
+   "reason": "openers:not_sales",
+   "detail": "row 43 (brummelproperties.com): lane content"
+  }
+ ],
+ "ingested_at": "2026-10-12T20:15:11Z"
+}

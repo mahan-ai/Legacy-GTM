@@ -1,0 +1,343 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-successrealtyrentals-com",
+ "label": "loop-oct12-b25-find-successrealtyrentals-com",
+ "started": "2026-10-12T19:05:14Z",
+ "ended": "2026-10-12T19:07:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.512
+  },
+  {
+   "name": "linkedin",
+   "arrived": 10,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:successrealtyrentals.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:successrealtyrentals.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:successrealtyrentals.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:successrealtyrentals.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:successrealtyrentals.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:successrealtyrentals.com:A:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:successrealtyrentals.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:successrealtyrentals.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/success-realty-inc. -> https://www.linkedin.com/company/success-realty-inc"
+    }
+   ],
+   "seconds": 39.001
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:successrealtyrentals.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:successrealtyrentals.com",
+     "reason": "website:fetch_errors",
+     "detail": "2"
+    },
+    {
+     "id": "site:successrealtyrentals.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 20.954
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:successrealtyrentals.com:ACwAAALCAKkBk4yGp0YrpPAH2qmhrKwwKXtltVo",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:successrealtyrentals.com:ACwAAANO87sBcMC3IvTv1iM0qj8I4sIbfvDckM0",
+     "reason": "label:company_mismatch",
+     "detail": "SUCCESS REALTY, INC."
+    },
+    {
+     "id": "li:successrealtyrentals.com:ACwAAANO87sBcMC3IvTv1iM0qj8I4sIbfvDckM0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:successrealtyrentals.com:ACwAAEGUyRgBPs_YWihtEWC0e-RKCzeEin_u9dg",
+     "reason": "label:company_mismatch",
+     "detail": "SUCCESS REALTY, INC."
+    },
+    {
+     "id": "li:successrealtyrentals.com:ACwAAEGUyRgBPs_YWihtEWC0e-RKCzeEin_u9dg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:successrealtyrentals.com:ACwAAAG3ZG8BoeBZ4n8EwBkqtNbmxh8Ent-pDao",
+     "reason": "label:company_mismatch",
+     "detail": "Success Realty Inc"
+    },
+    {
+     "id": "li:successrealtyrentals.com:ACwAAAG3ZG8BoeBZ4n8EwBkqtNbmxh8Ent-pDao",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:successrealtyrentals.com:ACwAAALCAKkBk4yGp0YrpPAH2qmhrKwwKXtltVo",
+     "reason": "label:company_mismatch",
+     "detail": "Success Realty Inc"
+    }
+   ],
+   "seconds": 15.915
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:successrealtyrentals.com:ACwAAANO87sBcMC3IvTv1iM0qj8I4sIbfvDckM0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAANO87sBcMC3IvTv1iM0qj8I4sIbfvDckM0 -> https://www.linkedin.com/in/angelmochoa"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.116,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000514,
+  "total_usd": 0.1305,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.1305,
+  "usd_per_person": 0.0435
+ },
+ "timings": {
+  "total_seconds": 117.382,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 41.512,
+   "linkedin": 39.001,
+   "website": 20.954,
+   "extract": 0.0,
+   "label": 15.915,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-successrealtyrentals-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-successrealtyrentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1305,
+   "by_kind": {
+    "persona_profile": 0.116,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000228,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "successrealtyrentals.com",
+    "record_id": "970c5419-bf0d-4712-90ad-d6022d15557f",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/success-realty-inc.",
+     "linkedin": "https://www.linkedin.com/company/success-realty-inc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'successrealtyrentals'; the company page success-realty-inc does (homepage not read: 0); repair: exa https://www.linkedin.com/company/success-realty-inc. -> https://www.linkedin.com/company/success-realty-inc",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "successrealtyrentals.com",
+     "old": "https://www.linkedin.com/company/success-realty-inc.",
+     "new": "https://www.linkedin.com/company/success-realty-inc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

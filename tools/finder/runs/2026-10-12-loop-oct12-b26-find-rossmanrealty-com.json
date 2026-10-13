@@ -1,0 +1,295 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-rossmanrealty-com",
+ "label": "loop-oct12-b26-find-rossmanrealty-com",
+ "started": "2026-10-12T19:07:15Z",
+ "ended": "2026-10-12T19:09:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.476
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:rossmanrealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rossmanrealty.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rossmanrealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.791
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:rossmanrealty.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:rossmanrealty.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:rossmanrealty.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 48.776
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:rossmanrealty.com:ACwAAAj-zwwBkmlqMtcDm8CtJcrbOlT20p_xwOw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rossmanrealty.com:ACwAAAHUa3EBRxCmvHPpgUknMkJXGoOn23Yycgg",
+     "reason": "label:title_noise",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rossmanrealty.com:ACwAAAwQs2cBlL-37l74hnQXNow4gs6eZ1AIOi0",
+     "reason": "label:company_mismatch",
+     "detail": "Rossman Realty Group, Rossman Property Management"
+    },
+    {
+     "id": "li:rossmanrealty.com:ACwAAAwQs2cBlL-37l74hnQXNow4gs6eZ1AIOi0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.446
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:rossmanrealty.com:ACwAAAwQs2cBlL-37l74hnQXNow4gs6eZ1AIOi0",
+     "reason": "merge:duplicate",
+     "detail": "li:rossmanrealty.com:ACwAAAgT2Q8BCehjY5w_cKb2sXQZ6pQGtrYdTc4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rossmanrealty.com:ACwAAAwQs2cBlL-37l74hnQXNow4gs6eZ1AIOi0",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rossmanrealty.com:ACwAAAgT2Q8BCehjY5w_cKb2sXQZ6pQGtrYdTc4"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.094,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000348,
+  "total_usd": 0.1013,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.1013,
+  "usd_per_person": 0.0338
+ },
+ "timings": {
+  "total_seconds": 119.489,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 43.476,
+   "linkedin": 10.791,
+   "website": 48.776,
+   "extract": 0.0,
+   "label": 16.446,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-rossmanrealty-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-rossmanrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1013,
+   "by_kind": {
+    "persona_profile": 0.094,
+    "exa_search": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.00023,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rossmanrealty.com",
+    "record_id": "9e3c0000-6281-4acf-9c0d-bd89c14a49c5",
+    "identity": {
+     "attio_name": "Rossman Realty Group",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rossman-realty-group",
+     "linkedin": "https://www.linkedin.com/company/rossman-realty-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

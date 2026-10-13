@@ -1,0 +1,384 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-thebreedencompany-com",
+ "label": "loop-oct12-b26-find-thebreedencompany-com",
+ "started": "2026-10-12T19:08:06Z",
+ "ended": "2026-10-12T19:09:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.194
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:thebreedencompany.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:thebreedencompany.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:thebreedencompany.com:O",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.867
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:thebreedencompany.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 38.471
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.12
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:thebreedencompany.com:ACwAAA6wHREBWJNmi-pkjAl8j0hTPhl0DD3DkLU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAAAMSx7ABtb-x720BmIJnCOXwCVIKPfRZwb0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing and Public Relations"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAADNBMw8B_peMFzcF-1vlpnEAsuAX_JRMgIo",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAABv0UjAB8e2mtIcFrsSsBYG1YZ8f5dOQJ-k",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAAATaINABv4LETLkY7jf9JonYpEnfovnV4jI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAAAjKp3gB-YuOzmuqLsQh4AH8tgGgaRXDPN4",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Business Development"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAAAfM5poBx6w_UcZxtuZQi2Q186cME966JpY",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAACSC5SYBhT1DAmAUBnQffA7uADgWneWbBHs",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAABPdgIQB_MuQtoxWqapfeDncHfI5xJ5XF4U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAAAX-TRYBXc2o0mWTb8moAmDjCm1gIHZusKA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAACowxoYB9XreQT0E_b91sIft86yZfbQ1SdY",
+     "reason": "label:not_target",
+     "detail": "Vice President of New Development"
+    },
+    {
+     "id": "web:thebreedencompany.com:brenda-karp",
+     "reason": "label:not_target",
+     "detail": "Vice President, Business Development"
+    },
+    {
+     "id": "web:thebreedencompany.com:avery-rouse",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thebreedencompany.com:ACwAAA6wHREBWJNmi-pkjAl8j0hTPhl0DD3DkLU",
+     "reason": "label:company_mismatch",
+     "detail": "The Breeden Foundation"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAAA1cxXMBNWli6zUhhsQz_GLbXBhCv3VNc7Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAAAL1CrwBuHkmSOA-9AilVORWzKenCIQjMCI",
+     "reason": "label:company_mismatch",
+     "detail": "The Breeden Companies"
+    },
+    {
+     "id": "li:thebreedencompany.com:ACwAAAL1CrwBuHkmSOA-9AilVORWzKenCIQjMCI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:thebreedencompany.com:torreybreeden",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:thebreedencompany.com:heather-fuller",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 36.296
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "web:thebreedencompany.com:bonnie-moore",
+     "reason": "merge:duplicate",
+     "detail": "li:thebreedencompany.com:ACwAAAlGnzgB0XB8dObFETEohd47JLNiOfJ1BYE"
+    },
+    {
+     "id": "web:thebreedencompany.com:terry-marshall",
+     "reason": "merge:duplicate",
+     "detail": "li:thebreedencompany.com:ACwAABZwvy0BX5cbJVPLqKIAfUoQgH0OIza5cAY"
+    },
+    {
+     "id": "web:thebreedencompany.com:timothy-faulkner",
+     "reason": "merge:duplicate",
+     "detail": "li:thebreedencompany.com:ACwAAAPmFW0BzwPt6VrlB6uMBjKo3pPjoN6zY6A"
+    },
+    {
+     "id": "web:thebreedencompany.com:mark-pendleton",
+     "reason": "merge:duplicate",
+     "detail": "li:thebreedencompany.com:ACwAAA1cxXMBNWli6zUhhsQz_GLbXBhCv3VNc7Q"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thebreedencompany.com:ACwAAAPmFW0BzwPt6VrlB6uMBjKo3pPjoN6zY6A",
+     "reason": "merge:name_variant",
+     "detail": "Timothy Faulkner (web:thebreedencompany.com:timothy-faulkner)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.138,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001231,
+  "total_usd": 0.1392,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.1392,
+  "usd_per_person": 0.0087
+ },
+ "timings": {
+  "total_seconds": 85.949,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.194,
+   "linkedin": 10.867,
+   "website": 38.471,
+   "extract": 0.12,
+   "label": 36.296,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-thebreedencompany-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-thebreedencompany-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1392,
+   "by_kind": {
+    "persona_profile": 0.138,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000486,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "thebreedencompany.com",
+    "record_id": "a1a01859-b0d8-4b5e-b26f-dad3ebd90053",
+    "identity": {
+     "attio_name": "The Breeden Company",
+     "site_name": "The Breeden Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-breeden-company",
+     "linkedin": "https://www.linkedin.com/company/the-breeden-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://thebreedencompany.com/",
+     "https://thebreedencompany.com/leadership/",
+     "https://thebreedencompany.com/leaderships/"
+    ],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of operations": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of operations": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "website": 6,
+   "linkedin, website": 4,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

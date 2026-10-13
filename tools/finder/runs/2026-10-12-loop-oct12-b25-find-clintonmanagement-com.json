@@ -1,0 +1,390 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-clintonmanagement-com",
+ "label": "loop-oct12-b25-find-clintonmanagement-com",
+ "started": "2026-10-12T19:06:11Z",
+ "ended": "2026-10-12T19:07:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.406
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:clintonmanagement.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:clintonmanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "4 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.963
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:clintonmanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 61.147
+  },
+  {
+   "name": "extract",
+   "arrived": 28,
+   "passed": 28,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.148
+  },
+  {
+   "name": "label",
+   "arrived": 44,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "li:clintonmanagement.com:ACwAAAmy8NABHULRrGU0y7w04h6H4TSkaVjc4Vw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "web:clintonmanagement.com:ron-luft",
+     "reason": "label:not_target",
+     "detail": "Vice President of Facilities"
+    },
+    {
+     "id": "web:clintonmanagement.com:meagan-mooney",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "web:clintonmanagement.com:troy-berman",
+     "reason": "label:not_target",
+     "detail": "Director of Lifestyle & Property Management"
+    },
+    {
+     "id": "web:clintonmanagement.com:alex-johnson",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:clintonmanagement.com:corey-harris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:clintonmanagement.com:roxana-valencia",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:clintonmanagement.com:deniz-karahan",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager - Affordable"
+    },
+    {
+     "id": "web:clintonmanagement.com:ray-henriquez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:clintonmanagement.com:michael-kessler",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:clintonmanagement.com:erin-decandio",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:clintonmanagement.com:timothy-mahon",
+     "reason": "label:not_target",
+     "detail": "Director of Information Technology"
+    },
+    {
+     "id": "web:clintonmanagement.com:kathleen-delevante",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:clintonmanagement.com:kelly-lucchetti",
+     "reason": "label:not_target",
+     "detail": "Director of Talent Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:clintonmanagement.com:ACwAAAh9UwwBetSFk20puqYd1zrTvztkbFFoKKM",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:clintonmanagement.com:jeffrey-levine",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:clintonmanagement.com:olivia-kelly",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.478
+  },
+  {
+   "name": "merge",
+   "arrived": 30,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "web:clintonmanagement.com:ryan-oconnor",
+     "reason": "merge:duplicate",
+     "detail": "li:clintonmanagement.com:ACwAABwhwZEB2NIsKktyqD8KRAZap1AqrLhtkMM"
+    },
+    {
+     "id": "web:clintonmanagement.com:jay-roman",
+     "reason": "merge:duplicate",
+     "detail": "li:clintonmanagement.com:ACwAADdlgvkB4qcHKbWqDuGrXBhbMZlpd1JCkjs"
+    },
+    {
+     "id": "web:clintonmanagement.com:anikka-wright",
+     "reason": "merge:duplicate",
+     "detail": "li:clintonmanagement.com:ACwAAB4o3aYB_NFvENKVilmyKVv3sgeEcsqSfHs"
+    },
+    {
+     "id": "web:clintonmanagement.com:michelle-guerrero",
+     "reason": "merge:duplicate",
+     "detail": "li:clintonmanagement.com:ACwAAAk56XIBPfgyXulD5g_7j3bZBCPAmr8omn8"
+    },
+    {
+     "id": "web:clintonmanagement.com:nicolette-bove",
+     "reason": "merge:duplicate",
+     "detail": "li:clintonmanagement.com:ACwAAB8SCggB-3ypdfBTHijYUhEdMLBIKeGSucA"
+    },
+    {
+     "id": "web:clintonmanagement.com:rosa-rodriguezgil",
+     "reason": "merge:duplicate",
+     "detail": "li:clintonmanagement.com:ACwAAAKSbNIB5kkOyMoZJqOykXe2M_dTDyZNTMs"
+    },
+    {
+     "id": "web:clintonmanagement.com:phillip-hunsinger",
+     "reason": "merge:duplicate",
+     "detail": "li:clintonmanagement.com:ACwAAA_och0BpUskEhHYxWXQbDbekPe-mCuIG5g"
+    },
+    {
+     "id": "web:clintonmanagement.com:jennifer-jennings",
+     "reason": "merge:duplicate",
+     "detail": "li:clintonmanagement.com:ACwAAAFQnNsB_QlEfq38AmxIVnp18mXs8NixF0U"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:clintonmanagement.com:ACwAADdlgvkB4qcHKbWqDuGrXBhbMZlpd1JCkjs",
+     "reason": "merge:name_variant",
+     "detail": "Jay Roman (web:clintonmanagement.com:jay-roman)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.13,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001376,
+  "total_usd": 0.1314,
+  "accounts_searched": 1,
+  "people": 22,
+  "usd_per_account": 0.1314,
+  "usd_per_person": 0.006
+ },
+ "timings": {
+  "total_seconds": 99.143,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.406,
+   "linkedin": 10.963,
+   "website": 61.147,
+   "extract": 0.148,
+   "label": 25.478,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-clintonmanagement-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-clintonmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1314,
+   "by_kind": {
+    "persona_profile": 0.13,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000517,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "clintonmanagement.com",
+    "record_id": "99bb69d8-706b-4a11-86d5-73a463dc78dc",
+    "identity": {
+     "attio_name": "Clinton Management",
+     "site_name": "Clinton Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/clintonmanagement",
+     "linkedin": "https://www.linkedin.com/company/clintonmanagement",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 4
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.clintonmanagement.com/about/executive-and-senior-management-team/"
+    ],
+    "people_found": 22,
+    "people_banked": 22,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 2,
+     "Head of operations": 5,
+     "Leasing manager": 4,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 22,
+   "banked": 22,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of leasing": 2,
+   "Head of operations": 5,
+   "Leasing manager": 4,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "website": 7,
+   "linkedin, website": 8,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

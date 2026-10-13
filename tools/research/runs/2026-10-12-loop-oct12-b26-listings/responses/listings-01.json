@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "9ce229ff-4c7d-4a41-8a6b-9c05f4c23a06",
+      "domain": "solari-ent.com",
+      "name": "Solari Enterprises, Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Solari-ent.com is a full-service affordable-housing property manager (HUD Section 8/236, USDA-RD) with no public 'available units' page; checked solari-ent.com homepage, /services, /learn-more, and /communities (404 CRAWL_NOT_FOUND) and found no listing feed.",
+      "unknowns": "Could not determine if any Solari-managed community currently has an open waitlist or vacancy; affordable-housing units of this kind are typically filled via waitlist, not a public live-listing page."
+    },
+    {
+      "account_id": "9d52b33f-5c64-45e9-b5a2-5754d0214842",
+      "domain": "kellerinvestmentproperties.com",
+      "name": "Keller Investment Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://kellerinvestmentproperties.com/properties",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Keller Cactus Hills",
+        "address_full": "10650 Dean Martin Dr, Las Vegas, NV 89141",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentable.co/las-vegas-nv/keller-cactus-hills",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Rentable.co's listing page for this address names 'Keller Investment Properties' as the property manager, and 10650 Dean Martin Dr, Las Vegas, NV 89141 also appears on kellerinvestmentproperties.com/properties as one of their owned communities (acquired 2021)."
+      },
+      "evidence": "Keller Investment Properties operates ~18 apartment communities across UT/NV/AZ per Apartments.com's PMC page; Keller Cactus Hills shows 20 units currently available (per Rentable.co, 'Updated 1 hour ago') with move-in dates but no per-unit days-on-market figure, consistent with the apartment-community model.",
+      "unknowns": "Could not find a days-on-market number for any unit since Keller leases through on-site/third-party aggregator feeds (Rentable, Apartments.com), not Zillow/MLS with price-history dates. The firm's own properties page lists addresses but has no live availability/days data."
+    },
+    {
+      "account_id": "9d67a25e-84f4-4d4c-8592-c97803cf8444",
+      "domain": "larkenassociates.com",
+      "name": "Larken Associates",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.larkenassociates.com/residential-rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "the Garden Apartment at Trailside Village",
+        "address_full": "",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.larkenassociates.com/residential-rentals",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on larkenassociates.com/residential-rentals, Larken's own page, which shows 'Garden Apartment: 24 units available' and 'Garage Apartment: 3 units available' at Trailside Village, one of the Larken Living communities."
+      },
+      "evidence": "Larken Associates' own site lists 20+ Larken Living communities (garden/elevator apartments, townhomes) in NJ/PA with live unit-availability counts shown directly on the firm's own page, but no listed dates per unit.",
+      "unknowns": "Exact street address/city for Trailside Village was not confirmed from the fetched page content (city/state not shown in the snippet retrieved). Days-on-market not available since Larken publishes unit-availability counts, not list dates, for its communities."
+    },
+    {
+      "account_id": "9d7ad54c-0381-455a-b6f9-b7c360e6aec2",
+      "domain": "acentopartners.com",
+      "name": "Acento Real Estate Partners",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://acentopartners.com/our-properties",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Centre at Silver Spring Apartments",
+        "address_full": "3310 Teagarden Cir, Fairland, MD",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zumper.com/apartment-buildings/p5632/centre-at-silver-spring-fairland-md",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zumper's listing page for this address names 'Acento Real Estate Partners, LLC' as the managing company; the property shows multiple available units across 1-3BR floor plans as of today."
+      },
+      "evidence": "Acento manages numerous apartment communities (Woodgate Apartments GA, The Grove at Alban MD, INDIGO GA, Linden Park VA, Centre at Silver Spring MD, Towne Crest MD) per third-party aggregators (Zumper, ApartmentHomeLiving) that each explicitly name Acento Real Estate Partners as the managing company. Acento's own site, acentopartners.com/our-properties, is JavaScript-rendered and returned no listing content via fetch.",
+      "unknowns": "Could not verify listings directly on Acento's own site (acentopartners.com/our-properties renders via JS and returned empty content); no per-unit days-on-market data exists for these apartment communities."
+    },
+    {
+      "account_id": "9f479702-295e-41aa-9d41-e83a7ba68b2a",
+      "domain": "rhomepm.com",
+      "name": "RHOME",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://lasvegas.rhomepm.com/las-vegas-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "2341 Exeter Dr APT D",
+        "address_full": "2341 Exeter Dr APT D, Las Vegas, NV 89156",
+        "days": 47,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-26",
+        "source_url": "https://www.zillow.com/homes/2341-Exeter-Unit-D-Las-Vegas,-NV-89156_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on RHOME's own Las Vegas branch feed (lasvegas.rhomepm.com/las-vegas-homes-for-rent) at $1,095/mo, 2bd/2ba; the matching Zillow rental listing for the same address/price states 'This property is professionally managed by RHOME.'"
+      },
+      "evidence": "Zillow's price history for 2341 Exeter Dr APT D shows the latest 'Listed for rent' event on 8/26/2026 at $1,150 (now $1,095 after a 9/11/2026 price change); today is 2026-10-12, giving 47 days since listed (within 30-69). Other RHOME Las Vegas listings checked: Unit C at the same address (listed 5/8/2026 = 157 days, too old, excluded), 4730 E Craig Rd #1145 (listed 7/6/2026 = 98 days, too old, excluded), 49 Strada Principale (listed 10/1/2026 = 11 days, too new for with_days). Unit D is the oldest live listing under 70 days with a verifiable signal.",
+      "unknowns": "Did not check RHOME's listings in other branch markets (Dallas, Atlanta, Charlotte, Nashville, etc.) given call budget; an older 30-69-day listing may exist in another branch."
+    }
+  ]
+}

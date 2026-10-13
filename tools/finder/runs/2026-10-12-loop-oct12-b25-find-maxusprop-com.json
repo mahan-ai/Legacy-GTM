@@ -1,0 +1,323 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-maxusprop-com",
+ "label": "loop-oct12-b25-find-maxusprop-com",
+ "started": "2026-10-12T19:02:39Z",
+ "ended": "2026-10-12T19:03:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.388
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:maxusprop.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:maxusprop.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.783
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:maxusprop.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 28.568
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.024
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:maxusprop.com:ACwAAAylLLABZUYGHvCVGWTzJhSE7AiEuFz5RbM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:maxusprop.com:ACwAACCoe0kByUInlmaHFb1OlqRElJWXUS3WYK8",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President - Acquisitions & Dispositions"
+    },
+    {
+     "id": "li:maxusprop.com:ACwAAAWJyKMB7z9ibodh6jRz_fgMtbN5Wbb9OD0",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairwoman"
+    },
+    {
+     "id": "li:maxusprop.com:ACwAAApzeM8BYBjFlHmRDn_oWWC8bc3w44biEMU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:maxusprop.com:taylor-stephen",
+     "reason": "label:not_target",
+     "detail": "Vice President of Acquisitions and Dispositions"
+    },
+    {
+     "id": "web:maxusprop.com:deann-totta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:maxusprop.com:stuart-woody",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:maxusprop.com:greg-wolf",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:maxusprop.com:ACwAABPTn4oB2y35oTwUqGEOxMqYdtsIKk4mpG4",
+     "reason": "label:company_mismatch",
+     "detail": "Maxus Properties & Edwards Planning Consultancy"
+    },
+    {
+     "id": "li:maxusprop.com:ACwAABPTn4oB2y35oTwUqGEOxMqYdtsIKk4mpG4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:maxusprop.com:nickole-nordstrom",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 27.707
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:maxusprop.com:chris-mikuls",
+     "reason": "merge:duplicate",
+     "detail": "li:maxusprop.com:ACwAAAA20Q0Btjf5M3Xx0NVcJzTFgCXt42HefBY"
+    },
+    {
+     "id": "web:maxusprop.com:cheryl-marshall",
+     "reason": "merge:duplicate",
+     "detail": "li:maxusprop.com:ACwAAAWD62UBkPp1mWDRI9TlnqIh4qohBT2XL3w"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.11,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00084,
+  "total_usd": 0.1178,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1178,
+  "usd_per_person": 0.0098
+ },
+ "timings": {
+  "total_seconds": 67.471,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.388,
+   "linkedin": 10.783,
+   "website": 28.568,
+   "extract": 0.024,
+   "label": 27.707,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-maxusprop-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-maxusprop-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1178,
+   "by_kind": {
+    "persona_profile": 0.11,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000392,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "maxusprop.com",
+    "record_id": "93b92ba3-aa4c-4c7c-b2bb-f554e6160e05",
+    "identity": {
+     "attio_name": "Maxus Properties",
+     "site_name": "Maxus Properties, LLC",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/maxus-properties",
+     "linkedin": "https://www.linkedin.com/company/maxus-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.maxusprop.com/about/our-team"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 2,
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

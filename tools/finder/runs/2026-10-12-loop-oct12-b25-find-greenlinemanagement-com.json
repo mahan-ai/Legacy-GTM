@@ -1,0 +1,321 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-greenlinemanagement-com",
+ "label": "loop-oct12-b25-find-greenlinemanagement-com",
+ "started": "2026-10-12T19:04:49Z",
+ "ended": "2026-10-12T19:05:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.161
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:greenlinemanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:greenlinemanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:greenlinemanagement.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.895
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:greenlinemanagement.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 21.908
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:greenlinemanagement.com:ACwAABqXOx8BOFvvRroh-6xUBxDump1rL2KenKw",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:greenlinemanagement.com:ACwAAAE_FMMBtinA-mtg1v-JvaT7JZ5vBIsBPro",
+     "reason": "label:company_mismatch",
+     "detail": "Greenline Apartment Management"
+    },
+    {
+     "id": "li:greenlinemanagement.com:ACwAAAE_FMMBtinA-mtg1v-JvaT7JZ5vBIsBPro",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:greenlinemanagement.com:ACwAAAF-UIUBOD4YuYfXWerFYzn7u4B6m_O84-k",
+     "reason": "label:company_mismatch",
+     "detail": "Greenline Apartment Management"
+    },
+    {
+     "id": "li:greenlinemanagement.com:ACwAAAF-UIUBOD4YuYfXWerFYzn7u4B6m_O84-k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:greenlinemanagement.com:ACwAABfz_J8Bnsyi30D2KM4iWxjpQ5aRbgSw3zE",
+     "reason": "label:company_mismatch",
+     "detail": "Greenline Apartment Management"
+    },
+    {
+     "id": "li:greenlinemanagement.com:ACwAABfz_J8Bnsyi30D2KM4iWxjpQ5aRbgSw3zE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:greenlinemanagement.com:ACwAADpN9msBYGI1ZV9UOuiXw5QPbY6BcRZITvE",
+     "reason": "label:company_mismatch",
+     "detail": "Greenline Apartment Management"
+    },
+    {
+     "id": "li:greenlinemanagement.com:ACwAADpN9msBYGI1ZV9UOuiXw5QPbY6BcRZITvE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:greenlinemanagement.com:ACwAAD1Now4BLrB_VJ9UU94Sf5EqtkGpdcGBhaY",
+     "reason": "label:company_mismatch",
+     "detail": "Greenline Apartment Management"
+    },
+    {
+     "id": "li:greenlinemanagement.com:ACwAAD1Now4BLrB_VJ9UU94Sf5EqtkGpdcGBhaY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:greenlinemanagement.com:ACwAADqTqhwBdIAK9DPDqc5puJbEOGHDNXkCwKk",
+     "reason": "label:company_mismatch",
+     "detail": "Greenline Apartment Management"
+    },
+    {
+     "id": "li:greenlinemanagement.com:ACwAADqTqhwBdIAK9DPDqc5puJbEOGHDNXkCwKk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 5.497
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.086,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000249,
+  "total_usd": 0.0862,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0862,
+  "usd_per_person": 0.0108
+ },
+ "timings": {
+  "total_seconds": 39.461,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.161,
+   "linkedin": 10.895,
+   "website": 21.908,
+   "extract": 0.0,
+   "label": 5.497,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-greenlinemanagement-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-greenlinemanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0862,
+   "by_kind": {
+    "persona_profile": 0.086,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000107,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "greenlinemanagement.com",
+    "record_id": "93194308-33fc-49e1-a60f-e5a523085703",
+    "identity": {
+     "attio_name": "Greenline Apartment Management | Best Places To Work Winner",
+     "site_name": "Greenline Apartment Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/greenline-apartment-management",
+     "linkedin": "https://www.linkedin.com/company/greenline-apartment-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

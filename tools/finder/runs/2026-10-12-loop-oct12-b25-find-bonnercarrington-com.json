@@ -1,0 +1,289 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-bonnercarrington-com",
+ "label": "loop-oct12-b25-find-bonnercarrington-com",
+ "started": "2026-10-12T19:03:47Z",
+ "ended": "2026-10-12T19:04:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.288
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:bonnercarrington.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.907
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.136
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:bonnercarrington.com:ACwAAA84CcoBDRyi7LQsZv27f6X7Ed3TMzaHm7A",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:bonnercarrington.com:ACwAACniBn0ByRE0a-LGTw8aQxdK5KF0L4Zy3cw",
+     "reason": "label:not_target",
+     "detail": "Managing Director - Investor Relations"
+    },
+    {
+     "id": "li:bonnercarrington.com:ACwAAAweINMBZfNW6ngQ_pX-QyZuXRugfjH31H0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:bonnercarrington.com:ACwAAAH69IUBSPEI8iLZg3_u9OH50qNdYyEttUU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:bonnercarrington.com:ACwAAAW9DLQBfrj_Hokux9zeDwaHBeMCwpRILvU",
+     "reason": "label:not_target",
+     "detail": "Treasurer-Director of Accounting"
+    },
+    {
+     "id": "web:bonnercarrington.com:bonnie-howard",
+     "reason": "label:title_noise",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bonnercarrington.com:ACwAAGKqJpkB4askNSoXp4TaW0QdKY6cWRsjOK4",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 24.264
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:bonnercarrington.com:stuart-shaw",
+     "reason": "merge:duplicate",
+     "detail": "li:bonnercarrington.com:ACwAADtUYr4BochDcPCFYwCLZo8JVz2pmM8onYo"
+    },
+    {
+     "id": "web:bonnercarrington.com:shelli-cusack",
+     "reason": "merge:duplicate",
+     "detail": "li:bonnercarrington.com:ACwAABUMaSEBtvRyt5_e_aJX5UY-49oz3BRU24Y"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.106,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000809,
+  "total_usd": 0.1068,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.1068,
+  "usd_per_person": 0.0107
+ },
+ "timings": {
+  "total_seconds": 64.607,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.288,
+   "linkedin": 11.907,
+   "website": 28.136,
+   "extract": 0.011,
+   "label": 24.264,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-bonnercarrington-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-bonnercarrington-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1068,
+   "by_kind": {
+    "persona_profile": 0.106,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000324,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bonnercarrington.com",
+    "record_id": "9767d06d-bc35-4b01-acf1-90caa9ee4fe6",
+    "identity": {
+     "attio_name": "Bonner Carrington",
+     "site_name": "Bonner Carrington",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bonnercarrington",
+     "linkedin": "https://www.linkedin.com/company/bonnercarrington",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://bonnercarrington.com/about/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 7,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

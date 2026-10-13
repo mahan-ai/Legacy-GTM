@@ -1,0 +1,70 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-12-loop-oct12-b26-listings2-listings-ingest",
+ "label": "loop-oct12-b26-listings2-listings-ingest",
+ "started": "2026-10-12T22:05:08Z",
+ "ended": "2026-10-12T22:05:08Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-12-loop-oct12-b26-listings2",
+  "today": "2026-10-12",
+  "facts_path": "/home/box/src/gtm-hub/tools/research/runs/2026-10-12-loop-oct12-b26-listings2-facts.json",
+  "facts_written": 6,
+  "by_category": {
+   "with_days": 0,
+   "no_days": 3,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "9e3c0000-6281-4acf-9c0d-bd89c14a49c5",
+    "domain": "rossmanrealty.com",
+    "name": "Rossman Realty Property Management",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "9a7d9ae9-3331-4a0e-9118-8e80257a5998",
+    "domain": "banyanequitymgmt.com",
+    "name": "Banyan Equity Management",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "9da2d6ed-f25c-4cc7-8489-7907ecbc2831",
+    "domain": "udctn.com",
+    "name": "Universal Development & Construction",
+    "listing_model": "mixed",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

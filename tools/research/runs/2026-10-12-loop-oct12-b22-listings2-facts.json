@@ -1,0 +1,50 @@
+{
+ "run_id": "2026-10-12-loop-oct12-b22-listings2",
+ "generated_at": "2026-10-12T19:48:45Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "6e8ec54e-4273-4b59-a6c5-3d6f8feb9718",
+   "domain": "davispropertymanagement.com",
+   "found_at": "2026-10-12",
+   "expires_at": "2026-10-14",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Davis Property Management's vacancies feed (davispropertymanagement.com/vacancies/) lists 12642 NE 109th St, Kirkland, WA 98033 among current rentals. Zillow's price history for that address shows the latest 'Listed for rent' event on 9/22/2026 ($4,550), 20 days before today (2026-10-12), via https://www.zillow.com/homes/12642-NE-109th-St,-Kirkland,-WA-98033_rb/. Other dated listings on the same feed were newer (5917 Fauntleroy Way SW: listed 10/2/2026, 10 days; 2213B NW 63rd St: listed 10/7/2026, 5 days; 1414 S King St Apt 18: listed 10/7/2026, 5 days; 526 W Mercer Pl Apt 102: listed 9/28/2026, 14 days; 2408 Grand Ave Apt 3: listed 9/28/2026, 14 days; 17614 28th Ave SE: listed 9/23/2026, 19 days; 8718 57th Dr NE: listed 10/10/2026, 2 days), so 12642 NE 109th St at 20 days is the oldest dated listing under 70 days. Three other addresses on the feed are 70+ days and excluded: 301 26th Ave S (latest 'Listed for rent' 6/22/2026, 112 days), 19208 NE 66th Way (latest 'Listed for rent' 7/15/2026, 89 days), and 2401 NW 63rd St Apt B (latest 'Listed for rent' 7/9/2026, 95 days)."
+  },
+  {
+   "scope": "account",
+   "account_id": "6e8ec54e-4273-4b59-a6c5-3d6f8feb9718",
+   "domain": "davispropertymanagement.com",
+   "found_at": "2026-10-12",
+   "expires_at": "2026-10-14",
+   "name": "listing_name",
+   "value": "12642 NE 109th St",
+   "source_url": "https://www.zillow.com/homes/12642-NE-109th-St,-Kirkland,-WA-98033_rb/",
+   "evidence": "This address is named directly on Davis Property Management's own vacancies feed (davispropertymanagement.com/vacancies/); Zillow's listing for the same address (region: Kirkland, matching ZIP 98033) shows it is managed as a rental, Available now. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "72d0aa19-2787-4f7c-aca5-a75f0baf0abc",
+   "domain": "harbormgmt.com",
+   "found_at": "2026-10-12",
+   "expires_at": "2026-10-14",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Harbor Management's browse-properties feed (harbormgmt.com/browse-properties/) links to harbormgmt.com/property/the-willows-323-stillwater-avenue-bangor-me/, which shows 'Specifications: 950 SqFt Apartment, 2 Beds, For Rent 1' and a description giving a market rent of $1,200/month with no income-eligibility language. No days-on-market or listed-date figure is published for this or any other Harbor Management community."
+  },
+  {
+   "scope": "account",
+   "account_id": "72d0aa19-2787-4f7c-aca5-a75f0baf0abc",
+   "domain": "harbormgmt.com",
+   "found_at": "2026-10-12",
+   "expires_at": "2026-10-14",
+   "name": "listing_name",
+   "value": "the 2-bed at The Willows",
+   "source_url": "https://harbormgmt.com/property/the-willows-323-stillwater-avenue-bangor-me/",
+   "evidence": "Listed directly on Harbor Management's own property page under their Browse Properties feed (harbormgmt.com/browse-properties/), showing 'For Rent 1' for a 2-bed, 950 SqFt townhouse apartment at $1,200/month, with no subsidy/income restriction stated in the listing description. Still on the firm feed today."
+  }
+ ]
+}

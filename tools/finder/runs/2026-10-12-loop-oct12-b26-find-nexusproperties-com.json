@@ -1,0 +1,328 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-nexusproperties-com",
+ "label": "loop-oct12-b26-find-nexusproperties-com",
+ "started": "2026-10-12T19:10:15Z",
+ "ended": "2026-10-12T19:11:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.475
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:nexusproperties.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:nexusproperties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 5.748
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:nexusproperties.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 50.866
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.064
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:nexusproperties.com:ACwAAAK9sl0BQmDF6BejkEWnt3SzYUpoKvg_Yuk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nexusproperties.com:ACwAAAyvw04BdAz3ozGjt-qEvrfrzkHABT6vaok",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Development"
+    },
+    {
+     "id": "li:nexusproperties.com:ACwAACCLv64B_kXzZTJAhik_d2LkE7dZfcp-8R8",
+     "reason": "label:not_target",
+     "detail": "Vice President Legal"
+    },
+    {
+     "id": "li:nexusproperties.com:ACwAAAZOlnsBQRnrco6LFZrAVimuAIIV_GOB2CM",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Construction"
+    },
+    {
+     "id": "li:nexusproperties.com:ACwAAAWI56YBnD1Yg-ZydQPrgA_mOhaIR5FwDwg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:nexusproperties.com:daniel-mcgraw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:nexusproperties.com:lisa-cicchitti",
+     "reason": "label:not_target",
+     "detail": "Vice President of Legal"
+    },
+    {
+     "id": "web:nexusproperties.com:richard-hoff",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nexusproperties.com:joe-kline",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:nexusproperties.com:michael-ciesielka",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.845
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:nexusproperties.com:dante-germano",
+     "reason": "merge:duplicate",
+     "detail": "li:nexusproperties.com:ACwAAAbay8cBtFLlaMiBuMiWvLHX8ON5wWV-nG8"
+    },
+    {
+     "id": "web:nexusproperties.com:shawn-field",
+     "reason": "merge:duplicate",
+     "detail": "li:nexusproperties.com:ACwAAABNpDEBpq-ibx6F1Wxrerp1tS4jLifINDY"
+    },
+    {
+     "id": "web:nexusproperties.com:ronda-abbruzzese",
+     "reason": "merge:duplicate",
+     "detail": "li:nexusproperties.com:ACwAAAHeOnoB9AjuE0IJaA7Q4I4oSvzbvRFqGH0"
+    },
+    {
+     "id": "web:nexusproperties.com:shaun-enright",
+     "reason": "merge:duplicate",
+     "detail": "li:nexusproperties.com:ACwAABKPrjcBLf7SQsj-7wPzlE2fBab79ncuFLQ"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.106,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000882,
+  "total_usd": 0.1069,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1069,
+  "usd_per_person": 0.0089
+ },
+ "timings": {
+  "total_seconds": 71.999,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.475,
+   "linkedin": 5.748,
+   "website": 50.866,
+   "extract": 0.064,
+   "label": 14.845,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-nexusproperties-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-nexusproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1069,
+   "by_kind": {
+    "persona_profile": 0.106,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000224,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nexusproperties.com",
+    "record_id": "a128fdc9-4292-4c0f-af4b-a0c2652b8e63",
+    "identity": {
+     "attio_name": "Nexus Properties",
+     "site_name": "Nexus Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nexusproperties",
+     "linkedin": "https://www.linkedin.com/company/nexusproperties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.nexusproperties.com/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 2
+  },
+  "found_via_counts": {
+   "website": 5,
+   "linkedin": 3,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

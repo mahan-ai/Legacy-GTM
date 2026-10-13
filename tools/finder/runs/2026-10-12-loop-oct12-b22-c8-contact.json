@@ -1,0 +1,220 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b22-c8-contact",
+ "label": "loop-oct12-b22-c8-contact",
+ "started": "2026-10-12T19:50:00Z",
+ "ended": "2026-10-12T19:51:04Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "5c4c33bf-3a83-4062-8b28-6177f526b20a",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 26.409
+  },
+  {
+   "name": "finders",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "5c4c33bf-3a83-4062-8b28-6177f526b20a",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "5c4c33bf-3a83-4062-8b28-6177f526b20a",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0061,
+  "by_kind": {
+   "catch_all_probe": 0.004,
+   "verify": 0.0021
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 26.409,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 26.409,
+   "finders": 0.0,
+   "verify": 0.0,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.0,
+   "write": 0.0,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct12-b22-c8-input.json",
+  "today": "2026-10-12",
+  "rows": [
+   {
+    "record_id": "5c4c33bf-3a83-4062-8b28-6177f526b20a",
+    "account_id": "770f4967-0c0c-4364-83b7-da0f15d1e9df",
+    "domain": "beaconmanagement.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 0,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 1
+  },
+  "replace": [
+   "5c4c33bf-3a83-4062-8b28-6177f526b20a"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.01,
+   "spent_usd": 0.0061,
+   "by_kind": {
+    "catch_all_probe": 0.004,
+    "verify": 0.0021
+   }
+  },
+  "catch_all": {
+   "beaconmanagement.com": "No"
+  },
+  "catch_all_control": {
+   "beaconmanagement.com": {
+    "addresses": [
+     "zxqezhkrsosd@beaconmanagement.com",
+     "jrjdzyluxsjj@beaconmanagement.com",
+     "qlloolkjybls@beaconmanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "beaconmanagement.com": "flast"
+  },
+  "vendor_http_status": {},
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

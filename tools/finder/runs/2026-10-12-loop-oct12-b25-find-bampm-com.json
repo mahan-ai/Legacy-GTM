@@ -1,0 +1,531 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-bampm-com",
+ "label": "loop-oct12-b25-find-bampm-com",
+ "started": "2026-10-12T19:03:50Z",
+ "ended": "2026-10-12T19:05:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.062
+  },
+  {
+   "name": "linkedin",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:bampm.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:bampm.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:bampm.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/thebamcompanies -> https://www.linkedin.com/company/bam-property-management"
+    }
+   ],
+   "seconds": 21.593
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.437
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:bampm.com:6",
+     "reason": "extract:site_email",
+     "detail": "ryan@bampm.com"
+    },
+    {
+     "id": "xr:bampm.com:7",
+     "reason": "extract:site_email",
+     "detail": "laura@bampm.com"
+    },
+    {
+     "id": "xr:bampm.com:8",
+     "reason": "extract:site_email",
+     "detail": "ashleygrindel@bampm.com"
+    },
+    {
+     "id": "xr:bampm.com:9",
+     "reason": "extract:site_email",
+     "detail": "danny@bampm.com"
+    },
+    {
+     "id": "xr:bampm.com:10",
+     "reason": "extract:site_email",
+     "detail": "sam@bampm.com"
+    },
+    {
+     "id": "xr:bampm.com:11",
+     "reason": "extract:site_email",
+     "detail": "tony@bampm.com"
+    },
+    {
+     "id": "xr:bampm.com:12",
+     "reason": "extract:site_email",
+     "detail": "troyb@bampm.com"
+    },
+    {
+     "id": "xr:bampm.com:14",
+     "reason": "extract:site_email",
+     "detail": "destini@bampm.com"
+    }
+   ],
+   "seconds": 0.049
+  },
+  {
+   "name": "label",
+   "arrived": 41,
+   "passed": 27,
+   "stopped": [
+    {
+     "id": "li:bampm.com:ACwAAB4UyfgB6C1FHDaGhAitsQ8laDbRyxjDGNk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bampm.com:ACwAAADii_IBxAbfb18Y-3luOTGJDeOd8RWMnWQ",
+     "reason": "label:not_target",
+     "detail": "Director of Information Technology"
+    },
+    {
+     "id": "li:bampm.com:ACwAACzNyqwB2R8spRB7W7aX2r0aaH3TDMoPCzo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bampm.com:ACwAAAGdzpsBya530mkYVkn_-yjP6HgphfODQzE",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "li:bampm.com:ACwAAA1Ko3gBeE0tQTUMa9a2b6iOGu16gYY1NMA",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "web:bampm.com:michael-brockman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bampm.com:ryan-thie",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:bampm.com:ashley-grindel",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:bampm.com:danny-stahl",
+     "reason": "label:not_target",
+     "detail": "VIce President of Maintenance"
+    },
+    {
+     "id": "web:bampm.com:sam-stahl",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Training & Development"
+    },
+    {
+     "id": "web:bampm.com:tony-clark",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Coordinator"
+    },
+    {
+     "id": "web:bampm.com:troy-boley",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Coordinator"
+    },
+    {
+     "id": "web:bampm.com:warren-jones",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bampm.com:destini-bailey",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bampm.com:ACwAAFMpjFcBK9TLZzC8cbvGmnVZbGjwt3m5a8Y",
+     "reason": "label:company_mismatch",
+     "detail": "The BAM Companies"
+    },
+    {
+     "id": "li:bampm.com:ACwAAFMpjFcBK9TLZzC8cbvGmnVZbGjwt3m5a8Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bampm.com:ACwAAAM_oWQBSC-fvkRCV4a6p3aTQfSPl5LKXL0",
+     "reason": "label:company_mismatch",
+     "detail": "The BAM Companies"
+    },
+    {
+     "id": "li:bampm.com:ACwAAAM_oWQBSC-fvkRCV4a6p3aTQfSPl5LKXL0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bampm.com:ACwAAAah6JYBln7Aw1YjIYE8TAh4_RJEVK_pVUQ",
+     "reason": "label:company_mismatch",
+     "detail": "The BAM Companies"
+    },
+    {
+     "id": "li:bampm.com:ACwAAAah6JYBln7Aw1YjIYE8TAh4_RJEVK_pVUQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bampm.com:ACwAAADVIFUBhbivGOTU9x6ZVFD8lcCkH1cYZrs",
+     "reason": "label:company_mismatch",
+     "detail": "The BAM Companies"
+    },
+    {
+     "id": "li:bampm.com:ACwAAADVIFUBhbivGOTU9x6ZVFD8lcCkH1cYZrs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bampm.com:ACwAAAV07MUByFTXXQQ_ZvDeSLOTXGQ0p10g6TI",
+     "reason": "label:company_mismatch",
+     "detail": "The BAM Companies"
+    },
+    {
+     "id": "li:bampm.com:ACwAAAV07MUByFTXXQQ_ZvDeSLOTXGQ0p10g6TI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bampm.com:ACwAAAAAkMwBgKgGcpmonVLPcklx_MQt9TzB8cY",
+     "reason": "label:company_mismatch",
+     "detail": "The BAM Companies"
+    },
+    {
+     "id": "li:bampm.com:ACwAAAAAkMwBgKgGcpmonVLPcklx_MQt9TzB8cY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bampm.com:ACwAABM3gWUBvnbwMAExs8FXHOytuskRTLqEE-s",
+     "reason": "label:company_mismatch",
+     "detail": "The BAM Companies"
+    },
+    {
+     "id": "li:bampm.com:ACwAABM3gWUBvnbwMAExs8FXHOytuskRTLqEE-s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bampm.com:ACwAAB4UyfgB6C1FHDaGhAitsQ8laDbRyxjDGNk",
+     "reason": "label:company_mismatch",
+     "detail": "Barratt Asset Management"
+    },
+    {
+     "id": "li:bampm.com:ACwAACtkx2EBP8k1frNgZRCcP21Ur58UiBNsP9w",
+     "reason": "label:company_mismatch",
+     "detail": "The BAM Companies"
+    },
+    {
+     "id": "li:bampm.com:ACwAACtkx2EBP8k1frNgZRCcP21Ur58UiBNsP9w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bampm.com:ACwAABjfBdcBZlQCghj4ekB0EhJJqfYVLg1sPDw",
+     "reason": "label:company_mismatch",
+     "detail": "The BAM Companies"
+    },
+    {
+     "id": "li:bampm.com:ACwAABjfBdcBZlQCghj4ekB0EhJJqfYVLg1sPDw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bampm.com:ACwAACeIWmUBzGuDhrYlng7TKbMIls103VHCuX0",
+     "reason": "label:company_mismatch",
+     "detail": "The BAM Companies"
+    },
+    {
+     "id": "li:bampm.com:ACwAACeIWmUBzGuDhrYlng7TKbMIls103VHCuX0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bampm.com:ACwAAD80ssoBOH_LXCk2U7oGLQT8wNJJL5GHGns",
+     "reason": "label:company_mismatch",
+     "detail": "The BAM Companies"
+    },
+    {
+     "id": "li:bampm.com:ACwAAD80ssoBOH_LXCk2U7oGLQT8wNJJL5GHGns",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bampm.com:ACwAACUittIBoBlvojpzuqDZYNJqFalJUWZZgh4",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:bampm.com:jayce-everling",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 19.702
+  },
+  {
+   "name": "merge",
+   "arrived": 27,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "web:bampm.com:jim-fox",
+     "reason": "merge:duplicate",
+     "detail": "li:bampm.com:ACwAAFMpjFcBK9TLZzC8cbvGmnVZbGjwt3m5a8Y"
+    },
+    {
+     "id": "web:bampm.com:greg-sylvester",
+     "reason": "merge:duplicate",
+     "detail": "li:bampm.com:ACwAAAM_oWQBSC-fvkRCV4a6p3aTQfSPl5LKXL0"
+    },
+    {
+     "id": "web:bampm.com:emilee-meyers",
+     "reason": "merge:duplicate",
+     "detail": "li:bampm.com:ACwAAAah6JYBln7Aw1YjIYE8TAh4_RJEVK_pVUQ"
+    },
+    {
+     "id": "web:bampm.com:ivan-barratt",
+     "reason": "merge:duplicate",
+     "detail": "li:bampm.com:ACwAAADVIFUBhbivGOTU9x6ZVFD8lcCkH1cYZrs"
+    },
+    {
+     "id": "web:bampm.com:jayce-everling",
+     "reason": "merge:duplicate",
+     "detail": "li:bampm.com:ACwAACUittIBoBlvojpzuqDZYNJqFalJUWZZgh4"
+    },
+    {
+     "id": "web:bampm.com:laura-wood",
+     "reason": "merge:duplicate",
+     "detail": "li:bampm.com:ACwAACJC0kMBDEqHYmVvuYrqv3gD-9yd9sR1RJU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.204,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000983,
+  "total_usd": 0.205,
+  "accounts_searched": 1,
+  "people": 21,
+  "usd_per_account": 0.205,
+  "usd_per_person": 0.0098
+ },
+ "timings": {
+  "total_seconds": 81.844,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.062,
+   "linkedin": 21.593,
+   "website": 39.437,
+   "extract": 0.049,
+   "label": 19.702,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-bampm-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-bampm-com-accounts.csv",
+  "site_email_facts": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-bampm-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.205,
+   "by_kind": {
+    "persona_profile": 0.204,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000406,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bampm.com",
+    "record_id": "9a3e2e3e-c7b6-44dd-b419-4efdc451a7f6",
+    "identity": {
+     "attio_name": "Bam Management",
+     "site_name": "BAM Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/thebamcompanies",
+     "linkedin": "https://www.linkedin.com/company/bam-property-management",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/bam-property-management; repair: homepage https://www.linkedin.com/company/thebamcompanies -> https://www.linkedin.com/company/bam-property-management",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://bampm.com/about/"
+    ],
+    "people_found": 21,
+    "people_banked": 21,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 21,
+   "banked": 21,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "bampm.com",
+     "old": "https://www.linkedin.com/company/thebamcompanies",
+     "new": "https://www.linkedin.com/company/bam-property-management",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 14,
+   "linkedin, website": 6,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

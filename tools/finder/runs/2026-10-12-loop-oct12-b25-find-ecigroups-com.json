@@ -1,0 +1,542 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-ecigroups-com",
+ "label": "loop-oct12-b25-find-ecigroups-com",
+ "started": "2026-10-12T19:02:39Z",
+ "ended": "2026-10-12T19:04:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.407
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:ecigroups.com:E",
+     "reason": "linkedin:capped",
+     "detail": "15 items"
+    },
+    {
+     "id": "pull:ecigroups.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:ecigroups.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 11.053
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.119
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.062
+  },
+  {
+   "name": "label",
+   "arrived": 57,
+   "passed": 29,
+   "stopped": [
+    {
+     "id": "li:ecigroups.com:ACwAAB1JAGIBvQcNXtnyaN0lWrdB3jZdkXHrrek",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAhvdEkBSjPI2z4MdVRKTQBKCE9sW0qKEI8",
+     "reason": "label:title_noise",
+     "detail": "Talent Acquisition Partner"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAABL_vwBaGKcZ0ELbyRrzbsQWopN60XeAk4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAE894EAB_rLc_NJ627tjfgZoGir53EoTD8k",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAuHamsBMgmEv0q0zFJVV_I2pj0SwVDzrzY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAA3qhp0BHqyIOVTri-T3GVbRmHwCtrqE3Ko",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing Operations"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAWNeEoBk0HSRH71fiwtqRCZgP-EysL3n38",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAFUk1oBB_3CDtxNNgIEwV0RmVdLMHHLOE0",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAGqcWJMBOCfdzU5nPYZprc86h_jjZnTCE7w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAI-s2YBPP-fAPK6NM9Cr61ULYT2a5D_fv0",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President of Construction"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAADBTI-QBFSSYduxp2F_59EQy2c9G63jMa-A",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAABfryEB9u_VMJiclTlsoFbiChIGXFsOFxM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAEwm9oBwkf4RTKUwFQk3qs6yzBQvzjiT7A",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Asset Management"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAABPQCSEBCJY6twv71eRH_ABtcqJMtR8vyxk",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager / Multi Site Maintenance Manager"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAfpjVIBDCHsXZ4ykV6yxfJiquRyW19AHvU",
+     "reason": "label:not_target",
+     "detail": "Property Manager | CAPS, CAM Certified | Bilingual"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAABmLH-MBeZLtADbUrpvH3vMDskMqv1urcZs",
+     "reason": "label:not_target",
+     "detail": "Vice President/Controller"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAABjX0i8BF8JzvSrLcz8Zn7shwgDnPl49kFg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ecigroups.com:timathie-zavala",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Asset Management"
+    },
+    {
+     "id": "web:ecigroups.com:kari-campbell",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Property Management"
+    },
+    {
+     "id": "web:ecigroups.com:melanie-ward",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "web:ecigroups.com:logan-guess",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:ecigroups.com:erin-williams",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President of Construction"
+    },
+    {
+     "id": "web:ecigroups.com:chris-shields",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities & Maintenance"
+    },
+    {
+     "id": "web:ecigroups.com:gray-lane",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing Operations"
+    },
+    {
+     "id": "web:ecigroups.com:john-clair",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:ecigroups.com:kimberly-maddox",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:ecigroups.com:eric-velarde",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:ecigroups.com:jorge-jatib",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ecigroups.com:ACwAAAFhjsYBwpdgEJd_Fw801NeRVBG1Cj8U6Zc",
+     "reason": "label:company_mismatch",
+     "detail": "ECI Construction, Inc."
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAFhjsYBwpdgEJd_Fw801NeRVBG1Cj8U6Zc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAA0vHcBFZXrSpBFrxfcPgFFBfmFuib8w0w",
+     "reason": "label:company_mismatch",
+     "detail": "ecig"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAA0vHcBFZXrSpBFrxfcPgFFBfmFuib8w0w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAACHtXMB1Jx-qEtNq4MVYx_aFfet83ILk5s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAABkdw8UBJQYroMD-L4hJUwc1y2Xbu6qD53Y",
+     "reason": "label:company_mismatch",
+     "detail": "ECI Management"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAABkdw8UBJQYroMD-L4hJUwc1y2Xbu6qD53Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAAU1HUBB-T-8BfCAWaown1FgD2Kef-A9WE",
+     "reason": "label:company_mismatch",
+     "detail": "ECI Groups"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAAU1HUBB-T-8BfCAWaown1FgD2Kef-A9WE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAADNLuzoBShsos_haiHp2r12BvsHqG7eSS4A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAABL_vwBaGKcZ0ELbyRrzbsQWopN60XeAk4",
+     "reason": "label:company_mismatch",
+     "detail": "ZoomAlbum, Inc."
+    },
+    {
+     "id": "li:ecigroups.com:ACwAABBmWtQB0Fuguhrm8VH4BJaMVimDwPcQ1YA",
+     "reason": "label:company_mismatch",
+     "detail": "ECI Group of Companies "
+    },
+    {
+     "id": "li:ecigroups.com:ACwAABBmWtQB0Fuguhrm8VH4BJaMVimDwPcQ1YA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAEaODUUBppVGme84DrU4YSxR5qq5AbooPTI",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAuHamsBMgmEv0q0zFJVV_I2pj0SwVDzrzY",
+     "reason": "label:company_mismatch",
+     "detail": "ECI Group & Affiliated Companies"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAIAoRoBWrpmFVtG2Nnrvt8UZVRVlyKp6aM",
+     "reason": "label:company_mismatch",
+     "detail": "ECI Group Pty Ltd"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAIAoRoBWrpmFVtG2Nnrvt8UZVRVlyKp6aM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:ecigroups.com:suzy-alford",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:ecigroups.com:scott-levitt",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:ecigroups.com:richard-beauchamp",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 36.457
+  },
+  {
+   "name": "merge",
+   "arrived": 29,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "web:ecigroups.com:thomas-rowe",
+     "reason": "merge:duplicate",
+     "detail": "li:ecigroups.com:ACwAAADul9YBFnmHphRjv54D7yOXpgv3kHX94RM"
+    },
+    {
+     "id": "web:ecigroups.com:suzy-alford",
+     "reason": "merge:duplicate",
+     "detail": "li:ecigroups.com:ACwAAACHtXMB1Jx-qEtNq4MVYx_aFfet83ILk5s"
+    },
+    {
+     "id": "web:ecigroups.com:james-baugnon",
+     "reason": "merge:duplicate",
+     "detail": "li:ecigroups.com:ACwAAAAU1HUBB-T-8BfCAWaown1FgD2Kef-A9WE"
+    },
+    {
+     "id": "web:ecigroups.com:scott-levitt",
+     "reason": "merge:duplicate",
+     "detail": "li:ecigroups.com:ACwAADNLuzoBShsos_haiHp2r12BvsHqG7eSS4A"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAASgJVsBeFKTFVvRSOA7-zhD67601aFEl80",
+     "reason": "merge:duplicate",
+     "detail": "li:ecigroups.com:ACwAACpzQu0BMOAEgEoRF1F5d7sD_DAZ_4jPEuU"
+    },
+    {
+     "id": "web:ecigroups.com:seth-greenberg",
+     "reason": "merge:duplicate",
+     "detail": "li:ecigroups.com:ACwAACpzQu0BMOAEgEoRF1F5d7sD_DAZ_4jPEuU"
+    },
+    {
+     "id": "web:ecigroups.com:leigh-scofield",
+     "reason": "merge:duplicate",
+     "detail": "li:ecigroups.com:ACwAAATcSvUBBtX-gWMzuD-3dgj4CzisrlmTSds"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ecigroups.com:ACwAAASgJVsBeFKTFVvRSOA7-zhD67601aFEl80",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ecigroups.com:ACwAACpzQu0BMOAEgEoRF1F5d7sD_DAZ_4jPEuU"
+    },
+    {
+     "id": "li:ecigroups.com:ACwAAAAU1HUBB-T-8BfCAWaown1FgD2Kef-A9WE",
+     "reason": "merge:name_variant",
+     "detail": "James Baugnon (web:ecigroups.com:james-baugnon)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.21,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00119,
+  "total_usd": 0.2112,
+  "accounts_searched": 1,
+  "people": 22,
+  "usd_per_account": 0.2112,
+  "usd_per_person": 0.0096
+ },
+ "timings": {
+  "total_seconds": 84.099,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.407,
+   "linkedin": 11.053,
+   "website": 36.119,
+   "extract": 0.062,
+   "label": 36.457,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-ecigroups-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-ecigroups-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2112,
+   "by_kind": {
+    "persona_profile": 0.21,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 19,
+    "distinct_rows": 19,
+    "batches": 1,
+    "answered": 19,
+    "retried": 0,
+    "usd": 0.000575,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ecigroups.com",
+    "record_id": "91a58b66-6697-4b93-9909-b69bce92e60c",
+    "identity": {
+     "attio_name": "Eci Group",
+     "site_name": "ECI Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/eci-groups",
+     "linkedin": "https://www.linkedin.com/company/eci-groups",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 15
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 4
+     },
+     "X": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.ecigroups.com/who-we-are/"
+    ],
+    "people_found": 22,
+    "people_banked": 22,
+    "by_persona": {
+     "C-suite": 13,
+     "Head of operations": 2,
+     "Leasing manager": 3,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 22,
+   "banked": 22,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 13,
+   "Head of operations": 2,
+   "Leasing manager": 3,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 15,
+   "linkedin, website": 6,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

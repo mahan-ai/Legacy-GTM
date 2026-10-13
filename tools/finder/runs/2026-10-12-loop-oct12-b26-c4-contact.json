@@ -1,0 +1,432 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-c4-contact",
+ "label": "loop-oct12-b26-c4-contact",
+ "started": "2026-10-12T21:04:10Z",
+ "ended": "2026-10-12T21:08:49Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "f7074be6-dcb9-4a6c-b2d1-6dc8f0321687",
+     "reason": "contact:pending_on_file",
+     "detail": "816-666-8662zbatson@assetmgmtgrp.com (Unknown)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "f7074be6-dcb9-4a6c-b2d1-6dc8f0321687",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "f7074be6-dcb9-4a6c-b2d1-6dc8f0321687",
+     "reason": "contact:recheck_fell_through",
+     "detail": "816-666-8662zbatson@assetmgmtgrp.com rejected; looked up instead"
+    }
+   ],
+   "seconds": 11.011
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "45df658b-755e-4b98-9e20-2daab034bd1a",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "0edb85b7-0f3d-4eaa-9965-71f32e8fcbed",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.848
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "45df658b-755e-4b98-9e20-2daab034bd1a",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "0edb85b7-0f3d-4eaa-9965-71f32e8fcbed",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 112.679
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.721
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "45df658b-755e-4b98-9e20-2daab034bd1a",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "0edb85b7-0f3d-4eaa-9965-71f32e8fcbed",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.519
+  },
+  {
+   "name": "write",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 64.02
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "f7074be6-dcb9-4a6c-b2d1-6dc8f0321687",
+     "reason": "contact:already_queued",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 9.489
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0002,
+  "by_kind": {
+   "catch_all_probe": 0.0001,
+   "verify": 0.0002,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0002
+ },
+ "timings": {
+  "total_seconds": 214.287,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 11.011,
+   "convention": 10.848,
+   "finders": 112.679,
+   "verify": 5.721,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.519,
+   "write": 64.02,
+   "queue": 9.489
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct12-b26-c4-input.json",
+  "today": "2026-10-12",
+  "rows": [
+   {
+    "record_id": "45df658b-755e-4b98-9e20-2daab034bd1a",
+    "account_id": "9f479702-295e-41aa-9d41-e83a7ba68b2a",
+    "domain": "rhomepm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "0edb85b7-0f3d-4eaa-9965-71f32e8fcbed",
+    "account_id": "9d7ad54c-0381-455a-b6f9-b7c360e6aec2",
+    "domain": "acentopartners.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "f7074be6-dcb9-4a6c-b2d1-6dc8f0321687",
+    "account_id": "9bd0e247-97ea-49a7-84a3-fdc7bf8bbf61",
+    "domain": "assetmgmtgrp.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "zbatson@assetmgmtgrp.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.012,
+    "writes": {
+     "email_addresses": [
+      "zbatson@assetmgmtgrp.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": "already_present",
+    "recheck_invalid": "816-666-8662zbatson@assetmgmtgrp.com",
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "45df658b-755e-4b98-9e20-2daab034bd1a",
+   "0edb85b7-0f3d-4eaa-9965-71f32e8fcbed"
+  ],
+  "rechecked": {
+   "picks": 1,
+   "still_sendable": 0,
+   "fell_through": 1,
+   "replaced": 1
+  },
+  "pending_on_file": {
+   "picks": 1,
+   "used": 0,
+   "fell_through": 1
+  },
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0002,
+   "by_kind": {
+    "catch_all_probe": 0.0001,
+    "verify": 0.0002,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "rhomepm.com": "No",
+   "acentopartners.com": "No",
+   "assetmgmtgrp.com": "No"
+  },
+  "catch_all_control": {
+   "rhomepm.com": {
+    "addresses": [
+     "msfhjicaxvvk@rhomepm.com",
+     "gylryqmtwlin@rhomepm.com",
+     "gwvlvioiipwr@rhomepm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "acentopartners.com": {
+    "addresses": [
+     "qlbverlomecc@acentopartners.com",
+     "ibpulhmhvbnz@acentopartners.com",
+     "ddkycgawtvee@acentopartners.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "assetmgmtgrp.com": {
+    "addresses": [
+     "sjymwfudjyzw@assetmgmtgrp.com",
+     "wxtsvlozbpdj@assetmgmtgrp.com",
+     "ipysxilrwujh@assetmgmtgrp.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "rhomepm.com": "first.last",
+   "acentopartners.com": "flast",
+   "assetmgmtgrp.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 2
+   },
+   "prospeo": {
+    "400 not_found": 2
+   },
+   "anymailfinder": {
+    "200 not_found": 2
+   },
+   "icypeas": {
+    "200 not_found": 2
+   },
+   "enrow": {
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

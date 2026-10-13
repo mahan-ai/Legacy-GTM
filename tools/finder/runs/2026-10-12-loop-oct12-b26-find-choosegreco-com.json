@@ -1,0 +1,295 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-choosegreco-com",
+ "label": "loop-oct12-b26-find-choosegreco-com",
+ "started": "2026-10-12T19:09:14Z",
+ "ended": "2026-10-12T19:10:19Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.508
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:choosegreco.com:O",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 21.068
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.177
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:choosegreco.com:ACwAAAWxDHgBgLql0xymCOrwnPl6EajRIaXcltI",
+     "reason": "label:not_target",
+     "detail": "Sales"
+    },
+    {
+     "id": "web:choosegreco.com:mandy-grant",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "web:choosegreco.com:austin-peterson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosegreco.com:justine-conary",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:choosegreco.com:maggie-goldstein",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosegreco.com:kate-heitzman",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:choosegreco.com:ACwAAAHdMHMBntooNe038G8wTgsZohRzX5xbOyI",
+     "reason": "label:company_mismatch",
+     "detail": "Greco Properties, LLC"
+    },
+    {
+     "id": "li:choosegreco.com:ACwAAAHdMHMBntooNe038G8wTgsZohRzX5xbOyI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:choosegreco.com:ACwAADoCWSYBc0zGGkZKcumW2ZqP2b9co5Io4fc",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 7.09
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:choosegreco.com:josh-brandsted",
+     "reason": "merge:duplicate",
+     "detail": "li:choosegreco.com:ACwAAAHdMHMBntooNe038G8wTgsZohRzX5xbOyI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1105,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000575,
+  "total_usd": 0.1111,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1111,
+  "usd_per_person": 0.0101
+ },
+ "timings": {
+  "total_seconds": 63.856,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.508,
+   "linkedin": 21.068,
+   "website": 35.177,
+   "extract": 0.013,
+   "label": 7.09,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-choosegreco-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-choosegreco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1111,
+   "by_kind": {
+    "persona_profile": 0.1105,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000139,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "choosegreco.com",
+    "record_id": "9d0e759c-8369-42e4-b46b-bd9f08faeacd",
+    "identity": {
+     "attio_name": "Greco",
+     "site_name": "Greco",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/greco-properties",
+     "linkedin": "https://www.linkedin.com/company/greco-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.choosegreco.com/our-team"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 3,
+     "Head of operations": 1,
+     "Leasing manager": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 3,
+   "Head of operations": 1,
+   "Leasing manager": 2
+  },
+  "found_via_counts": {
+   "linkedin": 10,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-c6-contact",
+ "label": "loop-oct12-b26-c6-contact",
+ "started": "2026-10-12T21:11:17Z",
+ "ended": "2026-10-12T21:11:51Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.671
+  },
+  {
+   "name": "finders",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.692
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.14
+  },
+  {
+   "name": "write",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.704
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.181
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0002,
+  "by_kind": {
+   "catch_all_probe": 0.0001,
+   "verify": 0.0001
+  },
+  "found": 1,
+  "usd_per_found": 0.0002
+ },
+ "timings": {
+  "total_seconds": 24.388,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 5.671,
+   "finders": 0.0,
+   "verify": 5.692,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 1.14,
+   "write": 0.704,
+   "queue": 11.181
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct12-b26-c6-input.json",
+  "today": "2026-10-12",
+  "rows": [
+   {
+    "record_id": "5b18bf9a-c52b-4776-86fb-a2aff99175e6",
+    "account_id": "9f479702-295e-41aa-9d41-e83a7ba68b2a",
+    "domain": "rhomepm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "kirk.gillespie@rhomepm.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "kirk.gillespie@rhomepm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-12"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 0,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0002,
+   "by_kind": {
+    "catch_all_probe": 0.0001,
+    "verify": 0.0001
+   }
+  },
+  "catch_all": {
+   "rhomepm.com": "No"
+  },
+  "catch_all_control": {
+   "rhomepm.com": {
+    "addresses": [
+     "gukravyeoruv@rhomepm.com",
+     "ilstcwwywfgn@rhomepm.com",
+     "flxtitryeche@rhomepm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "rhomepm.com": "first.last"
+  },
+  "vendor_http_status": {},
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

@@ -1,0 +1,487 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b25-find-alterraproperty-com",
+ "label": "loop-oct12-b25-find-alterraproperty-com",
+ "started": "2026-10-12T19:02:39Z",
+ "ended": "2026-10-12T19:04:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.284
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:alterraproperty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:alterraproperty.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.956
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:alterraproperty.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:alterraproperty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 45.29
+  },
+  {
+   "name": "extract",
+   "arrived": 29,
+   "passed": 29,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.211
+  },
+  {
+   "name": "label",
+   "arrived": 54,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "li:alterraproperty.com:ACwAAAdHC2UBNAtGirgOz83VLWomuPcFDZpK808",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAAAI_8M0B1Xy9HKUIyNyLgTxrVcSMQ9pSWzA",
+     "reason": "label:not_target",
+     "detail": "SVP Property Management "
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAAB2sOgwByRO-AoFTv97F_RI98KvG6KiOWN0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAABvvuEoBA6uL330imiSHvuP7b8t-Nu0MNRA",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAAARvUyUBU9COJW2Tf5m_XK4jOzrjEjmyjmI",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Asset Management"
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAABaItnMB-IXC_hE3j9W15OFZ0ywpWE0bcfc",
+     "reason": "label:not_target",
+     "detail": "Vice President - Acquisitions"
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAAAJhc80BdhXgEGnc_3bo7BS7TElkniqKXkM",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Facilities and  Maintenance"
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAAAnjb0ABg_GDc3Jh2vYtlOoiFQUSas2yODE",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Acquisitions"
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAAAExjUkB6U3BSmCsK2C1jFBy6sv0VmQojug",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAAACkiMkBFBMHEkxeKOc6iupbxlufi-CQ_fE",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Human Resources"
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAAG7jlR4Bl-OGtfq70e1vJtWHwz03AOMpZzg",
+     "reason": "label:not_target",
+     "detail": "Artificial Intelligence Engineer"
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAAEbg-NoBdIhiKjcdVzjERXWrbuOTKUt8AOM",
+     "reason": "label:not_target",
+     "detail": "IOS Acquisitions Summer Analyst"
+    },
+    {
+     "id": "web:alterraproperty.com:fernando-arancibia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alterraproperty.com:carolyn-barr",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alterraproperty.com:linnaea-bongiorni",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:alterraproperty.com:hannah-buchholz",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:alterraproperty.com:chelsea-cabano",
+     "reason": "label:not_target",
+     "detail": "Lease Administrator"
+    },
+    {
+     "id": "web:alterraproperty.com:sean-christman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alterraproperty.com:tiffany-claybrooks",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:alterraproperty.com:gabrielle-daigneault",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:alterraproperty.com:lacee-daniel",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:alterraproperty.com:chris-datz",
+     "reason": "label:not_target",
+     "detail": "Acquisitions Analyst, IOS"
+    },
+    {
+     "id": "web:alterraproperty.com:jim-doyle",
+     "reason": "label:not_target",
+     "detail": "Director - IOS Development, Eastern Region"
+    },
+    {
+     "id": "web:alterraproperty.com:jim-freeman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alterraproperty.com:aj-greenberg",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant \u2013 IOS"
+    },
+    {
+     "id": "web:alterraproperty.com:caitlin-heaney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alterraproperty.com:william-hankowsky",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Advisor"
+    },
+    {
+     "id": "web:alterraproperty.com:christine-kurt",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant, IOS"
+    },
+    {
+     "id": "web:alterraproperty.com:liam-loftus",
+     "reason": "label:not_target",
+     "detail": "Analyst \u2013 Acquisitions"
+    },
+    {
+     "id": "web:alterraproperty.com:kristin-marrero",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:alterraproperty.com:kate-mooney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alterraproperty.com:alexis-nanovic",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management, IOS"
+    },
+    {
+     "id": "web:alterraproperty.com:rory-oconnor",
+     "reason": "label:not_target",
+     "detail": "VP - Fund Accounting"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:alterraproperty.com:ACwAAABVvoQBENjDoxu6QfxFpwMOzjgHNaAacZo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alterraproperty.com:ACwAABUkOyUBRvsNaiit5ciAKdi3mhstpqdtR_c",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:alterraproperty.com:jeff-pustizzi",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:alterraproperty.com:scott-whittle",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:alterraproperty.com:mark-gannon",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:alterraproperty.com:parker-pearson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:alterraproperty.com:charlie-totten",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.385
+  },
+  {
+   "name": "merge",
+   "arrived": 21,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "web:alterraproperty.com:tom-baker",
+     "reason": "merge:duplicate",
+     "detail": "li:alterraproperty.com:ACwAAApVRh8BJyneEpmBKkZ2FcDKkqFu7km7sX8"
+    },
+    {
+     "id": "web:alterraproperty.com:leo-addimando",
+     "reason": "merge:duplicate",
+     "detail": "li:alterraproperty.com:ACwAAAAK0NUB5f-J4hGer6835z-lp75XLTxMykk"
+    },
+    {
+     "id": "web:alterraproperty.com:matt-pfeiffer",
+     "reason": "merge:duplicate",
+     "detail": "li:alterraproperty.com:ACwAAAJ2eQ8BmzlxHabWav4x_5nJjJkywylJ5G4"
+    },
+    {
+     "id": "web:alterraproperty.com:scott-whittle",
+     "reason": "merge:duplicate",
+     "detail": "li:alterraproperty.com:ACwAAABVvoQBENjDoxu6QfxFpwMOzjgHNaAacZo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:alterraproperty.com:ACwAAAJ2eQ8BmzlxHabWav4x_5nJjJkywylJ5G4",
+     "reason": "merge:name_variant",
+     "detail": "Matt Pfeiffer (web:alterraproperty.com:matt-pfeiffer)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.15,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001041,
+  "total_usd": 0.151,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.151,
+  "usd_per_person": 0.0089
+ },
+ "timings": {
+  "total_seconds": 81.127,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.284,
+   "linkedin": 10.956,
+   "website": 45.29,
+   "extract": 0.211,
+   "label": 24.385,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-alterraproperty-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b25-find-alterraproperty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.151,
+   "by_kind": {
+    "persona_profile": 0.15,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000392,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "alterraproperty.com",
+    "record_id": "95bc0913-a33f-4ef1-af83-d2b06096c9e7",
+    "identity": {
+     "attio_name": "Alterra Property Group",
+     "site_name": "Alterra Property Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/alterraproperty",
+     "linkedin": "https://www.linkedin.com/company/alterraproperty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://alterraproperty.com/alterra-industrial-team/"
+    ],
+    "people_found": 17,
+    "people_banked": 17,
+    "by_persona": {
+     "C-suite": 10,
+     "Head of operations": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 17,
+   "banked": 17,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 10,
+   "Head of operations": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "linkedin": 9,
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

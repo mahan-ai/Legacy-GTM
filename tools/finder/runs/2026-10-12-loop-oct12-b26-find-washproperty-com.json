@@ -1,0 +1,433 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-12-loop-oct12-b26-find-washproperty-com",
+ "label": "loop-oct12-b26-find-washproperty-com",
+ "started": "2026-10-12T19:09:10Z",
+ "ended": "2026-10-12T19:10:23Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.78
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:washproperty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:washproperty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:washproperty.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.798
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.617
+  },
+  {
+   "name": "extract",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 37,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:washproperty.com:ACwAAAI18RIBHfIw7pRAYnP0vsH5gOoX3fCmHSY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAAHe_DoB0pyCcz9UJ0xGFREoe7nRHKWFzsk",
+     "reason": "label:board_or_advisor",
+     "detail": "Vice President of Development- Board Member"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAADHiFUB4vXmEJRI9sWzNDezMzSguTf0TFw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAAjsbwkBigIxerpXiiBBg4RfAK9ue21S-BU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAAZDA2IBB7NK4gc-CGwR55BNuyEWajFb_e4",
+     "reason": "label:not_target",
+     "detail": "Vice President of Business Development"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAAGsJrkBGTzvWAsYxKFajyK9KvM52gtBNhw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Acquisitions "
+    },
+    {
+     "id": "li:washproperty.com:ACwAABfsw8QBhLkNCIfazaVKvAnOpM8LNSFth-Y",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAAEB95wBVBdVmjmcRw-r0kroAgBAl0ovS70",
+     "reason": "label:not_target",
+     "detail": "Vice President Accounting"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAAQT4SYBeomvd6iGJr9NMv6ryZvsGoYqmTU",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Development"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAAAdySwB0kP-YhbRCD8595ZSnypq0BTPqSM",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAAKMHoUBY6Yq47LDKT9wOHADqb7jAogsf1M",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Development"
+    },
+    {
+     "id": "web:washproperty.com:quinn-rounsaville",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Acquisitions"
+    },
+    {
+     "id": "web:washproperty.com:janel-kausner",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "web:washproperty.com:hugh-cole",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:washproperty.com:sarah-ekstrom",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting & HR"
+    },
+    {
+     "id": "web:washproperty.com:jeff-long",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:washproperty.com:jason-allred",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:washproperty.com:eric-rogers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:washproperty.com:chase-nulsen",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:washproperty.com:john-butler",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:washproperty.com:brian-crist",
+     "reason": "label:not_target",
+     "detail": "Residential Regional Manager"
+    },
+    {
+     "id": "web:washproperty.com:aretha-orton",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:washproperty.com:david-lezell",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:washproperty.com:lawrence-saunders",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:washproperty.com:ellen-cole",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:washproperty.com:holly-hand",
+     "reason": "label:title_noise",
+     "detail": "Office Manager / Executive Assistant"
+    },
+    {
+     "id": "web:washproperty.com:veronica-choice",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:washproperty.com:rachel-dooley",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:washproperty.com:maggie-lopez",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:washproperty.com:jonathan-etheridge",
+     "reason": "label:not_target",
+     "detail": "Residential Property Accountant"
+    },
+    {
+     "id": "web:washproperty.com:margaret-piazza",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:washproperty.com:ACwAAAPvvU0B1tws3kGlfQJl2vspPLwQsbh3SIQ",
+     "reason": "label:company_mismatch",
+     "detail": "WPC Management, LLC"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAAPvvU0B1tws3kGlfQJl2vspPLwQsbh3SIQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAAI18RIBHfIw7pRAYnP0vsH5gOoX3fCmHSY",
+     "reason": "label:company_mismatch",
+     "detail": "Washington Property Partners LLC"
+    },
+    {
+     "id": "li:washproperty.com:ACwAAADHiFUB4vXmEJRI9sWzNDezMzSguTf0TFw",
+     "reason": "label:company_mismatch",
+     "detail": "Washington Property Solutions"
+    }
+   ],
+   "seconds": 19.831
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:washproperty.com:ed-murn",
+     "reason": "merge:duplicate",
+     "detail": "li:washproperty.com:ACwAAAMZ_usBAQ_CNP73xD6_mmVZclvo49Nqmqg"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.118,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000982,
+  "total_usd": 0.119,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.119,
+  "usd_per_person": 0.0238
+ },
+ "timings": {
+  "total_seconds": 71.047,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.78,
+   "linkedin": 10.798,
+   "website": 39.617,
+   "extract": 0.021,
+   "label": 19.831,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-washproperty-com-people.csv",
+  "accounts_csv": "/home/box/src/gtm-hub/tools/finder/runs/2026-10-12-loop-oct12-b26-find-washproperty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-12",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.119,
+   "by_kind": {
+    "persona_profile": 0.118,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.00037,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "washproperty.com",
+    "record_id": "9c5c46b1-f50e-4f59-8f8a-08b0dd94226d",
+    "identity": {
+     "attio_name": "Washington Property Company",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/wpc-management-llc",
+     "linkedin": "https://www.linkedin.com/company/wpc-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'washproperty'; the homepage text carries its words ['washington']",
+     "confirmed_by": "site_text"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.washproperty.com/about/our-team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site_text": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}
