@@ -744,6 +744,7 @@ def cmd_check(a) -> int:
     # must allow 40 concurrent runs. On 10-13 the Cursor secret held another
     # account's token (limit 5) and 14 of 25 accounts lost their whole search.
     try:
+        import urllib.error
         import urllib.request
         req = urllib.request.Request('https://api.apify.com/v2/users/me/limits',
                                      headers={'Authorization': f"Bearer {e.get('APIFY_TOKEN', '')}"})
@@ -756,6 +757,20 @@ def cmd_check(a) -> int:
     except Exception as ex:  # noqa: BLE001
         print(f'apify: limits not readable ({type(ex).__name__})')
         bad.append('APIFY_TOKEN')
+    # Listing and hook research need Exa: on 10-13 its credits ran out mid-day
+    # and every research call came back 402 NO_MORE_CREDITS.
+    try:
+        req = urllib.request.Request('https://api.exa.ai/search', method='POST',
+                                     data=json.dumps({'query': 'property management', 'numResults': 1}).encode(),
+                                     headers={'x-api-key': e.get('EXA_API_KEY', ''), 'Content-Type': 'application/json'})
+        urllib.request.urlopen(req, timeout=30).read()
+        print('exa: credits ok')
+    except urllib.error.HTTPError as ex:
+        print(f'exa: HTTP {ex.code} {"(out of credits: top up at dashboard.exa.ai)" if ex.code == 402 else ""}')
+        bad.append('EXA_API_KEY')
+    except Exception as ex:  # noqa: BLE001
+        print(f'exa: not reachable ({type(ex).__name__})')
+        bad.append('EXA_API_KEY')
     push = subprocess.run(['git', 'push', '--dry-run', '-q', 'origin', 'HEAD:main'], cwd=ROOT, text=True,
                           capture_output=True)
     print(f'git push to main: {"ok" if push.returncode == 0 else "FAILS: " + push.stderr.strip()[:160]}')
