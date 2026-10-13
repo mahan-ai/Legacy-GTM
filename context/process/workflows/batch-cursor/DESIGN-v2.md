@@ -112,3 +112,20 @@ flowchart TD
 3. **Writing model:** stay on Grok 4.7 (included in the plan) and compare its drafts with
    Claude-written ones on this round, or use a Claude model in Cursor for the writing steps
    only (billed outside the Grok pool)?
+
+## Research update (deep research, 2026-10-13 evening): two changes
+
+Sources: cursor.com/docs/agent/projects and /cloud-agent/api, cursor.com/docs/sdk, staff
+answers on forum.cursor.com (172009, 172103, 162544, 164007, 157584, 164696),
+status.cursor.com, x.ai/news/grok-4-7.
+
+| Finding | Effect on the design |
+|---|---|
+| Cursor has no deterministic workflow runtime. **Projects** (beta, Sep 10) is a model coordinator that plans turn by turn, not a script | Don't use Projects to orchestrate: the waiting would be done by a model again |
+| The **Cursor SDK / Cloud Agents API** creates agents, sends follow-ups and streams status from code, billed to the same subscription pools as the IDE (`agentId` makes creates idempotent) | **The orchestrator becomes code, not Grok.** The round agent's script launches the 4 batch agents itself through the API once "round ready", waits on them in code, then reports. If launching from inside a cloud agent doesn't work (unverified), the fallback is the same small script on a GitHub Actions schedule |
+| Grok Bot **is woken automatically** when an agent it delegated finishes (staff, 172009). Its box sleeps, and routines start 10–45 min late | Grok becomes a chat front-end only: it launches the round agent and is woken when the round is done. No 30-minute polling, no relaying |
+| Four VMs pushing one `round-state.json` to main would race | No shared status file. Each batch keeps its own state file (already true in v1); the round script reads all four |
+| A background shell isn't guaranteed to outlive the agent's turn; the VM stays up while the agent is ACTIVE | Keep v1's `go` + `wait` loop (the turn stays active). Never rely on `nohup` |
+| Concurrent cloud agents: 8 on Pro, more on Pro+/Ultra (number unpublished); finished agents can still count until archived | Round agent + 4 batch agents = 5 VMs. Check the plan's cap and archive finished agents before each round |
+| Grok 4.7 trails Claude on long tool-heavy work (Terminal-Bench 38% vs Opus 65%); reported failure modes are waiting for the user, over-thinking and early stops | Keep agent turns short and the heavy lifting in code (v1 already does this). A/B the writing on one round (decision 3) |
+| Cloud Agents had incidents on Oct 6, Oct 9 and Oct 13 00:22–03:07 UTC | Idempotent, resumable stages (built); the round script retries a batch agent that ends in ERROR |
