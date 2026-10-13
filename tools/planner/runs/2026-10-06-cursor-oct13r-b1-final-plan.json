@@ -1,0 +1,840 @@
+{
+ "date": "2026-10-06",
+ "accounts_requested": 14,
+ "accounts_suggested": 178,
+ "cohort_path": "tools/planner/runs/2026-10-06-cursor-oct13r-b1-cohort.txt",
+ "cohort_ids": [
+  "a2967aba-33b9-4958-84f5-c17897109edf",
+  "70cd42d7-9911-40a9-a9bd-d4187b47973a",
+  "b09e5a40-ea25-4dba-8288-72e75593089b",
+  "6ef9afa6-3915-40c6-8bd3-3f5b7014acc7",
+  "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+  "a1b1090c-3e2e-4e54-bee9-3409e1f80b61",
+  "a6244dfb-368e-4d29-a261-8cdb96368717",
+  "a70ed78d-ae9d-40b8-9132-dfc625de4b39",
+  "a90879e0-472a-4b29-b890-9c320c87b4ac",
+  "a7607ef7-df29-4032-a206-e49b0d1bca88",
+  "a3744ec9-4a3f-49e4-b03e-67656f285e7e",
+  "b0dbf77d-2a49-4ca4-9a0b-2c613012e254",
+  "ae0c0e1a-6efa-4e06-b2bc-1b28c350b245",
+  "a766011c-ca71-4752-9c0d-db898433bc21"
+ ],
+ "what_if_live": false,
+ "what_if_rows": [],
+ "max_per_level": 1,
+ "max_per_level_source": "rules_tab",
+ "size_split": {
+  "targets": null,
+  "picked": {
+   "51-250": 3,
+   "11-50": 2
+  },
+  "short": []
+ },
+ "daily_totals": {
+  "Email": {
+   "channel": "Email",
+   "label": "Total",
+   "planned": 450,
+   "executed": 0,
+   "remaining": 450,
+   "row": 7,
+   "source": "total_row"
+  },
+  "LinkedIn": {
+   "channel": "LinkedIn",
+   "label": "LinkedIn total",
+   "planned": 12,
+   "executed": 0,
+   "remaining": 12,
+   "row": 14,
+   "source": "total_row"
+  }
+ },
+ "allocation": {
+  "groups": [
+   {
+    "persona": "C-suite",
+    "row_ids": [
+     2,
+     4,
+     5,
+     6
+    ],
+    "size": 4,
+    "rows": [
+     {
+      "row": 2,
+      "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "status": "Live",
+      "share": 50.0,
+      "quota": 2,
+      "assigned": 2
+     },
+     {
+      "row": 4,
+      "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 5,
+      "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 6,
+      "name": "content/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 0,
+      "assigned": 0
+     }
+    ]
+   },
+   {
+    "persona": "Head of operations",
+    "row_ids": [
+     7,
+     8
+    ],
+    "size": 2,
+    "rows": [
+     {
+      "row": 7,
+      "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "status": "Live",
+      "share": 90.0,
+      "quota": 2,
+      "assigned": 2
+     },
+     {
+      "row": 8,
+      "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 0,
+      "assigned": 0
+     }
+    ]
+   },
+   {
+    "persona": "Leasing manager",
+    "row_ids": [
+     9,
+     10
+    ],
+    "size": 2,
+    "rows": [
+     {
+      "row": 9,
+      "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "status": "Live",
+      "share": 70.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 10,
+      "name": "content/Leasing/L2/Manager/11-250/advice",
+      "status": "Live",
+      "share": 30.0,
+      "quota": 1,
+      "assigned": 1
+     }
+    ]
+   },
+   {
+    "persona": "Leasing agent",
+    "row_ids": [
+     11,
+     12
+    ],
+    "size": 2,
+    "rows": [
+     {
+      "row": 11,
+      "name": "sales/Leasing/L1/Agent/11-250/intro",
+      "status": "Live",
+      "share": 70.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 12,
+      "name": "content/Leasing/L1/Agent/11-250/advice",
+      "status": "Live",
+      "share": 30.0,
+      "quota": 1,
+      "assigned": 1
+     }
+    ]
+   }
+  ],
+  "channels": {
+   "Email": {
+    "remaining": 450,
+    "assigned_live": 10,
+    "kept": 10,
+    "trimmed": 0
+   },
+   "LinkedIn": {
+    "remaining": 12,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   }
+  },
+  "walk": {
+   "facts": true,
+   "fell_back": 0,
+   "no_row_fits": 0,
+   "facts_pending": 1,
+   "landed": [
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "content/Leasing/L2/Manager/11-250/advice",
+     "row": "content/Leasing/L2/Manager/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "sales/Leasing/L1/Agent/11-250/intro",
+     "row": "sales/Leasing/L1/Agent/11-250/intro",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "content/Leasing/L1/Agent/11-250/advice",
+     "row": "content/Leasing/L1/Agent/11-250/advice",
+     "status": "Live",
+     "count": 1
+    }
+   ]
+  },
+  "channel_split": {
+   "linkedin_remaining": 12,
+   "linkedin_rows_fit": 23,
+   "capable": 0,
+   "lookup_failed_capable": 0,
+   "presence": {
+    "strong": 0,
+    "weak": 0,
+    "left": 0,
+    "none": 23
+   },
+   "chosen": {
+    "Email": 10,
+    "LinkedIn": 0
+   },
+   "picks": {
+    "Email": 10,
+    "LinkedIn": 0
+   },
+   "presence_needed": 23
+  },
+  "l3_first_name": {
+   "a3744ec9-4a3f-49e4-b03e-67656f285e7e": "whoever runs leasing",
+   "a6244dfb-368e-4d29-a261-8cdb96368717": "whoever runs leasing",
+   "a7607ef7-df29-4032-a206-e49b0d1bca88": "Samir",
+   "a7e1a5cf-b1c9-44e9-b6e4-928aea033609": "Ron",
+   "a90879e0-472a-4b29-b890-9c320c87b4ac": "whoever runs leasing"
+  }
+ },
+ "demand": [
+  {
+   "lane": "podcast",
+   "label": "Podcast",
+   "planned": 81,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship",
+   "planned": 72,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales",
+   "planned": 243,
+   "executed": 0
+  },
+  {
+   "lane": "content",
+   "label": "Content",
+   "planned": 54,
+   "executed": 0
+  },
+  {
+   "lane": "podcast",
+   "label": "Podcast LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": null,
+   "label": "Content LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  }
+ ],
+ "accounts": [
+  {
+   "record_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+   "name": "Gci Residential, | Goldberg Companies, . | Gci Construction | Gci Development",
+   "domain": "gciresidential.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 14,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-13"
+  },
+  {
+   "record_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+   "name": "Hills Properties",
+   "domain": "hillsproperties.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 11,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L4"
+   ],
+   "people_found_at": "2026-10-13"
+  },
+  {
+   "record_id": "a90879e0-472a-4b29-b890-9c320c87b4ac",
+   "name": "Metes And Bounds",
+   "domain": "metesbounds.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 6,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-13"
+  },
+  {
+   "record_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+   "name": "Paramount Assets",
+   "domain": "paramountassets.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 5,
+   "levels_with_candidates": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-13"
+  },
+  {
+   "record_id": "a3744ec9-4a3f-49e4-b03e-67656f285e7e",
+   "name": "Ratner Property Management",
+   "domain": "ratnerpropertymanagement.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 0,
+   "bank_candidates": 0,
+   "levels_with_candidates": [],
+   "people_found_at": "2026-10-13"
+  }
+ ],
+ "picks": [
+  {
+   "slice_derived": true,
+   "record_id": "2e2ebeb8-2b69-45d0-a1f8-0b463a3a4f0e",
+   "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+   "name": "Lexi Braun",
+   "email": "lexib@hillsproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-13",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAADLZiu4Bvy8qkZup9WrvSLrbS2ulPnFztfs",
+   "tried_use_cases": [],
+   "campaign_row": 9,
+   "campaign_ids": [
+    "4091654"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "hillsproperties.com",
+   "job_title": "Leasing Manager",
+   "head_row": 9,
+   "vars": {
+    "listing_name": "the Lenox floor plan at Wellington Place"
+   },
+   "vars_expire": "2026-10-15",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "55a5b091-75b3-4376-b28d-30c68dbf8aae",
+   "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+   "name": "Helmer Zapata",
+   "email": "hzapata@paramountassets.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-13",
+   "slice": "Leasing/L2/content",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAdCvrEBLfk1fM_YaFirNVBVYpy_1qpzBh8",
+   "tried_use_cases": [],
+   "campaign_row": 10,
+   "campaign_ids": [
+    "4091656"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "paramountassets.com",
+   "job_title": "Leasing Manager",
+   "head_row": 10,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "128cb8d6-4e88-41da-8282-f25fda7d6df8",
+   "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+   "name": "Andrew Calderaro",
+   "email": "andrewc@hillsproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-13",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAACrgWaMBM7Q2WVSZvWJVQ3OxDFvTvaLihhs",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "hillsproperties.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "the Lenox floor plan at Wellington Place"
+   },
+   "vars_expire": "2026-10-15",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "4645cc0a-a2b5-4713-acc1-428c663d8164",
+   "account_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+   "name": "Alison Welborne",
+   "email": "awelborne@gciresidential.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-13",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAGNXjM4B2vvpT4FpBEYPCglFR44_fstUPt4",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "gciresidential.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "7df36a94-2ffb-494c-a017-f07a6fa43ea2",
+   "account_id": "a90879e0-472a-4b29-b890-9c320c87b4ac",
+   "name": "Aaron B Chonka",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAApdP30B0NDrx4DPNKCkwc6kD41K1uS4Tts",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "metesbounds.com",
+   "job_title": "Residential Appraiser/Owner",
+   "head_row": 2,
+   "vars": {},
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "78a48e70-3984-479c-89c1-a851c17d7d19",
+   "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+   "name": "Ronnie Levy",
+   "email": "rlevy@paramountassets.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-13",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAACaKgO8BosXIRtCojCT8GYOZGgxDriTj3s0",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "paramountassets.com",
+   "job_title": "CEO",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / C-suite / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "459b9f42-44eb-4d03-81f5-3160a003b58e",
+   "account_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+   "name": "Jordan Goldberg",
+   "email": "jgoldberg@gciresidential.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-13",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAACtKJrsBk6MteOWKF6cW0Zwdee_gIdjy_Z8",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "gciresidential.com",
+   "job_title": "Chief Executive Officer",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "the A1 1-bed at Legacy Union Square"
+   },
+   "vars_expire": "2026-10-15",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / C-suite / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "7707c6b0-61e9-434f-8b4b-1ae700077ce4",
+   "account_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+   "name": "B Redden",
+   "email": "bredden@gciresidential.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-13",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAu8JWIBniL6P9rYinbIyJcUn_N3jBvCEWg",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "gciresidential.com",
+   "job_title": "Vice President, Residential",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "the A1 1-bed at Legacy Union Square"
+   },
+   "vars_expire": "2026-10-15",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "3ddfefa5-a2bd-434d-b415-ea94dbf75f6b",
+   "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+   "name": "Justin Seger",
+   "email": "justins@hillsinc.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-13",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAgFvkgBOExpWOAjfq-UUTG2pEiPC1z0_yM",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "hillsproperties.com",
+   "job_title": "Chief Operating Officer",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / C-suite / Operations / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "71bdd704-6645-4411-8c03-f1f3b963995b",
+   "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+   "name": "Javier Vera",
+   "email": "jvera@paramountassets.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-13",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAEsK5wAB0YKw8WHTn_lV4QXZL2E6IfiQobc",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "paramountassets.com",
+   "job_title": "Director of Operations",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "a unit at William Flats"
+   },
+   "vars_expire": "2026-10-15",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  }
+ ],
+ "routing_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-routing.json",
+ "research_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-research.json",
+ "refill_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-refill.json",
+ "contact_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct13r-b1-final-contact.json",
+ "facts_paths": [
+  "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings-facts.json"
+ ],
+ "facts_needed_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct13r-b1-final-facts-needed.json",
+ "presence_needed_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct13r-b1-final-presence-needed.json"
+}

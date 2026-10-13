@@ -1,0 +1,115 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "a1b1090c-3e2e-4e54-bee9-3409e1f80b61",
+      "domain": "henryturley.com",
+      "name": "Henry Turley Company",
+      "listing_model": "apartment-community",
+      "live_listings": 6,
+      "feed_url": "https://southbluffsapartments.com/plans",
+      "category": "no_days",
+      "listing": {
+        "name": "South Bluffs Apartments",
+        "address_full": "4 Riverview Drive W, Memphis, TN 38103",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://southbluffsapartments.com/plans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "southbluffsapartments.com is linked directly from henryturley.com/south-bluffs/ and its leasing contact is southbluffs@henryturley.com; HTC's own team page (henryturley.com/about/our-team/) states the COO 'oversees operations across our property management portfolio', confirming HTC manages, not just developed, its communities."
+      },
+      "evidence": "henryturley.com links to 10+ residential communities it developed in downtown Memphis (Harbor Town, South Bluffs, Uptown Square, South Junction, South Line, Vanvleet, Jackson Walk, Gilmore, Barboro, Cornerstone, Metropolitan Greenlaw Place, Orleans Station, RadioCenter), each with its own site. South Bluffs Apartments' /plans page (curl, 2026-10-13) lists 6 floor plan types (1BR-2BR, 860-1,200 sf) with 'Schedule a Tour' CTAs; no per-unit vacancy/date data is exposed in static HTML.",
+      "unknowns": "Could not confirm specific live unit numbers or dates at South Bluffs (the availability widget appears JS-rendered, not present in static fetch); did not individually check HTC's other ~13 communities for a more specific open unit."
+    },
+    {
+      "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+      "domain": "hillsproperties.com",
+      "name": "HILLS Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 24,
+      "feed_url": "https://www.hillsproperties.com/apartments/in/fishers/wellington-place/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Lenox floor plan at Wellington Place",
+        "address_full": "8800 Bradwell Place, Fishers, IN 46037",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.hillsproperties.com/apartments/in/fishers/wellington-place/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Found on hillsproperties.com itself (the firm's own property page), which embeds live RentCafeV2 floor-plan data naming the community 'Wellington Place' at this exact address, confirming it is HILLS Properties' own feed."
+      },
+      "evidence": "hillsproperties.com/apartments/in/fishers/wellington-place/ embeds a live RentCafeV2 floor-plan JSON blob (curl, 2026-10-13) showing 7 floor plans with vacancy counts: Gorham 3, Heritage 0, Lenox 12, Mikasa 6, Cartier 0, Wedgewood 1, Monroe Townhome 2 (24 vacant units total), with date_available_first for Lenox = 2026-08-08. HILLS Properties' own site lists 25+ apartment communities across IN, KY and OH.",
+      "unknowns": "No per-unit 'days on market' exists for an apartment-community operator; did not check HILLS' other 24+ communities beyond Wellington Place."
+    },
+    {
+      "account_id": "a70ed78d-ae9d-40b8-9132-dfc625de4b39",
+      "domain": "lumapm.com",
+      "name": "LUMA Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 20,
+      "feed_url": "https://www.everramidtownpark.com/floorplans",
+      "category": "no_days",
+      "listing": {
+        "name": "the L floor plan at Everra Midtown Park",
+        "address_full": "8250 Meadow Rd, Dallas, TX 75231",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.everramidtownpark.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "lumapm.com's own blog post 'LUMA Residential Announces Acquisition of Everra Midtown Park Apartments' (2025-04-20) states LUMA's 'management assumption' of the property and directs to www.everramidtownpark.com; that site's own floorplans page shows live vacancy data."
+      },
+      "evidence": "lumapm.com describes LUMA Residential as managing 'a broad array of apartment communities' (homepage, /communities). HAR.com and the Apartment Association of Greater Dallas (aagdallas.com, member since 1984) list ~17 communities 'Managed by Luma Residential' totaling 5,038 units, including Everra Midtown Park (8250 Meadow Rd, Dallas). everramidtownpark.com/floorplans (Exa fetch, 2026-10-13) shows 5 floor plan types with explicit 'X Available' counts: A-Studio 7, C 3, E 2, L 4, M 4 (20 units total).",
+      "unknowns": "No per-unit days-on-market signal exists (apartment-community operator); did not check LUMA's other ~16 managed communities individually."
+    },
+    {
+      "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+      "domain": "paramountassets.com",
+      "name": "Paramount Assets",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://paramountassets.com/theflatscollection/",
+      "category": "no_days",
+      "listing": {
+        "name": "a unit at William Flats",
+        "address_full": "15 William Street, Newark, NJ 07102",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/newark-nj/williams-flats/CpTBXf/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "William Flats is one of 'The Flats Collection' promoted directly on paramountassets.com's homepage and /theflatscollection/ page; sibling buildings in the same collection (Clinton Flats, Halston Flats, same leasing phone 201-858-8182) are explicitly signed 'By: Paramount Assets LLC' on their own sites, and the William Flats address (15 William Street, Newark, NJ 07102) matches paramountassets.com's link exactly."
+      },
+      "evidence": "paramountassets.com links to 6 'Flats' buildings in Newark, NJ (Clinton, Halston, William, Netherwood, Frontier, Central) under The Flats Collection. williamflats.com is a JS-rendered Wix site that did not expose live unit data to curl/Exa fetch, so availability was confirmed via aggregators matching the same address: Zillow (zillow.com/apartments/newark-nj/williams-flats/CpTBXf/, 2 units available, e.g. Unit 210 available 'Now', Unit 410 available 9/1/2026) and HotPads (hotpads.com/williams-flats-newark-nj-07102-24skmrb/pad, 5 one-bedrooms available from $2,200). Clinton Flats similarly shows 2-6 available units on HotPads/Highrises/Realtor.com.",
+      "unknowns": "Could not render williamflats.com's own live availability widget via curl/Exa (Wix JS site), so still_live_on_feed on the firm's own site could not be confirmed directly, only via matching third-party aggregator pages; days-on-market is not applicable (apartment-community buildings, no per-unit days signal)."
+    },
+    {
+      "account_id": "b0dbf77d-2a49-4ca4-9a0b-2c613012e254",
+      "domain": "severncompanies.com",
+      "name": "The Severn Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 3,
+      "feed_url": "https://www.severncompanies.com/properties/hamilton-station-apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "Hamilton Station Apartments",
+        "address_full": "37 Hamilton Ave, Frederick, MD 21701",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.severncompanies.com/properties/hamilton-station-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Found directly on severncompanies.com's own property page, with its own leasing contact number and a live call-to-action to check current floor plan availability with the on-site leasing team."
+      },
+      "evidence": "severncompanies.com/properties lists 22 properties it manages. Hamilton Station Apartments' own page (Exa fetch, 2026-10-13) lists 3 floor plans (1BR-3BR, 2BR-2BA) and invites prospects to 'Stop by the leasing office to check the current floor plan availability,' but exposes no live per-unit vacancy count or date in static page content. Chelsea Court and Brandywine Apartments (also Severn properties) similarly list floor plan unit counts (e.g. Chelsea Court: (14) 1br 1ba, (14) 2br 1ba) with no vacancy/date data visible without the leasing office.",
+      "unknowns": "No explicit vacancy count or days signal was retrievable for Hamilton Station (or Chelsea Court/Brandywine) from static page content alone; several Severn properties (Accomack Senior Village, Fairview Senior Apartments, Snow Hill Senior Apartments, Sharpe Square Senior Apartments, Woodyard Station Senior) appear to be senior/subsidized housing and were not used for this listing choice."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "a2967aba-33b9-4958-84f5-c17897109edf",
+      "domain": "boyle.com",
+      "name": "Boyle Investment Company",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://boyle.com/search-availability/?property-type=residential&region=greater-nashville&metro-area=",
+      "category": "none",
+      "listing": null,
+      "evidence": "Re-checked boyle.com/search-availability (Exa fetch, confirmed working today 2026-10-13) filtered to Residential/Greater Nashville: all three 'Multi-Family Residential' results shown -- McEwen Northside (4015 Aspen Grove Drive, Franklin, TN), Berry Farms/Town Center (6001 Hughes Crossing, Franklin, TN), and Capitol View (1015 Nelson Merry Street, Nashville, TN) -- are developments Boyle built but does not lease itself. McEwen Northside leases through its own separate brand site (livemcewennorthside.com), Capitol View is managed by Northwood Investors/Northwood Ravin per third-party listing sites, and the multifamily component at Berry Farms (The Carrington at Schilling Farms) is leased by Greystar. No boyle.com page offers a unit for rent directly under Boyle's own name.",
+      "unknowns": "Did not re-browse the search tool with the other region/metro filters (Greater Memphis, Other Regions) today; a small number of directly Boyle-leased residential units could exist behind that search tool that weren't surfaced."
+    },
+    {
+      "account_id": "70cd42d7-9911-40a9-a9bd-d4187b47973a",
+      "domain": "burkentinerentals.com",
+      "name": "Burkentine Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://burkentine.com/our-communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "Lexington",
+        "address_full": "177 Pumping Station Road, Hanover, PA 17331",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://burkentinerentals.com/community-map/community/lexington/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Burkentine's own community-map page on burkentinerentals.com (the domain on file; it redirects to/shares branding with burkentine.com), with Burkentine's phone (717-633-5163) and email (rentals@burkentine.com) listed and 'NOW Leasing!' status shown."
+      },
+      "evidence": "Fetched burkentinerentals.com/community-map/community/lexington/ today (2026-10-13, Exa working): Lexington (177 Pumping Station Road, Hanover, PA), a Burkentine-managed 3-story, 4-bed apartment community built 2019, shows 'NOW Leasing!' directly on Burkentine's own domain. Other confirmed live Burkentine communities today: Wynfield (York, PA), Quinn Station (Chambersburg, PA), Sienna (Lower Allen, PA) and Terraces at Maplewood (Harrisburg, PA) -- the latter two both marked 'Quick Move-ins Available!' on burkentine.com/properties/.",
+      "unknowns": "Burkentine is confirmed (again, now with Exa working) to be an apartment-community operator: no per-unit addresses or days-on-market figures exist anywhere on burkentine.com/burkentinerentals.com, only community-level 'NOW Leasing'/'Quick Move-ins Available' marketing language. Exact current unit count/availability per community is not published on these pages. live_listings=5 counts only the communities surfaced; the full portfolio is larger."
+    },
+    {
+      "account_id": "b09e5a40-ea25-4dba-8288-72e75593089b",
+      "domain": "drexelproperties.com",
+      "name": "Drexel Properties",
+      "listing_model": "per-address",
+      "live_listings": 13,
+      "feed_url": "https://www.drexelproperties.com/rental-listings/",
+      "category": "no_days",
+      "listing": {
+        "name": "4611 N Dover Street, Apt 3E",
+        "address_full": "4611 N Dover St, Apt 3E, Chicago, IL 60640",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.drexelproperties.com/rental-listings/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Drexel Properties' own rental-listings page (address, unit, rent and description match); marked 'Available NOW' with no future move-in date, unlike most of the other 12 units on the feed which show 9/1/26-10/1/27 move-in dates."
+      },
+      "evidence": "Fetched drexelproperties.com/rental-listings/ today (2026-10-13, Exa working): confirmed 13 live Chicago units across 12 addresses, each showing only a move-in 'Available' field, never a posted/listed date. 4611 N Dover St Apt 3E and Apt 3W are the only two units marked 'Available NOW' (every other unit has a future move-in date of 9/1/26 or later), making 3E the oldest-looking listing of the batch by the 'earliest available date' heuristic.",
+      "unknowns": "No explicit days-on-market or List Date was found for any unit. Zillow's own _rb pages for the Chicago multi-unit addresses checked (4850 W Henderson #1N, 4611 N Dover #3E, 5458 W Byron #1, 2635 N Spaulding #3W, 1436 N Astor #7) all resolved to 'Off market' / 'Price Unknown' property-record pages with no price history or active rental listing -- Zillow does not carry a live rental listing for these units today. Zumper's per-unit pages at these same addresses showed only stale, clearly-cached 'Days on market' figures (124-4200 days across different unit IDs, one explicitly 'Listed by Drexel Properties' at 4,200 days), none of which match Drexel's current live listing or its rent; these were discarded per the cached-counter rule rather than used. 4043 N Monticello Ave #2 (not 'Available NOW') and 1436 N Astor St #7's Zumper page (HTTP 406) were not further pursued."
+    },
+    {
+      "account_id": "6ef9afa6-3915-40c6-8bd3-3f5b7014acc7",
+      "domain": "fortispropertygroup.com",
+      "name": "Fortis Property Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Re-fetched fortispropertygroup.com's homepage today (2026-10-13, Exa working, no 403 this time): confirms Fortis Property Group is a New York / Boston / Dallas real estate development company ('Developing a Higher Standard'), with a portfolio of for-sale condominiums (Seaport Residences, Polhemus Residences, Olympia Dumbo, Dock Square Residences), not rentals. No leasing, rentals, or 'available units' section exists on the site.",
+      "unknowns": "The site's internal portfolio pages still mostly blocked automated fetch (403), so a small non-public rental arm cannot be fully ruled out. This is a distinct company from the similarly-named Fortis Property Management (fortispm.com), excluded per the name-collision rule."
+    },
+    {
+      "account_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+      "domain": "gciresidential.com",
+      "name": "GCI Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.gciresidential.com/apartments/fl/davenport/legacy-union-square-orlando-apartments/floorplans",
+      "category": "no_days",
+      "listing": {
+        "name": "the A1 1-bed at Legacy Union Square",
+        "address_full": "Legacy Union Square Apartments, 201 Kenbrook Way, Davenport, FL 33896",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.gciresidential.com/apartments/fl/davenport/legacy-union-square-orlando-apartments/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Page is on GCI Residential's own domain (gciresidential.com), naming the community as theirs, with the A1 1-bedroom floor plan shown starting at $1,390/mo and a live 'Check Availability' action today."
+      },
+      "evidence": "Re-fetched the gciresidential.com Legacy Union Square floorplans page today (2026-10-13, Exa working, no 403 this time): confirmed live, full address 201 Kenbrook Way, Davenport, FL 33896, A1 1-bed/1-bath/772 sqft starting at $1,390. GCI operates several other 'Legacy'-branded communities on its own site with current availability: Legacy Rochester Hills (MI), Legacy Ballantyne (NC), Legacy Gateway (FL), Liberty Hill (OH), Cypress Grand (FL), and Legacy Concord (NC) -- an apartment-community operator, so no per-unit days-on-market figures exist anywhere on the site.",
+      "unknowns": "still_live_on_feed is now verified true via direct fetch today (previously null, blocked by a 403 last attempt). live_listings=7 counts only the distinct communities surfaced by search; GCI's actual portfolio (parent: Goldberg Companies) is larger."
+    }
+  ]
+}
