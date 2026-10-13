@@ -380,3 +380,432 @@ $ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research prepare judg
 /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-hooks/prompts/judge-01.md
 exa: $0.03 total, $0.014/person (target $0.20), not adapted
 [exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research ingest judge /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-hooks/responses/judge-01.json --run 2026-10-13-cursor-oct13r-b1-hooks   [2026-10-13T21:04:47Z]
+judge  arrived 2  passed 2  stopped 0  BALANCED
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research openers ingest /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-openers/responses/openers-01.json --run 2026-10-13-cursor-oct13r-b1-openers   [2026-10-13T21:04:47Z]
+run 2026-10-13-cursor-oct13r-b1-openers
+openers /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-openers-openers.json  (3 passed)
+openers  arrived 10  passed 3  stopped 7  BALANCED
+-- openers stopped, by reason --
+  openers:not_sales  (2)  55a5b091-75b3-4376-b28d-30c68dbf8aae, 4645cc0a-a2b5-4713-acc1-428c663d8164
+  openers:held  (2)  459b9f42-44eb-4d03-81f5-3160a003b58e, 3ddfefa5-a2bd-434d-b415-ea94dbf75f6b
+  openers:no_email  (1)  333e3c54-688e-47d8-acf2-7c5e81f55118
+  openers:held_by_writer  (2)  78a48e70-3984-479c-89c1-a851c17d7d19, 71bdd704-6645-4411-8c03-f1f3b963995b
+report /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-openers-openers-ingest.json
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research openers stamp --run 2026-10-13-cursor-oct13r-b1-openers --apply   [2026-10-13T21:04:47Z]
+run 2026-10-13-cursor-oct13r-b1-openers
+  2e2ebeb8-2b69-45d0-a1f8-0b463a3a4f0e  hook_status=draft  outreach_hook='The Lenox floor plan at Wellington Place is up for rent over in Fishers.'
+  128cb8d6-4e88-41da-8282-f25fda7d6df8  hook_status=draft  outreach_hook='Right now the Lenox floor plan at Wellington Place is open for move-ins.'
+  7707c6b0-61e9-434f-8b4b-1ae700077ce4  hook_status=draft  outreach_hook='$1,390 a month is the starting rent on the A1 1-bed at Legacy Union Square in Davenport.'
+stamp  arrived 3  passed 3  stopped 0  BALANCED
+report /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-openers-openers-stamp.json
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research stamp --run 2026-10-13-cursor-oct13r-b1-hooks --apply   [2026-10-13T21:04:48Z]
+stamp  arrived 2  passed 2  stopped 0  BALANCED
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct13r-b1-final-routing.json --label cursor-oct13r-b1-review --apply   [2026-10-13T21:04:50Z]
+REVIEW   10 picks, 4 personalized rendered, 4 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft
+              4  review:missing_variable
+              2  review:not_personalized
+
+run report: /Users/lukaeric/.superset/projects/gtm-hub/tools/ingest/runs/2026-10-13-cursor-oct13r-b1-review.json
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.planner.batch_index --batch cursor-oct13r-b1 --plan-date 2026-10-06 --today 2026-10-13 --append   [2026-10-13T21:05:13Z]
+{
+  "batch": "cursor-oct13r-b1",
+  "plan_date": "2026-10-06",
+  "run_date": "2026-10-13",
+  "accounts": [
+    {
+      "record_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+      "name": "Gci Residential, | Goldberg Companies, . | Gci Construction | Gci Development",
+      "domain": "gciresidential.com",
+      "employee_range": "51-250",
+      "sub_niches": [
+        "Owner-operator"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 14,
+      "levels_with_candidates": [
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-13"
+    },
+    {
+      "record_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+      "name": "Hills Properties",
+      "domain": "hillsproperties.com",
+      "employee_range": "51-250",
+      "sub_niches": [
+        "Owner-operator"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 11,
+      "levels_with_candidates": [
+        "L1",
+        "L2",
+        "L4"
+      ],
+      "people_found_at": "2026-10-13"
+    },
+    {
+      "record_id": "a90879e0-472a-4b29-b890-9c320c87b4ac",
+      "name": "Metes And Bounds",
+      "domain": "metesbounds.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 6,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-13"
+    },
+    {
+      "record_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+      "name": "Paramount Assets",
+      "domain": "paramountassets.com",
+      "employee_range": "51-250",
+      "sub_niches": [
+        "Owner-operator"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 5,
+      "levels_with_candidates": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-13"
+    },
+    {
+      "record_id": "a3744ec9-4a3f-49e4-b03e-67656f285e7e",
+      "name": "Ratner Property Management",
+      "domain": "ratnerpropertymanagement.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 0,
+      "bank_candidates": 0,
+      "levels_with_candidates": [],
+      "people_found_at": "2026-10-13"
+    }
+  ],
+  "account_sizes": {
+    "51-250": 3,
+    "11-50": 2
+  },
+  "finder": {
+    "searched_accounts": 14,
+    "people_found": 101,
+    "people_per_searched_account": 7.21,
+    "spend_usd": 1.3677
+  },
+  "banked": null,
+  "listing_groups": {
+    "with_days": 0,
+    "no_days": 4,
+    "none": 0,
+    "not_researched": 1
+  },
+  "picks": {
+    "total": 10,
+    "by": {
+      "sales": {
+        "L2": 1,
+        "L1": 1,
+        "L4": 2,
+        "L3": 2
+      },
+      "content": {
+        "L2": 1,
+        "L1": 1
+      },
+      "podcast": {
+        "L4": 1
+      },
+      "mentorship": {
+        "L4": 1
+      }
+    },
+    "by_channel": {
+      "Email": 10,
+      "LinkedIn": 0
+    },
+    "with_email": 9
+  },
+  "share_check": {
+    "groups": [
+      {
+        "persona": "C-suite",
+        "size": 4,
+        "rows": [
+          {
+            "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+            "status": "Live",
+            "share": 50.0,
+            "quota": 2,
+            "assigned": 2
+          },
+          {
+            "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 10.0,
+            "quota": 0,
+            "assigned": 0
+          }
+        ]
+      },
+      {
+        "persona": "Head of operations",
+        "size": 2,
+        "rows": [
+          {
+            "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+            "status": "Live",
+            "share": 90.0,
+            "quota": 2,
+            "assigned": 2
+          },
+          {
+            "row": "podcast/Leasing/L3/Head/11-250/guest-invite",
+            "status": "Live",
+            "share": 10.0,
+            "quota": 0,
+            "assigned": 0
+          }
+        ]
+      },
+      {
+        "persona": "Leasing manager",
+        "size": 2,
+        "rows": [
+          {
+            "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+            "status": "Live",
+            "share": 70.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L2/Manager/11-250/advice",
+            "status": "Live",
+            "share": 30.0,
+            "quota": 1,
+            "assigned": 1
+          }
+        ]
+      },
+      {
+        "persona": "Leasing agent",
+        "size": 2,
+        "rows": [
+          {
+            "row": "sales/Leasing/L1/Agent/11-250/intro",
+            "status": "Live",
+            "share": 70.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L1/Agent/11-250/advice",
+            "status": "Live",
+            "share": 30.0,
+            "quota": 1,
+            "assigned": 1
+          }
+        ]
+      }
+    ],
+    "walk": {
+      "facts": true,
+      "fell_back": 0,
+      "no_row_fits": 0,
+      "facts_pending": 0,
+      "landed": [
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "status": "Live",
+          "count": 2
+        },
+        {
+          "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+          "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+          "status": "Live",
+          "count": 2
+        },
+        {
+          "head": "sales/Leasing/L2/Manager/11-250/slow-listing",
+          "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "content/Leasing/L2/Manager/11-250/advice",
+          "row": "content/Leasing/L2/Manager/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L1/Agent/11-250/intro",
+          "row": "sales/Leasing/L1/Agent/11-250/intro",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "content/Leasing/L1/Agent/11-250/advice",
+          "row": "content/Leasing/L1/Agent/11-250/advice",
+          "status": "Live",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "contact": {
+    "rounds": 4,
+    "emails_found": 10,
+    "emails_failed": 4,
+    "vendor_errors": 0,
+    "spend_usd": 0.0173
+  },
+  "research": {
+    "openers": {
+      "prompts": 1,
+      "passed": 3,
+      "stopped": 7
+    },
+    "hooks": {
+      "people_by_status": {
+        "stamped": 2
+      },
+      "exa_usd": 0.028
+    }
+  },
+  "review": {
+    "rendered": 4,
+    "changed_last_render": 4,
+    "by_reason": {
+      "review:not_personalized": 2,
+      "review:missing_variable": 4
+    }
+  },
+  "spend_usd": {
+    "finder": 1.3677,
+    "contact": 0.0173,
+    "hooks_exa": 0.028,
+    "total": 1.413
+  },
+  "minutes_by_step": {
+    "find": 2.83,
+    "bank": null,
+    "listings": 222.82,
+    "contact": 11.12,
+    "openers": 7.02,
+    "hooks": null,
+    "review": 0.38
+  },
+  "run_files": [
+    "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings-facts.json",
+    "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings2-facts.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-c1-contact.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-c2-contact.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-c3-contact.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-c4-contact.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-boyle-com-site-email-facts.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-boyle-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-burkentinerentals-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-drexelproperties-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-fortispropertygroup-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-gciresidential-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-henryturley-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-hillsproperties-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-lumapm-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-metesbounds-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-paramountassets-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-ratnerpropertymanagement-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-severncompanies-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-wolfeandtaylor-com-site-email-facts.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-wolfeandtaylor-com.json",
+    "tools/finder/runs/2026-10-13-cursor-oct13r-b1-find-zakhemrealestate-com.json",
+    "tools/ingest/runs/2026-10-13-cursor-oct13r-b1-review.json",
+    "tools/planner/runs/2026-10-06-cursor-oct13r-b1-final-plan.json",
+    "tools/research/runs/2026-10-13-cursor-oct13r-b1-hooks/state.json",
+    "tools/research/runs/2026-10-13-cursor-oct13r-b1-listings-all-facts.json",
+    "tools/research/runs/2026-10-13-cursor-oct13r-b1-listings-facts.json",
+    "tools/research/runs/2026-10-13-cursor-oct13r-b1-listings-listings-ingest.json",
+    "tools/research/runs/2026-10-13-cursor-oct13r-b1-listings-listings-prepare.json",
+    "tools/research/runs/2026-10-13-cursor-oct13r-b1-listings2-facts.json",
+    "tools/research/runs/2026-10-13-cursor-oct13r-b1-listings2-listings-ingest.json",
+    "tools/research/runs/2026-10-13-cursor-oct13r-b1-listings2-listings-prepare.json",
+    "tools/research/runs/2026-10-13-cursor-oct13r-b1-openers-openers-ingest.json",
+    "tools/research/runs/2026-10-13-cursor-oct13r-b1-openers-openers-prepare.json",
+    "tools/research/runs/2026-10-13-cursor-oct13r-b1-openers-openers-stamp.json"
+  ]
+}
+appended to context/history/batch-index.jsonl
+[exit 0]

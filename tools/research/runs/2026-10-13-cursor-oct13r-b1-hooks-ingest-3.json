@@ -1,0 +1,63 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-13-cursor-oct13r-b1-hooks-ingest-3",
+ "label": "cursor-oct13r-b1-hooks-ingest",
+ "started": "2026-10-13T21:04:47Z",
+ "ended": "2026-10-13T21:04:47Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "judge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "3ddfefa5-a2bd-434d-b415-ea94dbf75f6b",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "3ddfefa5-a2bd-434d-b415-ea94dbf75f6b",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "459b9f42-44eb-4d03-81f5-3160a003b58e",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "459b9f42-44eb-4d03-81f5-3160a003b58e",
+     "reason": "judge:model_reject",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {
+  "exa_searches": 4,
+  "exa_usd": 0.028,
+  "exa_usd_by_person": {
+   "459b9f42-44eb-4d03-81f5-3160a003b58e": 0.014,
+   "3ddfefa5-a2bd-434d-b415-ea94dbf75f6b": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.014
+ },
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "judge": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "judged": 2
+  },
+  "dig_list": []
+ }
+}
