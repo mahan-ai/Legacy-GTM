@@ -53,7 +53,9 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 W = 'context/process/workflows/batch'
 X = 'context/process/workflows/batch-cursor'
 RUNS = 'tools/planner/runs'
-POINTER = os.path.join(ROOT, RUNS, 'cursor-batch-current.json')
+# Which batch this checkout is running. Machine-local, never committed: two
+# machines running two batches would otherwise fight over one file in git.
+POINTER = os.environ.get('BATCH_POINTER') or os.path.join(ROOT, RUNS, 'cursor-batch-current.json')
 
 STAGES = ('prepare', 'contact', 'contact2', 'hooks-write', 'hooks-judge', 'finish')
 MAX_ROUNDS_DEFAULT = 6        # the round cap in force (a 3-round cap is proposed, not approved)
@@ -560,8 +562,7 @@ def batch_files(s: dict) -> list[str]:
     """Only this batch's run files and the shared index; never `git add -A`."""
     D, L, B = s['plan_date'], s['label'], s['B']
     pats = [f'tools/*/runs/*{B}*', f'tools/*/runs/*{B}*/**', f'{RUNS}/{D}-{L}-*', f'{RUNS}/*{L}-precheck*',
-            f'tools/finder/runs/*{L}-precheck*', f'tools/ingest/runs/*{L}-*', 'context/history/batch-index.jsonl',
-            os.path.relpath(POINTER, ROOT)]
+            f'tools/finder/runs/*{L}-precheck*', f'tools/ingest/runs/*{L}-*', 'context/history/batch-index.jsonl']
     if s.get('sheet_snapshot'):
         pats.append(s['sheet_snapshot'])
     out = []
