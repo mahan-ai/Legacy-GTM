@@ -3,3 +3,26 @@
 [2026-10-13T23:00:27Z] b2: batch state initialised
 [2026-10-13T23:00:27Z] b3: batch state initialised
 [2026-10-13T23:00:28Z] b4: batch state initialised
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/round.py _prepare --state tools/planner/runs/2026-10-06-cursor-oct14a-round-state.json   [2026-10-13T23:00:35Z]
+[2026-10-13T23:00:35Z] launched the round prepare (pid 4431, attempt 1)
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py check --linkedin   [2026-10-13T23:00:35Z]
+secrets: all 12 set
+python: 3.12.3
+sheet: oauth helper (read probe ok)
+linkedin engine: ENGINE_URL and ENGINE_FACADE_KEY set
+apify: concurrent runs limit none
+exa: credits ok
+git push to main: ok
+check: OK
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-13T23:00:40Z]
+sweep  arrived 11144  passed 0  stopped 11144
+close  arrived 0  passed 0  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-13-sweep-completed.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct14a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-13T23:01:46Z]
