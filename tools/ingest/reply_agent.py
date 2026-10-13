@@ -3950,26 +3950,36 @@ class Agent:
             out, usage = self.model.complete_json(messages, chase_mod.TOUCH_SCHEMA, "chase_touch")
             self._row["company_names"] = turn_companies(state=state)
             short_names(out, self._row["company_names"])
-            opening = chase_mod.finish_text(str(out.get("reply_text") or ""), touch, url)
+            opening = chase_mod.finish_text(str(out.get("reply_text") or ""), touch, url, key)
             if not opening:
                 raise ReplyAgentError("the model wrote no touch")
+            # Every touch but the last drives to a booked call (Luka, 2026-10-13):
+            # his open times, the booking link, "or send me your calendar link",
+            # exactly as a reply offers them; Send refreshes stale times.
+            avail = self.availability(lane, email, lead_tz=cal_mod.lead_zone(self._safe_crm(ev))) \
+                if touch < chase_mod.MAX_TOUCHES else {"block": "", "offered": None, "link": ""}
         except ReplyAgentError as e:
             return {"action": "failed", "error": self._fail(state, str(e))["error"]}
         except Exception as e:
             return {"action": "failed", "error": self._fail(state, f"unexpected {type(e).__name__}")["error"]}
-        text = compose(opening)
+        text = compose(opening, avail["block"] if avail["link"] else "")
         unchecked = bool(cal_note) and cal_note != "checked"
         reasons = ([f"chase touch {touch}: draft only"]
                    + text_guards(text, intent="later", asset_value="",
                                  allowed_links=lane_allowed_links(lane, self.config.assets),
                                  model_text=str(out.get("reply_text") or ""),
                                  company_names=self._row.get("company_names"))
-                   + chase_mod.touch_problems(text, touch) + ([f"Cal.com {cal_note}"] if unchecked else []))
+                   + chase_mod.touch_problems(opening, touch) + ([f"Cal.com {cal_note}"] if unchecked else [])
+                   + (["the model wrote the academy link itself"] if chase_mod.code_line(key, url)
+                      and url in str(out.get("reply_text") or "") else [])
+                   + (["no times offered (no booking link for this lane)"]
+                      if touch < chase_mod.MAX_TOUCHES and not avail["link"] else []))
         why = " ".join(str(out.get("why") or "").split())[:160]
         result = self._deliver(ev, state, ctx, text=text, intent=f"chase touch {touch}",
                                reason=why + (" · Cal.com not checked" if unchecked else ""), reasons=reasons,
                                base={"touch": touch, "lane": lane, "usage": usage, "asset": key},
-                               first=_first_name(name), name=name)
+                               first=_first_name(name), name=name,
+                               offered=avail["offered"] if avail["link"] else None)
         if not result.get("draft_id"):
             return {"action": "failed", "error": "no Smartlead ids to answer with (posted without Send)"}
         at = _iso(self.now())
@@ -13445,14 +13455,22 @@ def chase_selftest() -> list[str]:
            and guest not in item_bill.get("would", "")
            and (r_bill_wait["threads"] or [{}])[0].get("action") == "skip: not due"
            and st_bill_wait.get("sent_urls") == [guest]
-           and st_bill_wait.get("chase_next_step") == "touch 1: a short bump + the academy", failures)
+           and st_bill_wait.get("chase_next_step") == "touch 1: a short bump + the academy + times to book", failures)
     _check("...Nov 2: touch 1 drafted with the academy (code adds it, the CHASE TOUCH section gives only it); the "
            "guest page is nowhere in the draft or the touch's record",
            (r_bill["threads"] or [{}])[0].get("action") == "drafted"
            and academy in bill_draft.get("reply_text", "") and guest not in bill_draft.get("reply_text", "")
-           and f"this link written exactly once: {academy}" in bill_user
+           and "Code adds one line about the academy" in bill_user and academy not in bill_user.split("CHASE TOUCH")[-1]
            and [(t.get("touch"), t.get("asset_key"), t.get("asset")) for t in st_bill.get("chase_touches") or []]
            == [(1, "academy_url", academy)] and st_bill.get("sent_urls") == [guest], failures)
+    bill_text = str(bill_draft.get("reply_text") or "")
+    bill_tail = bill_text.split(chase_mod.ACADEMY_LINE, 1)[-1]
+    _check("Luka 2026-10-13 (Clint, Greg): touch 1 = the model's lines, then the academy in his words with the "
+           "link below, then the times block (his booking link + 'send me your calendar link'), then Best, Luka",
+           chase_mod.ACADEMY_LINE in bill_text and bill_text.index(chase_mod.ACADEMY_LINE) > 0
+           and bill_tail.lstrip().startswith(academy) and cal_mod.HOSPITABLE_LINE in bill_tail
+           and "cal.com/" in bill_tail and bill_text.rstrip().endswith("Best,\nLuka")
+           and "here are the free lessons" not in bill_text, failures)
     _check("touch_target: our latest SENT queued (time null) -> no target, the reason says queued",
            queued_target[0] is None and "queued" in queued_target[1]
            and touch_target([])[0] is None and touch_target(hist)[0] == {

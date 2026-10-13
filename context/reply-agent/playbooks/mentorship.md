@@ -29,6 +29,16 @@ offer to use their calendar link right after your lines.
 
 Never pitch the leasing assistant here.
 
+## Follow-ups (chase touches)
+
+The ask is open (Luka, 2026-10-13, on Clint's touch 1): Luka wants to pick
+their brain on what they think about AI and where the industry is going.
+Lean on the earlier thread: what our first email said about them (their
+role, why Luka wants them in his corner) and their own words. Not the
+narrow "where should a renter or owner always get a person" question. One
+or two lines, then ask for the 20 minutes. Code adds the academy line and
+his open times after your lines.
+
 ## Objections (Luka, 2026-10-08: turn a light no into a conversation)
 
 One reply, short and gracious, never a pitch and no link: thank them, one

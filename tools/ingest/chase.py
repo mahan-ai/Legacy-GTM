@@ -119,6 +119,11 @@ ASSET_LABELS = {"demo_url": "the demo", "podcast_info_url": "the podcast guest p
                 "about_url": "the about page", "voice_agent_url": "the voice agent page",
                 "security_url": "the security page", "calendar": "the booking page"}
 
+# Luka, 2026-10-13 (Clint's touch 1, Greg's touch 2): the academy goes in his
+# own words, written by code right after the model's lines, its link below.
+ACADEMY_LINE = ("In the meantime, just wanted to add that I make free AI content for property managers. "
+                "If you find it useful, do let me know.")
+
 TOUCH_SCHEMA = {
     "type": "object", "additionalProperties": False,
     "properties": {"reply_text": {"type": "string"}, "why": {"type": "string"}},
@@ -128,9 +133,10 @@ TOUCH_INSTRUCTIONS = """You write one follow-up email as Luka, in an email threa
 
 Rules
 - 1 to 3 short lines in Luka's voice (voice.md). Never an em dash. No sign-off: code adds "Best,\\nLuka".
-- Read the whole thread and pick up where it stopped, in their own terms. Never repeat an earlier email of ours, never re-pitch, never guilt them for not answering.
+- Read the whole thread and pick up where it stopped, in their own terms: lean on what was said earlier (what our first email said about them, their own words). Never repeat an earlier email of ours word for word, never re-pitch, never guilt them for not answering.
+- Every touch before the last drives to a booked conversation (Luka, 2026-10-13): your lines end on the ask for a call, this lane's ask (the playbook's "Follow-ups" section, else its next step). Code adds Luka's open times, his booking link and an offer to use their calendar link right after your lines, so never write a day, a time or a calendar link yourself.
 - Do what the CHASE TOUCH section of the user message says this touch brings, exactly; code chose it.
-- The only link you may write is the one the CHASE TOUCH section gives, exactly as given. No link when it gives none. Never a clock time, a date range or a calendar link of your own.
+- The only link you may write is the one the CHASE TOUCH section gives, exactly as given. No link when it gives none.
 - Only promise what this context pack says. Never invent a time, date, price, number, integration, feature, result, person or link.
 - Never mention AI drafting or that you are an assistant.
 
@@ -532,13 +538,14 @@ def touch_brief(touch: int | None, key: str | None, url: str, *, with_url: bool 
         return ""
     label = ASSET_LABELS.get(key or "", key or "")
     link = f" ({url})" if url and with_url else ""
+    times = " + times to book"
     if touch == 1:
-        return f"touch 1: a short bump + {label}{link}" if url else "touch 1: a short bump (no link set)"
+        return (f"touch 1: a short bump + {label}{link}" if url else "touch 1: a short bump (no link set)") + times
     if touch == 2:
         return (f"touch 2: something new, {label}{link}" if url
-                else "touch 2: something new (no unused asset set: one new fact from the pack)")
+                else "touch 2: something new (no unused asset set: one new fact from the pack)") + times
     if touch == 3:
-        return "touch 3: one question"
+        return "touch 3: one question" + times
     return f"touch 4: the last email, ends \"{STOP_LINE}\""
 
 
@@ -579,6 +586,13 @@ def sync_extra(state: dict) -> dict:
 
 # ──────────────────────────────────────────────────────────────── the touch
 
+def code_line(key: str | None, url: str) -> str:
+    """The asset line code writes after the model's lines, its link on the
+    next line, or "" (the model writes its own link line). The academy only:
+    Luka's words (`ACADEMY_LINE`, 2026-10-13)."""
+    return f"{ACADEMY_LINE}\n{url}" if key == "academy_url" and url else ""
+
+
 def touch_prompt(touch: int, key: str | None, url: str, *, last_email: str | None = None,
                  from_date: str | None = None) -> str:
     """The CHASE TOUCH section of the user message."""
@@ -590,17 +604,25 @@ def touch_prompt(touch: int, key: str | None, url: str, *, last_email: str | Non
                      "their own words (\"you said to try back this week\").")
     label = ASSET_LABELS.get(key or "", key or "")
     lines.append("What this touch brings (code chose it; follow it exactly):")
+    by_code = bool(code_line(key, url))
+    if by_code:
+        link_rule = (f"Code adds one line about {label} and its link right after your lines: never mention "
+                     "it, never write a link.")
     if touch == 1:
-        lines.append(f"- A short bump, one or two lines, and this link written exactly once: {url} ({label})."
-                     if url else "- A short bump, one or two lines. No link.")
+        lines.append("- A short bump that picks up the thread, then the ask for the call. "
+                     + (link_rule if by_code else f"Write this link exactly once: {url} ({label})." if url
+                        else "No link."))
     elif touch == 2:
-        lines.append(f"- Something new they have not seen: {label}, this link written exactly once: {url}, "
-                     "with one line on why it is worth a look. Never repeat an earlier link." if url else
+        lines.append(("- Something new: one line on what they get from it, then the ask for the call. "
+                      + link_rule) if by_code else
+                     f"- Something new they have not seen: {label}, this link written exactly once: {url}, "
+                     "with one line on why it is worth a look, then the ask for the call. Never repeat an "
+                     "earlier link." if url else
                      "- Something new they have not seen: one useful fact from the pack (nairon.md or the "
-                     "lane playbook) our earlier emails did not use. No link.")
+                     "lane playbook) our earlier emails did not use, then the ask for the call. No link.")
     elif touch == 3:
-        lines.append("- One question and nothing else: a single easy question about their situation or the "
-                     "next step in this lane's playbook. No link, no pitch.")
+        lines.append("- One easy question that leads to the call (about their situation or this lane's ask) "
+                     "and nothing else. No link, no pitch.")
     else:
         lines.append(f"- The last email: one or two short, warm lines, no link, no new ask. The last line "
                      f"must be exactly: {STOP_LINE}")
@@ -614,14 +636,17 @@ def _strip_signoff(text: str) -> str:
     return strip_signoff(text)
 
 
-def finish_text(text: str, touch: int, url: str) -> str:
+def finish_text(text: str, touch: int, url: str, key: str | None = None) -> str:
     """The model's lines, made to carry what the touch must: touch 1/2 its
-    link, touch 4 the stop line as its last line (added by code when the
-    model left it out). No sign-off (`compose` adds it)."""
+    link (the academy as `code_line`, after the lines), touch 4 the stop
+    line as its last line (added by code when the model left it out). No
+    sign-off (`compose` adds it); the times block is `compose`'s too."""
     text = _strip_signoff(text)
     if not text:
         return ""
-    if touch in (1, 2) and url and url not in text:
+    if touch in (1, 2) and code_line(key, url):
+        text = text.rstrip() + "\n" + code_line(key, url)
+    elif touch in (1, 2) and url and url not in text:
         text += "\n" + url
     if touch == MAX_TOUCHES:
         last = text.rstrip().splitlines()[-1].strip().rstrip(".!").lower()
@@ -636,6 +661,8 @@ _LINK = re.compile(r"https?://\S+")
 def touch_problems(text: str, touch: int) -> list[str]:
     """What a reader should look at before Send (it is a draft anyway)."""
     problems = []
+    # `text`: the touch's own lines, before code adds the times block (its
+    # booking link and "Would any of these times work" are not the touch's).
     if touch >= 3 and _LINK.search(text or ""):
         problems.append(f"touch {touch} carries a link")
     if touch == 3 and (text or "").count("?") > 1:
