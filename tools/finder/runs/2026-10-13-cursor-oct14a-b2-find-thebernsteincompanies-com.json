@@ -1,0 +1,336 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b2-find-thebernsteincompanies-com",
+ "label": "cursor-oct14a-b2-find-thebernsteincompanies-com",
+ "started": "2026-10-13T23:17:08Z",
+ "ended": "2026-10-13T23:18:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.58
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:thebernsteincompanies.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:thebernsteincompanies.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.475
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:thebernsteincompanies.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 22.508
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAAHW5tQBoDSZnBmLlW2iSoa0WMRAoawdLrM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAC9e0fcBnxRLd_eyAKRrAmbYvOh6yHpC338",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to President/CEO"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAANmW88Bh1igrPNSTp9RN-kitRGZNjcYr7o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAAYK3uEB7IlumCKMnCV0dxr2dBUrH64w66I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAAg8ShUBpcmr7wHtBWFl1BLBTlaiIoTgTcY",
+     "reason": "label:not_target",
+     "detail": "VP Property Management"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAAf9Ug0B7gUrpMnl86_B3G_-tFlKVjLbebc",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAERpxrwBsAgymFD_0BgvUfSo4aZeGhBTmKo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAABlGOH0BcTQzsLf-2jkr3aMbnBKyCQ6B2WY",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Business Operations & Investments"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAA_NNQMB-f7seI_hYxqNBNvLgVZ-DcCm3BA",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Hotel Investments, Capital Markets"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAAg1v-QBClV3xr1rFF1of7bBVV-TFoPASxc",
+     "reason": "label:not_target",
+     "detail": "Vice President Structured Finance"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAFwprm8B9k11_XaRerjZ6L4YdPQ80hFvQtg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAAHldEIBYrTpr3cGnF7uTVvGdb53nXxZmNY",
+     "reason": "label:not_target",
+     "detail": "Vice President, Structured Finance"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAALrKSoB5cM8IIrJSGO7J41LVlN6HKg6L2I",
+     "reason": "label:not_target",
+     "detail": "Vice President, Human Resources"
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAAGI9r8BiehaoSMEYM7tl4IS0GxtT8ViJ-8",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Structured Finance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thebernsteincompanies.com:ACwAAANmW88Bh1igrPNSTp9RN-kitRGZNjcYr7o",
+     "reason": "label:company_mismatch",
+     "detail": "VIABRAVA "
+    },
+    {
+     "id": "li:thebernsteincompanies.com:ACwAACi5bLcBqSSJyHzeWUTSj6HwtejsaCuchYQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.823
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:thebernsteincompanies.com:adam-bernstein",
+     "reason": "merge:duplicate",
+     "detail": "li:thebernsteincompanies.com:ACwAAAcQ6i4B8fq9z398-PYqVTv0Z7s_nR83Mlg"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.118,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000479,
+  "total_usd": 0.1255,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.1255,
+  "usd_per_person": 0.0418
+ },
+ "timings": {
+  "total_seconds": 52.387,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.58,
+   "linkedin": 10.475,
+   "website": 22.508,
+   "extract": 0.001,
+   "label": 18.823,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-thebernsteincompanies-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-thebernsteincompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1255,
+   "by_kind": {
+    "persona_profile": 0.118,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000281,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "thebernsteincompanies.com",
+    "record_id": "c4659497-0a9e-40d4-9091-e0b930089294",
+    "identity": {
+     "attio_name": "The Bernstein Companies",
+     "site_name": "The Bernstein Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-bernstein-companies",
+     "linkedin": "https://www.linkedin.com/company/the-bernstein-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 9
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://thebernsteincompanies.com/history/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

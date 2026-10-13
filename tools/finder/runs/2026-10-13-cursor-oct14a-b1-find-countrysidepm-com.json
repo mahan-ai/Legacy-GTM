@@ -1,0 +1,326 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b1-find-countrysidepm-com",
+ "label": "cursor-oct14a-b1-find-countrysidepm-com",
+ "started": "2026-10-13T23:16:30Z",
+ "ended": "2026-10-13T23:17:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.226
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:countrysidepm.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:countrysidepm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:countrysidepm.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 40.834
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:countrysidepm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 23.282
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.053
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:countrysidepm.com:bradly-cardoso",
+     "reason": "label:not_target",
+     "detail": "senior Property MANAGER"
+    },
+    {
+     "id": "web:countrysidepm.com:andrew-silveria",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:countrysidepm.com:david-alves",
+     "reason": "label:not_target",
+     "detail": "MAINTENANCE COORDINATOR"
+    },
+    {
+     "id": "web:countrysidepm.com:marissa-roman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:countrysidepm.com:sabina-prieto",
+     "reason": "label:not_target",
+     "detail": "property coordinator"
+    },
+    {
+     "id": "web:countrysidepm.com:julie-moore",
+     "reason": "label:not_target",
+     "detail": "PROPERTY COORDINATOR"
+    },
+    {
+     "id": "web:countrysidepm.com:hunter-hylton",
+     "reason": "label:not_target",
+     "detail": "ACCOUNTING SPECIALIST"
+    },
+    {
+     "id": "web:countrysidepm.com:adam-roman",
+     "reason": "label:not_target",
+     "detail": "MAINTENANCE INSPECTOR"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:countrysidepm.com:ACwAABvSbXQB4OktWGrVoNaiBCdEKFfEJD4oYdg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:countrysidepm.com:ACwAAFWdMh8B778VzrC4DlgdB9VUdCoOeX6ppKg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:countrysidepm.com:lionel-akpovi",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 16.268
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:countrysidepm.com:robert-moore",
+     "reason": "merge:duplicate",
+     "detail": "li:countrysidepm.com:ACwAAA--b_kB9TObiUxseWVPMSb7C8OFYTsgscw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:countrysidepm.com:lionel-akpovi",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/lionel-akpovi-mba-71a1b364"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.078,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000853,
+  "total_usd": 0.0789,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0789,
+  "usd_per_person": 0.0088
+ },
+ "timings": {
+  "total_seconds": 80.663,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.226,
+   "linkedin": 40.834,
+   "website": 23.282,
+   "extract": 0.053,
+   "label": 16.268,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-countrysidepm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-countrysidepm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0789,
+   "by_kind": {
+    "persona_profile": 0.078,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.00024,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "countrysidepm.com",
+    "record_id": "c79b05f3-47c2-4bb7-a079-d14f2802197a",
+    "identity": {
+     "attio_name": "Countryside Property Management",
+     "site_name": "Countryside Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/countryside-property-management",
+     "linkedin": "https://www.linkedin.com/company/countryside-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.countrysidepm.com/about-us"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "linkedin, website": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

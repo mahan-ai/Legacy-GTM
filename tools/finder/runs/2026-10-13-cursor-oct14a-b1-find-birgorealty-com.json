@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b1-find-birgorealty-com",
+ "label": "cursor-oct14a-b1-find-birgorealty-com",
+ "started": "2026-10-13T23:16:30Z",
+ "ended": "2026-10-13T23:17:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.207
+  },
+  {
+   "name": "linkedin",
+   "arrived": 10,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "pull:birgorealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:birgorealty.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:birgorealty.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:birgorealty.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:birgorealty.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:birgorealty.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/birgocapital -> https://www.linkedin.com/company/birgo-realty"
+    },
+    {
+     "id": "pull:birgorealty.com:A:r",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:birgorealty.com:X:r",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "5 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 23.674
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:birgorealty.com",
+     "reason": "website:redirected",
+     "detail": "birgo.com"
+    }
+   ],
+   "seconds": 37.19
+  },
+  {
+   "name": "extract",
+   "arrived": 65,
+   "passed": 65,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.066
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.2,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00065,
+  "total_usd": 0.2076,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.2076,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 61.137,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.207,
+   "linkedin": 23.674,
+   "website": 37.19,
+   "extract": 0.066,
+   "label": 0.0,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": false,
+ "unbalanced": [
+  "label: arrived 8 != passed 0 + stopped 0; unaccounted (8) ['li:birgorealty.com:ACwAAAD7kPIBufHAfPGqtciLepe2YjtbJl_RjqI', 'li:birgorealty.com:ACwAAAGkktkBupa09No2Of7wHpInW9cQkEcvY-w', 'li:birgorealty.com:ACwAAAxKLOMBEtTO0m7APCzvXGtk7Z7G8GiXF18', 'li:birgorealty.com:ACwAAAJZ1aEBSiO3PBzwvy4Kb29WdQgRRUVoZN8', 'li:birgorealty.com:ACwAAAiCfCABFdIFDSgcJGCW9VcBChOqMYbSlyQ', 'li:birgorealty.com:ACwAABoJVKwBDlKaUfM55DP18jGXsRzX9t8SQAU', 'li:birgorealty.com:ACwAACWs5s0BBP5yO7ksKv0qOS6WNdOZkGhqINQ', 'li:birgorealty.com:ACwAAAKgjKUBzO_8fHiA5hdqy-fT2kbKPvQJljE']; phantom (0) []",
+  "label: row li:birgorealty.com:ACwAAAD7kPIBufHAfPGqtciLepe2YjtbJl_RjqI arrived twice"
+ ],
+ "report": {
+  "people_csv": null,
+  "accounts_csv": null,
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2076,
+   "by_kind": {
+    "persona_profile": 0.2,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {},
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "birgorealty.com",
+    "record_id": "c761e415-d185-4d96-900d-976dfd5e1f0c",
+    "identity": {
+     "attio_name": "Birgo Realty",
+     "site_name": "Birgo Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/birgocapital",
+     "linkedin": "https://www.linkedin.com/company/birgo-realty",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/birgocapital -> https://www.linkedin.com/company/birgo-realty",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 12
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.birgo.com/about"
+    ],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "birgorealty.com",
+     "old": "https://www.linkedin.com/company/birgocapital",
+     "new": "https://www.linkedin.com/company/birgo-realty",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

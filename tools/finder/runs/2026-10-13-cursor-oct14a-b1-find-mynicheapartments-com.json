@@ -1,0 +1,471 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b1-find-mynicheapartments-com",
+ "label": "cursor-oct14a-b1-find-mynicheapartments-com",
+ "started": "2026-10-13T23:15:56Z",
+ "ended": "2026-10-13T23:17:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.425
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:mynicheapartments.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:mynicheapartments.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.452
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:mynicheapartments.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    }
+   ],
+   "seconds": 64.46
+  },
+  {
+   "name": "extract",
+   "arrived": 50,
+   "passed": 49,
+   "stopped": [
+    {
+     "id": "xr:mynicheapartments.com:43",
+     "reason": "extract:duplicate",
+     "detail": "Chloe DeLeon / Leasing Specialist, Blue Bell at Lenoir Mills"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.135
+  },
+  {
+   "name": "label",
+   "arrived": 53,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:mynicheapartments.com:ACwAACCVhVYBeNt5B4SgA4DZdJObJbtSN4AxVaQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mynicheapartments.com:ACwAACjnv-EBZ6vkFqx59iBAROcwnrj5NO5J9sA",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:mynicheapartments.com:cayla-graffis",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:mynicheapartments.com:alexis-harrison",
+     "reason": "label:not_target",
+     "detail": "Portfolio Operations Manager"
+    },
+    {
+     "id": "web:mynicheapartments.com:tony-moore",
+     "reason": "label:not_target",
+     "detail": "Administrative Operations Manager"
+    },
+    {
+     "id": "web:mynicheapartments.com:corey-dever",
+     "reason": "label:not_target",
+     "detail": "Regional Operations Manager"
+    },
+    {
+     "id": "web:mynicheapartments.com:heather-nelson",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:mynicheapartments.com:zac-randall",
+     "reason": "label:not_target",
+     "detail": "Regional Operations Manager"
+    },
+    {
+     "id": "web:mynicheapartments.com:michael-orders",
+     "reason": "label:not_target",
+     "detail": "Property Maintenance Coordinator"
+    },
+    {
+     "id": "web:mynicheapartments.com:teri-fedorcha",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mynicheapartments.com:kevin-baker",
+     "reason": "label:not_target",
+     "detail": "Administrative Operations Manager"
+    },
+    {
+     "id": "web:mynicheapartments.com:ellie-mcgovern",
+     "reason": "label:not_target",
+     "detail": "Multi-Site Property Manager, Boutique West"
+    },
+    {
+     "id": "web:mynicheapartments.com:james-gentryridge",
+     "reason": "label:not_target",
+     "detail": "Property Manager, The Collection Charlotte"
+    },
+    {
+     "id": "web:mynicheapartments.com:cherrelle-crawford",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Ridge Haven"
+    },
+    {
+     "id": "web:mynicheapartments.com:quintin-rankin",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, Ridge Haven"
+    },
+    {
+     "id": "web:mynicheapartments.com:cassidy-webb",
+     "reason": "label:not_target",
+     "detail": "Property Manager, New Garden Square"
+    },
+    {
+     "id": "web:mynicheapartments.com:dalton-johnston",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, New Garden Square"
+    },
+    {
+     "id": "web:mynicheapartments.com:rania-price",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mynicheapartments.com:elle-egbert",
+     "reason": "label:not_target",
+     "detail": "Property Manager, One North Center"
+    },
+    {
+     "id": "web:mynicheapartments.com:ricky-trivett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mynicheapartments.com:makayla-benson",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Landon Green"
+    },
+    {
+     "id": "web:mynicheapartments.com:clif-waugh",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, One North Center"
+    },
+    {
+     "id": "web:mynicheapartments.com:melanie-carter",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mynicheapartments.com:doug-edwards",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mynicheapartments.com:alan-hembra",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, The Oaks at Little Dutchman Creek"
+    },
+    {
+     "id": "web:mynicheapartments.com:shannon-oliver",
+     "reason": "label:not_target",
+     "detail": "Property Manager, The Emerson"
+    },
+    {
+     "id": "web:mynicheapartments.com:shatrell-lark",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mynicheapartments.com:anay-otero",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Bowery I & Bowery II"
+    },
+    {
+     "id": "web:mynicheapartments.com:victor-berry",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, The Matadora"
+    },
+    {
+     "id": "web:mynicheapartments.com:corey-lester",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, The Grove at Ardsley Park"
+    },
+    {
+     "id": "web:mynicheapartments.com:dominic-adams",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, The Bowery I & II"
+    },
+    {
+     "id": "web:mynicheapartments.com:coma-carter",
+     "reason": "label:not_target",
+     "detail": "Property Manager, The Grove"
+    },
+    {
+     "id": "web:mynicheapartments.com:bill-eanes",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, The Grove"
+    },
+    {
+     "id": "web:mynicheapartments.com:tyson-fowler",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager, The Fitzgerald and Boxcar"
+    },
+    {
+     "id": "web:mynicheapartments.com:scott-etters",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, Boxcar"
+    },
+    {
+     "id": "web:mynicheapartments.com:keion-curry",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, The Fitzgerald"
+    },
+    {
+     "id": "web:mynicheapartments.com:joseph-braswell",
+     "reason": "label:not_target",
+     "detail": "Property Manager, The Venue on South Main"
+    },
+    {
+     "id": "web:mynicheapartments.com:chris-harbison",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor, The Venue on South Main"
+    },
+    {
+     "id": "web:mynicheapartments.com:kelsey-ahmed",
+     "reason": "label:not_target",
+     "detail": "Property Manager, The Residences at Christenbury Village"
+    },
+    {
+     "id": "web:mynicheapartments.com:shaun-mansfield",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, The Residences"
+    },
+    {
+     "id": "web:mynicheapartments.com:tracy-garlinghouse",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 21.793
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:mynicheapartments.com:adam-purser",
+     "reason": "merge:duplicate",
+     "detail": "li:mynicheapartments.com:ACwAAAUyU1ABpFCR4dRweB4maBnGoqzZVNaK2F4"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.066,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001339,
+  "total_usd": 0.0673,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0673,
+  "usd_per_person": 0.0061
+ },
+ "timings": {
+  "total_seconds": 98.266,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.425,
+   "linkedin": 10.452,
+   "website": 64.46,
+   "extract": 0.135,
+   "label": 21.793,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-mynicheapartments-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-mynicheapartments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0673,
+   "by_kind": {
+    "persona_profile": 0.066,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000339,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mynicheapartments.com",
+    "record_id": "c64fce83-32ed-4ade-ae0a-01f8875cac0f",
+    "identity": {
+     "attio_name": "My Niche Apartments",
+     "site_name": "MyNiche Apartments",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/my-niche-apartments",
+     "linkedin": "https://www.linkedin.com/company/my-niche-apartments",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mynicheapartments.com/company/team",
+     "https://www.mynicheapartments.com/services/property-management-leasing"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 5,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 5,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 9,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

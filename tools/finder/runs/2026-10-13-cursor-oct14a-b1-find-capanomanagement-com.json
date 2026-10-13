@@ -1,0 +1,357 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b1-find-capanomanagement-com",
+ "label": "cursor-oct14a-b1-find-capanomanagement-com",
+ "started": "2026-10-13T23:14:05Z",
+ "ended": "2026-10-13T23:15:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.326
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:capanomanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:capanomanagement.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:capanomanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.49
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:capanomanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 58.733
+  },
+  {
+   "name": "extract",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.107
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:capanomanagement.com:ACwAADufQbAB86jHdcLkUPKW9ihdSQKnm3LiX7w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:capanomanagement.com:ACwAACyhnQ4BSFwiNcNAcU-pNV16_jGEBlc9Fgk",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:capanomanagement.com:ACwAAAGJHFwBW5hiRkIlvOBhpnJhmiOYPhE_060",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:capanomanagement.com:ACwAAABT9kkBRjGbWlSl4o5xszIV8Z4Jk886gps",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capanomanagement.com:christie-haupt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capanomanagement.com:michael-turick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capanomanagement.com:patrick-feeney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capanomanagement.com:morgan-burns",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capanomanagement.com:bennett-dreibelbis",
+     "reason": "label:not_target",
+     "detail": "Director of Finance / Corporate Controller"
+    },
+    {
+     "id": "web:capanomanagement.com:justin-hensley",
+     "reason": "label:not_target",
+     "detail": "Director of Land Development"
+    },
+    {
+     "id": "web:capanomanagement.com:adriano-calvanese",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capanomanagement.com:sean-bennett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capanomanagement.com:michelle-nevins",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:capanomanagement.com:kareem-nielsen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capanomanagement.com:diane-hill",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:capanomanagement.com:jessica-lazartic",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 17.401
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:capanomanagement.com:amanda-jones",
+     "reason": "merge:duplicate",
+     "detail": "li:capanomanagement.com:ACwAAAISLBkBPZgDVlwml3nSt0_dXN4b9696Uso"
+    },
+    {
+     "id": "web:capanomanagement.com:zachary-busby",
+     "reason": "merge:duplicate",
+     "detail": "li:capanomanagement.com:ACwAAAO5EXwB2zFUxWA6LA0_HEkvTiuIes2QtbA"
+    },
+    {
+     "id": "web:capanomanagement.com:madison-rogers",
+     "reason": "merge:duplicate",
+     "detail": "li:capanomanagement.com:ACwAAAP1pnwBj5wfQsGLIsSzmERFGJrHlysNVkU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.102,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001101,
+  "total_usd": 0.1031,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.1031,
+  "usd_per_person": 0.0074
+ },
+ "timings": {
+  "total_seconds": 89.058,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.326,
+   "linkedin": 10.49,
+   "website": 58.733,
+   "extract": 0.107,
+   "label": 17.401,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-capanomanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-capanomanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1031,
+   "by_kind": {
+    "persona_profile": 0.102,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000296,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "capanomanagement.com",
+    "record_id": "bb462c36-060d-42b9-be20-70bd3a7d50a4",
+    "identity": {
+     "attio_name": "Capano Management",
+     "site_name": "Capano Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/capanomanagement",
+     "linkedin": "https://www.linkedin.com/company/capanomanagement",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.capanomanagement.com/about/"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "website": 6,
+   "linkedin, website": 3,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

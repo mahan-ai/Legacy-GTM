@@ -1,0 +1,326 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b1-find-johnflatleyco-com",
+ "label": "cursor-oct14a-b1-find-johnflatleyco-com",
+ "started": "2026-10-13T23:13:31Z",
+ "ended": "2026-10-13T23:15:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.894
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:johnflatleyco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:johnflatleyco.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:johnflatleyco.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.533
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:johnflatleyco.com",
+     "reason": "website:redirected",
+     "detail": "gateway-hills.com"
+    },
+    {
+     "id": "site:johnflatleyco.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 53.276
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "xr:johnflatleyco.com:3",
+     "reason": "extract:duplicate",
+     "detail": "Taylor Deschenes / Amelia Village Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:johnflatleyco.com:2",
+     "reason": "extract:site_email",
+     "detail": "taylor.deschenes@johnflatleyco.com"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:johnflatleyco.com:ACwAAAU1WQYBhcpXTMcIgqLI4UPQOJYLW-7Q-f0",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "li:johnflatleyco.com:ACwAABUK3T4B5rU0KOsjiKBnInhbvfVFgegLCeI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:johnflatleyco.com:ACwAAA5PiakB3WzxRXc7Dm2-KpY8Eg-CgFKYctQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:johnflatleyco.com:taylor-deschenes",
+     "reason": "label:not_target",
+     "detail": "Tara Heights Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:johnflatleyco.com:ACwAADx9e64B-et-MV1V37_KWtgAIXbL2pHwLjQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:johnflatleyco.com:ACwAAA5PiakB3WzxRXc7Dm2-KpY8Eg-CgFKYctQ",
+     "reason": "label:company_mismatch",
+     "detail": "The John Flatley Company / Sofia Construction"
+    },
+    {
+     "id": "web:johnflatleyco.com:tom-maregni",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 19.12
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:johnflatleyco.com:tom-maregni",
+     "reason": "merge:duplicate",
+     "detail": "li:johnflatleyco.com:ACwAADLO1JcBzkkBItFTRYRP2XahP8dD7NhcRwc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:johnflatleyco.com:ACwAADLO1JcBzkkBItFTRYRP2XahP8dD7NhcRwc",
+     "reason": "merge:persona_conflict",
+     "detail": "Head of leasing vs Leasing agent"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000617,
+  "total_usd": 0.1041,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.1041,
+  "usd_per_person": 0.0116
+ },
+ "timings": {
+  "total_seconds": 88.824,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 5.894,
+   "linkedin": 10.533,
+   "website": 53.276,
+   "extract": 0.001,
+   "label": 19.12,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-johnflatleyco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-johnflatleyco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1041,
+   "by_kind": {
+    "persona_profile": 0.1035,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000292,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "johnflatleyco.com",
+    "record_id": "b67316b8-1773-466d-a342-efef7c7be975",
+    "identity": {
+     "attio_name": "John Flatley Company",
+     "site_name": "John Flatley Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/john-flatley-company",
+     "linkedin": "https://www.linkedin.com/company/john-flatley-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.gateway-hills.com/contact/"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 7,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,370 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b2-find-lovettrealty-com",
+ "label": "cursor-oct14a-b2-find-lovettrealty-com",
+ "started": "2026-10-13T23:17:27Z",
+ "ended": "2026-10-13T23:18:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.142
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:lovettrealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:lovettrealty.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.451
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.537
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "xr:lovettrealty.com:3",
+     "reason": "extract:duplicate",
+     "detail": "Kenneth M. Lovett / President"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:lovettrealty.com:0",
+     "reason": "extract:site_email",
+     "detail": "klovett@lovettrealty.com"
+    },
+    {
+     "id": "xr:lovettrealty.com:1",
+     "reason": "extract:site_email",
+     "detail": "klovett@lovettrealty.com"
+    },
+    {
+     "id": "xr:lovettrealty.com:2",
+     "reason": "extract:site_email",
+     "detail": "munger@lovettrealty.com"
+    }
+   ],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:lovettrealty.com:ACwAACpe4-IB1v2baiptYreYeo97Q0nqGICTLx0",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAACyf7cBct3hI7l8buPJyDHdaToigm6v1OE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAARuVQEBqlG5wwqCKd8KNnZJXYkLltmUJ8A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAAJbh9gBBbIvnSN1VZJ45ZZtGZnIHI_30lc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAAdC_a4Buq3xc8ya3u5birjBh-tVOek07v0",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "web:lovettrealty.com:mitch-unger",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lovettrealty.com:ACwAACpe4-IB1v2baiptYreYeo97Q0nqGICTLx0",
+     "reason": "label:company_mismatch",
+     "detail": "The Lovett Restaurant Group"
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAAEVgq0B7J6ZuG4HYMbiaZkGerIyE9KQaBI",
+     "reason": "label:company_mismatch",
+     "detail": "John B. Lovett & Assoc., Ltd"
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAAEVgq0B7J6ZuG4HYMbiaZkGerIyE9KQaBI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAACyf7cBct3hI7l8buPJyDHdaToigm6v1OE",
+     "reason": "label:company_mismatch",
+     "detail": "The Lovett Insurance Group"
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAAd5HEcBDERSr027Bu2aPY6bea6YJ2yQVf0",
+     "reason": "label:company_mismatch",
+     "detail": "THE LOVETT GROUP & INVESTIGATIVE SERVICES LLC."
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAAd5HEcBDERSr027Bu2aPY6bea6YJ2yQVf0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAAfST5YBkLzwJ5Ni_uCHvrMcm2eGuhR-JGg",
+     "reason": "label:company_mismatch",
+     "detail": "John B. Lovett & Associates, Ltd."
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAAfST5YBkLzwJ5Ni_uCHvrMcm2eGuhR-JGg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAA4huo8Bo8S83gTVYbYdFGcyFfexjm2MECA",
+     "reason": "label:company_mismatch",
+     "detail": "John B. Lovett & Associates, Ltd."
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAA4huo8Bo8S83gTVYbYdFGcyFfexjm2MECA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAABdvPcBvl7bP2PWKTyUt0ZBKK7PlK7elSk",
+     "reason": "label:company_mismatch",
+     "detail": "John B. Lovett & Associates, Ltd."
+    },
+    {
+     "id": "li:lovettrealty.com:ACwAAABdvPcBvl7bP2PWKTyUt0ZBKK7PlK7elSk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.395
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:lovettrealty.com:ACwAAABdvPcBvl7bP2PWKTyUt0ZBKK7PlK7elSk",
+     "reason": "merge:duplicate",
+     "detail": "li:lovettrealty.com:ACwAAAfST5YBkLzwJ5Ni_uCHvrMcm2eGuhR-JGg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lovettrealty.com:ACwAAABdvPcBvl7bP2PWKTyUt0ZBKK7PlK7elSk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:lovettrealty.com:ACwAAAfST5YBkLzwJ5Ni_uCHvrMcm2eGuhR-JGg"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.09,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000856,
+  "total_usd": 0.0909,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0909,
+  "usd_per_person": 0.0151
+ },
+ "timings": {
+  "total_seconds": 75.531,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.142,
+   "linkedin": 10.451,
+   "website": 39.537,
+   "extract": 0.006,
+   "label": 24.395,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-lovettrealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-lovettrealty-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-lovettrealty-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0909,
+   "by_kind": {
+    "persona_profile": 0.09,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.00039,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lovettrealty.com",
+    "record_id": "c56056ab-184b-4386-8689-d54f39dd7c84",
+    "identity": {
+     "attio_name": "The Lovett Group",
+     "site_name": "The Lovett Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-lovett-group",
+     "linkedin": "https://www.linkedin.com/company/the-lovett-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lovettrealty.com/",
+     "https://www.lovettrealty.com/contact-us/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

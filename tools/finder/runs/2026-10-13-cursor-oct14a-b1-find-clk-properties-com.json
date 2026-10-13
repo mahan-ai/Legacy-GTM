@@ -1,0 +1,338 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b1-find-clk-properties-com",
+ "label": "cursor-oct14a-b1-find-clk-properties-com",
+ "started": "2026-10-13T23:13:31Z",
+ "ended": "2026-10-13T23:15:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.112
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:clk-properties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:clk-properties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 70.511
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.295
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.028
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:clk-properties.com:ACwAADr2o80BoET2BJyDIhexXeyO3vHZTSbFH1Y",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President Of Finance"
+    },
+    {
+     "id": "li:clk-properties.com:ACwAABUyvtwBJKPdw-OLH-IV4oHCs94Sj32os20",
+     "reason": "label:title_noise",
+     "detail": "Executive/Person Assistant to CEO/Owener of CLK Properties"
+    },
+    {
+     "id": "web:clk-properties.com:meg-walsh",
+     "reason": "label:not_target",
+     "detail": "VP of Asset Management"
+    },
+    {
+     "id": "web:clk-properties.com:michael-zampetti",
+     "reason": "label:not_target",
+     "detail": "VP of Multifamily Construction"
+    },
+    {
+     "id": "web:clk-properties.com:john-burke",
+     "reason": "label:not_target",
+     "detail": "VP of Commercial Construction"
+    },
+    {
+     "id": "web:clk-properties.com:stephen-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:clk-properties.com:maxx-blumenfeld",
+     "reason": "label:not_target",
+     "detail": "Investor Relations Manager & Asset Management Analyst"
+    },
+    {
+     "id": "web:clk-properties.com:michael-song",
+     "reason": "label:not_target",
+     "detail": "VP of Acquisitions and Capital Markets"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:clk-properties.com:ACwAAAIqjeEB3uYFWuoCIHvoOYr8Xd2ti6PSp2s",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:clk-properties.com:jake-koenigsberg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:clk-properties.com:peter-glass",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:clk-properties.com:richard-dannenbaum",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:clk-properties.com:steven-brodkey",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 31.692
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:clk-properties.com:craig-koenigsberg",
+     "reason": "merge:duplicate",
+     "detail": "li:clk-properties.com:ACwAAAap28kBkhJ6yH5R53qtMSmY5BDrRMT0vgk"
+    },
+    {
+     "id": "web:clk-properties.com:robert-weinstein",
+     "reason": "merge:duplicate",
+     "detail": "li:clk-properties.com:ACwAAAErP4oBZchkziTFE7kcWVen1K1MtC3AWKk"
+    },
+    {
+     "id": "web:clk-properties.com:peter-glass",
+     "reason": "merge:duplicate",
+     "detail": "li:clk-properties.com:ACwAAAIqjeEB3uYFWuoCIHvoOYr8Xd2ti6PSp2s"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:clk-properties.com:ACwAAAErP4oBZchkziTFE7kcWVen1K1MtC3AWKk",
+     "reason": "merge:name_variant",
+     "detail": "Robert Weinstein (web:clk-properties.com:robert-weinstein)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.105,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000963,
+  "total_usd": 0.106,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.106,
+  "usd_per_person": 0.0082
+ },
+ "timings": {
+  "total_seconds": 132.639,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.112,
+   "linkedin": 70.511,
+   "website": 30.295,
+   "extract": 0.028,
+   "label": 31.692,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-clk-properties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-clk-properties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.106,
+   "by_kind": {
+    "persona_profile": 0.105,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.00049,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "clk-properties.com",
+    "record_id": "b50c590d-b98c-4da2-bd4e-8f9d58f4ebf9",
+    "identity": {
+     "attio_name": "Clk Properties",
+     "site_name": "CLK",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/clkproperties",
+     "linkedin": "https://www.linkedin.com/company/clkproperties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://clk-properties.com/about/"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "linkedin, website": 3,
+   "website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}
