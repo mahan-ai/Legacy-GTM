@@ -1,0 +1,46 @@
+{
+ "label": "cursor-oct13r4",
+ "batch": "b4",
+ "B": "cursor-oct13r4-b4",
+ "plan_date": "2026-10-06",
+ "today": "2026-10-13",
+ "plan_today": "2026-10-13",
+ "cohort": "tools/planner/runs/2026-10-06-cursor-oct13r4-b4-cohort.txt",
+ "max_rounds": 6,
+ "budget": 2.0,
+ "skip_sweep": false,
+ "sheet_snapshot": "tools/planner/runs/2026-10-13-cursor-oct13-sheet-snapshot.json",
+ "no_push": false,
+ "push_main": true,
+ "final": {
+  "plan": "tools/planner/runs/2026-10-06-cursor-oct13r4-b4-final-plan.json",
+  "routing": "tools/planner/runs/2026-10-06-cursor-oct13r4-b4-final-routing.json",
+  "research": "tools/planner/runs/2026-10-06-cursor-oct13r4-b4-final-research.json",
+  "emailable": "tools/planner/runs/2026-10-06-cursor-oct13r4-b4-final-research-emailable.json"
+ },
+ "stages": {
+  "prepare": {
+   "status": "failed",
+   "started": "2026-10-13T17:39:41Z",
+   "pid": 3762,
+   "ended": "2026-10-13T17:42:22Z",
+   "error": "context/process/workflows/batch/pick.py --label cursor-oct13r4 exited 1:\n  File \"/workspace/tools/planner/accounts.py\", line 425, in pick_accounts\n    universe = load_universe(attio)\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/tools/planner/accounts.py\", line 64, in load_universe\n    people = attio.referencing(PEOPLE, 'company', ids, target_object=COMPANIES)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/tools/ingest/attio.py\", line 165, in referencing\n    out.extend(self.query(obj, {\"$or\": [\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/tools/ingest/attio.py\", line 120, in query\n    page = self._request(\"POST\", f\"/objects/{obj}/records/query\", body)[\"data\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/tools/ingest/attio.py\", line 109, in _request\n    raise AttioError(f\"{method} {path} failed after {retries} attempts: {last}\")\ntools.ingest.attio.AttioError: POST /objects/people/records/query failed after 5 attempts: 429: {\"status_code\":429,\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"Query complexity rate limit exceeded. Please reduce the frequency at which complex filters and sorts are used.\"}"
+  }
+ },
+ "facts": [],
+ "listings": [],
+ "tasks": [],
+ "next": "prepare",
+ "current": "prepare",
+ "contact": {
+  "rounds": 0,
+  "rounds_attempted": 0,
+  "spend": 0.0,
+  "found": 0,
+  "failed": 0,
+  "by_round": [],
+  "notes": []
+ },
+ "created": "2026-10-13T17:39:41Z",
+ "updated": "2026-10-13T17:42:22Z"
+}
