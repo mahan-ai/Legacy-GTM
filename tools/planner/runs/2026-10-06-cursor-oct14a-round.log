@@ -311,3 +311,53 @@ finder: 96 ok / 2 failed
 [exit 0]
 
 $ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct14a-find.txt --apply   [2026-10-13T23:27:12Z]
+98 accounts, missing [], people 656, accounts rows 95, team-page facts 6, finder spend $9.59
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    656 rows -> 653 kept, 3 dropped
+           team-page emails: 6 matched of 6 facts (2026-10-13-cursor-oct14a-site-email-facts.json)
+                  2  not_a_person
+                  1  in_batch_duplicate
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  [preload] indexing companies
+  [preload] indexing people
+  [preload] indexed 30515 domains, 41907 emails, 35919 linkedin urls
+  ...resolved 250/653
+  ...resolved 500/653
+
+2 MATCH    653 people -> 651 matched, 0 new, 2 review
+                  3  matched_linkedin
+
+3 ENRICH   653/653 person rows classified
+                543  lookup table — no model call
+                110  model tail (qwen/qwen3.7-flash), 110 sent
+
+4 SCREEN   652 eligible, 1 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+                  1  no reachable channel
+
+5 WRITE    companies  0 created, 15 updated, 638 unchanged
+           people     648 created, 3 updated, 0 unchanged, 2 skipped (review)
+           blank fields that would be filled:
+                 15  source_list
+                  3  persona
+                  3  bench
+           team-page emails banked Unknown: 5, skipped {'owned_by_other': 1}
+
+6 QUEUE    0 queued, 3 already there, 1 suppressed
+
+7 STAMP    95 accounts, 95 stamped people_found_at = 2026-10-13
+           in the same PUT: 0 company names, 5 company LinkedIn pages (C10), 0 binned (icp_status Unreachable); 0 not written, Attio changed after the finder read it
+             linkedin        c98336df-02a6-43de-808c-266178cb1e07 - -> https://www.linkedin.com/company/bronstein-properties-llc
+             linkedin        cd1bef8b-cc26-4d01-a2d3-71e75582a8d8 - -> https://www.linkedin.com/company/tessiergroup
+             linkedin        d26e3eee-a0a8-47c9-8e90-ed049cc972ab https://www.linkedin.com/company/rpm-group -> https://www.linkedin.com/company/rpmgroup-arkansas
+             linkedin        e0c45337-3ca5-4304-a443-0b21521d61cd https://www.linkedin.com/company/landmark-realty-llc -> https://www.linkedin.com/company/83172963
+             linkedin        e31f23a1-7cfa-4b17-9513-768fb872a4b1 https://www.linkedin.com/company/coldwell-banker-commercial-wilbur-properties -> https://www.linkedin.com/company/wilbur-properties
+
+run report: /workspace/tools/ingest/runs/2026-10-13-cursor-oct14a-bank.json
+ledger: balanced — 656 rows in, 0 queued, 658 stopped with a reason
+[exit 0]
