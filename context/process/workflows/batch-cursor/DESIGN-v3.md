@@ -145,6 +145,42 @@ capacity (630 a day minus follow-ups) is the ceiling, not the pipeline.
 5. **Tests:** a simulated round with 4 fake batches, tasks re-issued on bad output,
    resume after a lost process, lock contention.
 
+## Two systems, side by side (Luka, 2026-10-13: "both systems, not one or the other")
+
+The Claude Code system stays exactly as it is:
+- `context/process/box-batch-prompt.md`, `batch-runbook.md`, `workflows/batch/`,
+  `batch-to-review-v5.js`
+- run on the box by Grok, or on the laptop
+
+v3 is a second front end over the **same tools**. Neither replaces the other.
+
+| | Claude Code system | Cursor system (v3) |
+|---|---|---|
+| Workflow engine | `batch-to-review-v5.js` (Workflow tool) | `round.py` |
+| Workers | Claude subagents (Sonnet/Opus) | Cursor subagents (Grok 4.7) |
+| Runs on | Grok's box or the laptop | one Cursor cloud VM |
+| Front door | Grok (box prompt) or Luka in Claude Code | Grok (round prompt) |
+| Shared, unchanged | `tools/*`, `pick.py`, `find.sh`, `bank.py`, `dispatch.sh`, Attio, Smartlead, the sheet, the review gate | same |
+
+**Coexistence rules** (each one prevents a 10-13 failure):
+
+1. **One round at a time across both systems.** Grok runs a new round only when no round
+   from either system is in pick, people search or bank. On 10-13, parallel picks chose the
+   same accounts four times.
+2. **Account lists go to GitHub the moment they're picked**, by either system. Cursor does
+   this already (`4b5b2e2`). The box prompt gets the same rule: commit and push the cohort
+   files right after `pick.py --apply`, before the people search.
+3. **One dispatch at a time across both systems.** Never two dispatches at once.
+4. **Shared code serves both.** Every fix to `tools/*` or the round scripts is tested
+   against both paths:
+   - the Attio dedupe
+   - the dispatch pre-check fix
+   - the plan lock
+5. **Same gates for both:** Luka's approval, the dry-run gate, the quality bars and writeback
+   on the box.
+6. **The comparison is the point.** Each round's report names its system, so the two can
+   be compared on time, manual saves, bars, spend and copy.
+
 ## Decisions for Luka
 
 1. **Cap the email-lookup rounds at 3 + final?** It saves about 20–30 min per batch.
