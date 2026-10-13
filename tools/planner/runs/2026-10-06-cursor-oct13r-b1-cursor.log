@@ -371,3 +371,12 @@ $ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research prepare writ
 /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-hooks/prompts/write-01.md
 exa: $0.03 total, $0.014/person (target $0.20), not adapted
 [exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research ingest write /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-hooks/responses/write-01.json --run 2026-10-13-cursor-oct13r-b1-hooks   [2026-10-13T21:02:01Z]
+write  arrived 2  passed 2  stopped 0  BALANCED
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research prepare judge --run 2026-10-13-cursor-oct13r-b1-hooks   [2026-10-13T21:02:01Z]
+/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-hooks/prompts/judge-01.md
+exa: $0.03 total, $0.014/person (target $0.20), not adapted
+[exit 0]
