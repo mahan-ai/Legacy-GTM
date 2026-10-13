@@ -285,3 +285,79 @@ run 2026-10-13-cursor-oct13r-b1-listings2
 listings  arrived 1  passed 1  stopped 0  BALANCED
 report /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings2-listings-prepare.json
 [exit 0]
+committed and pushed to main
+batch cursor-oct13r-b1 | stage contact: done | next stage: contact2
+error: stopped by Claude to cap rounds at 2 (speed)
+contact: 3 rounds, $0.02 of $2.00, 9 found
+TASK listings: 1 prompt file(s)
+  tools/research/runs/2026-10-13-cursor-oct13r-b1-listings2/prompts/listings-01.md
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research listings ingest /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings2/responses/listings-01.json --run 2026-10-13-cursor-oct13r-b1-listings2   [2026-10-13T20:57:02Z]
+facts /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings2-facts.json  (2 facts: with_days 0, no_days 1, none 0)
+listings  arrived 1  passed 1  stopped 0  BALANCED
+report /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings2-listings-ingest.json
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct13r-b1-cohort.txt --date 2026-10-06 --today 2026-10-13 --label cursor-oct13r-b1-final2 --facts /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings-facts.json --facts /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings2-facts.json   [2026-10-13T20:57:02Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 14  passed 5  stopped 9  BALANCED
+fill  arrived 45  passed 10  stopped 35  BALANCED
+route  arrived 10  passed 10  stopped 0  BALANCED
+research  arrived 2  passed 0  stopped 2  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:not_available  (9)  a2967aba-33b9-4958-84f5-c17897109edf, 70cd42d7-9911-40a9-a9bd-d4187b47973a, b09e5a40-ea25-4dba-8288-72e75593089b, 6ef9afa6-3915-40c6-8bd3-3f5b7014acc7, a1b1090c-3e2e-4e54-bee9-3409e1f80b61
+-- fill stopped, by reason --
+  fill:no_persona  (5)  b562fd1f-4812-45b7-a1e9-dc4693e1375c, d3a16bfe-ae89-436e-898d-49a888f9f771, 866c492d-53e6-4c84-9105-bb885fe444d1, bd2808eb-c9e5-43fa-8d36-26a05f4d8118, 278413f2-d153-41c8-b88f-5c6d4d27a651
+  fill:level_taken  (21)  063b7992-9665-4a93-9013-88026f7ca507, f36e7658-dde2-46d4-9b26-3141f9ec3940, 15d7be16-7c5d-4b92-a300-93c77e8387ca, 462b6547-9210-4973-b6e6-e60fc156f006, ae018143-1d31-493b-a93f-f3b43c36b833
+  fill:lookup_failed  (9)  bf20b891-6439-4eb3-a142-ac23244e7723, c2efd6f2-419a-4789-8f44-f26345785e2a, 2099c3af-849f-4853-9667-eab682bb3812, 3d7b2a1c-85d8-46a4-ab5b-d6ffd832d38b, 7df36a94-2ffb-494c-a017-f07a6fa43ea2
+-- research stopped, by reason --
+  research:hook_pending  (2)  459b9f42-44eb-4d03-81f5-3160a003b58e, 3ddfefa5-a2bd-434d-b415-ea94dbf75f6b
+plan: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-plan.json
+routing: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-routing.json
+research: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-research.json
+refill: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-refill.json
+contact: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct13r-b1-final2-contact.json
+facts-needed: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct13r-b1-final2-facts-needed.json
+presence-needed: /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct13r-b1-final2-presence-needed.json (23 to read)
+picks by channel: Email 10, LinkedIn 0
+accounts by size: 11-50 2, 51-250 3
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct13r-b1-c4-input.json --label cursor-oct13r-b1-c4 --cap-usd 0.10 --apply   [2026-10-13T20:57:17Z]
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 1  stopped 0  BALANCED
+finders  arrived 0  passed 0  stopped 0  BALANCED
+verify  arrived 1  passed 1  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 1  stopped 0  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 1  passed 1  stopped 0  BALANCED
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-13-cursor-oct13r-b1-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct13r-b1-final-plan.json --label cursor-oct13r-b1-openers   [2026-10-13T20:57:47Z]
+run 2026-10-13-cursor-oct13r-b1-openers
+/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-openers/prompts/openers-01.md
+openers  arrived 10  passed 5  stopped 5  BALANCED
+-- openers stopped, by reason --
+  openers:not_sales  (2)  55a5b091-75b3-4376-b28d-30c68dbf8aae, 4645cc0a-a2b5-4713-acc1-428c663d8164
+  openers:held  (2)  459b9f42-44eb-4d03-81f5-3160a003b58e, 3ddfefa5-a2bd-434d-b415-ea94dbf75f6b
+  openers:no_email  (1)  333e3c54-688e-47d8-acf2-7c5e81f55118
+report /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-openers-openers-prepare.json
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct13r-b1-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct13r-b1-final-research-emailable.json   [2026-10-13T20:57:47Z]
+hookable: 2 of 2 -> tools/planner/runs/2026-10-06-cursor-oct13r-b1-final-research-emailable.json Email 2
+[exit 0]
+
+$ /opt/homebrew/opt/python@3.14/bin/python3.14 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct13r-b1-final-research-emailable.json --label cursor-oct13r-b1-hooks --max-searches 600 --batch-size 5   [2026-10-13T20:57:47Z]
+/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-hooks/prompts/identify-01.md
+intake  arrived 2  passed 2  stopped 0  BALANCED
+discover  arrived 2  passed 2  stopped 0  BALANCED
+exa: $0.03 total, $0.014/person (target $0.20), not adapted
+[exit 0]

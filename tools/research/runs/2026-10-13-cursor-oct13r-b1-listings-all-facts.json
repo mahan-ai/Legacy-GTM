@@ -1,0 +1,226 @@
+{
+ "run_id": "2026-10-13-cursor-oct13r-b1-listings",
+ "generated_at": "2026-10-13T20:45:03Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "a2967aba-33b9-4958-84f5-c17897109edf",
+   "domain": "boyle.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Re-checked boyle.com/search-availability (Exa fetch, confirmed working today 2026-10-13) filtered to Residential/Greater Nashville: all three 'Multi-Family Residential' results shown -- McEwen Northside (4015 Aspen Grove Drive, Franklin, TN), Berry Farms/Town Center (6001 Hughes Crossing, Franklin, TN), and Capitol View (1015 Nelson Merry Street, Nashville, TN) -- are developments Boyle built but does not lease itself. McEwen Northside leases through its own separate brand site (livemcewennorthside.com), Capitol View is managed by Northwood Investors/Northwood Ravin per third-party listing sites, and the multifamily component at Berry Farms (The Carrington at Schilling Farms) is leased by Greystar. No boyle.com page offers a unit for rent directly under Boyle's own name."
+  },
+  {
+   "scope": "account",
+   "account_id": "70cd42d7-9911-40a9-a9bd-d4187b47973a",
+   "domain": "burkentinerentals.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Fetched burkentinerentals.com/community-map/community/lexington/ today (2026-10-13, Exa working): Lexington (177 Pumping Station Road, Hanover, PA), a Burkentine-managed 3-story, 4-bed apartment community built 2019, shows 'NOW Leasing!' directly on Burkentine's own domain. Other confirmed live Burkentine communities today: Wynfield (York, PA), Quinn Station (Chambersburg, PA), Sienna (Lower Allen, PA) and Terraces at Maplewood (Harrisburg, PA) -- the latter two both marked 'Quick Move-ins Available!' on burkentine.com/properties/."
+  },
+  {
+   "scope": "account",
+   "account_id": "70cd42d7-9911-40a9-a9bd-d4187b47973a",
+   "domain": "burkentinerentals.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_name",
+   "value": "Lexington",
+   "source_url": "https://burkentinerentals.com/community-map/community/lexington/",
+   "evidence": "Burkentine's own community-map page on burkentinerentals.com (the domain on file; it redirects to/shares branding with burkentine.com), with Burkentine's phone (717-633-5163) and email (rentals@burkentine.com) listed and 'NOW Leasing!' status shown. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "b09e5a40-ea25-4dba-8288-72e75593089b",
+   "domain": "drexelproperties.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Fetched drexelproperties.com/rental-listings/ today (2026-10-13, Exa working): confirmed 13 live Chicago units across 12 addresses, each showing only a move-in 'Available' field, never a posted/listed date. 4611 N Dover St Apt 3E and Apt 3W are the only two units marked 'Available NOW' (every other unit has a future move-in date of 9/1/26 or later), making 3E the oldest-looking listing of the batch by the 'earliest available date' heuristic."
+  },
+  {
+   "scope": "account",
+   "account_id": "b09e5a40-ea25-4dba-8288-72e75593089b",
+   "domain": "drexelproperties.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_name",
+   "value": "4611 N Dover Street, Apt 3E",
+   "source_url": "https://www.drexelproperties.com/rental-listings/",
+   "evidence": "Listed directly on Drexel Properties' own rental-listings page (address, unit, rent and description match); marked 'Available NOW' with no future move-in date, unlike most of the other 12 units on the feed which show 9/1/26-10/1/27 move-in dates. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "6ef9afa6-3915-40c6-8bd3-3f5b7014acc7",
+   "domain": "fortispropertygroup.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Re-fetched fortispropertygroup.com's homepage today (2026-10-13, Exa working, no 403 this time): confirms Fortis Property Group is a New York / Boston / Dallas real estate development company ('Developing a Higher Standard'), with a portfolio of for-sale condominiums (Seaport Residences, Polhemus Residences, Olympia Dumbo, Dock Square Residences), not rentals. No leasing, rentals, or 'available units' section exists on the site."
+  },
+  {
+   "scope": "account",
+   "account_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+   "domain": "gciresidential.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Re-fetched the gciresidential.com Legacy Union Square floorplans page today (2026-10-13, Exa working, no 403 this time): confirmed live, full address 201 Kenbrook Way, Davenport, FL 33896, A1 1-bed/1-bath/772 sqft starting at $1,390. GCI operates several other 'Legacy'-branded communities on its own site with current availability: Legacy Rochester Hills (MI), Legacy Ballantyne (NC), Legacy Gateway (FL), Liberty Hill (OH), Cypress Grand (FL), and Legacy Concord (NC) -- an apartment-community operator, so no per-unit days-on-market figures exist anywhere on the site."
+  },
+  {
+   "scope": "account",
+   "account_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+   "domain": "gciresidential.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_name",
+   "value": "the A1 1-bed at Legacy Union Square",
+   "source_url": "https://www.gciresidential.com/apartments/fl/davenport/legacy-union-square-orlando-apartments/floorplans",
+   "evidence": "Page is on GCI Residential's own domain (gciresidential.com), naming the community as theirs, with the A1 1-bedroom floor plan shown starting at $1,390/mo and a live 'Check Availability' action today. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "a1b1090c-3e2e-4e54-bee9-3409e1f80b61",
+   "domain": "henryturley.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; henryturley.com links to 10+ residential communities it developed in downtown Memphis (Harbor Town, South Bluffs, Uptown Square, South Junction, South Line, Vanvleet, Jackson Walk, Gilmore, Barboro, Cornerstone, Metropolitan Greenlaw Place, Orleans Station, RadioCenter), each with its own site. South Bluffs Apartments' /plans page (curl, 2026-10-13) lists 6 floor plan types (1BR-2BR, 860-1,200 sf) with 'Schedule a Tour' CTAs; no per-unit vacancy/date data is exposed in static HTML."
+  },
+  {
+   "scope": "account",
+   "account_id": "a1b1090c-3e2e-4e54-bee9-3409e1f80b61",
+   "domain": "henryturley.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_name",
+   "value": "South Bluffs Apartments",
+   "source_url": "https://southbluffsapartments.com/plans",
+   "evidence": "southbluffsapartments.com is linked directly from henryturley.com/south-bluffs/ and its leasing contact is southbluffs@henryturley.com; HTC's own team page (henryturley.com/about/our-team/) states the COO 'oversees operations across our property management portfolio', confirming HTC manages, not just developed, its communities. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+   "domain": "hillsproperties.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; hillsproperties.com/apartments/in/fishers/wellington-place/ embeds a live RentCafeV2 floor-plan JSON blob (curl, 2026-10-13) showing 7 floor plans with vacancy counts: Gorham 3, Heritage 0, Lenox 12, Mikasa 6, Cartier 0, Wedgewood 1, Monroe Townhome 2 (24 vacant units total), with date_available_first for Lenox = 2026-08-08. HILLS Properties' own site lists 25+ apartment communities across IN, KY and OH."
+  },
+  {
+   "scope": "account",
+   "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+   "domain": "hillsproperties.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_name",
+   "value": "the Lenox floor plan at Wellington Place",
+   "source_url": "https://www.hillsproperties.com/apartments/in/fishers/wellington-place/",
+   "evidence": "Found on hillsproperties.com itself (the firm's own property page), which embeds live RentCafeV2 floor-plan data naming the community 'Wellington Place' at this exact address, confirming it is HILLS Properties' own feed. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "a70ed78d-ae9d-40b8-9132-dfc625de4b39",
+   "domain": "lumapm.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; lumapm.com describes LUMA Residential as managing 'a broad array of apartment communities' (homepage, /communities). HAR.com and the Apartment Association of Greater Dallas (aagdallas.com, member since 1984) list ~17 communities 'Managed by Luma Residential' totaling 5,038 units, including Everra Midtown Park (8250 Meadow Rd, Dallas). everramidtownpark.com/floorplans (Exa fetch, 2026-10-13) shows 5 floor plan types with explicit 'X Available' counts: A-Studio 7, C 3, E 2, L 4, M 4 (20 units total)."
+  },
+  {
+   "scope": "account",
+   "account_id": "a70ed78d-ae9d-40b8-9132-dfc625de4b39",
+   "domain": "lumapm.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_name",
+   "value": "the L floor plan at Everra Midtown Park",
+   "source_url": "https://www.everramidtownpark.com/floorplans",
+   "evidence": "lumapm.com's own blog post 'LUMA Residential Announces Acquisition of Everra Midtown Park Apartments' (2025-04-20) states LUMA's 'management assumption' of the property and directs to www.everramidtownpark.com; that site's own floorplans page shows live vacancy data. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+   "domain": "paramountassets.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; paramountassets.com links to 6 'Flats' buildings in Newark, NJ (Clinton, Halston, William, Netherwood, Frontier, Central) under The Flats Collection. williamflats.com is a JS-rendered Wix site that did not expose live unit data to curl/Exa fetch, so availability was confirmed via aggregators matching the same address: Zillow (zillow.com/apartments/newark-nj/williams-flats/CpTBXf/, 2 units available, e.g. Unit 210 available 'Now', Unit 410 available 9/1/2026) and HotPads (hotpads.com/williams-flats-newark-nj-07102-24skmrb/pad, 5 one-bedrooms available from $2,200). Clinton Flats similarly shows 2-6 available units on HotPads/Highrises/Realtor.com."
+  },
+  {
+   "scope": "account",
+   "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+   "domain": "paramountassets.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_name",
+   "value": "a unit at William Flats",
+   "source_url": "https://www.zillow.com/apartments/newark-nj/williams-flats/CpTBXf/",
+   "evidence": "William Flats is one of 'The Flats Collection' promoted directly on paramountassets.com's homepage and /theflatscollection/ page; sibling buildings in the same collection (Clinton Flats, Halston Flats, same leasing phone 201-858-8182) are explicitly signed 'By: Paramount Assets LLC' on their own sites, and the William Flats address (15 William Street, Newark, NJ 07102) matches paramountassets.com's link exactly."
+  },
+  {
+   "scope": "account",
+   "account_id": "b0dbf77d-2a49-4ca4-9a0b-2c613012e254",
+   "domain": "severncompanies.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; severncompanies.com/properties lists 22 properties it manages. Hamilton Station Apartments' own page (Exa fetch, 2026-10-13) lists 3 floor plans (1BR-3BR, 2BR-2BA) and invites prospects to 'Stop by the leasing office to check the current floor plan availability,' but exposes no live per-unit vacancy count or date in static page content. Chelsea Court and Brandywine Apartments (also Severn properties) similarly list floor plan unit counts (e.g. Chelsea Court: (14) 1br 1ba, (14) 2br 1ba) with no vacancy/date data visible without the leasing office."
+  },
+  {
+   "scope": "account",
+   "account_id": "b0dbf77d-2a49-4ca4-9a0b-2c613012e254",
+   "domain": "severncompanies.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_name",
+   "value": "Hamilton Station Apartments",
+   "source_url": "https://www.severncompanies.com/properties/hamilton-station-apartments",
+   "evidence": "Found directly on severncompanies.com's own property page, with its own leasing contact number and a live call-to-action to check current floor plan availability with the on-site leasing team. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "a90879e0-472a-4b29-b890-9c320c87b4ac",
+   "domain": "metesbounds.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; metesbounds.com homepage links to listings.metesbounds.com, which shows 9 live listings on 2026-10-13, all classed listing-type-apartment (14th Street Apartments, Crosby Country Apartments, Glen Place Apartments, Jackson Creek Apartments, Parkside Townhomes, Rosewood Glen Apartments, Stonefield Manor, Valley View Estates, Whispering Pines Apartments). The 14th Street Apartments page confirms address 2020 14th St Ste A, Cloquet, MN 55720, built 2014, 40 units, with no per-unit floor plan or price data shown."
+  },
+  {
+   "scope": "account",
+   "account_id": "a90879e0-472a-4b29-b890-9c320c87b4ac",
+   "domain": "metesbounds.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_name",
+   "value": "14th Street Apartments",
+   "source_url": "http://listings.metesbounds.com/listing/14th-street-apartments/",
+   "evidence": "Listed on listings.metesbounds.com, the firm's own listings subdomain, linked directly from metesbounds.com's homepage navigation. Still on the firm feed today."
+  }
+ ]
+}

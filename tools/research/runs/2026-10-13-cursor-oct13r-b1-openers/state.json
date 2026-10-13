@@ -1,0 +1,352 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-13-cursor-oct13r-b1-openers",
+ "label": "cursor-oct13r-b1-openers",
+ "started": "2026-10-13T20:57:47Z",
+ "today": "2026-10-13",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct13r-b1-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-13-cursor-oct13r-b1-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "2e2ebeb8-2b69-45d0-a1f8-0b463a3a4f0e": {
+   "record_id": "2e2ebeb8-2b69-45d0-a1f8-0b463a3a4f0e",
+   "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+   "first_name": "Lexi",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "hillsproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Lenox floor plan at Wellington Place",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+     "domain": "hillsproperties.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; hillsproperties.com/apartments/in/fishers/wellington-place/ embeds a live RentCafeV2 floor-plan JSON blob (curl, 2026-10-13) showing 7 floor plans with vacancy counts: Gorham 3, Heritage 0, Lenox 12, Mikasa 6, Cartier 0, Wedgewood 1, Monroe Townhome 2 (24 vacant units total), with date_available_first for Lenox = 2026-08-08. HILLS Properties' own site lists 25+ apartment communities across IN, KY and OH."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+     "domain": "hillsproperties.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "the Lenox floor plan at Wellington Place",
+     "source_url": "https://www.hillsproperties.com/apartments/in/fishers/wellington-place/",
+     "evidence": "Found on hillsproperties.com itself (the firm's own property page), which embeds live RentCafeV2 floor-plan data naming the community 'Wellington Place' at this exact address, confirming it is HILLS Properties' own feed. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "6",
+    "7",
+    "08",
+    "10",
+    "12",
+    "13",
+    "24",
+    "25",
+    "2026"
+   ],
+   "body": ""
+  },
+  "128cb8d6-4e88-41da-8282-f25fda7d6df8": {
+   "record_id": "128cb8d6-4e88-41da-8282-f25fda7d6df8",
+   "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+   "first_name": "Andrew",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "hillsproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Lenox floor plan at Wellington Place",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+     "domain": "hillsproperties.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; hillsproperties.com/apartments/in/fishers/wellington-place/ embeds a live RentCafeV2 floor-plan JSON blob (curl, 2026-10-13) showing 7 floor plans with vacancy counts: Gorham 3, Heritage 0, Lenox 12, Mikasa 6, Cartier 0, Wedgewood 1, Monroe Townhome 2 (24 vacant units total), with date_available_first for Lenox = 2026-08-08. HILLS Properties' own site lists 25+ apartment communities across IN, KY and OH."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+     "domain": "hillsproperties.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "the Lenox floor plan at Wellington Place",
+     "source_url": "https://www.hillsproperties.com/apartments/in/fishers/wellington-place/",
+     "evidence": "Found on hillsproperties.com itself (the firm's own property page), which embeds live RentCafeV2 floor-plan data naming the community 'Wellington Place' at this exact address, confirming it is HILLS Properties' own feed. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "6",
+    "7",
+    "08",
+    "10",
+    "12",
+    "13",
+    "24",
+    "25",
+    "2026"
+   ],
+   "body": ""
+  },
+  "78a48e70-3984-479c-89c1-a851c17d7d19": {
+   "record_id": "78a48e70-3984-479c-89c1-a851c17d7d19",
+   "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+   "first_name": "Ronnie",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "paramountassets.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "a unit at William Flats",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+     "domain": "paramountassets.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; paramountassets.com links to 6 'Flats' buildings in Newark, NJ (Clinton, Halston, William, Netherwood, Frontier, Central) under The Flats Collection. williamflats.com is a JS-rendered Wix site that did not expose live unit data to curl/Exa fetch, so availability was confirmed via aggregators matching the same address: Zillow (zillow.com/apartments/newark-nj/williams-flats/CpTBXf/, 2 units available, e.g. Unit 210 available 'Now', Unit 410 available 9/1/2026) and HotPads (hotpads.com/williams-flats-newark-nj-07102-24skmrb/pad, 5 one-bedrooms available from $2,200). Clinton Flats similarly shows 2-6 available units on HotPads/Highrises/Realtor.com."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+     "domain": "paramountassets.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "a unit at William Flats",
+     "source_url": "https://www.zillow.com/apartments/newark-nj/williams-flats/CpTBXf/",
+     "evidence": "William Flats is one of 'The Flats Collection' promoted directly on paramountassets.com's homepage and /theflatscollection/ page; sibling buildings in the same collection (Clinton Flats, Halston Flats, same leasing phone 201-858-8182) are explicitly signed 'By: Paramount Assets LLC' on their own sites, and the William Flats address (15 William Street, Newark, NJ 07102) matches paramountassets.com's link exactly."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "6",
+    "9",
+    "15",
+    "24",
+    "200",
+    "201",
+    "210",
+    "410",
+    "858",
+    "2026",
+    "8182",
+    "07102"
+   ],
+   "body": ""
+  },
+  "7707c6b0-61e9-434f-8b4b-1ae700077ce4": {
+   "record_id": "7707c6b0-61e9-434f-8b4b-1ae700077ce4",
+   "account_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+   "first_name": "B",
+   "job_title": "Vice President, Residential",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "gciresidential.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the A1 1-bed at Legacy Union Square",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+     "domain": "gciresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Re-fetched the gciresidential.com Legacy Union Square floorplans page today (2026-10-13, Exa working, no 403 this time): confirmed live, full address 201 Kenbrook Way, Davenport, FL 33896, A1 1-bed/1-bath/772 sqft starting at $1,390. GCI operates several other 'Legacy'-branded communities on its own site with current availability: Legacy Rochester Hills (MI), Legacy Ballantyne (NC), Legacy Gateway (FL), Liberty Hill (OH), Cypress Grand (FL), and Legacy Concord (NC) -- an apartment-community operator, so no per-unit days-on-market figures exist anywhere on the site."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+     "domain": "gciresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "the A1 1-bed at Legacy Union Square",
+     "source_url": "https://www.gciresidential.com/apartments/fl/davenport/legacy-union-square-orlando-apartments/floorplans",
+     "evidence": "Page is on GCI Residential's own domain (gciresidential.com), naming the community as theirs, with the A1 1-bedroom floor plan shown starting at $1,390/mo and a live 'Check Availability' action today. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "13",
+    "201",
+    "390",
+    "403",
+    "772",
+    "2026",
+    "33896"
+   ],
+   "body": ""
+  },
+  "71bdd704-6645-4411-8c03-f1f3b963995b": {
+   "record_id": "71bdd704-6645-4411-8c03-f1f3b963995b",
+   "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+   "first_name": "Javier",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "paramountassets.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "a unit at William Flats",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+     "domain": "paramountassets.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; paramountassets.com links to 6 'Flats' buildings in Newark, NJ (Clinton, Halston, William, Netherwood, Frontier, Central) under The Flats Collection. williamflats.com is a JS-rendered Wix site that did not expose live unit data to curl/Exa fetch, so availability was confirmed via aggregators matching the same address: Zillow (zillow.com/apartments/newark-nj/williams-flats/CpTBXf/, 2 units available, e.g. Unit 210 available 'Now', Unit 410 available 9/1/2026) and HotPads (hotpads.com/williams-flats-newark-nj-07102-24skmrb/pad, 5 one-bedrooms available from $2,200). Clinton Flats similarly shows 2-6 available units on HotPads/Highrises/Realtor.com."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+     "domain": "paramountassets.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "a unit at William Flats",
+     "source_url": "https://www.zillow.com/apartments/newark-nj/williams-flats/CpTBXf/",
+     "evidence": "William Flats is one of 'The Flats Collection' promoted directly on paramountassets.com's homepage and /theflatscollection/ page; sibling buildings in the same collection (Clinton Flats, Halston Flats, same leasing phone 201-858-8182) are explicitly signed 'By: Paramount Assets LLC' on their own sites, and the William Flats address (15 William Street, Newark, NJ 07102) matches paramountassets.com's link exactly."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "6",
+    "9",
+    "15",
+    "24",
+    "200",
+    "201",
+    "210",
+    "410",
+    "858",
+    "2026",
+    "8182",
+    "07102"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "2e2ebeb8-2b69-45d0-a1f8-0b463a3a4f0e",
+    "128cb8d6-4e88-41da-8282-f25fda7d6df8",
+    "78a48e70-3984-479c-89c1-a851c17d7d19",
+    "7707c6b0-61e9-434f-8b4b-1ae700077ce4",
+    "71bdd704-6645-4411-8c03-f1f3b963995b"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "55a5b091-75b3-4376-b28d-30c68dbf8aae",
+   "reason": "openers:not_sales",
+   "detail": "row 2 (paramountassets.com): lane content"
+  },
+  {
+   "id": "4645cc0a-a2b5-4713-acc1-428c663d8164",
+   "reason": "openers:not_sales",
+   "detail": "row 4 (gciresidential.com): lane content"
+  },
+  {
+   "id": "459b9f42-44eb-4d03-81f5-3160a003b58e",
+   "reason": "openers:held",
+   "detail": "row 6 (gciresidential.com): pick is held"
+  },
+  {
+   "id": "333e3c54-688e-47d8-acf2-7c5e81f55118",
+   "reason": "openers:no_email",
+   "detail": "row 7 (metesbounds.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "3ddfefa5-a2bd-434d-b415-ea94dbf75f6b",
+   "reason": "openers:held",
+   "detail": "row 9 (hillsproperties.com): pick is held"
+  }
+ ]
+}

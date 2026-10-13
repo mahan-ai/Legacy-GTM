@@ -1,0 +1,52 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-13-cursor-oct13r-b1-listings2-listings-ingest",
+ "label": "cursor-oct13r-b1-listings2-listings-ingest",
+ "started": "2026-10-13T20:57:02Z",
+ "ended": "2026-10-13T20:57:02Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-13-cursor-oct13r-b1-listings2",
+  "today": "2026-10-13",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-13-cursor-oct13r-b1-listings2-facts.json",
+  "facts_written": 2,
+  "by_category": {
+   "with_days": 0,
+   "no_days": 1,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "a90879e0-472a-4b29-b890-9c320c87b4ac",
+    "domain": "metesbounds.com",
+    "name": "Metes & Bounds Management Company",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

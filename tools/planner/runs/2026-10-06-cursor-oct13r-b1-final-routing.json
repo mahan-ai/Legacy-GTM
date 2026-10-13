@@ -41,23 +41,6 @@
    ]
   }
  },
- "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track": {
-  "campaigns": [
-   "4086413"
-  ],
-  "require": [
-   "firstName",
-   "listing_name",
-   "outreach_hook"
-  ],
-  "require_by_campaign": {
-   "4086413": [
-    "firstName",
-    "listing_name",
-    "outreach_hook"
-   ]
-  }
- },
  "Property Management / Owner-operator / 51-250 / C-suite / Executive / Owner / no-track": {
   "campaigns": [
    "4086413",
@@ -69,10 +52,27 @@
    "outreach_hook"
   ],
   "require_by_campaign": {
+   "4086413": [
+    "firstName",
+    "listing_name",
+    "outreach_hook"
+   ],
    "4091646": [
     "firstName",
     "outreach_hook"
-   ],
+   ]
+  }
+ },
+ "Property Management / Third-party PM / 11-50 / C-suite / Executive / Owner / no-track": {
+  "campaigns": [
+   "4086413"
+  ],
+  "require": [
+   "firstName",
+   "listing_name",
+   "outreach_hook"
+  ],
+  "require_by_campaign": {
    "4086413": [
     "firstName",
     "listing_name",
@@ -115,14 +115,14 @@
  "people": [
   "128cb8d6-4e88-41da-8282-f25fda7d6df8",
   "2e2ebeb8-2b69-45d0-a1f8-0b463a3a4f0e",
+  "333e3c54-688e-47d8-acf2-7c5e81f55118",
   "3ddfefa5-a2bd-434d-b415-ea94dbf75f6b",
   "459b9f42-44eb-4d03-81f5-3160a003b58e",
   "4645cc0a-a2b5-4713-acc1-428c663d8164",
   "55a5b091-75b3-4376-b28d-30c68dbf8aae",
   "71bdd704-6645-4411-8c03-f1f3b963995b",
   "7707c6b0-61e9-434f-8b4b-1ae700077ce4",
-  "78a48e70-3984-479c-89c1-a851c17d7d19",
-  "7df36a94-2ffb-494c-a017-f07a6fa43ea2"
+  "78a48e70-3984-479c-89c1-a851c17d7d19"
  ],
  "channels": {
   "4091654": "Email",
@@ -139,9 +139,9 @@
   "55a5b091-75b3-4376-b28d-30c68dbf8aae": "Email",
   "128cb8d6-4e88-41da-8282-f25fda7d6df8": "Email",
   "4645cc0a-a2b5-4713-acc1-428c663d8164": "Email",
-  "7df36a94-2ffb-494c-a017-f07a6fa43ea2": "Email",
   "78a48e70-3984-479c-89c1-a851c17d7d19": "Email",
   "459b9f42-44eb-4d03-81f5-3160a003b58e": "Email",
+  "333e3c54-688e-47d8-acf2-7c5e81f55118": "Email",
   "7707c6b0-61e9-434f-8b4b-1ae700077ce4": "Email",
   "3ddfefa5-a2bd-434d-b415-ea94dbf75f6b": "Email",
   "71bdd704-6645-4411-8c03-f1f3b963995b": "Email"
@@ -151,9 +151,9 @@
   "55a5b091-75b3-4376-b28d-30c68dbf8aae": "4091656",
   "128cb8d6-4e88-41da-8282-f25fda7d6df8": "4091659",
   "4645cc0a-a2b5-4713-acc1-428c663d8164": "4091660",
-  "7df36a94-2ffb-494c-a017-f07a6fa43ea2": "4086413",
-  "78a48e70-3984-479c-89c1-a851c17d7d19": "4091646",
-  "459b9f42-44eb-4d03-81f5-3160a003b58e": "4086413",
+  "78a48e70-3984-479c-89c1-a851c17d7d19": "4086413",
+  "459b9f42-44eb-4d03-81f5-3160a003b58e": "4091646",
+  "333e3c54-688e-47d8-acf2-7c5e81f55118": "4086413",
   "7707c6b0-61e9-434f-8b4b-1ae700077ce4": "4091651",
   "3ddfefa5-a2bd-434d-b415-ea94dbf75f6b": "4091647",
   "71bdd704-6645-4411-8c03-f1f3b963995b": "4091651"
@@ -165,8 +165,11 @@
   "128cb8d6-4e88-41da-8282-f25fda7d6df8": {
    "listing_name": "the Lenox floor plan at Wellington Place"
   },
-  "459b9f42-44eb-4d03-81f5-3160a003b58e": {
-   "listing_name": "the A1 1-bed at Legacy Union Square"
+  "78a48e70-3984-479c-89c1-a851c17d7d19": {
+   "listing_name": "a unit at William Flats"
+  },
+  "333e3c54-688e-47d8-acf2-7c5e81f55118": {
+   "listing_name": "14th Street Apartments"
   },
   "7707c6b0-61e9-434f-8b4b-1ae700077ce4": {
    "listing_name": "the A1 1-bed at Legacy Union Square"
@@ -178,7 +181,8 @@
  "person_vars_expire": {
   "2e2ebeb8-2b69-45d0-a1f8-0b463a3a4f0e": "2026-10-15",
   "128cb8d6-4e88-41da-8282-f25fda7d6df8": "2026-10-15",
-  "459b9f42-44eb-4d03-81f5-3160a003b58e": "2026-10-15",
+  "78a48e70-3984-479c-89c1-a851c17d7d19": "2026-10-15",
+  "333e3c54-688e-47d8-acf2-7c5e81f55118": "2026-10-15",
   "7707c6b0-61e9-434f-8b4b-1ae700077ce4": "2026-10-15",
   "71bdd704-6645-4411-8c03-f1f3b963995b": "2026-10-15"
  }
