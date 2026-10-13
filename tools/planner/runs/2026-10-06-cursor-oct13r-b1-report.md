@@ -15,4 +15,4 @@ b1's 20 enrolled people were not picked again.
 | Content-lane picks (template, go out with approval) | 2 |
 | Held | 2 Paramount picks (William Flats listing is 133 days old, over the 70-day rule); 1 with a one-letter first name ("B", VP Residential); 1 without a hook |
 | Writing | Claude (Opus openers, hook writer and judge; Sonnet research); judge rewrote both hooks for clarity |
-| Spend | finder about $1.40 for the re-search, lookups $0.02, Exa small |
+| Spend | finder $1.37 for the re-search, lookups $0.02 |
