@@ -40,6 +40,8 @@ python3 $X/batch.py go prepare
 python3 $X/batch.py wait            # block on it: set the terminal wait to 600000 ms
 ```
 
+Every batch has its own LABEL; `init` refuses one another batch already used.
+
 `wait` returns within 9 minutes: **exit 3 = still running, call `wait` again** (as many
 times as it takes; the email-lookup stage can take an hour). Exit 0 = the stage is done
 and the output lists the next stage and any `TASK` with its prompt files. Exit 1 =

@@ -611,6 +611,17 @@ def cmd_init(a) -> int:
                      'notes': []},
          'created': now()}
     s['final']['emailable'] = f'{RUNS}/{a.plan_date}-{B}-final-research-emailable.json'
+    # One label = one batch: the pre-check, the finder job list and the bank are
+    # named by the label, so a second batch on it would be refused by the finder
+    # (cursor-oct13-b2, 10-13) or silently skip its bank.
+    used = (glob.glob(os.path.join(ROOT, 'tools/finder/runs', f'*-{a.label}-precheck*'))
+            + glob.glob(os.path.join(ROOT, 'tools/ingest/runs', f'*-{a.label}-bank*'))
+            + glob.glob(os.path.join(ROOT, RUNS, f'{a.plan_date}-{a.label}-b*-cohort.txt')))
+    used = [u for u in used if f'{a.label}-{a.batch}-cohort' not in u]
+    if used and not a.force:
+        print(f'label {a.label} is already used by another batch ({os.path.relpath(used[0], ROOT)}): '
+              f'every batch needs a new --label, e.g. {a.label}-2')
+        return 1
     if os.path.exists(state_path(s)) and not a.force:
         print(f'state exists: {os.path.relpath(state_path(s), ROOT)} (use --force to start over)')
         return 1
