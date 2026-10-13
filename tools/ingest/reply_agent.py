@@ -3962,7 +3962,10 @@ class Agent:
             return {"action": "failed", "error": self._fail(state, str(e))["error"]}
         except Exception as e:
             return {"action": "failed", "error": self._fail(state, f"unexpected {type(e).__name__}")["error"]}
-        text = compose(opening, avail["block"] if avail["link"] else "")
+        # The times first, then the academy line (Luka, 2026-10-13: "put the in
+        # the mean time AFTER the calendar pieces").
+        text = compose(opening, "\n\n".join(p for p in (avail["block"] if avail["link"] else "",
+                                                       chase_mod.code_line(key, url)) if p))
         unchecked = bool(cal_note) and cal_note != "checked"
         reasons = ([f"chase touch {touch}: draft only"]
                    + text_guards(text, intent="later", asset_value="",
@@ -13465,11 +13468,12 @@ def chase_selftest() -> list[str]:
            == [(1, "academy_url", academy)] and st_bill.get("sent_urls") == [guest], failures)
     bill_text = str(bill_draft.get("reply_text") or "")
     bill_tail = bill_text.split(chase_mod.ACADEMY_LINE, 1)[-1]
-    _check("Luka 2026-10-13 (Clint, Greg): touch 1 = the model's lines, then the academy in his words with the "
-           "link below, then the times block (his booking link + 'send me your calendar link'), then Best, Luka",
-           chase_mod.ACADEMY_LINE in bill_text and bill_text.index(chase_mod.ACADEMY_LINE) > 0
-           and bill_tail.lstrip().startswith(academy) and cal_mod.HOSPITABLE_LINE in bill_tail
-           and "cal.com/" in bill_tail and bill_text.rstrip().endswith("Best,\nLuka")
+    bill_head = bill_text.split(chase_mod.ACADEMY_LINE, 1)[0]
+    _check("Luka 2026-10-13 (Clint, Greg): touch 1 = the model's lines, then the times block (his booking link + "
+           "'send me your calendar link'), then the academy in his words with the link below, then Best, Luka",
+           chase_mod.ACADEMY_LINE in bill_text and cal_mod.HOSPITABLE_LINE in bill_head
+           and "cal.com/" in bill_head and academy not in bill_head
+           and bill_tail.strip() == f"{academy}\n\nBest,\nLuka"
            and "here are the free lessons" not in bill_text, failures)
     _check("touch_target: our latest SENT queued (time null) -> no target, the reason says queued",
            queued_target[0] is None and "queued" in queued_target[1]

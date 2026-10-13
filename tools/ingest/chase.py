@@ -587,10 +587,12 @@ def sync_extra(state: dict) -> dict:
 # ──────────────────────────────────────────────────────────────── the touch
 
 def code_line(key: str | None, url: str) -> str:
-    """The asset line code writes after the model's lines, its link on the
-    next line, or "" (the model writes its own link line). The academy only:
-    Luka's words (`ACADEMY_LINE`, 2026-10-13)."""
-    return f"{ACADEMY_LINE}\n{url}" if key == "academy_url" and url else ""
+    """The asset line code writes, its link as the next paragraph, or ""
+    (the model writes its own link line). The academy only: Luka's words
+    (`ACADEMY_LINE`, 2026-10-13). It goes AFTER the times block, right
+    before the sign-off (Luka: "the focus ... should be the calendar
+    pieces")."""
+    return f"{ACADEMY_LINE}\n\n{url}" if key == "academy_url" and url else ""
 
 
 def touch_prompt(touch: int, key: str | None, url: str, *, last_email: str | None = None,
@@ -607,8 +609,8 @@ def touch_prompt(touch: int, key: str | None, url: str, *, last_email: str | Non
     lines.append("What this touch brings (code chose it; follow it exactly):")
     by_code = bool(code_line(key, url))
     if by_code:
-        link_rule = (f"Code adds one line about {label} and its link right after your lines: never mention "
-                     "it, never write a link.")
+        link_rule = (f"Code adds one line about {label} and its link at the end, after the times: never "
+                     "mention it, never write a link.")
     if touch == 1:
         lines.append("- A short bump that picks up the thread, then the ask for the call. "
                      + (link_rule if by_code else f"Write this link exactly once: {url} ({label})." if url
@@ -639,15 +641,13 @@ def _strip_signoff(text: str) -> str:
 
 def finish_text(text: str, touch: int, url: str, key: str | None = None) -> str:
     """The model's lines, made to carry what the touch must: touch 1/2 its
-    link (the academy as `code_line`, after the lines), touch 4 the stop
-    line as its last line (added by code when the model left it out). No
-    sign-off (`compose` adds it); the times block is `compose`'s too."""
+    link (not the academy: `code_line` goes after the times block), touch 4
+    the stop line as its last line (added by code when the model left it
+    out). No sign-off (`compose` adds it)."""
     text = _strip_signoff(text)
     if not text:
         return ""
-    if touch in (1, 2) and code_line(key, url):
-        text = text.rstrip() + "\n" + code_line(key, url)
-    elif touch in (1, 2) and url and url not in text:
+    if touch in (1, 2) and url and not code_line(key, url) and url not in text:
         text += "\n" + url
     if touch == MAX_TOUCHES:
         last = text.rstrip().splitlines()[-1].strip().rstrip(".!").lower()
