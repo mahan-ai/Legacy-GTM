@@ -1,0 +1,46 @@
+{
+ "label": "cursor-oct13",
+ "batch": "b2",
+ "B": "cursor-oct13-b2",
+ "plan_date": "2026-10-06",
+ "today": "2026-10-13",
+ "plan_today": "2026-10-13",
+ "cohort": "tools/planner/runs/2026-10-06-cursor-oct13-b2-cohort.txt",
+ "max_rounds": 6,
+ "budget": 2.0,
+ "skip_sweep": false,
+ "sheet_snapshot": "tools/planner/runs/2026-10-13-cursor-oct13-sheet-snapshot.json",
+ "no_push": false,
+ "push_main": true,
+ "final": {
+  "plan": "tools/planner/runs/2026-10-06-cursor-oct13-b2-final-plan.json",
+  "routing": "tools/planner/runs/2026-10-06-cursor-oct13-b2-final-routing.json",
+  "research": "tools/planner/runs/2026-10-06-cursor-oct13-b2-final-research.json",
+  "emailable": "tools/planner/runs/2026-10-06-cursor-oct13-b2-final-research-emailable.json"
+ },
+ "stages": {
+  "prepare": {
+   "status": "failed",
+   "started": "2026-10-13T16:54:11Z",
+   "pid": 3633,
+   "ended": "2026-10-13T16:57:06Z",
+   "error": "context/process/workflows/batch/pick.py --label cursor-oct13 exited 1:\nfresh ranked: 51-250 160, 11-50 140; pre-checking 35\n[identity] /workspace/tools/finder/runs/2026-10-13-cursor-oct13-precheck-identity.csv already exists; pick a new --label\nTraceback (most recent call last):\n  File \"/workspace/context/process/workflows/batch/pick.py\", line 121, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/workspace/context/process/workflows/batch/pick.py\", line 82, in main\n    subprocess.run([sys.executable, '-m', 'tools.finder', 'identity', '--accounts-file', cfile, '--label', pre], check=True)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/usr/bin/python3', '-m', 'tools.finder', 'identity', '--accounts-file', 'tools/planner/runs/2026-10-06-cursor-oct13-candidates.json', '--label', 'cursor-oct13-precheck']' returned non-zero exit status 2."
+  }
+ },
+ "facts": [],
+ "listings": [],
+ "tasks": [],
+ "next": "prepare",
+ "current": "prepare",
+ "contact": {
+  "rounds": 0,
+  "rounds_attempted": 0,
+  "spend": 0.0,
+  "found": 0,
+  "failed": 0,
+  "by_round": [],
+  "notes": []
+ },
+ "created": "2026-10-13T16:54:11Z",
+ "updated": "2026-10-13T16:57:06Z"
+}

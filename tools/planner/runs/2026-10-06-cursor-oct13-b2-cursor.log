@@ -1,0 +1,21 @@
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-13T16:54:11Z]
+sweep  arrived 11086  passed 0  stopped 11086
+close  arrived 0  passed 0  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-13-sweep-completed.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct13 --batches b2 --plan-date 2026-10-06 --apply   [2026-10-13T16:55:04Z]
+fresh ranked: 51-250 160, 11-50 140; pre-checking 35
+[identity] /workspace/tools/finder/runs/2026-10-13-cursor-oct13-precheck-identity.csv already exists; pick a new --label
+Traceback (most recent call last):
+  File "/workspace/context/process/workflows/batch/pick.py", line 121, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/context/process/workflows/batch/pick.py", line 82, in main
+    subprocess.run([sys.executable, '-m', 'tools.finder', 'identity', '--accounts-file', cfile, '--label', pre], check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-m', 'tools.finder', 'identity', '--accounts-file', 'tools/planner/runs/2026-10-06-cursor-oct13-candidates.json', '--label', 'cursor-oct13-precheck']' returned non-zero exit status 2.
+[exit 1]
