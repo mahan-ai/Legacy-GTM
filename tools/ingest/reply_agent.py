@@ -163,6 +163,15 @@ AUTO_INTENTS = frozenset({"yes", "later"})
 # (`assets.json` -> `calendars`), and for sales also the tour video.
 SEND_ACTION_ID = "fastreply_send"
 OPEN_ACTION_ID = "fastreply_open"
+# Edit (Luka, 2026-10-13: "is there a way that i can edit in there?"): the
+# button opens a modal (Vercel opens it at once, the agent fills the text);
+# its Save comes back as a view_submission. Every edit is kept under
+# `reply-edits/` so Luka's changes can be read in bulk ("so we can get a
+# feel for how i like to change content").
+EDIT_ACTION_ID = "fastreply_edit"
+EDIT_CALLBACK_ID = "fastreply_edit"
+EDIT_BLOCK_ID, EDIT_INPUT_ID = "draft_text", "text"
+EDIT_MAX_CHARS = 3000
 MAX_REPLY_CHARS = 1600   # the opening + the availability block + sign-off
 MAX_MESSAGE_CHARS = 4000
 MAX_THREAD_MESSAGES = 30
@@ -1200,12 +1209,69 @@ def draft_blocks(intent: str, reason: str, text: str, draft_id: str | None,
                         "confirm": {"type": "plain_text", "text": "Send"},
                         "deny": {"type": "plain_text", "text": "Cancel"}},
         })
+    if draft_id:
+        elements.append({"type": "button", "action_id": EDIT_ACTION_ID, "value": draft_id,
+                         "text": {"type": "plain_text", "text": "Edit"}})
     if app_url:
         elements.append({"type": "button", "action_id": OPEN_ACTION_ID, "url": app_url,
                          "text": {"type": "plain_text", "text": "Open in Smartlead"}})
     if elements:
         blocks.append({"type": "actions", "elements": elements})
     return "Draft reply needs your OK", blocks
+
+
+def edit_body(reply_text: str) -> str:
+    """What the Edit box shows: the draft without its "Best,\nLuka" (Save
+    puts it back)."""
+    text = str(reply_text or "").rstrip()
+    return text[: -len(SIGN_OFF)].rstrip() if text.endswith(SIGN_OFF) else text
+
+
+def edited_text(body: str) -> str:
+    """The draft after Save: Slack's text, line endings normalised, the
+    sign-off added back unless Luka wrote his own."""
+    text = "\n".join(line.rstrip() for line in str(body or "").replace("\r\n", "\n").split("\n")).strip()
+    if not text:
+        return ""
+    return text if wrote_signoff(text) else f"{text}\n\n{SIGN_OFF}"
+
+
+def edit_diff(before: str, after: str) -> tuple[list[str], list[str]]:
+    """(removed lines, added lines), blank lines ignored: the readable part
+    of an edit record."""
+    import difflib
+    a = [line for line in str(before or "").splitlines() if line.strip()]
+    b = [line for line in str(after or "").splitlines() if line.strip()]
+    removed, added = [], []
+    for op in difflib.ndiff(a, b):
+        if op.startswith("- "):
+            removed.append(op[2:])
+        elif op.startswith("+ "):
+            added.append(op[2:])
+    return removed, added
+
+
+def edit_view(draft_id: str, body: str, *, first: str, intent: str) -> dict:
+    """The filled Edit modal (the agent's views.update over Vercel's
+    loading view)."""
+    return {"type": "modal", "callback_id": EDIT_CALLBACK_ID, "private_metadata": draft_id,
+            "title": {"type": "plain_text", "text": "Edit draft"},
+            "submit": {"type": "plain_text", "text": "Save"},
+            "close": {"type": "plain_text", "text": "Cancel"},
+            "blocks": [
+                _context(events_mod._mrkdwn(f"To {first} · {intent} · \"Best, Luka\" is added back on Save")),
+                {"type": "input", "block_id": EDIT_BLOCK_ID,
+                 "label": {"type": "plain_text", "text": "Email"},
+                 "element": {"type": "plain_text_input", "action_id": EDIT_INPUT_ID, "multiline": True,
+                             "max_length": EDIT_MAX_CHARS, "initial_value": body[:EDIT_MAX_CHARS]}}]}
+
+
+def edit_closed_view(why: str) -> dict:
+    """The modal when the draft can no longer be edited."""
+    return {"type": "modal", "callback_id": EDIT_CALLBACK_ID,
+            "title": {"type": "plain_text", "text": "Edit draft"},
+            "close": {"type": "plain_text", "text": "Close"},
+            "blocks": [_section(events_mod._mrkdwn(why))]}
 
 
 # Threads whose parent is the compact 2-line one (no alert, no reply text).
@@ -1806,6 +1872,9 @@ class Slack:
     def update(self, channel: str, ts: str, text: str, blocks: list) -> None:
         self._api("chat.update", {"channel": channel, "ts": ts, "text": str(text or "-")[:3000],
                                   "blocks": validate_blocks(blocks)})
+
+    def views_update(self, view_id: str, view: dict) -> None:
+        self._api("views.update", {"view_id": view_id, "view": view})
 
     def delete(self, channel: str, ts: str) -> None:
         """The bot's own message (chat:write covers it)."""
@@ -5444,6 +5513,10 @@ class Agent:
         if draft_id:
             moment = ctx.get("reply_moment")
             draft = {"id": draft_id, "status": "pending", "lead_email": state["lead_email"],
+                     # The context lines under the text (follow-up date, pointer,
+                     # CC), so an Edit re-renders the message whole (2026-10-13).
+                     "context_blocks": [b for b in blocks[2:] if b.get("type") == "context"],
+                     "first": first, "book_label": (book or {}).get("label"),
                      "reply_time": _iso(moment) if moment else None,
                      "lead_name": name, "campaign_id": ctx["campaign_id"],
                      "channel": state["channel"], "thread_ts": state["thread_ts"],
@@ -6471,9 +6544,16 @@ class Agent:
     def handle_action(self, payload: dict) -> dict:
         started = time.monotonic()
         kind, value, user = parse_action(payload)
+        if (payload or {}).get("type") == "view_submission":
+            kind, value = "edit_save", str(payload.get("draft_id") or "") or None
+            user = str(((payload.get("user") or {}).get("name")) or "someone")
         try:
             if kind == "send":
                 result = self._handle_action(value, user)
+            elif kind == "edit_open":
+                result = self._handle_edit_open(value, str(payload.get("view_id") or ""), user)
+            elif kind == "edit_save":
+                result = self._handle_edit_save(value, str(payload.get("text") or ""), user)
             elif kind in ("ref_approve", "ref_skip", "ref_level"):
                 result = self._handle_referral_action(kind, value, user)
             elif kind in ("unsub", "unsub_no"):
@@ -6628,6 +6708,122 @@ class Agent:
                 "offered": cal_mod.offered_record(days, cal, link, lane=offered.get("lane"), at=now,
                                                   lead_tz=lead_tz),
                 "times_refreshed_at": _iso(now)}, ""
+
+    def edits_key(self, draft_id: str, at: str, n: int) -> str:
+        return f"{self.config.prefix}reply-edits/{at[:10]}/{draft_id}-{n}.json"
+
+    def _handle_edit_open(self, draft_id: str | None, view_id: str, user: str) -> dict:
+        """Fill the Edit modal Vercel just opened (view `view_id`) with the
+        draft's text, or say why it can't be edited."""
+        if not draft_id or not view_id:
+            return {"ok": False, "action": "edit_open_bad_payload"}
+        try:
+            draft = self.store.get(self.draft_key(draft_id))
+        except Exception as e:
+            return {"ok": False, "action": "state_unreadable", "error": type(e).__name__}
+        if not draft:
+            view = edit_closed_view("This draft is gone (an old or a dev draft). Nothing to edit.")
+        elif draft.get("status") != "pending":
+            view = edit_closed_view(f"This draft is {draft.get('status')}: it can't be edited any more. "
+                                    "Use the newest draft in the thread.")
+        else:
+            view = edit_view(draft_id, edit_body(draft.get("reply_text") or ""),
+                             first=str(draft.get("first") or _first_name(draft.get("lead_name") or "")
+                                       or draft.get("lead_email") or ""),
+                             intent=str(draft.get("intent") or "reply"))
+        try:
+            self.slack.views_update(view_id, view)
+        except ReplyAgentError as e:
+            self.log(kind="slack_error", lead=(draft or {}).get("lead_email"), error=str(e))
+            return {"ok": False, "action": "edit_open_failed", "error": str(e)[:120]}
+        return {"ok": True, "action": "edit_opened" if draft and draft.get("status") == "pending"
+                else "edit_closed", "draft_id": draft_id}
+
+    def _handle_edit_save(self, draft_id: str | None, body: str, user: str) -> dict:
+        """Save the modal's text onto the pending draft (what Send sends),
+        re-render the draft message with an "Edited by" line, and keep the
+        edit (before, after, the changed lines) under `reply-edits/`. A
+        draft being sent, sent or replaced is never changed."""
+        if not draft_id:
+            return {"ok": False, "action": "edit_save_bad_payload"}
+        try:
+            draft = self.store.get(self.draft_key(draft_id))
+        except Exception as e:
+            return {"ok": False, "action": "state_unreadable", "error": type(e).__name__}
+        if not draft:
+            return {"ok": True, "action": "noop", "status": "unknown_draft"}
+        where = {"channel": draft.get("channel"), "thread_ts": draft.get("thread_ts")}
+        if draft.get("status") != "pending":
+            note = (f"\u270F\uFE0F Edit not saved: this draft is {draft.get('status')}. "
+                    "Use the newest draft in the thread.")
+            self._post_in_thread(where, note, [_context(note)])
+            return {"ok": True, "action": "noop", "status": draft.get("status")}
+        before, after = str(draft.get("reply_text") or ""), edited_text(body)
+        if not after:
+            return {"ok": True, "action": "noop", "status": "empty"}
+        if after == before:
+            return {"ok": True, "action": "noop", "status": "unchanged"}
+        at = _iso(self.now())
+        try:
+            thread = self.store.get(self.thread_key(draft["lead_email"])) or {}
+        except Exception:
+            thread = {}
+        lane = lane_of(thread.get("campaign_name"))
+        problems = text_guards(after, intent="edited", asset_value="",
+                               allowed_links=lane_allowed_links(lane, self.config.assets) | {
+                                   str((draft.get("offered") or {}).get("link") or "")},
+                               company_names=turn_companies(state=thread))
+        removed, added = edit_diff(before, after)
+        record = {"draft_id": draft_id, "at": at, "by": user, "lead_email": draft.get("lead_email"),
+                  "lead_name": draft.get("lead_name"), "campaign_name": thread.get("campaign_name"),
+                  "lane": lane, "intent": draft.get("intent"), "chase_touch": draft.get("chase_touch"),
+                  "before": before, "after": after, "removed": removed, "added": added,
+                  "problems": problems}
+        draft["reply_text"] = after
+        draft.setdefault("edits", []).append({"at": at, "by": user, "removed": removed, "added": added})
+
+        def not_pending(base: dict, theirs: dict) -> str | None:
+            return None if theirs.get("status") == "pending" else f"the draft is {theirs.get('status')}"
+        why = self._claim(self.draft_key(draft_id), draft, "reply_text", check=not_pending,
+                          taken="another edit landed first")
+        if why is not None:
+            note = f"\u270F\uFE0F Edit not saved: {why}. Open Edit again on the newest text."
+            self._post_in_thread(where, note, [_context(events_mod._mrkdwn(note))])
+            return {"ok": True, "action": "noop", "status": why}
+        try:
+            self.store.put(self.edits_key(draft_id, at, len(draft["edits"])), record)
+        except Exception as e:
+            self.log(kind="edit_record_failed", draft=draft_id, error=type(e).__name__)
+        first = str(draft.get("first") or _first_name(draft.get("lead_name") or "") or "them")
+        fallback, blocks = draft_blocks(str(draft.get("intent") or "reply"), str(draft.get("reason") or ""),
+                                        after, draft_id, draft.get("app_url"), first,
+                                        book_label=draft.get("book_label") or (draft.get("book") or {}).get("label"))
+        for block in reversed(draft.get("context_blocks") or []):
+            blocks.insert(2, block)
+        line = f"\u270F\uFE0F Edited by {user} · {_display_time(self.now())}" + (
+            f" · check: {'; '.join(problems)}" if problems else "")
+        blocks.insert(2, _context(events_mod._mrkdwn(line)))
+        if draft.get("message_ts"):
+            try:
+                self.slack.update(draft["channel"], draft["message_ts"], fallback, blocks)
+            except ReplyAgentError as e:
+                self.log(kind="slack_error", lead=draft.get("lead_email"), error=str(e))
+        self.log(kind="draft_edited", lead=draft.get("lead_email"), draft=draft_id, by=user,
+                 removed=len(removed), added=len(added), problems=problems)
+        return {"ok": True, "action": "edited", "draft_id": draft_id, "problems": problems}
+
+    def list_edits(self, days: int = 30) -> list[dict]:
+        """Every saved edit of the last `days` days, oldest first (the
+        `edits` command: Luka's changes, read in bulk)."""
+        since = (self.now() - timedelta(days=days)).date().isoformat()
+        out = []
+        for key in self.store.list(f"{self.config.prefix}reply-edits/"):
+            day = key.rsplit("/", 2)[-2] if key.count("/") >= 2 else ""
+            if day >= since:
+                rec = self.store.get(key)
+                if rec:
+                    out.append(rec)
+        return sorted(out, key=lambda r: str(r.get("at") or ""))
 
     def _handle_action(self, draft_id: str, user: str) -> dict:
         try:
@@ -6796,7 +6992,8 @@ class Agent:
         return result
 
 
-ACTION_KINDS = {SEND_ACTION_ID: "send", BOOK_ACTION_ID: "send", REF_APPROVE_ACTION_ID: "ref_approve",
+ACTION_KINDS = {SEND_ACTION_ID: "send", BOOK_ACTION_ID: "send", EDIT_ACTION_ID: "edit_open",
+                REF_APPROVE_ACTION_ID: "ref_approve",
                 REF_SKIP_ACTION_ID: "ref_skip", REF_LEVEL_ACTION_ID: "ref_level"}
 # The "Unsubscribe?" card (2026-10-09): Unsubscribe / Not an opt-out. No new
 # card is posted (Luka, 2026-10-09); an old one's buttons still work.
@@ -9131,6 +9328,62 @@ def selftest() -> list[str]:
         rC = a35.handle_action({"type": "block_actions", "user": {"name": "luka"},
                                 "actions": [{"action_id": SEND_ACTION_ID, "value": d1}]})
         click_calls = f35.calls[calls_c:]
+        # Edit (Luka, 2026-10-13): the modal fills with the draft (no sign-off),
+        # Save changes what Send sends, re-renders with an "Edited by" line, and
+        # keeps the edit under reply-edits/ for review in bulk.
+        aE, fE, sE = make()
+        fE.history = history(text="How does the setup work?")
+        fE.model_outputs = [question_out]
+        rE = aE.handle_reply(event(mid="<ed1@mail.com>", text="How does the setup work?",
+                                   positive=False, needs=True))
+        dE = rE.get("draft_id") or "x"
+        draftE = dict(sE.data.get(aE.draft_key(dE)) or {})
+        postE = next((p_ for p_ in fE.slack("chat.postMessage")
+                      if any(b.get("type") == "actions" for b in p_["body"]["blocks"])), {"body": {"blocks": []}})
+        edit_buttons = [e.get("action_id") for b in postE["body"]["blocks"] if b.get("type") == "actions"
+                        for e in b.get("elements", [])]
+        rOpen = aE.handle_action({"type": "block_actions", "user": {"name": "luka"}, "view_id": "V1",
+                                  "actions": [{"action_id": EDIT_ACTION_ID, "value": dE}]})
+        opened = ((fE.slack("views.update") or [{}])[-1].get("body") or {})
+        initial = ((((opened.get("view") or {}).get("blocks") or [{}, {}])[1].get("element")) or {}) \
+            .get("initial_value", "")
+        paras = edit_body(draftE.get("reply_text") or "").split("\n\n")
+        new_body = "\n\n".join(paras[1:]) if len(paras) > 1 else "Edited."
+        calls_e = len(fE.calls)
+        rSave = aE.handle_action({"type": "view_submission", "user": {"name": "luka"}, "draft_id": dE,
+                                  "text": new_body.replace("\n", "\r\n")})
+        draftE2 = dict(sE.data.get(aE.draft_key(dE)) or {})
+        updE = [c for c in fE.calls[calls_e:] if c["url"].endswith("chat.update")]
+        updE_text = json.dumps((updE or [{}])[-1].get("body") or {})
+        listedE = aE.list_edits()
+        rSendE = aE.handle_action({"action": "send", "draft_id": dE, "user_name": "luka"})
+        sentE = str((((fE.sends() or [{}])[-1]).get("body") or {}).get("email_body") or "")
+        rLate = aE.handle_action({"type": "view_submission", "user": {"name": "luka"}, "draft_id": dE,
+                                  "text": "Too late."})
+        _check("Edit: every draft carries Send, then Edit; the button opens the modal filled with the draft "
+               "without 'Best, Luka'",
+               edit_buttons[:2] == [SEND_ACTION_ID, EDIT_ACTION_ID] and rOpen.get("action") == "edit_opened"
+               and opened.get("view_id") == "V1" and initial == edit_body(draftE.get("reply_text") or "")
+               and not initial.endswith("Luka") and (opened.get("view") or {}).get("private_metadata") == dE,
+               failures)
+        _check("Edit Save: the draft (what Send sends) becomes Luka's text + 'Best, Luka', the message is "
+               "re-rendered with 'Edited by luka' and keeps Send + Edit; the edit is kept with its removed line",
+               rSave.get("action") == "edited" and draftE2.get("reply_text") == edited_text(new_body)
+               and draftE2["reply_text"].endswith("\n\n" + SIGN_OFF) and "\r" not in draftE2["reply_text"]
+               and "Edited by luka" in updE_text and EDIT_ACTION_ID in updE_text and SEND_ACTION_ID in updE_text
+               and len(listedE) == 1 and listedE[0].get("removed") == [paras[0]]
+               and listedE[0].get("before") == draftE.get("reply_text")
+               and listedE[0].get("after") == draftE2.get("reply_text") and listedE[0].get("by") == "luka",
+               failures)
+        _check("Edit then Send: Smartlead gets the edited text; an edit after the send is refused, nothing changed",
+               rSendE.get("action") == "sent" and text_to_html(draftE2.get("reply_text") or "") in sentE
+               and text_to_html(paras[0]) not in sentE and rLate.get("action") == "noop"
+               and (sE.data.get(aE.draft_key(dE)) or {}).get("reply_text") == draftE2.get("reply_text"),
+               failures)
+        _check("edit_body / edited_text / edit_diff: the sign-off round-trips; Luka's own sign-off is kept",
+               edited_text(edit_body("Hi\n\nBest,\nLuka")) == "Hi\n\nBest,\nLuka"
+               and edited_text("Hi\n\nThanks,\nLuka") == "Hi\n\nThanks,\nLuka" and edited_text("  ") == ""
+               and edit_diff("a\n\nb\n\nc", "a\n\nc\n\nd") == (["b"], ["d"]), failures)
         # an auto-send supersedes an open draft too
         a36, f36, s36 = make(**sheet_cfg)
         f36.history = history(text="How does the setup work?")
@@ -10083,10 +10336,10 @@ def selftest() -> list[str]:
            r2.get("decision") == "draft" and len(drafts2) == 1 and draft_posts
            and draft_posts[0]["body"]["blocks"][-1]["elements"][0]["value"] == r2.get("draft_id"),
            failures)
-    _check("buttons: Send (fastreply_send) + Open in Smartlead (url)",
+    _check("buttons: Send (fastreply_send) + Edit (fastreply_edit, 2026-10-13) + Open in Smartlead (url)",
            draft_posts and [e.get("action_id") for e in draft_posts[0]["body"]["blocks"][-1]["elements"]]
-           == [SEND_ACTION_ID, OPEN_ACTION_ID]
-           and draft_posts[0]["body"]["blocks"][-1]["elements"][1].get("url"), failures)
+           == [SEND_ACTION_ID, EDIT_ACTION_ID, OPEN_ACTION_ID]
+           and draft_posts[0]["body"]["blocks"][-1]["elements"][2].get("url"), failures)
     _check("nothing sent to Smartlead for a question", sends_after_r2 == 0, failures)
 
     print("follow-up reply in an existing thread")
@@ -13757,6 +14010,30 @@ def cmd_reactions(args) -> int:
     return 0 if r.get("ok") and not r.get("failed") else 1
 
 
+def format_edits(edits: list[dict]) -> str:
+    """One block per edit: who, when, which draft, the lines removed (-)
+    and added (+)."""
+    out = []
+    for e in edits:
+        head = (f"{str(e.get('at') or '')[:16]} · {e.get('by')} · {e.get('lead_name') or e.get('lead_email')} · "
+                f"{e.get('lane') or '-'} · {e.get('intent') or ''}")
+        lines = [head] + [f"  - {x}" for x in e.get("removed") or []] + [f"  + {x}" for x in e.get("added") or []]
+        if e.get("problems"):
+            lines.append(f"  ! {'; '.join(e['problems'])}")
+        out.append("\n".join(lines))
+    return "\n\n".join(out) if out else "no edits saved yet"
+
+
+def cmd_edits(args) -> int:
+    """Luka's saved Slack draft edits (Edit button, 2026-10-13), read in bulk."""
+    r = _invoke(_agent_function(args.env), {"kind": "edits", "days": args.days})
+    if not r.get("ok"):
+        print(f"failed: {r.get('error') or r}")
+        return 1
+    print(json.dumps(r["edits"], indent=2) if args.json else format_edits(r["edits"]))
+    return 0
+
+
 def cmd_objection_stats(args) -> int:
     r = _invoke(_agent_function(args.env), {"kind": "objection_stats"})
     rate = r.get("rate")
@@ -13883,6 +14160,10 @@ def main(argv: list[str] | None = None) -> int:
                                           "(dry unless --apply)")
     rx.add_argument("--env", choices=("dev", "prod"), required=True)
     rx.add_argument("--apply", action="store_true")
+    ed = sub.add_parser("edits", help="Luka's saved Slack draft edits: what he removed and added (read-only)")
+    ed.add_argument("--env", choices=("dev", "prod"), required=True)
+    ed.add_argument("--days", type=int, default=30)
+    ed.add_argument("--json", action="store_true", help="the full records (before / after)")
     o = sub.add_parser("objection-stats", help="objection replies: drafted / sent / re-engaged / rate")
     o.add_argument("--env", choices=("dev", "prod"), required=True)
     hl = sub.add_parser("health", help="last fastreply log, open drafts, errors in 24 h (read-only)")
@@ -13911,6 +14192,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_chase(args)
     if args.cmd == "objection-stats":
         return cmd_objection_stats(args)
+    if args.cmd == "edits":
+        return cmd_edits(args)
     if args.cmd == "health":
         return cmd_health(args)
     if args.cmd == "rebuild-parents":

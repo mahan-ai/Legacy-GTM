@@ -658,7 +658,32 @@ empty = referrals off), `REFERRAL_LANES` (default `sales`),
 `EXA_API_KEY` (title lookup for a referred person). Ingest
 Lambda: `REPLY_AGENT_FUNCTION`, `WEBHOOK_SEEN_PREFIX` (default
 `webhook-seen/`), `DEV_FIXTURES`. Vercel: `REPLY_AGENT_FUNCTION`,
-`SLACK_SIGNING_SECRET`.
+`SLACK_SIGNING_SECRET`, `SLACK_BOT_TOKEN` (opens the Edit modal, 2026-10-13).
+
+**Edit (Luka, 2026-10-13: "is there a way that i can edit in there?").**
+Every draft carries Send, then Edit. Slack's trigger_id lives 3 seconds,
+longer than a cold agent, so `api/slack-action.ts` opens a "Loading the
+draft…" modal itself (`views.open`) and hands the agent its view id; the
+agent fills it with the draft minus "Best, Luka" (`views.update`). Save
+comes back as a `view_submission` (an empty text is refused in the modal):
+the agent writes the text + "Best, Luka" onto the pending draft (a
+conditional write on `reply_text`, refused when the draft is being sent,
+sent or replaced), re-renders the message with "✏️ Edited by luka" (and
+any guard hit: a dash, an unknown link, a full company name) and keeps
+Send + Edit. Send then sends the edited text; stale times still refresh
+when the availability block is left intact. **Every edit is kept** (Luka:
+"save these changes so we can get a feel for how i like to change
+content"): `<prefix>reply-edits/<date>/<draft>-<n>.json` = lead, lane,
+intent / chase touch, before, after, the removed and added lines, guard
+hits. Read them in bulk:
+
+```bash
+python3 -m tools.ingest.reply_agent edits --env prod [--days 30] [--json]
+```
+
+Review them every so often with Luka and turn repeated edits into rules in
+`context/reply-agent/` (voice.md, the playbooks), each logged in
+`context/process/decisions.md`.
 
 **Dev vs prod.**
 

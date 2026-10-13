@@ -23,6 +23,7 @@ the env-built `reply_agent.Agent`, nothing else.
     {"kind": "reactions", "apply": bool}       from `reply_agent reactions` (status reactions backfill)
     {"kind": "add_followup", "lead", "campaign_id", "date", "apply"}  from `reply_agent add-followup`
     {"kind": "health"}                         from `reply_agent health` (read-only)
+    {"kind": "edits", "days": int}             from `reply_agent edits` (Luka's saved draft edits, read-only)
 
 Every invocation runs inside a `reply_agent.CrashGuard` (failure-alerts,
 2026-10-09): an exception that escapes, or the run still going 20 s before
@@ -173,6 +174,9 @@ def _handle(event: dict, context) -> dict:
     if kind == "health":
         # `reply_agent health`: last fastreply log, open drafts, errors in 24 h.
         return agent.health(read_logs=_read_own_logs)
+    if kind == "edits":
+        # `reply_agent edits`: every Slack Edit Luka saved (2026-10-13), for review in bulk.
+        return {"ok": True, "edits": agent.list_edits(days=int(event.get("days") or 30))}
     if kind == "rewrite_card":
         # `referrals rewrite-card --y EMAIL [--title T] [--apply]`: a pending card's email
         # written again under today's rules (problem first, 2026-10-12), updated in place.

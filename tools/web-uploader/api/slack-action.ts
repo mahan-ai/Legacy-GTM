@@ -20,6 +20,13 @@ import type { Req, Res } from './_lambda.js'
  * 3. Hand a trimmed payload to the reply-agent Lambda as an async invoke
  *    (REPLY_AGENT_FUNCTION) and answer 200 inside Slack's 3-second window.
  *    The agent sends through Smartlead and updates the Slack message itself.
+ * 4. Edit (Luka, 2026-10-13): the draft's Edit button. Slack's trigger_id
+ *    lives 3 seconds, longer than a cold agent, so this route opens a
+ *    "Loading" modal itself (views.open, SLACK_BOT_TOKEN) and hands the
+ *    agent its view id; the agent fills in the draft's text (views.update).
+ *    The modal's Save comes back here as a `view_submission`: an empty text
+ *    is refused in the modal, anything else goes to the agent (draft id +
+ *    text) and the 200 closes the modal.
  *
  * The raw-body read mirrors webhook.ts (same @vercel/node stream caveat and
  * the same Content-Length guard); kept local so the prod webhook route is
@@ -43,7 +50,52 @@ const ACTION_IDS = new Set([
   'fastreply_ref_level',
   'fastreply_unsub',
   'fastreply_unsub_no',
+  'fastreply_edit',
 ])
+const EDIT_ACTION_ID = 'fastreply_edit'
+const EDIT_CALLBACK_ID = 'fastreply_edit'
+const EDIT_BLOCK_ID = 'draft_text'
+const EDIT_INPUT_ID = 'text'
+
+/** The modal Slack shows at once; the agent replaces it with the draft. */
+export function loadingView(draftId: string): Record<string, unknown> {
+  return {
+    type: 'modal',
+    callback_id: EDIT_CALLBACK_ID,
+    private_metadata: draftId,
+    title: { type: 'plain_text', text: 'Edit draft' },
+    close: { type: 'plain_text', text: 'Cancel' },
+    blocks: [{ type: 'section', text: { type: 'mrkdwn', text: 'Loading the draft…' } }],
+  }
+}
+
+type SlackView = {
+  id?: string
+  callback_id?: string
+  private_metadata?: string
+  state?: { values?: Record<string, Record<string, { value?: string | null }>> }
+}
+
+/** The Edit modal's Save: (draft id, text), or null when it is not ours. */
+export function editSubmission(view: SlackView | undefined): { draftId: string; text: string } | null {
+  if (!view || view.callback_id !== EDIT_CALLBACK_ID || !view.private_metadata) return null
+  const text = view.state?.values?.[EDIT_BLOCK_ID]?.[EDIT_INPUT_ID]?.value ?? ''
+  return { draftId: view.private_metadata, text }
+}
+
+async function openLoadingView(token: string, triggerId: string, draftId: string): Promise<string | null> {
+  const r = await fetch('https://slack.com/api/views.open', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ trigger_id: triggerId, view: loadingView(draftId) }),
+  })
+  const body = (await r.json()) as { ok?: boolean; error?: string; view?: { id?: string } }
+  if (!body.ok || !body.view?.id) {
+    console.error(`slack-action: views.open failed: ${body.error ?? r.status}`)
+    return null
+  }
+  return body.view.id
+}
 // A referral card's level buttons carry one action_id each
 // (`fastreply_ref_level_L1`..`_L4`: Slack refuses duplicate ids with
 // invalid_blocks), and the agent's Block Kit check may suffix `__2`.
@@ -102,6 +154,8 @@ export function verifySlackSignature(
 type SlackAction = { action_id?: string; value?: string }
 type SlackPayload = {
   type?: string
+  trigger_id?: string
+  view?: SlackView
   user?: { id?: string; name?: string; username?: string }
   actions?: SlackAction[]
   container?: { channel_id?: string; message_ts?: string; thread_ts?: string }
@@ -144,26 +198,82 @@ export default async function handler(req: Req, res: Res) {
     return
   }
 
+  const fn = process.env.REPLY_AGENT_FUNCTION
+  const user = { id: payload.user?.id, name: payload.user?.name, username: payload.user?.username }
+
+  if (payload.type === 'view_submission') {
+    const edit = editSubmission(payload.view)
+    if (!edit) {
+      ok(res)
+      return
+    }
+    if (!edit.text.trim()) {
+      res.status(200).json({ response_action: 'errors', errors: { [EDIT_BLOCK_ID]: "The email can't be empty." } })
+      return
+    }
+    if (!fn) {
+      console.error('slack-action: REPLY_AGENT_FUNCTION is not set')
+      res.status(500).json({ error: 'not configured' })
+      return
+    }
+    try {
+      await lambda.send(
+        new InvokeCommand({
+          FunctionName: fn,
+          InvocationType: 'Event',
+          Payload: Buffer.from(
+            JSON.stringify({
+              kind: 'slack_action',
+              payload: { type: 'view_submission', user, draft_id: edit.draftId, text: edit.text },
+            }),
+          ),
+        }),
+      )
+    } catch (e) {
+      console.error(`slack-action: invoke failed: ${(e as Error).name}`)
+      res.status(500).json({ error: 'invoke failed' })
+      return
+    }
+    console.log('slack-action: handed off edit save')
+    ok(res) // closes the modal; the agent re-renders the draft
+    return
+  }
+
   const send = (payload.actions ?? []).find((a) => isAgentAction(a.action_id) && a.value)
   if (payload.type !== 'block_actions' || !send) {
     ok(res) // e.g. the Open in Smartlead link button: acknowledged, nothing to do
     return
   }
 
-  const fn = process.env.REPLY_AGENT_FUNCTION
   if (!fn) {
     console.error('slack-action: REPLY_AGENT_FUNCTION is not set')
     res.status(500).json({ error: 'not configured' })
     return
   }
 
+  let viewId: string | undefined
+  if (send.action_id === EDIT_ACTION_ID) {
+    const token = process.env.SLACK_BOT_TOKEN
+    if (!token || !payload.trigger_id) {
+      console.error(`slack-action: edit needs SLACK_BOT_TOKEN and a trigger_id (token set: ${Boolean(token)})`)
+      ok(res)
+      return
+    }
+    viewId = (await openLoadingView(token, payload.trigger_id, send.value ?? '')) ?? undefined
+    if (!viewId) {
+      ok(res)
+      return
+    }
+  }
+
   // Only what the agent needs: never forward Slack's response_url or tokens.
   const trimmed = {
     type: payload.type,
-    user: { id: payload.user?.id, name: payload.user?.name, username: payload.user?.username },
+    user,
     actions: [{ action_id: send.action_id, value: send.value }],
     container: payload.container,
     channel: { id: payload.channel?.id },
+    ...(viewId ? { view_id: viewId } : {}),
   }
   try {
     await lambda.send(
