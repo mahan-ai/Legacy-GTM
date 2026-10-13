@@ -1,0 +1,359 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r2-b2-find-westwoodresidential-com",
+ "label": "cursor-oct13r2-b2-find-westwoodresidential-com",
+ "started": "2026-10-13T17:46:20Z",
+ "ended": "2026-10-13T17:47:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.1
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:westwoodresidential.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:westwoodresidential.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.484
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 54.182
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "xr:westwoodresidential.com:6",
+     "reason": "extract:title_not_near_name",
+     "detail": "Kathryn Provence / Vice President of the Central Division"
+    },
+    {
+     "id": "xr:westwoodresidential.com:7",
+     "reason": "extract:title_not_near_name",
+     "detail": "Brittany Mitchell / Vice President of the Central Division"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.026
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:westwoodresidential.com:ACwAAC0sfNMBZJ_MswdEf9Q_PJrZKepyDSzro98",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:westwoodresidential.com:ACwAACfOntYBqvui_8r2QDfx6Tx_OCASGxi0aIc",
+     "reason": "label:not_target",
+     "detail": "Property Manager- Hyde Park Apartments"
+    },
+    {
+     "id": "li:westwoodresidential.com:ACwAABjfYp4BAu9wHuPHbYG670QaKuXLje3ZzMA",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "web:westwoodresidential.com:tom-teague",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:westwoodresidential.com:ACwAAAJW85MBCQuOUsyGzEJPLrw86-mekn7UlZw",
+     "reason": "label:company_mismatch",
+     "detail": "Westwood Residential"
+    },
+    {
+     "id": "li:westwoodresidential.com:ACwAAAJW85MBCQuOUsyGzEJPLrw86-mekn7UlZw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:westwoodresidential.com:ACwAAA8TAlYBHf9W5FA3bopRtHPZhSSJ5jWnkzQ",
+     "reason": "label:company_mismatch",
+     "detail": "Westwood Residential"
+    },
+    {
+     "id": "li:westwoodresidential.com:ACwAAA8TAlYBHf9W5FA3bopRtHPZhSSJ5jWnkzQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:westwoodresidential.com:ACwAAAfkOCQBYh6-SASfLZKPWFMxnxmxL99EjCE",
+     "reason": "label:company_mismatch",
+     "detail": "Westwood Residential"
+    },
+    {
+     "id": "li:westwoodresidential.com:ACwAAAfkOCQBYh6-SASfLZKPWFMxnxmxL99EjCE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:westwoodresidential.com:ACwAACvyJCUB6PvRDc30IF_DTub7MlXaDbLrOFo",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:westwoodresidential.com:ACwAAFRtSlYBI0Ulug2vgvIIPwmQCnGclVJMsOs",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:westwoodresidential.com:ACwAAAmFXH0BO6m-CoZM9kfXQANqdP9vlGlL-pc",
+     "reason": "label:company_mismatch",
+     "detail": "Westwood Residential"
+    },
+    {
+     "id": "li:westwoodresidential.com:ACwAAAmFXH0BO6m-CoZM9kfXQANqdP9vlGlL-pc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:westwoodresidential.com:kim-nelson",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:westwoodresidential.com:jennifer-carignan",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:westwoodresidential.com:ruth-teague",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 31.33
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:westwoodresidential.com:ACwAAAmFXH0BO6m-CoZM9kfXQANqdP9vlGlL-pc",
+     "reason": "merge:duplicate",
+     "detail": "li:westwoodresidential.com:ACwAAAJW85MBCQuOUsyGzEJPLrw86-mekn7UlZw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:westwoodresidential.com:ACwAAAmFXH0BO6m-CoZM9kfXQANqdP9vlGlL-pc",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:westwoodresidential.com:ACwAAAJW85MBCQuOUsyGzEJPLrw86-mekn7UlZw"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.106,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001159,
+  "total_usd": 0.1072,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.1072,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 96.123,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.1,
+   "linkedin": 10.484,
+   "website": 54.182,
+   "extract": 0.026,
+   "label": 31.33,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-westwoodresidential-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-westwoodresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1072,
+   "by_kind": {
+    "persona_profile": 0.106,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000453,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "westwoodresidential.com",
+    "record_id": "aafdceb7-1e8f-41c2-8d98-c894c60ab479",
+    "identity": {
+     "attio_name": "Westwood Residential Companies",
+     "site_name": "Westwood Residential & Taylor Land Two",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/westwood-residential-taylor-land-two-companies",
+     "linkedin": "https://www.linkedin.com/company/westwood-residential-taylor-land-two-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://westwoodresidential.com/our-team/",
+     "https://westwoodresidential.com/staff/"
+    ],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "website": 6,
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

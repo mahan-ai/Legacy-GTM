@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-13-cursor-oct13r2-b2-listings2-listings-ingest",
+ "label": "cursor-oct13r2-b2-listings2-listings-ingest",
+ "started": "2026-10-13T19:22:25Z",
+ "ended": "2026-10-13T19:22:25Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-13-cursor-oct13r2-b2-listings2",
+  "today": "2026-10-13",
+  "facts_path": "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-listings2-facts.json",
+  "facts_written": 5,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 1,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "b1d31085-3121-4153-9f54-dea630d158a7",
+    "domain": "choosepriority.com",
+    "name": "Priority Property Management LLC",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "bae04445-7309-45ea-b939-f9c09d19380e",
+    "domain": "superiormgmtsys.com",
+    "name": "Superior Management Systems",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

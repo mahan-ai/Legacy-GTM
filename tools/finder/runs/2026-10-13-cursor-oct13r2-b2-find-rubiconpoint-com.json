@@ -1,0 +1,407 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r2-b2-find-rubiconpoint-com",
+ "label": "cursor-oct13r2-b2-find-rubiconpoint-com",
+ "started": "2026-10-13T17:48:28Z",
+ "ended": "2026-10-13T17:49:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.083
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:rubiconpoint.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 20.722
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.522
+  },
+  {
+   "name": "extract",
+   "arrived": 29,
+   "passed": 29,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.015
+  },
+  {
+   "name": "label",
+   "arrived": 37,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:rubiconpoint.com:ACwAAAYZt3YB8zj4a25GJxWJU0_1C59AfCzjSNQ",
+     "reason": "label:not_target",
+     "detail": "Director, Accounting & Operations"
+    },
+    {
+     "id": "li:rubiconpoint.com:ACwAAACosKYBrdcA49wsMXRZvp7Zz4kJYhheokE",
+     "reason": "label:title_noise",
+     "detail": "Senior Executive & Personal Assistant to Co-Founder"
+    },
+    {
+     "id": "li:rubiconpoint.com:ACwAAAMcsmwBybm7dy-X5Fb7MPbabspJ6TQR8hY",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "li:rubiconpoint.com:ACwAADokLQEBdTgHFC1_AUAahNiaFWCq6HaG5BI",
+     "reason": "label:not_target",
+     "detail": "Property Administrator"
+    },
+    {
+     "id": "web:rubiconpoint.com:brady-arthur",
+     "reason": "label:not_target",
+     "detail": "Assistant Construction Manager"
+    },
+    {
+     "id": "web:rubiconpoint.com:anne-caesar",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:rubiconpoint.com:jolie-beckwith",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rubiconpoint.com:carlee-carpio",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:rubiconpoint.com:chelsea-chambers",
+     "reason": "label:not_target",
+     "detail": "Tenant Administrator"
+    },
+    {
+     "id": "web:rubiconpoint.com:sara-delariva",
+     "reason": "label:not_target",
+     "detail": "Senior Director, Property Management"
+    },
+    {
+     "id": "web:rubiconpoint.com:sophia-delmundo",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:rubiconpoint.com:brian-esquivel",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Finance & Operations"
+    },
+    {
+     "id": "web:rubiconpoint.com:noor-harb",
+     "reason": "label:not_target",
+     "detail": "Digital Marketing Manager"
+    },
+    {
+     "id": "web:rubiconpoint.com:ruby-huang",
+     "reason": "label:not_target",
+     "detail": "Director, Asset Management"
+    },
+    {
+     "id": "web:rubiconpoint.com:daniela-holk",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rubiconpoint.com:brad-kettmann",
+     "reason": "label:not_target",
+     "detail": "Senior Director, Finance & Accounting"
+    },
+    {
+     "id": "web:rubiconpoint.com:pedro-marques",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Acquisitions"
+    },
+    {
+     "id": "web:rubiconpoint.com:mihajlo-milicevic",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rubiconpoint.com:lan-nguyen",
+     "reason": "label:not_target",
+     "detail": "Associate Director, Property Accounting"
+    },
+    {
+     "id": "web:rubiconpoint.com:roland-pan",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director, Innovation, Strategy & Marketing"
+    },
+    {
+     "id": "web:rubiconpoint.com:rob-phelps",
+     "reason": "label:not_target",
+     "detail": "Senior Director, Construction Management"
+    },
+    {
+     "id": "web:rubiconpoint.com:anthony-reclusado",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rubiconpoint.com:meredith-rickenbacher",
+     "reason": "label:title_noise",
+     "detail": "Senior Executive Assistant"
+    },
+    {
+     "id": "web:rubiconpoint.com:myles-roebuck",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:rubiconpoint.com:courtney-smith",
+     "reason": "label:not_target",
+     "detail": "Tenant Administrator"
+    },
+    {
+     "id": "web:rubiconpoint.com:bradley-soderberg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rubiconpoint.com:ryan-waal",
+     "reason": "label:not_target",
+     "detail": "Senior Construction Manager"
+    },
+    {
+     "id": "web:rubiconpoint.com:luis-calvo",
+     "reason": "label:not_target",
+     "detail": "Director, Asset Management"
+    },
+    {
+     "id": "web:rubiconpoint.com:camille-adona",
+     "reason": "label:not_target",
+     "detail": "Tenant Administrator"
+    },
+    {
+     "id": "web:rubiconpoint.com:richard-weiss",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rubiconpoint.com:ACwAAAA-x2sBNoJ3udEzafDIUPXAMCCeziIZDGk",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 17.62
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:rubiconpoint.com:razmig-boladian",
+     "reason": "merge:duplicate",
+     "detail": "li:rubiconpoint.com:ACwAAAAPN98B0AnNXCzZFVcjvFt3AQQk6uC2gKE"
+    },
+    {
+     "id": "web:rubiconpoint.com:john-walsh",
+     "reason": "merge:duplicate",
+     "detail": "li:rubiconpoint.com:ACwAAAEpQwEBv_P15XENcbQVfVGEwcJ8uQzI3c4"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.082,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000624,
+  "total_usd": 0.0826,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0826,
+  "usd_per_person": 0.0165
+ },
+ "timings": {
+  "total_seconds": 69.962,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.083,
+   "linkedin": 20.722,
+   "website": 31.522,
+   "extract": 0.015,
+   "label": 17.62,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-rubiconpoint-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-rubiconpoint-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0826,
+   "by_kind": {
+    "persona_profile": 0.082,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000212,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rubiconpoint.com",
+    "record_id": "ba2a4299-a16f-4a1c-89d3-b3fc8cdb2154",
+    "identity": {
+     "attio_name": "Rubicon Point Partners",
+     "site_name": "Rubicon Point Partners",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rubicon-point-partners-llc",
+     "linkedin": "https://www.linkedin.com/company/rubicon-point-partners-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rubiconpoint.com/team"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

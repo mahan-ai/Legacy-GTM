@@ -1,0 +1,103 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-13-cursor-oct13r2-b2-hooks-ingest-3",
+ "label": "cursor-oct13r2-b2-hooks-ingest",
+ "started": "2026-10-13T19:51:12Z",
+ "ended": "2026-10-13T19:51:12Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "judge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "01fe1fdb-5140-493a-a18e-0138398fa179",
+     "reason": "judge:hold",
+     "detail": "firm outside the ICP: Echo Realty (echorealty.com) is a developer, owner, and operator of grocery-anchored retail shopping centers only, with no long-term residential rentals; Stacy Short is still SVP of leasing there, so the stop is the firm, not a departure"
+    },
+    {
+     "id": "703c69fa-ac88-4ef3-83af-960eff768501",
+     "reason": "judge:hold",
+     "detail": "gone from the company: The Real Deal on 2026-04-15 reported she stepped back as CEO and her brother Garrett took the job; Kennedy Wilson announced on 2026-08-19 that she joined as Senior Managing Director of Capital Markets and Real Estate Investments"
+    }
+   ],
+   "flags": [
+    {
+     "id": "45714e1c-2684-4d86-b253-bab42c42b344",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "45714e1c-2684-4d86-b253-bab42c42b344",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "48bbe398-90c0-48ad-afc7-f543162c33ae",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "48bbe398-90c0-48ad-afc7-f543162c33ae",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "8338e056-09cf-4eab-a34e-eba00d7b23af",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "8338e056-09cf-4eab-a34e-eba00d7b23af",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "be2dd63e-d0a1-4f4e-9748-cd52c2b68161",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "be2dd63e-d0a1-4f4e-9748-cd52c2b68161",
+     "reason": "judge:model_reject",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.002
+  }
+ ],
+ "cost": {
+  "exa_searches": 20,
+  "exa_usd": 0.14,
+  "exa_usd_by_person": {
+   "be2dd63e-d0a1-4f4e-9748-cd52c2b68161": 0.014,
+   "01fe1fdb-5140-493a-a18e-0138398fa179": 0.014,
+   "541c6d6b-42f2-46b2-9140-c91421eeb4d7": 0.014,
+   "703c69fa-ac88-4ef3-83af-960eff768501": 0.014,
+   "1112c618-4f39-4bc4-b4ed-aa18de3456d2": 0.014,
+   "442a128d-b6a2-4f66-a55d-4f3cba40fc42": 0.014,
+   "8338e056-09cf-4eab-a34e-eba00d7b23af": 0.014,
+   "48bbe398-90c0-48ad-afc7-f543162c33ae": 0.014,
+   "87e7c0cb-56a5-43cf-8f70-29bb92056edb": 0.014,
+   "45714e1c-2684-4d86-b253-bab42c42b344": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.014
+ },
+ "timings": {
+  "total_seconds": 0.002,
+  "by_stage": {
+   "judge": 0.002
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "judged": 8,
+   "stopped": 2
+  },
+  "dig_list": []
+ }
+}

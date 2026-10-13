@@ -1,0 +1,95 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "b0a2bc22-734d-4085-bd17-0cb217087328",
+      "domain": "echorealty.com",
+      "name": "ECHO Realty",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.echorealty.com/property",
+      "category": "none",
+      "listing": null,
+      "evidence": "ECHO Realty's site describes a grocery-anchored and multi-tenant retail portfolio (shopping centers in PA, FL, NC, OH and elsewhere) with a tenant center for retail rent payment and sales reporting. No residential rental feed was found.",
+      "unknowns": "The properties page is a JavaScript app and did not render individual spaces in fetch; nothing on the pages reviewed was a home or apartment for rent."
+    },
+    {
+      "account_id": "b0c79821-e071-4ede-9aa6-5324543851a8",
+      "domain": "krsholdings.com",
+      "name": "KRS Holdings",
+      "listing_model": "per-address",
+      "live_listings": 199,
+      "feed_url": "https://www.krsholdings.com/richmond-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "64 Emeraude Plage B",
+        "address_full": "64 Emeraude Plage B, Hampton, VA 23666",
+        "days": 69,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-05",
+        "source_url": "https://www.zillow.com/homes/64-Emeraude-Plage-Hampton,-VA-23666_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zillow's rental description names leasing agent Kelly Esslinger of KRS Holdings Inc. at $1,295 for this 2-bed, matching the live KRS listing at /_system/listings/3080 (For Rent, $1,295, Hampton VA 23666) on 2026-10-13."
+      },
+      "evidence": "KRS's nesthub search showed 199 rentals; the listings API advertised 64 Emeraude Plage B on 2026-08-05. Zillow price history for Hampton, VA 23666 has latest Listed for rent on 8/5/2026 at $1,395, which is 69 days before 2026-10-13. The same listed date is the oldest under 70 days among the Zillow pages checked.",
+      "unknowns": "1022 Maplewood Ave, Hopewell and 1822 Williamsburg Rd, Richmond also show Listed for rent on 8/5/2026. Not every one of the 199 listings was opened on Zillow."
+    },
+    {
+      "account_id": "b0cfb6cb-f4ec-4357-b796-3e680b6f2242",
+      "domain": "jamisonservices.com",
+      "name": "Jamison",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.jamisonpropertieslp.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Jamison (jamisonservices.com) describes a Southern California portfolio of commercial, medical office, retail, and multifamily. Its office-and-retail page is commercial leasing. Kurve on Wilshire and Opus LA, listed as Jamison Properties projects, are leased by Greystar (OpusLA@greystar.com; Greystar California, Inc. on both sites), so those vacancies are not Jamison's own listings.",
+      "unknowns": "jamisonservices.com returned a WordPress critical error to a direct fetch. Did not open every Jamison Properties project site; no Jamison-branded residential vacancy feed was found."
+    },
+    {
+      "account_id": "b289b84e-d3d5-4b77-8e62-6bb1f87efd5f",
+      "domain": "cresapts.com",
+      "name": "Cambridge Real Estate Services",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://www.crystallakeapartmenthomes.com/floorplans",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Crystal Lake Apartments",
+        "address_full": "10500 SE 26th Ave, Milwaukie, OR 97222",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.redfin.com/OR/Milwaukie/10500-SE-26th-Ave-97222/home/25941840",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Crystal Lake's rental application lists crystallake@cresapts.com and (503) 659-7368 at 10500 Southeast 26th Avenue, Milwaukie, OR 97222, the same phone and address as crystallakeapartmenthomes.com."
+      },
+      "evidence": "Cambridge Real Estate Services (cresapts.com) manages apartment communities. Crystal Lake's own floor-plan page lists a 1-bed/1-bath and a 2-bed/2-bath. Redfin, provided by Zillow, shows 4 units available now at that address, including 1 unit of the 1-bed, last updated 10/03 (no year printed).",
+      "unknowns": "No per-unit listed date. The floor-plan page says Contact for Availability on the 1-bed. Other Cambridge communities (Willow Creek, Tuscaro, Cedar Crest, Ontario Manor) were not checked for current vacancies. cresapts.com itself has no vacancy index."
+    },
+    {
+      "account_id": "b4c86b9e-1f93-4b9b-84c0-c573e6de908c",
+      "domain": "midamco.com",
+      "name": "The Mid-America Management Corporation",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://midamerica.findspace.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Hideaway 1-bed at River Road Apartments",
+        "address_full": "9115 Knights Bridge Blvd, Indianapolis, IN 46240",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/river-road-apartments-indianapolis-in/bd3nqyb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "midamerica.findspace.com, which uses the midamco.com logo, lists River Road at 9115 Knights Bridge Boulevard as residential For Lease with leasing company Mid-America Management Corporation. Apartments.com shows the Hideaway floor plan at that address."
+      },
+      "evidence": "The Mid-America Management Corporation's findspace feed shows River Road (Indianapolis) and Alexandria Colony (Columbus) as residential For Lease. Apartments.com lists the Hideaway 1-bed (510-585 sq ft, $860-$985) as Available Now and shows the office open today. No per-unit days figure.",
+      "unknowns": "Findspace availableSuites was empty, so unit-level availability is not on their own page. Zillow's River Road Court special says it expires May 31, 2026, so that page looks stale next to Apartments.com. Full community vacancy count was not enumerated."
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r2-precheck",
+ "label": "cursor-oct13r2-precheck",
+ "started": "2026-10-13T17:44:15Z",
+ "ended": "2026-10-13T17:46:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 35,
+   "passed": 35,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 35,
+   "passed": 35,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:elmsliving.com",
+     "reason": "identity:name_fix",
+     "detail": "Legend Management Group -> Elmsliving"
+    }
+   ],
+   "seconds": 2.589
+  },
+  {
+   "name": "icp",
+   "arrived": 35,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "acct:basin-street.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Basin Street Properties Portfolio \u2013 Office & Retail Buildings\""
+    },
+    {
+     "id": "acct:bascomi.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Office\""
+    },
+    {
+     "id": "acct:bdg1.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"An Innovative Leader in Real Estate Development & Management\""
+    },
+    {
+     "id": "acct:teamweston.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Find industrial space for lease with Weston, a trusted commercial real estate company.\""
+    },
+    {
+     "id": "acct:trcretail.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"TRC is a privately held retail real estate operating company that owns, develops and operates shopping centers\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:westwoodresidential.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:urbanamerican.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:phoenix-ri.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:cjapts.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:bnerealestate.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:lyncoproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"LynCo provides quality management for apartment communities throughout Oklahoma.\""
+    },
+    {
+     "id": "acct:echorealty.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:krsholdings.com",
+     "reason": "icp:in_icp",
+     "detail": "\"experienced Richmond property managers care for your Richmond rental home\""
+    },
+    {
+     "id": "acct:jamisonservices.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:cresapts.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management and maintenance professionals\""
+    },
+    {
+     "id": "acct:elmsliving.com",
+     "reason": "icp:in_icp",
+     "detail": "\"apartment developer and management firm\""
+    },
+    {
+     "id": "acct:midamco.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:clk-properties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Our experienced, dedicated team provides active, day-to-day management, while our asset management team provides direct oversight on all CLK assets.\""
+    },
+    {
+     "id": "acct:blvdresidential.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:palladiumres.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Palladium Real Estate Services is devoted to managing multifamily investment properties for its owners\""
+    },
+    {
+     "id": "acct:baldwinrealestatecorp.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Commercial / Residential Property Development and Management\""
+    },
+    {
+     "id": "acct:choosepriority.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:leadequitygroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:fairmontmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manages over 50 multi-family and commercial properties\""
+    },
+    {
+     "id": "acct:brandywinehomesusa.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We provide best-in-class rental housing with quality living and resident opportunities to enrich and empower their lives and their communities.\""
+    },
+    {
+     "id": "acct:desouzabrown.com",
+     "reason": "icp:in_icp",
+     "detail": "\"All of our award-winning luxury apartment communities in the Harrisburg, Hershey, and Mechanicsburg areas are 100% owner-managed by our dedicated team of professionals\""
+    },
+    {
+     "id": "acct:brinkpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"overseeing a diverse portfolio of rental properties including single-family homes, apartments, townhomes, and condominiums.\""
+    },
+    {
+     "id": "acct:chandlerproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"San Francisco apartment building owners trust Chandler Properties for expert management.\""
+    },
+    {
+     "id": "acct:danninmgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"real estate property management firm\""
+    },
+    {
+     "id": "acct:rockworthco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"acquired, developed and managed mixed-use, office, retail, and multifamily assets\""
+    },
+    {
+     "id": "acct:rubiconpoint.com",
+     "reason": "icp:unclear",
+     "detail": "in_icp without a quote on the page ('investor and operator of office medical industrial lab multifamily real estate.')"
+    },
+    {
+     "id": "acct:lexingtonco.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:superiormgmtsys.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:hankinapartments.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:crossstpartners.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    }
+   ],
+   "seconds": 84.583
+  }
+ ],
+ "cost": {
+  "total_usd": 0.005237,
+  "llm_usd": 0.005237,
+  "accounts": 35
+ },
+ "timings": {
+  "total_seconds": 87.172,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.589,
+   "icp": 84.583
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 34,
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 34,
+    "none": 1
+   },
+   "name_changes": [
+    {
+     "domain": "elmsliving.com",
+     "old": "Legend Management Group",
+     "new": "Elmsliving",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 33,
+    "site_name": 1,
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "redacted",
+   "asked": 23,
+   "verdicts": {
+    "in_icp": 14,
+    "out_commercial": 4,
+    "unclear": 4,
+    "out_not_pm": 1
+   },
+   "not_asked": {
+    "icp_status set": 7,
+    "no text": 5
+   },
+   "out": [
+    {
+     "domain": "basin-street.com",
+     "verdict": "out_commercial",
+     "evidence": "Basin Street Properties Portfolio \u2013 Office & Retail Buildings"
+    },
+    {
+     "domain": "bascomi.com",
+     "verdict": "out_commercial",
+     "evidence": "Office"
+    },
+    {
+     "domain": "bdg1.com",
+     "verdict": "out_not_pm",
+     "evidence": "An Innovative Leader in Real Estate Development & Management"
+    },
+    {
+     "domain": "teamweston.com",
+     "verdict": "out_commercial",
+     "evidence": "Find industrial space for lease with Weston, a trusted commercial real estate company."
+    },
+    {
+     "domain": "trcretail.com",
+     "verdict": "out_commercial",
+     "evidence": "TRC is a privately held retail real estate operating company that owns, develops and operates shopping centers"
+    }
+   ],
+   "usd": 0.005237,
+   "cap_usd": 0.5
+  }
+ }
+}

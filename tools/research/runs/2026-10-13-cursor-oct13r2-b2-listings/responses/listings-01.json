@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "aafdceb7-1e8f-41c2-8d98-c894c60ab479",
+      "domain": "westwoodresidential.com",
+      "name": "Westwood Residential & Taylor Land Two",
+      "listing_model": "apartment-community",
+      "live_listings": 26,
+      "feed_url": "https://athertonfrisco.com/floorplans/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 10304 at Atherton",
+        "address_full": "8655 Brookhollow Boulevard, Frisco, TX 75034",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://athertonfrisco.com/floorplans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "westwoodresidential.com homepage links athertonfrisco.com, and the Atherton footer logo is titled Westwood Residential and links to westwoodresidential.com. The floor-plans data lists unit 10304 on the B2 plan (2 bed, $1,710) with available_display Available Now."
+      },
+      "evidence": "On 2026-10-13 the Atherton floor-plans page JSON included 26 units whose available_display was Available Now, including unit 10304 (B2, 2 bed, $1,710). The Atherton homepage gives the address 8655 Brookhollow Boulevard, Frisco, TX 75034. No listed-for-rent date is on the page.",
+      "unknowns": "Only Atherton was opened to the unit level. Other Westwood community sites linked from the homepage (Carmichael, Thomas Midtown, Commons, City North, The Grove, The Travis, The Braeden) were not counted."
+    },
+    {
+      "account_id": "ac1cb63c-302f-477c-9c2e-3a53f420bea7",
+      "domain": "urbanamerican.net",
+      "name": "Urban American",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "urbanamerican.net is a corporate site for Urban American (owner-operator, NY NJ CO TX) with a resident login at urbanamerican.securecafe.com and no public vacancy list. Apartments.com for 3333 Broadway, which the page says has been enhanced under Urban American Management since 2007, showed every floor plan Not Available and said Check Back Soon for Upcoming Availability.",
+      "unknowns": "No other Urban American building was found with a live unit. A public RentCafe or AppFolio vacancy feed was not located."
+    },
+    {
+      "account_id": "aed5ed57-778b-4c23-9ede-ff8ee1be496f",
+      "domain": "cjapts.com",
+      "name": "CMJ Apartments",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://cjapts.com/communities",
+      "category": "no_days",
+      "listing": {
+        "name": "Queen Anne's Gate",
+        "address_full": "100 Queen Anne Dr, Weymouth, MA 02189",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.realtor.com/rentals/details/100-Queen-Anne-Dr_Weymouth_MA_02189_M30647-49869",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "cjapts.com/communities lists Queen Anne's Gate in Weymouth and links qagapts.com. That site's logo alt is Corcoran Jennison Management LLC and its apply control opens RealPage leasing. Realtor.com lists the community for rent at $2,052-$3,504 and says Managed By Corcoran Jennison."
+      },
+      "evidence": "On 2026-10-13 qagapts.com was live and pointed floor plans at https://2907v3.onlineleasing.realpage.com/#k=25020. Realtor.com showed the community for rent with no list date. The communities page did not print a unit number.",
+      "unknowns": "The RealPage widget and the qagapts apply page did not expose a named floor plan or unit in the fetched text, so the community name is used. The other communities on cjapts.com/communities were not checked for vacancies. No days-on-market."
+    },
+    {
+      "account_id": "b06f539c-3402-4fab-b7f3-389f31384d51",
+      "domain": "bnerealestate.com",
+      "name": "BNE Real Estate Group",
+      "listing_model": "apartment-community",
+      "live_listings": 18,
+      "feed_url": "https://www.apartments.com/pmc/bne-real-estate-group/mhmdhsj/",
+      "category": "no_days",
+      "listing": {
+        "name": "Stonehill at West Orange",
+        "address_full": "1000 Executive Dr, West Orange, NJ 07052",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.liveatstonehill.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Apartments.com's BNE Real Estate Group portfolio lists Stonehill at West Orange at 1000 Executive Dr, West Orange, NJ 07052, 1-2 beds, $2,695-$5,695. The community floor-plans page at liveatstonehill.com tells visitors to click a floor plan to apply."
+      },
+      "evidence": "Fetched 2026-10-13, the Apartments.com BNE portfolio page listed 18 communities, and the Stonehill floor-plans page was a live residential leasing page. The extract did not include a unit number or a listed date.",
+      "unknowns": "Floor-plan names on liveatstonehill.com were below the fetched text, so the community name is used. The Hillmont (lifebybne.com) had available plans A02, A04, A05, and B04, but Realtor.com says that community is managed by RHO Residential, so it was not used. rentnjapts.com is linked as Affiliates and says its communities are managed by LPZ Management \u2013 Bertram Associates, so those units were not used. No days-on-market."
+    },
+    {
+      "account_id": "b0988819-a236-4ae9-96fb-a3c443fb9cb2",
+      "domain": "lyncoproperties.com",
+      "name": "LynCo Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://www.lyncoproperties.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1 Bed 1 Bath A1 at The View @ Riverside",
+        "address_full": "910 E 61st Street, Tulsa, OK 74136",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.viewatriverside.com/floorplans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The View @ Riverside floor-plans page links its corporation logo to lyncoproperties.com with alt text LynCo Properties. Schema.org offers mark the 1 Bed 1 Bath A1 (1 bed, 1 bath, 500 sq ft, starting at $589) as InStock."
+      },
+      "evidence": "On 2026-10-13 the floor-plans page had four InStock offers: A1 at $589, A2 at $689, A3 at $719, and B1 at $889. The homepage JSON listed numberOfAvailableAccommodationUnits 11. No listed date is printed.",
+      "unknowns": "The communities index at lyncoproperties.com/communities/ is a script-loaded Apartments247 search and did not print community names in the HTML. Other LynCo communities were not opened. The 11-unit figure is the homepage schema count, not a unit-by-unit list."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "b1d31085-3121-4153-9f54-dea630d158a7",
+      "domain": "choosepriority.com",
+      "name": "Priority Property Management LLC",
+      "listing_model": "per-address",
+      "live_listings": 19,
+      "feed_url": "https://showmojo.com/a0953c706e/l",
+      "category": "with_days",
+      "listing": {
+        "name": "2950 Locust Grove Ct",
+        "address_full": "2950 Locust Grove Ct, Harrisonburg, VA 22801",
+        "days": 67,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-07",
+        "source_url": "https://www.zillow.com/homes/2950-Locust-Grove-Ct-Harrisonburg,-VA-22801_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The ShowMojo feed embedded on choosepriority.com (showmojo.com/a0953c706e/l) lists 2950 Locust Grove Court, Harrisonburg, VA 22801, a 3-bed townhouse at $1,895 and 1,308 sq ft, in Priority Property Management's listing copy. The Zillow rental page for that address is Harrisonburg, repeats the same copy, and shows $1,895 after the 9/16/2026 price change."
+      },
+      "evidence": "On 2026-10-13 the ShowMojo feed showed 19 residential rentals. Zillow's price history for 2950 Locust Grove Ct has a latest Listed for rent row on 8/7/2026, which is 67 days before 2026-10-13. Dated peers were younger: 31 Cider Miller Ln listed 8/28/2026 (46 days) and 1182 Bluemoon Dr listed 9/10/2026 (33 days).",
+      "unknowns": "The listing body says 'Be the very first to call 2958 Locust Grove Court home' while the feed address and the Zillow page are 2950. No Zillow rental price history for 420 N Grove St unit 2 (page resolved to APT 20), 2906 Belgian Dr (home-value page), or 1051 Smith Ave unit B."
+    },
+    {
+      "account_id": "bae04445-7309-45ea-b939-f9c09d19380e",
+      "domain": "superiormgmtsys.com",
+      "name": "Superior Management Systems",
+      "listing_model": "apartment-community",
+      "live_listings": 6,
+      "feed_url": "https://superiormgmtsys.com/current-availabilities",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Park Place Manor",
+        "address_full": "5827 Orchard Court, Lansing, MI 48911",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://superiormgmtsys.com/properties/park-place-manor",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "superiormgmtsys.com/properties/park-place-manor is a Superior Management Systems page for Park Place Manor at 5827 Orchard Court, Lansing, MI 48911, and it says one- and two-bedroom apartment homes are available for immediate occupancy. The same community is an option on the firm's current-availabilities inquiry form."
+      },
+      "evidence": "On 2026-10-13 the firm's pages advertised residential availability at six communities and no per-unit listed date: Regency Townhomes, Birch Tree, Tamara, and Brentwood as Limited Availabilities on current-availabilities; Park Place Manor as immediate occupancy; Mulberry Lane as limited availability for 1-, 2-, and 3-bedroom apartments. Buildium at superiormgmtsys.managebuilding.com/Resident/public/rentals returned a page-not-found.",
+      "unknowns": "No unit number or days on market. A direct request to superiormgmtsys.com from this environment returned HTTP 500; the pages were read via Exa. Dwellsy listed the company with 0 active listings. North Towne Villas floor plans in Toledo were not confirmed as a current vacancy."
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r2-b2-find-lyncoproperties-com",
+ "label": "cursor-oct13r2-b2-find-lyncoproperties-com",
+ "started": "2026-10-13T17:46:20Z",
+ "ended": "2026-10-13T17:47:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.645
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:lyncoproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:lyncoproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:lyncoproperties.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.513
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 48.491
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.01
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:lyncoproperties.com:ACwAABQHONMBvQ0lH_fwmACLpteTcferx3prm5w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:lyncoproperties.com:ACwAABLxgP4BM5_kVKQrMGnLcqisWiU2etlA2JU",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:lyncoproperties.com:debra-green",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lyncoproperties.com:larry-noble",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:lyncoproperties.com:johnna-valdez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lyncoproperties.com:angie-lavender",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lyncoproperties.com:jennifer-dearmond",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lyncoproperties.com:heidi-blackshaw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lyncoproperties.com:sarah-thomas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lyncoproperties.com:tabitha-mendoza",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lyncoproperties.com:stephanie-allen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lyncoproperties.com:megan-lee",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lyncoproperties.com:ACwAAARAVLwBC71qSYZLGGoD-r7CH2xG4Yc784o",
+     "reason": "label:company_mismatch",
+     "detail": "Lynco USA"
+    },
+    {
+     "id": "li:lyncoproperties.com:ACwAAARAVLwBC71qSYZLGGoD-r7CH2xG4Yc784o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.285
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:lyncoproperties.com:gary-goss",
+     "reason": "merge:duplicate",
+     "detail": "li:lyncoproperties.com:ACwAAAGYJ7gBn6Oh-Is6UX1P-hkQHq9kyhn8i40"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.086,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000799,
+  "total_usd": 0.0868,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0868,
+  "usd_per_person": 0.0124
+ },
+ "timings": {
+  "total_seconds": 76.944,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.645,
+   "linkedin": 10.513,
+   "website": 48.491,
+   "extract": 0.01,
+   "label": 17.285,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-lyncoproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-lyncoproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0868,
+   "by_kind": {
+    "persona_profile": 0.086,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000269,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lyncoproperties.com",
+    "record_id": "b0988819-a236-4ae9-96fb-a3c443fb9cb2",
+    "identity": {
+     "attio_name": "Lynco Properties",
+     "site_name": "LynCo Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lynco-properties",
+     "linkedin": "https://www.linkedin.com/company/lynco-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lyncoproperties.com/about/"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "run_id": "2026-10-13-cursor-oct13r2-b2-listings2",
+ "generated_at": "2026-10-13T19:22:25Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "b1d31085-3121-4153-9f54-dea630d158a7",
+   "domain": "choosepriority.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; On 2026-10-13 the ShowMojo feed showed 19 residential rentals. Zillow's price history for 2950 Locust Grove Ct has a latest Listed for rent row on 8/7/2026, which is 67 days before 2026-10-13. Dated peers were younger: 31 Cider Miller Ln listed 8/28/2026 (46 days) and 1182 Bluemoon Dr listed 9/10/2026 (33 days)."
+  },
+  {
+   "scope": "account",
+   "account_id": "b1d31085-3121-4153-9f54-dea630d158a7",
+   "domain": "choosepriority.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_name",
+   "value": "2950 Locust Grove Ct",
+   "source_url": "https://www.zillow.com/homes/2950-Locust-Grove-Ct-Harrisonburg,-VA-22801_rb/",
+   "evidence": "The ShowMojo feed embedded on choosepriority.com (showmojo.com/a0953c706e/l) lists 2950 Locust Grove Court, Harrisonburg, VA 22801, a 3-bed townhouse at $1,895 and 1,308 sq ft, in Priority Property Management's listing copy. The Zillow rental page for that address is Harrisonburg, repeats the same copy, and shows $1,895 after the 9/16/2026 price change. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "b1d31085-3121-4153-9f54-dea630d158a7",
+   "domain": "choosepriority.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_days",
+   "value": "67",
+   "source_url": "https://www.zillow.com/homes/2950-Locust-Grove-Ct-Harrisonburg,-VA-22801_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-13 minus listed 2026-08-07"
+  },
+  {
+   "scope": "account",
+   "account_id": "bae04445-7309-45ea-b939-f9c09d19380e",
+   "domain": "superiormgmtsys.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; On 2026-10-13 the firm's pages advertised residential availability at six communities and no per-unit listed date: Regency Townhomes, Birch Tree, Tamara, and Brentwood as Limited Availabilities on current-availabilities; Park Place Manor as immediate occupancy; Mulberry Lane as limited availability for 1-, 2-, and 3-bedroom apartments. Buildium at superiormgmtsys.managebuilding.com/Resident/public/rentals returned a page-not-found."
+  },
+  {
+   "scope": "account",
+   "account_id": "bae04445-7309-45ea-b939-f9c09d19380e",
+   "domain": "superiormgmtsys.com",
+   "found_at": "2026-10-13",
+   "expires_at": "2026-10-15",
+   "name": "listing_name",
+   "value": "the 1-bed at Park Place Manor",
+   "source_url": "https://superiormgmtsys.com/properties/park-place-manor",
+   "evidence": "superiormgmtsys.com/properties/park-place-manor is a Superior Management Systems page for Park Place Manor at 5827 Orchard Court, Lansing, MI 48911, and it says one- and two-bedroom apartment homes are available for immediate occupancy. The same community is an option on the firm's current-availabilities inquiry form. Still on the firm feed today."
+  }
+ ]
+}

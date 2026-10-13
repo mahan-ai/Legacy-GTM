@@ -1,0 +1,95 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "b7f29fb4-9dbb-45a0-8aaf-0873696067b1",
+      "domain": "chandlerproperties.com",
+      "name": "Chandler Property Management",
+      "listing_model": "per-address",
+      "live_listings": 6,
+      "feed_url": "https://chandlerproperties.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "654A Clayton St",
+        "address_full": "654A Clayton St, San Francisco, CA 94117",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://chandlerproperties.appfolio.com/listings/detail/450b0d5e-6e83-4de2-82b0-90ec9d2ee532",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio listing is on chandlerproperties.appfolio.com, rent $4,095, available now, and says Professionally Managed by Chandler Properties. The same description is on the Zillow rental page for 652-656 Clayton St #654-A."
+      },
+      "evidence": "The AppFolio feed on 2026-10-13 had six San Francisco apartments, all Available Now. Zillow price history for 654A Clayton shows the latest Listed for rent on 9/24/2026 at $4,095, which is 19 days before 2026-10-13, under the 30-day window. 1614 Vallejo St #101 was listed for rent 10/7/2026 and 494 29th Ave #10 on 10/6/2026.",
+      "unknowns": "1135 Masonic #2, 2235 Broadway #4, and 1490 Sacramento #3H are on the AppFolio feed but two Zillow URL attempts each did not return a rental price history for those units (wrong city, a different unit, or a sale Zestimate). No list date of 30-69 days was found."
+    },
+    {
+      "account_id": "b8b2bfe6-f030-4fbb-ae74-b5edaf124640",
+      "domain": "danninmgmt.com",
+      "name": "Dannin Management Corporation",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "http://www.danninmgmt.com/rentals.html",
+      "category": "none",
+      "listing": null,
+      "evidence": "The rentals page on 2026-10-13 says No Units Available At This Time. It describes 1110/1120 Beacon (laundry, gym, near Coolidge Corner) but lists no open unit.",
+      "unknowns": "No other public vacancy feed was found. AppFolio was not used; the resident portal is Pilera."
+    },
+    {
+      "account_id": "b94b6d62-88bb-4214-844d-9ecede26772a",
+      "domain": "rockworthco.com",
+      "name": "Rockworth Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 12,
+      "feed_url": "https://www.laytonstationapts.com/floorplans",
+      "category": "no_days",
+      "listing": {
+        "name": "the Studio A at Layton Station",
+        "address_full": "105 S Main Street, Layton, UT 84041",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.laytonstationapts.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "rockworthco.com describes Layton Apartments as complete and leasing residential. Layton Station's resident portal is rockworth.twa.rentmanager.com. The floor-plans page lists Studio A, 519 sq ft, studio, 1 bath, starting at $1,315, and does not mark it Not Available."
+      },
+      "evidence": "On 2026-10-13 the floor-plans page showed 12 plans with a starting rent and without a Not Available label (Studio A, B, and C, several one-bedrooms, Two Bedroom-END, and Two Bedroom-OC). GH Studio, Two Bedroom, GH Two Bedroom, and Two Bedroom-MOD were marked Not Available. No list date is printed.",
+      "unknowns": "No days-on-market. Other Rockworth projects on the development page (Wasatch Rock, Millcreek Residences, Fitzgerald Apartments) were not checked for a live unit. Office and retail space at Layton was not used."
+    },
+    {
+      "account_id": "ba2a4299-a16f-4a1c-89d3-b3fc8cdb2154",
+      "domain": "rubiconpoint.com",
+      "name": "Rubicon Point Partners",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.rubiconpoint.com/properties",
+      "category": "none",
+      "listing": null,
+      "evidence": "rubiconpoint.com/properties is an investment portfolio filtered by type (Industrial, Lab, Medical, Multifamily, Office, Retail), including The Madelon and Ansel Apartments. It does not list a residential unit, rent, or apply link.",
+      "unknowns": "Individual property pages were not opened. No AppFolio, RentCafe, or other vacancy feed was found."
+    },
+    {
+      "account_id": "bcda0a32-98f1-4b85-9285-99f34748ee03",
+      "domain": "hankinapartments.com",
+      "name": "Hankin Apartments",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.hankinapartments.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "apartment NK2502 at New Kent",
+        "address_full": "300 New Kent Drive, West Chester, PA 19380",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.hankinapartments.com/apartments/pa/west-chester/new-kent/floorplans/breckenridge-2nd-floor",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The page is on hankinapartments.com. It lists apartment #NK2502 on the Breckenridge 2nd Floor plan (1 bedroom, 1 bathroom, 917 sq ft) with Apply Now, at New Kent Apartments, 300 New Kent Drive, West Chester, PA 19380."
+      },
+      "evidence": "Fetched 2026-10-13, the Breckenridge 2nd Floor available-units table showed apartment #NK2502 and an Apply Now action. No listed date is printed.",
+      "unknowns": "Only this floor plan was opened. The Hankin homepage also features Hamilton at Eagleview and Keva Flats; their units were not counted. The rent cell was scraped as $2,097.00 to -$3,099.00, so the rent figure was not used."
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r2-b2-find-cresapts-com",
+ "label": "cursor-oct13r2-b2-find-cresapts-com",
+ "started": "2026-10-13T17:47:08Z",
+ "ended": "2026-10-13T17:48:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.708
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:cresapts.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:cresapts.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:cresapts.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.861
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 27.377
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:cresapts.com:ACwAAAFGxXYB4jW9aQ5bbsMN8MGcSwhmGIFFScM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresapts.com:ACwAAAG58SsBDRLWhUkMFmrtSc2RTNT46VZhyN4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresapts.com:ACwAAAcpQxcBiUtcV_JYwxSwyZpAXkogJ94JXQU",
+     "reason": "label:not_target",
+     "detail": "accounting"
+    },
+    {
+     "id": "web:cresapts.com:joseph-davies",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cresapts.com:ACwAAAFGxXYB4jW9aQ5bbsMN8MGcSwhmGIFFScM",
+     "reason": "label:company_mismatch",
+     "detail": "Cambridge & Associates Real Estate Group"
+    },
+    {
+     "id": "li:cresapts.com:ACwAAAX-Px4BVJ9Y0TNls03za7HysQpxh11LSKI",
+     "reason": "label:company_mismatch",
+     "detail": "Cambridge Real Estate"
+    },
+    {
+     "id": "li:cresapts.com:ACwAAAX-Px4BVJ9Y0TNls03za7HysQpxh11LSKI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresapts.com:ACwAACLn9k0Bewepa4c2mQbynjx3tC6LUkg2hFQ",
+     "reason": "label:company_mismatch",
+     "detail": "CAMBRIDGE REAL ESTATE ASSOICATES"
+    },
+    {
+     "id": "li:cresapts.com:ACwAACLn9k0Bewepa4c2mQbynjx3tC6LUkg2hFQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresapts.com:ACwAAAG58SsBDRLWhUkMFmrtSc2RTNT46VZhyN4",
+     "reason": "label:company_mismatch",
+     "detail": "Design Basics, LLC"
+    },
+    {
+     "id": "li:cresapts.com:ACwAAAXyMDsB-PEGY1eyrkh1gjYzGSqkuYC--o8",
+     "reason": "label:company_mismatch",
+     "detail": "Cambridge Real Estate"
+    },
+    {
+     "id": "li:cresapts.com:ACwAAAXyMDsB-PEGY1eyrkh1gjYzGSqkuYC--o8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresapts.com:ACwAABnw__0BDUXo9Q3j3f4KGzNUxa1IyTraPy8",
+     "reason": "label:company_mismatch",
+     "detail": "Cambridge Real Estate"
+    },
+    {
+     "id": "li:cresapts.com:ACwAABnw__0BDUXo9Q3j3f4KGzNUxa1IyTraPy8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresapts.com:ACwAAAG02skBd5nFd9sN_2_Ur6oWsBZagySBgY4",
+     "reason": "label:company_mismatch",
+     "detail": "CAMBRIDGE REAL ESTATE  INC"
+    },
+    {
+     "id": "li:cresapts.com:ACwAAAG02skBd5nFd9sN_2_Ur6oWsBZagySBgY4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.488
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:cresapts.com:ACwAABnw__0BDUXo9Q3j3f4KGzNUxa1IyTraPy8",
+     "reason": "merge:duplicate",
+     "detail": "li:cresapts.com:ACwAAAXyMDsB-PEGY1eyrkh1gjYzGSqkuYC--o8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cresapts.com:ACwAABnw__0BDUXo9Q3j3f4KGzNUxa1IyTraPy8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:cresapts.com:ACwAAAXyMDsB-PEGY1eyrkh1gjYzGSqkuYC--o8"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.094,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000605,
+  "total_usd": 0.0946,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0946,
+  "usd_per_person": 0.0135
+ },
+ "timings": {
+  "total_seconds": 64.435,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.708,
+   "linkedin": 10.861,
+   "website": 27.377,
+   "extract": 0.001,
+   "label": 25.488,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-cresapts-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-cresapts-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0946,
+   "by_kind": {
+    "persona_profile": 0.094,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000432,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cresapts.com",
+    "record_id": "b289b84e-d3d5-4b77-8e62-6bb1f87efd5f",
+    "identity": {
+     "attio_name": "Cambridge Real Estate Services",
+     "site_name": "Cambridge Real Estate Services",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cambridge-real-estate-services",
+     "linkedin": "https://www.linkedin.com/company/cambridge-real-estate-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://cresapts.com/"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

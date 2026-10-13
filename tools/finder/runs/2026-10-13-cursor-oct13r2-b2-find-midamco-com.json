@@ -1,0 +1,382 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r2-b2-find-midamco-com",
+ "label": "cursor-oct13r2-b2-find-midamco-com",
+ "started": "2026-10-13T17:47:15Z",
+ "ended": "2026-10-13T17:48:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.235
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:midamco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:midamco.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:midamco.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:midamco.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/mid-america-management-corporation)"
+    }
+   ],
+   "seconds": 12.308
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:midamco.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 28.513
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:midamco.com:ACwAAB0LCHsBl6YR91KEKO8EFwA-ABRg9Dnk214",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "li:midamco.com:ACwAAAX4JVEBBTDi4YEq6ZXj3Mpf63tUxo0ck0o",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:midamco.com:ACwAAAHjrrYBscU6OS6G_rcOYLT9BE8A-IQ9c-4",
+     "reason": "label:company_mismatch",
+     "detail": "The Mid-America Mgt. Corp."
+    },
+    {
+     "id": "li:midamco.com:ACwAAAHjrrYBscU6OS6G_rcOYLT9BE8A-IQ9c-4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midamco.com:ACwAAANz86sBV181Pf2sq2GnsL3gSe3C6PdIqoQ",
+     "reason": "label:company_mismatch",
+     "detail": "The Mid-America Management Corporation"
+    },
+    {
+     "id": "li:midamco.com:ACwAAANz86sBV181Pf2sq2GnsL3gSe3C6PdIqoQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midamco.com:ACwAAAF2-TgB1xgxrDI4EHDdCDRCpdo6l9Gc0D4",
+     "reason": "label:company_mismatch",
+     "detail": "Mid-America Management Corporation"
+    },
+    {
+     "id": "li:midamco.com:ACwAAAF2-TgB1xgxrDI4EHDdCDRCpdo6l9Gc0D4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midamco.com:ACwAAACdhcIBFVosnHnW2mlWrNI7yguU1QvkZfE",
+     "reason": "label:company_mismatch",
+     "detail": "The Mid-America Management Corporation"
+    },
+    {
+     "id": "li:midamco.com:ACwAAACdhcIBFVosnHnW2mlWrNI7yguU1QvkZfE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midamco.com:ACwAAABW4ncB02ZXXuf-G7rvKkkDs3KPZmzpBlM",
+     "reason": "label:company_mismatch",
+     "detail": "Mid-America Management Corporation"
+    },
+    {
+     "id": "li:midamco.com:ACwAAABW4ncB02ZXXuf-G7rvKkkDs3KPZmzpBlM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midamco.com:ACwAAGOPWIABzXTFazPmgF0jSupV-hG0C1IIbtg",
+     "reason": "label:company_mismatch",
+     "detail": "The Mid-America Management Corporation"
+    },
+    {
+     "id": "li:midamco.com:ACwAAGOPWIABzXTFazPmgF0jSupV-hG0C1IIbtg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midamco.com:ACwAACQRbt4BDarCNRoUZ-rnmU51O3hYgB6inLI",
+     "reason": "label:company_mismatch",
+     "detail": "The Mid-America Management Corporation"
+    },
+    {
+     "id": "li:midamco.com:ACwAACQRbt4BDarCNRoUZ-rnmU51O3hYgB6inLI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midamco.com:ACwAAC-_9iIB7j0p2lSbbIKVXD7wzxmeTpaoeeI",
+     "reason": "label:company_mismatch",
+     "detail": "The Mid-America Management Corporation"
+    },
+    {
+     "id": "li:midamco.com:ACwAAC-_9iIB7j0p2lSbbIKVXD7wzxmeTpaoeeI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midamco.com:ACwAAB71MwIBUO3rUUbYnyHNM8spfz5lc2DKB-8",
+     "reason": "label:company_mismatch",
+     "detail": "Mid-America Management Corporation"
+    },
+    {
+     "id": "li:midamco.com:ACwAAB71MwIBUO3rUUbYnyHNM8spfz5lc2DKB-8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midamco.com:ACwAADjhMqoBeuWMUWgyt7ceCRX01srKtCnH3I0",
+     "reason": "label:company_mismatch",
+     "detail": "The Mid-America Management Corporation"
+    },
+    {
+     "id": "li:midamco.com:ACwAADjhMqoBeuWMUWgyt7ceCRX01srKtCnH3I0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midamco.com:ACwAAA7JBRIBlVL8tMy7FhJLcb_NDtxIYVGnRHg",
+     "reason": "label:company_mismatch",
+     "detail": "Mid-America Management Corporation"
+    },
+    {
+     "id": "li:midamco.com:ACwAAA7JBRIBlVL8tMy7FhJLcb_NDtxIYVGnRHg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.345
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.106,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000857,
+  "total_usd": 0.1139,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1139,
+  "usd_per_person": 0.0104
+ },
+ "timings": {
+  "total_seconds": 57.401,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.235,
+   "linkedin": 12.308,
+   "website": 28.513,
+   "extract": 0.0,
+   "label": 16.345,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-midamco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-midamco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1139,
+   "by_kind": {
+    "persona_profile": 0.106,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000296,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "midamco.com",
+    "record_id": "b4c86b9e-1f93-4b9b-84c0-c573e6de908c",
+    "identity": {
+     "attio_name": "The Mid-america Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mid-america-management-corporation",
+     "linkedin": "https://www.linkedin.com/company/mid-america-management-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/mid-america-management-corporation)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 11
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

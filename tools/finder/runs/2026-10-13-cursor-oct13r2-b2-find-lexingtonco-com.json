@@ -1,0 +1,410 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r2-b2-find-lexingtonco-com",
+ "label": "cursor-oct13r2-b2-find-lexingtonco-com",
+ "started": "2026-10-13T17:48:30Z",
+ "ended": "2026-10-13T17:50:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.139
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:lexingtonco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:lexingtonco.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 20.594
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 45.257
+  },
+  {
+   "name": "extract",
+   "arrived": 29,
+   "passed": 29,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 35,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:lexingtonco.com:ACwAABz_OhcBpSfDWBGL7KzqEkR_a8mdaL6w5p4",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:lexingtonco.com:ACwAAAIUEIsBQtS7fYzxUKMkQgkTmPE8w1Wyv5w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:eric-frankel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:segal-schonfeld",
+     "reason": "label:not_target",
+     "detail": "Financial Controller"
+    },
+    {
+     "id": "web:lexingtonco.com:alex-sommer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:jack-peretz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:kathryn-ramirez",
+     "reason": "label:not_target",
+     "detail": "Missouri Portfolio Manager"
+    },
+    {
+     "id": "web:lexingtonco.com:sarah-mandel",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:lexingtonco.com:rocco-arruzzo",
+     "reason": "label:not_target",
+     "detail": "PA. Regional Manager"
+    },
+    {
+     "id": "web:lexingtonco.com:holly-singer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:malka-reidel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:debby-gruenstein",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:raizy-gross",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:nicki-martineau",
+     "reason": "label:not_target",
+     "detail": "Midwest Portfolio Manager"
+    },
+    {
+     "id": "web:lexingtonco.com:peri-feinroth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:raquel-muller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:connie-willner",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:hannah-kaufman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:mark-muschel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:molly-follman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:susie-whitman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:james-tiso",
+     "reason": "label:not_target",
+     "detail": "North East Regional Manager"
+    },
+    {
+     "id": "web:lexingtonco.com:mindy-spitzer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:renee-reich",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:carol-rubin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:lisa-arruzzo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:malky-furst",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lexingtonco.com:michelle-eckstein",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lexingtonco.com:ACwAABu_9ZEBfzXDYnI7DgPP7xhmdTchAlQYH2E",
+     "reason": "label:company_mismatch",
+     "detail": "Lexington Realty Trust"
+    },
+    {
+     "id": "li:lexingtonco.com:ACwAABu_9ZEBfzXDYnI7DgPP7xhmdTchAlQYH2E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.559
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:lexingtonco.com:alan-retkinski",
+     "reason": "merge:duplicate",
+     "detail": "li:lexingtonco.com:ACwAAANa714B7tNDdHbO7MECNopOnZNx0TiJpm8"
+    },
+    {
+     "id": "web:lexingtonco.com:sol-reichenberg",
+     "reason": "merge:duplicate",
+     "detail": "li:lexingtonco.com:ACwAAAVRxk8BFsBwtqrjoXCPMRwtSIogzFoVSzo"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.108,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000992,
+  "total_usd": 0.109,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.109,
+  "usd_per_person": 0.0218
+ },
+ "timings": {
+  "total_seconds": 91.576,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.139,
+   "linkedin": 20.594,
+   "website": 45.257,
+   "extract": 0.027,
+   "label": 25.559,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-lexingtonco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-lexingtonco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.109,
+   "by_kind": {
+    "persona_profile": 0.108,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000356,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lexingtonco.com",
+    "record_id": "ba8a9887-3c3e-40c2-8892-44208193327c",
+    "identity": {
+     "attio_name": "Lexington Realty International",
+     "site_name": "Lexington",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lexington-realty-international",
+     "linkedin": "https://www.linkedin.com/company/lexington-realty-international",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://lexingtonco.com/our-team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "label": "cursor-oct13r2",
+ "batch": "b2",
+ "B": "cursor-oct13r2-b2",
+ "plan_date": "2026-10-06",
+ "today": "2026-10-13",
+ "plan_today": "2026-10-13",
+ "cohort": "tools/planner/runs/2026-10-06-cursor-oct13r2-b2-cohort.txt",
+ "max_rounds": 6,
+ "budget": 2.0,
+ "skip_sweep": false,
+ "sheet_snapshot": "tools/planner/runs/2026-10-13-cursor-oct13-sheet-snapshot.json",
+ "no_push": false,
+ "push_main": true,
+ "final": {
+  "plan": "tools/planner/runs/2026-10-06-cursor-oct13r2-b2-final-plan.json",
+  "routing": "tools/planner/runs/2026-10-06-cursor-oct13r2-b2-final-routing.json",
+  "research": "tools/planner/runs/2026-10-06-cursor-oct13r2-b2-final-research.json",
+  "emailable": "tools/planner/runs/2026-10-06-cursor-oct13r2-b2-final-research-emailable.json"
+ },
+ "stages": {
+  "prepare": {
+   "status": "done",
+   "started": "2026-10-13T17:40:13Z",
+   "pid": 3806,
+   "ended": "2026-10-13T18:06:45Z"
+  },
+  "contact": {
+   "status": "done",
+   "started": "2026-10-13T18:25:56Z",
+   "pid": 13612,
+   "ended": "2026-10-13T19:16:43Z"
+  },
+  "contact2": {
+   "status": "done",
+   "started": "2026-10-13T19:22:25Z",
+   "pid": 17458,
+   "ended": "2026-10-13T19:25:36Z"
+  },
+  "hooks-write": {
+   "status": "done",
+   "started": "2026-10-13T19:34:33Z",
+   "pid": 20799,
+   "ended": "2026-10-13T19:34:34Z"
+  },
+  "hooks-judge": {
+   "status": "done",
+   "started": "2026-10-13T19:42:45Z",
+   "pid": 23169,
+   "ended": "2026-10-13T19:42:46Z"
+  },
+  "finish": {
+   "status": "done",
+   "started": "2026-10-13T19:51:11Z",
+   "pid": 25778,
+   "ended": "2026-10-13T19:51:59Z"
+  }
+ },
+ "facts": [
+  "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-listings2-facts.json"
+ ],
+ "listings": [
+  {
+   "run_id": "2026-10-13-cursor-oct13r2-b2-listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-listings/prompts/listings-01.md",
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-listings/prompts/listings-02.md",
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-listings/prompts/listings-03.md",
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-listings/prompts/listings-04.md"
+   ]
+  },
+  {
+   "run_id": "2026-10-13-cursor-oct13r2-b2-listings2",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-listings2/prompts/listings-01.md"
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
+ "current": "finish",
+ "contact": {
+  "rounds": 8,
+  "rounds_attempted": 6,
+  "spend": 0.8854,
+  "found": 41,
+  "failed": 83,
+  "by_round": [
+   {
+    "round": 1,
+    "picks": 53,
+    "cap": 2.0,
+    "spend": 0.4646,
+    "outcomes": {
+     "found_verified": 28,
+     "found_catch_all": 1,
+     "not_found": 20,
+     "invalid": 2,
+     "catch_all_cap": 2,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 2,
+    "picks": 22,
+    "cap": 1.53,
+    "spend": 0.1894,
+    "outcomes": {
+     "found_verified": 3,
+     "found_catch_all": 0,
+     "not_found": 17,
+     "invalid": 2,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 3,
+    "picks": 17,
+    "cap": 1.34,
+    "spend": 0.0864,
+    "outcomes": {
+     "found_verified": 4,
+     "found_catch_all": 0,
+     "not_found": 12,
+     "invalid": 1,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 4,
+    "picks": 13,
+    "cap": 1.25,
+    "spend": 0.0814,
+    "outcomes": {
+     "found_verified": 3,
+     "found_catch_all": 0,
+     "not_found": 10,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 5,
+    "picks": 8,
+    "cap": 0.8,
+    "spend": 0.0467,
+    "outcomes": {
+     "found_verified": 2,
+     "found_catch_all": 0,
+     "not_found": 6,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 6,
+    "picks": 5,
+    "cap": 0.5,
+    "spend": 0.0001,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 5,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 7,
+    "picks": 4,
+    "cap": 0.4,
+    "spend": 0.0001,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 4,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 8,
+    "picks": 4,
+    "cap": 0.4,
+    "spend": 0.0167,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 3,
+     "invalid": 1,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   }
+  ],
+  "notes": [],
+  "replanned": 6,
+  "f1_done": true,
+  "rounds_closed": true,
+  "final_picks": 47,
+  "with_email": 41
+ },
+ "created": "2026-10-13T17:39:34Z",
+ "updated": "2026-10-13T19:51:59Z",
+ "p2_picks": 52,
+ "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct13r2-b2-uncovered-facts-needed.json",
+ "uncovered": 0,
+ "writes": {
+  "openers": {
+   "run_id": "2026-10-13-cursor-oct13r2-b2-openers",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-openers/prompts/openers-01.md",
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-openers/prompts/openers-02.md",
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-openers/prompts/openers-03.md"
+   ]
+  },
+  "hooks": {
+   "run_id": "2026-10-13-cursor-oct13r2-b2-hooks",
+   "identify": [
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-hooks/prompts/identify-01.md",
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-hooks/prompts/identify-02.md"
+   ],
+   "write": [
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-hooks/prompts/write-01.md"
+   ],
+   "judge": [
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct13r2-b2-hooks/prompts/judge-01.md"
+   ]
+  }
+ },
+ "summary": {
+  "final_picks": 47,
+  "with_email": 41,
+  "contact_spend_usd": 0.8854,
+  "contact_rounds": 8,
+  "review_render_tail": "REVIEW   47 picks, 30 personalized rendered, 30 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n              8  review:not_personalized\n              6  review:no_email\n              3  review:missing_variable\n\nrun report: /workspace/tools/ingest/runs/2026-10-13-cursor-oct13r2-b2-review.json"
+ }
+}

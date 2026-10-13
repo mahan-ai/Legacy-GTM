@@ -1,0 +1,299 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r2-b2-find-superiormgmtsys-com",
+ "label": "cursor-oct13r2-b2-find-superiormgmtsys-com",
+ "started": "2026-10-13T17:48:41Z",
+ "ended": "2026-10-13T17:49:17Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.105
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:superiormgmtsys.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:superiormgmtsys.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:superiormgmtsys.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.543
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:superiormgmtsys.com",
+     "reason": "website:unreadable",
+     "detail": "14"
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:superiormgmtsys.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:superiormgmtsys.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 15.726
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:superiormgmtsys.com:ACwAADCg_ZIBBTi5ntF3-jCI0Q1SBVKhI9b4RZY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:superiormgmtsys.com:ACwAAA3CWTUBqgI2z9IKSf5vclH3ukPwLGI6FGI",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:superiormgmtsys.com:ACwAADCg_ZIBBTi5ntF3-jCI0Q1SBVKhI9b4RZY",
+     "reason": "label:company_mismatch",
+     "detail": "Superior Systems, LLC"
+    },
+    {
+     "id": "li:superiormgmtsys.com:ACwAAA3CWTUBqgI2z9IKSf5vclH3ukPwLGI6FGI",
+     "reason": "label:company_mismatch",
+     "detail": "Superior Systems Consulting LLC"
+    },
+    {
+     "id": "li:superiormgmtsys.com:ACwAACCYoZUBOViUALswc9-TnoAZrQv0YnRDp-Y",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 7.427
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:superiormgmtsys.com",
+     "reason": "result:source_failed",
+     "detail": "website:unreadable"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000105,
+  "total_usd": 0.0771,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0771,
+  "usd_per_person": 0.0257
+ },
+ "timings": {
+  "total_seconds": 34.801,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.105,
+   "linkedin": 10.543,
+   "website": 15.726,
+   "extract": 0.0,
+   "label": 7.427,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-superiormgmtsys-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-superiormgmtsys-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0771,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "exa_search": 0.007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000105,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "superiormgmtsys.com",
+    "record_id": "bae04445-7309-45ea-b939-f9c09d19380e",
+    "identity": {
+     "attio_name": "Superior Management Systems",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/superior-management-systems-llc",
+     "linkedin": "https://www.linkedin.com/company/superior-management-systems-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:unreadable",
+    "pages": [],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "superiormgmtsys.com",
+    "detail": "website:unreadable",
+    "people_found": 3
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

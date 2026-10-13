@@ -1,0 +1,1644 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-13-cursor-oct13r2-b2-openers",
+ "label": "cursor-oct13r2-b2-openers",
+ "started": "2026-10-13T19:24:53Z",
+ "today": "2026-10-13",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct13r2-b2-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-13-cursor-oct13r2-b2-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "31021d6c-426c-40c2-b76c-a9e2070f4851": {
+   "record_id": "31021d6c-426c-40c2-b76c-a9e2070f4851",
+   "account_id": "b7c265bb-d052-488d-b57e-ce214549ee2a",
+   "first_name": "Marc",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "desouzabrown.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Primrose 1-bed at Hampden Greene",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b7c265bb-d052-488d-b57e-ce214549ee2a",
+     "domain": "desouzabrown.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; DeSouza Brown's apartments page lists owner-managed communities in the Harrisburg area. Hampden Greene's floor-plan page shows five plans with rents (Primrose 1-bed $1,640, Sage, Laurel, Iris, and a 3-bed at $2,210) and does not mark them 0 Available. The Meadows at Bumble Bee Hollow plans and Treeview's 1-beds were marked 0 Available. No per-unit days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b7c265bb-d052-488d-b57e-ce214549ee2a",
+     "domain": "desouzabrown.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "the Primrose 1-bed at Hampden Greene",
+     "source_url": "https://www.hampdengreene.com/floorplans",
+     "evidence": "desouzabrown.com/apartments-for-rent lists Hampden Greene at 3701 Lilac Lane, Enola, PA 17025 as a DeSouza Brown community. That community's floor-plan page prices the Primrose 1-bed/1-bath at $1,640. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "210",
+    "640",
+    "3701",
+    "17025"
+   ],
+   "body": ""
+  },
+  "14833f04-3390-43fe-946a-60a19dde51ee": {
+   "record_id": "14833f04-3390-43fe-946a-60a19dde51ee",
+   "account_id": "b395c517-0221-4728-8737-050678cce4d5",
+   "first_name": "Johnathan",
+   "job_title": "Senior Vice President Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "brandywinehomesusa.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "10627 Sweet Sapling St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b395c517-0221-4728-8737-050678cce4d5",
+     "domain": "brandywinehomesusa.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; City search pages on brandywinehomesusa.com report 319 single-family and townhome rentals (homepage map embeds 284 pins), plus named communities. Zillow price history for 10627 Sweet Sapling St, Riverview, FL 33578 lists the latest Listed for rent on 8/10/2026 at $2,224, which is 64 days before 2026-10-13. Older dated homes (712 Patmore Dr listed 7/23/2026, 108 Windflower Way listed 7/21/2026, 5688 Marbella Dr listed 3/4/2026) are 70+ days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b395c517-0221-4728-8737-050678cce4d5",
+     "domain": "brandywinehomesusa.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "10627 Sweet Sapling St",
+     "source_url": "https://www.zillow.com/homes/10627-Sweet-Sapling-St-Riverview,-FL-33578_rb/",
+     "evidence": "Brandywine's property record for this address shows rent $2,224, status Vacant Unrented Ready, and a 2-months-free special. Zillow's house-for-rent page is the same Riverview address and rent, latest Listed for rent 8/10/2026. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "b395c517-0221-4728-8737-050678cce4d5",
+     "domain": "brandywinehomesusa.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_days",
+     "value": "64",
+     "source_url": "https://www.zillow.com/homes/10627-Sweet-Sapling-St-Riverview,-FL-33578_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-13 minus listed 2026-08-10"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "4",
+    "7",
+    "8",
+    "08",
+    "10",
+    "13",
+    "21",
+    "23",
+    "64",
+    "70",
+    "108",
+    "224",
+    "284",
+    "319",
+    "712",
+    "2026",
+    "5688",
+    "10627",
+    "33578"
+   ],
+   "body": ""
+  },
+  "2a56bd2c-35b3-4a33-ae1c-9e3adeae3786": {
+   "record_id": "2a56bd2c-35b3-4a33-ae1c-9e3adeae3786",
+   "account_id": "aafdceb7-1e8f-41c2-8d98-c894c60ab479",
+   "first_name": "Kim",
+   "job_title": "Senior Vice President",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "westwoodresidential.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 10304 at Atherton",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "aafdceb7-1e8f-41c2-8d98-c894c60ab479",
+     "domain": "westwoodresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-13 the Atherton floor-plans page JSON included 26 units whose available_display was Available Now, including unit 10304 (B2, 2 bed, $1,710). The Atherton homepage gives the address 8655 Brookhollow Boulevard, Frisco, TX 75034. No listed-for-rent date is on the page."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "aafdceb7-1e8f-41c2-8d98-c894c60ab479",
+     "domain": "westwoodresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "unit 10304 at Atherton",
+     "source_url": "https://athertonfrisco.com/floorplans/",
+     "evidence": "westwoodresidential.com homepage links athertonfrisco.com, and the Atherton footer logo is titled Westwood Residential and links to westwoodresidential.com. The floor-plans data lists unit 10304 on the B2 plan (2 bed, $1,710) with available_display Available Now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "10",
+    "13",
+    "26",
+    "710",
+    "2026",
+    "8655",
+    "10304",
+    "75034"
+   ],
+   "body": ""
+  },
+  "0c416be9-ab6f-4989-8685-e91c6ede7c6e": {
+   "record_id": "0c416be9-ab6f-4989-8685-e91c6ede7c6e",
+   "account_id": "b06f539c-3402-4fab-b7f3-389f31384d51",
+   "first_name": "Kamilah",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "bnerealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Stonehill at West Orange",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b06f539c-3402-4fab-b7f3-389f31384d51",
+     "domain": "bnerealestate.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Fetched 2026-10-13, the Apartments.com BNE portfolio page listed 18 communities, and the Stonehill floor-plans page was a live residential leasing page. The extract did not include a unit number or a listed date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b06f539c-3402-4fab-b7f3-389f31384d51",
+     "domain": "bnerealestate.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Stonehill at West Orange",
+     "source_url": "https://www.liveatstonehill.com/floorplans",
+     "evidence": "Apartments.com's BNE Real Estate Group portfolio lists Stonehill at West Orange at 1000 Executive Dr, West Orange, NJ 07052, 1-2 beds, $2,695-$5,695. The community floor-plans page at liveatstonehill.com tells visitors to click a floor plan to apply. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "10",
+    "13",
+    "18",
+    "695",
+    "1000",
+    "2026",
+    "07052"
+   ],
+   "body": ""
+  },
+  "5212b28d-149f-4d55-a250-7a14801d21f0": {
+   "record_id": "5212b28d-149f-4d55-a250-7a14801d21f0",
+   "account_id": "aed5ed57-778b-4c23-9ede-ff8ee1be496f",
+   "first_name": "Kelly",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "cjapts.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Queen Anne's Gate",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "aed5ed57-778b-4c23-9ede-ff8ee1be496f",
+     "domain": "cjapts.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-13 qagapts.com was live and pointed floor plans at https://2907v3.onlineleasing.realpage.com/#k=25020. Realtor.com showed the community for rent with no list date. The communities page did not print a unit number."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "aed5ed57-778b-4c23-9ede-ff8ee1be496f",
+     "domain": "cjapts.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Queen Anne's Gate",
+     "source_url": "https://www.realtor.com/rentals/details/100-Queen-Anne-Dr_Weymouth_MA_02189_M30647-49869",
+     "evidence": "cjapts.com/communities lists Queen Anne's Gate in Weymouth and links qagapts.com. That site's logo alt is Corcoran Jennison Management LLC and its apply control opens RealPage leasing. Realtor.com lists the community for rent at $2,052-$3,504 and says Managed By Corcoran Jennison. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "10",
+    "13",
+    "052",
+    "504",
+    "2026"
+   ],
+   "body": ""
+  },
+  "898be33c-9210-4a37-a386-dd779ac46000": {
+   "record_id": "898be33c-9210-4a37-a386-dd779ac46000",
+   "account_id": "aafdceb7-1e8f-41c2-8d98-c894c60ab479",
+   "first_name": "Cari",
+   "job_title": "Apartment leasing manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "westwoodresidential.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 10304 at Atherton",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "aafdceb7-1e8f-41c2-8d98-c894c60ab479",
+     "domain": "westwoodresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-13 the Atherton floor-plans page JSON included 26 units whose available_display was Available Now, including unit 10304 (B2, 2 bed, $1,710). The Atherton homepage gives the address 8655 Brookhollow Boulevard, Frisco, TX 75034. No listed-for-rent date is on the page."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "aafdceb7-1e8f-41c2-8d98-c894c60ab479",
+     "domain": "westwoodresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "unit 10304 at Atherton",
+     "source_url": "https://athertonfrisco.com/floorplans/",
+     "evidence": "westwoodresidential.com homepage links athertonfrisco.com, and the Atherton footer logo is titled Westwood Residential and links to westwoodresidential.com. The floor-plans data lists unit 10304 on the B2 plan (2 bed, $1,710) with available_display Available Now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "10",
+    "13",
+    "26",
+    "710",
+    "2026",
+    "8655",
+    "10304",
+    "75034"
+   ],
+   "body": ""
+  },
+  "07037664-1614-4441-b91f-f24ca8943bff": {
+   "record_id": "07037664-1614-4441-b91f-f24ca8943bff",
+   "account_id": "bcda0a32-98f1-4b85-9285-99f34748ee03",
+   "first_name": "Crystal",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "hankinapartments.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "apartment NK2502 at New Kent",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "bcda0a32-98f1-4b85-9285-99f34748ee03",
+     "domain": "hankinapartments.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Fetched 2026-10-13, the Breckenridge 2nd Floor available-units table showed apartment #NK2502 and an Apply Now action. No listed date is printed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "bcda0a32-98f1-4b85-9285-99f34748ee03",
+     "domain": "hankinapartments.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "apartment NK2502 at New Kent",
+     "source_url": "https://www.hankinapartments.com/apartments/pa/west-chester/new-kent/floorplans/breckenridge-2nd-floor",
+     "evidence": "The page is on hankinapartments.com. It lists apartment #NK2502 on the Breckenridge 2nd Floor plan (1 bedroom, 1 bathroom, 917 sq ft) with Apply Now, at New Kent Apartments, 300 New Kent Drive, West Chester, PA 19380. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "10",
+    "13",
+    "300",
+    "917",
+    "2026",
+    "2502",
+    "19380"
+   ],
+   "body": ""
+  },
+  "1c65c519-1e6f-48ac-a5b8-78abbae7934d": {
+   "record_id": "1c65c519-1e6f-48ac-a5b8-78abbae7934d",
+   "account_id": "b0988819-a236-4ae9-96fb-a3c443fb9cb2",
+   "first_name": "Christopher",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "lyncoproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1 Bed 1 Bath A1 at The View @ Riverside",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b0988819-a236-4ae9-96fb-a3c443fb9cb2",
+     "domain": "lyncoproperties.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-13 the floor-plans page had four InStock offers: A1 at $589, A2 at $689, A3 at $719, and B1 at $889. The homepage JSON listed numberOfAvailableAccommodationUnits 11. No listed date is printed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b0988819-a236-4ae9-96fb-a3c443fb9cb2",
+     "domain": "lyncoproperties.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "the 1 Bed 1 Bath A1 at The View @ Riverside",
+     "source_url": "https://www.viewatriverside.com/floorplans/",
+     "evidence": "The View @ Riverside floor-plans page links its corporation logo to lyncoproperties.com with alt text LynCo Properties. Schema.org offers mark the 1 Bed 1 Bath A1 (1 bed, 1 bath, 500 sq ft, starting at $589) as InStock. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "11",
+    "13",
+    "500",
+    "589",
+    "689",
+    "719",
+    "889",
+    "2026"
+   ],
+   "body": ""
+  },
+  "28c92ef1-683f-4966-98a6-36e5292e2ec4": {
+   "record_id": "28c92ef1-683f-4966-98a6-36e5292e2ec4",
+   "account_id": "aed5ed57-778b-4c23-9ede-ff8ee1be496f",
+   "first_name": "Lexie",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "cjapts.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Queen Anne's Gate",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "aed5ed57-778b-4c23-9ede-ff8ee1be496f",
+     "domain": "cjapts.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-13 qagapts.com was live and pointed floor plans at https://2907v3.onlineleasing.realpage.com/#k=25020. Realtor.com showed the community for rent with no list date. The communities page did not print a unit number."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "aed5ed57-778b-4c23-9ede-ff8ee1be496f",
+     "domain": "cjapts.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Queen Anne's Gate",
+     "source_url": "https://www.realtor.com/rentals/details/100-Queen-Anne-Dr_Weymouth_MA_02189_M30647-49869",
+     "evidence": "cjapts.com/communities lists Queen Anne's Gate in Weymouth and links qagapts.com. That site's logo alt is Corcoran Jennison Management LLC and its apply control opens RealPage leasing. Realtor.com lists the community for rent at $2,052-$3,504 and says Managed By Corcoran Jennison. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "10",
+    "13",
+    "052",
+    "504",
+    "2026"
+   ],
+   "body": ""
+  },
+  "46236be9-25b8-492b-af4e-b5649bd3bada": {
+   "record_id": "46236be9-25b8-492b-af4e-b5649bd3bada",
+   "account_id": "aafdceb7-1e8f-41c2-8d98-c894c60ab479",
+   "first_name": "Jailene",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "westwoodresidential.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 10304 at Atherton",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "aafdceb7-1e8f-41c2-8d98-c894c60ab479",
+     "domain": "westwoodresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-13 the Atherton floor-plans page JSON included 26 units whose available_display was Available Now, including unit 10304 (B2, 2 bed, $1,710). The Atherton homepage gives the address 8655 Brookhollow Boulevard, Frisco, TX 75034. No listed-for-rent date is on the page."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "aafdceb7-1e8f-41c2-8d98-c894c60ab479",
+     "domain": "westwoodresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "unit 10304 at Atherton",
+     "source_url": "https://athertonfrisco.com/floorplans/",
+     "evidence": "westwoodresidential.com homepage links athertonfrisco.com, and the Atherton footer logo is titled Westwood Residential and links to westwoodresidential.com. The floor-plans data lists unit 10304 on the B2 plan (2 bed, $1,710) with available_display Available Now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "10",
+    "13",
+    "26",
+    "710",
+    "2026",
+    "8655",
+    "10304",
+    "75034"
+   ],
+   "body": ""
+  },
+  "e4d27402-9db8-4a60-b91e-2b7f6e10a156": {
+   "record_id": "e4d27402-9db8-4a60-b91e-2b7f6e10a156",
+   "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+   "first_name": "Dean",
+   "job_title": "Founder and CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "brinkpm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "3856 46th Ave NE",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+     "domain": "brinkpm.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Brink's AppFolio feed shows 36 listings, 35 residential after excluding the Redmond office at 16275 NE 85th St #101. Zillow price history for 3856 46th Ave NE, Seattle, WA 98105 has latest Listed for rent on 8/27/2026 at $4,395, which is 47 days before 2026-10-13. Older dated listings are past 70 days, including 901 Sunset Blvd NE #D213 (listed 7/27/2026, 78 days) and 30853 14th Ave S #1 and #2 (listed 7/8/2026 and 7/21/2026)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+     "domain": "brinkpm.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "3856 46th Ave NE",
+     "source_url": "https://www.zillow.com/homes/3856-46th-Ave-NE-Seattle,-WA-98105_rb/",
+     "evidence": "The address is on brinkpm.appfolio.com/listings today at $4,195 as a Laurelhurst 3-bedroom. Zillow's house-for-rent page matches that rent after a 10/6/2026 price change and the Laurelhurst description. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+     "domain": "brinkpm.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_days",
+     "value": "47",
+     "source_url": "https://www.zillow.com/homes/3856-46th-Ave-NE-Seattle,-WA-98105_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-13 minus listed 2026-08-27"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "6",
+    "7",
+    "8",
+    "08",
+    "10",
+    "13",
+    "14",
+    "21",
+    "27",
+    "35",
+    "36",
+    "46",
+    "47",
+    "70",
+    "78",
+    "85",
+    "101",
+    "195",
+    "213",
+    "395",
+    "901",
+    "2026",
+    "3856",
+    "16275",
+    "30853",
+    "98105"
+   ],
+   "body": ""
+  },
+  "10251be7-d6c7-4f78-b1c3-9c702dcffbfa": {
+   "record_id": "10251be7-d6c7-4f78-b1c3-9c702dcffbfa",
+   "account_id": "b06f539c-3402-4fab-b7f3-389f31384d51",
+   "first_name": "Seth",
+   "job_title": "Executive Vice President; Head Of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "bnerealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Stonehill at West Orange",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b06f539c-3402-4fab-b7f3-389f31384d51",
+     "domain": "bnerealestate.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Fetched 2026-10-13, the Apartments.com BNE portfolio page listed 18 communities, and the Stonehill floor-plans page was a live residential leasing page. The extract did not include a unit number or a listed date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b06f539c-3402-4fab-b7f3-389f31384d51",
+     "domain": "bnerealestate.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Stonehill at West Orange",
+     "source_url": "https://www.liveatstonehill.com/floorplans",
+     "evidence": "Apartments.com's BNE Real Estate Group portfolio lists Stonehill at West Orange at 1000 Executive Dr, West Orange, NJ 07052, 1-2 beds, $2,695-$5,695. The community floor-plans page at liveatstonehill.com tells visitors to click a floor plan to apply. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "10",
+    "13",
+    "18",
+    "695",
+    "1000",
+    "2026",
+    "07052"
+   ],
+   "body": ""
+  },
+  "24ce22b1-9feb-4874-8d44-b710c16b09d7": {
+   "record_id": "24ce22b1-9feb-4874-8d44-b710c16b09d7",
+   "account_id": "b289b84e-d3d5-4b77-8e62-6bb1f87efd5f",
+   "first_name": "H",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "cresapts.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Crystal Lake Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b289b84e-d3d5-4b77-8e62-6bb1f87efd5f",
+     "domain": "cresapts.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Cambridge Real Estate Services (cresapts.com) manages apartment communities. Crystal Lake's own floor-plan page lists a 1-bed/1-bath and a 2-bed/2-bath. Redfin, provided by Zillow, shows 4 units available now at that address, including 1 unit of the 1-bed, last updated 10/03 (no year printed)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b289b84e-d3d5-4b77-8e62-6bb1f87efd5f",
+     "domain": "cresapts.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "the 1-bed at Crystal Lake Apartments",
+     "source_url": "https://www.redfin.com/OR/Milwaukie/10500-SE-26th-Ave-97222/home/25941840",
+     "evidence": "Crystal Lake's rental application lists crystallake@cresapts.com and (503) 659-7368 at 10500 Southeast 26th Avenue, Milwaukie, OR 97222, the same phone and address as crystallakeapartmenthomes.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "03",
+    "10",
+    "26",
+    "503",
+    "659",
+    "7368",
+    "10500",
+    "97222"
+   ],
+   "body": ""
+  },
+  "b12d0f5e-70a3-457d-8ae1-e6257aed06d9": {
+   "record_id": "b12d0f5e-70a3-457d-8ae1-e6257aed06d9",
+   "account_id": "b27ce829-b854-4bde-a12c-3b183f62a1cb",
+   "first_name": "Gracie",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "leadequitygroup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit 2102 at Columbia Villas",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b27ce829-b854-4bde-a12c-3b183f62a1cb",
+     "domain": "leadequitygroup.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Lead Equity Group's site is a multifamily owner-operator. Columbia Villas (4712 Columbia Ave, Dallas) has 9 units flagged available today, including Unit 2102, and River Run Apartments (1310 E. 35th Street, Texarkana, AR), whose ResMan portal is leadequity.myresman.com, has Unit 308 and Unit 1002 available. No per-unit days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b27ce829-b854-4bde-a12c-3b183f62a1cb",
+     "domain": "leadequitygroup.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Unit 2102 at Columbia Villas",
+     "source_url": "https://www.columbiavillasdallas.com/",
+     "evidence": "Columbia Villas' site shows the LEAD Equity Group logo linking to leadequitygroup.com, and the page's unit data marks Unit 2102 (1 bed, $1,080) available on 2026-10-13. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "9",
+    "10",
+    "13",
+    "35",
+    "080",
+    "308",
+    "1002",
+    "1310",
+    "2026",
+    "2102",
+    "4712"
+   ],
+   "body": ""
+  },
+  "b96b6473-e7c9-4991-b98c-6904fdbeb58b": {
+   "record_id": "b96b6473-e7c9-4991-b98c-6904fdbeb58b",
+   "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+   "first_name": "Greg",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "brinkpm.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "3856 46th Ave NE",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+     "domain": "brinkpm.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Brink's AppFolio feed shows 36 listings, 35 residential after excluding the Redmond office at 16275 NE 85th St #101. Zillow price history for 3856 46th Ave NE, Seattle, WA 98105 has latest Listed for rent on 8/27/2026 at $4,395, which is 47 days before 2026-10-13. Older dated listings are past 70 days, including 901 Sunset Blvd NE #D213 (listed 7/27/2026, 78 days) and 30853 14th Ave S #1 and #2 (listed 7/8/2026 and 7/21/2026)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+     "domain": "brinkpm.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "3856 46th Ave NE",
+     "source_url": "https://www.zillow.com/homes/3856-46th-Ave-NE-Seattle,-WA-98105_rb/",
+     "evidence": "The address is on brinkpm.appfolio.com/listings today at $4,195 as a Laurelhurst 3-bedroom. Zillow's house-for-rent page matches that rent after a 10/6/2026 price change and the Laurelhurst description. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+     "domain": "brinkpm.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_days",
+     "value": "47",
+     "source_url": "https://www.zillow.com/homes/3856-46th-Ave-NE-Seattle,-WA-98105_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-13 minus listed 2026-08-27"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "6",
+    "7",
+    "8",
+    "08",
+    "10",
+    "13",
+    "14",
+    "21",
+    "27",
+    "35",
+    "36",
+    "46",
+    "47",
+    "70",
+    "78",
+    "85",
+    "101",
+    "195",
+    "213",
+    "395",
+    "901",
+    "2026",
+    "3856",
+    "16275",
+    "30853",
+    "98105"
+   ],
+   "body": ""
+  },
+  "6b59880e-f9a0-46f6-ad65-440be5db367d": {
+   "record_id": "6b59880e-f9a0-46f6-ad65-440be5db367d",
+   "account_id": "b395c517-0221-4728-8737-050678cce4d5",
+   "first_name": "Jackie",
+   "job_title": "Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "brandywinehomesusa.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "10627 Sweet Sapling St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b395c517-0221-4728-8737-050678cce4d5",
+     "domain": "brandywinehomesusa.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; City search pages on brandywinehomesusa.com report 319 single-family and townhome rentals (homepage map embeds 284 pins), plus named communities. Zillow price history for 10627 Sweet Sapling St, Riverview, FL 33578 lists the latest Listed for rent on 8/10/2026 at $2,224, which is 64 days before 2026-10-13. Older dated homes (712 Patmore Dr listed 7/23/2026, 108 Windflower Way listed 7/21/2026, 5688 Marbella Dr listed 3/4/2026) are 70+ days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b395c517-0221-4728-8737-050678cce4d5",
+     "domain": "brandywinehomesusa.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "10627 Sweet Sapling St",
+     "source_url": "https://www.zillow.com/homes/10627-Sweet-Sapling-St-Riverview,-FL-33578_rb/",
+     "evidence": "Brandywine's property record for this address shows rent $2,224, status Vacant Unrented Ready, and a 2-months-free special. Zillow's house-for-rent page is the same Riverview address and rent, latest Listed for rent 8/10/2026. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "b395c517-0221-4728-8737-050678cce4d5",
+     "domain": "brandywinehomesusa.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_days",
+     "value": "64",
+     "source_url": "https://www.zillow.com/homes/10627-Sweet-Sapling-St-Riverview,-FL-33578_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-13 minus listed 2026-08-10"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "4",
+    "7",
+    "8",
+    "08",
+    "10",
+    "13",
+    "21",
+    "23",
+    "64",
+    "70",
+    "108",
+    "224",
+    "284",
+    "319",
+    "712",
+    "2026",
+    "5688",
+    "10627",
+    "33578"
+   ],
+   "body": ""
+  },
+  "e3d5c311-1b4b-447e-a31e-dd015d0e6406": {
+   "record_id": "e3d5c311-1b4b-447e-a31e-dd015d0e6406",
+   "account_id": "b1d31085-3121-4153-9f54-dea630d158a7",
+   "first_name": "Frida",
+   "job_title": "Prospective Resident Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "choosepriority.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2950 Locust Grove Ct",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b1d31085-3121-4153-9f54-dea630d158a7",
+     "domain": "choosepriority.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; On 2026-10-13 the ShowMojo feed showed 19 residential rentals. Zillow's price history for 2950 Locust Grove Ct has a latest Listed for rent row on 8/7/2026, which is 67 days before 2026-10-13. Dated peers were younger: 31 Cider Miller Ln listed 8/28/2026 (46 days) and 1182 Bluemoon Dr listed 9/10/2026 (33 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b1d31085-3121-4153-9f54-dea630d158a7",
+     "domain": "choosepriority.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "2950 Locust Grove Ct",
+     "source_url": "https://www.zillow.com/homes/2950-Locust-Grove-Ct-Harrisonburg,-VA-22801_rb/",
+     "evidence": "The ShowMojo feed embedded on choosepriority.com (showmojo.com/a0953c706e/l) lists 2950 Locust Grove Court, Harrisonburg, VA 22801, a 3-bed townhouse at $1,895 and 1,308 sq ft, in Priority Property Management's listing copy. The Zillow rental page for that address is Harrisonburg, repeats the same copy, and shows $1,895 after the 9/16/2026 price change. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "b1d31085-3121-4153-9f54-dea630d158a7",
+     "domain": "choosepriority.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_days",
+     "value": "67",
+     "source_url": "https://www.zillow.com/homes/2950-Locust-Grove-Ct-Harrisonburg,-VA-22801_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-13 minus listed 2026-08-07"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "7",
+    "8",
+    "9",
+    "07",
+    "08",
+    "10",
+    "13",
+    "16",
+    "19",
+    "28",
+    "31",
+    "33",
+    "46",
+    "67",
+    "308",
+    "706",
+    "895",
+    "0953",
+    "1182",
+    "2026",
+    "2950",
+    "22801"
+   ],
+   "body": ""
+  },
+  "6493fe60-35d9-490b-89dc-e2e6836974b2": {
+   "record_id": "6493fe60-35d9-490b-89dc-e2e6836974b2",
+   "account_id": "b7f29fb4-9dbb-45a0-8aaf-0873696067b1",
+   "first_name": "Norman",
+   "job_title": "VP of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "chandlerproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "654A Clayton St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b7f29fb4-9dbb-45a0-8aaf-0873696067b1",
+     "domain": "chandlerproperties.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; The AppFolio feed on 2026-10-13 had six San Francisco apartments, all Available Now. Zillow price history for 654A Clayton shows the latest Listed for rent on 9/24/2026 at $4,095, which is 19 days before 2026-10-13, under the 30-day window. 1614 Vallejo St #101 was listed for rent 10/7/2026 and 494 29th Ave #10 on 10/6/2026."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b7f29fb4-9dbb-45a0-8aaf-0873696067b1",
+     "domain": "chandlerproperties.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "654A Clayton St",
+     "source_url": "https://chandlerproperties.appfolio.com/listings/detail/450b0d5e-6e83-4de2-82b0-90ec9d2ee532",
+     "evidence": "The AppFolio listing is on chandlerproperties.appfolio.com, rent $4,095, available now, and says Professionally Managed by Chandler Properties. The same description is on the Zillow rental page for 652-656 Clayton St #654-A. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "6",
+    "7",
+    "9",
+    "10",
+    "13",
+    "19",
+    "24",
+    "29",
+    "30",
+    "095",
+    "101",
+    "494",
+    "652",
+    "654",
+    "656",
+    "1614",
+    "2026"
+   ],
+   "body": ""
+  },
+  "ec20b7cf-ab00-40f1-bc15-1692bba148a1": {
+   "record_id": "ec20b7cf-ab00-40f1-bc15-1692bba148a1",
+   "account_id": "bae04445-7309-45ea-b939-f9c09d19380e",
+   "first_name": "Mark",
+   "job_title": "Managing Partner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "superiormgmtsys.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Park Place Manor",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "bae04445-7309-45ea-b939-f9c09d19380e",
+     "domain": "superiormgmtsys.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-13 the firm's pages advertised residential availability at six communities and no per-unit listed date: Regency Townhomes, Birch Tree, Tamara, and Brentwood as Limited Availabilities on current-availabilities; Park Place Manor as immediate occupancy; Mulberry Lane as limited availability for 1-, 2-, and 3-bedroom apartments. Buildium at superiormgmtsys.managebuilding.com/Resident/public/rentals returned a page-not-found."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "bae04445-7309-45ea-b939-f9c09d19380e",
+     "domain": "superiormgmtsys.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "the 1-bed at Park Place Manor",
+     "source_url": "https://superiormgmtsys.com/properties/park-place-manor",
+     "evidence": "superiormgmtsys.com/properties/park-place-manor is a Superior Management Systems page for Park Place Manor at 5827 Orchard Court, Lansing, MI 48911, and it says one- and two-bedroom apartment homes are available for immediate occupancy. The same community is an option on the firm's current-availabilities inquiry form. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "13",
+    "2026",
+    "5827",
+    "48911"
+   ],
+   "body": ""
+  },
+  "7f2ab622-94e9-4402-9ece-99e7038069da": {
+   "record_id": "7f2ab622-94e9-4402-9ece-99e7038069da",
+   "account_id": "b27ce829-b854-4bde-a12c-3b183f62a1cb",
+   "first_name": "Consuelo",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "leadequitygroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit 2102 at Columbia Villas",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b27ce829-b854-4bde-a12c-3b183f62a1cb",
+     "domain": "leadequitygroup.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Lead Equity Group's site is a multifamily owner-operator. Columbia Villas (4712 Columbia Ave, Dallas) has 9 units flagged available today, including Unit 2102, and River Run Apartments (1310 E. 35th Street, Texarkana, AR), whose ResMan portal is leadequity.myresman.com, has Unit 308 and Unit 1002 available. No per-unit days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b27ce829-b854-4bde-a12c-3b183f62a1cb",
+     "domain": "leadequitygroup.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Unit 2102 at Columbia Villas",
+     "source_url": "https://www.columbiavillasdallas.com/",
+     "evidence": "Columbia Villas' site shows the LEAD Equity Group logo linking to leadequitygroup.com, and the page's unit data marks Unit 2102 (1 bed, $1,080) available on 2026-10-13. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "9",
+    "10",
+    "13",
+    "35",
+    "080",
+    "308",
+    "1002",
+    "1310",
+    "2026",
+    "2102",
+    "4712"
+   ],
+   "body": ""
+  },
+  "f56ecef4-c90c-46f9-99cc-83f6d05d9b99": {
+   "record_id": "f56ecef4-c90c-46f9-99cc-83f6d05d9b99",
+   "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+   "first_name": "Dylan",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "brinkpm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "3856 46th Ave NE",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+     "domain": "brinkpm.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Brink's AppFolio feed shows 36 listings, 35 residential after excluding the Redmond office at 16275 NE 85th St #101. Zillow price history for 3856 46th Ave NE, Seattle, WA 98105 has latest Listed for rent on 8/27/2026 at $4,395, which is 47 days before 2026-10-13. Older dated listings are past 70 days, including 901 Sunset Blvd NE #D213 (listed 7/27/2026, 78 days) and 30853 14th Ave S #1 and #2 (listed 7/8/2026 and 7/21/2026)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+     "domain": "brinkpm.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "3856 46th Ave NE",
+     "source_url": "https://www.zillow.com/homes/3856-46th-Ave-NE-Seattle,-WA-98105_rb/",
+     "evidence": "The address is on brinkpm.appfolio.com/listings today at $4,195 as a Laurelhurst 3-bedroom. Zillow's house-for-rent page matches that rent after a 10/6/2026 price change and the Laurelhurst description. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+     "domain": "brinkpm.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_days",
+     "value": "47",
+     "source_url": "https://www.zillow.com/homes/3856-46th-Ave-NE-Seattle,-WA-98105_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-13 minus listed 2026-08-27"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "6",
+    "7",
+    "8",
+    "08",
+    "10",
+    "13",
+    "14",
+    "21",
+    "27",
+    "35",
+    "36",
+    "46",
+    "47",
+    "70",
+    "78",
+    "85",
+    "101",
+    "195",
+    "213",
+    "395",
+    "901",
+    "2026",
+    "3856",
+    "16275",
+    "30853",
+    "98105"
+   ],
+   "body": ""
+  },
+  "3334ac53-4d1f-4035-827f-44fd8a7e0d6d": {
+   "record_id": "3334ac53-4d1f-4035-827f-44fd8a7e0d6d",
+   "account_id": "b06f539c-3402-4fab-b7f3-389f31384d51",
+   "first_name": "Marc",
+   "job_title": "Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "bnerealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Stonehill at West Orange",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b06f539c-3402-4fab-b7f3-389f31384d51",
+     "domain": "bnerealestate.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Fetched 2026-10-13, the Apartments.com BNE portfolio page listed 18 communities, and the Stonehill floor-plans page was a live residential leasing page. The extract did not include a unit number or a listed date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b06f539c-3402-4fab-b7f3-389f31384d51",
+     "domain": "bnerealestate.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Stonehill at West Orange",
+     "source_url": "https://www.liveatstonehill.com/floorplans",
+     "evidence": "Apartments.com's BNE Real Estate Group portfolio lists Stonehill at West Orange at 1000 Executive Dr, West Orange, NJ 07052, 1-2 beds, $2,695-$5,695. The community floor-plans page at liveatstonehill.com tells visitors to click a floor plan to apply. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "10",
+    "13",
+    "18",
+    "695",
+    "1000",
+    "2026",
+    "07052"
+   ],
+   "body": ""
+  },
+  "1cc36c76-8feb-4c65-9ba5-ddee41ae19a4": {
+   "record_id": "1cc36c76-8feb-4c65-9ba5-ddee41ae19a4",
+   "account_id": "b94b6d62-88bb-4214-844d-9ecede26772a",
+   "first_name": "Josh",
+   "job_title": "Chief Financial Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rockworthco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Studio A at Layton Station",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b94b6d62-88bb-4214-844d-9ecede26772a",
+     "domain": "rockworthco.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-13 the floor-plans page showed 12 plans with a starting rent and without a Not Available label (Studio A, B, and C, several one-bedrooms, Two Bedroom-END, and Two Bedroom-OC). GH Studio, Two Bedroom, GH Two Bedroom, and Two Bedroom-MOD were marked Not Available. No list date is printed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b94b6d62-88bb-4214-844d-9ecede26772a",
+     "domain": "rockworthco.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "the Studio A at Layton Station",
+     "source_url": "https://www.laytonstationapts.com/floorplans",
+     "evidence": "rockworthco.com describes Layton Apartments as complete and leasing residential. Layton Station's resident portal is rockworth.twa.rentmanager.com. The floor-plans page lists Studio A, 519 sq ft, studio, 1 bath, starting at $1,315, and does not mark it Not Available. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "12",
+    "13",
+    "315",
+    "519",
+    "2026"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "31021d6c-426c-40c2-b76c-a9e2070f4851",
+    "14833f04-3390-43fe-946a-60a19dde51ee",
+    "2a56bd2c-35b3-4a33-ae1c-9e3adeae3786",
+    "0c416be9-ab6f-4989-8685-e91c6ede7c6e",
+    "5212b28d-149f-4d55-a250-7a14801d21f0",
+    "898be33c-9210-4a37-a386-dd779ac46000",
+    "07037664-1614-4441-b91f-f24ca8943bff",
+    "1c65c519-1e6f-48ac-a5b8-78abbae7934d",
+    "28c92ef1-683f-4966-98a6-36e5292e2ec4",
+    "46236be9-25b8-492b-af4e-b5649bd3bada"
+   ],
+   [
+    "e4d27402-9db8-4a60-b91e-2b7f6e10a156",
+    "10251be7-d6c7-4f78-b1c3-9c702dcffbfa",
+    "24ce22b1-9feb-4874-8d44-b710c16b09d7",
+    "b12d0f5e-70a3-457d-8ae1-e6257aed06d9",
+    "b96b6473-e7c9-4991-b98c-6904fdbeb58b",
+    "6b59880e-f9a0-46f6-ad65-440be5db367d",
+    "e3d5c311-1b4b-447e-a31e-dd015d0e6406",
+    "6493fe60-35d9-490b-89dc-e2e6836974b2",
+    "ec20b7cf-ab00-40f1-bc15-1692bba148a1",
+    "7f2ab622-94e9-4402-9ece-99e7038069da"
+   ],
+   [
+    "f56ecef4-c90c-46f9-99cc-83f6d05d9b99",
+    "3334ac53-4d1f-4035-827f-44fd8a7e0d6d",
+    "1cc36c76-8feb-4c65-9ba5-ddee41ae19a4"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "be2dd63e-d0a1-4f4e-9748-cd52c2b68161",
+   "reason": "openers:held",
+   "detail": "row 2 (danninmgmt.com): pick is held"
+  },
+  {
+   "id": "01fe1fdb-5140-493a-a18e-0138398fa179",
+   "reason": "openers:held",
+   "detail": "row 3 (echorealty.com): pick is held"
+  },
+  {
+   "id": "1462e20b-ba39-42ad-ac29-c4b8eead0eea",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (midamco.com): lane content"
+  },
+  {
+   "id": "14d06c1a-ea4c-47c2-b803-b751bfdca9f8",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (bnerealestate.com): lane content"
+  },
+  {
+   "id": "99567b3a-3c0c-4b5d-8972-a49dc198e9ba",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (desouzabrown.com): lane content"
+  },
+  {
+   "id": "8eef765e-4f23-4453-9853-eb59942ecce1",
+   "reason": "openers:held",
+   "detail": "row 16 (chandlerproperties.com): pick is held"
+  },
+  {
+   "id": "cbfe759b-fba6-49a0-93f7-fc759b5a99c6",
+   "reason": "openers:no_email",
+   "detail": "row 17 (cresapts.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "d25cf6c3-e429-49c8-90ba-becf3638a08b",
+   "reason": "openers:not_sales",
+   "detail": "row 18 (echorealty.com): lane content"
+  },
+  {
+   "id": "f6230000-e766-4f01-af80-96b8ffa0d3c8",
+   "reason": "openers:not_sales",
+   "detail": "row 19 (jamisonservices.com): lane content"
+  },
+  {
+   "id": "d71ad99b-0f11-426e-9ebc-c7defb8b2bbd",
+   "reason": "openers:no_email",
+   "detail": "row 20 (midamco.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "5a23c16a-3287-40cf-917f-f95cc50761c3",
+   "reason": "openers:not_sales",
+   "detail": "row 21 (westwoodresidential.com): lane content"
+  },
+  {
+   "id": "6bc9148d-2638-4908-adfb-0be5af14864f",
+   "reason": "openers:not_sales",
+   "detail": "row 25 (brandywinehomesusa.com): lane content"
+  },
+  {
+   "id": "541c6d6b-42f2-46b2-9140-c91421eeb4d7",
+   "reason": "openers:held",
+   "detail": "row 27 (urbanamerican.net): pick is held"
+  },
+  {
+   "id": "703c69fa-ac88-4ef3-83af-960eff768501",
+   "reason": "openers:held",
+   "detail": "row 28 (jamisonservices.com): pick is held"
+  },
+  {
+   "id": "3a08d525-d1c8-46de-a03c-c6dca4af1a8d",
+   "reason": "openers:no_email",
+   "detail": "row 30 (midamco.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "1112c618-4f39-4bc4-b4ed-aa18de3456d2",
+   "reason": "openers:held",
+   "detail": "row 32 (fairmontmanagement.com): pick is held"
+  },
+  {
+   "id": "442a128d-b6a2-4f66-a55d-4f3cba40fc42",
+   "reason": "openers:held",
+   "detail": "row 33 (lyncoproperties.com): pick is held"
+  },
+  {
+   "id": "22ee9720-42d3-4d6a-bcaa-e34fa992ec38",
+   "reason": "openers:not_sales",
+   "detail": "row 34 (krsholdings.com): lane content"
+  },
+  {
+   "id": "31d84962-610f-4c08-b38d-ccadf87f3d6d",
+   "reason": "openers:not_sales",
+   "detail": "row 37 (rubiconpoint.com): lane content"
+  },
+  {
+   "id": "8338e056-09cf-4eab-a34e-eba00d7b23af",
+   "reason": "openers:held",
+   "detail": "row 40 (danninmgmt.com): pick is held"
+  },
+  {
+   "id": "0ca7190a-7265-4567-b019-4a5da1c2565d",
+   "reason": "openers:not_sales",
+   "detail": "row 42 (phoenix-ri.com): lane content"
+  },
+  {
+   "id": "48bbe398-90c0-48ad-afc7-f543162c33ae",
+   "reason": "openers:held",
+   "detail": "row 44 (leadequitygroup.com): pick is held"
+  },
+  {
+   "id": "87e7c0cb-56a5-43cf-8f70-29bb92056edb",
+   "reason": "openers:held",
+   "detail": "row 45 (choosepriority.com): pick is held"
+  },
+  {
+   "id": "45714e1c-2684-4d86-b253-bab42c42b344",
+   "reason": "openers:held",
+   "detail": "row 46 (rubiconpoint.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-13T19:51:12Z"
+}

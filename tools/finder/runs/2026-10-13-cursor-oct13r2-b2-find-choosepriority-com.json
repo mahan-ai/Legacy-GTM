@@ -1,0 +1,431 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r2-b2-find-choosepriority-com",
+ "label": "cursor-oct13r2-b2-find-choosepriority-com",
+ "started": "2026-10-13T17:47:16Z",
+ "ended": "2026-10-13T17:48:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.522
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:choosepriority.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:choosepriority.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:choosepriority.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:choosepriority.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:choosepriority.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 12.447
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:choosepriority.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 40.757
+  },
+  {
+   "name": "extract",
+   "arrived": 26,
+   "passed": 26,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.108
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:choosepriority.com:ACwAAA0MoEEBtXk8QkK2xPalKnedf4i0BDvxt3s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:choosepriority.com:ACwAABzH03QBB-JOGwycvstMQ2ufucjDkuuPjOc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:choosepriority.com:ACwAABKNwxEBEejWjOEF0g59y4C4J6RuBCZj_Zc",
+     "reason": "label:not_target",
+     "detail": "QA Maintenance Inspector"
+    },
+    {
+     "id": "li:choosepriority.com:ACwAAAavu-QBFzjWUqePEYNTQEaV3Dhaigrq308",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosepriority.com:michael-kohl",
+     "reason": "label:not_target",
+     "detail": "Senior Residential Property Manager"
+    },
+    {
+     "id": "web:choosepriority.com:ted-erickson",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:choosepriority.com:andrew-yoder",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:choosepriority.com:austin-mumaw",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:choosepriority.com:bladimir-herrera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosepriority.com:isora-cruz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosepriority.com:stefany-mestre",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosepriority.com:diana-montalvan",
+     "reason": "label:not_target",
+     "detail": "Experience Coordinator"
+    },
+    {
+     "id": "web:choosepriority.com:ruth-vickman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosepriority.com:carlos-navarro",
+     "reason": "label:not_target",
+     "detail": "Maintenance Specialist"
+    },
+    {
+     "id": "web:choosepriority.com:leon-malca",
+     "reason": "label:not_target",
+     "detail": "Maintenance Operations Manager"
+    },
+    {
+     "id": "web:choosepriority.com:greg-johnson",
+     "reason": "label:not_target",
+     "detail": "Property Maintenance Specialist"
+    },
+    {
+     "id": "web:choosepriority.com:matt-gingerich",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosepriority.com:walter-moraga",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosepriority.com:olga-blanco",
+     "reason": "label:not_target",
+     "detail": "Maintenance Specialist"
+    },
+    {
+     "id": "web:choosepriority.com:elmer-herrera",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "web:choosepriority.com:fidel-gallegos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosepriority.com:frida-guevara",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosepriority.com:jennifer-brooks",
+     "reason": "label:board_or_advisor",
+     "detail": "Operations Advisor"
+    },
+    {
+     "id": "web:choosepriority.com:nelson-morales",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosepriority.com:meagan-williams",
+     "reason": "label:not_target",
+     "detail": "Assistant Commercial Property Manager"
+    },
+    {
+     "id": "web:choosepriority.com:tim-bentz",
+     "reason": "label:not_target",
+     "detail": "Office Coordinator"
+    },
+    {
+     "id": "web:choosepriority.com:jason-nauman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:choosepriority.com:keith-may",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:choosepriority.com:ACwAAA0MoEEBtXk8QkK2xPalKnedf4i0BDvxt3s",
+     "reason": "label:company_mismatch",
+     "detail": "Full Circle Realty and Property Management, LLC"
+    },
+    {
+     "id": "li:choosepriority.com:ACwAAA_MfEQB461AvaQd_6GUz0_nUsrAddPwoiA",
+     "reason": "label:company_mismatch",
+     "detail": "Priority Property Management"
+    },
+    {
+     "id": "li:choosepriority.com:ACwAAA_MfEQB461AvaQd_6GUz0_nUsrAddPwoiA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:choosepriority.com:ACwAAAavu-QBFzjWUqePEYNTQEaV3Dhaigrq308",
+     "reason": "label:company_mismatch",
+     "detail": "McGraw Page Properties"
+    },
+    {
+     "id": "web:choosepriority.com:nick-kozel",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 29.42
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00123,
+  "total_usd": 0.0782,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0782,
+  "usd_per_person": 0.0261
+ },
+ "timings": {
+  "total_seconds": 83.254,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.522,
+   "linkedin": 12.447,
+   "website": 40.757,
+   "extract": 0.108,
+   "label": 29.42,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-choosepriority-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r2-b2-find-choosepriority-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0782,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "exa_company": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000406,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "choosepriority.com",
+    "record_id": "b1d31085-3121-4153-9f54-dea630d158a7",
+    "identity": {
+     "attio_name": "Priority Property Management (virginia)",
+     "site_name": "Priority Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/priority-property-management",
+     "linkedin": "https://www.linkedin.com/company/priority-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.choosepriority.com/about"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}
