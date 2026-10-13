@@ -1,0 +1,270 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b3-find-fosheeresidential-com",
+ "label": "cursor-oct14a-b3-find-fosheeresidential-com",
+ "started": "2026-10-13T23:20:56Z",
+ "ended": "2026-10-13T23:21:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.369
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:fosheeresidential.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:fosheeresidential.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:fosheeresidential.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.464
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:fosheeresidential.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:fosheeresidential.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 22.895
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:fosheeresidential.com:ACwAAAro0iEBjuLLJMcbm20MenBj5A6X9nMEW4w",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fosheeresidential.com:ACwAAAyQESIBkxq-dG286NkryWvYgTwSFkQ5uts",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 3.708
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0805,
+  "exa_usd": 0.007,
+  "llm_usd": 6.1e-05,
+  "total_usd": 0.0876,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0876,
+  "usd_per_person": 0.0146
+ },
+ "timings": {
+  "total_seconds": 38.436,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.369,
+   "linkedin": 10.464,
+   "website": 22.895,
+   "extract": 0.0,
+   "label": 3.708,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-fosheeresidential-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-fosheeresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0876,
+   "by_kind": {
+    "persona_profile": 0.0805,
+    "exa_search": 0.007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 6.1e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "fosheeresidential.com",
+    "record_id": "d1e7eacb-d3e4-4ca2-acb4-e40f1f412635",
+    "identity": {
+     "attio_name": "Foshee Residential Management Company",
+     "site_name": "Foshee Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/fosheeresidential",
+     "linkedin": "https://www.linkedin.com/company/fosheeresidential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

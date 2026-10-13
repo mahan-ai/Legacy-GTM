@@ -1,0 +1,339 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b2-find-zarembamanagement-com",
+ "label": "cursor-oct14a-b2-find-zarembamanagement-com",
+ "started": "2026-10-13T23:17:36Z",
+ "ended": "2026-10-13T23:18:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.265
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:zarembamanagement.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.464
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 48.999
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.031
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:zarembamanagement.com:ACwAAEeNHF0BmRPCiGst65yDJeCLKoGGhkdQv00",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:zarembamanagement.com:ACwAABC909MB8N1BkRCDFJ7uwJrcvbNM4wUN4KA",
+     "reason": "label:not_target",
+     "detail": "Maintenance Director"
+    },
+    {
+     "id": "li:zarembamanagement.com:ACwAAAqP9Y0B-kt4gv6kgBCtT4N5FjZGA9V8eKc",
+     "reason": "label:not_target",
+     "detail": "HR Administrator"
+    },
+    {
+     "id": "li:zarembamanagement.com:ACwAAAHUseYBIk5GwiBeWnWUzyZ5x1vPApEpgbA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zarembamanagement.com:ACwAAAJ-SdUB0fVQ3I7q3NtmdceUr8jn_jZoS_0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:zarembamanagement.com:jennifer-leinweberritz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zarembamanagement.com:robert-fyffe",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zarembamanagement.com:reese-edwards",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:zarembamanagement.com:andrew-wourms",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:zarembamanagement.com:susan-ferraro",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:zarembamanagement.com:jacquelyn-grayson",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:zarembamanagement.com:lee-miller",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Director"
+    },
+    {
+     "id": "web:zarembamanagement.com:nicole-haines",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:zarembamanagement.com:kristen-williams",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:zarembamanagement.com:natalie-cordy",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:zarembamanagement.com:maria-piecenski",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:zarembamanagement.com:ACwAABSFczIBd261mrZus9499K9-2gcW82M5W6M",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:zarembamanagement.com:ACwAAEMoeNIB2BD5UogJrBIgbCkLTpOVMHgmhLo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:zarembamanagement.com:ACwAAAJ-SdUB0fVQ3I7q3NtmdceUr8jn_jZoS_0",
+     "reason": "label:company_mismatch",
+     "detail": "Lydon Realty, LLC - LRI Property Services"
+    }
+   ],
+   "seconds": 15.749
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.106,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000809,
+  "total_usd": 0.1068,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1068,
+  "usd_per_person": 0.0097
+ },
+ "timings": {
+  "total_seconds": 78.508,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.265,
+   "linkedin": 10.464,
+   "website": 48.999,
+   "extract": 0.031,
+   "label": 15.749,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-zarembamanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-zarembamanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1068,
+   "by_kind": {
+    "persona_profile": 0.106,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.00024,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "zarembamanagement.com",
+    "record_id": "c59d4d4f-0933-4a31-b16c-b5313646a869",
+    "identity": {
+     "attio_name": "Zaremba Management Company",
+     "site_name": "Zaremba Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/zaremba-management",
+     "linkedin": "https://www.linkedin.com/company/zaremba-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.zarembamanagement.com/about-us/"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

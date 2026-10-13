@@ -1,0 +1,384 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b2-find-wilmingtonforrent-com",
+ "label": "cursor-oct14a-b2-find-wilmingtonforrent-com",
+ "started": "2026-10-13T23:19:01Z",
+ "ended": "2026-10-13T23:20:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.593
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:wilmingtonforrent.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.793
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:wilmingtonforrent.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 39.109
+  },
+  {
+   "name": "extract",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.182
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:wilmingtonforrent.com:jill-hatfield",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:hahle-kirkland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:cassy-sholar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:mary-fayelindsay",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:lonnie-wilson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:steve-keller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:shane-scollins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:alycia-faulk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:allie-coonfare",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:jensen-espiritu",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:ken-manaloto",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:melissa-hegarty",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:nancy-negri",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:phoebe-reyataza",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:randall-sessoms",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:rica-borromeo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:shawna-baker",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:jay-carter",
+     "reason": "label:not_target",
+     "detail": "Property Review Technician"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:gerelee-abastillas",
+     "reason": "label:not_target",
+     "detail": "Marketing Support Specialist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wilmingtonforrent.com:ACwAAAIxlDIB9GIApYLl6ACsTcHRVf9hsB-eJ6A",
+     "reason": "label:company_mismatch",
+     "detail": "Sweyer Property Management"
+    },
+    {
+     "id": "li:wilmingtonforrent.com:ACwAAAIxlDIB9GIApYLl6ACsTcHRVf9hsB-eJ6A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wilmingtonforrent.com:ACwAACFP73kB_94cK0RzuhzN3SxEt-gN0G_r5ro",
+     "reason": "label:company_mismatch",
+     "detail": "Sweyer Property Management"
+    },
+    {
+     "id": "li:wilmingtonforrent.com:ACwAACFP73kB_94cK0RzuhzN3SxEt-gN0G_r5ro",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wilmingtonforrent.com:ACwAACBr9KYBbaO62qJ5ZaK_iFhqDakbySuuKo4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:michelle-mcdermott",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.296
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:wilmingtonforrent.com:tavia-kelley",
+     "reason": "merge:duplicate",
+     "detail": "li:wilmingtonforrent.com:ACwAADBZbdoByutd12ciA1QaFKSGiPcNsWtF9H8"
+    },
+    {
+     "id": "web:wilmingtonforrent.com:michelle-mcdermott",
+     "reason": "merge:duplicate",
+     "detail": "li:wilmingtonforrent.com:ACwAACBr9KYBbaO62qJ5ZaK_iFhqDakbySuuKo4"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0745,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000897,
+  "total_usd": 0.0754,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0754,
+  "usd_per_person": 0.0188
+ },
+ "timings": {
+  "total_seconds": 65.973,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.593,
+   "linkedin": 10.793,
+   "website": 39.109,
+   "extract": 0.182,
+   "label": 15.296,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-wilmingtonforrent-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-wilmingtonforrent-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0754,
+   "by_kind": {
+    "persona_profile": 0.0745,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000271,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wilmingtonforrent.com",
+    "record_id": "ce9731d3-dd69-417d-90d8-618fa891ef77",
+    "identity": {
+     "attio_name": "Spm Residential Services",
+     "site_name": "SPM Residential Services",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sweyer-property-management",
+     "linkedin": "https://www.linkedin.com/company/sweyer-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'wilmingtonforrent'; the site's title carries it; homepage links https://www.linkedin.com/company/spmresidentialservices",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.wilmingtonforrent.com/about"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

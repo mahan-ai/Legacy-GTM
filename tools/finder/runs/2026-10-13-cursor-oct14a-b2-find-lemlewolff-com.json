@@ -1,0 +1,387 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b2-find-lemlewolff-com",
+ "label": "cursor-oct14a-b2-find-lemlewolff-com",
+ "started": "2026-10-13T23:17:33Z",
+ "ended": "2026-10-13T23:18:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.466
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:lemlewolff.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.49
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:lemlewolff.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 38.14
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:lemlewolff.com:ACwAAAQiUqcBdk_KDkiXi4nBAqfWpyUrgoYkRwM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAAAQia34BSxO_ZWesZfpdHPJjdGVNmvAmn-o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAAAGIu5IBBCXY5lWKXXWIaV3iD-D1nrCnFu0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAAAw54xcBai1Mt67cRwqyiLX5D8g3NhleVx4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAACNlwnAB2fOWhtCAMwcXVeeU-yQIkXdOxBg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAADj3GqYBcAOZNPgeVcabaOKB_YezmYsGrwc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAADtZuq4BpVpqFxCxT1Vh4dN4XKLk0wv1jpY",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lemlewolff.com:ACwAAEugxrsBQIT968ZwJVEqTpFfgU-A1YnBHZ0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAAAQiUqcBdk_KDkiXi4nBAqfWpyUrgoYkRwM",
+     "reason": "label:company_mismatch",
+     "detail": "J Lemle Real Estate"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAAAQia34BSxO_ZWesZfpdHPJjdGVNmvAmn-o",
+     "reason": "label:company_mismatch",
+     "detail": "J. Lemle Real Estate"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAAA0zavsBamTatS10ESLgUb2Xr9CTXh0R7DU",
+     "reason": "label:company_mismatch",
+     "detail": "Lemle & Wolff"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAAA0zavsBamTatS10ESLgUb2Xr9CTXh0R7DU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAABqngUsBnNrOs_I0X1KJNrru2ULOjn7zxYI",
+     "reason": "label:company_mismatch",
+     "detail": "Lemle  & Wolff"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAABqngUsBnNrOs_I0X1KJNrru2ULOjn7zxYI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAABq8FAMBI34cq2tbobwmBZD3W97FWvcCKjI",
+     "reason": "label:company_mismatch",
+     "detail": "Lemle & Wolff"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAABq8FAMBI34cq2tbobwmBZD3W97FWvcCKjI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAABnTHT8BSYVaoVdTqo4LyqCTK6m3S3j-g7c",
+     "reason": "label:company_mismatch",
+     "detail": "Lemle & Wolff"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAABnTHT8BSYVaoVdTqo4LyqCTK6m3S3j-g7c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAAAFvV80B_0IhyBobFYwC7AvaKNMPWyPX2PE",
+     "reason": "label:company_mismatch",
+     "detail": "Lemle & Wolff, Inc."
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAAAFvV80B_0IhyBobFYwC7AvaKNMPWyPX2PE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.659
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:lemlewolff.com:joseph-zitolo",
+     "reason": "merge:duplicate",
+     "detail": "li:lemlewolff.com:ACwAAEugxrsBQIT968ZwJVEqTpFfgU-A1YnBHZ0"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAABnTHT8BSYVaoVdTqo4LyqCTK6m3S3j-g7c",
+     "reason": "merge:duplicate",
+     "detail": "li:lemlewolff.com:ACwAABqngUsBnNrOs_I0X1KJNrru2ULOjn7zxYI"
+    },
+    {
+     "id": "web:lemlewolff.com:patrick-logan",
+     "reason": "merge:duplicate",
+     "detail": "li:lemlewolff.com:ACwAABUO4VsB9gCw1a_1_wDuP7T1xMQu_d4scCE"
+    },
+    {
+     "id": "web:lemlewolff.com:michael-sturmer",
+     "reason": "merge:duplicate",
+     "detail": "li:lemlewolff.com:ACwAAAFvV80B_0IhyBobFYwC7AvaKNMPWyPX2PE"
+    },
+    {
+     "id": "web:lemlewolff.com:anivelca-cordova",
+     "reason": "merge:duplicate",
+     "detail": "li:lemlewolff.com:ACwAAADFjUUBMCC07Brf3FjlOz2_s-2Y3rzqwIo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lemlewolff.com:ACwAABnTHT8BSYVaoVdTqo4LyqCTK6m3S3j-g7c",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:lemlewolff.com:ACwAABqngUsBnNrOs_I0X1KJNrru2ULOjn7zxYI"
+    },
+    {
+     "id": "li:lemlewolff.com:ACwAABUO4VsB9gCw1a_1_wDuP7T1xMQu_d4scCE",
+     "reason": "merge:name_variant",
+     "detail": "Patrick Logan (web:lemlewolff.com:patrick-logan)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.118,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000832,
+  "total_usd": 0.1258,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1258,
+  "usd_per_person": 0.0105
+ },
+ "timings": {
+  "total_seconds": 71.767,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.466,
+   "linkedin": 10.49,
+   "website": 38.14,
+   "extract": 0.011,
+   "label": 22.659,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-lemlewolff-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-lemlewolff-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1258,
+   "by_kind": {
+    "persona_profile": 0.118,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000377,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lemlewolff.com",
+    "record_id": "c5642310-602e-48ac-be5a-4dfd3dbba451",
+    "identity": {
+     "attio_name": "Lemle & Wolff Companies",
+     "site_name": "Lemle Wolff",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lemle-wolff-companies",
+     "linkedin": "https://www.linkedin.com/company/lemle-wolff-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lemlewolff.com/principals/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of operations": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of operations": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 4,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

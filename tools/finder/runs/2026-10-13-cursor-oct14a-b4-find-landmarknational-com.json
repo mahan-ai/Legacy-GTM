@@ -1,0 +1,368 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b4-find-landmarknational-com",
+ "label": "cursor-oct14a-b4-find-landmarknational-com",
+ "started": "2026-10-13T23:24:01Z",
+ "ended": "2026-10-13T23:25:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.332
+  },
+  {
+   "name": "linkedin",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:landmarknational.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:landmarknational.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:landmarknational.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:landmarknational.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:landmarknational.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:landmarknational.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:landmarknational.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/landmark-realty-llc -> https://www.linkedin.com/company/83172963"
+    },
+    {
+     "id": "pull:landmarknational.com:A:r",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:landmarknational.com:X:r",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 16.082
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:landmarknational.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 27.818
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:landmarknational.com:ACwAAAlRzrEBPpfD9elAhnt2ZLCRFq211kK4Lds",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:landmarknational.com:ACwAABUu7E4BZgl1Vp295CYyVoM_tdfCUjdteH8",
+     "reason": "label:not_target",
+     "detail": "Sr. Operations and Marketing Manager"
+    },
+    {
+     "id": "web:landmarknational.com:william-imhoff",
+     "reason": "label:not_target",
+     "detail": "Executive Director of Finance"
+    },
+    {
+     "id": "web:landmarknational.com:bradley-rash",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:landmarknational.com:jessica-mercado",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:landmarknational.com:wes-chambers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:landmarknational.com:cassie-edwards",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:landmarknational.com:ACwAABgUpXcBuS6NtvilD2UhP3LA0WJfaQ9FHsg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:landmarknational.com:ACwAAAIOpqsBL0s7rnKxouqWdv1PMen7KgEhmAc",
+     "reason": "label:company_mismatch",
+     "detail": "Landmark Reatly LLC"
+    },
+    {
+     "id": "li:landmarknational.com:ACwAAAIOpqsBL0s7rnKxouqWdv1PMen7KgEhmAc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.777
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:landmarknational.com:ACwAABIr4qkBkY_WNXGKw2hjFcLYM528uHh5Zjk",
+     "reason": "merge:duplicate",
+     "detail": "li:landmarknational.com:ACwAAAZZZAUBShEOLfmacyMP-mKCupTzJIsa9Y0"
+    },
+    {
+     "id": "web:landmarknational.com:larry-busgeon",
+     "reason": "merge:duplicate",
+     "detail": "li:landmarknational.com:ACwAAAZZZAUBShEOLfmacyMP-mKCupTzJIsa9Y0"
+    },
+    {
+     "id": "web:landmarknational.com:jonathan-marcus",
+     "reason": "merge:duplicate",
+     "detail": "li:landmarknational.com:ACwAAAQC714BjhuXOZ0ETl6yt86czmSTtC0Magg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:landmarknational.com:ACwAABIr4qkBkY_WNXGKw2hjFcLYM528uHh5Zjk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:landmarknational.com:ACwAAAZZZAUBShEOLfmacyMP-mKCupTzJIsa9Y0"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.176,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000624,
+  "total_usd": 0.1766,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.1766,
+  "usd_per_person": 0.0136
+ },
+ "timings": {
+  "total_seconds": 61.016,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.332,
+   "linkedin": 16.082,
+   "website": 27.818,
+   "extract": 0.007,
+   "label": 16.777,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-landmarknational-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-landmarknational-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1766,
+   "by_kind": {
+    "persona_profile": 0.176,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.00026,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "landmarknational.com",
+    "record_id": "e0c45337-3ca5-4304-a443-0b21521d61cd",
+    "identity": {
+     "attio_name": "Landmark Realty",
+     "site_name": "Landmark",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/landmark-realty-llc",
+     "linkedin": "https://www.linkedin.com/company/83172963",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/83172963; repair: homepage https://www.linkedin.com/company/landmark-realty-llc -> https://www.linkedin.com/company/83172963",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://landmarknational.com/leadership"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing manager": 2,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "landmarknational.com",
+     "old": "https://www.linkedin.com/company/landmark-realty-llc",
+     "new": "https://www.linkedin.com/company/83172963",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing manager": 2,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 11,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

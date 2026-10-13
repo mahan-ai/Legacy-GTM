@@ -1,0 +1,297 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b2-find-beanstalkres-com",
+ "label": "cursor-oct14a-b2-find-beanstalkres-com",
+ "started": "2026-10-13T23:18:09Z",
+ "ended": "2026-10-13T23:19:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.162
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:beanstalkres.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:beanstalkres.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:beanstalkres.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:beanstalkres.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.485
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 48.932
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:beanstalkres.com:3",
+     "reason": "extract:site_email",
+     "detail": "fredklugman@beanstalkres.com"
+    }
+   ],
+   "seconds": 0.029
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:beanstalkres.com:ACwAAAFBC4cBDboKKiqo5AUb9mQgNlLytqvbVgM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beanstalkres.com:paul-debono",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beanstalkres.com:michael-martorelli",
+     "reason": "label:not_target",
+     "detail": "Residential Sales Team and Leasing"
+    },
+    {
+     "id": "web:beanstalkres.com:fred-klugman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:beanstalkres.com:shannon-haag",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:beanstalkres.com:stephanie-lawton",
+     "reason": "label:not_target",
+     "detail": "Property Management and Construction Services"
+    },
+    {
+     "id": "web:beanstalkres.com:katherine-breur",
+     "reason": "label:not_target",
+     "detail": "Property Management and Residential Sales"
+    },
+    {
+     "id": "web:beanstalkres.com:laura-rosol",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 25.889
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.054,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001165,
+  "total_usd": 0.0552,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0552,
+  "usd_per_person": 0.0552
+ },
+ "timings": {
+  "total_seconds": 87.497,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.162,
+   "linkedin": 10.485,
+   "website": 48.932,
+   "extract": 0.029,
+   "label": 25.889,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-beanstalkres-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-beanstalkres-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0552,
+   "by_kind": {
+    "persona_profile": 0.054,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000363,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "beanstalkres.com",
+    "record_id": "c7d85bc8-afd3-4a1c-aa89-2a82163c50c7",
+    "identity": {
+     "attio_name": "Beanstalk Real Estate Solutions",
+     "site_name": "Beanstalk Real Estate Solutions",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/beanstalkres",
+     "linkedin": "https://www.linkedin.com/company/beanstalkres",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://beanstalkres.com/meet-our-team/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

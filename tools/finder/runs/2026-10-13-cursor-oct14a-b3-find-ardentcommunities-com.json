@@ -1,0 +1,292 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b3-find-ardentcommunities-com",
+ "label": "cursor-oct14a-b3-find-ardentcommunities-com",
+ "started": "2026-10-13T23:20:29Z",
+ "ended": "2026-10-13T23:21:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.227
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:ardentcommunities.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:ardentcommunities.com:O",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:ardentcommunities.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.555
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:ardentcommunities.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 18.254
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:ardentcommunities.com:ACwAAAWeOacBn6_ngJ8xU7iVhbwKDICUzaB0P2A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ardentcommunities.com:ACwAAAAYpl8BUgRb9Zbk7Oh8Nb5PP1OO7I3W3UM",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ardentcommunities.com:ACwAAAPtnfkB_-fmpS02CulQRTc85Z30OlKMHnM",
+     "reason": "label:company_mismatch",
+     "detail": "Ardent Property Management, Inc"
+    },
+    {
+     "id": "li:ardentcommunities.com:ACwAAAPtnfkB_-fmpS02CulQRTc85Z30OlKMHnM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 9.325
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:ardentcommunities.com:ACwAAAPtnfkB_-fmpS02CulQRTc85Z30OlKMHnM",
+     "reason": "merge:duplicate",
+     "detail": "li:ardentcommunities.com:ACwAACW9wtABrKsqJqwCtV6lEPv8dyA8LFmoIEg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ardentcommunities.com:ACwAAAPtnfkB_-fmpS02CulQRTc85Z30OlKMHnM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ardentcommunities.com:ACwAACW9wtABrKsqJqwCtV6lEPv8dyA8LFmoIEg"
+    },
+    {
+     "id": "li:ardentcommunities.com:ACwAACW9wtABrKsqJqwCtV6lEPv8dyA8LFmoIEg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACW9wtABrKsqJqwCtV6lEPv8dyA8LFmoIEg -> https://www.linkedin.com/in/sidney-noblitt"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.106,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000354,
+  "total_usd": 0.1064,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.1064,
+  "usd_per_person": 0.0133
+ },
+ "timings": {
+  "total_seconds": 38.361,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.227,
+   "linkedin": 10.555,
+   "website": 18.254,
+   "extract": 0.0,
+   "label": 9.325,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-ardentcommunities-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-ardentcommunities-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1064,
+   "by_kind": {
+    "persona_profile": 0.106,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000131,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ardentcommunities.com",
+    "record_id": "cf2ba454-2551-4823-afbe-4943c5556880",
+    "identity": {
+     "attio_name": "Ardent Communities",
+     "site_name": "Ardent Communities",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ardent-communities",
+     "linkedin": "https://www.linkedin.com/company/ardent-communities",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

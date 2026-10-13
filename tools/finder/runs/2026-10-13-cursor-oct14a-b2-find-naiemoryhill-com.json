@@ -1,0 +1,261 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b2-find-naiemoryhill-com",
+ "label": "cursor-oct14a-b2-find-naiemoryhill-com",
+ "started": "2026-10-13T23:18:02Z",
+ "ended": "2026-10-13T23:19:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.736
+  },
+  {
+   "name": "linkedin",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:naiemoryhill.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:naiemoryhill.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:naiemoryhill.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:naiemoryhill.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:naiemoryhill.com:A:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:naiemoryhill.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:naiemoryhill.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/emory-hill -> https://www.linkedin.com/company/emoryhill"
+    }
+   ],
+   "seconds": 24.71
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.934
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.017
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.204,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000565,
+  "total_usd": 0.2116,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.2116,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 65.397,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.736,
+   "linkedin": 24.71,
+   "website": 39.934,
+   "extract": 0.017,
+   "label": 0.0,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": false,
+ "unbalanced": [
+  "label: arrived 12 != passed 0 + stopped 0; unaccounted (12) ['li:naiemoryhill.com:ACwAACZJDvsBxnf-K445WTWMB6Q8j__9qTenW8M', 'li:naiemoryhill.com:ACwAAE5xEU4BkI_TZyZ1jW0q_iMMav6vcRRfoDs', 'li:naiemoryhill.com:ACwAAAFXqK0BhSFqQDCXHCeAFkzbFG4m-D8KWaA', 'li:naiemoryhill.com:ACwAAAQ8XvgB2JwMMkVxQj_mjV2_dUatI4rZaWQ', 'li:naiemoryhill.com:ACwAAAE52PkBJZWJotFszUDcwG2qJV044aM5C84', 'li:naiemoryhill.com:ACwAAAMsrxMBMloFNXkVLWExf4r1rIJOnl7h024', 'li:naiemoryhill.com:ACwAADtudhUBqRw5hbABjF0h3JjF4GOvsARHe9c', 'li:naiemoryhill.com:ACwAAAGwzmUBRpbkn9OncGFBSEY7167vf1OE6oQ', 'li:naiemoryhill.com:ACwAAABwA04BD-oiNqjm_JP2RZIcYIyC_RpraWk', 'li:naiemoryhill.com:ACwAAA26NgYB_ssjgUecRBcR--eVr86MqdI2apA']; phantom (0) []",
+  "label: row li:naiemoryhill.com:ACwAAAFXqK0BhSFqQDCXHCeAFkzbFG4m-D8KWaA arrived twice"
+ ],
+ "report": {
+  "people_csv": null,
+  "accounts_csv": null,
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2116,
+   "by_kind": {
+    "persona_profile": 0.204,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {},
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "naiemoryhill.com",
+    "record_id": "c81bd5b8-a16f-4bfa-bd28-15c611b6540f",
+    "identity": {
+     "attio_name": "Nai Emory Hill",
+     "site_name": "NAI Emory Hill",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/emory-hill",
+     "linkedin": "https://www.linkedin.com/company/emoryhill",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/emory-hill -> https://www.linkedin.com/company/emoryhill",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 14
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.naiemoryhill.com/our-team/"
+    ],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "naiemoryhill.com",
+     "old": "https://www.linkedin.com/company/emory-hill",
+     "new": "https://www.linkedin.com/company/emoryhill",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

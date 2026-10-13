@@ -1,0 +1,618 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b2-find-tessiergroup-com",
+ "label": "cursor-oct14a-b2-find-tessiergroup-com",
+ "started": "2026-10-13T23:18:56Z",
+ "ended": "2026-10-13T23:20:21Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.348
+  },
+  {
+   "name": "linkedin",
+   "arrived": 10,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:tessiergroup.com:E",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:tessiergroup.com:L",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:tessiergroup.com:A",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:tessiergroup.com:O",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:tessiergroup.com:X",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:tessiergroup.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:tessiergroup.com:A:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:tessiergroup.com:O:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:tessiergroup.com:X:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:tessiergroup.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/tessiergroup"
+    }
+   ],
+   "seconds": 16.649
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:tessiergroup.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 57.504
+  },
+  {
+   "name": "extract",
+   "arrived": 33,
+   "passed": 33,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:tessiergroup.com:1",
+     "reason": "extract:site_email",
+     "detail": "markus@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:2",
+     "reason": "extract:site_email",
+     "detail": "jennie@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:3",
+     "reason": "extract:site_email",
+     "detail": "madison@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:4",
+     "reason": "extract:site_email",
+     "detail": "drew@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:5",
+     "reason": "extract:site_email",
+     "detail": "joey@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:6",
+     "reason": "extract:site_email",
+     "detail": "jacob@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:8",
+     "reason": "extract:site_email",
+     "detail": "rachel@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:9",
+     "reason": "extract:site_email",
+     "detail": "ruben@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:10",
+     "reason": "extract:site_email",
+     "detail": "susan@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:11",
+     "reason": "extract:site_email",
+     "detail": "diane@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:12",
+     "reason": "extract:site_email",
+     "detail": "glenn@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:13",
+     "reason": "extract:site_email",
+     "detail": "rita@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:14",
+     "reason": "extract:site_email",
+     "detail": "chanisse@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:15",
+     "reason": "extract:site_email",
+     "detail": "julie@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:16",
+     "reason": "extract:site_email",
+     "detail": "chad@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:17",
+     "reason": "extract:site_email",
+     "detail": "steve@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:18",
+     "reason": "extract:site_email",
+     "detail": "carrie@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:19",
+     "reason": "extract:site_email",
+     "detail": "sharon@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:20",
+     "reason": "extract:site_email",
+     "detail": "katie@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:21",
+     "reason": "extract:site_email",
+     "detail": "stephanie@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:22",
+     "reason": "extract:site_email",
+     "detail": "kelee@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:23",
+     "reason": "extract:site_email",
+     "detail": "jason@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:24",
+     "reason": "extract:site_email",
+     "detail": "stephen@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:25",
+     "reason": "extract:site_email",
+     "detail": "bill.steig@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:26",
+     "reason": "extract:site_email",
+     "detail": "larry.schatz@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:27",
+     "reason": "extract:site_email",
+     "detail": "stoner@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:28",
+     "reason": "extract:site_email",
+     "detail": "jack@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:29",
+     "reason": "extract:site_email",
+     "detail": "craig@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:30",
+     "reason": "extract:site_email",
+     "detail": "chuck@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:31",
+     "reason": "extract:site_email",
+     "detail": "michael@tessiergroup.com"
+    },
+    {
+     "id": "xr:tessiergroup.com:32",
+     "reason": "extract:site_email",
+     "detail": "chris@tessiergroup.com"
+    }
+   ],
+   "seconds": 0.255
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:tessiergroup.com:carolina-gillette",
+     "reason": "label:board_or_advisor",
+     "detail": "Property Manager, Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:markus-plitt",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician/Service Assistant"
+    },
+    {
+     "id": "web:tessiergroup.com:jennie-cerrato",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:tessiergroup.com:madison-shilling",
+     "reason": "label:not_target",
+     "detail": "Accounting Clerk/Office Admin Assistant"
+    },
+    {
+     "id": "web:tessiergroup.com:drew-herman",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:tessiergroup.com:joey-wilde",
+     "reason": "label:board_or_advisor",
+     "detail": "Property Manager & Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:jacob-ball",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:tessiergroup.com:don-henby",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tessiergroup.com:rachel-shaw",
+     "reason": "label:not_target",
+     "detail": "Service Coordinator"
+    },
+    {
+     "id": "web:tessiergroup.com:ruben-gonzalez",
+     "reason": "label:board_or_advisor",
+     "detail": "Property Manager, Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:susan-cocke",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Team Leader"
+    },
+    {
+     "id": "web:tessiergroup.com:diane-brennan",
+     "reason": "label:board_or_advisor",
+     "detail": "Property Manager, Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:glenn-person",
+     "reason": "label:board_or_advisor",
+     "detail": "Property Manager and Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:rita-lee",
+     "reason": "label:board_or_advisor",
+     "detail": "Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:chanisse-newsome",
+     "reason": "label:not_target",
+     "detail": "Assistant"
+    },
+    {
+     "id": "web:tessiergroup.com:julie-buchanan",
+     "reason": "label:not_target",
+     "detail": "Property Manager Assistant and Office Manager"
+    },
+    {
+     "id": "web:tessiergroup.com:chad-vickers",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:tessiergroup.com:steve-servais",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tessiergroup.com:carrie-shaw",
+     "reason": "label:not_target",
+     "detail": "Corporate Accounting & HR"
+    },
+    {
+     "id": "web:tessiergroup.com:sharon-henady",
+     "reason": "label:board_or_advisor",
+     "detail": "Property Manager, Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:katie-farrar",
+     "reason": "label:not_target",
+     "detail": "Property Accounting Manager"
+    },
+    {
+     "id": "web:tessiergroup.com:stephanie-clark",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Team Leader"
+    },
+    {
+     "id": "web:tessiergroup.com:kelee-flannery",
+     "reason": "label:board_or_advisor",
+     "detail": "Property Manager, Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:jason-moshier",
+     "reason": "label:board_or_advisor",
+     "detail": "Property Manager, Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:stephen-blain",
+     "reason": "label:board_or_advisor",
+     "detail": "Real Estate Advisor, Business Broker"
+    },
+    {
+     "id": "web:tessiergroup.com:bill-steigerwald",
+     "reason": "label:board_or_advisor",
+     "detail": "Real Estate Advisor, Business Broker"
+    },
+    {
+     "id": "web:tessiergroup.com:larry-schatz",
+     "reason": "label:board_or_advisor",
+     "detail": "Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:stoner-giltz",
+     "reason": "label:board_or_advisor",
+     "detail": "Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:jack-emerick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tessiergroup.com:craig-mariani",
+     "reason": "label:board_or_advisor",
+     "detail": "Executive Vice President/Property Management/Real Estate Advisor"
+    },
+    {
+     "id": "web:tessiergroup.com:chuck-tessier",
+     "reason": "label:not_target",
+     "detail": "Director of Planning, Development and Special Projects"
+    },
+    {
+     "id": "web:tessiergroup.com:michael-hoffman",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Real Estate Advisor"
+    }
+   ],
+   "flags": [],
+   "seconds": 8.246
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:tessiergroup.com:chris-shaw",
+     "reason": "merge:duplicate",
+     "detail": "li:tessiergroup.com:ACwAAAeEi44BA9JUWgCJfLydBXM-PKuuj2SBkBc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001062,
+  "total_usd": 0.0681,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0681,
+  "usd_per_person": 0.0681
+ },
+ "timings": {
+  "total_seconds": 83.002,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.348,
+   "linkedin": 16.649,
+   "website": 57.504,
+   "extract": 0.255,
+   "label": 8.246,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-tessiergroup-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-tessiergroup-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b2-find-tessiergroup-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0681,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.06,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000127,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tessiergroup.com",
+    "record_id": "cd1bef8b-cc26-4d01-a2d3-71e75582a8d8",
+    "identity": {
+     "attio_name": "Tessier Group",
+     "site_name": "Tessier",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/tessiergroup",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/tessiergroup",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://tessiergroup.com/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "tessiergroup.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/tessiergroup",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

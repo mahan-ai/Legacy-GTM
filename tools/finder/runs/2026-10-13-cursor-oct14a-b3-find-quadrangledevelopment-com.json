@@ -1,0 +1,348 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b3-find-quadrangledevelopment-com",
+ "label": "cursor-oct14a-b3-find-quadrangledevelopment-com",
+ "started": "2026-10-13T23:21:09Z",
+ "ended": "2026-10-13T23:22:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.635
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:quadrangledevelopment.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:quadrangledevelopment.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.487
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 44.286
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.025
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:quadrangledevelopment.com:ACwAAAEY8RsBBLlvg0GHUsVBsFAi0FGrRBYlxNQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:quadrangledevelopment.com:ACwAAAitEygBxpZcrvTRX-ugGEIbB_-sXrQEpMs",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "li:quadrangledevelopment.com:ACwAAAZaCikBuS7m-1ZaIJWqyUlBI7HujeM_cwg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:quadrangledevelopment.com:daniel-gantt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:quadrangledevelopment.com:robert-knopf",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:quadrangledevelopment.com:karen-kraker",
+     "reason": "label:not_target",
+     "detail": "Director, Human Resources"
+    },
+    {
+     "id": "web:quadrangledevelopment.com:michael-mccarthy",
+     "reason": "label:not_target",
+     "detail": "Corporate Vice President, Asset Management/Acquisitions"
+    },
+    {
+     "id": "web:quadrangledevelopment.com:elizabeth-pollittpaisner",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:quadrangledevelopment.com:gail-gantt",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:quadrangledevelopment.com:ACwAAACXCSQBp6N3wx3DBcZXIkzCxSgPtGsluO8",
+     "reason": "label:company_mismatch",
+     "detail": "Quadrangle Development Corporation"
+    },
+    {
+     "id": "li:quadrangledevelopment.com:ACwAAACXCSQBp6N3wx3DBcZXIkzCxSgPtGsluO8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:quadrangledevelopment.com:ACwAAAGEZu8BbcJJjP3cIuObVnGdP0D6F2x2g08",
+     "reason": "label:company_mismatch",
+     "detail": "Quadrangle Development Corporation"
+    },
+    {
+     "id": "li:quadrangledevelopment.com:ACwAAAGEZu8BbcJJjP3cIuObVnGdP0D6F2x2g08",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:quadrangledevelopment.com:ACwAACsE5AsBus8H77IE2K-Dut-mU0GjOlqSImg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:quadrangledevelopment.com:ACwAAAEY8RsBBLlvg0GHUsVBsFAi0FGrRBYlxNQ",
+     "reason": "label:company_mismatch",
+     "detail": "TRP Realty Advisors LLC"
+    },
+    {
+     "id": "li:quadrangledevelopment.com:ACwAABEsAPMBK66ziBqBkdGeUvHaMSdTZmz7hgY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:quadrangledevelopment.com:elise-rabekoff",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:quadrangledevelopment.com:atif-munir",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.133
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:quadrangledevelopment.com:leigh-jackson",
+     "reason": "merge:duplicate",
+     "detail": "li:quadrangledevelopment.com:ACwAAA4NRqoB70CTlluWeIF6J_xg10qSWr2FwEY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.086,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00095,
+  "total_usd": 0.0869,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0869,
+  "usd_per_person": 0.0072
+ },
+ "timings": {
+  "total_seconds": 80.567,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.635,
+   "linkedin": 10.487,
+   "website": 44.286,
+   "extract": 0.025,
+   "label": 25.133,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-quadrangledevelopment-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-quadrangledevelopment-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0869,
+   "by_kind": {
+    "persona_profile": 0.086,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000405,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "quadrangledevelopment.com",
+    "record_id": "d2a5ed69-eb46-45a7-9e18-90d4f0632f47",
+    "identity": {
+     "attio_name": "Quadrangle Development",
+     "site_name": "Quadrangle Corp Site",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/quadrangle-development",
+     "linkedin": "https://www.linkedin.com/company/quadrangle-development",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.quadrangledevelopment.com/join-our-team/",
+     "https://www.quadrangledevelopment.com/leadership/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 7,
+   "linkedin": 4,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}
