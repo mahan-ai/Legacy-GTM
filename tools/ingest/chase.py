@@ -601,7 +601,8 @@ def touch_prompt(touch: int, key: str | None, url: str, *, last_email: str | Non
              "not written since our last email" + (f" ({last_email})." if last_email else ".")]
     if from_date:
         lines.append(f"They asked us to come back around {from_date}, and that day has come. Pick up "
-                     "their own words (\"you said to try back this week\").")
+                     "their own words, Luka's line (2026-10-13): \"<first name>, you said to try back this "
+                     "week, so here I am.\"")
     label = ASSET_LABELS.get(key or "", key or "")
     lines.append("What this touch brings (code chose it; follow it exactly):")
     by_code = bool(code_line(key, url))
