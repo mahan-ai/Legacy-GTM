@@ -2949,7 +2949,7 @@ export const registerSeat = internalAction({
       // Operator typos throw (as resolveRegistrationConfig does); a governed
       // refusal comes back as a stop code instead.
       if (args.seatId === undefined) {
-        throw new Error("registerSeat: a daily driver needs its roster seatId (luka-main or mahan-main)");
+        throw new Error("registerSeat: a daily driver needs its roster seatId (luka-main, mahan-main or filip-main)");
       }
       if (args.invitesPerDay === undefined) {
         throw new Error("registerSeat: a daily driver needs invitesPerDay, the planner's number for this seat (0 to 16)");

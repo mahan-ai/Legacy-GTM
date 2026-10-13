@@ -1719,6 +1719,9 @@ export const DAILY_DRIVER_SEATS: readonly RosterSeat[] = [
     owner: "mahan",
     takesOver: { seatId: "mahan-throwaway", publicIdentifier: "mahan-javaheri-b70430173" },
   },
+  // Luka 2026-10-13: Filip (sales consultant, Serbia) joins as a third
+  // daily driver. Unipile gave his account a French proxy at connect.
+  { seatId: "filip-main", owner: "filip" },
 ];
 
 /** PRD §2.3: 8 of the 80 a week are left for invitations the owner sends by

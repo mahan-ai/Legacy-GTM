@@ -241,7 +241,7 @@ export type AlertFacts = {
   step?: string;
   nextN?: number;
   status?: "disconnected" | "errored" | "degraded";
-  owner?: "Luka" | "Mahan";
+  owner?: "Luka" | "Mahan" | "Filip";
   /** seat_proxy_mismatch: the country the seat's last health read showed
    * (lower-case, or "unknown"). */
   proxyCountry?: string;
@@ -902,11 +902,12 @@ export const sweepStandingAlerts = internalAction({
   },
 });
 
-/** "mahan" -> "Mahan", "luka" -> "Luka"; anything else is left to the
+/** "mahan" -> "Mahan", "luka" -> "Luka", "filip" -> "Filip"; anything else is left to the
  * texts' own default (Luka). */
-export function ownerDisplay(owner: string | undefined): "Luka" | "Mahan" | undefined {
+export function ownerDisplay(owner: string | undefined): "Luka" | "Mahan" | "Filip" | undefined {
   const o = (owner ?? "").trim().toLowerCase();
   if (o === "mahan") return "Mahan";
+  if (o === "filip") return "Filip";
   if (o === "luka") return "Luka";
   return undefined;
 }
@@ -932,7 +933,7 @@ export type ProspectAlertFacts = {
   publicIdentifier: string;
   campaignName: string;
   seatKey: string;
-  owner: "Luka" | "Mahan" | undefined;
+  owner: "Luka" | "Mahan" | "Filip" | undefined;
   replyText: string | null;
   occurredAt: number;
   /** detect.ts's accept source; "already_connected" means they were a

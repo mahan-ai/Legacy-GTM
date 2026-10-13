@@ -1854,14 +1854,18 @@ describe("WPU17 section E: pinned identifiers, synthetic marker, default caps, l
 // ===========================================================================
 
 describe("2026-10-08 section F: the roster, the planner's daily number, the proxy helpers", () => {
-  test("the roster is exactly luka-main/luka and mahan-main/mahan, and the owner must match", () => {
+  test("the roster is exactly luka-main/luka, mahan-main/mahan and filip-main/filip, and the owner must match", () => {
     // Luka 2026-10-08: mahan-main takes over the record the engine had as
-    // `mahan-throwaway` (it is Mahan's main account).
+    // `mahan-throwaway` (it is Mahan's main account). Luka 2026-10-13:
+    // filip-main joins as the third daily driver.
     expect(DAILY_DRIVER_SEATS).toEqual([
       { seatId: "luka-main", owner: "luka" },
       { seatId: "mahan-main", owner: "mahan", takesOver: { seatId: "mahan-throwaway", publicIdentifier: "mahan-javaheri-b70430173" } },
+      { seatId: "filip-main", owner: "filip" },
     ]);
     expect(rosterSeat("luka-main", "luka")).toEqual({ seatId: "luka-main", owner: "luka" });
+    expect(rosterSeat("filip-main", "filip")).toEqual({ seatId: "filip-main", owner: "filip" });
+    expect(rosterSeat("filip-main", "luka")).toBeNull();
     expect(rosterSeat("luka-main", "mahan")).toBeNull();
     expect(rosterSeat("mahan-throwaway", "mahan")).toBeNull();
     expect(DAILY_DRIVER_HUMAN_RESERVE).toBe(8);
