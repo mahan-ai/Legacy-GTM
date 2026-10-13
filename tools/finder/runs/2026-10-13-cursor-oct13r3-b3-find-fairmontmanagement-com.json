@@ -1,0 +1,269 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r3-b3-find-fairmontmanagement-com",
+ "label": "cursor-oct13r3-b3-find-fairmontmanagement-com",
+ "started": "2026-10-13T17:54:35Z",
+ "ended": "2026-10-13T17:55:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.286
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:fairmontmanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:fairmontmanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:fairmontmanagement.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.413
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.646
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:fairmontmanagement.com:lilly",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:fairmontmanagement.com:michael",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:fairmontmanagement.com:krystol",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fairmontmanagement.com:ACwAABvNo88BEjEWrJmCwcbQdqA9SgvhhvS9qgE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.304
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0004,
+  "total_usd": 0.0704,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0704,
+  "usd_per_person": 0.0141
+ },
+ "timings": {
+  "total_seconds": 45.654,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.286,
+   "linkedin": 10.413,
+   "website": 28.646,
+   "extract": 0.005,
+   "label": 6.304,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-fairmontmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-fairmontmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0704,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 9e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fairmontmanagement.com",
+    "record_id": "b2d23549-da6f-4ffa-a32a-11d61069f737",
+    "identity": {
+     "attio_name": "Fairmont Management Company",
+     "site_name": "Fairmont Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/fairmont-management-company",
+     "linkedin": "https://www.linkedin.com/company/fairmont-management-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://fairmontmanagement.com/about/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

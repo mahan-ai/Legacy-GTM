@@ -1,0 +1,257 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r3-b3-find-desouzabrown-com",
+ "label": "cursor-oct13r3-b3-find-desouzabrown-com",
+ "started": "2026-10-13T17:54:53Z",
+ "ended": "2026-10-13T17:55:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.53
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:desouzabrown.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:desouzabrown.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:desouzabrown.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.315
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.415
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:desouzabrown.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "JENNIFER / Assistant Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:desouzabrown.com:ACwAAAJORDIBMlkgeve5AAKhVjSzrdapJ02bMBM",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.078,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000224,
+  "total_usd": 0.0782,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0782,
+  "usd_per_person": 0.0156
+ },
+ "timings": {
+  "total_seconds": 37.265,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.53,
+   "linkedin": 10.315,
+   "website": 26.415,
+   "extract": 0.002,
+   "label": 0.003,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-desouzabrown-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-desouzabrown-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0782,
+   "by_kind": {
+    "persona_profile": 0.078,
+    "llm_extract": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "desouzabrown.com",
+    "record_id": "b7c265bb-d052-488d-b57e-ce214549ee2a",
+    "identity": {
+     "attio_name": "Desouza Brown",
+     "site_name": "DeSouza Brown",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/desouza-brown",
+     "linkedin": "https://www.linkedin.com/company/desouza-brown",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

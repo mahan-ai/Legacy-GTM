@@ -1,0 +1,550 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r3-b3-find-crossstpartners-com",
+ "label": "cursor-oct13r3-b3-find-crossstpartners-com",
+ "started": "2026-10-13T17:55:40Z",
+ "ended": "2026-10-13T17:57:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.084
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:crossstpartners.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:crossstpartners.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:crossstpartners.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 41.064
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 51.529
+  },
+  {
+   "name": "extract",
+   "arrived": 52,
+   "passed": 52,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.066
+  },
+  {
+   "name": "label",
+   "arrived": 61,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:crossstpartners.com:ACwAAAIWPQcBloAsOQuEMuXLWooQVjJTfsjwJMg",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "li:crossstpartners.com:ACwAAADFD0kBgg5TNfcU2lANsyB5Fez0G5Of82U",
+     "reason": "label:not_target",
+     "detail": "Vice President and Director, Marketing and Communications"
+    },
+    {
+     "id": "li:crossstpartners.com:ACwAAAL--PcBhf9K5V-fBKSX9RpzCQk2h33aa2A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crossstpartners.com:ACwAAAwWLkwBExzUiqlb1C9wrUSsjtF3mchvjfE",
+     "reason": "label:not_target",
+     "detail": "Associate Project Manager - Construction Division"
+    },
+    {
+     "id": "li:crossstpartners.com:ACwAAAKRMGQBbGJeZUR19LGtqTTBDNb5Y3Icccc",
+     "reason": "label:not_target",
+     "detail": "Vice President - Property Management"
+    },
+    {
+     "id": "li:crossstpartners.com:ACwAABEe9vMBZmJpraPgF7kG2SInSzu8uUBAIao",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crossstpartners.com:ACwAAAKb0egBuuBrh6ZlXbaLEDX78kQH788x8vA",
+     "reason": "label:not_target",
+     "detail": "Director of Development Services"
+    },
+    {
+     "id": "web:crossstpartners.com:margaret-norfleetneff",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "web:crossstpartners.com:adam-rhoadesbrown",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:crossstpartners.com:molly-pitcher",
+     "reason": "label:not_target",
+     "detail": "Director, Construction"
+    },
+    {
+     "id": "web:crossstpartners.com:stacey-pack",
+     "reason": "label:not_target",
+     "detail": "Director, Property Management"
+    },
+    {
+     "id": "web:crossstpartners.com:carla-hinson",
+     "reason": "label:board_or_advisor",
+     "detail": "Director, Development Advisory"
+    },
+    {
+     "id": "web:crossstpartners.com:tracey-bowers",
+     "reason": "label:not_target",
+     "detail": "Director, Asset Management"
+    },
+    {
+     "id": "web:crossstpartners.com:michael-carnock",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:sam-bohmfalk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:donovan-taylor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:matthew-compton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:andrew-brasch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:julian-frost",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:caroline-mcmanus",
+     "reason": "label:not_target",
+     "detail": "Community Manager, Baltimore Pumphouse"
+    },
+    {
+     "id": "web:crossstpartners.com:cobber-eccles",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:andy-powell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:jamie-hill",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:gary-lam",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:nahum-potler",
+     "reason": "label:not_target",
+     "detail": "Assistant Project Manager"
+    },
+    {
+     "id": "web:crossstpartners.com:chelsea-lanzoni",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:dave-morawski",
+     "reason": "label:not_target",
+     "detail": "Carpenter Superintendent"
+    },
+    {
+     "id": "web:crossstpartners.com:basil-ali",
+     "reason": "label:not_target",
+     "detail": "Superintendent"
+    },
+    {
+     "id": "web:crossstpartners.com:niall-walsh",
+     "reason": "label:not_target",
+     "detail": "Superintendent"
+    },
+    {
+     "id": "web:crossstpartners.com:heather-weirich",
+     "reason": "label:not_target",
+     "detail": "Construction Project Accountant & Administrator"
+    },
+    {
+     "id": "web:crossstpartners.com:william-christian",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Baltimore / Community Manager Hoen Lithograph Campus"
+    },
+    {
+     "id": "web:crossstpartners.com:valerie-davis",
+     "reason": "label:not_target",
+     "detail": "Community Manager, Crown"
+    },
+    {
+     "id": "web:crossstpartners.com:amanda-fenstermaker",
+     "reason": "label:not_target",
+     "detail": "Community Manager, MERGE/Packing House"
+    },
+    {
+     "id": "web:crossstpartners.com:megan-dunnpeters",
+     "reason": "label:not_target",
+     "detail": "Marketing & Community Partnership Manager, Dayton, OH"
+    },
+    {
+     "id": "web:crossstpartners.com:mindi-wardell",
+     "reason": "label:not_target",
+     "detail": "Operations Manager, Dayton, OH"
+    },
+    {
+     "id": "web:crossstpartners.com:riley-white",
+     "reason": "label:not_target",
+     "detail": "Events Coordinator, Dayton, OH"
+    },
+    {
+     "id": "web:crossstpartners.com:breanne-geyer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:rachel-jones",
+     "reason": "label:not_target",
+     "detail": "Property Management Coordinator, Crown"
+    },
+    {
+     "id": "web:crossstpartners.com:nick-bankert",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:sebastian-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Building Engineer Lead"
+    },
+    {
+     "id": "web:crossstpartners.com:carl-edwards",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "web:crossstpartners.com:allan-fleet",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "web:crossstpartners.com:chris-ridge",
+     "reason": "label:not_target",
+     "detail": "Building Engineer, Dayton, OH"
+    },
+    {
+     "id": "web:crossstpartners.com:john-schaefer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:bryan-blair",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, Dayton, OH"
+    },
+    {
+     "id": "web:crossstpartners.com:wilson-wheatly",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician, Cambridge, MD"
+    },
+    {
+     "id": "web:crossstpartners.com:dawn-kist",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:amy-alden",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:crossstpartners.com:ryan-harmon",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:crossstpartners.com:mark-bowman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:melissa-wagner",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant / EBDI Manager"
+    },
+    {
+     "id": "web:crossstpartners.com:jermaine-fleming",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:lisa-sunday",
+     "reason": "label:not_target",
+     "detail": "Assistant"
+    },
+    {
+     "id": "web:crossstpartners.com:jo-stallings",
+     "reason": "label:not_target",
+     "detail": "Director, Marketing Services"
+    },
+    {
+     "id": "web:crossstpartners.com:laura-bond",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crossstpartners.com:tabitha-atkins",
+     "reason": "label:board_or_advisor",
+     "detail": "Consultant, Financial Advisory"
+    },
+    {
+     "id": "web:crossstpartners.com:katherine-phillips",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:crossstpartners.com:ACwAAAAwSH8BmudmhNxnNGlFbGxyGC-6lYDF1K0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:crossstpartners.com:ACwAAAGy-CUBq6zQfZi4pXgbyVNqAnFkChlQVS8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.032
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:crossstpartners.com:joseph-summers",
+     "reason": "merge:duplicate",
+     "detail": "li:crossstpartners.com:ACwAAAGy-CUBq6zQfZi4pXgbyVNqAnFkChlQVS8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0915,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00135,
+  "total_usd": 0.0929,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0929,
+  "usd_per_person": 0.031
+ },
+ "timings": {
+  "total_seconds": 112.775,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.084,
+   "linkedin": 41.064,
+   "website": 51.529,
+   "extract": 0.066,
+   "label": 20.032,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-crossstpartners-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-crossstpartners-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0929,
+   "by_kind": {
+    "persona_profile": 0.0915,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 20,
+    "distinct_rows": 20,
+    "batches": 1,
+    "answered": 20,
+    "retried": 0,
+    "usd": 0.000383,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "crossstpartners.com",
+    "record_id": "bd2577f7-8044-4347-b4b6-50e853fb94ce",
+    "identity": {
+     "attio_name": "Cross Street Partners",
+     "site_name": "Cross Street Partners",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cross-street-partners-llc",
+     "linkedin": "https://www.linkedin.com/company/cross-street-partners-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/cross-street-partners",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://crossstpartners.com/team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

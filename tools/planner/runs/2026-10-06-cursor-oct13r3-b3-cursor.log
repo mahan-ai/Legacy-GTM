@@ -30,3 +30,190 @@ Traceback (most recent call last):
     raise AttioError(f"{method} {path} failed after {retries} attempts: {last}")
 tools.ingest.attio.AttioError: POST /objects/campaign_enrollments/records/query failed after 5 attempts: 429: {"status_code":429,"type":"rate_limit_error","code":"rate_limit_exceeded","message":"Query complexity rate limit exceeded. Please reduce the frequency at which complex filters and sorts are used."}
 [exit 1]
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-13T17:48:12Z]
+sweep  arrived 11086  passed 0  stopped 11086
+close  arrived 0  passed 0  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-13-sweep-completed-2.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct13r3 --batches b3 --plan-date 2026-10-06 --apply   [2026-10-13T17:49:58Z]
+fresh ranked: 51-250 160, 11-50 140; pre-checking 35
+account  arrived 35  passed 35  stopped 0  BALANCED
+identity  arrived 35  passed 35  stopped 0  BALANCED
+icp  arrived 35  passed 35  stopped 0  BALANCED
+[identity] names: {'keep': 35}; linkedin: {'keep': 34, 'none': 1}
+[identity] icp: {'unclear': 2} asked 2, not asked {'icp_status set': 28, 'no text': 5}; $0.0008 of $0.50
+[identity] /workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   35 accounts, 0 written: 0 company names, 0 company LinkedIn pages, 0 binned (icp_status Unreachable), 0 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                 35  identity:nothing_to_write
+
+run report: /workspace/tools/ingest/runs/2026-10-13-cursor-oct13r3-precheck.json
+ledger: balanced — 35 accounts in, 35 stopped with a reason
+passing pre-check: 51-250 17, 11-50 16
+b3: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct13r3-b3-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct13r3-find.txt
+[exit 0]
+
+$ bash context/process/workflows/batch/find.sh tools/planner/runs/2026-10-06-cursor-oct13r3-find.txt   [2026-10-13T17:53:25Z]
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 urbanamerican.net exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 echorealty.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 phoenix-ri.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 cjapts.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 bnerealestate.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 lyncoproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 elmsliving.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 krsholdings.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 westwoodresidential.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 brandywinehomesusa.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 midamco.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 leadequitygroup.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 jamisonservices.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 fairmontmanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 cresapts.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 desouzabrown.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 danninmgmt.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct13r3-b3 choosepriority.com exit 0
+cursor-oct13r3-b3 superiormgmtsys.com exit 0
+cursor-oct13r3-b3 chandlerproperties.com exit 0
+cursor-oct13r3-b3 brinkpm.com exit 0
+cursor-oct13r3-b3 rubiconpoint.com exit 0
+cursor-oct13r3-b3 rockworthco.com exit 0
+cursor-oct13r3-b3 hankinapartments.com exit 0
+cursor-oct13r3-b3 crossstpartners.com exit 0
+finder: 25 ok / 0 failed
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct13r3-find.txt --apply   [2026-10-13T17:57:35Z]
+25 accounts, missing [], people 151, accounts rows 24, team-page facts 4, finder spend $2.32
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    151 rows -> 151 kept, 0 dropped
+           team-page emails: 4 matched of 4 facts (2026-10-13-cursor-oct13r3-site-email-facts.json)
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  151 rows: resolving row by row (CRM index starts at 200 rows)
+
+2 MATCH    151 people -> 145 matched, 0 new, 6 review
+                 54  matched_linkedin
+                 14  matched_name_company
+
+3 ENRICH   151/151 person rows classified
+                130  lookup table — no model call
+                 21  model tail (redacted), 21 sent
+
+4 SCREEN   136 eligible, 15 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+                 11  no reachable channel
+                  3  next_eligible 2027-01-07
+                  1  next_eligible 2027-01-10
+                  1  enrollment contacted 1d ago
+
+5 WRITE    companies  0 created, 0 updated, 151 unchanged
+           people     77 created, 1 updated, 67 unchanged, 6 skipped (review)
+           blank fields that would be filled:
+                  1  linkedin
+           team-page emails banked Unknown: 0, skipped {'record_has_email': 4}
+
+6 QUEUE    0 queued, 0 already there, 15 suppressed
+
+7 STAMP    24 accounts, 24 stamped people_found_at = 2026-10-13
+
+run report: /workspace/tools/ingest/runs/2026-10-13-cursor-oct13r3-bank.json
+ledger: balanced — 151 rows in, 0 queued, 157 stopped with a reason
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct13r3-b3-cohort.txt --date 2026-10-06 --today 2026-10-13 --label cursor-oct13r3-b3-p2   [2026-10-13T18:10:18Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 24  stopped 1  BALANCED
+fill  arrived 506  passed 54  stopped 452  BALANCED
+route  arrived 54  passed 54  stopped 0  BALANCED
+research  arrived 10  passed 0  stopped 10  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (1)  b4a683e4-ca60-4b45-bd08-f3d145769b3f
+-- fill stopped, by reason --
+  fill:no_persona  (23)  39c4a99c-79d1-4561-bb11-30e8d0c66efc, 50c6e48b-3d9e-4bb4-93db-78361556da06, 78e51d4e-b83b-4758-b1cd-4651539f814e, 92789d35-0768-46c8-b92c-4a84740f90b0, 4a1ce76a-7830-4c8d-8eba-5787ebecefd2
+  fill:level_taken  (429)  77ce12e0-c9d9-4572-9ee1-3584084ee00f, e96af36f-26be-490e-8fcf-5e6c0d8a71c3, f0f7c4eb-e36d-4802-ac2f-eff8d6cf9463, 0066d90a-a8bc-4a14-9bef-a5d17d0cde15, 113f803a-70c2-4cf8-9520-d8c963b08982
+-- research stopped, by reason --
+  research:hook_pending  (10)  0b4a8231-eab1-4728-9a90-a9e709d25641, 0d009a25-9e13-4464-989c-c1ec04971e93, 07b65414-9da5-417e-882c-fdc2f4e6170e, 3122f388-5e2a-4540-bbc7-55bf770d5e8b, 703c69fa-ac88-4ef3-83af-960eff768501
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct13r3-b3-p2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct13r3-b3-p2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct13r3-b3-p2-presence-needed.json (36 to read)
+picks by channel: Email 54, LinkedIn 0
+accounts by size: 11-50 13, 51-250 11
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct13r3-b3-p2-facts-needed.json --label cursor-oct13r3-b3-listings   [2026-10-13T18:10:39Z]
+run 2026-10-13-cursor-oct13r3-b3-listings
+/workspace/tools/research/runs/2026-10-13-cursor-oct13r3-b3-listings/prompts/listings-01.md
+/workspace/tools/research/runs/2026-10-13-cursor-oct13r3-b3-listings/prompts/listings-02.md
+/workspace/tools/research/runs/2026-10-13-cursor-oct13r3-b3-listings/prompts/listings-03.md
+/workspace/tools/research/runs/2026-10-13-cursor-oct13r3-b3-listings/prompts/listings-04.md
+listings  arrived 20  passed 20  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-13-cursor-oct13r3-b3-listings-listings-prepare.json
+[exit 0]
+commit failed: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 🔐 COMMIT BLOCKED: Secret value detected in staged files ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Your commit contains values of configured secrets: Secret: OPENROUTER_MODEL File: tools/finder/runs/2026-10-13-cursor-oct13r3-precheck.json Line: 245 Secret: OPENROUTER_MODEL File: tools/planner/runs/2026-10-06-cursor-oct13r3-b3-cursor.log Line: 135 Committing this would expose your secrets in the repository history. To fix this: 1. Remove the hardcoded secret value from the file(s) 2. Use environment variables instead (e.g., process.env.SECRET_NAME) 3. Stage your changes and try committing again If this secret is intentional (e.g., a test fixture), add to the line: // pragma: allowlist secret ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CURSOR_SECRET_SCAN_BLOCKED=1
+batch cursor-oct13r3-b3 | stage prepare: done | next stage: contact
+error: context/process/workflows/batch/pick.py --label cursor-oct13r3 exited 1:
+  File "/workspace/tools/planner/accounts.py", line 425, in pick_accounts
+    universe = load_universe(attio)
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tools/planner/accounts.py", line 65, in load_universe
+    enrollments = attio.referencing(ENROLLMENTS, 'company', ids, target_object=COMPANIES)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tools/ingest/attio.py", line 165, in referencing
+    out.extend(self.query(obj, {"$or": [
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tools/ingest/attio.py", line 120, in query
+    page = self._request("POST", f"/objects/{obj}/records/query", body)["data"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tools/ingest/attio.py", line 109, in _request
+    raise AttioError(f"{method} {path} failed after {retries} attempts: {last}")
+tools.ingest.attio.AttioError: POST /objects/campaign_enrollments/records/query failed after 5 attempts: 429: {"status_code":429,"type":"rate_limit_error","code":"rate_limit_exceeded","message":"Query complexity rate limit exceeded. Please reduce the frequency at which complex filters and sorts are used."}
+contact: 0 rounds, $0.00 of $2.00, 0 found
+TASK listings: 4 prompt file(s)
+  tools/research/runs/2026-10-13-cursor-oct13r3-b3-listings/prompts/listings-01.md
+  tools/research/runs/2026-10-13-cursor-oct13r3-b3-listings/prompts/listings-02.md
+  tools/research/runs/2026-10-13-cursor-oct13r3-b3-listings/prompts/listings-03.md
+  tools/research/runs/2026-10-13-cursor-oct13r3-b3-listings/prompts/listings-04.md

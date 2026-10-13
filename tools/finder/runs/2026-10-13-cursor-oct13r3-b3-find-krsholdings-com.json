@@ -1,0 +1,370 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r3-b3-find-krsholdings-com",
+ "label": "cursor-oct13r3-b3-find-krsholdings-com",
+ "started": "2026-10-13T17:53:25Z",
+ "ended": "2026-10-13T17:54:38Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.411
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:krsholdings.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:krsholdings.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.339
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:krsholdings.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 39.948
+  },
+  {
+   "name": "extract",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.137
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:krsholdings.com:ACwAAEs4MBYBgjxyuih868PwpTMnzqIRATF1upo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:krsholdings.com:ACwAAGxsPCUBVambuU9Ki9LQ1kZPn6h9Ki2bFNU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:krsholdings.com:ACwAABcCpnABvytgnWoiPu7-i_JEd1Y1NQn8reY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:krsholdings.com:ACwAAA0bHq8BdpMfPPI0SitGyxVBvAOWtkMiuAg",
+     "reason": "label:not_target",
+     "detail": "Sales Associate"
+    },
+    {
+     "id": "web:krsholdings.com:katie-mcgovern",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krsholdings.com:phil-harris",
+     "reason": "label:not_target",
+     "detail": "Sales Manager"
+    },
+    {
+     "id": "web:krsholdings.com:carl-russell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krsholdings.com:thomas-haskins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krsholdings.com:kara-jones",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krsholdings.com:bill-le",
+     "reason": "label:not_target",
+     "detail": "Business Development Analyst"
+    },
+    {
+     "id": "web:krsholdings.com:bob-mudd",
+     "reason": "label:not_target",
+     "detail": "Tidewater Property Manager"
+    },
+    {
+     "id": "web:krsholdings.com:desiree-duke",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:krsholdings.com:brittany-harlanking",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:krsholdings.com:leslie-harris",
+     "reason": "label:not_target",
+     "detail": "Human Resources Generalist"
+    },
+    {
+     "id": "web:krsholdings.com:brad-meekins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krsholdings.com:dana-ross",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krsholdings.com:radiance-cooper",
+     "reason": "label:title_noise",
+     "detail": "Owner Relations Supervisor"
+    },
+    {
+     "id": "web:krsholdings.com:mark-bryant",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krsholdings.com:brian-marcus",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:krsholdings.com:lisa-wells",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:krsholdings.com:rosemary-salinas",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:krsholdings.com:erin-hall",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 20.675
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:krsholdings.com:kyle-stephenson",
+     "reason": "merge:duplicate",
+     "detail": "li:krsholdings.com:ACwAADND6iYB_cepO_gbAZWgJKPT40RCpAXG-Xc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.081,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000948,
+  "total_usd": 0.0819,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0819,
+  "usd_per_person": 0.0102
+ },
+ "timings": {
+  "total_seconds": 71.51,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.411,
+   "linkedin": 10.339,
+   "website": 39.948,
+   "extract": 0.137,
+   "label": 20.675,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-krsholdings-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-krsholdings-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0819,
+   "by_kind": {
+    "persona_profile": 0.081,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000403,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "krsholdings.com",
+    "record_id": "b0c79821-e071-4ede-9aa6-5324543851a8",
+    "identity": {
+     "attio_name": "Krs Holdings",
+     "site_name": "KRS Holdings",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/krs-holdings-inc-",
+     "linkedin": "https://www.linkedin.com/company/krs-holdings-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.krsholdings.com/about"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 6,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

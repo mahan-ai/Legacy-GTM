@@ -1,0 +1,312 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r3-b3-find-bnerealestate-com",
+ "label": "cursor-oct13r3-b3-find-bnerealestate-com",
+ "started": "2026-10-13T17:53:25Z",
+ "ended": "2026-10-13T17:54:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.642
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:bnerealestate.com:L",
+     "reason": "linkedin:capped",
+     "detail": "10 items"
+    },
+    {
+     "id": "pull:bnerealestate.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:bnerealestate.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.472
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:bnerealestate.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 26.464
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:bnerealestate.com:ACwAAGEQE6QBO739hpBRwxzvuyN-JFJfE-0iaiQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bnerealestate.com:ACwAAALduqwBIsfUlIQnPC6wUb5sJSpu228xhBM",
+     "reason": "label:not_target",
+     "detail": "Vice President of Land Development "
+    },
+    {
+     "id": "li:bnerealestate.com:ACwAADegNuIBFmlrcwydVp6DNGa4ghApJ8IbGIo",
+     "reason": "label:title_noise",
+     "detail": "Strategic Partner, Wellness & Lifestyle Development BNE Real Estate Group"
+    },
+    {
+     "id": "li:bnerealestate.com:ACwAAA5cPrwBmC0pjX1-sPHoQd8LRAp0_n1yAUE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bnerealestate.com:ACwAAADms2cB-TJfS6OOBxCHytgLhleIA6ibCWI",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President - Property Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bnerealestate.com:ACwAADiJA_wBrY6CX4dKO_0Q5UeyL796OLxw3RA",
+     "reason": "label:company_mismatch",
+     "detail": "BNE Real Estate Group LLC"
+    },
+    {
+     "id": "li:bnerealestate.com:ACwAADiJA_wBrY6CX4dKO_0Q5UeyL796OLxw3RA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bnerealestate.com:ACwAAAK71IoBvAXLww4-G2jqNV3WFhoXXjpe6aM",
+     "reason": "label:company_mismatch",
+     "detail": "BNE Real Estate Group & BNE Management Group"
+    },
+    {
+     "id": "li:bnerealestate.com:ACwAAAK71IoBvAXLww4-G2jqNV3WFhoXXjpe6aM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bnerealestate.com:ACwAABKonboBwRoBEeK-UytxO2d3n3-GM6BAoMo",
+     "reason": "label:company_mismatch",
+     "detail": "Bne real estate group"
+    },
+    {
+     "id": "li:bnerealestate.com:ACwAABKonboBwRoBEeK-UytxO2d3n3-GM6BAoMo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.891
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1695,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000591,
+  "total_usd": 0.1701,
+  "accounts_searched": 1,
+  "people": 20,
+  "usd_per_account": 0.1701,
+  "usd_per_person": 0.0085
+ },
+ "timings": {
+  "total_seconds": 57.469,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.642,
+   "linkedin": 10.472,
+   "website": 26.464,
+   "extract": 0.0,
+   "label": 19.891,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-bnerealestate-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-bnerealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1701,
+   "by_kind": {
+    "persona_profile": 0.1695,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000347,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bnerealestate.com",
+    "record_id": "b06f539c-3402-4fab-b7f3-389f31384d51",
+    "identity": {
+     "attio_name": "Bne Real Estate",
+     "site_name": "BNE Real Estate Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bne-real-estate",
+     "linkedin": "https://www.linkedin.com/company/bne-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 10
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 20,
+    "people_banked": 20,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 10,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 20,
+   "banked": 20,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 10,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 20
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

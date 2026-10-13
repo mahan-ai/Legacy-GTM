@@ -1,0 +1,348 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r3-b3-find-elmsliving-com",
+ "label": "cursor-oct13r3-b3-find-elmsliving-com",
+ "started": "2026-10-13T17:54:09Z",
+ "ended": "2026-10-13T17:54:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.324
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:elmsliving.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:elmsliving.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:elmsliving.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:elmsliving.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 10.475
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:elmsliving.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:elmsliving.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 3.899
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:elmsliving.com:ACwAAANN5eoBJyZGW8BroL5ML-XinnQv8gVa9nM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAAAH1FxABoDfPmM-J1Hlf8yzO1hYvC-ns510",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAACdxLQABj6ZtyM8JZxy_MnMeARVUoo95hIs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAAEbU1Y4B0HUZ4adyhFntEpHIEUzmnSkLK9A",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAAC5OUZsBsadc9VSF8McGe6AVbEQaT4yRVKM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAAEM9zI4BoKnykSeahqAySJV1ICHTdrlBSxY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAABpoWDkBscxxtsZmYOJh-7aaXgmzIQHq4aQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAAAC3tQUBY06EuYnGNAwBoWPKHpMjdzE1n2w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAAAhnSCQBqCPw-1owNA1JvABRAz844PnSIm8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance and Administration"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAABbd60MBbfAeF5WGM0zVCzonK53FzYUu3yc",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:elmsliving.com:ACwAAANN5eoBJyZGW8BroL5ML-XinnQv8gVa9nM",
+     "reason": "label:company_mismatch",
+     "detail": "Legend Management Group"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAAAH1FxABoDfPmM-J1Hlf8yzO1hYvC-ns510",
+     "reason": "label:company_mismatch",
+     "detail": "Legend Management Group"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAACdxLQABj6ZtyM8JZxy_MnMeARVUoo95hIs",
+     "reason": "label:company_mismatch",
+     "detail": "Legend Management Group"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAAEbU1Y4B0HUZ4adyhFntEpHIEUzmnSkLK9A",
+     "reason": "label:company_mismatch",
+     "detail": "Legend Management Group"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAAC5OUZsBsadc9VSF8McGe6AVbEQaT4yRVKM",
+     "reason": "label:company_mismatch",
+     "detail": "Legend Management Group"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAAEM9zI4BoKnykSeahqAySJV1ICHTdrlBSxY",
+     "reason": "label:company_mismatch",
+     "detail": "Legend Management Group"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAABpoWDkBscxxtsZmYOJh-7aaXgmzIQHq4aQ",
+     "reason": "label:company_mismatch",
+     "detail": "Legend Management Group"
+    },
+    {
+     "id": "li:elmsliving.com:ACwAAAC3tQUBY06EuYnGNAwBoWPKHpMjdzE1n2w",
+     "reason": "label:company_mismatch",
+     "detail": "Legend Management Group"
+    }
+   ],
+   "seconds": 8.983
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.104,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000171,
+  "total_usd": 0.1112,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.1112,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 23.681,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.324,
+   "linkedin": 10.475,
+   "website": 3.899,
+   "extract": 0.0,
+   "label": 8.983,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-elmsliving-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-elmsliving-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1112,
+   "by_kind": {
+    "persona_profile": 0.104,
+    "exa_company": 0.007,
+    "exa_search": 0.0,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000171,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "elmsliving.com",
+    "record_id": "b4a683e4-ca60-4b45-bd08-f3d145769b3f",
+    "identity": {
+     "attio_name": "Elmsliving",
+     "site_name": "Elmsliving",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/legend-management-group",
+     "linkedin": "https://www.linkedin.com/company/legend-management-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

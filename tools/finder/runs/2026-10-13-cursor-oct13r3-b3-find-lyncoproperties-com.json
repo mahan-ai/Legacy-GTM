@@ -1,0 +1,292 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r3-b3-find-lyncoproperties-com",
+ "label": "cursor-oct13r3-b3-find-lyncoproperties-com",
+ "started": "2026-10-13T17:53:25Z",
+ "ended": "2026-10-13T17:54:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.693
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:lyncoproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:lyncoproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:lyncoproperties.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:lyncoproperties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.321
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.95
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:lyncoproperties.com:ACwAAARAVLwBC71qSYZLGGoD-r7CH2xG4Yc784o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:lyncoproperties.com:ACwAABQHONMBvQ0lH_fwmACLpteTcferx3prm5w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lyncoproperties.com:ACwAABLxgP4BM5_kVKQrMGnLcqisWiU2etlA2JU",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:lyncoproperties.com:debra-green",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lyncoproperties.com:larry-noble",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lyncoproperties.com:ACwAAARAVLwBC71qSYZLGGoD-r7CH2xG4Yc784o",
+     "reason": "label:company_mismatch",
+     "detail": "Lynco USA"
+    }
+   ],
+   "seconds": 10.133
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:lyncoproperties.com:gary-goss",
+     "reason": "merge:duplicate",
+     "detail": "li:lyncoproperties.com:ACwAAAGYJ7gBn6Oh-Is6UX1P-hkQHq9kyhn8i40"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.097,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000557,
+  "total_usd": 0.0976,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0976,
+  "usd_per_person": 0.0163
+ },
+ "timings": {
+  "total_seconds": 64.101,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.693,
+   "linkedin": 10.321,
+   "website": 42.95,
+   "extract": 0.004,
+   "label": 10.133,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-lyncoproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-lyncoproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0976,
+   "by_kind": {
+    "persona_profile": 0.097,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000147,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lyncoproperties.com",
+    "record_id": "b0988819-a236-4ae9-96fb-a3c443fb9cb2",
+    "identity": {
+     "attio_name": "Lynco Properties",
+     "site_name": "LynCo Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lynco-properties",
+     "linkedin": "https://www.linkedin.com/company/lynco-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lyncoproperties.com/about/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

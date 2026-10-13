@@ -1,0 +1,291 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r3-b3-find-urbanamerican-net",
+ "label": "cursor-oct13r3-b3-find-urbanamerican-net",
+ "started": "2026-10-13T17:53:25Z",
+ "ended": "2026-10-13T17:54:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.184
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:urbanamerican.net:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:urbanamerican.net:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:urbanamerican.net:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.335
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.518
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:urbanamerican.net:ACwAAA_lQMkBDNOTKtvMGpUbfK0IlemcUBSrxjM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:urbanamerican.net:ACwAAAHKnrwBEgp9rBcYhg_93rJlQ_Tw95mf8UA",
+     "reason": "label:not_target",
+     "detail": "Vice President | Asset Management"
+    },
+    {
+     "id": "web:urbanamerican.net:parul-sinha",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:urbanamerican.net:esther-ashitey",
+     "reason": "label:not_target",
+     "detail": "SVP, Accounting"
+    },
+    {
+     "id": "web:urbanamerican.net:christopher-caley",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:urbanamerican.net:jana-schmidt",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 9.423
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:urbanamerican.net:ed-kostrowski",
+     "reason": "merge:duplicate",
+     "detail": "li:urbanamerican.net:ACwAAAESuEEBjlZzAbW9JknPfi24_iNE6cJ0mkk"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:urbanamerican.net:ACwAAAESuEEBjlZzAbW9JknPfi24_iNE6cJ0mkk",
+     "reason": "merge:name_variant",
+     "detail": "Ed Kostrowski (web:urbanamerican.net:ed-kostrowski)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.086,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000411,
+  "total_usd": 0.0864,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0864,
+  "usd_per_person": 0.0173
+ },
+ "timings": {
+  "total_seconds": 40.464,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.184,
+   "linkedin": 10.335,
+   "website": 20.518,
+   "extract": 0.004,
+   "label": 9.423,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-urbanamerican-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-urbanamerican-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0864,
+   "by_kind": {
+    "persona_profile": 0.086,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000139,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "urbanamerican.net",
+    "record_id": "ac1cb63c-302f-477c-9c2e-3a53f420bea7",
+    "identity": {
+     "attio_name": "Urban American Management",
+     "site_name": "Urban American",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/urban-american-management-llc",
+     "linkedin": "https://www.linkedin.com/company/urban-american-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.urbanamerican.net/our-team"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

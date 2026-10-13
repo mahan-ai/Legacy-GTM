@@ -1,0 +1,302 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r3-b3-find-rockworthco-com",
+ "label": "cursor-oct13r3-b3-find-rockworthco-com",
+ "started": "2026-10-13T17:55:22Z",
+ "ended": "2026-10-13T17:56:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.962
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:rockworthco.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rockworthco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rockworthco.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.37
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.794
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:rockworthco.com:ACwAAAMAnqkBskURfwsLASExMUL5_U6mjckWugA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:rockworthco.com:serra-lakomski",
+     "reason": "label:not_target",
+     "detail": "Executive Development Director"
+    },
+    {
+     "id": "web:rockworthco.com:jake-parkin",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rockworthco.com:ACwAABSVr3kBt_JK3KuaIq1NclXuA-4cu1A321Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rockworthco.com:ACwAAAxf0RcB4QEc5FMGFuXZz4Dgdr30McvLtvc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rockworthco.com:ACwAAAMAnqkBskURfwsLASExMUL5_U6mjckWugA",
+     "reason": "label:company_mismatch",
+     "detail": "NorthRock Companies"
+    },
+    {
+     "id": "web:rockworthco.com:tom-henriod",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:rockworthco.com:adam-davis",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.385
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:rockworthco.com:adam-davis",
+     "reason": "merge:duplicate",
+     "detail": "li:rockworthco.com:ACwAABSVr3kBt_JK3KuaIq1NclXuA-4cu1A321Y"
+    },
+    {
+     "id": "web:rockworthco.com:tom-henriod",
+     "reason": "merge:duplicate",
+     "detail": "li:rockworthco.com:ACwAAAxf0RcB4QEc5FMGFuXZz4Dgdr30McvLtvc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000611,
+  "total_usd": 0.0706,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0706,
+  "usd_per_person": 0.0141
+ },
+ "timings": {
+  "total_seconds": 62.516,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.962,
+   "linkedin": 10.37,
+   "website": 37.794,
+   "extract": 0.005,
+   "label": 13.385,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-rockworthco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-rockworthco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0706,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.00023,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rockworthco.com",
+    "record_id": "b94b6d62-88bb-4214-844d-9ecede26772a",
+    "identity": {
+     "attio_name": "Rockworth Companies",
+     "site_name": "Rockworth Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rockworth-companies",
+     "linkedin": "https://www.linkedin.com/company/rockworth-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rockworthco.com/about-us/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 1,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

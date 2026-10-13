@@ -1,0 +1,358 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct13r3-b3-find-brinkpm-com",
+ "label": "cursor-oct13r3-b3-find-brinkpm-com",
+ "started": "2026-10-13T17:54:59Z",
+ "ended": "2026-10-13T17:56:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.648
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:brinkpm.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:brinkpm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.371
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:brinkpm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 46.067
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "xr:brinkpm.com:13",
+     "reason": "extract:duplicate",
+     "detail": "Dylan Foggitt / Business Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:brinkpm.com:0",
+     "reason": "extract:site_email",
+     "detail": "dean@brinkpm.com"
+    },
+    {
+     "id": "xr:brinkpm.com:1",
+     "reason": "extract:site_email",
+     "detail": "dylan@brinkpm.com"
+    },
+    {
+     "id": "xr:brinkpm.com:2",
+     "reason": "extract:site_email",
+     "detail": "syndie@brinkpm.com"
+    },
+    {
+     "id": "xr:brinkpm.com:3",
+     "reason": "extract:site_email",
+     "detail": "cgautam@brinkpm.com"
+    },
+    {
+     "id": "xr:brinkpm.com:11",
+     "reason": "extract:site_email",
+     "detail": "karen@brinkpm.com"
+    },
+    {
+     "id": "xr:brinkpm.com:12",
+     "reason": "extract:site_email",
+     "detail": "gregg@brinkpm.com"
+    }
+   ],
+   "seconds": 0.071
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:brinkpm.com:syndie-donovan",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:brinkpm.com:claudia-gautam",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brinkpm.com:lori-dubois",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:brinkpm.com:gary-richter",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:brinkpm.com:debbie-green",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:brinkpm.com:teresa-taylor",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:brinkpm.com:adam-roth",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:brinkpm.com:tricia-hill",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:brinkpm.com:elizabeth-snee",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:brinkpm.com:karen-delay",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 13.879
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:brinkpm.com:gregg-gallo",
+     "reason": "merge:duplicate",
+     "detail": "li:brinkpm.com:ACwAAAk-oR8BJwI9wcvp9vy_VB1-WWuRmR_64s0"
+    },
+    {
+     "id": "web:brinkpm.com:dean-foggitt",
+     "reason": "merge:duplicate",
+     "detail": "li:brinkpm.com:ACwAAANNlIwB2y18GYNuKaxa-g50lgt2NjoqvTs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:brinkpm.com:ACwAAAk-oR8BJwI9wcvp9vy_VB1-WWuRmR_64s0",
+     "reason": "merge:name_variant",
+     "detail": "Gregg Gallo (web:brinkpm.com:gregg-gallo)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0805,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000723,
+  "total_usd": 0.0812,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0812,
+  "usd_per_person": 0.0162
+ },
+ "timings": {
+  "total_seconds": 71.036,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.648,
+   "linkedin": 10.371,
+   "website": 46.067,
+   "extract": 0.071,
+   "label": 13.879,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-brinkpm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-brinkpm-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-13-cursor-oct13r3-b3-find-brinkpm-com-site-email-facts.json",
+  "site_emails": 4,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0812,
+   "by_kind": {
+    "persona_profile": 0.0805,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000183,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "brinkpm.com",
+    "record_id": "b7cd43e3-becf-4334-a407-7bad19703ebf",
+    "identity": {
+     "attio_name": "Brink Property Management",
+     "site_name": "Brink Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brink-property-management",
+     "linkedin": "https://www.linkedin.com/company/brink-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.brinkpm.com/about"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "linkedin, website": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}
