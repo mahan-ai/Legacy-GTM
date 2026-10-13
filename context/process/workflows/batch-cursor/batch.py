@@ -408,9 +408,16 @@ def stage_prepare(s: dict) -> None:
     if not s['skip_sweep']:
         sh(s, py('-m', 'tools.ingest.sweep_completed', '--apply'))
     if not os.path.exists(os.path.join(ROOT, s['cohort'])):
+        # Other batches pick from the same pool: see every account list already on
+        # GitHub first, and publish this one the moment it exists (10-13: four
+        # agents launched together; a list pushed only at the end of prepare,
+        # 20-40 min later, would let the next batch pick the same accounts).
+        subprocess.run(['git', 'pull', '--rebase', '--autostash', '-q', 'origin', 'main'], cwd=ROOT,
+                       capture_output=True, text=True)
         # --apply straight away: a dry run pre-checks every candidate too and
         # burns the pre-check label, so --apply then refuses it (10-12).
         sh(s, py(f'{W}/pick.py', '--label', L, '--batches', b, '--plan-date', D, '--apply'))
+        print(checkpoint(s, 'accounts picked'))
     find_list = f'{RUNS}/{D}-{L}-find.txt'
     have = glob.glob(os.path.join(ROOT, 'tools/finder/runs', f'*-{B}-find-*.json'))
     if not have:
