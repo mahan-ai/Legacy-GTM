@@ -116,6 +116,11 @@ def env() -> dict:
             if line and not line.startswith('#') and '=' in line:
                 k, v = line.split('=', 1)
                 e.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    # Settings, not secrets: kept out of Cursor's Secrets because its scanner
+    # blocks any commit containing a secret's value, and the model name is
+    # written into run files (cursor-oct13r5-b5, 10-13). Same values as the box .env.
+    for k, v in NON_SECRET_DEFAULTS.items():
+        e.setdefault(k, v)
     e['PYTHONPATH'] = ROOT + (os.pathsep + e['PYTHONPATH'] if e.get('PYTHONPATH') else '')
     e['PYTHONUNBUFFERED'] = '1'
     return e
@@ -723,6 +728,8 @@ def cmd_commit(a) -> int:
     print(checkpoint(load(), a.message))
     return 0
 
+
+NON_SECRET_DEFAULTS = {'SENDING_PROVIDER': 'smartlead', 'OPENROUTER_MODEL': 'qwen/qwen3.7-flash'}
 
 REQUIRED_ENV = ('ATTIO_API_KEY', 'APIFY_TOKEN', 'OPENROUTER_API_KEY', 'OPENROUTER_MODEL', 'FINDYMAIL_API_KEY',
                 'PROSPEO_API_KEY', 'ANYMAILFINDER_API_KEY', 'ICYPEAS_API_KEY', 'ENROW_API_KEY', 'EXA_API_KEY',
