@@ -1,2 +1,5 @@
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run prepare   [2026-10-13T23:42:04Z]
+[plan lock: waited 36s]   [2026-10-13T23:42:41Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct14a-b4-cohort.txt --date 2026-10-06 --today 2026-10-14 --label cursor-oct14a-b4-p2   [2026-10-13T23:42:41Z]
