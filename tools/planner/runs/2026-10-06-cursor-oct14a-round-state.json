@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-13T23:00:27Z",
- "updated": "2026-10-14T01:13:14Z",
+ "updated": "2026-10-14T01:14:04Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct14a-b2-cursor-state.json",
@@ -139,7 +139,13 @@
   "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-02.md": 1,
   "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-01.md": 1,
   "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-02.md": 1,
-  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/judge-01.md": 1
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-02.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-01.md": 1791934974.8731055,
@@ -188,7 +194,13 @@
   "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-02.md": 1791939824.3493333,
   "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-01.md": 1791939824.3493388,
   "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-02.md": 1791939824.3493388,
-  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/judge-01.md": 1791939824.349343
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/judge-01.md": 1791939824.349343,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-01.md": 1791940444.2642403,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-02.md": 1791940444.2642403,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-01.md": 1791940444.26425,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-02.md": 1791940444.26425,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-01.md": 1791940444.264256,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-02.md": 1791940444.264256
  },
  "gave_up": [],
  "waves": [
@@ -460,6 +472,41 @@
      "kind": "judge",
      "prompts": [
       "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/judge-01.md"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-10-14T01:14:04Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct14a-b4",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-02.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct14a-b1",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-02.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct14a-b3",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-02.md"
      ]
     }
    ]
