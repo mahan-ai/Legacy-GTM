@@ -1056,9 +1056,11 @@ def test_every_source_failing_drops_the_account() -> None:
 
 
 def test_budget_stop_is_not_searched() -> None:
-    """The 2026-10-07/08 loop batches: `--cap-usd 0.10` per account affords
-    the E and L pulls ($0.088 priced) but not O or X. The people E, L and
-    the team page found are kept (people CSV, banked), the account is NOT
+    """The 2026-10-07/08 loop batches: `--cap-usd 0.10` per account. At the
+    true prices (2026-10-14 audit: $0.02 a run, $0.0025 a profile) the gate
+    affords E and L ($0.07 priced) and O ($0.025) but not A ($0.0325) or X
+    ($0.0375). The people E, L and the team page found are kept (people CSV,
+    banked), the account is NOT
     marked searched (out of the accounts CSV, so the ingest stamp never
     writes people_found_at and the planner sends it back to find), and find
     prints one loud WARNING naming the skipped pulls."""
@@ -1069,14 +1071,14 @@ def test_budget_stop_is_not_searched() -> None:
         check('cap 0.10: exit 0', code, 0)
         check('cap 0.10: balanced', report.get('balanced'), True)
         li = _stops(report, 'linkedin')
-        check('cap 0.10: E and L run, O and X refused by the budget',
+        check('cap 0.10: E, L and O run, A and X refused by the budget',
               {k: li.get(f'pull:alpha-pm.com:{k}') for k in PULL_KEYS},
-              {'E': None, 'L': None, 'A': None, 'O': 'linkedin:budget_exceeded',
+              {'E': None, 'L': None, 'A': 'linkedin:budget_exceeded', 'O': None,
                'X': 'linkedin:budget_exceeded'})
         check('cap 0.10: alpha stops result:source_failed naming both pulls',
               [(s['id'], s['reason'], s['detail']) for s in _stage(report, 'result')['stopped']],
               [('acct:alpha-pm.com', 'result:source_failed',
-                'linkedin:O budget_exceeded; linkedin:X budget_exceeded')])
+                'linkedin:A budget_exceeded; linkedin:X budget_exceeded')])
         header, accts = _rows(report['report']['accounts_csv'])
         check('cap 0.10: the accounts CSV is written, header only (nothing to stamp)',
               (tuple(header), accts), (find_mod.ACCOUNTS_CSV_COLUMNS, []))
@@ -1087,17 +1089,17 @@ def test_budget_stop_is_not_searched() -> None:
         check('cap 0.10: the unsearched entry counts them',
               report['report']['incomplete_accounts'],
               [{'domain': 'alpha-pm.com',
-                'detail': 'linkedin:O budget_exceeded; linkedin:X budget_exceeded',
+                'detail': 'linkedin:A budget_exceeded; linkedin:X budget_exceeded',
                 'people_found': len(people)}])
         check('cap 0.10: budget_skipped in the report', report['report']['budget_skipped'],
-              {'cap_usd': 0.1, 'pulls': 2, 'by_pull': {'O': 1, 'X': 1}, 'website': 0,
+              {'cap_usd': 0.1, 'pulls': 2, 'by_pull': {'A': 1, 'X': 1}, 'website': 0,
                'label_rows': 0, 'accounts': ['alpha-pm.com']})
         warnings = [line for line in err.splitlines() if line.startswith('[find] WARNING')]
         check('cap 0.10: one WARNING line', len(warnings), 1)
         line = warnings[0] if warnings else ''
         check('cap 0.10: the warning names the cap, the pulls and the account count',
-              ('$0.10 budget cap' in line, '2 LinkedIn pull(s) (O 1, X 1)' in line,
-               '1 account(s) are NOT marked searched' in line, '$0.154 an account' in line),
+              ('$0.10 budget cap' in line, '2 LinkedIn pull(s) (A 1, X 1)' in line,
+               '1 account(s) are NOT marked searched' in line, '$0.165 an account' in line),
               (True, True, True, True))
 
     with tempfile.TemporaryDirectory() as tmp:

@@ -27,10 +27,12 @@ import json
 import os
 import re
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 RUNS = 'tools/planner/runs'
 SYSTEM = 'Cursor round v3 (Grok 4.7)'
+EXA_LOG_DIR = 'tools/research/runs'
+EXA_LOGGING_STARTED = '2026-10-14'   # exa_cli.py started writing exa-calls-*.jsonl this day
 
 BAR_ACCOUNTS, BAR_BIG, BAR_SMALL = 25, 12, 13
 BAR_BANKED = 190
@@ -228,6 +230,91 @@ def prepare_steps(rs: dict, root: str) -> tuple[list[tuple[str, str, float | Non
     return rows, doc
 
 
+def exa_log_window(rs: dict, end: datetime | None = None) -> tuple[datetime | None, datetime]:
+    """The round's window for subagent Exa accounting: state creation to
+    the round's own end (`end`: its last batch in review), so a re-draft
+    later, or another round started the same day, never adds its calls
+    here. Now only when no end is known yet (a preview render)."""
+    return ts(rs.get('created')), end or datetime.now(timezone.utc)
+
+
+def exa_log_dates(start: datetime | None, end: datetime) -> list[str]:
+    """UTC calendar dates (YYYY-MM-DD) the window touches -- exa_cli.py
+    names its per-call log file by the UTC day a call happened on, so a
+    round that crosses midnight reads from more than one file."""
+    if not start:
+        return []
+    s, e = (start, end) if start <= end else (end, start)
+    out, d = [], s.date()
+    while d <= e.date():
+        out.append(d.isoformat())
+        d += timedelta(days=1)
+    return out
+
+
+def _other_round(rs: dict, tags) -> bool:
+    """A line tagged for another round (its ROUND_LABEL, or a BATCH_LABEL
+    that is not one of this round's batches). Untagged lines are nobody's
+    and stay in the window."""
+    if not isinstance(tags, dict):
+        return False
+    L = rs.get('label')
+    mine = {f'{L}-{b}' for b in rs.get('batches') or []}
+    rl, bl = tags.get('ROUND_LABEL'), tags.get('BATCH_LABEL')
+    return bool((rl and rl != L) or (bl and bl not in mine))
+
+
+def subagent_exa(rs: dict, root: str, end: datetime | None = None) -> dict:
+    """Sums Exa's own `costDollars.total` from exa_cli.py's per-call JSONL
+    log (tools/research/runs/exa-calls-<UTC date>.jsonl) for lines whose
+    `ts` falls inside the round's window. These are the listing-research,
+    identify and opener-check calls the Cursor subagents make from their
+    own terminal -- real spend ($1.20-6.00/round estimated), logged nowhere
+    before 2026-10-14 (context/research/cost-reduction-2026-10-14.md).
+    Malformed lines, lines outside the window (`exa_log_window`: it ends
+    with the round, `end`) and lines tagged for another round are skipped
+    rather than counted or raising.
+
+    Returns {'total', 'calls', 'by_tag': {tag: {'total', 'calls'}},
+    'logged'}. `by_tag` keys on BATCH_LABEL (or ROUND_LABEL) when a line
+    carries one, so a per-batch split only shows where it is real.
+    `logged` is False only when no exa-calls file exists for any date the
+    window touches -- reported as "not logged", never as zero spend."""
+    start, end = exa_log_window(rs, end)
+    out = {'total': 0.0, 'calls': 0, 'by_tag': {}, 'logged': False}
+    for d in exa_log_dates(start, end):
+        p = os.path.join(root, EXA_LOG_DIR, f'exa-calls-{d}.jsonl')
+        if not os.path.exists(p):
+            continue
+        out['logged'] = True
+        with open(p) as fh:
+            for ln in fh:
+                ln = ln.strip()
+                if not ln:
+                    continue
+                try:
+                    row = json.loads(ln)
+                except ValueError:
+                    continue
+                if not isinstance(row, dict):
+                    continue
+                t = ts(row.get('ts'))
+                if not t or (start and t < start) or t > end or _other_round(rs, row.get('tags')):
+                    continue
+                cd = row.get('costDollars')
+                total = (cd or {}).get('total') if isinstance(cd, dict) else None
+                cost = float(total) if isinstance(total, (int, float)) and not isinstance(total, bool) else 0.0
+                out['total'] += cost
+                out['calls'] += 1
+                rowtags = row.get('tags') or {}
+                tag = rowtags.get('BATCH_LABEL') or rowtags.get('ROUND_LABEL') if isinstance(rowtags, dict) else None
+                if tag:
+                    bt = out['by_tag'].setdefault(tag, {'total': 0.0, 'calls': 0})
+                    bt['total'] += cost
+                    bt['calls'] += 1
+    return out
+
+
 # ------------------------------------------------------------------ one batch
 
 def short(name: str) -> str:
@@ -295,6 +382,15 @@ def final_plan_run(root: str, B: str) -> dict:
     reps = files(root, f'{RUNS}/*-{B}-final*.json', regex=rf'^\d{{4}}-\d\d-\d\d-{re.escape(B)}-final2?(-\d+)?\.json$')
     reps.sort(key=lambda r: ('final2' in r, os.path.getmtime(os.path.join(root, r))))
     return (readj(root, reps[-1], {}) or {}) if reps else {}
+
+
+def prepull_reports(root: str, L: str) -> list[str]:
+    """The round's batched people search reports (`tools.finder prepull`,
+    labelled `<L>-prepull` by find.sh), never its `-pulls.json` cache. Each
+    carries that search's whole Apify bill: a finder answered from the
+    cache charges nothing, so this is counted once, at round level."""
+    return files(root, f'tools/finder/runs/*-{L}-prepull*.json',
+                 regex=rf'-{re.escape(L)}-prepull(-\d+)?\.json$')
 
 
 def spend(root: str, B: str, s: dict) -> dict:
@@ -595,8 +691,12 @@ def render(rs: dict, root: str, facts: list[dict], bank: dict) -> str:
     in_review = [f for f in facts if f['in_review']]
     rendered = sum(f['n_rendered'] or 0 for f in facts)
     pre_cost = sum(usd(readj(root, p)) for p in files(root, f'tools/finder/runs/*-{L}-precheck.json'))
-    total_spend = sum(f['spend']['total'] for f in facts) + pre_cost
+    prepulls = prepull_reports(root, L)
+    prepull_cost = sum(usd(readj(root, p)) for p in prepulls)
     last = max((f['ended'] for f in in_review if f['ended']), key=lambda x: ts(x), default=None)
+    # the round's end bounds its Exa window; a preview (not all in review) runs to now
+    se = subagent_exa(rs, root, ts(last) if facts and len(in_review) == len(facts) else None)
+    total_spend = sum(f['spend']['total'] for f in facts) + pre_cost + prepull_cost + se['total']
     wall = minutes(start, last)
     lines = [f'# Round {L}: {SYSTEM}', '',
              f'System: **{SYSTEM}**, for the comparison with the Claude Code system. Plan date {D}, '
@@ -618,7 +718,13 @@ def render(rs: dict, root: str, facts: list[dict], bank: dict) -> str:
         ('Email picks with a verified email', sum(f['n_verified'] + f['post_freeze_verified'] for f in facts)),
         ('Personalised emails rendered for review', rendered),
         ('LinkedIn picks', sum(f['n_linkedin'] for f in facts)),
-        ('Vendor spend', f'${total_spend:.2f} (pre-check ${pre_cost:.4f} included)'),
+        ('Vendor spend', f'${total_spend:.2f} (pre-check ${pre_cost:.4f}'
+                         + (f', batched people search ${prepull_cost:.2f}' if prepulls else '')
+                         + (f', subagent Exa ${se["total"]:.2f}' if se['logged'] else ', subagent Exa not logged')
+                         + ' included)'),
+        ('Subagent Exa (listing research, identify, opener checks)',
+         f'${se["total"]:.2f} ({se["calls"]} calls)' if se['logged']
+         else f'not logged (exa_cli.py logging started {EXA_LOGGING_STARTED})'),
         ('Round wall clock (prepare start to last batch in review)',
          fmt_clock(wall) + ('' if len(in_review) == len(facts) else f' ({len(in_review)} of {len(facts)} in review)')),
     ])
@@ -660,12 +766,12 @@ def render(rs: dict, root: str, facts: list[dict], bank: dict) -> str:
     lines += t + ['', tot]
 
     for f in facts:
-        lines += render_batch(f, allbars[f['bN']])
+        lines += render_batch(f, allbars[f['bN']], se)
     lines += render_checks(facts)
     return '\n'.join(lines) + '\n'
 
 
-def render_batch(f: dict, b: dict) -> list[str]:
+def render_batch(f: dict, b: dict, se: dict) -> list[str]:
     s = f['state']
     lines = ['', f"## {f['B']}" + ('' if f['in_review'] else ' (NOT in review)'), '',
              f"Frozen plan `{(s.get('final') or {}).get('plan', '')}` · review report `{f['review_path'] or 'none'}`.", '']
@@ -685,8 +791,17 @@ def render_batch(f: dict, b: dict) -> list[str]:
                      + ', '.join(f'{k} {fmt_min(m)}' for k, m in f['waits']) + '.')
     lines.append(f"Batch wall clock (first stage start to in review): {fmt_clock(minutes(f['started'], f['ended']))}.")
     c = s.get('contact') or {}
+    if not se['logged']:
+        exa_note = f'not logged (exa_cli.py logging started {EXA_LOGGING_STARTED})'
+    else:
+        bt = se['by_tag'].get(f['B'])
+        if bt:
+            exa_note = f"${bt['total']:.2f} ({bt['calls']} call{'s' if bt['calls'] != 1 else ''})"
+        else:
+            exa_note = (f"${se['total']:.2f} ({se['calls']} call{'s' if se['calls'] != 1 else ''}) at round level "
+                        f"only (not tagged per batch)")
     lines.append(f"Email lookups: {c.get('rounds', 0)} rounds, ${f['spend']['contact']:.2f}, {c.get('found', 0)} found. "
-                 f"Listing research Exa calls from subagents are not in any run report.")
+                 f"Listing research Exa calls from subagents: {exa_note}.")
     lines += ['', '### Group | Accounts', '']
     lines += group_table(f['listing_groups'])
     lines += ['', '### Level | Lane | Use case | People', '']

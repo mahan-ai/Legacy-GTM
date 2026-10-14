@@ -17,12 +17,36 @@ are not judged here; labelling decides who is a target.
 Workers only call Apify. Every ledger write and every budget charge happens
 in the main thread, in (account, pull) order, so a report is the same
 whatever order the runs finished in.
+
+**The batched-pull cache** (Luka, 2026-10-14; `prepull.py`). Every run pays
+a $0.02 start fee, 80% of a round's people search. `prepull` runs the E, L,
+O and X pulls for a whole round up front, up to 10 company pages a run in
+the actor's `all_at_once` mode (one start fee), and writes what each page
+got to `runs/<date>-<label>-pulls.json`. Before paying for a single run,
+`run_pulls` looks for an entry with the same company page, pull key and
+filters (`filter_hash`), fetched within `persona_pulls.batch.ttl_days`. A
+hit becomes the very run a single pull would have returned (the cached
+items, cut to the pull's own cap), flagged `linkedin:cached` and charged
+nothing here: the prepull report carries the whole Apify bill, so a page
+two domains share, a retry, a relaunch or the other batch system reading
+the same entry never counts it twice (2026-10-14 review). A miss is
+today's single run, unchanged.
+Only when `batch.enabled` is true and only for a live Apify client: a
+replay or a stand-in never reads live data. The cache is only ever read
+here, so the finders running side by side never contend for it.
 """
 from __future__ import annotations
 
+import glob
+import hashlib
+import json
+import os
 import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from urllib.parse import unquote
 
+from .apify import charge_ceiling
 from .budget import Budget
 from .models import Account, ApifyRun, SourceRecord, linkedin_profile_url, split_name
 
@@ -30,6 +54,16 @@ PULL_KEYS = ('E', 'L', 'A', 'O', 'X')
 
 _COMPANY_SLUG = re.compile(r'/company/([^/?#]+)', re.IGNORECASE)
 _NAME_NOISE = frozenset({'llc', 'inc', 'corp', 'co', 'ltd', 'lp', 'llp', 'the', 'company'})
+# Words too common among PM firms to tell two pages of one batched run apart
+# (attribution's last step); a firm's own name word (cullinan, lovett) does.
+_GENERIC_WORDS = frozenset({
+    'property', 'properties', 'management', 'mgmt', 'group', 'home', 'homes', 'real', 'estate',
+    'realty', 'realtors', 'service', 'services', 'residential', 'rental', 'rentals', 'apartment',
+    'apartments', 'living', 'community', 'communities', 'partner', 'partners', 'associates',
+    'capital', 'investment', 'investments', 'development', 'holdings', 'enterprises', 'leasing',
+    'housing', 'solutions', 'international', 'national', 'american', 'and', 'pllc'})
+BATCH_MODE = 'all_at_once'
+CACHE_SUFFIX = '-pulls.json'
 
 
 def pull_row_id(account: Account, pull: str, suffix: str = '') -> str:
@@ -108,29 +142,297 @@ def parse_item(account: Account, item: dict, pull: str, seq: int) -> SourceRecor
         company_match=company_match, current=current, pulls=[pull], seq=seq)
 
 
+# ------------------------------------------------- the batched-pull cache
+
+
+def company_key(url: str | None) -> str | None:
+    """A company page as a cache key: `linkedin.com/company/<slug>`,
+    case-folded, without scheme, www., query or trailing slash; None when
+    the URL names no company page."""
+    match = _COMPANY_SLUG.search(url or '')
+    slug = unquote(match.group(1)).strip().casefold() if match else ''
+    return f'linkedin.com/company/{slug}' if slug else None
+
+
+def is_numeric_company(url: str | None) -> bool:
+    """`linkedin.com/company/83172963`: never batched. In the probe such a
+    page returned nobody batched against 6 people singly."""
+    key = company_key(url)
+    return bool(key) and key.rsplit('/', 1)[-1].isdigit()
+
+
+def company_cap(key: str, config: dict) -> int:
+    """The most profiles a single run of this pull returns for one company."""
+    pulls = config['persona_pulls']
+    merged = {**pulls['common'], **pulls['pulls'][key]}
+    return min(v for v in (merged.get('maxItems'), merged.get('maxItemsPerCompany')) if v)
+
+
+def filter_hash(key: str, config: dict) -> str:
+    """The pull's actor and single-run input without its company, hashed: a
+    cache entry made by another actor, or under other filters or caps, is
+    never a hit."""
+    pulls = config['persona_pulls']
+    body = json.dumps({'key': key, 'actor': pulls['actor'], **pulls['common'], **pulls['pulls'][key]},
+                      sort_keys=True, separators=(',', ':'))
+    return hashlib.sha256(body.encode()).hexdigest()[:16]
+
+
+def cache_entry_id(company: str, key: str, fhash: str) -> str:
+    return f'{company}|{key}|{fhash}'
+
+
+def batched_input(companies: list[str], key: str, config: dict) -> dict:
+    """One run for up to `batch.chunk` company pages. Only `all_at_once`
+    shares one start fee (`one_by_one` charges one per company, vendor
+    readme), and there `maxItems` is a total for the run with no
+    per-company cap, so both caps carry the sum of the per-company caps:
+    the shape probe run KzLvTtTmiAMs1mcum ran (5 companies, one fee)."""
+    pulls = config['persona_pulls']
+    total = company_cap(key, config) * len(companies)
+    return {'companies': list(companies), **pulls['common'], **pulls['pulls'][key],
+            'companyBatchMode': BATCH_MODE, 'maxItems': total, 'maxItemsPerCompany': total}
+
+
+def _name_words(name: str | None) -> set[str]:
+    return {w for w in _company_tokens(name).split()
+            if len(w) >= 3 and not w.isdigit() and w not in _GENERIC_WORDS}
+
+
+def _position_ids(position: dict) -> set[str]:
+    ids = {str(position['companyId']).strip()} if position.get('companyId') else set()
+    for field in ('companyLinkedinUrl', 'companyUrl'):
+        slug = _slug(position.get(field))
+        if slug and slug.isdigit():
+            ids.add(slug)
+    return ids
+
+
+def _positions(item: dict) -> list[dict]:
+    positions = [p for p in (item.get('currentPositions') or []) if isinstance(p, dict)]
+    if not positions and item.get('company'):
+        positions = [{'companyName': item.get('company')}]
+    return positions
+
+
+def _index(pages: dict[str, list[str]]) -> tuple[dict, dict, dict]:
+    """(slug -> page, normalised name -> pages, distinctive word -> pages)."""
+    by_slug: dict[str, str] = {}
+    by_name: dict[str, set[str]] = {}
+    by_word: dict[str, set[str]] = {}
+    for company, names in pages.items():
+        slug = company.rsplit('/', 1)[-1]
+        by_slug[slug] = company
+        for name in [*names, slug.replace('-', ' ')]:
+            norm = _company_tokens(name)
+            if norm:
+                by_name.setdefault(norm, set()).add(company)
+            for word in _name_words(name):
+                by_word.setdefault(word, set()).add(company)
+    return by_slug, by_name, by_word
+
+
+def _named(position: dict, by_slug: dict, by_name: dict) -> tuple[str | None, bool]:
+    """(the one page this position's company slug or name points at, whether
+    by slug); (None, False) when none or two."""
+    slug = _slug(position.get('companyLinkedinUrl')) or _slug(position.get('companyUrl'))
+    universal = (position.get('companyUniversalName') or '').strip().casefold()
+    for candidate in (slug, universal):
+        if candidate and candidate in by_slug:
+            return by_slug[candidate], True
+    owners = by_name.get(_company_tokens(position.get('companyName')), set())
+    return (next(iter(owners)), False) if len(owners) == 1 else (None, False)
+
+
+def learn_ids(item_lists: list[list[dict]], pages: dict[str, list[str]]) -> dict[str, str]:
+    """{LinkedIn company id: page}, learned from every item given (a whole
+    round's runs, so one run's evidence serves another): a page's id is the
+    id most of the people named for it carry, strictly ahead of any other,
+    one vote per person. An id that is two pages' id is nobody's. A batched
+    run searches each page by its id, so each page has one; the rest are
+    people's other jobs."""
+    by_slug, by_name, _ = _index(pages)
+    votes: dict[str, dict[str, int]] = {}
+    for items in item_lists:
+        for item in items:
+            mine: set[tuple[str, str]] = set()
+            for position in _positions(item):
+                page, _ = _named(position, by_slug, by_name)
+                if page is not None:
+                    mine |= {(page, cid) for cid in _position_ids(position)}
+            for page, cid in mine:
+                counts = votes.setdefault(page, {})
+                counts[cid] = counts.get(cid, 0) + 1
+    claimed: dict[str, set[str]] = {}
+    for page, counts in votes.items():
+        top = max(counts.values())
+        best = [cid for cid, n in counts.items() if n == top]
+        if len(best) == 1:
+            claimed.setdefault(best[0], set()).add(page)
+    return {cid: next(iter(owners)) for cid, owners in claimed.items() if len(owners) == 1}
+
+
+def attribute(items: list[dict], pages: dict[str, list[str]],
+              ids: dict[str, str] | None = None) -> list[set[str]]:
+    """Which of a batched run's company pages each item belongs to. Apify
+    does not say: every item's `_meta.query.currentCompanies` lists every
+    page of the run. `pages` is {company_key: [the account names on it]};
+    `ids` is `learn_ids` over the whole round (default: over these items).
+    From the person's current positions, in three steps, the first that
+    answers wins:
+      1. the position's company slug, or its normalised company name equal
+         to one page's name (an account name or the page slug's words);
+         a name whose position carries another page's id, or not its own
+         page's id, answers nothing (a namesake firm);
+      2. the page's LinkedIn company id (GOAL Property Services, LLC is
+         Bridge Homes' id 16201437);
+      3. a distinctive name word (not generic, three letters or more) that
+         only one page of the run carries (THE LOVETT COMPANY -> lovett),
+         only when every position's words point at that same page and no
+         position carries another page's id (a side job at a foundation
+         named like another page is no claim).
+    A name, id or word that points at two pages answers nothing. Steps 1
+    and 2 may tie one person to two pages (two positions); step 3 only to
+    one. An empty set is an item nobody can claim: its run is never cached.
+    All 20 probe items attribute this way."""
+    by_slug, by_name, by_word = _index(pages)
+    if ids is None:
+        ids = learn_ids([items], pages)
+    own = {page: cid for cid, page in ids.items()}
+
+    def foreign(position: dict, page: str | None) -> bool:
+        # the position carries an id that is some other page's
+        return any(ids.get(cid) not in (None, page) for cid in _position_ids(position))
+
+    out: list[set[str]] = [set() for _ in items]
+    for i, item in enumerate(items):
+        for position in _positions(item):
+            page, by_slug_hit = _named(position, by_slug, by_name)
+            if page is None:
+                continue
+            carried = _position_ids(position)
+            namesake = not by_slug_hit and (
+                foreign(position, page) or (carried and page in own and own[page] not in carried))
+            if not namesake:
+                out[i].add(page)
+    for i, item in enumerate(items):
+        if out[i]:
+            continue
+        for position in _positions(item):
+            for cid in _position_ids(position):
+                if ids.get(cid) in pages:
+                    out[i].add(ids[cid])
+    for i, item in enumerate(items):
+        if out[i]:
+            continue
+        positions = _positions(item)
+        pointed = [{c for w in _name_words(p.get('companyName')) if len(by_word.get(w, ())) == 1
+                    for c in by_word[w]} for p in positions]
+        if not pointed or any(p != pointed[0] for p in pointed) or len(pointed[0]) != 1:
+            continue
+        page = next(iter(pointed[0]))
+        if not any(foreign(p, page) for p in positions):
+            out[i] = {page}
+    return out
+
+
+def _parse_ts(value) -> datetime | None:
+    try:
+        return datetime.strptime(str(value), '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def load_cache(directory: str, *, ttl_days: float,
+               now: datetime | None = None) -> dict[str, dict]:
+    """{entry id: entry} from every `*-pulls.json` in `directory`, only
+    entries fetched within `ttl_days` (the newest wins). Read only. A file
+    that is not readable JSON, or an entry not shaped like one, is skipped:
+    the pull then runs singly, as it would with no cache."""
+    now = now or datetime.now(timezone.utc)
+    floor = (now - timedelta(days=ttl_days + 1)).date().isoformat()
+    out: dict[str, dict] = {}
+    for path in sorted(glob.glob(os.path.join(directory, f'*{CACHE_SUFFIX}'))):
+        if os.path.basename(path)[:10] < floor:
+            continue
+        try:
+            with open(path) as f:
+                doc = json.load(f)
+            entries = doc.get('entries') if isinstance(doc, dict) else None
+        except (OSError, ValueError):
+            continue
+        if not isinstance(entries, dict):
+            continue
+        for entry_id, entry in entries.items():
+            if not isinstance(entry, dict) or not isinstance(entry.get('items'), list) \
+                    or not isinstance(entry.get('usd'), (int, float)):
+                continue
+            fetched = _parse_ts(entry.get('fetched_at'))
+            fresh = fetched is not None and (
+                now - timedelta(days=ttl_days) <= fetched <= now + timedelta(minutes=5))
+            if not fresh:
+                continue
+            newer = entry_id not in out or str(entry['fetched_at']) > str(out[entry_id]['fetched_at'])
+            if newer:
+                out[entry_id] = entry
+    return out
+
+
+def _default_cache_dir() -> str:
+    """The finder's runs/ (`report.runs_dir`, which honours its test seam).
+    Imported here, not at the top: the reply-agent Lambda ships this module
+    in a top-level `finder` package with no `ingest` above it, and never
+    reads the cache."""
+    try:
+        from ..ingest import report as report_mod
+    except (ImportError, ValueError):
+        return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runs')
+    return report_mod.runs_dir('finder')
+
+
+def _reads_cache(apify, config: dict) -> bool:
+    """The cache holds what live Apify returned: only a live client
+    (`ApifyClient`, `takes_max_charge`) may be answered from it, and only
+    when batching is switched on. Fixture replays and stand-ins never are."""
+    batch = config['persona_pulls'].get('batch') or {}
+    return bool(batch.get('enabled')) and bool(getattr(apify, 'takes_max_charge', False))
+
+
 def run_pulls(accounts: list[Account], stage, *, apify, config: dict, budget: Budget,
-              suffix: str = '') -> tuple[list[SourceRecord], dict[str, dict[str, str]]]:
+              suffix: str = '', cache_dir: str | None = None
+              ) -> tuple[list[SourceRecord], dict[str, dict[str, str]]]:
     """Run the four persona pulls for every account. Returns the records in
     (account, pull, item) order and {domain: {pull: 'passed' | stop code}},
     which the result stage reads to decide whether an account was fully
     searched. `suffix` ':r' ledgers a repair's second set of pulls on the
-    same stage (`find._repair_step`)."""
+    same stage (`find._repair_step`). A pull the batched cache answers
+    (module docstring; `cache_dir` defaults to the finder's runs/) is not
+    run; its records are built exactly as the single run's would be."""
     pulls_cfg = config['persona_pulls']
     unit = config['unit_cost_usd']
     actor = pulls_cfg['actor']
     rows = [(account, key) for account in accounts for key in PULL_KEYS]
     stage.arrive([pull_row_id(a, k, suffix) for a, k in rows])
     status: dict[str, dict[str, str]] = {a.domain: {} for a in accounts}
+    cache: dict[str, dict] = {}
+    if _reads_cache(apify, config):
+        cache = load_cache(cache_dir or _default_cache_dir(),
+                           ttl_days=float(pulls_cfg['batch'].get('ttl_days', 3)))
 
     def stop(account: Account, key: str, reason: str, detail: str = '') -> None:
         stage.stop(pull_row_id(account, key, suffix), reason, detail=detail)
         status[account.domain][key] = reason
 
-    scheduled: list[tuple[Account, str, dict]] = []
+    scheduled: list[tuple[Account, str, dict, dict | None]] = []
     reserved = 0.0
     for account, key in rows:
         if not account.linkedin:
             stop(account, key, 'linkedin:no_company_linkedin')
+            continue
+        hit = cache.get(cache_entry_id(company_key(account.linkedin) or '', key,
+                                       filter_hash(key, config))) if cache else None
+        if hit is not None:
+            scheduled.append((account, key, pull_input(account, key, config), hit))
             continue
         if apify is None:
             stop(account, key, 'linkedin:actor_failed', 'APIFY_TOKEN not set')
@@ -140,30 +442,53 @@ def run_pulls(accounts: list[Account], stage, *, apify, config: dict, budget: Bu
             stop(account, key, 'linkedin:budget_exceeded', f'est ${est:.3f}')
             continue
         reserved += est
-        scheduled.append((account, key, pull_input(account, key, config)))
+        scheduled.append((account, key, pull_input(account, key, config), None))
+
+    # Each run's hard ceiling is what is left of the budget; nothing is
+    # charged until every run has finished, so all of them see the same.
+    ceiling = charge_ceiling(apify, budget)
 
     def launch(payload: dict) -> ApifyRun:
-        return apify.run_actor(actor, payload, timeout_s=pulls_cfg['timeout_s'])
+        return apify.run_actor(actor, payload, timeout_s=pulls_cfg['timeout_s'], **ceiling)
 
-    results: list[ApifyRun] = []
-    if scheduled:
-        workers = max(1, min(pulls_cfg['max_concurrent'], len(scheduled)))
+    def cached_run(key: str, hit: dict) -> ApifyRun:
+        # the single run's own cap: a batched run has none per company
+        return ApifyRun(actor=actor, status='SUCCEEDED', usd=float(hit['usd']),
+                        items=[i for i in hit['items'] if isinstance(i, dict)][:company_cap(key, config)],
+                        run_id=hit.get('run_id'))
+
+    live = [payload for _, _, payload, hit in scheduled if hit is None]
+    answers: list[ApifyRun] = []
+    if live:
+        workers = max(1, min(pulls_cfg['max_concurrent'], len(live)))
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures = [pool.submit(launch, payload) for _, _, payload in scheduled]
+            futures = [pool.submit(launch, payload) for payload in live]
             for future in futures:
                 try:
-                    results.append(future.result())
+                    answers.append(future.result())
                 except Exception as error:  # a transport failure is a failed run, not a crash
-                    results.append(ApifyRun(actor=actor, status='ERROR', items=[], usd=0.0,
+                    answers.append(ApifyRun(actor=actor, status='ERROR', items=[], usd=0.0,
                                             error=str(error)[:200]))
+    answered = iter(answers)
+    results = [cached_run(key, hit) if hit is not None else next(answered)
+               for _, key, _, hit in scheduled]
 
     records: list[SourceRecord] = []
     by_id: dict[str, dict[str, SourceRecord]] = {a.domain: {} for a in accounts}
     seq: dict[str, int] = {a.domain: 0 for a in accounts}
-    for (account, key, payload), run in zip(scheduled, results):
+    for (account, key, payload, hit), run in zip(scheduled, results):
         items = [i for i in (run.items or []) if isinstance(i, dict)]
-        floor = len(items) * unit['persona_profile'] + unit['persona_pull_run']
-        budget.charge('persona_profile', usd=max(run.usd or 0.0, floor))
+        if hit is not None:
+            # paid for and reported once, by prepull; the share is for reading
+            stage.flag(pull_row_id(account, key, suffix), 'linkedin:cached',
+                       detail=f"run {hit.get('run_id')} fetched {hit.get('fetched_at')}, "
+                              f"share ${run.usd:.4f} on the prepull report")
+        else:
+            # What Apify billed (`apify.run_actor` waits for the charges to
+            # land); only when it reported nothing, the floor at the actor's
+            # prices: the start fee plus each profile (2026-10-14 audit).
+            floor = len(items) * unit['persona_profile'] + unit['persona_pull_run']
+            budget.charge('persona_profile', usd=run.billed_or(floor))
         if run.status != 'SUCCEEDED':
             stop(account, key, 'linkedin:actor_failed', f'{run.status}: {(run.error or "")[:200]}')
             continue

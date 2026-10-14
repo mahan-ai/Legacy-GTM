@@ -436,6 +436,11 @@ FIND_FLAGS: dict[str, frozenset[str]] = {
         # the same, but neither the homepage nor the Exa company search named
         # a page other than the one already tried; detail says why.
         'linkedin:repair_none',
+        # the pull was answered from the batched prepull's cache (prepull.py,
+        # 2026-10-14), not a single run; charged nothing here, the prepull
+        # report carries the bill. detail = the run id, when it was
+        # fetched, the share (for reading).
+        'linkedin:cached',
     }),
     'website': frozenset({
         # the homepage redirected to another host; detail = the final host.
@@ -573,5 +578,70 @@ PRESENCE_FLAGS: dict[str, frozenset[str]] = {
         # nor an undated `experience` entry): still at the account cannot
         # be confirmed, verdict weak.
         'presence:no_current_position',
+    }),
+}
+
+# ------------------------------------------------------------------- prepull
+# `python3 -m tools.finder prepull` (prepull.py, Luka 2026-10-14): the E, L, O
+# and X persona pulls of a whole round, batched up to 10 company pages a run
+# (one start fee), written to a cache `pulls.run_pulls` reads. One stage,
+# one row per listed account and batched pull, `pull:<domain>:<key>`. A pass
+# means a cache entry was written; a stop means none was, so the finder
+# runs that pull singly, exactly as before batching. Every stop is a guard.
+PREPULL_STAGES = ('prepull',)
+PREPULL_REASONS: dict[str, frozenset[str]] = {
+    'prepull': frozenset({
+        # no Attio company carries the domain.
+        'prepull:not_in_attio',
+        # the Attio read for this account failed; detail = the error.
+        'prepull:attio_read_failed',
+        # the Attio company has no LinkedIn page (find may still take one
+        # from the homepage; that search runs singly).
+        'prepull:no_company_linkedin',
+        # a numeric company page (linkedin.com/company/83172963): never
+        # batched, it returned 0 batched against 6 singly in the probe.
+        'prepull:numeric_company_id',
+        # a fresh cache entry for this page, pull and filters already exists
+        # (an earlier prepull within ttl_days); nothing paid twice.
+        'prepull:already_cached',
+        # the run's worst case (start fee + every profile it may return)
+        # would pass the --cap-usd budget.
+        'prepull:budget_exceeded',
+        # the page would be the only one of its run: that saves nothing over
+        # a single run, and a guard tripping on it would pay twice.
+        'prepull:single_page',
+        # the run ended != SUCCEEDED, or raised; detail = status + error.
+        'prepull:run_failed',
+        # the run charged no start fee: a run that did not really search.
+        'prepull:no_start_fee',
+        # the run log says this company page's slug was not found; the run
+        # was re-run once without it.
+        'prepull:slug_not_found',
+        # the log says a slug was not found but names none of the run's
+        # pages, so nobody in it can be trusted.
+        'prepull:slug_unknown',
+        # the run returned its whole total maxItems: one page may have
+        # crowded out another.
+        'prepull:capped',
+        # the run's bill reached its maxTotalChargeUsd ceiling: it may have
+        # been cut short.
+        'prepull:ceiling',
+        # an item of the run could not be attributed to any of its pages:
+        # it may be one page's executive, so no page of the run is cached
+        # and each is searched singly. detail = the run.
+        'prepull:unattributed',
+        # no item of any batched pull was attributed to this page (a
+        # dropped or unknown page, or one with nobody on LinkedIn).
+        'prepull:no_items',
+    }),
+}
+PREPULL_FLAGS: dict[str, frozenset[str]] = {
+    'prepull': frozenset({
+        # more items were attributed to the page than the pull's own cap;
+        # all are kept in the cache, a hit uses the first `cap` (the single
+        # run's limit). detail = how many over.
+        'prepull:over_cap',
+        # the entry came from the one re-run without a not-found slug.
+        'prepull:rerun',
     }),
 }

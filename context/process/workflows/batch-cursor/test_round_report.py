@@ -233,6 +233,111 @@ def test_report_fake_round():
         has('copy: en dash in an unrendered LinkedIn hook', text, '| en dash | your panel')
         check('pre-check row of another round account ignored', 'other.com | pre-check' in text, False)
         check('content and LinkedIn are not holds', '| Dan Wu |' in text, False)
+        # no exa-calls-*.jsonl file was ever written for this fake round
+        has('no exa log: round total says not logged', text,
+            f'Subagent Exa (listing research, identify, opener checks) | not logged (exa_cli.py logging started '
+            f'{rr.EXA_LOGGING_STARTED}) |')
+        has('no exa log: per-batch sentence says not logged', text,
+            f'Listing research Exa calls from subagents: not logged (exa_cli.py logging started '
+            f'{rr.EXA_LOGGING_STARTED}).')
+
+
+def test_subagent_exa_spend():
+    """exa_cli.py's per-call log, summed by round_report.subagent_exa: only
+    lines inside the round's window count, malformed lines are ignored, and
+    a BATCH_LABEL tag attributes a line to its batch -- untagged lines stay
+    at round level only."""
+    with tempfile.TemporaryDirectory() as root:
+        rs = make_round(root)          # created: 2026-10-13T08:59:00Z
+        day1 = f'tools/research/runs/exa-calls-{T}.jsonl'          # 2026-10-13
+        day2 = 'tools/research/runs/exa-calls-2026-10-14.jsonl'    # a preview's window runs to "now"
+        w(root, day1, '\n'.join([
+            json.dumps({'ts': f'{T}T10:00:00Z', 'kind': 'search', 'query': 'q1', 'num_results': 5, 'results': 2,
+                        'costDollars': {'total': 0.5}, 'tags': {'BATCH_LABEL': f'{L}-b1'}}),
+            # before the round was created -- a leftover call from an earlier round, must not be counted
+            json.dumps({'ts': f'{T}T00:00:00Z', 'kind': 'search', 'query': 'old', 'num_results': 5, 'results': 0,
+                        'costDollars': {'total': 100.0}}),
+            'not even json',
+            json.dumps(['also not a dict']),
+            # inside the window, no costDollars at all -- counts as a call, adds no cost
+            json.dumps({'ts': f'{T}T10:05:00Z', 'kind': 'fetch', 'urls': 'http://x', 'num_results': 1, 'results': 0,
+                        'costDollars': None}),
+        ]) + '\n')
+        w(root, day2, json.dumps({'ts': '2026-10-14T01:00:00Z', 'kind': 'search', 'query': 'q2', 'num_results': 5,
+                                  'results': 1, 'costDollars': {'total': 0.2}}) + '\n')
+        se = rr.subagent_exa(rs, root)
+        check('logged', se['logged'], True)
+        check('total excludes the stale and malformed lines', round(se['total'], 2), 0.70)
+        check('calls counted (malformed and out-of-window skipped)', se['calls'], 3)
+        check('by_tag attributes only the tagged line', se['by_tag'], {f'{L}-b1': {'total': 0.5, 'calls': 1}})
+
+        # the drafted report ends the window with the round (last batch in
+        # review 13:02 on the 13th), so the 10-14 call is not this round's
+        text = rr.text(rs, root)
+        has('round total row', text, 'Subagent Exa (listing research, identify, opener checks) | $0.50 (2 calls) |')
+        has('b1 sentence uses its own tagged total', text,
+            'Listing research Exa calls from subagents: $0.50 (1 call).')
+        has('b2 sentence falls back to round level (untagged)', text,
+            'Listing research Exa calls from subagents: $0.50 (2 calls) at round level only '
+            '(not tagged per batch).')
+
+
+def test_exa_window_ends_with_the_round():
+    """A re-draft the next day, or another round's calls the same day,
+    never count: the window ends at the last batch in review, and a line
+    tagged for another round is skipped even inside it."""
+    with tempfile.TemporaryDirectory() as root:
+        rs = make_round(root)          # created 08:59, last batch in review 13:02 on the 13th
+        line = lambda t, usd, **tags: json.dumps({'ts': f'{T}T{t}Z', 'kind': 'search',  # noqa: E731
+                                                  'costDollars': {'total': usd},
+                                                  **({'tags': tags} if tags else {})})
+        w(root, f'tools/research/runs/exa-calls-{T}.jsonl', '\n'.join([
+            line('10:00:00', 0.5),                                     # untagged, inside: counted
+            line('11:00:00', 0.25, ROUND_LABEL=L),                     # this round: counted
+            line('11:30:00', 4.0, ROUND_LABEL='other-r2'),             # another round: skipped
+            line('11:40:00', 3.0, BATCH_LABEL='other-r2-b1'),          # another round's batch: skipped
+            line('12:00:00', 0.125, BATCH_LABEL=f'{L}-b2'),            # this round's batch: counted
+            line('15:00:00', 9.0),                                     # after the round ended: skipped
+        ]) + '\n')
+        end = rr.ts(f'{T}T13:02:00Z')
+        se = rr.subagent_exa(rs, root, end)
+        check('only this round, inside its window', (se['total'], se['calls']), (0.875, 3))
+        check('a preview (no end) still runs to now', rr.subagent_exa(rs, root)['calls'], 4)
+        text = rr.text(rs, root)
+        has('the drafted report uses the round\'s end', text,
+            'Subagent Exa (listing research, identify, opener checks) | $0.88 (3 calls) |')
+        before = rr.text(rs, root)
+        w(root, 'tools/research/runs/exa-calls-2026-10-15.jsonl',
+          json.dumps({'ts': '2026-10-15T09:00:00Z', 'kind': 'search', 'costDollars': {'total': 7.0}}) + '\n')
+        check('a re-draft a day later says the same', rr.text(rs, root), before)
+
+
+def test_prepull_bill_counted_once_at_round_level():
+    """Batched people search (`tools.finder prepull`, label <L>-prepull)
+    carries its whole Apify bill on its own report; the round adds it once.
+    Its -pulls.json cache and another round's prepull never count."""
+    with tempfile.TemporaryDirectory() as root:
+        rs = make_round(root)
+        w(root, f'tools/finder/runs/{T}-{L}-prepull.json', {'cost': {'total_usd': 0.25, 'billed_usd': 0.25}})
+        w(root, f'tools/finder/runs/{T}-{L}-prepull-pulls.json', {'cost': {'total_usd': 99.0}})
+        w(root, f'tools/finder/runs/{T}-other-r2-prepull.json', {'cost': {'total_usd': 50.0}})
+        check('only this round\'s prepull report', rr.prepull_reports(root, L),
+              [f'tools/finder/runs/{T}-{L}-prepull.json'])
+        text = rr.text(rs, root)
+        # batches: 2 x (finder 0.30 + lookups 0.06 + hooks Exa 0.03) = 0.78, + prepull 0.25
+        has('vendor spend includes the batched search once', text,
+            '| Vendor spend | $1.03 (pre-check $0.0000, batched people search $0.25, subagent Exa not logged included) |')
+    with tempfile.TemporaryDirectory() as root:
+        rs = make_round(root)
+        check('no prepull report: the line is as before', 'batched people search' in rr.text(rs, root), False)
+
+
+def test_exa_log_dates_no_created_is_empty():
+    """A round state with no 'created' (the real-file read-only test's
+    minimal rs) must not crash -- subagent_exa reports not-logged rather
+    than guessing a window."""
+    se = rr.subagent_exa({}, '/nonexistent')
+    check('no created -> not logged', se, {'total': 0.0, 'calls': 0, 'by_tag': {}, 'logged': False})
 
 
 def test_prepare_rerun_minutes():
@@ -643,7 +748,9 @@ def test_writeback():
         check('written', rs['writeback']['status'], 'written')
 
 
-TESTS = [test_report_fake_round, test_prepare_rerun_minutes, test_bank_rows_not_attributable, test_real_b1_read_only, test_gate_checks_one_at_a_time,
+TESTS = [test_report_fake_round, test_subagent_exa_spend, test_exa_window_ends_with_the_round,
+         test_prepull_bill_counted_once_at_round_level, test_exa_log_dates_no_created_is_empty,
+         test_prepare_rerun_minutes, test_bank_rows_not_attributable, test_real_b1_read_only, test_gate_checks_one_at_a_time,
          test_approval_refusals, test_not_in_review_refusal, test_gate_stop_holds_later_batches,
          test_apply_then_resume_is_idempotent, test_missing_dispatch_report_stops, test_adopt_report_of_lost_run,
          test_resume_after_kill_inside_dispatch,

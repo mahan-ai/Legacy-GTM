@@ -193,3 +193,42 @@ Sources:
 - Probe run `KzLvTtTmiAMs1mcum`, with evidence in `/private/tmp/claude-501/batched-pull-research/` (session-local).
 - `tools/finder/runs/*cursor-oct14a*`, `tools/research/runs/*cursor-oct14a*`, `tools/ingest/runs/*cursor-oct14a*`.
 - Pricing pages: apify.com/harvestapi/linkedin-company-employees, docs.apify.com (pay-per-event), docs.harvestapi.io, exa.ai/docs/reference/pricing, and vendor pricing pages.
+
+## 6. Live test of batching (2026-10-14, 10 accounts, $1.54 billed) — FAILED the bar, kept OFF
+
+Built and tested the same day (`tools/finder/prepull.py`, `persona_pulls.batch.enabled: false`).
+10 cursor-oct14a accounts (5 at 51–250, 5 at 11–50) were searched both ways, today, for E, L, O
+and X. Matched by LinkedIn profile id.
+
+| | Single (today's way) | Batched |
+|---|---|---|
+| People found (9 batchable pages) | 102 | 85 (**recall 85%**; the bar was 95%) |
+| Accounts that lost everyone | — | 0 |
+| Wrong-account matches | — | 0 |
+| Cost for these 10 accounts (E, L, O, X) | $1.09 | $0.44 if every search is cached (−60%); $0.91 as built (−17%) |
+
+- **The loss is real, not LinkedIn drift.** Two single searches a day apart agreed on 96 of 98
+  people. About half the missing profiles are at other firms, so labelling would drop them anyway.
+  But about 6 real people were lost, clustered in the owner/C-suite search:
+  - RedPeak's founder, Mark Windhager (both profiles)
+  - Gerard Diaz
+  - Ginger Benz
+  - Jake Colson
+  - Giancarlo Gonzalez
+  - LaMar Moore
+- **Why "as built" saves only 17%.** One unmatched person blocks the cache for every company in
+  that run. The executive search almost always returns some LinkedIn noise (people at unrelated
+  firms), so its accounts fall back to single searches.
+- **Verdict.** Losing founders isn't worth about $5 a round. People search stays on single runs.
+  It might be worth a later re-test with these changes:
+  - 5 companies per run
+  - the owner search kept single
+  - the unmatched-person guard relaxed to people who plausibly belong to the run's companies
+
+  Each test costs about $1.
+
+**What shipped instead:**
+- **Truthful costs:** Apify's real bill is read after it settles, at true prices, with a spend
+  ceiling on every run.
+- **Exa logging:** every call the Cursor subagents make through `exa_cli.py` is logged
+  (`tools/research/runs/exa-calls-<date>.jsonl`) and counted in the round report.

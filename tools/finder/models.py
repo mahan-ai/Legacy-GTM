@@ -151,9 +151,19 @@ class ApifyRun:
     actor: str
     status: str          # SUCCEEDED | FAILED | TIMED-OUT | ABORTED | ERROR
     items: list[dict]
-    usd: float            # run.usageTotalUsd, 0.0 when unknown
+    usd: float            # what Apify billed (settled events x prices), 0.0 when unknown
     run_id: str | None = None
     error: str | None = None
+    events: dict = field(default_factory=dict)   # chargedEventCounts, {} when unknown
+
+    def billed_or(self, floor: float) -> float:
+        """What Apify billed; only when it reported nothing, `floor` (the
+        caller's estimate at the actor's prices). A run that was never
+        created (no run id and not SUCCEEDED: the start POST failed or the
+        client raised) billed nothing: $0, not the floor."""
+        if self.usd:
+            return self.usd
+        return floor if self.run_id or self.status == 'SUCCEEDED' else 0.0
 
 
 @dataclass

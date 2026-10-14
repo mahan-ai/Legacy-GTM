@@ -157,6 +157,23 @@ def learn(domain: str, known: list[tuple[str, str, str]]) -> str | None:
     return None  # unreachable: counts is non-empty and drawn only from PATTERNS
 
 
+def _ceiling(apify, budget) -> dict:
+    """`run_actor`'s hard ceiling, what is left of the budget, for a client
+    that takes one (`ApifyClient`); the fixture and treg stand-ins bill
+    nothing and get none. `apify.charge_ceiling`'s rule, copied here so
+    this station imports nothing from `.apify` (module docstring)."""
+    if not getattr(apify, 'takes_max_charge', False):
+        return {}
+    return {'max_charge_usd': budget.cap_usd - budget.spent_usd}
+
+
+def _vulnv_cost(run: ApifyRun, budget, kind: str) -> float:
+    """What Apify billed for a vulnv run; only when it reported nothing,
+    the floor at vulnv's prices: $0.002 a result plus $0.00005 a run
+    (2026-10-14 audit); $0 for a run that was never created."""
+    return run.billed_or(budget.estimate(kind, len(run.items)) + budget.estimate('verify_run'))
+
+
 def _vulnv_verdict(item: dict | None) -> str:
     """`vulnv~email-validator`'s row -> `'valid'` / `'invalid'` /
     `'unknown'`. `checked is False`, an `error`, or no row at all (the join
@@ -260,8 +277,9 @@ def probe_catch_all(domains: list[str], *, apify, config: dict, budget,
     }
     emails = [address for d in seen for address in by_domain[d]]
 
-    run: ApifyRun = apify.run_actor(config['apify']['verifier_actor'], {'emails': emails})
-    budget.charge('catch_all_probe', n=checks, usd=run.usd)
+    run: ApifyRun = apify.run_actor(config['apify']['verifier_actor'], {'emails': emails},
+                                    **_ceiling(apify, budget))
+    budget.charge('catch_all_probe', n=checks, usd=_vulnv_cost(run, budget, 'catch_all_probe'))
 
     if run.status != 'SUCCEEDED':
         # The run failed outright (FAILED/TIMED-OUT/ABORTED/ERROR), so
@@ -400,8 +418,9 @@ def apply_convention(people: list[Person], stage, *, apify, config: dict, budget
 
     if to_verify:
         run: ApifyRun = apify.run_actor(
-            config['apify']['verifier_actor'], {'emails': [p.email for p in to_verify]})
-        budget.charge('verify', n=len(to_verify), usd=run.usd)
+            config['apify']['verifier_actor'], {'emails': [p.email for p in to_verify]},
+            **_ceiling(apify, budget))
+        budget.charge('verify', n=len(to_verify), usd=_vulnv_cost(run, budget, 'verify'))
 
         by_email: dict[str, dict] = {}
         for item in run.items:

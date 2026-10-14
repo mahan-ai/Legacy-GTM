@@ -52,6 +52,16 @@ def _domain_of(email: str | None) -> str | None:
     return bare_domain(email.rsplit('@', 1)[1])
 
 
+def _ceiling(apify, budget) -> dict:
+    """`run_actor`'s hard ceiling, what is left of the budget, for a client
+    that takes one (`ApifyClient`); the fixture and treg stand-ins bill
+    nothing and get none. `apify.charge_ceiling`'s rule, copied here so
+    this station imports nothing from `.apify` (module docstring)."""
+    if not getattr(apify, 'takes_max_charge', False):
+        return {}
+    return {'max_charge_usd': budget.cap_usd - budget.spent_usd}
+
+
 def _vulnv_verdict(item: dict | None) -> str:
     """`vulnv~email-validator`'s row -> `'valid'` / `'invalid'` /
     `'unknown'`. `checked is False`, an `error`, or no row at all (the join
@@ -123,8 +133,12 @@ def verify(people: list[Person], stage, *, apify, config: dict, budget,
         return []
 
     run: ApifyRun = apify.run_actor(
-        config['apify']['verifier_actor'], {'emails': [p.email for p in people]})
-    budget.charge('verify', n=len(people), usd=run.usd)
+        config['apify']['verifier_actor'], {'emails': [p.email for p in people]},
+        **_ceiling(apify, budget))
+    # What Apify billed; only when it reported nothing, the floor at vulnv's
+    # prices: $0.002 a result plus $0.00005 a run (2026-10-14 audit).
+    floor = budget.estimate('verify', len(run.items)) + budget.estimate('verify_run')
+    budget.charge('verify', n=len(people), usd=run.billed_or(floor))
 
     if run.status != 'SUCCEEDED':
         detail = (run.error or '')[:200]

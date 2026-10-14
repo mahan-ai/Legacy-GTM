@@ -171,11 +171,23 @@ def test_vocabulary_shape() -> None:
 # ------------------------------------------------------------------ config
 
 
-# Smaller pulls (Luka, 2026-10-12): E, L and O return at most 15 profiles,
-# X (the owners the seniority tag misses) keeps 50. The filters themselves
-# stay the 2026-10-05 recommended ones.
-PULL_LIMITS = {'E': 15, 'L': 15, 'O': 15, 'X': 50}
+# Smaller pulls (Luka, 2026-10-12): E and O return at most 15 profiles, X
+# (the owners the seniority tag misses) keeps 50, and the one "Leasing" pull
+# is split into L (managers and above, 10) and A (agents and consultants, 5).
+# E, O and X stay the 2026-10-05 recommended filters; L and A are the 10-12
+# split (commit e7cbe16b), L excluding exactly A's titles.
+PULL_LIMITS = {'E': 15, 'L': 10, 'A': 5, 'O': 15, 'X': 50}
 _LIMIT_KEYS = ('maxItems', 'maxItemsPerCompany')
+_AGENT_TITLES = ['Leasing Agent', 'Leasing Consultant', 'Leasing Specialist',
+                 'Leasing Professional', 'Leasing Associate']
+LEASING_SPLIT = {
+    'L': {'jobTitles': ['Leasing Manager', 'Manager of Leasing', 'Leasing Team Lead',
+                        'Leasing Lead', 'Leasing Supervisor', 'Leasing Director',
+                        'Director of Leasing', 'Head of Leasing', 'VP Leasing', 'VP of Leasing',
+                        'Vice President of Leasing', 'SVP Leasing', 'Regional Leasing'],
+          'excludeCurrentJobTitles': _AGENT_TITLES},
+    'A': {'jobTitles': _AGENT_TITLES},
+}
 
 
 def test_pull_inputs() -> None:
@@ -184,7 +196,7 @@ def test_pull_inputs() -> None:
     a = account('alpha-pm.com', 'Alpha', 'https://www.linkedin.com/company/alpha-pm')
     for key in PULL_KEYS:
         want = {**recommended['common_input'], 'companies': [a.linkedin],
-                **recommended['pulls'][key]}
+                **(LEASING_SPLIT.get(key) or recommended['pulls'][key])}
         want.update({k: PULL_LIMITS[key] for k in _LIMIT_KEYS})
         got = pull_input(a, key, CONFIG)
         check(f"pull {key} input is the recommended filter at its 10-12 limit", got, want)
@@ -197,8 +209,12 @@ def test_pull_inputs() -> None:
           'excludeCurrentJobTitles' in pull_input(a, 'X', CONFIG), False)
     check("company URL kept as stored", pull_input(a, 'E', CONFIG)['companies'],
           ['https://www.linkedin.com/company/alpha-pm'])
-    check("expected profiles", CONFIG['persona_pulls']['expected_profiles'],
-          {'E': 6, 'L': 11, 'O': 2, 'X': 7})
+    check("L excludes exactly A's titles",
+          pull_input(a, 'L', CONFIG)['excludeCurrentJobTitles'],
+          pull_input(a, 'A', CONFIG)['jobTitles'])
+    check("expected profiles (L 6 + A 5 keeps the old L 11)",
+          CONFIG['persona_pulls']['expected_profiles'],
+          {'E': 6, 'L': 6, 'A': 5, 'O': 2, 'X': 7})
     check("unknown input matches no pull", pull_key_for_input({'companies': []}, CONFIG), None)
     for kind in ('persona_profile', 'persona_pull_run', 'exa_search', 'llm_extract',
                  'llm_persona'):
@@ -309,8 +325,8 @@ def test_run_pulls() -> None:
                                 budget=budget)
     led.balance()
     d = stage_dict(led, 'linkedin')
-    check("12 pull rows arrived", d['arrived'], 12)
-    check("8 Apify runs (4 per company with a LinkedIn page)", len(apify.calls), 8)
+    check("15 pull rows arrived", d['arrived'], 15)
+    check("10 Apify runs (5 per company with a LinkedIn page)", len(apify.calls), 10)
     check("only the persona actor is called",
           {c[0] for c in apify.calls}, {'harvestapi~linkedin-company-employees'})
     check("timeout from config", {c[2] for c in apify.calls}, {900})
@@ -318,12 +334,12 @@ def test_run_pulls() -> None:
     for _, payload, _ in apify.calls:
         per_company.setdefault(payload['companies'][0], []).append(
             pull_key_for_input(payload, CONFIG))
-    check("4 inputs per company, one per pull",
+    check("5 inputs per company, one per pull",
           {k: sorted(v) for k, v in per_company.items()},
-          {ALPHA_LI: list(PULL_KEYS), GAMMA_LI: list(PULL_KEYS)})
+          {ALPHA_LI: sorted(PULL_KEYS), GAMMA_LI: sorted(PULL_KEYS)})
     stops = reasons_of(led, 'linkedin')
     check("beta without LinkedIn page", [stops[f'pull:beta-homes.com:{k}'] for k in PULL_KEYS],
-          ['linkedin:no_company_linkedin'] * 4)
+          ['linkedin:no_company_linkedin'] * len(PULL_KEYS))
     check("alpha O empty", stops['pull:alpha-pm.com:O'], 'linkedin:empty')
     check("gamma E exception is actor_failed", stops['pull:gamma-rentals.com:E'],
           'linkedin:actor_failed')
@@ -334,10 +350,11 @@ def test_run_pulls() -> None:
           'FAILED: memory limit')
     check("exception detail", details['pull:gamma-rentals.com:E'], 'ERROR: connection reset')
     check("status map", status, {
-        'alpha-pm.com': {'E': 'passed', 'L': 'passed', 'O': 'linkedin:empty', 'X': 'passed'},
+        'alpha-pm.com': {'E': 'passed', 'L': 'passed', 'A': 'linkedin:empty',
+                         'O': 'linkedin:empty', 'X': 'passed'},
         'beta-homes.com': {k: 'linkedin:no_company_linkedin' for k in PULL_KEYS},
         'gamma-rentals.com': {'E': 'linkedin:actor_failed', 'L': 'linkedin:actor_failed',
-                              'O': 'passed', 'X': 'passed'},
+                              'A': 'linkedin:empty', 'O': 'passed', 'X': 'passed'},
     })
     flags = flags_of(led, 'linkedin')
     check("alpha L capped", ('pull:alpha-pm.com:L', 'linkedin:capped', '50 items') in flags, True)
@@ -362,13 +379,15 @@ def test_run_pulls() -> None:
     check("gamma records", [r.first_name for r in records if r.account is gamma], ['Olga', 'Gil'])
 
     unit = CONFIG['unit_cost_usd']
-    want = (  # max(run.usd, items * unit + run fee) per finished run
+    want = (  # run.usd when Apify reported one, else items * unit + run fee
         (2 * unit['persona_profile'] + unit['persona_pull_run'])
         + (50 * unit['persona_profile'] + unit['persona_pull_run'])
+        + unit['persona_pull_run']                                      # alpha A empty
         + unit['persona_pull_run']                                      # alpha O empty
         + (3 * unit['persona_profile'] + unit['persona_pull_run'])
-        + unit['persona_pull_run']                                      # gamma E exception
-        + unit['persona_pull_run']                                      # gamma L failed
+        + 0.0                                                           # gamma E raised: no run, no bill
+        + 0.002                                                         # gamma L failed, reported
+        + unit['persona_pull_run']                                      # gamma A empty
         + (1 * unit['persona_profile'] + unit['persona_pull_run'])
         + 0.5)                                                          # gamma X reported
     check("charged real or floor spend", round(budget.spent_usd, 6), round(want, 6))

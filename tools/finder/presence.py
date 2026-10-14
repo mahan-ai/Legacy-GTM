@@ -26,9 +26,10 @@ spends the seat's daily view budget):
      stored id was lowercased), never as "no current position".
   2. Only for people still there with under 500 connections:
      `harvestapi~linkedin-profile-posts` (newest post since 90 days ago,
-     reposts included, ~$0.002 a post returned), then
-     `harvestapi~linkedin-profile-comments` (newest comment) for anyone
-     with no post. Pay per item, so a quiet profile costs ~nothing more.
+     reposts included; $0.00175 a post, $0.001 a profile with none, $0.00005
+     a run), then `harvestapi~linkedin-profile-comments` (newest comment,
+     $0.002 each) for anyone with no post (prices read off the runs'
+     `pricingInfo`, 2026-10-14).
 
 The verdicts go to `tools/finder/runs/<date>-<label>-presence-facts.json`
 in the R1 facts shape (scope `person`, name `linkedin_presence`, value
@@ -64,6 +65,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from ..ingest import report as report_mod
 from ..ingest.ledger import Ledger
+from .apify import charge_ceiling
 from .budget import Budget
 from .config import load as load_config
 from .models import ApifyRun
@@ -362,13 +364,18 @@ class FixtureApify:
                 if pid.lower() in self._profiles:
                     items.append({**self._profiles[pid.lower()], 'originalQuery': {'profileId': pid}})
             return ApifyRun(actor=actor, status='SUCCEEDED', items=items, usd=0.004 * len(items))
-        table, field, query = ((self._posts, 'targetUrls', 'targetUrl')
-                               if actor == self._cfg['posts_actor']
+        posts = actor == self._cfg['posts_actor']
+        table, field, query = ((self._posts, 'targetUrls', 'targetUrl') if posts
                                else (self._comments, 'profiles', 'profile'))
-        for url in input.get(field) or []:
+        targets = input.get(field) or []
+        for url in targets:
             for it in (table.get(self._k(url)) or [])[:1]:
                 items.append({**it, 'query': {query: url}})
-        return ApifyRun(actor=actor, status='SUCCEEDED', items=items, usd=0.002 * len(items))
+        # billed like the live actors (2026-10-14): posts $0.00005 a run,
+        # $0.00175 a post, $0.001 a profile with none; comments $0.002 each
+        usd = (0.00005 + 0.00175 * len(items) + 0.001 * (len(targets) - len(items)) if posts
+               else 0.002 * len(items))
+        return ApifyRun(actor=actor, status='SUCCEEDED', items=items, usd=round(usd, 6))
 
 
 # -------------------------------------------------------------------- run
@@ -467,12 +474,14 @@ def run_presence(*, needed, label: str, cap_usd: float | None = None, apify=None
         # The values go as given: a member id is case-sensitive, and the
         # lowercased ones are exactly what the scraper cannot read.
         run = apify.run_actor(pcfg['profile_actor'],
-                              {kind: values, 'profileScraperMode': pcfg['profile_mode']})
-        # An error item is free (`"free": true`): only profiles are charged,
-        # so a batch of unreadable ids does not eat the activity reads' budget.
+                              {kind: values, 'profileScraperMode': pcfg['profile_mode']},
+                              **charge_ceiling(apify, budget))
+        # What Apify billed; the floor (only when it reported nothing) is the
+        # profiles read. An error item is free (`"free": true`), so a batch of
+        # unreadable ids does not eat the activity reads' budget.
         read = sum(1 for item in run.items if not scraper_error(item))
         budget.charge('presence_profile', n=read,
-                      usd=max(run.usd, budget.estimate('presence_profile', read)))
+                      usd=run.billed_or(budget.estimate('presence_profile', read)))
         if run.status != 'SUCCEEDED':
             failed_profile = True
             for v in values:
@@ -514,9 +523,15 @@ def run_presence(*, needed, label: str, cap_usd: float | None = None, apify=None
                 stop(rid, 'presence:budget_exceeded', f'{field}: cap ${budget.cap_usd:.2f}')
             return None
         targets = {norm_url(activity[rid]): rid for rid in rids}
-        run = apify.run_actor(actor, {field: [activity[r] for r in rids], **extra})
-        budget.charge(kind, n=len(run.items),
-                      usd=max(run.usd, budget.estimate(kind, len(run.items))))
+        run = apify.run_actor(actor, {field: [activity[r] for r in rids], **extra},
+                              **charge_ceiling(apify, budget))
+        # What Apify billed; the floor (only when it reported nothing) at the
+        # actor's prices: each item, plus for posts a profile with no post
+        # (`presence_post_none`) and the run start (`presence_post_run`).
+        unanswered = max(0, len(rids) - len(run.items))
+        floor = (budget.estimate(kind, len(run.items)) + budget.estimate(f'{kind}_none', unanswered)
+                 + budget.estimate(f'{kind}_run'))
+        budget.charge(kind, n=len(run.items), usd=run.billed_or(floor))
         if run.status != 'SUCCEEDED':
             for rid in rids:
                 stop(rid, 'presence:actor_failed', f'{field}: {run.error or run.status}')

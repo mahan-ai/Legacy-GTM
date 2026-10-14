@@ -16,8 +16,15 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
+# Cost visibility for the Cursor subagents that run this from a bare terminal
+# (listing research, identify, opener checks): until 2026-10-14 these calls
+# were logged nowhere, so round_report.py's spend table was missing them
+# entirely (context/research/cost-reduction-2026-10-14.md). One JSON line per
+# call, append-only, never truncated.
+LOG_DIR = os.path.join(ROOT, 'tools', 'research', 'runs')
 
 
 def key() -> str:
@@ -58,6 +65,47 @@ def hits(doc: dict, chars: int) -> list[dict]:
              'text': (h.get('text') or '')[:chars]} for h in doc.get('results') or []]
 
 
+def _tags() -> dict:
+    """BATCH_LABEL / ROUND_LABEL from the environment, only when the caller
+    (round.py / batch.py) set one -- never invented, never required."""
+    out = {}
+    for k in ('BATCH_LABEL', 'ROUND_LABEL'):
+        v = os.environ.get(k)
+        if v:
+            out[k] = v
+    return out
+
+
+def log_call(kind: str, *, query: str | None = None, urls: list[str] | None = None,
+              num_results: int = 0, results: int = 0, cost_dollars: dict | None = None) -> None:
+    """Appends one JSONL line to LOG_DIR/exa-calls-<UTC date>.jsonl for this
+    one call: ts, kind, query or urls (300 chars), num_results requested,
+    results returned, Exa's own costDollars (None when the response didn't
+    carry one). Append mode so a concurrent subagent never truncates
+    another's lines; one write, flushed immediately. Never raises -- a
+    logging failure must never break the search/fetch call itself -- and
+    never writes the API key."""
+    try:
+        now = datetime.now(timezone.utc)
+        row = {'ts': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'kind': kind,
+               'num_results': num_results, 'results': results,
+               'costDollars': cost_dollars if isinstance(cost_dollars, dict) else None}
+        if query is not None:
+            row['query'] = query[:300]
+        if urls is not None:
+            row['urls'] = ', '.join(urls)[:300]
+        tags = _tags()
+        if tags:
+            row['tags'] = tags
+        path = os.path.join(LOG_DIR, f"exa-calls-{now.strftime('%Y-%m-%d')}.jsonl")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'a') as f:
+            f.write(json.dumps(row) + '\n')
+            f.flush()
+    except OSError:
+        pass
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description='Exa search / fetch')
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -71,9 +119,15 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == 'search':
         doc = post('/search', {'query': a.query, 'numResults': a.n, 'contents': {'text': {'maxCharacters': a.chars}}})
+        found = hits(doc, a.chars)
+        log_call('search', query=a.query, num_results=a.n, results=len(found),
+                 cost_dollars=doc.get('costDollars') if isinstance(doc, dict) else None)
     else:
         doc = post('/contents', {'urls': a.urls, 'text': {'maxCharacters': a.chars}})
-    print(json.dumps(hits(doc, a.chars), indent=1))
+        found = hits(doc, a.chars)
+        log_call('fetch', urls=a.urls, num_results=len(a.urls), results=len(found),
+                 cost_dollars=doc.get('costDollars') if isinstance(doc, dict) else None)
+    print(json.dumps(found, indent=1))
     return 0
 
 

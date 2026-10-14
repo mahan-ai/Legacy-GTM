@@ -44,6 +44,18 @@ call per account, `llm_persona` one title sent to the model tail. Real
 spend is charged when the vendor reports it (Apify `usageTotalUsd`, Exa
 `costDollars.total`, OpenRouter `usage.cost`).
 
+True Apify prices (2026-10-14 audit, `context/research/cost-reduction-2026-10-14.md`),
+read off each actor's runs (`pricingInfo.pricingPerEvent`, our Scale plan):
+company-employees $0.02 an `actor-start` + $0.0025 a `short-profile`
+(`persona_pull_run`, `persona_profile`; the 10-05 guesses were $0.01 and
+$0.004, so the logs ran low); vulnv $0.002 a result + $0.00005 a run
+(`verify` / `catch_all_probe`, `verify_run`); profile-scraper $0.004 a
+profile; profile-posts $0.00175 a post, $0.001 a profile with no post, $0.00005
+a run (`presence_post`, `presence_post_none`, `presence_post_run`);
+profile-comments $0.002 a comment. Apify's own bill is what is charged
+(`apify.run_cost`); these are the gate's estimates and the floor used only
+when a run reports nothing.
+
 Smaller pulls and a bank cap (Luka, 2026-10-12). In October the biggest 37
 of ~560 accounts banked 21-52 people each, about 28% of everyone banked,
 mostly leasing agents from the L pull at big firms, while the loop works
@@ -59,6 +71,14 @@ big accounts are still searched, only limited. Banking is NOT capped (Luka,
 2026-10-12: "bank everyone found, searches are just limited" / "i dont want
 to pay for research and not save it"): `bank_per_level_cap` and
 `bank_per_account_cap` are null; cap.py stays as an off-by-default limit.
+
+`persona_pulls.batch` (Luka, 2026-10-14, `prepull.py`): the round's E, L, O
+and X pulls batched `chunk` company pages a run (the actor's limit is 10;
+past it LinkedIn "will miss some profiles"), cached for `ttl_days` for the
+finder to read. `enabled` false: prepull does nothing and the finder never
+reads the cache, so every pull is a single run exactly as before. A is never
+batched whatever `keys` says: a batch has no per-company cap, and A's 5 is
+the only cap that binds (64 times in 337 reports).
 """
 from __future__ import annotations
 
@@ -103,18 +123,23 @@ DEFAULT: dict = {
         'icypeas_find': 0.019,
         'enrow_find': 0.017,
         'llm_classify': 0.000025,
-        'persona_profile': 0.004,
-        'persona_pull_run': 0.01,
+        # True prices, 2026-10-14 audit (docstring): Short profile and start fee.
+        'persona_profile': 0.0025,
+        'persona_pull_run': 0.02,
         'exa_search': 0.01,
         'llm_extract': 0.003,
         'llm_persona': 0.00005,
         'exa_company': 0.007,
         'llm_icp': 0.0005,
-        # presence (2026-10-08): the profile scraper's $4 per 1k, and the
-        # posts / comments actors' $2 per 1k items (pay per item returned).
+        # presence: the profile scraper's $4 per 1k; posts and comments at
+        # their true per-event prices (2026-10-14 audit, docstring).
         'presence_profile': 0.004,
-        'presence_post': 0.002,
+        'presence_post': 0.00175,
+        'presence_post_none': 0.001,
+        'presence_post_run': 0.00005,
         'presence_comment': 0.002,
+        # vulnv's start fee per run, on top of `verify` / `catch_all_probe`.
+        'verify_run': 0.00005,
     },
     # `python3 -m tools.finder presence` (presence.py): actor names and the
     # default soft cap. Field names confirmed by a 3-profile live read,
@@ -181,6 +206,9 @@ DEFAULT: dict = {
         'expected_profiles': {'E': 6, 'L': 6, 'A': 5, 'O': 2, 'X': 7},
         'max_concurrent': 50,
         'timeout_s': 900,
+        # The batched prepull (prepull.py, Luka 2026-10-14; docstring): off
+        # until a live 10-account check passes. A never batches.
+        'batch': {'enabled': False, 'keys': ['E', 'L', 'O', 'X'], 'chunk': 10, 'ttl_days': 3},
     },
     'team_pages': {
         'paths': ['/about', '/team', '/our-team', '/leadership', '/about-us', '/who-we-are',
