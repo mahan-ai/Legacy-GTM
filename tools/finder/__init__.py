@@ -4,7 +4,8 @@ only) their work emails.
 
 Two paths, one package:
 
-- `find` (2026-10-05, the current path): four persona LinkedIn pulls plus
+- `find` (2026-10-05, the current path): the active persona LinkedIn pulls
+  (one merged search, M, since 2026-10-14; `persona_pulls.active`) plus
   the firm's own team pages -> persona label -> merge -> a people CSV and an
   accounts CSV for `tools/ingest` to bank in Attio. No email lookup of any
   kind; finding people and finding contact data are separate steps with

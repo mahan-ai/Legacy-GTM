@@ -39,6 +39,11 @@ from .reasons import FIND_FLAGS, FIND_REASONS  # noqa: E402
 FAILURES: list[str] = []
 _HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = load_config()
+# Batching is a five-pull feature (its keys are E, L, O, X; A never batches)
+# and stays OFF. Its tests run on the rollback (`active` = the five pulls):
+# with `active` ["M"] no batch key is active and prepull exits 2
+# (`test_keys_follow_active`).
+CONFIG['persona_pulls']['active'] = list(pulls.LEGACY_KEYS)
 UNIT = CONFIG['unit_cost_usd']
 # The finder reads the cache against the real clock, so the tests write
 # entries fetched now.
@@ -238,7 +243,7 @@ def test_batched_input_shape() -> None:
     check('numeric pages are known', (pulls.is_numeric_company(probe['companies'][2]),
                                       pulls.is_numeric_company(probe['companies'][0])), (True, False))
     check('the cap a single run returns per company',
-          [pulls.company_cap(k, CONFIG) for k in pulls.PULL_KEYS], [15, 10, 5, 15, 50])
+          [pulls.company_cap(k, CONFIG) for k in pulls.LEGACY_KEYS], [15, 10, 5, 15, 50])
     changed = copy.deepcopy(CONFIG)
     changed['persona_pulls']['pulls']['X']['jobTitles'].append('Proprietor')
     check('a filter change changes the hash',
@@ -247,7 +252,7 @@ def test_batched_input_shape() -> None:
     other = copy.deepcopy(CONFIG)
     other['persona_pulls']['actor'] = 'someone~linkedin-company-employees'
     check('another actor with the same input shape changes every hash',
-          any(pulls.filter_hash(k, CONFIG) == pulls.filter_hash(k, other) for k in pulls.PULL_KEYS),
+          any(pulls.filter_hash(k, CONFIG) == pulls.filter_hash(k, other) for k in pulls.LEGACY_KEYS),
           False)
 
 
@@ -378,8 +383,8 @@ def test_cache_hit_is_the_single_run() -> None:
 
 
 def test_cache_miss_is_unchanged() -> None:
-    """A miss (another page cached, or batching off) runs exactly as today:
-    the same inputs, records and charges."""
+    """A miss (another page cached), batching on or off, runs exactly as
+    today: the same inputs, records and charges."""
     tmp = tempfile.mkdtemp()
     try:
         items = {'E': [person('Ann', 'Able', 'Alpha Property Management', 'CEO')],
@@ -443,7 +448,8 @@ def test_cache_entry_rules() -> None:
         check('a cache still being written aside is never read', pulls.load_cache(tmp, ttl_days=3), {})
     finally:
         shutil.rmtree(tmp)
-    check('batching off: the cache is never read', e_status(CONFIG, [fresh]), ('miss', 5))
+    # the repeat-search cache (2026-10-14): read whatever batching says
+    check('batching off: the cache is still read', e_status(CONFIG, [fresh]), ('hit', 4))
 
     class Replay(FakeApify):
         takes_max_charge = False
@@ -532,7 +538,7 @@ def test_prepull_end_to_end() -> None:
               [('alpha-pm', k, 2) for k in 'ELOX'] + [('beta-homes', 'E', 1)]
               + [('beta-homes', k, 0) for k in 'LOX'])
         check('the cache file is named for the label', os.path.basename(report['report']['cache']),
-              f'{DAY}-t-prepull-pulls.json')
+              f'{DAY}-t-prepull-pulls.jsonl')
         check('no _meta kept in cached items',
               any('_meta' in i for e in cache['entries'].values() for i in e['items']), False)
         cost = report['cost']
@@ -557,7 +563,7 @@ def test_prepull_end_to_end() -> None:
         check('alpha is charged only the A single: its four cached pulls are on the prepull report',
               round(budget.spent_usd, 6), 0.02)
         check('the report and its cache sit together, nothing left aside',
-              sorted(os.listdir(tmp)), sorted(['2026-10-14-t-find.txt', f'{DAY}-t-prepull-pulls.json',
+              sorted(os.listdir(tmp)), sorted(['2026-10-14-t-find.txt', f'{DAY}-t-prepull-pulls.jsonl',
                                                f'{DAY}-t-prepull.json']))
 
         # a second prepull on the same list pays for nothing: alpha and beta
@@ -799,21 +805,19 @@ def test_budget_cap() -> None:
 
 
 def test_find_sh_line() -> None:
+    """Batching is OFF (its live test failed recall, 2026-10-14) and find.sh
+    does not call prepull (commit 495994e8): every account is searched by
+    its own finder. A prepull line coming back means batching was switched
+    on: re-check this test and `persona_pulls.batch` together."""
     path = os.path.join(_HERE, '..', '..', 'context', 'process', 'workflows', 'batch', 'find.sh')
     with open(path) as f:
         lines = [ln for ln in f.read().splitlines() if 'tools.finder prepull' in ln]
-    check('one prepull line, before the per-account finders, that never stops find.sh',
-          (len(lines), lines[0].rstrip().endswith('|| echo "prepull skipped or failed: single '
-                                                  'searches as today"') if lines else None),
-          (1, True))
+    check('find.sh runs no prepull while batching is off',
+          (len(lines), load_config()['persona_pulls']['batch']['enabled']), (0, False))
     check('find.sh parses', subprocess.run(['bash', '-n', path]).returncode, 0)
-    derive = lines[0].split('--label "', 1)[1].split('-prepull"', 1)[0] if lines else ''
-    got = [subprocess.run(['bash', '-c', f'LIST={name}; echo "{derive}"'], capture_output=True,
-                          text=True).stdout.strip()
-           for name in ('tools/planner/runs/2026-10-06-cursor-oct14a-find.txt',
-                        'tools/planner/runs/2026-10-06-cursor-oct14a-find-todo.txt')]
-    check('label from the list name (find.txt and round.py\'s todo file)', got,
-          ['cursor-oct14a', 'cursor-oct14a'])
+    with open(path) as f:
+        check('find.sh runs `tools.finder find` per account',
+              'python3 -u -m tools.finder find --account' in f.read(), True)
 
 
 def test_probe_through_prepull() -> None:
@@ -877,12 +881,45 @@ def test_crash_still_reports() -> None:
         shutil.rmtree(tmp)
 
 
+def test_keys_follow_active() -> None:
+    """prepull batches only keys `find` runs (`persona_pulls.active`): with
+    the shipped `active` ["M"] and `batch.keys` the five, none is left, so it
+    exits 2 before any Attio read or Apify run (an entry for E, L, O or X
+    would be paid for and never read). On the rollback only the active
+    batch keys run."""
+    tmp = tempfile.mkdtemp()
+    try:
+        shipped = copy.deepcopy(load_config())
+        shipped['persona_pulls']['batch'] = {**shipped['persona_pulls']['batch'], 'enabled': True}
+        check('shipped config: active is M, batch keys the five',
+              (shipped['persona_pulls']['active'], shipped['persona_pulls']['batch']['keys']),
+              (['M'], ['E', 'L', 'O', 'X']))
+        boom = Boom()
+        code, report = run_prepull(tmp, shipped, boom, records=[])
+        check('no active batch key: exit 2, no report, nothing written',
+              (code, report, sorted(os.listdir(tmp))), (2, {}, ['2026-10-14-t-find.txt']))
+        bad = copy.deepcopy(shipped)
+        bad['persona_pulls']['active'] = ['Q']
+        code, report = run_prepull(tmp, bad, boom, records=[])
+        check('a bad active list: exit 2 before any spend', (code, report), (2, {}))
+        some = enabled(keys=['E', 'L', 'O', 'X'])
+        some['persona_pulls']['active'] = ['E', 'A']
+        fake = FakeApify(by_company({('alpha-pm', 'E'): 1, ('beta-homes', 'E'): 1}))
+        code, report = run_prepull(tmp, some, fake)
+        check('only the active batch keys run (E; A never batches)',
+              (code, sorted({key_of(c['input']) for c in fake.calls}), report['report']['keys']),
+              (0, ['E'], ['E']))
+    finally:
+        shutil.rmtree(tmp)
+
+
 TESTS = (test_batched_input_shape, test_attribution_of_the_probe, test_attribution_refuses_guesses,
          test_cache_hit_is_the_single_run, test_cache_miss_is_unchanged, test_cache_entry_rules,
          test_empty_and_over_cap_hits, test_disabled_is_a_noop, test_prepull_end_to_end,
          test_run_guards, test_bad_slug_rerun, test_cost_shares, test_unattributed_never_hides_an_executive,
          test_shared_page_and_retries_counted_once, test_budget_cap,
-         test_find_sh_line, test_probe_through_prepull, test_crash_still_reports)
+         test_find_sh_line, test_probe_through_prepull, test_crash_still_reports,
+         test_keys_follow_active)
 
 
 def main() -> int:

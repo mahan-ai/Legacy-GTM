@@ -423,23 +423,27 @@ FIND_FLAGS: dict[str, frozenset[str]] = {
         'identity:linkedin_from_homepage',
     }),
     'linkedin': frozenset({
-        # items reached the input's maxItemsPerCompany; there may be more.
+        # items reached the pull's cap (maxItems / maxItemsPerCompany; M's
+        # 200, 2026-10-14), or the run's bill reached its charge ceiling
+        # (it ends SUCCEEDED with fewer items, silently): there may be more
+        # people at the firm than were banked. detail = how many, and why.
         'linkedin:capped',
         # profiles already returned by an earlier pull at the same account;
         # detail carries the count.
         'linkedin:duplicate_profile',
-        # all four pulls answered empty (or there was no page) and the repair
-        # found another company page; the four pulls ran once more on it
+        # every pull answered empty (or there was no page) and the repair
+        # found another company page; the pulls ran once more on it
         # (`pull:<domain>:<key>:r`). On the account's first pull row; detail
         # = old -> new.
         'linkedin:repaired',
         # the same, but neither the homepage nor the Exa company search named
         # a page other than the one already tried; detail says why.
         'linkedin:repair_none',
-        # the pull was answered from the batched prepull's cache (prepull.py,
-        # 2026-10-14), not a single run; charged nothing here, the prepull
-        # report carries the bill. detail = the run id, when it was
-        # fetched, the share (for reading).
+        # the pull was answered from the pull cache (`*-pulls.jsonl`, 3 days):
+        # an earlier find's own single run (the repeat-search cache,
+        # 2026-10-14) or the batched prepull; charged nothing here, the
+        # report that fetched it carries the bill. detail = the run id, when
+        # it was fetched, what it billed and on which label (for reading).
         'linkedin:cached',
     }),
     'website': frozenset({

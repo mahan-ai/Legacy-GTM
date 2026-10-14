@@ -75,10 +75,38 @@ to pay for research and not save it"): `bank_per_level_cap` and
 `persona_pulls.batch` (Luka, 2026-10-14, `prepull.py`): the round's E, L, O
 and X pulls batched `chunk` company pages a run (the actor's limit is 10;
 past it LinkedIn "will miss some profiles"), cached for `ttl_days` for the
-finder to read. `enabled` false: prepull does nothing and the finder never
-reads the cache, so every pull is a single run exactly as before. A is never
-batched whatever `keys` says: a batch has no per-company cap, and A's 5 is
-the only cap that binds (64 times in 337 reports).
+finder to read. `enabled` false (as it stays): prepull does nothing and
+every pull is a single run. A is never batched whatever `keys` says: a batch
+has no per-company cap, and A's 5 is the only cap that binds (64 times in
+337 reports). Its keys are the five-pull set; with `active` ["M"] nothing
+the finder runs matches a prepull entry.
+
+One merged search, `M` (Luka, 2026-10-14: "approved for future batches,
+expecting 50% cost savings"; `context/research/people-search-v2-2026-10-14.md`).
+Start fees were 80% of the people-search bill and most of the five runs
+came back with 0-2 people. LinkedIn reads a title list as "any of these", so
+one run whose `jobTitles` is L's + A's + X's titles + "Operations" +
+"Leasing" + 8 executive spellings only E's seniority tag found (48 titles,
+de-duplicated in that order) returns the people the five did: on the live
+test of 20 accounts, 90 of 90 L3/L4, 98% of the people at the firm, no new
+wrong attribution, $6.21 per 100 accounts projected against $12.38. No
+seniority filter, no exclusions (the seniority filters are what lost people
+when batched), one company a run (`one_by_one`), at most 200 profiles
+(largest firm seen: 83). Agents are no longer cut to 5 at search level:
+everyone found is banked, and at 200 the cap never binds, so agents cannot
+crowd a manager out. `persona_pulls.active` names the pulls `find` runs;
+E, L, A, O and X stay defined so the rollback is one line: `active` back
+to ["E", "L", "A", "O", "X"]. `expected_profiles.M` 22 is the test's mean
+(about 12 at 11-50 employees, 32 at 51-250; the gate only needs the order
+of magnitude against a $0.50 cap, so one number).
+
+`cache_ttl_days` (the repeat-search cache, 2026-10-14): 32% of Apify spend
+since 10-12 was the same page searched again on a relaunch. Every single
+run that succeeds with people is written to the run's own
+`runs/<date>-<label>-pulls.jsonl` (prepull's entry format), and any `find`
+reading the same page, pull and filters within this many days takes it
+from there for $0 (`pulls.py`). 0 turns the cache off: nothing read or
+written, every pull searched live (the exact pre-2026-10-14 behaviour).
 """
 from __future__ import annotations
 
@@ -202,10 +230,39 @@ DEFAULT: dict = {
                 'maxItems': 50,
                 'maxItemsPerCompany': 50,
             },
+            # The one merged search (Luka, 2026-10-14; docstring): L's, A's
+            # and X's titles, O's "Operations", the old one-word "Leasing",
+            # and 8 executive spellings only E's seniority tag used to find.
+            # No seniority filter and no exclusions, one company a run.
+            'M': {
+                'jobTitles': ['Leasing Manager', 'Manager of Leasing', 'Leasing Team Lead',
+                              'Leasing Lead', 'Leasing Supervisor', 'Leasing Director',
+                              'Director of Leasing', 'Head of Leasing', 'VP Leasing',
+                              'VP of Leasing', 'Vice President of Leasing', 'SVP Leasing',
+                              'Regional Leasing',
+                              'Leasing Agent', 'Leasing Consultant', 'Leasing Specialist',
+                              'Leasing Professional', 'Leasing Associate',
+                              'Owner', 'Co-Owner', 'President', 'CEO', 'Chief Executive Officer',
+                              'COO', 'Chief Operating Officer', 'CFO', 'Chief Financial Officer',
+                              'Chief', 'Founder', 'Co-Founder', 'Designated Broker',
+                              'Managing Broker', 'Broker/Owner', 'Broker of Record',
+                              'Managing Partner', 'Partner', 'Managing Member', 'Principal',
+                              'Operations', 'Leasing',
+                              'CIO', 'CMO', 'CTO', 'EVP', 'Executive VP', 'Proprietor',
+                              'Presidente', 'Propietario'],
+                'maxItems': 200,
+                'maxItemsPerCompany': 200,
+            },
         },
-        'expected_profiles': {'E': 6, 'L': 6, 'A': 5, 'O': 2, 'X': 7},
+        # The pulls `find` runs, in order. Rollback to the five searches of
+        # 2026-10-12: ['E', 'L', 'A', 'O', 'X'] (one line, nothing else).
+        'active': ['M'],
+        'expected_profiles': {'E': 6, 'L': 6, 'A': 5, 'O': 2, 'X': 7, 'M': 22},
         'max_concurrent': 50,
         'timeout_s': 900,
+        # The repeat-search cache (pulls.py): a single run's answer is
+        # reused for this long instead of paying for the same search again.
+        'cache_ttl_days': 3,
         # The batched prepull (prepull.py, Luka 2026-10-14; docstring): off
         # until a live 10-account check passes. A never batches.
         'batch': {'enabled': False, 'keys': ['E', 'L', 'O', 'X'], 'chunk': 10, 'ttl_days': 3},

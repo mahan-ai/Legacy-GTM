@@ -48,6 +48,10 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _FIX = os.path.join(_HERE, 'fixtures', 'identity')
 _ACCOUNTS_TXT = os.path.join(_FIX, 'accounts.txt')
 CONFIG = load_config()
+# The pull rows `find` writes per account (`persona_pulls.active`: since
+# 2026-10-14 the one merged search, M).
+KEYS = find_mod.pulls_mod.active_keys(CONFIG)
+K0 = KEYS[0]
 
 
 def check(label: str, got, want) -> None:
@@ -568,42 +572,42 @@ def test_find_batch() -> None:
         li = _stage(report, 'linkedin')
         stops = {s['id']: s['reason'] for s in li['stopped']}
         flags = {(f['id'], f['reason']): f['detail'] for f in li['flags']}
-        check('artisan: four empty pulls on the wrong page',
-              [stops.get(f'pull:artisanproperties.com:{k}') for k in 'ELOX'],
-              ['linkedin:empty'] * 4)
+        check('artisan: the pulls answer empty on the wrong page',
+              [stops.get(f'pull:artisanproperties.com:{k}') for k in KEYS],
+              ['linkedin:empty'] * len(KEYS))
         check('artisan: repaired, old -> new',
-              flags.get(('pull:artisanproperties.com:E', 'linkedin:repaired')),
+              flags.get((f'pull:artisanproperties.com:{K0}', 'linkedin:repaired')),
               'https://www.linkedin.com/company/atesian-properties -> '
               'https://www.linkedin.com/company/artisan-properties')
-        check('artisan: the second set is ledgered :r; E and L found people',
-              [stops.get(f'pull:artisanproperties.com:{k}:r', 'passed') for k in 'ELOX'],
-              ['passed', 'passed', 'linkedin:empty', 'linkedin:empty'])
-        check('ccl: four empty, repair finds the same page',
-              ([stops.get(f'pull:cclmanagement.com:{k}') for k in 'ELOX'],
-               flags.get(('pull:cclmanagement.com:E', 'linkedin:repair_none'))),
-              (['linkedin:empty'] * 4, 'repair: exa names the page already tried '
-                                       '(https://www.linkedin.com/company/cci-management)'))
+        check('artisan: the second set is ledgered :r; M found the CEO and the agent',
+              [stops.get(f'pull:artisanproperties.com:{k}:r', 'passed') for k in KEYS],
+              ['passed'])
+        check('ccl: empty, repair finds the same page',
+              ([stops.get(f'pull:cclmanagement.com:{k}') for k in KEYS],
+               flags.get((f'pull:cclmanagement.com:{K0}', 'linkedin:repair_none'))),
+              (['linkedin:empty'] * len(KEYS), 'repair: exa names the page already tried '
+                                               '(https://www.linkedin.com/company/cci-management)'))
         check('ccl: no second set', any(i.startswith('pull:cclmanagement.com') and i.endswith(':r')
                                         for i in stops), False)
         check('oneshot: repaired from the homepage, the :r set empty, never a second repair',
-              (flags.get(('pull:oneshot-pm.com:E', 'linkedin:repaired')),
-               [stops.get(f'pull:oneshot-pm.com:{k}:r') for k in 'ELOX'],
+              (flags.get((f'pull:oneshot-pm.com:{K0}', 'linkedin:repaired')),
+               [stops.get(f'pull:oneshot-pm.com:{k}:r') for k in KEYS],
                sum(1 for (i, r) in flags if i.startswith('pull:oneshot-pm.com')
                    and r.startswith('linkedin:repair'))),
               ('https://www.linkedin.com/company/oneshot-old -> '
-               'https://www.linkedin.com/company/oneshot-pm', ['linkedin:empty'] * 4, 1))
+               'https://www.linkedin.com/company/oneshot-pm', ['linkedin:empty'] * len(KEYS), 1))
         check('no account repaired twice', sorted(i for i in stops if i.count(':') > 3), [])
         # realestate-elevated.com is binned at identity: no pulls, no repair.
         no_page = ('robbinspropertyllc.com', 'archwaycommunities.org', 'beaufort.rent')
         check('no page anywhere: repair_none after one Exa search',
-              [flags.get((f'pull:{d}:E', 'linkedin:repair_none')) for d in no_page],
+              [flags.get((f'pull:{d}:{K0}', 'linkedin:repair_none')) for d in no_page],
               ['repair: exa has no company page on the domain'] * 3)
         # bug 21 (2026-10-09): irt's one LinkedIn row is at another company
         # page (irt-living), so its pulls count as empty and it gets the one
         # repair; its homepage names the page already tried and Exa none.
         check('irt: its only row is at another company page, one repair finds nothing new',
               [k for k in flags if k[0].startswith('pull:irtliving.com')],
-              [('pull:irtliving.com:E', 'linkedin:repair_none')])
+              [(f'pull:irtliving.com:{K0}', 'linkedin:repair_none')])
 
         company = sorted(b['query'] for b in exa_asked if b.get('category') == 'company')
         check('one Exa company search per repaired-on-empty account, none for oneshot',
@@ -625,14 +629,14 @@ def test_find_batch() -> None:
         calls: dict[str, int] = {}
         for _actor, payload in clients['apify'].calls:
             calls[payload['companies'][0]] = calls.get(payload['companies'][0], 0) + 1
-        check('five pulls per page tried (E, L, A, O, X)', calls, {
-            'https://www.linkedin.com/company/independence-realty-trust': 5,
-            'https://www.linkedin.com/company/chicago-apartment-finders': 5,
-            'https://www.linkedin.com/company/atesian-properties': 5,
-            'https://www.linkedin.com/company/artisan-properties': 5,
-            'https://www.linkedin.com/company/cci-management/': 5,
-            'https://www.linkedin.com/company/oneshot-old': 5,
-            'https://www.linkedin.com/company/oneshot-pm': 5})
+        check('one run (M) per page tried', calls, {
+            'https://www.linkedin.com/company/independence-realty-trust': len(KEYS),
+            'https://www.linkedin.com/company/chicago-apartment-finders': len(KEYS),
+            'https://www.linkedin.com/company/atesian-properties': len(KEYS),
+            'https://www.linkedin.com/company/artisan-properties': len(KEYS),
+            'https://www.linkedin.com/company/cci-management/': len(KEYS),
+            'https://www.linkedin.com/company/oneshot-old': len(KEYS),
+            'https://www.linkedin.com/company/oneshot-pm': len(KEYS)})
 
         sent = [u for t, u in clients['model'].calls if t == 'label_personas']
         rows = [json.loads(line) for u in sent for line in u.splitlines()[1:]]
@@ -693,11 +697,10 @@ def test_find_batch() -> None:
 
 
 def test_no_budget_no_repair_search() -> None:
-    """The four empty pulls cost $0.05 each against a $0.20 cap: the repair
-    search ($0.007) no longer fits, so it is never sent; with no Exa key the
-    same."""
-    empty = {'status': 'SUCCEEDED', 'usd': 0.05, 'items': []}
-    runs = {'https://www.linkedin.com/company/atesian-properties': {k: empty for k in 'ELOX'}}
+    """The empty pull costs the whole $0.20 cap: the repair search ($0.007)
+    no longer fits, so it is never sent; with no Exa key the same."""
+    empty = {'status': 'SUCCEEDED', 'usd': 0.20, 'items': []}
+    runs = {'https://www.linkedin.com/company/atesian-properties': {k: empty for k in KEYS}}
     for label, overrides, cap in (('nobudget', {}, 0.20), ('nokey', {'exa_key': None}, None)):
         clients, _fetched, exa_asked = _clients()
         clients['apify'] = find_fixtures.FixturePersonaApify(runs, CONFIG)
@@ -709,11 +712,11 @@ def test_no_budget_no_repair_search() -> None:
             check(f'{label}: exits 0', code, 0)
             flags = {(f['id'], f['reason']): f['detail']
                      for f in _stage(report, 'linkedin')['flags']}
-            check(f'{label}: the five pulls ran (E, L, A, O, X), the repair search was never sent',
+            check(f'{label}: the pull ran (M), the repair search was never sent',
                   (len(clients['apify'].calls),
-                   flags.get(('pull:artisanproperties.com:E', 'linkedin:repair_none')),
+                   flags.get((f'pull:artisanproperties.com:{K0}', 'linkedin:repair_none')),
                    [b for b in exa_asked if b.get('category') == 'company']),
-                  (len(find_mod.pulls_mod.PULL_KEYS), 'repair: no Exa key or budget', []))
+                  (len(KEYS), 'repair: no Exa key or budget', []))
 
 
 # ------------------------------------------------------------ the identity command

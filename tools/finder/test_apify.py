@@ -32,13 +32,17 @@ from .budget import Budget  # noqa: E402
 from .config import load as load_config  # noqa: E402
 from .convention import apply_convention, probe_catch_all  # noqa: E402
 from .models import Account, ApifyRun, Person  # noqa: E402
-from .pulls import PULL_KEYS, pull_key_for_input, run_pulls  # noqa: E402
+from .pulls import LEGACY_KEYS, pull_key_for_input, run_pulls  # noqa: E402
 from .reasons import FIND_FLAGS, FIND_REASONS, FLAGS, REASONS  # noqa: E402
 from .verify import verify  # noqa: E402
 
 FAILURES: list[str] = []
 CONFIG = load_config()
 UNIT = CONFIG['unit_cost_usd']
+# the rollback: the five pulls of 2026-10-12 (`persona_pulls.active`)
+LEGACY = load_config()
+LEGACY['persona_pulls']['active'] = list(LEGACY_KEYS)
+PULL_KEYS = LEGACY_KEYS
 
 
 def check(label: str, got, want) -> None:
@@ -256,7 +260,7 @@ def test_pulls_charge_the_run() -> None:
     apify = BilledApify(answer)
     budget = Budget(0.5, UNIT)
     led = Ledger('finder-find', FIND_REASONS, FIND_FLAGS)
-    run_pulls([_account('alpha-pm.com')], led.stage('linkedin'), apify=apify, config=CONFIG,
+    run_pulls([_account('alpha-pm.com')], led.stage('linkedin'), apify=apify, config=LEGACY,
               budget=budget)
     check('every pull started with the budget left as its ceiling',
           sorted(c[2] for c in apify.calls), [0.5] * len(PULL_KEYS))
@@ -268,9 +272,42 @@ def test_pulls_charge_the_run() -> None:
             return ApifyRun(actor=actor, status='SUCCEEDED', items=[], usd=0.0)
     budget = Budget(0.5, UNIT)
     run_pulls([_account('alpha-pm.com')], Ledger('finder-find', FIND_REASONS, FIND_FLAGS)
-              .stage('linkedin'), apify=Fixture(), config=CONFIG, budget=budget)
+              .stage('linkedin'), apify=Fixture(), config=LEGACY, budget=budget)
     check('no ceiling for a fixture, and the floor is the start fee per run',
           round(budget.spent_usd, 6), round(len(PULL_KEYS) * 0.02, 6))
+
+    # the merged search: one run, one start fee, its bill as reported
+    def merged(actor, input):
+        people = [{'firstName': f'P{i}', 'lastName': 'X'} for i in range(20)]
+        return ApifyRun(actor=actor, status='SUCCEEDED', items=people, usd=0.07, run_id='m1')
+    apify = BilledApify(merged)
+    budget = Budget(0.5, UNIT)
+    run_pulls([_account('alpha-pm.com')], Ledger('finder-find', FIND_REASONS, FIND_FLAGS)
+              .stage('linkedin'), apify=apify, config=CONFIG, budget=budget)
+    check('M: one run with the budget as its ceiling, charged its own bill',
+          ([pull_key_for_input(c[1], CONFIG) for c in apify.calls], [c[2] for c in apify.calls],
+           round(budget.spent_usd, 6)), (['M'], [0.5], 0.07))
+    budget = Budget(0.5, UNIT)
+    run_pulls([_account('alpha-pm.com')], Ledger('finder-find', FIND_REASONS, FIND_FLAGS)
+              .stage('linkedin'), apify=Fixture(), config=CONFIG, budget=budget)
+    check('M on a fixture: one start fee', round(budget.spent_usd, 6), 0.02)
+
+
+def test_ceiling_hit_is_capped() -> None:
+    """A run that reaches its charge ceiling ends SUCCEEDED with fewer
+    people, silently: the pull row says so (linkedin:capped)."""
+    def at_ceiling(actor, input):
+        people = [{'firstName': f'P{i}', 'lastName': 'X'} for i in range(120)]
+        return ApifyRun(actor=actor, status='SUCCEEDED', items=people, usd=0.32, run_id='c1')
+    budget = Budget(0.32, UNIT)
+    led = Ledger('finder-find', FIND_REASONS, FIND_FLAGS)
+    run_pulls([_account('alpha-pm.com')], led.stage('linkedin'), apify=BilledApify(at_ceiling),
+              config=CONFIG, budget=budget)
+    led.balance()
+    flags = [(f['id'], f['reason'], f['detail']) for f in led.stage('linkedin').to_dict()['flags']]
+    check('ceiling reached: capped, with why', flags,
+          [('pull:alpha-pm.com:M', 'linkedin:capped',
+            '120 items: the run reached its $0.32 charge ceiling')])
 
 
 def test_never_created_runs_cost_nothing() -> None:
@@ -287,7 +324,7 @@ def test_never_created_runs_cost_nothing() -> None:
             raise ConnectionError('network down')
     run_pulls([_account('beta-pm.com')], Ledger('finder-find', FIND_REASONS, FIND_FLAGS)
               .stage('linkedin'), apify=Raises(never), config=CONFIG, budget=budget)
-    check('pulls: five unstarted runs and five that raised cost $0', budget.spent_usd, 0.0)
+    check('pulls: unstarted runs and runs that raised cost $0', budget.spent_usd, 0.0)
     account = _account('acme.com')
     people = [Person(account=account, first_name='Ann', last_name='Able', email='ann@acme.com')]
     budget = Budget(0.1, UNIT)
@@ -389,7 +426,8 @@ def test_presence_charge_sites() -> None:
 def main() -> int:
     tests = (test_waits_for_the_bill, test_cost_from_events_when_the_total_lags, test_run_cost,
              test_ceiling, test_free_failed_and_broken_runs, test_true_prices,
-             test_pulls_charge_the_run, test_vulnv_charge_sites, test_presence_charge_sites,
+             test_pulls_charge_the_run, test_ceiling_hit_is_capped, test_vulnv_charge_sites,
+             test_presence_charge_sites,
              test_settle_waits_only_for_what_prices_the_run, test_never_created_runs_cost_nothing)
     for fn in tests:
         try:

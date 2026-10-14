@@ -16,6 +16,7 @@ from __future__ import annotations
 import ast
 import contextlib
 import csv
+import fnmatch
 import io
 import json
 import os
@@ -40,7 +41,8 @@ from .model import FixtureModel, ModelError  # noqa: E402
 from .http import Page  # noqa: E402
 from . import cap as cap_mod  # noqa: E402
 from .models import Account, ApifyRun, FoundPerson, SourceRecord  # noqa: E402
-from .pulls import PULL_KEYS, pull_input, run_pulls  # noqa: E402
+from . import pulls as pulls_mod  # noqa: E402
+from .pulls import LEGACY_KEYS, active_keys, pull_input, run_pulls  # noqa: E402
 from ..ingest.ledger import Ledger  # noqa: E402
 from .reasons import FIND_FLAGS, FIND_REASONS  # noqa: E402
 
@@ -99,6 +101,28 @@ def _fixture_clients(**overrides) -> dict:
     clients = find_fixtures.build_fixture_clients(_FIX, load_config())
     clients.update(overrides)
     return clients
+
+
+# The rollback (`persona_pulls.active` = the five pulls of 2026-10-12).
+PULL_KEYS = LEGACY_KEYS
+KEYS = active_keys(load_config())       # what `find` runs today: ('M',)
+
+
+@contextlib.contextmanager
+def _active(keys):
+    """`find` with `persona_pulls.active` = keys (the rollback is the five)."""
+    real = find_mod.load_config
+
+    def patched(*args, **kwargs):
+        cfg = real(*args, **kwargs)
+        cfg['persona_pulls']['active'] = list(keys)
+        return cfg
+
+    find_mod.load_config = patched
+    try:
+        yield
+    finally:
+        find_mod.load_config = real
 
 
 @contextlib.contextmanager
@@ -291,16 +315,28 @@ def test_merge_people() -> None:
 # ------------------------------------------------------- the fixture batch
 
 
+# The five pulls (rollback): gamma's L run failed, its others were empty.
+# The merged search (M): one run per page; the fixture's five entries answer
+# it as their union (`find_fixtures.FixturePersonaApify`), so gamma's one run
+# fails, and alpha's profiles come back once each (no duplicate_profile).
+_LINKEDIN_STOPS = {
+    LEGACY_KEYS: {**{f'pull:beta-homes.com:{k}': 'linkedin:no_company_linkedin' for k in PULL_KEYS},
+                  **{f'pull:delta-realty.com:{k}': 'linkedin:empty' for k in PULL_KEYS},
+                  'pull:gamma-rentals.com:L': 'linkedin:actor_failed',
+                  'pull:gamma-rentals.com:A': 'linkedin:empty',
+                  'pull:gamma-rentals.com:E': 'linkedin:empty',
+                  'pull:gamma-rentals.com:O': 'linkedin:empty',
+                  'pull:gamma-rentals.com:X': 'linkedin:empty'},
+    ('M',): {'pull:beta-homes.com:M': 'linkedin:no_company_linkedin',
+             'pull:delta-realty.com:M': 'linkedin:empty',
+             'pull:gamma-rentals.com:M': 'linkedin:actor_failed'},
+}
+_FAILED_DETAIL = {LEGACY_KEYS: 'linkedin:L actor_failed', ('M',): 'linkedin:M actor_failed'}
+
 EXPECTED_STOPS = {
     'account': {'acct:missing-co.com': 'account:not_in_attio',
                 'acct:not a domain': 'account:no_domain'},
-    'linkedin': {**{f'pull:beta-homes.com:{k}': 'linkedin:no_company_linkedin' for k in PULL_KEYS},
-                 **{f'pull:delta-realty.com:{k}': 'linkedin:empty' for k in PULL_KEYS},
-                 'pull:gamma-rentals.com:L': 'linkedin:actor_failed',
-                 'pull:gamma-rentals.com:A': 'linkedin:empty',
-                 'pull:gamma-rentals.com:E': 'linkedin:empty',
-                 'pull:gamma-rentals.com:O': 'linkedin:empty',
-                 'pull:gamma-rentals.com:X': 'linkedin:empty'},
+    'linkedin': _LINKEDIN_STOPS[LEGACY_KEYS],
     'website': {'site:delta-realty.com': 'website:no_team_page'},
     'extract': {'xr:alpha-pm.com:2': 'extract:name_not_on_page',       # Ghost Person
                 'xr:alpha-pm.com:3': 'extract:title_not_on_page',      # Carl Cash, CSO
@@ -329,12 +365,17 @@ EXPECTED_STOPS = {
     'result': {'acct:gamma-rentals.com': 'result:source_failed'},
 }
 
+_LINKEDIN_FLAGS = {
+    LEGACY_KEYS: {('linkedin', 'pull:alpha-pm.com:X', 'linkedin:duplicate_profile'),
+                  ('linkedin', 'pull:beta-homes.com:E', 'linkedin:repair_none'),  # no page, none found
+                  ('linkedin', 'pull:delta-realty.com:E', 'linkedin:repair_none')},  # all empty
+    ('M',): {('linkedin', 'pull:beta-homes.com:M', 'linkedin:repair_none'),
+             ('linkedin', 'pull:delta-realty.com:M', 'linkedin:repair_none')},
+}
+
 EXPECTED_FLAGS = {
     ('account', 'acct:alpha-pm.com', 'account:duplicate_in_file'),
     ('account', 'acct:delta-realty.com', 'account:record_id_mismatch'),
-    ('linkedin', 'pull:alpha-pm.com:X', 'linkedin:duplicate_profile'),
-    ('linkedin', 'pull:beta-homes.com:E', 'linkedin:repair_none'),       # no page, none found
-    ('linkedin', 'pull:delta-realty.com:E', 'linkedin:repair_none'),     # four empty pulls
     ('website', 'site:beta-homes.com', 'website:redirected'),
     ('website', 'site:gamma-rentals.com', 'website:exa_used'),
     ('label', 'li:alpha-pm.com:ACwAAFX0014', 'label:model'),            # Resident Ambassador
@@ -374,6 +415,18 @@ EXPECTED_PEOPLE = {
 
 
 def test_fixture_batch() -> None:
+    """The fixture batch on today's config: the one merged search."""
+    check('today the finder runs M alone', KEYS, ('M',))
+    _fixture_batch(KEYS)
+
+
+def test_fixture_batch_rollback() -> None:
+    """`active` back to the five pulls: the finder exactly as on 2026-10-13."""
+    with _active(LEGACY_KEYS):
+        _fixture_batch(LEGACY_KEYS)
+
+
+def _fixture_batch(keys: tuple) -> None:
     with tempfile.TemporaryDirectory() as tmp, _bank_caps(99, 99):
         clients = _fixture_clients()
         code, report, _err = _batch(tmp, clients=clients)
@@ -390,11 +443,17 @@ def test_fixture_batch() -> None:
         check('identity: every searched account passes, nothing to fix in the fixture',
               (_stage(report, 'identity')['arrived'], _stage(report, 'identity')['passed'],
                _stage(report, 'identity')['flags']), (4, 4, []))
-        for name, want in EXPECTED_STOPS.items():
-            check(f'{name} stops', _stops(report, name), want)
+        for name, want in {**EXPECTED_STOPS, 'linkedin': _LINKEDIN_STOPS[keys]}.items():
+            check(f'{name} stops ({keys})', _stops(report, name), want)
         got_flags = {(s['name'], f['id'], f['reason']) for s in report['stages'] for f in s['flags']}
-        missing = sorted(EXPECTED_FLAGS - got_flags)
+        missing = sorted((EXPECTED_FLAGS | _LINKEDIN_FLAGS[keys]) - got_flags)
         check('every expected flag raised', missing, [])
+        check(f'linkedin flags are exactly these ({keys})',
+              {f for f in got_flags if f[0] == 'linkedin'}, _LINKEDIN_FLAGS[keys])
+        check('the report names the active pulls', report['report']['pulls_active'], list(keys))
+        check('a replay writes no pull cache', (report['report']['pulls_cache'],
+                                                [f for f in os.listdir(tmp) if 'pulls' in f]),
+              ({'path': None, 'entries': 0}, []))
         acct = _stage(report, 'account')
         check('accounts file: 6 distinct lines arrive, the repeated alpha once',
               (acct['arrived'], acct['passed']), (6, 4))
@@ -456,11 +515,11 @@ def test_fixture_batch() -> None:
         check("record id is Attio's on a mismatch", accts[2]['record_id'], DELTA_ID)
         check('gamma is not marked searched: named with the failed source and its banked people',
               extra['incomplete_accounts'],
-              [{'domain': 'gamma-rentals.com', 'detail': 'linkedin:L actor_failed',
+              [{'domain': 'gamma-rentals.com', 'detail': _FAILED_DETAIL[keys],
                 'people_found': 2}])
         check('no complete account has unanswered label rows', extra['partial_accounts'], [])
         check('result stop detail names the failed source',
-              [s['detail'] for s in _stage(report, 'result')['stopped']], ['linkedin:L actor_failed'])
+              [s['detail'] for s in _stage(report, 'result')['stopped']], [_FAILED_DETAIL[keys]])
         check('no budget skip in the fixture batch', extra['budget_skipped'],
               {'cap_usd': load_config()['usd_per_run'], 'pulls': 0, 'by_pull': {}, 'website': 0,
                'label_rows': 0, 'accounts': []})
@@ -470,19 +529,19 @@ def test_fixture_batch() -> None:
         per_company: dict[str, list[dict]] = {}
         for _actor, payload in calls:
             per_company.setdefault(payload['companies'][0], []).append(payload)
-        check('5 runs per company with a LinkedIn page (E, L, A, O, X), none for beta',
+        check(f'one run per active pull ({keys}) per company with a LinkedIn page, none for beta',
               {k: len(v) for k, v in per_company.items()},
-              {'https://www.linkedin.com/company/alpha-pm': 5,
-               'https://www.linkedin.com/company/gamma-rentals': 5,
-               'https://www.linkedin.com/company/delta-realty': 5})
+              {'https://www.linkedin.com/company/alpha-pm': len(keys),
+               'https://www.linkedin.com/company/gamma-rentals': len(keys),
+               'https://www.linkedin.com/company/delta-realty': len(keys)})
         cfg = load_config()
         alpha = Account(record_id=ALPHA_ID, name='x', domain='alpha-pm.com',
                         linkedin='https://www.linkedin.com/company/alpha-pm', employee_range=None,
                         sub_niche=[], sweep_state=None, catch_all=None, email_convention=None)
-        want_inputs = sorted(json.dumps(pull_input(alpha, k, cfg), sort_keys=True) for k in PULL_KEYS)
+        want_inputs = sorted(json.dumps(pull_input(alpha, k, cfg), sort_keys=True) for k in keys)
         got_inputs = sorted(json.dumps(p, sort_keys=True)
                             for p in per_company['https://www.linkedin.com/company/alpha-pm'])
-        check('the four inputs are the configured persona pulls', got_inputs, want_inputs)
+        check('the inputs are the active persona pulls', got_inputs, want_inputs)
 
         cost = report['cost']
         check('cost keys', sorted(cost), sorted(['apify_usd', 'exa_usd', 'llm_usd', 'total_usd',
@@ -503,7 +562,13 @@ def test_fixture_batch() -> None:
         check('found_via counts', extra['found_via_counts'],
               {'linkedin': 12, 'linkedin, website': 2, 'website': 4})
         alpha_stats = next(a for a in extra['accounts'] if a['domain'] == 'alpha-pm.com')
-        check('per-account pull status', alpha_stats['pulls']['X'], {'status': 'passed', 'people': 13})
+        check('per-account pull status: the active pulls', sorted(alpha_stats['pulls']), sorted(keys))
+        if keys == LEGACY_KEYS:
+            check('per-account pull status', alpha_stats['pulls']['X'],
+                  {'status': 'passed', 'people': 13})
+        else:
+            check('per-account pull status: M returned every LinkedIn profile once',
+                  alpha_stats['pulls']['M'], {'status': 'passed', 'people': 27})
         check('per-account website status', alpha_stats['website'], 'passed')
         check('per-account pages', alpha_stats['pages'], ['https://alpha-pm.com/team'])
         check('report file written',
@@ -686,14 +751,16 @@ def test_source_failures() -> None:
 
 
 def test_duplicate_profile_is_one_record() -> None:
-    """Ann Able (URN 1) comes back from pulls E and X: one record that
-    remembers both pulls, and X carries the duplicate_profile flag."""
+    """Rollback: Ann Able (URN 1) comes back from pulls E and X: one record
+    that remembers both pulls, and X carries the duplicate_profile flag. The
+    merged search returns the same 27 profiles in one run, Ann once."""
     clients = _fixture_clients()
     attio = clients['attio']
     alpha = load_for_find(attio, [{'domain': 'alpha-pm.com', 'record_id': None}])[0][1]
     ledger = Ledger('finder', FIND_REASONS, FIND_FLAGS)
     stage = ledger.stage('linkedin')
     cfg = load_config()
+    cfg['persona_pulls']['active'] = list(LEGACY_KEYS)
     records, status = run_pulls([alpha], stage, apify=clients['apify'], config=cfg,
                                 budget=Budget(cfg['usd_per_run'], cfg['unit_cost_usd']))
     ann = [r for r in records if r.full_name == 'Ann Able']
@@ -707,6 +774,19 @@ def test_duplicate_profile_is_one_record() -> None:
           {k: 'passed' for k in PULL_KEYS})
     check('alpha records: 5 + 7 + 3 + 13 items, one duplicate', len(records), 27)
     check('linkedin stage balances', ledger.balanced(), True)
+
+    ledger = Ledger('finder', FIND_REASONS, FIND_FLAGS)
+    stage = ledger.stage('linkedin')
+    cfg = load_config()
+    merged, status = run_pulls([alpha], stage, apify=clients['apify'], config=cfg,
+                               budget=Budget(cfg['usd_per_run'], cfg['unit_cost_usd']))
+    check('M: the same 27 profiles, in one run', sorted(r.ledger_id for r in merged),
+          sorted(r.ledger_id for r in records))
+    check('M: Ann once, found by M', [r.pulls for r in merged if r.full_name == 'Ann Able'],
+          [['M']])
+    check('M: one row, passed, no duplicate flag', (status['alpha-pm.com'],
+                                                    stage.to_dict()['flags']),
+          ({'M': 'passed'}, []))
 
 
 # ---------------------------------------------------- no email lookup, ever
@@ -978,7 +1058,7 @@ def test_one_source_failing_keeps_the_people() -> None:
                                                       labels=spec['labels']))
     clients['apify'] = _RaisingApify(clients['apify'],
                                      {('https://www.linkedin.com/company/alpha-pm', 'L')})
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, _active(LEGACY_KEYS):
         code, report, _ = _batch(tmp, label='onefails', clients=clients)
         check('one source failing: exit 0', code, 0)
         check('one source failing: balanced', report.get('balanced'), True)
@@ -1015,16 +1095,32 @@ def test_one_source_failing_keeps_the_people() -> None:
               {'acct:alpha-pm.com': 'result:source_failed',
                'acct:gamma-rentals.com': 'result:source_failed'})
 
+    # the merged search is one run: when it fails, LinkedIn found nobody
+    clients = _fixture_clients(model=_ExtractFailsFor({'alpha-pm.com'}, extract=spec['extract'],
+                                                      labels=spec['labels']))
+    clients['apify'] = _RaisingApify(clients['apify'],
+                                     {('https://www.linkedin.com/company/alpha-pm', 'M')})
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report, _ = _batch(tmp, label='onefails-m', clients=clients)
+        check('M failing: balanced exit 0', (code, report.get('balanced')), (0, True))
+        check('M failing: alpha stops naming both failed sources',
+              [s['detail'] for s in _stage(report, 'result')['stopped']
+               if s['id'] == 'acct:alpha-pm.com'],
+              ['linkedin:M actor_failed; website:model_error'])
+        _, people = _rows(report['report']['people_csv'])
+        check('M failing: alpha has nobody to bank',
+              [r for r in people if r['company_domain'] == 'alpha-pm.com'], [])
+
 
 def test_every_source_failing_drops_the_account() -> None:
-    """Delta's four pulls raise and its website has no usual page and no Exa
+    """Delta's pulls raise and its website has no usual page and no Exa
     key, so no source answered: delta stops result:source_failed and stays
     out of the accounts CSV (searched again later). So does gamma (L pull
     failed, website exa_failed, E/O/X answered empty): one source that could
     not run is enough."""
     clients = _fixture_clients(exa_key=None)
     delta = 'https://www.linkedin.com/company/delta-realty'
-    clients['apify'] = _RaisingApify(clients['apify'], {(delta, k) for k in PULL_KEYS})
+    clients['apify'] = _RaisingApify(clients['apify'], {(delta, k) for k in KEYS})
     with tempfile.TemporaryDirectory() as tmp:
         code, report, _ = _batch(tmp, label='allfail', clients=clients)
         check('every source failing: exit 0', code, 0)
@@ -1036,7 +1132,7 @@ def test_every_source_failing_drops_the_account() -> None:
               [a for a in report['report']['incomplete_accounts']
                if a['domain'] == 'delta-realty.com'],
               [{'domain': 'delta-realty.com',
-                'detail': '; '.join([f'linkedin:{k} actor_failed' for k in PULL_KEYS]
+                'detail': '; '.join([f'linkedin:{k} actor_failed' for k in KEYS]
                                     + ['website:exa_failed']),
                 'people_found': 0}])
         _, accts = _rows(report['report']['accounts_csv'])
@@ -1064,7 +1160,7 @@ def test_budget_stop_is_not_searched() -> None:
     marked searched (out of the accounts CSV, so the ingest stamp never
     writes people_found_at and the planner sends it back to find), and find
     prints one loud WARNING naming the skipped pulls."""
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, _active(LEGACY_KEYS):
         code, report, err = _batch(tmp, label='cap10', accounts_file=None,
                                    account_domain='alpha-pm.com', cap_usd=0.10,
                                    clients=_fixture_clients())
@@ -1107,6 +1203,25 @@ def test_budget_stop_is_not_searched() -> None:
                                      account_domain='alpha-pm.com', clients=_fixture_clients())
         check('no budget stop: no WARNING line', '[find] WARNING' in err, False)
 
+    # M is priced at 22 x $0.0025 + $0.02 = $0.075: it fits $0.10, not $0.05
+    with tempfile.TemporaryDirectory() as tmp:
+        _code, report, err = _batch(tmp, label='cap10m', accounts_file=None,
+                                    account_domain='alpha-pm.com', cap_usd=0.10,
+                                    clients=_fixture_clients())
+        check('M at cap 0.10: runs', _stops(report, 'linkedin').get('pull:alpha-pm.com:M'), None)
+    with tempfile.TemporaryDirectory() as tmp:
+        _code, report, err = _batch(tmp, label='cap05m', accounts_file=None,
+                                    account_domain='alpha-pm.com', cap_usd=0.05,
+                                    clients=_fixture_clients())
+        check('M at cap 0.05: refused by the budget, the account not marked searched',
+              (_stops(report, 'linkedin').get('pull:alpha-pm.com:M'),
+               [a['detail'] for a in report['report']['incomplete_accounts']]),
+              ('linkedin:budget_exceeded', ['linkedin:M budget_exceeded']))
+        line = next((ln for ln in err.splitlines() if ln.startswith('[find] WARNING')), '')
+        check('M at cap 0.05: the warning prices the one pull',
+              ('1 LinkedIn pull(s) (M 1)' in line, 'The 1 pull(s) alone are priced at $0.075' in line),
+              (True, True))
+
 
 def test_answers_of_nobody_still_count_as_searched() -> None:
     """`linkedin:empty` and `website:no_people` are answers: the source ran
@@ -1123,8 +1238,8 @@ def test_answers_of_nobody_still_count_as_searched() -> None:
         check('beta website: no_people; delta: no_team_page',
               (site.get('site:beta-homes.com'), site.get('site:delta-realty.com')),
               ('website:no_people', 'website:no_team_page'))
-        check('delta pulls: all four empty',
-              {_stops(report, 'linkedin').get(f'pull:delta-realty.com:{k}') for k in PULL_KEYS},
+        check('delta pulls: all empty',
+              {_stops(report, 'linkedin').get(f'pull:delta-realty.com:{k}') for k in KEYS},
               {'linkedin:empty'})
         _, accts = _rows(report['report']['accounts_csv'])
         found = {r['company_domain']: r['people_found'] for r in accts}
@@ -1203,7 +1318,7 @@ def test_wrong_company_page_repairs() -> None:
             ('one at delta', [_stranger('Olga', 'Owner'),
                               _stranger('Dee', 'Owner', company='Delta Realty')], False)):
         clients = _fixture_clients()
-        clients['apify'] = _AnswersApify(clients['apify'], {(delta_page, 'E'): items})
+        clients['apify'] = _AnswersApify(clients['apify'], {(delta_page, KEYS[0]): items})
         base = clients['fetch']
         clients['fetch'] = lambda url: (Page(status=200, url=url, text=home)
                                         if url == 'https://delta-realty.com/' else base(url))
@@ -1211,24 +1326,32 @@ def test_wrong_company_page_repairs() -> None:
             code, report, _ = _batch(tmp, label=f'wrongpage-{repaired}', clients=clients)
             check(f'{label}: balanced exit 0', (code, report.get('balanced')), (0, True))
             check(f'{label}: repaired flag',
-                  ('pull:delta-realty.com:E', 'linkedin:repaired') in _flags(report, 'linkedin'),
+                  (f'pull:delta-realty.com:{KEYS[0]}', 'linkedin:repaired')
+                  in _flags(report, 'linkedin'),
                   repaired)
             check(f'{label}: second pulls on the right page',
                   sorted(k for k in _stops(report, 'linkedin')
                          if k.startswith('pull:delta-realty.com:') and k.endswith(':r')),
-                  sorted(f'pull:delta-realty.com:{k}:r' for k in PULL_KEYS) if repaired else [])
+                  sorted(f'pull:delta-realty.com:{k}:r' for k in KEYS) if repaired else [])
 
+    check('M empty: repairs', find_mod._needs_repair({'M': 'linkedin:empty'}, (), ('M',)), True)
+    check('M with no page: repairs', find_mod._needs_repair(
+        {'M': 'linkedin:no_company_linkedin'}, (), ('M',)), True)
+    check('M passed: no repair', find_mod._needs_repair({'M': 'passed'}, (), ('M',)), False)
+    # the five pulls (rollback)
     check('pulls all empty: still repairs', find_mod._needs_repair(
-        {k: 'linkedin:empty' for k in PULL_KEYS}), True)
+        {k: 'linkedin:empty' for k in PULL_KEYS}, (), PULL_KEYS), True)
     rows = [SourceRecord(account=_acct('d.com'), source='linkedin', first_name='A',
                          last_name='B', job_title='Owner', company_match=False)]
     some = {**{k: 'linkedin:empty' for k in PULL_KEYS}, 'E': 'passed'}
-    check('strangers only: repairs', find_mod._needs_repair(some, rows), True)
+    check('strangers only: repairs', find_mod._needs_repair(some, rows, PULL_KEYS), True)
     check('a pull that could not run: no repair',
-          find_mod._needs_repair({**some, 'X': 'linkedin:budget_exceeded'}, rows), False)
+          find_mod._needs_repair({**some, 'X': 'linkedin:budget_exceeded'}, rows, PULL_KEYS),
+          False)
     check('a row of unknown company: no repair', find_mod._needs_repair(
         some, rows + [SourceRecord(account=_acct('d.com'), source='linkedin', first_name='C',
-                                   last_name='D', job_title='CEO', company_match=None)]), False)
+                                   last_name='D', job_title='CEO', company_match=None)],
+        PULL_KEYS), False)
 
 
 _UENI = 'srgpromgmt-com.ueniweb.com'
@@ -1514,9 +1637,336 @@ def test_default_banks_everyone() -> None:
         check('alpha banks all 8 executives', len(alpha_l4), 8)
 
 
+# ------------------------------------- the merged search (Luka, 2026-10-14)
+
+
+_ALPHA_PAGE = 'https://www.linkedin.com/company/alpha-pm'
+# (title, the five-pull key that used to find it) -> who labelling says it is
+_M_PEOPLE = [
+    ('Owner', 'X'), ('President', 'X'), ('CEO', 'E'), ('Founder', 'X'), ('Principal', 'X'),
+    ('Chief Operating Officer', 'E'), ('CIO', 'E'),
+    ('Director of Leasing', 'L'), ('Head of Leasing', 'L'), ('VP of Leasing', 'L'),
+    ('VP of Operations', 'O'), ('Director of Operations', 'O'),
+    ('Leasing Manager', 'L'), ('Leasing Team Lead', 'L'),
+    ('Leasing Agent', 'A'), ('Leasing Consultant', 'A'), ('Leasing Specialist', 'A'),
+    # a title list matches loosely ("Leasing", "Operations"): these come back too
+    ('Property Manager', 'L'), ('Community Manager', 'L'), ('Regional Property Manager', 'O'),
+]
+
+
+def _m_item(i: int, title: str) -> dict:
+    return {'firstName': f'P{i:02d}', 'lastName': 'Person',
+            'linkedinUrl': f'https://www.linkedin.com/in/ACwAAM{i:04d}',
+            'currentPositions': [{'title': title, 'companyName': 'Alpha Property Management',
+                                  'companyLinkedinUrl': _ALPHA_PAGE}]}
+
+
+class _KeyedApify:
+    """Answers each run by its pull key; a live-looking client when `live`
+    (`takes_max_charge`: the pull cache reads and writes for it only)."""
+
+    def __init__(self, answers: dict[str, list[dict]], *, live: bool = False,
+                 usd: float = 0.07) -> None:
+        self.answers, self.usd = answers, usd
+        self.takes_max_charge = live
+        self.calls: list[tuple[str, dict]] = []
+
+    def run_actor(self, actor: str, input: dict, *, timeout_s: int | None = None,
+                  max_charge_usd: float | None = None) -> ApifyRun:
+        self.calls.append((actor, input))
+        key = find_fixtures.pull_key_for_input(input, load_config())
+        items = [dict(i, _meta={'query': {'currentJobTitles': ['...']}})
+                 for i in self.answers.get(key, [])]
+        return ApifyRun(actor=actor, status='SUCCEEDED', items=items,
+                        usd=self.usd if items else 0.02, run_id=f'run-{len(self.calls)}')
+
+
+def _labelled(cfg: dict, apify) -> dict[str, tuple]:
+    alpha = load_for_find(_fixture_clients()['attio'], [{'domain': 'alpha-pm.com',
+                                                         'record_id': None}])[0][1]
+    ledger = Ledger('finder', FIND_REASONS, FIND_FLAGS)
+    records, _status = run_pulls([alpha], ledger.stage('linkedin'), apify=apify, config=cfg,
+                                 budget=Budget(10.0, cfg['unit_cost_usd']))
+    kept = find_mod.persona_mod.label_records(records, ledger.stage('label'), model=None,
+                                              config=cfg)
+    stops = {s['id']: s['reason'] for s in ledger.stage('label').to_dict()['stopped']}
+    out = {}
+    for r in records:
+        persona = r.persona if r in kept else None
+        out[r.job_title] = (persona, find_mod.persona_mod.level_for(persona) if persona else None,
+                            stops.get(r.ledger_id))
+    return out
+
+
+def test_merged_pull_labels_as_before() -> None:
+    """What M returns is labelled from the title alone, exactly as when the
+    five pulls found the same people: owners C-suite L4, heads of leasing
+    and operations L3, leasing managers L2, agents L1, and property or
+    community managers never a target (label:not_target)."""
+    items = [_m_item(i, title) for i, (title, _key) in enumerate(_M_PEOPLE)]
+    merged = _labelled(load_config(), _KeyedApify({'M': items}))
+    by_key: dict[str, list[dict]] = {}
+    for item, (_title, key) in zip(items, _M_PEOPLE):
+        by_key.setdefault(key, []).append(item)
+    legacy_cfg = load_config()
+    legacy_cfg['persona_pulls']['active'] = list(LEGACY_KEYS)
+    five = _labelled(legacy_cfg, _KeyedApify(by_key))
+    check('M labels every title as the five pulls did', merged, five)
+    want = {
+        **{t: ('C-suite', 'L4', None) for t in ('Owner', 'President', 'CEO', 'Founder',
+                                                 'Principal', 'Chief Operating Officer', 'CIO')},
+        **{t: ('Head of leasing', 'L3', None) for t in ('Director of Leasing', 'Head of Leasing',
+                                                         'VP of Leasing')},
+        **{t: ('Head of operations', 'L3', None) for t in ('VP of Operations',
+                                                            'Director of Operations')},
+        **{t: ('Leasing manager', 'L2', None) for t in ('Leasing Manager', 'Leasing Team Lead')},
+        **{t: ('Leasing agent', 'L1', None) for t in ('Leasing Agent', 'Leasing Consultant',
+                                                       'Leasing Specialist')},
+        **{t: (None, None, 'label:not_target') for t in ('Property Manager', 'Community Manager',
+                                                          'Regional Property Manager')},
+    }
+    check('personas and levels from M', merged, want)
+
+
+# ------------------------------------- the repeat-search cache (2026-10-14)
+
+
+def _cache_run(tmp: str, label: str, apify) -> tuple[int, dict]:
+    clients = _fixture_clients(apify=apify)
+    code, report, _ = _batch(tmp, label=label, accounts_file=None, account_domain='alpha-pm.com',
+                             clients=clients)
+    return code, report
+
+
+def _pulls_files(tmp: str) -> list[str]:
+    return sorted(f for f in os.listdir(tmp) if f.endswith(('-pulls.jsonl', '-pulls.json')))
+
+
+def test_pull_cache_write_and_hit() -> None:
+    """A live M run that found people is written to the run's own
+    `<date>-<label>-pulls.jsonl` (batching off), and the next find of the
+    page, a relaunch under a new label, takes it from there: no run, $0,
+    linkedin:cached, the same people."""
+    check('batching is off', load_config()['persona_pulls']['batch']['enabled'], False)
+    items = [_m_item(i, title) for i, (title, _key) in enumerate(_M_PEOPLE)]
+    with tempfile.TemporaryDirectory() as tmp:
+        first = _KeyedApify({'M': items}, live=True, usd=0.07)
+        code, report = _cache_run(tmp, 'wk41-find-alpha-pm-com', first)
+        day = report['started'][:10]
+        name = f'{day}-wk41-find-alpha-pm-com-pulls.jsonl'
+        check('run 1: exit 0, one run', (code, len(first.calls)), (0, 1))
+        check('run 1: the cache file carries the run label', _pulls_files(tmp), [name])
+        # bank.py, round.py finder_report, round_report.py and batch.py find
+        # reports by these globs: a cache file must never be taken for one
+        globs = ('*-wk41-find-alpha-pm-com*.json', '*-wk41-find-*.json', '*wk41*.json')
+        check('run 1: no report glob of either batch system matches the cache',
+              [g for g in globs if fnmatch.fnmatch(name, g)], [])
+        check('run 1: the report itself still matches them',
+              all(fnmatch.fnmatch(f"{report['run_id']}.json", g) for g in globs), True)
+        check('run 1: the report points at it',
+              report['report']['pulls_cache'], {'path': os.path.join(tmp, name), 'entries': 1})
+        check('run 1: no aside file left', [f for f in os.listdir(tmp) if f.endswith('.tmp')], [])
+        report_path = os.path.join(tmp, f"{report['run_id']}.json")
+        check('run 1: the report is written after the cache (the newest file of its label)',
+              os.path.getmtime(report_path) >= os.path.getmtime(os.path.join(tmp, name)), True)
+        with open(os.path.join(tmp, name)) as f:
+            doc = json.load(f)
+        entry = next(iter(doc['entries'].values()))
+        check('run 1: the entry, in prepull\'s format',
+              (doc['kind'], entry['company'], entry['key'], entry['run_id'], entry['usd'],
+               entry['label'], len(entry['items']), any('_meta' in i for i in entry['items'])),
+              ('finder-pulls-cache', 'linkedin.com/company/alpha-pm', 'M', 'run-1', 0.07,
+               f'{day}-wk41-find-alpha-pm-com', len(items), False))
+        check('run 1: charged the run', report['cost']['apify_usd'], 0.07)
+        _, people1 = _rows(report['report']['people_csv'])
+
+        again = _KeyedApify({'M': items}, live=True, usd=0.07)
+        code, report2 = _cache_run(tmp, 'wk41-find-alpha-pm-com-2', again)
+        check('run 2 (a relaunch): exit 0, no run', (code, len(again.calls)), (0, 0))
+        check('run 2: flagged linkedin:cached', [
+            (f['id'], f['reason']) for f in _stage(report2, 'linkedin')['flags']],
+            [('pull:alpha-pm.com:M', 'linkedin:cached')])
+        detail = next((f['detail'] for f in _stage(report2, 'linkedin')['flags']), '')
+        check('run 2: the detail names the bill and where it is',
+              (detail.startswith('run run-1 fetched '),
+               detail.endswith(f'$0.0700 billed on {day}-wk41-find-alpha-pm-com, $0 here')),
+              (True, True))
+        check('run 2: $0 for the pull (cost identity: the bill stays on run 1)',
+              (report2['cost']['apify_usd'],
+               report['cost']['apify_usd'] + report2['cost']['apify_usd']), (0.0, 0.07))
+        check('run 2: writes no cache of its own', (report2['report']['pulls_cache'],
+                                                     _pulls_files(tmp)),
+              ({'path': None, 'entries': 0}, [name]))
+        _, people2 = _rows(report2['report']['people_csv'])
+        check('run 2: the same people as run 1', people2, people1)
+
+        # a corrupt file and a foreign one beside it change nothing
+        for junk, body in (('junk', '{"entries": {'), ('foreign', '[1, 2, 3]'),
+                           ('odd', '{"entries": {"x": {"items": "no"}}}')):
+            for suffix in ('-pulls.jsonl', '-pulls.json'):
+                with open(os.path.join(tmp, f'{day}-{junk}{suffix}'), 'w') as f:
+                    f.write(body)
+        third = _KeyedApify({'M': items}, live=True)
+        code, report3 = _cache_run(tmp, 'wk41-find-alpha-pm-com-3', third)
+        check('corrupt and foreign files ignored: still a hit',
+              (code, len(third.calls), report3['cost']['apify_usd']), (0, 0, 0.0))
+
+        # past cache_ttl_days: a miss, searched (and cached) again
+        with open(os.path.join(tmp, name)) as f:
+            doc = json.load(f)
+        for e in doc['entries'].values():
+            e['fetched_at'] = '2000-01-01T00:00:00Z'
+        with open(os.path.join(tmp, name), 'w') as f:
+            json.dump(doc, f)
+        fourth = _KeyedApify({'M': items}, live=True)
+        code, report4 = _cache_run(tmp, 'wk41-find-alpha-pm-com-4', fourth)
+        check('older than cache_ttl_days: searched again and cached again',
+              (code, len(fourth.calls), report4['report']['pulls_cache']['entries']), (0, 1, 1))
+
+
+def test_pull_cache_what_is_never_cached() -> None:
+    """An empty answer, a run that reached its charge ceiling, a replay
+    (fixture client) and the rollback's pulls under other filters: nothing
+    is written that a later find could wrongly reuse."""
+    with tempfile.TemporaryDirectory() as tmp:
+        empty = _KeyedApify({}, live=True)
+        _code, report = _cache_run(tmp, 'empty', empty)
+        check('an empty answer is not cached', (report['report']['pulls_cache']['entries'],
+                                                _pulls_files(tmp)), (0, []))
+    with tempfile.TemporaryDirectory() as tmp:
+        items = [_m_item(i, 'Owner') for i in range(3)]
+        # the soft cap is the run's ceiling: a bill at it may have cut the run short
+        broke = _KeyedApify({'M': items}, live=True, usd=0.20)
+        clients = _fixture_clients(apify=broke)
+        _code, report, _ = _batch(tmp, label='ceiling', accounts_file=None,
+                                  account_domain='alpha-pm.com', clients=clients, cap_usd=0.20)
+        check('a run at its charge ceiling: capped, not cached',
+              ([(f['reason'], f['detail']) for f in _stage(report, 'linkedin')['flags']],
+               report['report']['pulls_cache']['entries']),
+              ([('linkedin:capped', '3 items: the run reached its $0.20 charge ceiling')], 0))
+    with tempfile.TemporaryDirectory() as tmp:
+        items = [_m_item(i, 'Owner') for i in range(3)]
+        _code, report = _cache_run(tmp, 'replay', _KeyedApify({'M': items}, live=False))
+        check('a replay or stand-in client never writes the cache',
+              (report['report']['pulls_cache']['entries'], _pulls_files(tmp)), (0, []))
+    with tempfile.TemporaryDirectory() as tmp:
+        items = [_m_item(i, 'Owner') for i in range(3)]
+        _cache_run(tmp, 'm-first', _KeyedApify({'M': items}, live=True))
+        with _active(LEGACY_KEYS):
+            five = _KeyedApify({'X': items}, live=True)
+            _code, report = _cache_run(tmp, 'five-after', five)
+        check("the rollback's pulls never hit M's entry (other key, other filters)",
+              (len(five.calls), [f['reason'] for f in _stage(report, 'linkedin')['flags']
+                                 if f['reason'] == 'linkedin:cached']), (5, []))
+
+
+def _ceiling_run(spent: float, n_items: int, usd: float, *, ttl: float | None = None):
+    """One live M run for alpha-pm.com on a $0.50 budget with `spent`
+    already charged (a repair after an empty first pass and Exa: $0.027):
+    (linkedin flags, cache sink, budget)."""
+    cfg = load_config()
+    if ttl is not None:
+        cfg['persona_pulls']['cache_ttl_days'] = ttl
+    alpha = load_for_find(_fixture_clients()['attio'], [{'domain': 'alpha-pm.com',
+                                                         'record_id': None}])[0][1]
+    ledger = Ledger('finder', FIND_REASONS, FIND_FLAGS)
+    budget = Budget(0.50, cfg['unit_cost_usd'])
+    budget.charge('exa_company', usd=spent)
+    items = [_m_item(i, 'Leasing Agent') for i in range(n_items)]
+    sink: dict = {}
+    run_pulls([alpha], ledger.stage('linkedin'), apify=_KeyedApify({'M': items}, live=True, usd=usd),
+              config=cfg, budget=budget, cache_sink=sink, label='ceiling')
+    flags = [(f['reason'], f['detail']) for f in ledger.stage('linkedin').to_dict()['flags']]
+    return flags, sink, budget
+
+
+def test_ceiling_after_earlier_spend() -> None:
+    """Apify stops before the profile that would go over the ceiling, so a
+    run cut short bills up to one profile ($0.0025) under it. With $0.027
+    spent the ceiling is $0.473: 181 profiles bill $0.4725 and the 182nd
+    would not fit. That run is flagged capped and never cached; a run that
+    ended well under it is cached as before."""
+    flags, sink, _ = _ceiling_run(0.027, 181, 0.4725)
+    check('181 items at $0.4725 of a $0.473 ceiling: capped, not cached',
+          (flags, sink),
+          ([('linkedin:capped', '181 items: the run reached its $0.47 charge ceiling')], {}))
+    flags, sink, _ = _ceiling_run(0.0063, 189, 0.4925)
+    check('189 items at $0.4925 of a $0.4937 ceiling: capped, not cached',
+          ([r for r, _ in flags], sink), (['linkedin:capped'], {}))
+    flags, sink, _ = _ceiling_run(0.027, 50, 0.145)
+    check('50 items at $0.145: under the ceiling, not capped, cached',
+          (flags, len(sink)), ([], 1))
+
+
+def test_cache_ttl_zero_turns_it_off() -> None:
+    """`cache_ttl_days` 0 is the rollback's exact pre-2026-10-14 behaviour:
+    nothing written, and a fresh entry on disk is never read."""
+    _flags, sink, _ = _ceiling_run(0.0, 50, 0.145, ttl=0)
+    check('ttl 0: a live run is not put in the cache sink', sink, {})
+    items = [_m_item(i, title) for i, (title, _key) in enumerate(_M_PEOPLE)]
+    with tempfile.TemporaryDirectory() as tmp:
+        _cache_run(tmp, 'ttl-first', _KeyedApify({'M': items}, live=True))
+        check('a fresh cache file exists', len(_pulls_files(tmp)), 1)
+        real = find_mod.load_config
+
+        def patched(*args, **kwargs):
+            cfg = real(*args, **kwargs)
+            cfg['persona_pulls']['cache_ttl_days'] = 0
+            return cfg
+
+        find_mod.load_config = patched
+        try:
+            again = _KeyedApify({'M': items}, live=True)
+            code, report = _cache_run(tmp, 'ttl-zero', again)
+        finally:
+            find_mod.load_config = real
+        check('ttl 0: searched live, not cached, nothing new written',
+              (code, len(again.calls), report['report']['pulls_cache']['entries'],
+               len(_pulls_files(tmp))), (0, 1, 0, 1))
+
+
+def test_cache_entry_must_match_its_id() -> None:
+    """An entry filed under page A's id but describing page B (a hand edit
+    or a foreign file) is skipped: it would answer A with B's people."""
+    cfg = load_config()
+    fhash = pulls_mod.filter_hash('M', cfg)
+    page_a, page_b = 'linkedin.com/company/alpha-pm', 'linkedin.com/company/beta-pm'
+    now = pulls_mod._now_iso()
+
+    def entry(company: str) -> dict:
+        return {'company': company, 'key': 'M', 'filters': fhash, 'run_id': 'r', 'usd': 0.07,
+                'fetched_at': now, 'items': [_m_item(0, 'Owner')]}
+
+    with tempfile.TemporaryDirectory() as tmp:
+        pulls_mod.write_cache(os.path.join(tmp, f'{now[:10]}-x-pulls.jsonl'),
+                              {pulls_mod.cache_entry_id(page_a, 'M', fhash): entry(page_b),
+                               pulls_mod.cache_entry_id(page_b, 'M', fhash): entry(page_b)},
+                              label='x', ttl_days=3, written=now)
+        got = pulls_mod.load_cache(tmp, ttl_days=3)
+        check('only the entry whose id matches its own page, key and filters is read',
+              sorted(got), [pulls_mod.cache_entry_id(page_b, 'M', fhash)])
+
+
+def test_failed_cache_write_leaves_no_aside_file() -> None:
+    """A write that fails part way removes its `.tmp` aside file (it carries
+    the batch label, so batch-cursor's run-file glob would commit it) and
+    still raises, so `find` records the error."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, '2026-10-14-b1-find-x-pulls.jsonl')
+        try:
+            pulls_mod.write_cache(path, {'id': {'items': [object()]}}, label='b1', ttl_days=3,
+                                  written='2026-10-14T00:00:00Z')
+            raised = False
+        except TypeError:
+            raised = True
+        check('the failed write raised, and left nothing behind', (raised, os.listdir(tmp)),
+              (True, []))
+
+
 TESTS = (
     test_read_accounts_file, test_load_for_find, test_merge_people, test_fixture_batch,
-    test_cli_and_guards, test_no_model_path, test_source_failures, test_no_email_modules,
+    test_fixture_batch_rollback, test_cli_and_guards, test_no_model_path, test_source_failures,
+    test_no_email_modules,
     test_main_dispatch, test_duplicate_profile_is_one_record, test_merge_name_variants,
     test_merge_bank_links, test_bank_read_failure_stops_before_spend,
     test_unanswered_label_flags_account, test_one_source_failing_keeps_the_people,
@@ -1524,7 +1974,10 @@ TESTS = (
     test_answers_of_nobody_still_count_as_searched, test_unreadable_site_is_not_searched,
     test_wrong_company_page_repairs, test_site_builder_account_is_stamped,
     test_bank_cap_big_account, test_bank_cap_account_cap_takes_turns, test_bank_cap_limits,
-    test_bank_cap_fixture_batch, test_default_banks_everyone,
+    test_bank_cap_fixture_batch, test_default_banks_everyone, test_merged_pull_labels_as_before,
+    test_pull_cache_write_and_hit, test_pull_cache_what_is_never_cached,
+    test_ceiling_after_earlier_spend, test_cache_ttl_zero_turns_it_off,
+    test_cache_entry_must_match_its_id, test_failed_cache_write_leaves_no_aside_file,
 )
 
 

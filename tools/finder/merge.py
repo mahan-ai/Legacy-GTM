@@ -5,7 +5,7 @@ sources saw them.
 The same executive often shows up twice: once in a LinkedIn pull and once
 on the firm's own team page (10-05: 31 of the executives the old finder
 missed were on team pages, many also on LinkedIn). LinkedIn records are
-already unique per profile (`pulls.run_pulls` dedupes across the four
+already unique per profile (`pulls.run_pulls` dedupes across the active
 pulls), so the only join left is website to LinkedIn: the normalised name
 key, else one other spelling of it (`models.match_name_key`: 10 people on
 the 25 test accounts were "Tom" on one source and "Thomas" on the other,

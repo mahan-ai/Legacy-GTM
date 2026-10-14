@@ -11,7 +11,7 @@ cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 one() {
   set -a; . ./.env; set +a
   b="$1"; d="$2"; slug=$(echo "$d" | tr 'A-Z' 'a-z' | sed -E 's/[^a-z0-9]+/-/g')
-  python3 -u -m tools.finder find --account "$d" --label "$b-find-$slug" --cap-usd 0.50 > "/tmp/gtm-hub-$b-find-$slug.log" 2>&1
+  python3 -u -m tools.finder find --account "$d" --label "$b-find-$slug" --cap-usd 0.60 > "/tmp/gtm-hub-$b-find-$slug.log" 2>&1
   echo "$b $d exit $?"
 }
 export -f one

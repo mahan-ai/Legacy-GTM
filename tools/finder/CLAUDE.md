@@ -19,7 +19,8 @@ python3 -m tools.finder contact --picks tools/planner/runs/<date>-<label>-contac
 python3 -m tools.finder presence --needed <planner-presence-needed.json> --label L
 python3 -m tools.finder run --accounts 25 --apply                         # legacy path
 python3 -m tools.finder.test_find         # also: test_identity, test_persona, test_teampage,
-                                           # test_sources, test_presence, test_finder,
+                                           # test_sources, test_presence, test_finder, test_apify,
+                                           # test_config, test_prepull, test_contact,
                                            # test_roster_rank, test_convention_verify, test_finders
 ```
 Add `--fixtures DIR` to any command for a zero-network replay. Full
@@ -33,7 +34,7 @@ command set (every flag variant): `docs/find-path.md`.
 | `cap.py` | an off-by-default bank cap (config null = bank everyone found); when set, best-first per level and per account |
 | `identity.py` | firm name + company-LinkedIn confirmation; feeds the `icp.py` pre-check |
 | `icp.py` | the `identity` command's ICP verdict stage (in/out/unclear) |
-| `pulls.py` | the four persona LinkedIn pulls + one repair-on-empty |
+| `pulls.py` | the active LinkedIn people search (`M`) + one repair-on-empty, the 3-day pull cache |
 | `teampage.py` | homepage/team-page fetch, discovery, extraction |
 | `persona.py` + `personas.json` | title → persona rules (the strategy, as data) |
 | `merge.py` | one person per profile; name-variant + duplicate-profile joins |
@@ -51,12 +52,20 @@ command set (every flag variant): `docs/find-path.md`.
 
 - **`find` batches cap at 25 accounts**; a bigger file is refused before any spend.
 - **One label, one run** — `find` refuses if `runs/<date>-<label>-people.csv` already exists.
-- **Searches are limited, banking is not** (Luka, 2026-10-12: "bank everyone found, searches are just
-  limited" / "i dont want to pay for research and not save it"). Per account: E and O pulls return at most
-  15 profiles, leasing is split into L (managers and above, 10) and A (agents, 5), X (owners) keeps 50.
-  Everyone found is banked: `bank_per_level_cap` / `bank_per_account_cap` are `null` in `config.json`.
-  `cap.py` remains as an off-by-default limit (set a number to turn it on; overflow would stop
-  `cap:over_level_cap` / `cap:over_account_cap`). No size gate: big accounts are searched, only limited.
+- **One LinkedIn search per account, `M`** (Luka, 2026-10-14: "approved for future batches, expecting
+  50% cost savings"; evidence `context/research/people-search-v2-2026-10-14.md`). `persona_pulls.active`
+  is `["M"]`: one run, one company, 48 `jobTitles` (L's + A's + X's + "Operations", "Leasing" + 8 executive
+  spellings), no seniority filter, no exclusions, at most 200 profiles. Live test, 20 accounts: L3/L4 90/90,
+  98% of the people at the firm, 0 new wrong attributions, $6.21 per 100 accounts against $12.38. No E
+  backstop. **Rollback = `active` back to `["E", "L", "A", "O", "X"]`** in `config.json` and `config.py`,
+  one line each; the five stay defined. The rollback keeps the 3-day pull cache; also set
+  `persona_pulls.cache_ttl_days` to 0 for the exact pre-2026-10-14 live behaviour (nothing read or
+  written). Nothing outside `pulls.active_keys` may name a pull key.
+- **Banking is not capped** (Luka, 2026-10-12: "bank everyone found"). Agents are no longer cut to 5 a
+  firm at search level; the 200 cap never binds (largest seen 83). A firm that reaches it, or the run's
+  charge ceiling, flags `linkedin:capped`. `bank_per_level_cap` / `bank_per_account_cap` are `null`;
+  `cap.py` remains as an off-by-default limit (overflow would stop `cap:over_level_cap` /
+  `cap:over_account_cap`).
 - **`find` never writes Attio** — read only; banking the people/accounts it
   finds is `tools/ingest`'s job over the CSVs (C2). `run --apply` and
   `contact --apply` are the only commands that write Attio directly, and
@@ -74,8 +83,10 @@ command set (every flag variant): `docs/find-path.md`.
 - Apify actor ids use `~` not `/` in the URL path (`apify.run_actor` handles it).
 - `companyBatchMode` must stay snake_case `one_by_one` — copy from `config.json`, never retype.
 - Apify runs are always async (poll+dataset); `run-sync` caps at 300s and only the run object carries `usageTotalUsd`.
+- **Per-account cap >= M's worst case + $0.03** (M = $0.02 + 200 x $0.0025 = $0.52, plus Exa room). At a $0.50 cap (find.sh, round.py `FIND_CAP_USD` as of 2026-10-14) a firm with 192+ matches stops at the charge ceiling (`linkedin:capped`, not cached) and leaves nothing for the Exa site search or the repair.
 - **Apify's bill lands after the run ends**: a fresh SUCCEEDED read shows $0 and no `chargedEventCounts`; events arrive about 3 s later, the dollar total about 10 s later. `run_actor` waits for them (up to 25 s) and prices from the events (`run_cost`). Before 2026-10-14 the logs undercounted Apify by about 30% a round. Every run carries `maxTotalChargeUsd` (what's left of the budget, minimum $0.05). A run that hits it ends SUCCEEDED with fewer items, silently.
-- **Batched people search (`prepull`, `persona_pulls.batch`) is built but OFF.** The 2026-10-14 live test on 10 accounts was 60% cheaper ideally, but recall was 85% against single searches, losing real people including a founder (`context/research/cost-reduction-2026-10-14.md` §6). Don't enable it without a new test that clears 95% recall. find.sh doesn't call it.
+- **The pull cache: a page searched within 3 days is never paid for again** (`persona_pulls.cache_ttl_days`). Every live run that SUCCEEDED with people is written to `runs/<date>-<label>-pulls.jsonl` just before the report (so both batch systems commit it with the batch); a later `find` of the same page, pull and filters reads it for $0 and flags `linkedin:cached`, batching on or off. The `.jsonl` suffix is load-bearing: no `*-<B>-find-<slug>*.json` report glob (bank.py, round.py, round_report.py, batch.py) can take a cache for a report. Never cached: empty answers, failed runs, runs at their charge ceiling (a bill within one profile of it), fixture/stand-in answers. Corrupt or foreign files, and entries filed under an id their own page/key/filters don't make, are skipped. `cache_ttl_days` 0 turns it off.
+- **Batched people search (`prepull`, `persona_pulls.batch`) is built but OFF.** The 2026-10-14 live test on 10 accounts was 60% cheaper ideally, but recall was 85% against single searches, losing real people including a founder (`context/research/cost-reduction-2026-10-14.md` §6). Don't enable it without a new test that clears 95% recall. find.sh doesn't call it. It only batches keys that are also in `active`; with `active` `["M"]` and `batch.keys` the five, none is left and `prepull` exits 2 before any spend.
 - Roster/profile URNs (`ACwAA…`) never equal the resolver's output ids (`ACoAA…`) — `find` joins a URN to a banked person by name/no-space key (`merge.py`), never by id; the legacy `run` path's `rank.py` does the same by name within an account.
 - Catch-all is decided by a 3-garbage-address control on vulnv (`convention.probe_catch_all`), not any single vendor field — a vendor's own "accept-all" answer has been wrong before.
 - **Only a vendor's answer can be a miss; a refusal or credit exhaustion falls through to the next rung** (`finders.classify`). Misclassifying it as `not_found` locks a person out of lookup for 30 days. Vendor response shapes are adapter-specific, covered by `test_finders.py` fixtures.

@@ -1,39 +1,57 @@
 """
-The LinkedIn people source of the find path: four persona pulls per account
-on `harvestapi~linkedin-company-employees`, each a filter tuned on 2026-10-05
-(`runs/2026-10-05-persona-filter-runs.json`, `recommended`):
+The LinkedIn people source of the find path: persona pulls per account on
+`harvestapi~linkedin-company-employees`, one run per company per pull, all
+launched at once (50 concurrent proven on 10-05). Which pulls run is
+`persona_pulls.active` (`active_keys`); each key's filter is
+`persona_pulls.pulls[key]` over `persona_pulls.common`:
 
+    M  one search, 48 titles, no seniority filter  (active since 2026-10-14)
+
+    the five it replaced, kept defined for the one-line rollback
+    (`active` = ["E", "L", "A", "O", "X"]):
     E  seniority CXO + Owner/Partner           -> executives
-    L  title "Leasing"                         -> leasing heads, managers, agents
+    L  leasing manager-and-above titles        -> leasing heads and managers
+    A  leasing agent titles, 5 a firm          -> leasing agents
     O  seniority VP + Director AND "Operations" -> heads of operations
     X  owner titles, CXO/Owner seniority out   -> owners the seniority tag misses
 
-One run per company per pull, all launched at once (50 concurrent proven on
-10-05); the four together cost about $0.14 an account against the old
-one-roster run that missed most executives. The ledger unit is the pull row
-`pull:<domain>:<key>`: four per account, each one pass or one stop. People
-are not judged here; labelling decides who is a target.
+Why one search (Luka, 2026-10-14; `context/research/people-search-v2-2026-10-14.md`):
+every run pays a $0.02 start fee, 80% of the five-pull bill, and LinkedIn
+reads a title list as "any of these", so M returns who the five did for one
+fee. The ledger unit is the pull row `pull:<domain>:<key>`: one per active
+pull per account, each one pass or one stop. People are not judged here;
+labelling decides who is a target, from the title, whatever pull found them.
 
 Workers only call Apify. Every ledger write and every budget charge happens
 in the main thread, in (account, pull) order, so a report is the same
 whatever order the runs finished in.
 
-**The batched-pull cache** (Luka, 2026-10-14; `prepull.py`). Every run pays
-a $0.02 start fee, 80% of a round's people search. `prepull` runs the E, L,
-O and X pulls for a whole round up front, up to 10 company pages a run in
-the actor's `all_at_once` mode (one start fee), and writes what each page
-got to `runs/<date>-<label>-pulls.json`. Before paying for a single run,
-`run_pulls` looks for an entry with the same company page, pull key and
-filters (`filter_hash`), fetched within `persona_pulls.batch.ttl_days`. A
-hit becomes the very run a single pull would have returned (the cached
-items, cut to the pull's own cap), flagged `linkedin:cached` and charged
-nothing here: the prepull report carries the whole Apify bill, so a page
-two domains share, a retry, a relaunch or the other batch system reading
-the same entry never counts it twice (2026-10-14 review). A miss is
-today's single run, unchanged.
-Only when `batch.enabled` is true and only for a live Apify client: a
-replay or a stand-in never reads live data. The cache is only ever read
-here, so the finders running side by side never contend for it.
+**The pull cache** (`*-pulls.jsonl` in the runs dir). Before paying for a
+single run, `run_pulls` looks for an entry with the same company page, pull
+key and filters (`filter_hash`), fetched within `persona_pulls.cache_ttl_days`
+(3). A hit becomes the very run a single pull would have returned (the
+cached items, cut to the pull's own cap), flagged `linkedin:cached` and
+charged nothing here: the report of the run that fetched it already carries
+its bill, so a page two domains share, a retry, a relaunch or the other
+batch system reading the same entry never counts it twice. A miss is a
+single run, unchanged. Two writers, one format:
+  - `prepull.py` (batched, OFF): `runs/<date>-<label>-pulls.jsonl`, its
+    report holding the bill;
+  - `find` itself (the repeat-search cache, 2026-10-14: 32% of Apify spend
+    since 10-12 was relaunches searching the same page again): every live
+    single run that SUCCEEDED with people and did not reach its charge
+    ceiling goes into `cache_sink`, which `find_batch` writes (`write_cache`)
+    as `runs/<date>-<find label>-pulls.jsonl` just before its report, so
+    both batch systems commit it with the batch's run files. The `.jsonl`
+    suffix keeps it out of every `*-find-<slug>*.json` report glob.
+`cache_ttl_days` 0 (or less) turns the cache off: nothing read, nothing
+written, every pull searched live (the exact pre-2026-10-14 behaviour).
+An empty answer is never cached (a re-run costs $0.02 and a blank may be
+LinkedIn's, not the firm's). A repair searches another page, so it misses.
+Only a live Apify client reads or writes: a replay or a stand-in never
+reads live data and never writes fixture data where a live run would read it.
+A file that is not readable JSON, or an entry not shaped like one, or one
+filed under an id its own company, key and filters do not make, is skipped.
 """
 from __future__ import annotations
 
@@ -46,11 +64,12 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from urllib.parse import unquote
 
-from .apify import charge_ceiling
+from .apify import MIN_CEILING_USD, charge_ceiling
 from .budget import Budget
 from .models import Account, ApifyRun, SourceRecord, linkedin_profile_url, split_name
 
-PULL_KEYS = ('E', 'L', 'A', 'O', 'X')
+# The five pulls of 2026-10-12, the rollback value of `persona_pulls.active`.
+LEGACY_KEYS = ('E', 'L', 'A', 'O', 'X')
 
 _COMPANY_SLUG = re.compile(r'/company/([^/?#]+)', re.IGNORECASE)
 _NAME_NOISE = frozenset({'llc', 'inc', 'corp', 'co', 'ltd', 'lp', 'llp', 'the', 'company'})
@@ -63,7 +82,26 @@ _GENERIC_WORDS = frozenset({
     'capital', 'investment', 'investments', 'development', 'holdings', 'enterprises', 'leasing',
     'housing', 'solutions', 'international', 'national', 'american', 'and', 'pllc'})
 BATCH_MODE = 'all_at_once'
-CACHE_SUFFIX = '-pulls.json'
+# `.jsonl` (one JSON object on one line): no batch system's `*-find-<slug>*.json`
+# report glob can ever take a cache file for a report (2026-10-14 review).
+CACHE_SUFFIX = '-pulls.jsonl'
+# read only: what both writers named it before 2026-10-14 (3-day TTL)
+LEGACY_CACHE_SUFFIX = '-pulls.json'
+
+
+def active_keys(config: dict) -> tuple[str, ...]:
+    """The pulls `find` runs, in order: `persona_pulls.active`. Raises
+    ValueError when it is missing, empty, repeats a key or names a pull
+    `persona_pulls.pulls` does not define, so a bad config stops a run
+    before any spend instead of silently searching nothing."""
+    pulls = config['persona_pulls']
+    keys = tuple(pulls.get('active') or ())
+    unknown = [k for k in keys if k not in pulls['pulls'] or k not in pulls['expected_profiles']]
+    if not keys or unknown or len(set(keys)) != len(keys):
+        raise ValueError(f"persona_pulls.active {list(keys)!r}: name each pull once, every one "
+                         f"defined in persona_pulls.pulls and expected_profiles "
+                         f"(unknown: {unknown}); rollback is {list(LEGACY_KEYS)}")
+    return keys
 
 
 def pull_row_id(account: Account, pull: str, suffix: str = '') -> str:
@@ -84,8 +122,8 @@ def pull_key_for_input(input: dict, config: dict) -> str | None:
     """Which pull an actor input belongs to, for fixtures and tests: the
     most specific filter whose keys are all present with equal values."""
     pulls = config['persona_pulls']['pulls']
-    matches = [key for key in PULL_KEYS
-               if key in pulls and all(k in input and input[k] == v for k, v in pulls[key].items())]
+    matches = [key for key in pulls
+               if all(k in input and input[k] == v for k, v in pulls[key].items())]
     if not matches:
         return None
     return max(matches, key=lambda key: len(pulls[key]))
@@ -345,14 +383,19 @@ def _parse_ts(value) -> datetime | None:
 
 def load_cache(directory: str, *, ttl_days: float,
                now: datetime | None = None) -> dict[str, dict]:
-    """{entry id: entry} from every `*-pulls.json` in `directory`, only
-    entries fetched within `ttl_days` (the newest wins). Read only. A file
-    that is not readable JSON, or an entry not shaped like one, is skipped:
-    the pull then runs singly, as it would with no cache."""
+    """{entry id: entry} from every `*-pulls.jsonl` (and the legacy
+    `*-pulls.json`) in `directory`, only entries fetched within `ttl_days`
+    (the newest wins). Read only. A file that is not readable JSON, an entry
+    not shaped like one, or an entry filed under an id that its own company,
+    key and filters do not make (a hand edit or a foreign file: it would
+    answer another page) is skipped: the pull then runs singly, as it would
+    with no cache."""
     now = now or datetime.now(timezone.utc)
     floor = (now - timedelta(days=ttl_days + 1)).date().isoformat()
     out: dict[str, dict] = {}
-    for path in sorted(glob.glob(os.path.join(directory, f'*{CACHE_SUFFIX}'))):
+    paths = sorted(glob.glob(os.path.join(directory, f'*{CACHE_SUFFIX}'))
+                   + glob.glob(os.path.join(directory, f'*{LEGACY_CACHE_SUFFIX}')))
+    for path in paths:
         if os.path.basename(path)[:10] < floor:
             continue
         try:
@@ -367,6 +410,10 @@ def load_cache(directory: str, *, ttl_days: float,
             if not isinstance(entry, dict) or not isinstance(entry.get('items'), list) \
                     or not isinstance(entry.get('usd'), (int, float)):
                 continue
+            if entry_id != cache_entry_id(str(entry.get('company') or ''),
+                                          str(entry.get('key') or ''),
+                                          str(entry.get('filters') or '')):
+                continue
             fetched = _parse_ts(entry.get('fetched_at'))
             fresh = fetched is not None and (
                 now - timedelta(days=ttl_days) <= fetched <= now + timedelta(minutes=5))
@@ -378,46 +425,96 @@ def load_cache(directory: str, *, ttl_days: float,
     return out
 
 
-def _default_cache_dir() -> str:
-    """The finder's runs/ (`report.runs_dir`, which honours its test seam).
-    Imported here, not at the top: the reply-agent Lambda ships this module
-    in a top-level `finder` package with no `ingest` above it, and never
-    reads the cache."""
-    try:
-        from ..ingest import report as report_mod
-    except (ImportError, ValueError):
-        return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runs')
-    return report_mod.runs_dir('finder')
-
-
-def _reads_cache(apify, config: dict) -> bool:
+def _live(apify) -> bool:
     """The cache holds what live Apify returned: only a live client
-    (`ApifyClient`, `takes_max_charge`) may be answered from it, and only
-    when batching is switched on. Fixture replays and stand-ins never are."""
-    batch = config['persona_pulls'].get('batch') or {}
-    return bool(batch.get('enabled')) and bool(getattr(apify, 'takes_max_charge', False))
+    (`ApifyClient`, `takes_max_charge`) may read or write it. Fixture
+    replays and stand-ins never do. Batching (`persona_pulls.batch`) has
+    nothing to do with it: the repeat-search cache works with it off."""
+    return bool(getattr(apify, 'takes_max_charge', False))
+
+
+def cache_ttl_days(config: dict) -> float:
+    """`persona_pulls.cache_ttl_days` (3); 0 or less turns the cache off."""
+    pulls = config['persona_pulls']
+    return float(pulls.get('cache_ttl_days', (pulls.get('batch') or {}).get('ttl_days', 3)))
+
+
+def cache_entry(account: Account, key: str, run: ApifyRun, config: dict, *, label: str,
+                fetched_at: str) -> dict:
+    """One single run's answer as a cache entry, prepull's format: the page,
+    the pull and its filters, the run, when, what it billed (for reading:
+    a hit charges nothing) and its items without `_meta` (the actor's echo
+    of the query, half an item's size)."""
+    return {'company': company_key(account.linkedin), 'linkedin': account.linkedin,
+            'domains': [account.domain], 'key': key, 'filters': filter_hash(key, config),
+            'run_id': run.run_id, 'fetched_at': fetched_at, 'usd': round(float(run.usd or 0.0), 6),
+            'cap': company_cap(key, config), 'over_cap': 0, 'label': label,
+            'items': [{k: v for k, v in i.items() if k != '_meta'}
+                      for i in (run.items or []) if isinstance(i, dict)]}
+
+
+def cache_path(directory: str, run_id: str) -> str:
+    """`<directory>/<run_id>-pulls.jsonl`, or `-2`, `-3`... when taken (a
+    prepull of the same label), never over another file."""
+    path, n = os.path.join(directory, f'{run_id}{CACHE_SUFFIX}'), 2
+    while os.path.exists(path):
+        path = os.path.join(directory, f'{run_id}-{n}{CACHE_SUFFIX}')
+        n += 1
+    return path
+
+
+def write_cache(path: str, entries: dict[str, dict], *, label: str, ttl_days: float,
+                written: str) -> str:
+    """Writes the cache file aside, then renames it into place: a finder
+    globbing `*-pulls.jsonl` at this moment never reads half a file (the
+    aside name does not end in -pulls.jsonl). A failed write removes the
+    aside file before it raises: it carries the batch label, so a batch
+    system's run-file glob would otherwise commit it. Returns `path`."""
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    aside = f'{path}.tmp'
+    try:
+        with open(aside, 'w') as f:
+            json.dump({'kind': 'finder-pulls-cache', 'label': label, 'written': written,
+                       'ttl_days': ttl_days, 'entries': entries}, f, separators=(',', ':'))
+            f.write('\n')
+        os.replace(aside, path)
+    except BaseException:
+        try:
+            os.remove(aside)
+        except OSError:
+            pass
+        raise
+    return path
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
 def run_pulls(accounts: list[Account], stage, *, apify, config: dict, budget: Budget,
-              suffix: str = '', cache_dir: str | None = None
+              suffix: str = '', cache_dir: str | None = None,
+              cache_sink: dict | None = None, label: str = ''
               ) -> tuple[list[SourceRecord], dict[str, dict[str, str]]]:
-    """Run the four persona pulls for every account. Returns the records in
-    (account, pull, item) order and {domain: {pull: 'passed' | stop code}},
-    which the result stage reads to decide whether an account was fully
-    searched. `suffix` ':r' ledgers a repair's second set of pulls on the
-    same stage (`find._repair_step`). A pull the batched cache answers
-    (module docstring; `cache_dir` defaults to the finder's runs/) is not
-    run; its records are built exactly as the single run's would be."""
+    """Run the active persona pulls (`active_keys`) for every account.
+    Returns the records in (account, pull, item) order and {domain: {pull:
+    'passed' | stop code}}, which the result stage reads to decide whether
+    an account was fully searched. `suffix` ':r' ledgers a repair's second
+    set of pulls on the same stage (`find._repair_step`). A pull the cache
+    in `cache_dir` answers (module docstring; `find` passes its runs dir,
+    None reads no cache) is not run; its records are built exactly as the
+    single run's would be.
+    `cache_sink`, when given, receives {entry id: entry} for every live run
+    worth caching (module docstring); `label` names the run in each entry."""
     pulls_cfg = config['persona_pulls']
     unit = config['unit_cost_usd']
     actor = pulls_cfg['actor']
-    rows = [(account, key) for account in accounts for key in PULL_KEYS]
+    rows = [(account, key) for account in accounts for key in active_keys(config)]
     stage.arrive([pull_row_id(a, k, suffix) for a, k in rows])
     status: dict[str, dict[str, str]] = {a.domain: {} for a in accounts}
     cache: dict[str, dict] = {}
-    if _reads_cache(apify, config):
-        cache = load_cache(cache_dir or _default_cache_dir(),
-                           ttl_days=float(pulls_cfg['batch'].get('ttl_days', 3)))
+    caching = _live(apify) and cache_ttl_days(config) > 0
+    if cache_dir and caching:
+        cache = load_cache(cache_dir, ttl_days=cache_ttl_days(config))
 
     def stop(account: Account, key: str, reason: str, detail: str = '') -> None:
         stage.stop(pull_row_id(account, key, suffix), reason, detail=detail)
@@ -447,6 +544,9 @@ def run_pulls(accounts: list[Account], stage, *, apify, config: dict, budget: Bu
     # Each run's hard ceiling is what is left of the budget; nothing is
     # charged until every run has finished, so all of them see the same.
     ceiling = charge_ceiling(apify, budget)
+    # what Apify enforces: never under its minimum (`apify.run_actor`)
+    ceiling_usd = (max(MIN_CEILING_USD, ceiling['max_charge_usd'])
+                   if 'max_charge_usd' in ceiling else None)
 
     def launch(payload: dict) -> ApifyRun:
         return apify.run_actor(actor, payload, timeout_s=pulls_cfg['timeout_s'], **ceiling)
@@ -472,32 +572,50 @@ def run_pulls(accounts: list[Account], stage, *, apify, config: dict, budget: Bu
     answered = iter(answers)
     results = [cached_run(key, hit) if hit is not None else next(answered)
                for _, key, _, hit in scheduled]
+    fetched_at = _now_iso()
 
     records: list[SourceRecord] = []
     by_id: dict[str, dict[str, SourceRecord]] = {a.domain: {} for a in accounts}
     seq: dict[str, int] = {a.domain: 0 for a in accounts}
     for (account, key, payload, hit), run in zip(scheduled, results):
         items = [i for i in (run.items or []) if isinstance(i, dict)]
+        row = pull_row_id(account, key, suffix)
+        at_ceiling = False
         if hit is not None:
-            # paid for and reported once, by prepull; the share is for reading
-            stage.flag(pull_row_id(account, key, suffix), 'linkedin:cached',
-                       detail=f"run {hit.get('run_id')} fetched {hit.get('fetched_at')}, "
-                              f"share ${run.usd:.4f} on the prepull report")
+            # paid for and reported once, by the run that fetched it
+            billed = (f"${run.usd:.4f} billed on {hit['label']}, $0 here" if hit.get('label')
+                      else f"share ${run.usd:.4f} on the prepull report")
+            stage.flag(row, 'linkedin:cached',
+                       detail=f"run {hit.get('run_id')} fetched {hit.get('fetched_at')}, {billed}")
         else:
             # What Apify billed (`apify.run_actor` waits for the charges to
             # land); only when it reported nothing, the floor at the actor's
             # prices: the start fee plus each profile (2026-10-14 audit).
             floor = len(items) * unit['persona_profile'] + unit['persona_pull_run']
             budget.charge('persona_profile', usd=run.billed_or(floor))
+            # A run that hit its ceiling ended SUCCEEDED with fewer items,
+            # silently. Apify stops before the profile that would go over it,
+            # so the bill lands up to one profile under the ceiling: at it
+            # means one more profile would not have fit.
+            at_ceiling = ceiling_usd is not None and (
+                float(run.usd or 0.0) + unit['persona_profile'] > ceiling_usd + 1e-9)
         if run.status != 'SUCCEEDED':
             stop(account, key, 'linkedin:actor_failed', f'{run.status}: {(run.error or "")[:200]}')
             continue
         if not items:
             stop(account, key, 'linkedin:empty')
             continue
-        row = pull_row_id(account, key, suffix)
-        if len(items) >= payload.get('maxItemsPerCompany', 0):
+        cap = company_cap(key, config)
+        if len(items) >= cap:
             stage.flag(row, 'linkedin:capped', detail=f'{len(items)} items')
+        elif at_ceiling:
+            stage.flag(row, 'linkedin:capped',
+                       detail=f'{len(items)} items: the run reached its ${ceiling_usd:.2f} '
+                              f'charge ceiling')
+        if hit is None and cache_sink is not None and caching and run.run_id \
+                and not at_ceiling and company_key(account.linkedin):
+            entry = cache_entry(account, key, run, config, label=label, fetched_at=fetched_at)
+            cache_sink[cache_entry_id(entry['company'], key, entry['filters'])] = entry
         seen = by_id[account.domain]
         repeats = 0
         for item in items:

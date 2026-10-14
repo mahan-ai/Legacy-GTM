@@ -4,18 +4,20 @@
 
 Why this path exists: the old `run` path paid to look up emails for a
 50-profile roster before anyone knew who would be contacted, and its role
-map dropped most executives. `find` pays only for names: four persona
-LinkedIn pulls plus the firm's own team pages, a persona label, a merge
-across sources. Emails come later, only for the people the planner picks
-(`contact`, C4). Nothing here looks up, guesses or verifies an email, and
-nothing writes to Attio; `tools/ingest` banks the CSV (C2).
+map dropped most executives. `find` pays only for names: the persona
+LinkedIn pulls (one merged search since 2026-10-14, `pulls.py`) plus the
+firm's own team pages, a persona label, a merge across sources. Emails come
+later, only for the people the planner picks (`contact`, C4). Nothing here
+looks up, guesses or verifies an email, and nothing writes to Attio;
+`tools/ingest` banks the CSV (C2).
 
 Nine ledger stations, one report:
 
     account   acct:<domain>          the file line resolves to an Attio company (+ its banked people)
     identity  acct:<domain>          the homepage, fetched once: the firm's own name and LinkedIn link (C8)
-    linkedin  pull:<domain>:<E|L|O|X> four persona pulls per account; when all four answer empty
-                                     (or there is no page), one repair and pull:<domain>:<key>:r (C9)
+    linkedin  pull:<domain>:<key>    one row per active persona pull (`persona_pulls.active`, today M);
+                                     when all answer empty (or there is no page), one repair
+                                     and pull:<domain>:<key>:r (C9)
     website   site:<domain>          team pages (or one Exa search) read by the cheap model
     extract   xr:<domain>:<i>        each name the model read is literally on the page
     label     SourceRecord.ledger_id persona from the title (rules, model tail)
@@ -144,15 +146,27 @@ def _clients(clients: dict | None, fixtures_dir: str | None, cfg: dict) -> dict:
 
 def _people_source(accounts: list[Account], stage, *, clients: dict, config: dict,
                    budget: Budget, suffix: str = '', stats: dict | None = None):
-    """The `linkedin` station's people source: the four Apify persona pulls
+    """The `linkedin` station's people source: the active Apify persona pulls
     (default), or treg's vendors when the run was started `--source treg`
     (`treg_people.py`, same contract). Nothing else in the run changes."""
     if clients.get('source') == 'treg':
         from . import treg_people
         return treg_people.run_pulls(accounts, stage, treg=clients.get('treg'), config=config,
                                      budget=budget, suffix=suffix, stats=stats)
+    cache = clients.get('pulls_cache') or {}
     return pulls_mod.run_pulls(accounts, stage, apify=clients.get('apify'), config=config,
-                               budget=budget, suffix=suffix)
+                               budget=budget, suffix=suffix, cache_dir=cache.get('dir'),
+                               cache_sink=cache.get('entries'), label=cache.get('label', ''))
+
+
+def _pull_keys(clients: dict, config: dict) -> tuple[str, ...]:
+    """The pull rows the people source answers for each account: the active
+    persona pulls (`pulls.active_keys`), or treg's own five rows. Every
+    station after the pulls iterates these, never a fixed list."""
+    if clients.get('source') == 'treg':
+        from . import treg_people
+        return treg_people.TREG_KEYS
+    return pulls_mod.active_keys(config)
 
 
 # ----------------------------------------------------------------- stations
@@ -305,13 +319,15 @@ def _identity_station(stage, searched: list[Account], *, fetch, config: dict,
 _REPAIR_ON = ('linkedin:empty', 'linkedin:no_company_linkedin')
 
 
-def _needs_repair(status: dict[str, str], records: list[SourceRecord] = ()) -> bool:
-    """All four pulls answered empty, or none could run for want of a page.
+def _needs_repair(status: dict[str, str], records: list[SourceRecord] = (),
+                  keys: tuple[str, ...] = ()) -> bool:
+    """Every pull (`keys`, the account's pull rows) answered empty, or none
+    could run for want of a page.
     Bug 21 (2026-10-09): pulls that answered only with people whose current
     job is at another company (`company_match` False, the rows labelling
     then stops `label:different_company`) count as empty: a wrong company
     page answers with strangers, and the account read "nobody found"."""
-    codes = {status.get(key) for key in pulls_mod.PULL_KEYS}
+    codes = {status.get(key) for key in keys or tuple(status)}
     if records and all(r.company_match is False for r in records) \
             and codes <= {'passed', 'linkedin:empty'}:
         return True
@@ -325,14 +341,15 @@ def _repair_step(stage, searched: list[Account], identities: dict[str, Identity]
     """Repair on empty (C9): at most one repair per account per run, in the
     main thread, in input order. The homepage link first (free), else one
     Exa company search ($0.007, gated: no room in the budget = no search).
-    A different page found -> the four pulls run once more on it, ledgered
+    A different page found -> the pulls run once more on it, ledgered
     `pull:<domain>:<key>:r`, and their status replaces the first set's for
     the result stage. Flags sit on the account's first pull row. Returns
     the second set's records."""
+    keys = _pull_keys(clients, config)
     repaired: list[Account] = []
     for account in searched:
         if not _needs_repair(pull_status.get(account.domain, {}),
-                             [r for r in records if r.account.domain == account.domain]):
+                             [r for r in records if r.account.domain == account.domain], keys):
             continue
         before = identities[account.domain]
         key = clients.get('exa_key')
@@ -344,7 +361,7 @@ def _repair_step(stage, searched: list[Account], identities: dict[str, Identity]
         if usd:
             budget.charge('exa_company', usd=usd)
         identities[account.domain] = after
-        row = pulls_mod.pull_row_id(account, pulls_mod.PULL_KEYS[0])
+        row = pulls_mod.pull_row_id(account, keys[0])
         if after.linkedin and not identity_mod.same_page(after.linkedin, before.linkedin):
             stage.flag(row, 'linkedin:repaired',
                        detail=f"{before.linkedin or 'none'} -> {after.linkedin}")
@@ -361,14 +378,14 @@ def _repair_step(stage, searched: list[Account], identities: dict[str, Identity]
     return records
 
 
-def _sources(account: Account, pull_status: dict,
-             site_status: dict) -> tuple[list[str], list[str]]:
+def _sources(account: Account, pull_status: dict, site_status: dict,
+             keys: tuple[str, ...]) -> tuple[list[str], list[str]]:
     """(answered, failed) source names for one account. A source is answered
     when it ran and said who is (or is not) there, failed when it could not
     run; a pull that cannot apply to the account is in neither list."""
     answered: list[str] = []
     failed: list[str] = []
-    for key in pulls_mod.PULL_KEYS:
+    for key in keys:
         code = pull_status.get(account.domain, {}).get(key)
         if code in _FAILED_PULL:
             failed.append(f"linkedin:{key} {code.split(':', 1)[1]}")
@@ -383,8 +400,8 @@ def _sources(account: Account, pull_status: dict,
 
 
 def _result_station(stage, searched: list[Account], pull_status: dict, site_status: dict,
-                    unanswered: dict[str, int], counts: dict[str, int]
-                    ) -> tuple[list[Account], list[dict], list[dict]]:
+                    unanswered: dict[str, int], counts: dict[str, int],
+                    keys: tuple[str, ...]) -> tuple[list[Account], list[dict], list[dict]]:
     """Returns (complete, incomplete, partial). `complete` goes to the
     accounts CSV: the accounts where every source that applies answered.
     `incomplete` lists the accounts where a source could not run, stopped
@@ -399,7 +416,7 @@ def _result_station(stage, searched: list[Account], pull_status: dict, site_stat
     for account in searched:
         row = f'acct:{account.domain}'
         stage.arrive(row)
-        answered, failed = _sources(account, pull_status, site_status)
+        answered, failed = _sources(account, pull_status, site_status, keys)
         if failed or not answered:
             detail = '; '.join(failed) or 'no source answered'
             stage.stop(row, 'result:source_failed', detail=detail)
@@ -416,10 +433,10 @@ def _result_station(stage, searched: list[Account], pull_status: dict, site_stat
 
 
 def _pulls_usd(config: dict) -> float:
-    """What the budget gate prices the pulls of one account at."""
+    """What the budget gate prices the active pulls of one account at."""
     pulls, unit = config['persona_pulls'], config['unit_cost_usd']
     return sum(pulls['expected_profiles'][key] * unit['persona_profile'] + unit['persona_pull_run']
-               for key in pulls_mod.PULL_KEYS)
+               for key in pulls_mod.active_keys(config))
 
 
 def _budget_skips(ledger, model_stats: dict, incomplete: list[dict], cap_usd: float) -> dict:
@@ -456,7 +473,8 @@ def _budget_warning(skips: dict, config: dict) -> str | None:
     n = len(skips['accounts'])
     return (f"[find] WARNING: the ${skips['cap_usd']:.2f} budget cap skipped {', '.join(parts)}; "
             f"{n} account(s) are NOT marked searched and come back in a later find. "
-            f"The {len(pulls_mod.PULL_KEYS)} pulls alone are priced at ${_pulls_usd(config):.3f} an account: "
+            f"The {len(pulls_mod.active_keys(config))} pull(s) alone are priced at "
+            f"${_pulls_usd(config):.3f} an account: "
             f"raise --cap-usd")
 
 
@@ -507,6 +525,25 @@ def _write_accounts_csv(path: str, complete: list[Account], counts: dict[str, in
                              for c in ACCOUNTS_CSV_COLUMNS})
 
 
+def _write_pulls_cache(directory: str, run_id: str, label: str, entries: dict,
+                       config: dict) -> dict:
+    """This run's live single-run answers as `<run_id>-pulls.jsonl` (the
+    repeat-search cache, `pulls.py`), written just before the report so the
+    report stays the newest file of its label; the `.jsonl` suffix keeps it
+    out of every `*-find-<slug>*.json` report glob. Paid data: written even
+    when the ledger broke. A failed write costs only the saving."""
+    out = {'path': None, 'entries': len(entries)}
+    if not entries:
+        return out
+    try:
+        out['path'] = pulls_mod.write_cache(
+            pulls_mod.cache_path(directory, run_id), entries, label=label,
+            ttl_days=pulls_mod.cache_ttl_days(config), written=_now_iso())
+    except (OSError, TypeError, ValueError) as error:
+        out['error'] = f'{type(error).__name__}: {str(error)[:200]}'
+    return out
+
+
 def _count(values) -> dict[str, int]:
     out: dict[str, int] = {}
     for value in values:
@@ -539,7 +576,8 @@ def _identity_summary(identities: dict[str, Identity]) -> dict:
 def _account_stats(searched: list[Account], li: list[SourceRecord], web: list[SourceRecord],
                    people: list[FoundPerson], pull_status: dict, site_status: dict,
                    identities: dict[str, Identity],
-                   found: list[FoundPerson] | None = None) -> list[dict]:
+                   found: list[FoundPerson] | None = None,
+                   keys: tuple[str, ...] = ()) -> list[dict]:
     """Per account: pulls, pages, and `people_found` (merge's people, before
     the cap) next to `people_banked` (the people CSV rows, after it)."""
     stats = []
@@ -555,7 +593,7 @@ def _account_stats(searched: list[Account], li: list[SourceRecord], web: list[So
             if d in identities else None,
             'pulls': {key: {'status': pull_status.get(d, {}).get(key),
                             'people': sum(1 for r in mine_li if key in r.pulls)}
-                      for key in pulls_mod.PULL_KEYS},
+                      for key in keys},
             'website': site_status.get(d),
             'pages': sorted({r.page_url for r in web if r.account.domain == d and r.page_url}),
             'people_found': len(mine_found),
@@ -660,6 +698,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
 
     try:
         per_level, per_account = cap_mod.limits(cfg)
+        keys = _pull_keys({'source': source}, cfg)
     except ValueError as error:
         print(f'[find] {error}', file=sys.stderr)
         return 2, {}
@@ -680,6 +719,9 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
                 log_path=os.path.join(directory, f'{run_id}-treg-calls.jsonl'),
                 cap_usd=cfg['usd_per_run'])
     model = c.get('model') if use_model else None
+    # The repeat-search cache (pulls.py): read from the run's directory, and
+    # this run's own live answers collected here, written before the report.
+    c['pulls_cache'] = {'dir': directory, 'entries': {}, 'label': run_id}
 
     searched: list[Account] = []
     li: list[SourceRecord] = []
@@ -728,7 +770,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
                                               per_account=per_account)
         complete, incomplete, partial = _result_station(
             ledger.stage('result'), searched, pull_status, site_status,
-            model_stats.get('unanswered', {}), _count(p.account.domain for p in people))
+            model_stats.get('unanswered', {}), _count(p.account.domain for p in people), keys)
     except LedgerError as error:
         # A broken invariant is a bug; the report still persists so the
         # spend and the evidence survive it, and no CSV is written.
@@ -760,7 +802,8 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         'model': {'used': model is not None, 'label': model_stats,
                   'extract_calls': extract_calls},
         'accounts': _account_stats(searched, li, web, people, pull_status, site_status,
-                                   identities, found),
+                                   identities, found, keys),
+        'pulls_active': list(keys),
         'bank_cap': _cap_summary(found, people, cut_rows, per_level, per_account),
         'identity': _identity_summary(identities),
         'persona_counts': _count(p.persona for p in people),
@@ -775,6 +818,9 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         extra['source'] = 'treg'
         extra['treg_accounts'] = c.get('treg_stats') or {}
         extra['treg_calls'] = c['treg'].summary() if c.get('treg') is not None else None
+    # last before the report: nothing else can fail between the two writes
+    extra['pulls_cache'] = _write_pulls_cache(directory, run_id, label,
+                                              c['pulls_cache']['entries'], cfg)
     report_path, report = report_mod.write_report(
         tool='finder', label=label, ledger=ledger, started=started, ended=_now_iso(),
         cost=_cost(budget, len(searched), len(people)), applied=False, extra=extra,

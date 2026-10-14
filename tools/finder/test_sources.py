@@ -10,6 +10,7 @@ Same FAILURES-list style as `test_finder.py`.
 """
 from __future__ import annotations
 
+import copy
 import json
 import os
 import sys
@@ -33,7 +34,8 @@ from .model import (FixtureModel, ModelError, OpenRouterModel, parse_json_object
                     parse_jsonl)
 from .models import (Account, ApifyRun, FoundPerson, SourceRecord, linkedin_profile_url,  # noqa: E402
                      name_key, split_full_name)
-from .pulls import PULL_KEYS, parse_item, pull_input, pull_key_for_input, run_pulls  # noqa: E402
+from .pulls import (LEGACY_KEYS, active_keys, parse_item, pull_input,  # noqa: E402
+                    pull_key_for_input, run_pulls)
 from .reasons import (FIND_FLAGS, FIND_REASONS, FIND_STAGES, FINDER_STAGES, FLAGS,  # noqa: E402
                       REASONS)
 from .teampage import (EXTRACT_SYSTEM, build_extract_message, gather_pages,  # noqa: E402
@@ -42,6 +44,12 @@ from .teampage import (EXTRACT_SYSTEM, build_extract_message, gather_pages,  # n
 FAILURES: list[str] = []
 _HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = load_config()
+# The rollback (`persona_pulls.active` = the five pulls of 2026-10-12): the
+# tests written for the five pulls run on it, unchanged, and prove the
+# rollback reproduces the finder as it was before the merged search.
+LEGACY = copy.deepcopy(CONFIG)
+LEGACY['persona_pulls']['active'] = list(LEGACY_KEYS)
+PULL_KEYS = LEGACY_KEYS
 
 
 def check(label: str, got, want) -> None:
@@ -212,9 +220,9 @@ def test_pull_inputs() -> None:
     check("L excludes exactly A's titles",
           pull_input(a, 'L', CONFIG)['excludeCurrentJobTitles'],
           pull_input(a, 'A', CONFIG)['jobTitles'])
-    check("expected profiles (L 6 + A 5 keeps the old L 11)",
+    check("expected profiles (L 6 + A 5 keeps the old L 11; M the live test's 22)",
           CONFIG['persona_pulls']['expected_profiles'],
-          {'E': 6, 'L': 6, 'A': 5, 'O': 2, 'X': 7})
+          {'E': 6, 'L': 6, 'A': 5, 'O': 2, 'X': 7, 'M': 22})
     check("unknown input matches no pull", pull_key_for_input({'companies': []}, CONFIG), None)
     for kind in ('persona_profile', 'persona_pull_run', 'exa_search', 'llm_extract',
                  'llm_persona'):
@@ -294,7 +302,108 @@ def test_parse_item() -> None:
     check("names cleaned", (cleaned.first_name, cleaned.last_name), ('Jane', 'Doe'))
 
 
+# The merged search (Luka, 2026-10-14): exactly the 48 titles of the live
+# test (people-search-v2 test-1, score_m.py M_TITLES), in this order.
+M_TITLES = [
+    'Leasing Manager', 'Manager of Leasing', 'Leasing Team Lead', 'Leasing Lead',
+    'Leasing Supervisor', 'Leasing Director', 'Director of Leasing', 'Head of Leasing',
+    'VP Leasing', 'VP of Leasing', 'Vice President of Leasing', 'SVP Leasing', 'Regional Leasing',
+    'Leasing Agent', 'Leasing Consultant', 'Leasing Specialist', 'Leasing Professional',
+    'Leasing Associate',
+    'Owner', 'Co-Owner', 'President', 'CEO', 'Chief Executive Officer', 'COO',
+    'Chief Operating Officer', 'CFO', 'Chief Financial Officer', 'Chief', 'Founder', 'Co-Founder',
+    'Designated Broker', 'Managing Broker', 'Broker/Owner', 'Broker of Record', 'Managing Partner',
+    'Partner', 'Managing Member', 'Principal',
+    'Operations', 'Leasing',
+    'CIO', 'CMO', 'CTO', 'EVP', 'Executive VP', 'Proprietor', 'Presidente', 'Propietario']
+
+
+def test_merged_pull_config() -> None:
+    pulls = CONFIG['persona_pulls']
+    check("active is the one merged search", active_keys(CONFIG), ('M',))
+    check("M's titles: 48, in the tested order", pulls['pulls']['M']['jobTitles'], M_TITLES)
+    check("48 distinct", len(set(M_TITLES)), 48)
+    built = list(dict.fromkeys(pulls['pulls']['L']['jobTitles'] + pulls['pulls']['A']['jobTitles']
+                               + pulls['pulls']['X']['jobTitles'] + ['Operations', 'Leasing']
+                               + ['CIO', 'CMO', 'CTO', 'EVP', 'Executive VP', 'Proprietor',
+                                  'Presidente', 'Propietario']))
+    check("M = L + A + X + Operations, Leasing + 8 executive spellings", built, M_TITLES)
+    a = account('alpha-pm.com', 'Alpha', 'https://www.linkedin.com/company/alpha-pm')
+    got = pull_input(a, 'M', CONFIG)
+    check("M's whole input", got, {
+        'companies': ['https://www.linkedin.com/company/alpha-pm'],
+        'companyBatchMode': 'one_by_one', 'profileScraperMode': 'Short ($4 per 1k)',
+        'maxItems': 200, 'maxItemsPerCompany': 200, 'jobTitles': M_TITLES})
+    for absent in ('seniorityLevelIds', 'excludeSeniorityLevelIds', 'excludeCurrentJobTitles'):
+        check(f"M has no {absent}", absent in got, False)
+    check("M round-trips", pull_key_for_input(got, CONFIG), 'M')
+    check("the five stay defined for the rollback", all(k in pulls['pulls'] for k in LEGACY_KEYS),
+          True)
+    check("rollback is one line", active_keys(LEGACY), LEGACY_KEYS)
+    check("prepull stays off and untouched", pulls['batch'],
+          {'enabled': False, 'keys': ['E', 'L', 'O', 'X'], 'chunk': 10, 'ttl_days': 3})
+    for bad in ([], ['M', 'M'], ['Z'], None):
+        cfg = copy.deepcopy(CONFIG)
+        cfg['persona_pulls']['active'] = bad
+        try:
+            active_keys(cfg)
+            FAILURES.append(f'active {bad!r} accepted')
+        except ValueError as error:
+            check(f"active {bad!r} refused, naming the rollback", 'rollback' in str(error), True)
+
+
+def test_run_pulls_merged() -> None:
+    """One run per company with M's input; one pull row per account; the
+    200 cap flags linkedin:capped; the rows key off M everywhere."""
+    alpha = account('alpha-pm.com', 'Alpha Property Management', ALPHA_LI)
+    beta = account('beta-homes.com', 'Beta Homes')
+    gamma = account('gamma-rentals.com', 'Gamma Rentals', GAMMA_LI)
+    big = [item(f'Lee{i:03d}', 'Lease', f'ACwAAL{i:03d}', [{'title': 'Leasing Agent',
+                                                             'companyName': 'Alpha'}])
+           for i in range(200)]
+    apify = FakeApify({(ALPHA_LI, 'M'): big,
+                       (GAMMA_LI, 'M'): ApifyRun(actor='x', status='FAILED', items=[], usd=0.02,
+                                                 error='memory limit')})
+    led = ledger()
+    stage = led.stage('linkedin')
+    budget = Budget(100.0, CONFIG['unit_cost_usd'])
+    records, status = run_pulls([alpha, beta, gamma], stage, apify=apify, config=CONFIG,
+                                budget=budget)
+    led.balance()
+    d = stage_dict(led, 'linkedin')
+    check("one pull row per account", d['arrived'], 3)
+    check("one run per company with a page, M's input",
+          [(c[1]['companies'], pull_key_for_input(c[1], CONFIG)) for c in apify.calls],
+          [([ALPHA_LI], 'M'), ([GAMMA_LI], 'M')])
+    check("each run's input is M's", all(c[1] == pull_input(a, 'M', CONFIG)
+                                         for c, a in zip(apify.calls, (alpha, gamma))), True)
+    check("status keyed by M", status, {
+        'alpha-pm.com': {'M': 'passed'},
+        'beta-homes.com': {'M': 'linkedin:no_company_linkedin'},
+        'gamma-rentals.com': {'M': 'linkedin:actor_failed'}})
+    check("200 = maxItems: capped", flags_of(led, 'linkedin'),
+          [('pull:alpha-pm.com:M', 'linkedin:capped', '200 items')])
+    check("every agent kept (no 5-a-firm search cap)", len(records), 200)
+    check("records carry pull M", {tuple(r.pulls) for r in records}, {('M',)})
+
+    led = ledger()
+    run_pulls([alpha], led.stage('linkedin'), apify=FakeApify({(ALPHA_LI, 'M'): big[:83]}),
+              config=CONFIG, budget=Budget(100.0, CONFIG['unit_cost_usd']))
+    led.balance()
+    check("83 (the largest firm seen) is not capped", flags_of(led, 'linkedin'), [])
+
+    led = ledger()
+    apify = FakeApify({(ALPHA_LI, 'M'): []})
+    run_pulls([alpha], led.stage('linkedin'), apify=apify, config=CONFIG,
+              budget=Budget(0.05, CONFIG['unit_cost_usd']))
+    led.balance()
+    check("M's estimate (22 x $0.0025 + $0.02) is over a $0.05 cap",
+          (reasons_of(led, 'linkedin'), len(apify.calls)),
+          ({'pull:alpha-pm.com:M': 'linkedin:budget_exceeded'}, 0))
+
+
 def test_run_pulls() -> None:
+    """The five pulls, on the rollback config: today's behaviour before M."""
     alpha = account('alpha-pm.com', 'Alpha Property Management', ALPHA_LI)
     beta = account('beta-homes.com', 'Beta Homes')
     gamma = account('gamma-rentals.com', 'Gamma Rentals', GAMMA_LI)
@@ -321,7 +430,7 @@ def test_run_pulls() -> None:
     led = ledger()
     stage = led.stage('linkedin')
     budget = Budget(100.0, CONFIG['unit_cost_usd'])
-    records, status = run_pulls([alpha, beta, gamma], stage, apify=apify, config=CONFIG,
+    records, status = run_pulls([alpha, beta, gamma], stage, apify=apify, config=LEGACY,
                                 budget=budget)
     led.balance()
     d = stage_dict(led, 'linkedin')
@@ -398,7 +507,7 @@ def test_run_pulls_budget_and_no_token() -> None:
     apify = FakeApify({(ALPHA_LI, k): [] for k in PULL_KEYS})
     led = ledger()
     budget = Budget(0.05, CONFIG['unit_cost_usd'])
-    run_pulls([alpha], led.stage('linkedin'), apify=apify, config=CONFIG, budget=budget)
+    run_pulls([alpha], led.stage('linkedin'), apify=apify, config=LEGACY, budget=budget)
     led.balance()
     stops = reasons_of(led, 'linkedin')
     check("E fits the tiny cap", stops['pull:alpha-pm.com:E'], 'linkedin:empty')
@@ -866,7 +975,8 @@ def test_read_team_pages_stops() -> None:
 
 TESTS = (
     test_name_helpers, test_linkedin_profile_url, test_record_ids, test_vocabulary_shape,
-    test_pull_inputs, test_parse_item, test_run_pulls, test_run_pulls_budget_and_no_token,
+    test_pull_inputs, test_merged_pull_config, test_parse_item, test_run_pulls_merged,
+    test_run_pulls, test_run_pulls_budget_and_no_token,
     test_urllib_get, test_model_seam, test_html_to_text, test_gather_pages_redirect,
     test_validate_rows, test_build_message, test_read_team_pages, test_read_team_pages_stops,
 )

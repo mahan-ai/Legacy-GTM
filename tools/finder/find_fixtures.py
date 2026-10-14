@@ -6,6 +6,8 @@ secrets (the dry-batch tier of `context/process/e2e-tests.md`).
     accounts.json  Attio-shaped company records (answers resolve_by)
     people.json    Attio-shaped people records (answers referencing; optional)
     linkedin.json  {company_url: {pull_key: {status, usd, items, error}}}
+                   (a page with no entry for the merged pull M answers it with
+                   the union of its five-pull entries: `FixturePersonaApify`)
     pages.json     {url: {status, url, html}}  (url = final URL, so a redirect is one entry)
     exa.json       {domain: {status, body}}    keyed by includeDomains[0] (team-page search)
     exa_company.json {domain: {status, body}}  keyed by the query (the repair's company search)
@@ -25,7 +27,7 @@ import threading
 from .http import Page, Response
 from .model import FixtureModel
 from .models import ApifyRun
-from .pulls import pull_key_for_input
+from .pulls import LEGACY_KEYS, pull_key_for_input
 
 
 def _load(directory: str, name: str, default):
@@ -89,12 +91,43 @@ class FixturePersonaApify:
                             error=f'fixture: actor {actor} is not used by find')
         company = (input.get('companies') or [None])[0]
         key = pull_key_for_input(input, self._config)
-        entry = (self._runs.get(company) or {}).get(key)
+        runs = self._runs.get(company) or {}
+        entry = runs.get(key)
+        if entry is None and key is not None and key not in LEGACY_KEYS:
+            return self._union(actor, runs)
         if entry is None:
             return ApifyRun(actor=actor, status='SUCCEEDED', items=[], usd=0.0)
         return ApifyRun(actor=actor, status=entry.get('status', 'SUCCEEDED'),
                         items=list(entry.get('items') or []), usd=float(entry.get('usd') or 0.0),
                         error=entry.get('error'))
+
+    def _union(self, actor: str, runs: dict) -> ApifyRun:
+        """A fixture written for the five pulls, answering the one merged
+        search (M, 2026-10-14) the way the live test says it does: everyone
+        the five returned, in E, L, A, O, X order, each profile once, billed
+        one start fee plus each profile at the configured prices. Any of the
+        five that failed fails the merged run (one run, one outcome); none
+        written answers empty. So one fixture serves `active` M and the
+        rollback alike."""
+        present = [runs[k] for k in LEGACY_KEYS if k in runs]
+        failed = [e for e in present if e.get('status', 'SUCCEEDED') != 'SUCCEEDED']
+        if failed:
+            return ApifyRun(actor=actor, status=failed[0]['status'], items=[],
+                            usd=float(failed[0].get('usd') or 0.0), error=failed[0].get('error'))
+        items: list[dict] = []
+        seen: set[str] = set()
+        for entry in present:
+            for item in entry.get('items') or []:
+                ident = item.get('linkedinUrl') or item.get('publicIdentifier') or item.get('id')
+                if ident and ident in seen:
+                    continue
+                if ident:
+                    seen.add(ident)
+                items.append(item)
+        unit = self._config['unit_cost_usd']
+        usd = round(unit['persona_pull_run'] + len(items) * unit['persona_profile'], 6) \
+            if present else 0.0
+        return ApifyRun(actor=actor, status='SUCCEEDED', items=items, usd=usd)
 
 
 def _fetcher(pages: dict):

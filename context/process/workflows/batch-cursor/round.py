@@ -66,7 +66,7 @@ TAKEOVER_QUIET_MIN = 30                 # another host active this recently may 
 MAX_STAGE_ATTEMPTS = 2                  # a stage that fails or is lost twice marks its batch failed
 MAX_PREPARE_LAUNCHES = 3                # a prepare process that keeps dying stops the round
 FIND_FAIL_SHARE = 0.25                  # more accounts than this with no finder report = a setup problem, not a blip
-FIND_CAP_USD = '0.50'                   # the per-account finder cap find.sh uses
+FIND_CAP_USD = '0.60'                   # the per-account finder cap find.sh uses
 POLL = 10                               # seconds between checks while next blocks
 CHILDREN: dict[int, subprocess.Popen] = {}
 

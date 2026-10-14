@@ -40,7 +40,8 @@ sequenced in a given cycle. So `find` pays only for the names of the five
 personas we contact, banks them once, and never looks up an email.
 
 **What it does.** The firm's own name and LinkedIn link off its homepage ->
-four persona LinkedIn pulls (one repair when they all come back empty) plus
+one LinkedIn people search per account, `M` (2026-10-14; one repair when it
+comes back empty) plus
 the firm's own team pages -> persona label -> merge -> a people CSV and an
 accounts CSV for `tools/ingest` (C2). No email lookup of any kind, no Attio writes. Emails
 come later, only for planner picks, through `python3 -m tools.finder
@@ -98,7 +99,7 @@ python3 -m tools.finder.test_presence                                       # th
 |---|---|---|---|---|
 | 1 | `account` | `accounts.py` | `acct:<domain>` | read the accounts file (`.txt` one account a line, `.csv` with a `company_domain` or `domain` column, or the planner's `.json` with `refill_accounts` / `accounts`) or `--account`; dedupe it; resolve each Attio company by domain and read the people Attio already holds there (`load_bank`, read only). A company with no LinkedIn page is still searched: its website can name people. If the banked-people read fails, every account stops `account:bank_read_failed` before any spend |
 | 2 | `identity` | `identity.py`, `find._identity_station` | `acct:<domain>` | fetch the homepage once (`teampage.fetch_home`, the website station reuses it); read the firm's own name (`og:site_name`, JSON-LD organisation `name`, `<title>` segments) and its company LinkedIn links; decide `name_action` (`write` / `keep` / `unverified` / `retry`, rules in the gotchas) and the page the pulls use (Attio's; the homepage's only when Attio has none). `unverified` stops `identity:unverified` (binned); `retry` (homepage not read, nothing else confirms it) stops `identity:homepage_unread` (not binned, not marked searched) on its first two days, and `identity:homepage_unread_cap` (binned) on the third (`identity.UNREAD_TRIES`, days counted from earlier run reports); the rest pass, flags say what would be corrected |
-| 3 | `linkedin` | `pulls.py`, `find._repair_step` | `pull:<domain>:<E\|L\|O\|X>`, four per account; a repair's second set `...:<key>:r` | one Apify run per company per pull, filters from `config.json` `persona_pulls`, all launched at once (`max_concurrent` 50); each pull passes or stops once; its people become records, read from each profile's current position at the account (no current position -> `label:not_current` later); a profile two pulls return is one record. When all four answer `linkedin:empty` (or all stop `linkedin:no_company_linkedin`), one repair: the homepage's one company link, else one Exa company search; a different page -> the four pulls once more on it, and their status is the account's for `result`. Never a second repair |
+| 3 | `linkedin` | `pulls.py`, `find._repair_step` | `pull:<domain>:<key>`, one per active pull (`persona_pulls.active`: today `M`, one per account; the rollback's five are E, L, A, O, X); a repair's second set `...:<key>:r` | one Apify run per company per pull, filters from `config.json` `persona_pulls`, all launched at once (`max_concurrent` 50); a pull the 3-day pull cache answers is not run (`linkedin:cached`, $0); each pull passes or stops once; its people become records, read from each profile's current position at the account (no current position -> `label:not_current` later); a profile two pulls return is one record. When every pull answers `linkedin:empty` (or all stop `linkedin:no_company_linkedin`), one repair: the homepage's one company link, else one Exa company search; a different page -> the pulls once more on it, and their status is the account's for `result`. Never a second repair |
 | 4 | `website` | `teampage.py` | `site:<domain>` | the identity station's homepage plus the usual team paths on the final host; keep pages with people words; one Exa site search when none qualify (for the site's own name when the identity station is fixing the Attio name); one cheap-model extraction call per account |
 | 5 | `extract` | `teampage.py` | `xr:<domain>:<i>`, one per extracted row | keep a row only when its name and title are written verbatim in the page text, and the title sits within 150 characters of the name with no other extracted name in between (a grid shifted by one is stopped `extract:title_not_near_name`) |
 | 6 | `label` | `persona.py` | `SourceRecord.ledger_id` | `personas.json` rules decide persona or exclusion (the model reads the account as `identity.label_account_text`: the Attio name, plus "which calls itself <site name> on its website" unless the name is kept); three kinds of row go to the cheap model: titles no rule reads, C-suite titles that need a company check (a bare "partner", "business owner", "operating / regional partner", extra words beyond the C-suite vocabulary), and LinkedIn rows whose current position is at another company. Rows the model leaves unanswered are asked once more; still unanswered, a check row stops `label:unchecked` and an unknown row `label:unclassified` (fail closed) |
@@ -120,7 +121,7 @@ spine of this path.
 | `account` | `account:no_domain` · `account:not_in_attio` · `account:bank_read_failed` | `account:duplicate_in_file` · `account:record_id_mismatch` |
 | `identity` | `identity:unverified` (binned: no pulls, no spend; Luka 2026-10-05 "just bin them") · `identity:homepage_unread` (2026-10-08: no pulls, not binned, left out of the accounts CSV so it is searched again; detail ends `(try N of 3)`) · `identity:homepage_unread_cap` (the third day the homepage was not read: binned like `unverified`, detail names the days) | `identity:name_fix` (old -> new) · `identity:linkedin_from_homepage` |
 | `icp` (the `identity` command only; `reasons.ICP_REASONS` / `ICP_FLAGS`, kept out of `FIND_STAGES`) | `icp:out_commercial` · `icp:out_hoa` · `icp:out_str` · `icp:out_not_pm` (detail = the page phrase quoted) | `icp:in_icp` · `icp:unclear` · `icp:status_set` · `icp:no_text` · `icp:not_checked` |
-| `linkedin` | `linkedin:no_company_linkedin` · `linkedin:budget_exceeded` · `linkedin:actor_failed` · `linkedin:empty` | `linkedin:capped` · `linkedin:duplicate_profile` · `linkedin:repaired` (old -> new) · `linkedin:repair_none`, both on the account's `pull:<domain>:E` row |
+| `linkedin` | `linkedin:no_company_linkedin` · `linkedin:budget_exceeded` · `linkedin:actor_failed` · `linkedin:empty` | `linkedin:capped` (the pull's cap, M's 200, or the run's charge ceiling: a firm with more people than banked) · `linkedin:cached` (answered from the pull cache, $0) · `linkedin:duplicate_profile` · `linkedin:repaired` (old -> new) · `linkedin:repair_none`, both on the account's first pull row (`pull:<domain>:M`) |
 | `website` | `website:model_unavailable` · `website:exa_failed` · `website:budget_exceeded` · `website:no_team_page` · `website:unreadable` (not one page fetch answered and Exa had nothing: a failure, bug 14) · `website:model_error` · `website:no_people` | `website:redirected` · `website:fetch_errors` · `website:exa_used` · `website:truncated` |
 | `extract` | `extract:no_title` · `extract:name_not_on_page` · `extract:title_not_on_page` · `extract:title_not_near_name` · `extract:incomplete_name` · `extract:duplicate` | `extract:site_email` (the person's own address, printed next to them; detail = the address) |
 | `label` | `label:no_name` · `label:no_title` · `label:not_current` · `label:title_noise` · `label:franchise_owner` · `label:board_or_advisor` · `label:different_company` · `label:side_business` · `label:not_target` · `label:unclassified` · `label:unchecked` | `label:model` · `label:model_disagreed` · `label:company_mismatch` |
@@ -142,8 +143,9 @@ again (`accounts:refill_needed`, people_found_at empty). The people the
 other sources found are still in the people CSV and get banked (the
 report's `incomplete_accounts` counts them in `people_found`), so the
 planner can pick them while the account waits for its re-search. The
-re-search runs all four pulls and the website again (about $0.14, the
-answered pulls included); ingest dedupes the people it finds twice.
+re-search runs the pull and the website again (about $0.08; a pull that
+answered within 3 days comes from the pull cache for $0); ingest dedupes
+the people it finds twice.
 
 
 ### The pre-check before a batch picks (2026-10-08)
@@ -294,17 +296,49 @@ predates this: a dry loop either accepts that cent or passes `--no-icp`
 
 | Spend | Unit | Measured / estimated |
 |---|---|---|
-| LinkedIn persona pulls | Short mode ~$0.004 a profile + ~$0.01 a run, four runs an account | **~$0.14 an account**, measured 2026-10-05. Big firms with E/L/O at 15 (2026-10-12): $0.39 for adara, styl and tipton together (~$0.13 each) against $0.73 on 10-09 at 50 (`runs/2026-10-12-cap-dry-1012.json`) |
+| LinkedIn people search (M, since 2026-10-14) | one run an account: $0.02 start fee + $0.0025 a Short profile (true prices, 2026-10-14 audit) | **about $0.02 + about 22 profiles x $0.0025 = about $0.075 an account** (about 12 profiles at 11-50 employees, 32 at 51-250; largest seen 83). Live test, 20 accounts: $6.21 per 100 accounts projected at the round's size mix against $12.38 for the five pulls (`context/research/people-search-v2-2026-10-14.md`) |
+| The five pulls (rollback) | five runs an account, same prices | about $0.12 an account; start fees were 80% of it |
+| Pull cache hit | a page, pull and filters searched within 3 days | $0 (the run that fetched it carries the bill) |
 | Exa site search | ~$0.01, only when no usual page names people | estimate |
-| Repair on empty | one Exa company search ($0.007, `exa_company`) when all four pulls are empty and the homepage has no other page; then ~$0.04-0.14 of pulls if a page is found | estimate |
+| Repair on empty | one Exa company search ($0.007, `exa_company`) when the pulls are empty and the homepage has no other page; then about $0.075 of pull if a page is found | estimate |
 | Team-page extraction | one cheap-model call an account | about a cent an account |
 | Persona model tail | per title the rules cannot decide | fractions of a cent per title |
 
 The budget gate prices each pull from `persona_pulls.expected_profiles`
-(the 10-05 per-account means, rounded up) before launching it, then
-charges the real `usageTotalUsd` (or the item-count floor, whichever is
-larger). A pull that returns more people than expected still completes, so
-`--cap-usd` is a soft cap.
+(M: 22, the live test's mean; the five: the 10-05 per-account means,
+rounded up) before launching it, then charges what Apify billed (or the
+start fee plus the item-count floor when it reported nothing). A pull that
+returns more people than expected still completes, so `--cap-usd` is a
+soft cap; the hard one is each run's `maxTotalChargeUsd` (what is left of
+the budget). M's worst case is $0.52 (200 profiles + the fee): at find.sh's
+`--cap-usd 0.50` a 200-person firm reaches the ceiling first (at about 192),
+and the row flags `linkedin:capped` with the reason. A run counts as at its
+ceiling when one more profile would not have fit (`run.usd` + $0.0025 >
+ceiling): Apify stops before the profile that would go over, so the bill
+lands up to one profile under it. **Rule: the per-account cap is at least
+M's worst case + $0.03** ($0.55; $0.60 recommended), so a full M still
+leaves room for the Exa site search and the repair's Exa company search.
+
+**The pull cache** (2026-10-14; `pulls.py`). 32% of Apify spend from 10-12
+to 10-14 was relaunches searching the same company page again. Every live
+single run that SUCCEEDED with people, below its charge ceiling, is
+written to the run's own `runs/<date>-<label>-pulls.jsonl` (prepull's entry
+format: page + pull key + filter hash; items without `_meta`), just before
+the report, so both batch systems commit it with the batch's run files. Any
+later `find` that searches the same page with the same pull and filters
+within `persona_pulls.cache_ttl_days` (3) takes the people from there:
+no run, $0, `linkedin:cached` (the detail names the run and the label that
+was billed). Batching does not need to be on. Not cached: an empty answer
+(a re-run costs $0.02 and a blank may be LinkedIn's), a failed run, a run
+at its ceiling, anything a fixture or stand-in client returned. A repair
+searches another page, so it misses. Files are written aside and renamed
+(a reader never sees half a file, and a failed write leaves no aside
+file); a corrupt or foreign file, or an entry filed under an id its own
+page, key and filters do not make, is skipped. The `.jsonl` suffix keeps
+the cache out of every `*-<B>-find-<slug>*.json` report glob of both batch
+systems (the legacy `*-pulls.json` name is still read). Changing `active`
+or a pull's filters changes the filter hash, so the old entries simply stop
+matching. `cache_ttl_days` 0 turns the cache off (nothing read or written).
 
 
 ### Gotchas (find path)
@@ -433,11 +467,27 @@ larger). A pull that returns more people than expected still completes, so
 - **`companyBatchMode` is snake_case `one_by_one`** (2026-10-05), not
   camelCase. Copy the value from `config.json`, never retype it.
 - **The actor needs top-level `maxItems` besides `maxItemsPerCompany`.**
-  It honours only one of them per batch mode, so both are set. Since
-  2026-10-12 E, L and O are 15 (`persona_pulls.common`) and X keeps 50 in
-  its own block: a big firm's L pull returned dozens of leasing agents
-  the loop never works (one person per level per account per cycle).
-- **X excludes seniority 310/320** so it never pays twice for E's people.
+  It honours only one of them per batch mode, so both are set. M sets both
+  to 200 in its own block (`persona_pulls.common`'s 15 is the rollback's E
+  and O limit; X keeps 50 and L 10, A 5 in theirs).
+- **One search, not five (Luka, 2026-10-14: "approved for future batches,
+  expecting 50% cost savings").** LinkedIn reads a `jobTitles` list as "any
+  of these", so M = L's + A's + X's titles + "Operations" + "Leasing" + CIO,
+  CMO, CTO, EVP, Executive VP, Proprietor, Presidente, Propietario (48,
+  de-duplicated in that order) returns who the five returned. No
+  `seniorityLevelIds`, no exclusions (the seniority filters are what lost
+  people when batched), one company a run. Live test of 20 accounts: 90 of
+  90 L3/L4, 98% of the people at the firm, 0 new wrong attributions; the E
+  backstop recovered nobody, so there is none. Labelling is by title only,
+  so who is a target is unchanged; property and community managers still
+  stop `label:not_target`. Agents are no longer cut to 5 a firm: everyone
+  found is banked, and the 200 cap never binds (largest firm seen 83).
+  Rollback: `persona_pulls.active` back to `["E", "L", "A", "O", "X"]` in
+  `config.json` and `config.py`, nothing else (`test_find`'s rollback
+  fixture batch holds the five-pull behaviour). The rollback keeps the
+  3-day pull cache; `cache_ttl_days` 0 as well gives the exact
+  pre-2026-10-14 live behaviour.
+- **(Rollback) X excludes seniority 310/320** so it never pays twice for E's people.
   X still matches "Vice President" titles on purpose: excluding them saved
   126 profiles but lost 5 of 63 executives on 10-05.
 - **Short mode returns URN profile URLs (`/in/ACwAA...`), not public
@@ -501,7 +551,9 @@ larger). A pull that returns more people than expected still completes, so
 `--fixtures DIR` replaces every outside service with a file in DIR
 (`find_fixtures.py`): `accounts.json` (Attio-shaped companies, read by
 `resolve_by`), `people.json` (Attio-shaped banked people, read by
-`referencing`; optional), `linkedin.json` (`{company_url: {pull_key: run}}`),
+`referencing`; optional), `linkedin.json` (`{company_url: {pull_key: run}}`;
+a page with no `M` entry answers M with the union of its five-pull entries,
+each profile once, so one fixture serves M and the rollback),
 `pages.json` (`{url: {status, url, html}}`, keyed by final URL so a
 redirect is one entry), `exa.json` (`{domain: {status, body}}`) and
 `model.json` (`{extract: {domain: [rows]}, labels: {title: label}}`) and

@@ -45,7 +45,12 @@ from .budget import Budget
 from .models import (Account, SourceRecord, bare_domain, linkedin_profile_url, match_name_key,
                      name_key, split_name)
 from .persona import level_for, persona_for_title
-from .pulls import PULL_KEYS, parse_item, pull_row_id
+from .pulls import LEGACY_KEYS, parse_item, pull_row_id
+
+# treg answers the five persona rows of 2026-10-12 whatever
+# `persona_pulls.active` says: its persona-to-row map (_KEY_FOR_PERSONA) is
+# built on them. `find._pull_keys` reads this for a `--source treg` run.
+TREG_KEYS = LEGACY_KEYS
 
 # Persona -> the pull key its people would have come back under.
 _KEY_FOR_PERSONA = {
@@ -453,12 +458,12 @@ def run_pulls(accounts: list[Account], stage, *, treg, config: dict, budget: Bud
     """`pulls.run_pulls`' contract on treg (module docstring). `stats`, when
     given, receives per-account vendor detail for the run report."""
     cfg = config['treg_people']
-    rows_ids = [(a, k) for a in accounts for k in PULL_KEYS]
+    rows_ids = [(a, k) for a in accounts for k in TREG_KEYS]
     stage.arrive([pull_row_id(a, k, suffix) for a, k in rows_ids])
     status: dict[str, dict[str, str]] = {a.domain: {} for a in accounts}
 
     def stop_all(account: Account, reason: str, detail: str = '') -> None:
-        for key in PULL_KEYS:
+        for key in TREG_KEYS:
             stage.stop(pull_row_id(account, key, suffix), reason, detail=detail)
             status[account.domain][key] = reason
 
@@ -520,7 +525,7 @@ def run_pulls(accounts: list[Account], stage, *, treg, config: dict, budget: Bud
 
         account_records, twins = _collapse_variants(list(by_id.values()))
         answered = any(s == 'answered' for s in res['status'].values())
-        for key in PULL_KEYS:
+        for key in TREG_KEYS:
             row_id = pull_row_id(account, key, suffix)
             # E (the seniority pull) and X (owner titles) are both C-suite here:
             # one search answers both, the records count once, under X

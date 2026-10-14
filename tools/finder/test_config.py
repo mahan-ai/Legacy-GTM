@@ -36,6 +36,18 @@ def test_default_matches_file() -> None:
                                      costs['enrow_find']), (0.02, 0.019, 0.017))
     check('13 team-page paths', len(config.DEFAULT['team_pages']['paths']), 13)
     check('finder order', config.DEFAULT['finder_order'][-2:], ['icypeas', 'enrow'])
+    pulls = config.DEFAULT['persona_pulls']
+    check('the one merged search is active (Luka, 2026-10-14)', pulls['active'], ['M'])
+    check("M: 48 titles, a 200 cap, no seniority or exclusion filter",
+          (len(pulls['pulls']['M']['jobTitles']), pulls['pulls']['M']['maxItems'],
+           pulls['pulls']['M']['maxItemsPerCompany'], sorted(pulls['pulls']['M'])),
+          (48, 200, 200, ['jobTitles', 'maxItems', 'maxItemsPerCompany']))
+    check('the five pulls stay defined for the rollback',
+          [k for k in ('E', 'L', 'A', 'O', 'X') if k in pulls['pulls']
+           and k in pulls['expected_profiles']], ['E', 'L', 'A', 'O', 'X'])
+    check('M priced at 22 profiles', pulls['expected_profiles']['M'], 22)
+    check('pull cache kept 3 days; batching stays off',
+          (pulls['cache_ttl_days'], pulls['batch']['enabled']), (3, False))
 
 
 def test_broken_file_raises() -> None:
@@ -59,6 +71,13 @@ def test_broken_file_raises() -> None:
         check('a partial file still merges onto DEFAULT',
               (merged['unit_cost_usd']['verify'], merged['unit_cost_usd']['enrow_find'],
                merged['roster_cap']), (0.003, 0.017, 50))
+        with open(path, 'w') as f:
+            f.write('{"persona_pulls": {"active": ["E", "L", "A", "O", "X"]}}')
+        rolled = config.load(path)['persona_pulls']
+        check('the rollback is one line: active back to the five, the pulls kept',
+              (rolled['active'], sorted(rolled['pulls']), rolled['actor']),
+              (['E', 'L', 'A', 'O', 'X'], ['A', 'E', 'L', 'M', 'O', 'X'],
+               'harvestapi~linkedin-company-employees'))
 
 
 TESTS = (test_default_matches_file, test_broken_file_raises)

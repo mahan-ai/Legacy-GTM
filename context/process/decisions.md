@@ -676,3 +676,25 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Timezone:** Europe/Belgrade. Sends stay inside the recipient's 9-17 and the seat's 07-23.
 - **Registered at 0 invites/day.** Pending Luka: his lanes, his copy voice, and his daily number.
 - Alerts name him as "Filip" (`alerts.ownerDisplay`); before this they would have read as Luka.
+
+## 2026-10-14 — People search: one merged title search per company (Luka)
+- Luka: "very well. this is approved then for future batches. i'm expecting 50% cost savings then."
+- **What changes:** the finder's 5 LinkedIn searches per company (E, L, A, O, X) become ONE
+  search per company, `M`. It carries 48 job titles: today's L, A and X titles, plus
+  "Operations" and "Leasing", plus 8 executive spellings. It has no seniority filter and no
+  exclusions, uses one company per run, and caps at 200.
+- **No E backstop.** It recovered nobody in the live test.
+- **Agents are no longer capped at 5 per firm at search level.** They're all banked ("bank
+  everyone found"). This replaces the letter of the 10-12 L/A split: agents can't crowd out a
+  leasing manager, because a single search returns everyone up to 200, and the most observed
+  is 83. Luka chose the 50% version over keeping a separate agent search, which saves about 42%.
+- **Not batched across companies.** Batching failed its 10-14 test (85% recall). The merged
+  search with 10 companies per run had a silent drop between result pages, which a skeptic
+  confirmed.
+- **Evidence:** `context/research/people-search-v2-2026-10-14.md`. Live test on 20 accounts:
+  L3/L4 90/90, 98% of the people at each firm, 0 new wrong attributions. Projected cost about
+  $6.20 per 100 accounts, against $12.38 measured on cursor-oct14a.
+- **Rollback is one line:** `persona_pulls.active` in `tools/finder/config.json`.
+- **Open for Luka:** the Apify account's monthly usage limit is $199, and $144.45 was used by
+  10-14 (cycle 10-06..11-05). Also, whether to stay on the Scale plan ($199/month of prepaid
+  usage that lapses) or move to Starter, which depends on monthly search volume.

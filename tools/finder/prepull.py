@@ -15,8 +15,10 @@ What it does, read only everywhere but its two files:
 1. reads the list (`<batch label> <domain>` a line) and looks each account
    up in Attio (`accounts.load_for_find`, a dry-run client): its company
    `linkedin` value, the page the finder's pulls use first;
-2. for each pull in `persona_pulls.batch.keys` (never A: its 5-a-company
-   cap is the only cap that binds, and a batch has no per-company cap) runs
+2. for each pull in `persona_pulls.batch.keys` that is also active
+   (`persona_pulls.active`; none left exits 2 before any spend; never A: its
+   5-a-company cap is the only cap that binds, and a batch has no
+   per-company cap) runs
    the actor over chunks of up to `chunk` pages (`pulls.batched_input`),
    each run started with `maxTotalChargeUsd` at its worst case;
 3. reads each run's log (a GET): a page whose slug was "not found" is
@@ -25,7 +27,7 @@ What it does, read only everywhere but its two files:
    (`pulls.learn_ids`: the Bridge Homes CEO the E run lists under "GOAL
    Property Services" is claimed by the id Bridge's leasing manager carries
    in the L run), attributes every item to a page (`pulls.attribute`) and
-   writes `runs/<date>-<label>-pulls.json`: an entry per (page, pull,
+   writes `runs/<date>-<label>-pulls.jsonl`: an entry per (page, pull,
    filters) with the page's items, the run id, fetched_at and the page's
    share of the run's real cost (its items' profiles, plus the start fee
    split evenly over the run's pages), for reading only.
@@ -59,7 +61,6 @@ nothing, calls nothing.
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import re
 import sys
@@ -219,8 +220,20 @@ def prepull(*, list_path: str, label: str, cap_usd: float | None = None,
     started = _iso(clock)
     directory = runs_directory if runs_directory is not None else report_mod.runs_dir('finder')
     unit = cfg['unit_cost_usd']
+    # Only the pulls `find` runs (`persona_pulls.active`): an entry for any
+    # other key is paid for and never read (since 2026-10-14 only M is on).
+    try:
+        active = pulls_mod.active_keys(cfg)
+    except ValueError as error:
+        print(f'[prepull] {error}', file=sys.stderr)
+        return 2, {}
     keys = list(dict.fromkeys(k for k in batch.get('keys') or []
-                              if k in pulls_cfg['pulls'] and k != 'A'))
+                              if k in pulls_cfg['pulls'] and k != 'A' and k in active))
+    if not keys:
+        print(f"[prepull] persona_pulls.batch.keys {list(batch.get('keys') or [])!r} names no "
+              f"active pull (persona_pulls.active {list(active)!r}, A never batches): nothing "
+              f"run; batched entries for those pulls would never be read", file=sys.stderr)
+        return 2, {}
     chunk = max(1, min(int(batch.get('chunk') or ACTOR_MAX_COMPANIES), ACTOR_MAX_COMPANIES))
     ttl_days = float(batch.get('ttl_days', 3))
     apify, read_log = clients['apify'], clients.get('read_log') or (lambda run_id: None)
@@ -261,17 +274,12 @@ def prepull(*, list_path: str, label: str, cap_usd: float | None = None,
 
     if entries and not ledger_errors and crash is None:
         os.makedirs(directory, exist_ok=True)
-        cache_path = _cache_path(directory, started[:10], label)
-        # Written aside then renamed: a finder of the other batch system
-        # globbing *-pulls.json at this moment never reads half a file (it
-        # would skip it and pay for every pull again). The aside name does
-        # not end in -pulls.json, so no finder ever globs it.
-        aside = f'{cache_path}.tmp'
-        with open(aside, 'w') as f:
-            json.dump({'kind': 'finder-pulls-cache', 'label': label, 'written': _iso(
-                now or datetime.now(timezone.utc)), 'ttl_days': ttl_days, 'entries': entries}, f)
-            f.write('\n')
-        os.replace(aside, cache_path)
+        # Written aside then renamed (`pulls.write_cache`): a finder of the
+        # other batch system globbing *-pulls.jsonl at this moment never
+        # reads half a file, and a failed write leaves no aside file behind.
+        cache_path = pulls_mod.write_cache(
+            _cache_path(directory, started[:10], label), entries, label=label,
+            ttl_days=ttl_days, written=_iso(now or datetime.now(timezone.utc)))
 
     billed = round(sum(r['billed_usd'] for r in runs), 6)
     allocated = round(sum(e['usd'] for e in entries.values()), 6) if cache_path else 0.0
@@ -579,7 +587,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--list', required=True, dest='list_path',
                         help="find.sh's list: '<batch label> <domain>' a line")
     parser.add_argument('--label', required=True,
-                        help='names the outputs: runs/<date>-<label>-pulls.json and the report')
+                        help='names the outputs: runs/<date>-<label>-pulls.jsonl and the report')
     parser.add_argument('--cap-usd', type=float, default=None, dest='cap_usd',
                         help="spend cap; default the sum of every run's worst case")
     parser.add_argument('--runs-dir', default=None, dest='runs_dir', help=argparse.SUPPRESS)
