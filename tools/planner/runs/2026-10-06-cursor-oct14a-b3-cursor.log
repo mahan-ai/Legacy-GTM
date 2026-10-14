@@ -443,3 +443,15 @@ contact: 5 rounds, $0.67 of $2.00, 45 found
 TASK write: 2 prompt file(s)
   tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-01.md
   tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-02.md
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-judge   [2026-10-14T01:13:14Z]
+
+$ /usr/bin/python3 -u -m tools.research ingest write /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/responses/write-01.json /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/responses/write-02.json --run 2026-10-14-cursor-oct14a-b3-hooks   [2026-10-14T01:13:14Z]
+write  arrived 11  passed 11  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare judge --run 2026-10-14-cursor-oct14a-b3-hooks   [2026-10-14T01:13:14Z]
+/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-01.md
+/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-02.md
+exa: $0.15 total, $0.014/person (target $0.20), not adapted
+[exit 0]

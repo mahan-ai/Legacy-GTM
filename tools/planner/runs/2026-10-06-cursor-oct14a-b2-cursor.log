@@ -471,3 +471,23 @@ batch cursor-oct14a-b2 | stage hooks-judge: done | next stage: finish
 contact: 5 rounds, $0.61 of $2.00, 45 found
 TASK judge: 1 prompt file(s)
   tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/judge-01.md
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-14T01:13:14Z]
+
+$ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/responses/judge-01.json --run 2026-10-14-cursor-oct14a-b2-hooks   [2026-10-14T01:13:14Z]
+judge  arrived 9  passed 8  stopped 1  BALANCED
+-- judge stopped, by reason --
+  judge:hold  (1)  7fd5867e-d5e2-4d8e-a2b4-344214f121d6
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/responses/openers-01.json /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/responses/openers-02.json /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/responses/openers-03.json --run 2026-10-14-cursor-oct14a-b2-openers   [2026-10-14T01:13:14Z]
+run 2026-10-14-cursor-oct14a-b2-openers
+openers /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b2-openers-openers.json  (21 passed)
+openers  arrived 45  passed 21  stopped 24  BALANCED
+-- openers stopped, by reason --
+  openers:held  (12)  7fd5867e-d5e2-4d8e-a2b4-344214f121d6, a5ea515a-a631-426e-9e58-9a90c863bebb, 43970dce-34a7-448a-a042-4ab116d87b35, 4662cf23-dbf5-46e4-a8f6-d6d73b9f83b9, 654779fa-57ad-4bb4-8337-0dd83559e7df
+  openers:not_sales  (12)  09996e4c-05aa-4492-99c1-fb61333d746a, 3adee46f-2407-4a93-a1df-5bfac6e0c437, 096b23db-6094-4ad8-ae34-45e1707f069a, 210ffd8e-79be-491d-a0c5-6baf536a0e7a, 6e33a81f-f7bc-4f5a-a007-7b034b08c732
+report /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b2-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-14-cursor-oct14a-b2-openers --apply   [2026-10-14T01:13:14Z]

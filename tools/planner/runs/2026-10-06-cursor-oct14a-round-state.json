@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-13T23:00:27Z",
- "updated": "2026-10-14T01:03:44Z",
+ "updated": "2026-10-14T01:13:14Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct14a-b2-cursor-state.json",
@@ -32,24 +32,10 @@
  },
  "runs": {
   "b1": {
-   "stage": "hooks-write",
-   "pid": 48300,
-   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
-   "started": "2026-10-14T01:01:54Z",
-   "attempts": {
-    "prepare": 1,
-    "contact": 1,
-    "contact2": 1,
-    "hooks-write": 1
-   },
-   "failed": false,
-   "error": null
-  },
-  "b2": {
    "stage": "hooks-judge",
-   "pid": 48301,
+   "pid": 52990,
    "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
-   "started": "2026-10-14T01:01:54Z",
+   "started": "2026-10-14T01:13:14Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
@@ -60,29 +46,47 @@
    "failed": false,
    "error": null
   },
-  "b3": {
-   "stage": "hooks-write",
-   "pid": 48302,
+  "b2": {
+   "stage": "finish",
+   "pid": 52991,
    "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
-   "started": "2026-10-14T01:01:54Z",
+   "started": "2026-10-14T01:13:14Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
     "contact2": 1,
-    "hooks-write": 1
+    "hooks-write": 1,
+    "hooks-judge": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b3": {
+   "stage": "hooks-judge",
+   "pid": 52992,
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "started": "2026-10-14T01:13:14Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1
    },
    "failed": false,
    "error": null
   },
   "b4": {
-   "stage": "contact2",
-   "pid": 48303,
+   "stage": "hooks-write",
+   "pid": 52993,
    "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
-   "started": "2026-10-14T01:01:54Z",
+   "started": "2026-10-14T01:13:14Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
-    "contact2": 1
+    "contact2": 1,
+    "hooks-write": 1
    },
    "failed": false,
    "error": null

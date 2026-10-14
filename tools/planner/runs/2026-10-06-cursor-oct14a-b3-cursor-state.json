@@ -49,6 +49,13 @@
    "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
    "pid": 48302,
    "ended": "2026-10-14T01:01:54Z"
+  },
+  "hooks-judge": {
+   "status": "done",
+   "started": "2026-10-14T01:13:14Z",
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "pid": 52992,
+   "ended": "2026-10-14T01:13:14Z"
   }
  },
  "facts": [
@@ -76,15 +83,15 @@
  ],
  "tasks": [
   {
-   "kind": "write",
+   "kind": "judge",
    "prompts": [
-    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-01.md",
-    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-02.md"
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-01.md",
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-02.md"
    ]
   }
  ],
- "next": "hooks-judge",
- "current": "hooks-write",
+ "next": "finish",
+ "current": "hooks-judge",
  "contact": {
   "rounds": 5,
   "rounds_attempted": 5,
@@ -172,7 +179,7 @@
  },
  "summary": {},
  "created": "2026-10-13T23:00:27Z",
- "updated": "2026-10-14T01:01:54Z",
+ "updated": "2026-10-14T01:13:14Z",
  "p2_picks": 58,
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct14a-b3-uncovered-facts-needed.json",
  "uncovered": 0,
@@ -194,6 +201,10 @@
    "write": [
     "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-01.md",
     "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-02.md"
+   ],
+   "judge": [
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-01.md",
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-02.md"
    ]
   }
  }
