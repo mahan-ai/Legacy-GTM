@@ -1,0 +1,374 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-14-loop-oct14-precheck",
+ "label": "loop-oct14-precheck",
+ "started": "2026-10-14T14:54:51Z",
+ "ended": "2026-10-14T14:55:23Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "identity",
+   "input": "identity",
+   "arrived": 65,
+   "passed": 47,
+   "stopped": [
+    {
+     "id": "acct:2",
+     "reason": "identity:nothing_to_write",
+     "detail": "e39e52a7-5ed4-40fe-9e7a-981a676e68b6 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:20",
+     "reason": "identity:nothing_to_write",
+     "detail": "f09c7dc2-0075-41f6-b2c7-bfb03a596303 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:23",
+     "reason": "identity:nothing_to_write",
+     "detail": "f1fe07a6-150c-477c-a14d-3a265dad5a58 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:25",
+     "reason": "identity:nothing_to_write",
+     "detail": "f5c7e3d3-2f02-4a97-9ec5-41f5ff09e26c name keep, linkedin keep"
+    },
+    {
+     "id": "acct:28",
+     "reason": "identity:nothing_to_write",
+     "detail": "f7ae316d-2f0f-44ce-b23f-3fb82ad53bb2 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:29",
+     "reason": "identity:nothing_to_write",
+     "detail": "f7db1469-25b8-4a13-83c7-1feccd356826 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:30",
+     "reason": "identity:nothing_to_write",
+     "detail": "f7fc3106-3bcf-4bd2-91c8-cf9865c2500b name keep, linkedin keep"
+    },
+    {
+     "id": "acct:31",
+     "reason": "identity:nothing_to_write",
+     "detail": "ec066e46-61d2-43ce-973f-1063d924fe25 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:35",
+     "reason": "identity:nothing_to_write",
+     "detail": "efb77fb7-6624-4888-89d1-59a35c9b01b1 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:38",
+     "reason": "identity:nothing_to_write",
+     "detail": "f1330628-c859-4e5b-8757-0c5f48a8ca13 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:41",
+     "reason": "identity:nothing_to_write",
+     "detail": "f15241ca-a83c-4cfd-8c56-e143ce00967a name keep, linkedin keep"
+    },
+    {
+     "id": "acct:43",
+     "reason": "identity:nothing_to_write",
+     "detail": "f2654bfd-bb5c-4273-8374-46ed77ffa0ae name keep, linkedin none"
+    },
+    {
+     "id": "acct:49",
+     "reason": "identity:nothing_to_write",
+     "detail": "f56b2bfa-f4de-47fb-89e9-4af1f0437bb0 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:50",
+     "reason": "identity:nothing_to_write",
+     "detail": "f589fd16-bc3d-4b22-b4ca-417e0f63a140 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:52",
+     "reason": "identity:nothing_to_write",
+     "detail": "f760f9bc-108f-4586-a594-3b914913d567 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:53",
+     "reason": "identity:nothing_to_write",
+     "detail": "f777f54b-3454-4266-b4eb-3ca0dcdba466 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:60",
+     "reason": "identity:nothing_to_write",
+     "detail": "fa87e60d-100e-4a63-8293-008f9f59541d name keep, linkedin keep"
+    },
+    {
+     "id": "acct:63",
+     "reason": "identity:nothing_to_write",
+     "detail": "fbdda566-a237-46c5-adda-f0d0b2464e26 name keep, linkedin keep"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:0",
+     "reason": "identity:icp_set",
+     "detail": "e2bd37a9-d54c-44b6-bca2-5b1de742ac2a icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:1",
+     "reason": "identity:icp_set",
+     "detail": "e37ad8c8-e21e-41f4-9534-fc4e013bca57 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:3",
+     "reason": "identity:icp_set",
+     "detail": "e476725d-ef54-40ea-973a-f2ce4c359f05 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:4",
+     "reason": "identity:icp_set",
+     "detail": "e5574b35-3e43-440c-ac00-70e6b40d63dd icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:5",
+     "reason": "identity:icp_set",
+     "detail": "e572e6a6-38a9-45bc-a450-e6be32e6a728 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:6",
+     "reason": "identity:name_fixed",
+     "detail": "e5b9e360-65f1-4fde-917c-9bbba7fc2827 C+c Apartment Management -> CCManagers"
+    },
+    {
+     "id": "acct:6",
+     "reason": "identity:icp_set",
+     "detail": "e5b9e360-65f1-4fde-917c-9bbba7fc2827 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:7",
+     "reason": "identity:icp_set",
+     "detail": "e6632e86-2d7d-4b55-b2a7-bd52a7ed4783 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:8",
+     "reason": "identity:icp_set",
+     "detail": "e6cd0a98-e22e-4c7c-8a6e-4447b4dfec61 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:9",
+     "reason": "identity:icp_set",
+     "detail": "e7724e00-8a35-46f0-b48c-eb1dfa4d789f icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:10",
+     "reason": "identity:icp_set",
+     "detail": "e8e21f98-af3b-4581-bbfd-7c96aa39c116 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:11",
+     "reason": "identity:icp_set",
+     "detail": "ecac9e28-c0fc-4e5f-8708-33b331d49ac6 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:12",
+     "reason": "identity:icp_set",
+     "detail": "ed031a82-3c52-4edb-b73b-f0ae2ba9d75f icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:13",
+     "reason": "identity:icp_set",
+     "detail": "ed3d995e-0357-4109-b23a-9b10b9bb8e54 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:14",
+     "reason": "identity:icp_set",
+     "detail": "ee8ba7d2-0cc6-4579-bc90-80c86c2feeda icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:15",
+     "reason": "identity:icp_set",
+     "detail": "eef3eadf-ba79-443e-9637-aaf55340e5d6 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:16",
+     "reason": "identity:icp_set",
+     "detail": "efa89eeb-5c70-44cf-b18a-d56a6fec4d7e icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:17",
+     "reason": "identity:icp_set",
+     "detail": "f026099c-6533-499a-b329-54c0598dcce3 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:18",
+     "reason": "identity:icp_set",
+     "detail": "f08b1d3e-9853-47c2-a04c-ea4b2159b3a2 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:19",
+     "reason": "identity:icp_set",
+     "detail": "f08ceaa8-c284-43d7-9d2b-accb7db585f8 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:21",
+     "reason": "identity:icp_set",
+     "detail": "f1179a65-0e42-4883-8dbc-44ab64778723 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:22",
+     "reason": "identity:icp_set",
+     "detail": "f1ad6998-4b83-4412-bb6c-04a4c403e327 icp_status - -> Out - Not PM (out_not_pm)"
+    },
+    {
+     "id": "acct:24",
+     "reason": "identity:icp_set",
+     "detail": "f3095675-fe42-4ea9-a2c8-8ec0c82c763b icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:26",
+     "reason": "identity:icp_set",
+     "detail": "f5e198f0-689f-4eed-b699-3af74af9daef icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:27",
+     "reason": "identity:icp_set",
+     "detail": "f653136d-f46b-4a14-a8e6-7863cef494e6 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:32",
+     "reason": "identity:icp_set",
+     "detail": "ecc912b5-9aca-4416-81d2-86573b628348 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:33",
+     "reason": "identity:icp_set",
+     "detail": "ed3e3c3f-a578-4893-a309-61cb4b2412d7 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:34",
+     "reason": "identity:icp_set",
+     "detail": "ed6069a5-a6ea-49e9-b541-38648aa7a463 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:36",
+     "reason": "identity:icp_set",
+     "detail": "efe0f3d2-636e-4fa6-bf0f-cdfe5b3e1389 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:37",
+     "reason": "identity:icp_set",
+     "detail": "f0c75992-15e3-4731-8ffb-38855a98cf6f icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:39",
+     "reason": "identity:icp_set",
+     "detail": "f140e41c-36ea-4d39-91bd-2dbb83c5d0aa icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:40",
+     "reason": "identity:icp_set",
+     "detail": "f143c7bb-7847-41e1-b5eb-2c3af40eff8c icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:42",
+     "reason": "identity:icp_set",
+     "detail": "f1a15355-4a2f-489f-bbe3-5bf532a6e9be icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:44",
+     "reason": "identity:icp_set",
+     "detail": "f271a406-d159-414a-bd0c-8ea1eb0b5460 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:45",
+     "reason": "identity:icp_set",
+     "detail": "f2b25a46-94a9-4521-a0b7-7ab51dec6429 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:46",
+     "reason": "identity:icp_set",
+     "detail": "f30080b0-b6a9-4e1c-83b8-59ea6a6ed972 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:47",
+     "reason": "identity:icp_set",
+     "detail": "f327dbf4-3bb6-44dd-8148-1f66193aceff icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:48",
+     "reason": "identity:icp_set",
+     "detail": "f4c27bfd-9797-4008-b6d9-6908eb96535f icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:51",
+     "reason": "identity:icp_set",
+     "detail": "f6a7171b-237b-442a-b714-aa33c7ada959 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:54",
+     "reason": "identity:icp_set",
+     "detail": "f8618d1c-9d9e-49cf-9b3e-f0e59b0d6cfa icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:55",
+     "reason": "identity:icp_set",
+     "detail": "f861a8d9-210b-4384-8dae-900816fc758b icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:56",
+     "reason": "identity:icp_set",
+     "detail": "f891b7ec-4526-4bd2-85a8-0bb56d9818f1 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:57",
+     "reason": "identity:icp_set",
+     "detail": "f979bc68-e62f-40f3-a83a-f24d2e315511 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:58",
+     "reason": "identity:icp_set",
+     "detail": "f9ee18fc-1b60-478e-ad07-b6027ff3c4dc icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:59",
+     "reason": "identity:icp_set",
+     "detail": "fa0e7dff-70f5-47a3-a336-1614baac4a93 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:61",
+     "reason": "identity:icp_set",
+     "detail": "fafa9568-c997-4a80-b9ee-675cee0f3d4f icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:62",
+     "reason": "identity:icp_set",
+     "detail": "fb4726ad-edae-4895-8120-61b0d21c2643 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:64",
+     "reason": "identity:icp_set",
+     "detail": "fc4e8e9c-bfd4-409f-b701-86503a0b203b icp_status - -> In ICP (in_icp)"
+    }
+   ],
+   "seconds": 31.816
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 31.816,
+  "by_stage": {
+   "identity": 31.816
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity": {
+   "accounts": 65,
+   "written": 47,
+   "names_fixed": 1,
+   "linkedins_fixed": 0,
+   "binned": 0,
+   "icp_set": 47,
+   "stale": 0,
+   "by_reason": {
+    "identity:nothing_to_write": 18
+   }
+  }
+ }
+}

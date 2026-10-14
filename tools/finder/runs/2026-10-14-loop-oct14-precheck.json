@@ -1,0 +1,491 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-precheck",
+ "label": "loop-oct14-precheck",
+ "started": "2026-10-14T14:09:43Z",
+ "ended": "2026-10-14T14:54:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 66,
+   "passed": 65,
+   "stopped": [
+    {
+     "id": "acct:215-management-inc.ueniweb.com",
+     "reason": "account:no_domain",
+     "detail": "215-management-inc.ueniweb.com"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 65,
+   "passed": 65,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:ccmanagers.com",
+     "reason": "identity:name_fix",
+     "detail": "C+c Apartment Management -> CCManagers"
+    }
+   ],
+   "seconds": 16.405
+  },
+  {
+   "name": "icp",
+   "arrived": 65,
+   "passed": 54,
+   "stopped": [
+    {
+     "id": "acct:trinityproperty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Property Management Company for Commercial Real Estate\""
+    },
+    {
+     "id": "acct:embarcaderocapitalpartners.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"creative workplace environments\""
+    },
+    {
+     "id": "acct:westfin.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Westwood Financial is a fully integrated owner/operator of high-quality retail shopping centers.\""
+    },
+    {
+     "id": "acct:wrightrunstad.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"office and mixed-use environments\""
+    },
+    {
+     "id": "acct:ebaldc.org",
+     "reason": "icp:out_not_pm",
+     "detail": "\"East Bay Asian Local Development Corporation\""
+    },
+    {
+     "id": "acct:reynoldsandbrown.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Commercial real estate development and management in the SF East Bay and Northern California since 1968. Office, industrial, retail, loft, and land.\""
+    },
+    {
+     "id": "acct:mspcommercial.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Offering Healthcare Real Estate Expertise to medical specialty providers\""
+    },
+    {
+     "id": "acct:basserkaufman.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Best in Class Retail for Over 60 Years\""
+    },
+    {
+     "id": "acct:stggroup.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"over 5 million square feet of office, retail and industrial properties.\""
+    },
+    {
+     "id": "acct:mca-realty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"MCA Realty is a full service commercial real estate investment firm specializing in the acquisition, operation and management of commercial properties.\""
+    },
+    {
+     "id": "acct:pappasinvestments.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"portfolio includes a unique mix of office, retail, and land developments.\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:russodevelopment.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management, maintenance, and leasing\""
+    },
+    {
+     "id": "acct:fusco.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:pancomanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"fully integrated owner/operator of multifamily assets\""
+    },
+    {
+     "id": "acct:forestproperties.net",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in personalized management of residential properties.\""
+    },
+    {
+     "id": "acct:npmainc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"mix of 1- and 2-bedroom apartments and townhomes\""
+    },
+    {
+     "id": "acct:ccmanagers.com",
+     "reason": "icp:in_icp",
+     "detail": "\"CCManagers has luxury apartments and affordable apartments for rent.\""
+    },
+    {
+     "id": "acct:homeisjchart.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of luxury apartment communities in Indiana and the Midwest\""
+    },
+    {
+     "id": "acct:mgmpmi.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartments for Rent in Indiana, Illinois,\""
+    },
+    {
+     "id": "acct:11residential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Our entire team strives to provide superior property management service at each of our communities.\""
+    },
+    {
+     "id": "acct:friedlam.com",
+     "reason": "icp:in_icp",
+     "detail": "\"owns, develops, and manages multi-family properties throughout the United States.\""
+    },
+    {
+     "id": "acct:newlandmke.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Excellent apartment management company! I\u2019ve lived at one of their apartments for 8+ years.\""
+    },
+    {
+     "id": "acct:regentproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"acquires three Roosevelt Row apartment complexes\""
+    },
+    {
+     "id": "acct:livekorman.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Managing Apartments Since 1917\""
+    },
+    {
+     "id": "acct:resihome.com",
+     "reason": "icp:in_icp",
+     "detail": "\"premier national single-family rental company\""
+    },
+    {
+     "id": "acct:hinmancompany.com",
+     "reason": "icp:in_icp",
+     "detail": "\"developed, managed, and leased commercial office, retail, and residential properties throughout the Midwest since 1977.\""
+    },
+    {
+     "id": "acct:paradigmcos.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing multifamily, mixed income, and 100% affordable housing\""
+    },
+    {
+     "id": "acct:chr-apartments.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:twgdev.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we are proven leaders in the multifamily space.\""
+    },
+    {
+     "id": "acct:homecorpinc.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:fairfieldhomesohio.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Proudly managing 4,200+ multifamily housing units in Central Ohio and throughout the Midwest.\""
+    },
+    {
+     "id": "acct:nathcompanies.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:waypointresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in Class A multifamily properties\""
+    },
+    {
+     "id": "acct:farosproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:peopleselshaddaivillage.monroegroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:bacelinegroup.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:parmco.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:mccarthycook.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:pentaurusproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multi-family markets\""
+    },
+    {
+     "id": "acct:mcintirekingstone.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multi-family and residential portfolios\""
+    },
+    {
+     "id": "acct:palladiumusa.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:mendescompany.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Full-service San Diego property management and brokerage.\""
+    },
+    {
+     "id": "acct:weinsdevelopment.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:libertypropertymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:southgateco.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:ranemgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managed multifamily properties\""
+    },
+    {
+     "id": "acct:arcrealty.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:capital-rev.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Management\""
+    },
+    {
+     "id": "acct:tctproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Find a home to rent in the Phoenix area!\""
+    },
+    {
+     "id": "acct:oaktrustproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"family-owned residential property management company\""
+    },
+    {
+     "id": "acct:northwestapartments.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:desertrealtylv.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:gcremn.com",
+     "reason": "icp:unclear",
+     "detail": "reply was not a JSON object: '{\"verdict\": \"unclear\", \"evidence\": \"\\x08\\x00\\x00\\x00\\x00\\x00\\x00\\x03y8\"}'"
+    },
+    {
+     "id": "acct:tenantplanet.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:vikingresidential.net",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in multi-family apartment communities in the Philadelphia Metro Area.\""
+    },
+    {
+     "id": "acct:blissco.net",
+     "reason": "icp:in_icp",
+     "detail": "\"we also manage a variety of beautiful townhomes, luxury apartments, senior apartments, and other rental properties throughout Williamsville, Amherst, Buffalo, Clarence, Lancaster, NY, and the surround\""
+    },
+    {
+     "id": "acct:kjaxproperty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"offers quality property managment services for both owners and tenants\""
+    },
+    {
+     "id": "acct:coreredevelopment.com",
+     "reason": "icp:in_icp",
+     "detail": "\"CORE REDEVELOPMENT is your premier property management company.\""
+    },
+    {
+     "id": "acct:focus-brokers.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Specializing in real estate & property management.\""
+    },
+    {
+     "id": "acct:covepm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"portfolio of rental apartments and townhomes\""
+    },
+    {
+     "id": "acct:metrorealtycorp.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:brooks-re.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management Team\""
+    },
+    {
+     "id": "acct:camelot.nyc",
+     "reason": "icp:in_icp",
+     "detail": "\"SALES & RENTALS\""
+    },
+    {
+     "id": "acct:richfieldcorp.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:impactpropertymgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We provide leasing and property management services\""
+    }
+   ],
+   "seconds": 309.432
+  }
+ ],
+ "cost": {
+  "total_usd": 0.012366,
+  "llm_usd": 0.012366,
+  "accounts": 65
+ },
+ "timings": {
+  "total_seconds": 325.837,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 16.405,
+   "icp": 309.432
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 64,
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 61,
+    "none": 4
+   },
+   "name_changes": [
+    {
+     "domain": "ccmanagers.com",
+     "old": "C+c Apartment Management",
+     "new": "CCManagers",
+     "source": "title"
+    }
+   ],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 62,
+    "site_name": 1,
+    "site": 2
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 54,
+   "verdicts": {
+    "out_commercial": 10,
+    "in_icp": 36,
+    "unclear": 7,
+    "out_not_pm": 1
+   },
+   "not_asked": {
+    "no text": 3,
+    "icp_status set": 8
+   },
+   "out": [
+    {
+     "domain": "trinityproperty.com",
+     "verdict": "out_commercial",
+     "evidence": "Property Management Company for Commercial Real Estate"
+    },
+    {
+     "domain": "embarcaderocapitalpartners.com",
+     "verdict": "out_commercial",
+     "evidence": "creative workplace environments"
+    },
+    {
+     "domain": "westfin.com",
+     "verdict": "out_commercial",
+     "evidence": "Westwood Financial is a fully integrated owner/operator of high-quality retail shopping centers."
+    },
+    {
+     "domain": "wrightrunstad.com",
+     "verdict": "out_commercial",
+     "evidence": "office and mixed-use environments"
+    },
+    {
+     "domain": "ebaldc.org",
+     "verdict": "out_not_pm",
+     "evidence": "East Bay Asian Local Development Corporation"
+    },
+    {
+     "domain": "reynoldsandbrown.com",
+     "verdict": "out_commercial",
+     "evidence": "Commercial real estate development and management in the SF East Bay and Northern California since 1968. Office, industrial, retail, loft, and land."
+    },
+    {
+     "domain": "mspcommercial.com",
+     "verdict": "out_commercial",
+     "evidence": "Offering Healthcare Real Estate Expertise to medical specialty providers"
+    },
+    {
+     "domain": "basserkaufman.com",
+     "verdict": "out_commercial",
+     "evidence": "Best in Class Retail for Over 60 Years"
+    },
+    {
+     "domain": "stggroup.com",
+     "verdict": "out_commercial",
+     "evidence": "over 5 million square feet of office, retail and industrial properties."
+    },
+    {
+     "domain": "mca-realty.com",
+     "verdict": "out_commercial",
+     "evidence": "MCA Realty is a full service commercial real estate investment firm specializing in the acquisition, operation and management of commercial properties."
+    },
+    {
+     "domain": "pappasinvestments.com",
+     "verdict": "out_commercial",
+     "evidence": "portfolio includes a unique mix of office, retail, and land developments."
+    }
+   ],
+   "usd": 0.012366,
+   "cap_usd": 0.5
+  }
+ }
+}
