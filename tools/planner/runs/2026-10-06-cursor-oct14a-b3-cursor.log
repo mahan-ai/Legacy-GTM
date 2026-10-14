@@ -352,3 +352,11 @@ batch cursor-oct14a-b3 | stage contact: done | next stage: contact2
 contact: 5 rounds, $0.67 of $2.00, 45 found
 TASK listings: 1 prompt file(s)
   tools/research/runs/2026-10-14-cursor-oct14a-b3-listings2/prompts/listings-01.md
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run contact2   [2026-10-14T00:50:44Z]
+
+$ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-listings2/responses/listings-01.json --run 2026-10-14-cursor-oct14a-b3-listings2   [2026-10-14T00:50:44Z]
+facts /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-listings2-facts.json  (3 facts: with_days 1, no_days 0, none 0)
+listings  arrived 1  passed 1  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-listings2-listings-ingest.json
+[exit 0]
